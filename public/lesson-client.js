@@ -32,11 +32,13 @@
   var hasArabic = Boolean(data.hasArabic);
   var hasHindi = Boolean(data.hasHindi);
   var hasBengali = Boolean(data.hasBengali);
+  var hasHausa = Boolean(data.hasHausa);
   var switchingLesson = false;
   var lessonAr = lessonLang === "ar";
   var lessonHi = lessonLang === "hi";
   var lessonBn = lessonLang === "bn";
-  function tr(en, ar, hi, bn) { return lessonBn ? bn : lessonHi ? hi : lessonAr ? ar : en; }
+  var lessonHa = lessonLang === "ha";
+  function tr(en, ar, hi, bn, ha) { return lessonHa ? ha : lessonBn ? bn : lessonHi ? hi : lessonAr ? ar : en; }
 
   // ── Draft lessons, after first paint ─────────────────────────────────────
   // The English document never contains the Swahili or French lesson. When the
@@ -45,7 +47,7 @@
   // whole plain lesson, not a framework payload.
   function loadLessonLanguage(code) {
     if (switchingLesson) return;
-    var want = code === "sw" || code === "fr" || code === "pt" || code === "es" || code === "ar" || code === "hi" || code === "bn" ? code : "en";
+    var want = code === "sw" || code === "fr" || code === "pt" || code === "es" || code === "ar" || code === "hi" || code === "bn" || code === "ha" ? code : "en";
     if (want === lessonLang) return;
     switchingLesson = true;
     // Keep the plain lesson URL when the learner started on /lesson-html/; a
@@ -67,7 +69,7 @@
       .catch(function () { switchingLesson = false; });
   }
   function scheduleLessonLanguage(code) {
-    var want = code === "sw" || code === "fr" || code === "pt" || code === "es" || code === "ar" || code === "hi" || code === "bn" ? code : "en";
+    var want = code === "sw" || code === "fr" || code === "pt" || code === "es" || code === "ar" || code === "hi" || code === "bn" || code === "ha" ? code : "en";
     if (want === lessonLang) return;
     if (want === "sw" && !hasSwahili) return;
     if (want === "fr" && !hasFrench) return;
@@ -76,6 +78,7 @@
     if (want === "ar" && !hasArabic) return;
     if (want === "hi" && !hasHindi) return;
     if (want === "bn" && !hasBengali) return;
+    if (want === "ha" && !hasHausa) return;
     // Two frames: the current document has painted before the draft request
     // starts. A learner on a slow connection keeps reading English meanwhile.
     requestAnimationFrame(function () {
@@ -109,7 +112,7 @@
     try {
       window.speechSynthesis.cancel();
       var u = new window.SpeechSynthesisUtterance(String(text));
-      u.lang = lang === "en" || !lang ? "en-GB" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "pt" ? "pt-BR" : lang === "sw" ? "sw-KE" : lang === "ar" ? "ar-SA" : lang === "hi" ? "hi-IN" : lang === "bn" ? "bn-BD" : lang;
+      u.lang = lang === "en" || !lang ? "en-GB" : lang === "es" ? "es-ES" : lang === "fr" ? "fr-FR" : lang === "pt" ? "pt-BR" : lang === "sw" ? "sw-KE" : lang === "ar" ? "ar-SA" : lang === "hi" ? "hi-IN" : lang === "bn" ? "bn-BD" : lang === "ha" ? "ha-NG" : lang;
       var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
       if (voices && voices.length) {
         var want = u.lang.toLowerCase();
@@ -321,12 +324,14 @@
     function cardsHtml() {
       if (!cards.length) return '<div class="lesson-cards" role="region" aria-label="' + esc(C.cardsRegion) + '"></div>';
       var card = cards[Math.min(state.cardIndex, cards.length - 1)];
-      var note = lessonBn
+      var note = lessonHa
+        ? (state.known + state.again) + " an amsa · " + state.known + " an tuna · " + state.again + " don sake dubawa. Ba a rubuta komai ba."
+        : lessonBn
         ? (state.known + state.again) + "টির উত্তর দেওয়া হয়েছে · " + state.known + "টি মনে আছে · " + state.again + "টি আরেকবার দেখা দরকার। কিছুই নথিভুক্ত হয় না।"
         : lessonHi
         ? (state.known + state.again) + " का उत्तर दिया गया · " + state.known + " याद · " + state.again + " दोहराने के लिए। कुछ भी दर्ज नहीं होता।"
         : (state.known + state.again) + " answered · " + state.known + " remembered · " + state.again + " to revisit. Nothing is recorded.";
-      var cardLang = lessonBn ? "bn" : lessonHi ? "hi" : "en";
+      var cardLang = lessonHa ? "ha" : lessonBn ? "bn" : lessonHi ? "hi" : "en";
       return (
         '<div class="lesson-cards" role="region" aria-label="' + esc(C.cardsRegion) + '">' +
           '<p class="lesson-studio-note" style="margin-top:0">' + esc(note) + "</p>" +
@@ -363,8 +368,8 @@
         compareLabel: C.compareLabel,
         hintLabel: C.hintTitle,
         checkLabel: C.checkLabel,
-        ifRightLabel: tr("If your answer matches", "إذا طابقت إجابتك", "अगर आपका उत्तर मेल खाता है", "আপনার উত্তর মিলে গেলে"),
-        ifNotLabel: tr("If it doesn't", "إذا لم تطابق", "अगर मेल नहीं खाता", "না মিললে"),
+        ifRightLabel: tr("If your answer matches", "إذا طابقت إجابتك", "अगर आपका उत्तर मेल खाता है", "আপনার উত্তর মিলে গেলে", "Idan amsarka ta dace"),
+        ifNotLabel: tr("If it doesn't", "إذا لم تطابق", "अगर मेल नहीं खाता", "না মিললে", "Idan ba ta dace ba"),
       };
     }
     function attemptFirstQuickHtml(q, id) {
@@ -516,18 +521,19 @@
     var ar = lessonLang === "ar";
     var hi = lessonLang === "hi";
     var bn = lessonLang === "bn";
+    var ha = lessonLang === "ha";
     return {
       answer: found.answer || "",
       correct: found.correct,
       incorrect: found.incorrect,
       incorrectLabel: found.incorrectLabel,
-      answerLabel: es ? "La respuesta" : pt ? "A resposta" : fr ? "La réponse" : ar ? "الإجابة" : hi ? "उत्तर" : bn ? "উত্তর" : "The answer",
-      yourAnswerLabel: es ? "Tu respuesta" : pt ? "Sua resposta" : fr ? "Ta réponse" : ar ? "إجابتك" : hi ? "आपका उत्तर" : bn ? "আপনার উত্তর" : "Your answer",
-      checkLabel: es ? "Comprobar mi respuesta" : pt ? "Conferir minha resposta" : fr ? "Vérifier ma réponse" : ar ? "تحقق من إجابتي" : hi ? "मेरा उत्तर जाँचिए" : bn ? "আমার উত্তর যাচাই করুন" : "Check my answer",
-      compareLabel: es ? "Compara tu razonamiento con esto. Aquí no se califica ni se registra nada." : pt ? "Compare seu trabalho com isto. Nada aqui é avaliado nem registrado." : fr ? "Compare ton travail avec ceci. Rien n'est noté ni enregistré." : ar ? "قارن حلك بهذا. لا شيء هنا يُصحَّح أو يُسجَّل." : hi ? "अपना काम इससे मिलाइए। यहाँ कुछ भी अंकित या दर्ज नहीं होता।" : bn ? "নিজের কাজের সঙ্গে এটি মিলিয়ে দেখুন। এখানে কিছুই নম্বর দেওয়া বা নথিভুক্ত হয় না।" : "Compare your working with this. Nothing here is marked or recorded.",
-      ifRightLabel: es ? "Si tu respuesta coincide" : pt ? "Se sua resposta corresponder" : fr ? "Si ta réponse correspond" : ar ? "إذا طابقت إجابتك" : hi ? "अगर आपका उत्तर मेल खाता है" : bn ? "আপনার উত্তর মিলে গেলে" : "If your answer matches",
-      ifNotLabel: es ? "Si no coincide" : pt ? "Se ela não corresponder" : fr ? "Si elle ne correspond pas" : ar ? "إذا لم تطابق" : hi ? "अगर मेल नहीं खाता" : bn ? "না মিললে" : "If it doesn't",
-      hintLabel: es ? "Una pista, no la respuesta" : pt ? "Uma dica, não a resposta" : fr ? "Un indice, pas la réponse" : ar ? "تلميح، ليس الإجابة" : hi ? "संकेत, उत्तर नहीं" : bn ? "সংকেত, উত্তর নয়" : "A hint, not the answer",
+      answerLabel: es ? "La respuesta" : pt ? "A resposta" : fr ? "La réponse" : ar ? "الإجابة" : hi ? "उत्तर" : bn ? "উত্তর" : ha ? "Amsar" : "The answer",
+      yourAnswerLabel: es ? "Tu respuesta" : pt ? "Sua resposta" : fr ? "Ta réponse" : ar ? "إجابتك" : hi ? "आपका उत्तर" : bn ? "আপনার উত্তর" : ha ? "Amsarka" : "Your answer",
+      checkLabel: es ? "Comprobar mi respuesta" : pt ? "Conferir minha resposta" : fr ? "Vérifier ma réponse" : ar ? "تحقق من إجابتي" : hi ? "मेरा उत्तर जाँचिए" : bn ? "আমার উত্তর যাচাই করুন" : ha ? "Duba amsarka" : "Check my answer",
+      compareLabel: es ? "Compara tu razonamiento con esto. Aquí no se califica ni se registra nada." : pt ? "Compare seu trabalho com isto. Nada aqui é avaliado nem registrado." : fr ? "Compare ton travail avec ceci. Rien n'est noté ni enregistré." : ar ? "قارن حلك بهذا. لا شيء هنا يُصحَّح أو يُسجَّل." : hi ? "अपना काम इससे मिलाइए। यहाँ कुछ भी अंकित या दर्ज नहीं होता।" : bn ? "নিজের কাজের সঙ্গে এটি মিলিয়ে দেখুন। এখানে কিছুই নম্বর দেওয়া বা নথিভুক্ত হয় না।" : ha ? "Kwatanta aikinka da wannan. Babu abin da ake ba wa maki ko rubutawa a nan." : "Compare your working with this. Nothing here is marked or recorded.",
+      ifRightLabel: es ? "Si tu respuesta coincide" : pt ? "Se sua resposta corresponder" : fr ? "Si ta réponse correspond" : ar ? "إذا طابقت إجابتك" : hi ? "अगर आपका उत्तर मेल खाता है" : bn ? "আপনার উত্তর মিলে গেলে" : ha ? "Idan amsarka ta dace" : "If your answer matches",
+      ifNotLabel: es ? "Si no coincide" : pt ? "Se ela não corresponder" : fr ? "Si elle ne correspond pas" : ar ? "إذا لم تطابق" : hi ? "अगर मेल नहीं खाता" : bn ? "না মিললে" : ha ? "Idan ba ta dace ba" : "If it doesn't",
+      hintLabel: es ? "Una pista, no la respuesta" : pt ? "Uma dica, não a resposta" : fr ? "Un indice, pas la réponse" : ar ? "تلميح، ليس الإجابة" : hi ? "संकेत, उत्तर नहीं" : bn ? "সংকেত, উত্তর নয়" : ha ? "Alamu, ba amsa ba" : "A hint, not the answer",
     };
   }
   function updateAttemptButton(el) {
@@ -549,21 +555,21 @@
     var hint = $(".authored-hint", el);
     if (hint) hint.remove();
     var html =
-      "<strong>" + esc(meta.answerLabel || tr("The answer", "الإجابة", "उत्तर", "উত্তর")) + "</strong> " +
+      "<strong>" + esc(meta.answerLabel || tr("The answer", "الإجابة", "उत्तर", "উত্তর", "Amsar")) + "</strong> " +
       '<span class="reading" data-attempt-answer="1" style="white-space:pre-wrap">' + esc(meta.answer) + "</span>";
     if (comparison === "unknowable") {
       if (meta.correct) {
-        html += '<p class="reading small muted" style="margin:6px 0 0"><strong>' + esc(meta.ifRightLabel || tr("If your answer matches", "إذا طابقت إجابتك", "अगर आपका उत्तर मेल खाता है", "আপনার উত্তর মিলে গেলে")) + ": </strong>" + esc(meta.correct) + "</p>";
+        html += '<p class="reading small muted" style="margin:6px 0 0"><strong>' + esc(meta.ifRightLabel || tr("If your answer matches", "إذا طابقت إجابتك", "अगर आपका उत्तर मेल खाता है", "আপনার উত্তর মিলে গেলে", "Idan amsarka ta dace")) + ": </strong>" + esc(meta.correct) + "</p>";
       }
       if (meta.incorrect) {
-        html += '<p class="reading small muted" style="margin:4px 0 0"><strong>' + esc(meta.incorrectLabel || meta.ifNotLabel || tr("If it doesn't", "إذا لم تطابق", "अगर मेल नहीं खाता", "না মিললে")) + ": </strong>" + esc(meta.incorrect) + "</p>";
+        html += '<p class="reading small muted" style="margin:4px 0 0"><strong>' + esc(meta.incorrectLabel || meta.ifNotLabel || tr("If it doesn't", "إذا لم تطابق", "अगर मेल नहीं खाता", "না মিললে", "Idan ba ta dace ba")) + ": </strong>" + esc(meta.incorrect) + "</p>";
       }
     } else if (comparison === "match" && meta.correct) {
       html += '<p class="reading small muted" style="margin:6px 0 0">' + esc(meta.correct) + "</p>";
     } else if (comparison === "mismatch" && meta.incorrect) {
       html += '<p class="reading small muted" style="margin:4px 0 0">' + (meta.incorrectLabel ? "<strong>" + esc(meta.incorrectLabel) + ": </strong>" : "") + esc(meta.incorrect) + "</p>";
     }
-    html += '<p class="reading small muted" style="margin:8px 0 0">' + esc(meta.compareLabel || tr("Compare your working with this. Nothing here is marked or recorded.", "قارن حلك بهذا. لا شيء هنا يُصحَّح أو يُسجَّل.", "अपना काम इससे मिलाइए। यहाँ कुछ भी अंकित या दर्ज नहीं होता।", "নিজের কাজের সঙ্গে এটি মিলিয়ে দেখুন। এখানে কিছুই নম্বর দেওয়া বা নথিভুক্ত হয় না।")) + "</p>";
+    html += '<p class="reading small muted" style="margin:8px 0 0">' + esc(meta.compareLabel || tr("Compare your working with this. Nothing here is marked or recorded.", "قارن حلك بهذا. لا شيء هنا يُصحَّح أو يُسجَّل.", "अपना काम इससे मिलाइए। यहाँ कुछ भी अंकित या दर्ज नहीं होता।", "নিজের কাজের সঙ্গে এটি মিলিয়ে দেখুন। এখানে কিছুই নম্বর দেওয়া বা নথিভুক্ত হয় না।", "Kwatanta aikinka da wannan. Babu abin da ake ba wa maki ko rubutawa a nan.")) + "</p>";
     var note = document.createElement("div");
     note.className = "note";
     note.style.marginTop = "10px";
@@ -744,8 +750,8 @@
     var navNote = nav ? $("p", nav) : null;
     function setStep(index) {
       steps.forEach(function (stepEl, i) { stepEl.hidden = i !== index; });
-      if (progressEl) progressEl.textContent = tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " में से " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length);
-      if (navNote) navNote.textContent = index === steps.length - 1 ? tr("That is the last question.", "هذا هو السؤال الأخير.", "यह अंतिम प्रश्न है।", "এটি শেষ প্রশ্ন।") : tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " में से " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length);
+      if (progressEl) progressEl.textContent = tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " में से " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length, "Tambaya " + (index + 1) + " cikin " + steps.length);
+      if (navNote) navNote.textContent = index === steps.length - 1 ? tr("That is the last question.", "هذا هو السؤال الأخير.", "यह अंतिम प्रश्न है।", "এটি শেষ প্রশ্ন।", "Wannan shi ne tambaya ta ƙarshe.") : tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " में से " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length, "Tambaya " + (index + 1) + " cikin " + steps.length);
       if (navBack) navBack.disabled = index === 0;
       if (navNext) navNext.disabled = index === steps.length - 1;
     }
@@ -796,7 +802,7 @@
       input.disabled = false;
       input.removeAttribute("disabled");
       button.disabled = true;
-      button.textContent = tr("Check", "تحقق", "जाँचिए", "যাচাই করুন");
+      button.textContent = tr("Check", "تحقق", "जाँचिए", "যাচাই করুন", "Duba");
 
       function removeVerdict() {
         if (verdictEl && verdictEl.parentNode) verdictEl.parentNode.removeChild(verdictEl);
@@ -807,7 +813,7 @@
       function refresh() {
         if (settled) return;
         button.disabled = busy || input.value.trim() === "";
-        button.textContent = busy ? tr("Checking…", "جارٍ التحقق…", "जाँच हो रही है…", "যাচাই হচ্ছে…") : tr("Check", "تحقق", "जाँचिए", "যাচাই করুন");
+        button.textContent = busy ? tr("Checking…", "جارٍ التحقق…", "जाँच हो रही है…", "যাচাই হচ্ছে…", "Ana dubawa…") : tr("Check", "تحقق", "जाँचिए", "যাচাই করুন", "Duba");
       }
       function retry() {
         clearStoredAttempt(usedLearnerId || learnerAtLoad, meta.id);
@@ -817,7 +823,7 @@
         removeVerdict();
         input.disabled = false;
         input.removeAttribute("disabled");
-        button.textContent = tr("Check", "تحقق", "जाँचिए", "যাচাই করুন");
+        button.textContent = tr("Check", "تحقق", "जाँचिए", "যাচাই করুন", "Duba");
         refresh();
       }
       function showVerdict(verdict) {
@@ -828,18 +834,18 @@
         verdictEl.setAttribute("aria-live", "polite");
         verdictEl.style.marginTop = "10px";
         var note = verdict.duplicate
-          ? tr("this retry updated your local check; the first recorded attempt remains the evidence entry", "حدّثت هذه المحاولة فحصك المحلي؛ وتبقى المحاولة الأولى المسجلة هي الدليل", "इस दोबारा प्रयास ने आपकी स्थानीय जाँच अद्यतन की; पहला दर्ज प्रयास ही प्रमाण है", "এই আবার চেষ্টা আপনার স্থানীয় যাচাই হালিয়েছে; প্রথম নথিভুক্ত চেষ্টাই প্রমাণ হিসেবে থাকবে")
+          ? tr("this retry updated your local check; the first recorded attempt remains the evidence entry", "حدّثت هذه المحاولة فحصك المحلي؛ وتبقى المحاولة الأولى المسجلة هي الدليل", "इस दोबारा प्रयास ने आपकी स्थानीय जाँच अद्यतन की; पहला दर्ज प्रयास ही प्रमाण है", "এই আবার চেষ্টা আপনার স্থানীয় যাচাই হালিয়েছে; প্রথম নথিভুক্ত চেষ্টাই প্রমাণ হিসেবে থাকবে", "wannan sake ƙoƙarin ya sabunta dubanka na gida; amsar farko da aka rubuta ita ce shaidar")
           : verdict.correct
-            ? tr("recorded on this concept as an independent answer", "سُجّل على هذه الفكرة كإجابة مستقلة", "इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज किया गया", "এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত হয়েছে")
-            : tr("recorded as a wrong first attempt; evidence, not a failure", "سُجّل كمحاولة أولى خاطئة؛ دليل لا فشل", "पहले गलत प्रयास के रूप में दर्ज; यह प्रमाण है, विफलता नहीं", "প্রথম ভুল চেষ্টা হিসেবে নথিভুক্ত; এটি প্রমাণ, ব্যর্থতা নয়");
+            ? tr("recorded on this concept as an independent answer", "سُجّل على هذه الفكرة كإجابة مستقلة", "इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज किया गया", "এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত হয়েছে", "an rubuta a wannan ra'ayi a matsayin amsa mai zaman kanta")
+            : tr("recorded as a wrong first attempt; evidence, not a failure", "سُجّل كمحاولة أولى خاطئة؛ دليل لا فشل", "पहले गलत प्रयास के रूप में दर्ज; यह प्रमाण है, विफलता नहीं", "প্রথম ভুল চেষ্টা হিসেবে নথিভুক্ত; এটি প্রমাণ, ব্যর্থতা নয়", "an rubuta a matsayin yunƙuri na farko da ba daidai ba; shaida ce, ba gazawa ba");
         verdictEl.innerHTML =
           '<p class="reading" style="margin:0"><strong class="' + (verdict.correct ? "yes" : "no") + '">' +
-            (verdict.correct ? tr("Correct", "صحيح", "सही", "সঠিক") : tr("Not yet", "ليس بعد", "अभी नहीं", "এখনও নয়")) + "</strong> — " +
+            (verdict.correct ? tr("Correct", "صحيح", "सही", "সঠিক", "Daidai") : tr("Not yet", "ليس بعد", "अभी नहीं", "এখনও নয়", "Ba tukuna ba")) + "</strong> — " +
             '<span class="small muted">' + esc(note) + "</span></p>" +
           '<div class="actions" style="margin-top:6px">' +
-            (!verdict.correct ? '<button type="button" class="btn ghost small" data-retry-short="1">' + esc(tr("Try this item again", "أعد هذه الفقرة", "इस प्रश्न को फिर कीजिए", "এই প্রশ্নটি আবার করুন")) + "</button>" : "") +
-            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←", "एक और अंकित प्रश्न आज़माइए →", "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →")) + "</a>" +
-            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑", "गलत कदम देखिए ↑", "ভুল ধাপ দেখুন ↑")) + "</a>" : "") +
+            (!verdict.correct ? '<button type="button" class="btn ghost small" data-retry-short="1">' + esc(tr("Try this item again", "أعد هذه الفقرة", "इस प्रश्न को फिर कीजिए", "এই প্রশ্নটি আবার করুন", "Gwada wannan tambaya kuma")) + "</button>" : "") +
+            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←", "एक और अंकित प्रश्न आज़माइए →", "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →", "Gwada wata tambaya mai maki →")) + "</a>" +
+            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑", "गलत कदम देखिए ↑", "ভুল ধাপ দেখুন ↑", "Duba matakin da ba daidai ba ↑")) + "</a>" : "") +
           "</div>" +
           '<p class="reading lesson-text small" style="margin-top:6px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
           '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
@@ -853,7 +859,7 @@
         usedLearnerId = learnerId;
         input.disabled = true;
         button.disabled = true;
-        button.textContent = tr("Answered", "تمت الإجابة", "उत्तर दिया गया", "উত্তর দেওয়া হয়েছে");
+        button.textContent = tr("Answered", "تمت الإجابة", "उत्तर दिया गया", "উত্তর দেওয়া হয়েছে", "An amsa");
         if (opts && opts.write) {
           writeStoredAttempt(learnerId, meta.id, { answer: opts.answer, verdict: verdict });
           recordPublicAssessment(meta.id, verdict.correct ? 1 : 0, 1);
@@ -882,8 +888,8 @@
           input.disabled = false;
           refresh();
           var msg = e && e.message === "no_profile"
-            ? tr("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.", "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت.", "इस समय इस डिवाइस पर निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। कनेक्ट होने पर फिर प्रयास कीजिए।", "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।")
-            : tr("This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.", "تعذّر تصحيح هذه الإجابة الآن. كتابتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة.", "इस समय यह उत्तर अंकित नहीं हो सका। आपका लिखा ऊपर है — कुछ भी दर्ज नहीं हुआ। फिर प्रयास कीजिए।", "এই মুহূর্তে এই উত্তর যাচাই করা গেল না। আপনার লেখা উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।");
+            ? tr("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.", "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت.", "इस समय इस डिवाइस पर निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। कनेक्ट होने पर फिर प्रयास कीजिए।", "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।", "Ba a iya buɗe rikod ɗin aiki na sirri a wannan na'ura a yanzu ba. Ba a rubuta komai ba. Sake ƙoƙari idan ka haɗu da intanet.")
+            : tr("This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.", "تعذّر تصحيح هذه الإجابة الآن. كتابتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة.", "इस समय यह उत्तर अंकित नहीं हो सका। आपका लिखा ऊपर है — कुछ भी दर्ज नहीं हुआ। फिर प्रयास कीजिए।", "এই মুহূর্তে এই উত্তর যাচাই করা গেল না। আপনার লেখা উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।", "Ba a iya ba da maki ga wannan amsar a yanzu ba. Rubutunka na sama yake — ba a rubuta komai ba. Sake ƙoƙari.");
           var err = errorLine(msg);
           host.appendChild(err);
           button.disabled = false;
@@ -952,7 +958,7 @@
           return;
         }
         submitBtn.disabled = !started();
-        submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء", "सभी भाग जाँचिए", "সব অংশ যাচাই করুন");
+        submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء", "सभी भाग जाँचिए", "সব অংশ যাচাই করুন", "Duba duk sassan");
       }
       function updateOrderButtons() {
         if (kind !== "ordering") return;
@@ -989,17 +995,17 @@
         var marks = verdict.marks != null ? verdict.marks : Math.max(1, answers.length);
         var awarded = verdict.awarded != null ? verdict.awarded : (verdict.correct ? marks : 0);
         var note = verdict.duplicate
-          ? tr("already recorded — this attempt was not counted twice", "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين", "पहले ही दर्ज — इस प्रयास को दो बार नहीं गिना गया", "আগেই নথিভুক্ত — এই চেষ্টা দুবার গোনা হয়নি")
+          ? tr("already recorded — this attempt was not counted twice", "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين", "पहले ही दर्ज — इस प्रयास को दो बार नहीं गिना गया", "আগেই নথিভুক্ত — এই চেষ্টা দুবার গোনা হয়নি", "an riga an rubuta — ba a ƙidaya wannan yunƙurin sau biyu ba")
           : verdict.correct
-            ? tr("full marks — recorded on this concept as an independent answer", "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة", "पूरे अंक — इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज", "পূর্ণ নম্বর — এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত")
-            : tr("partial credit recorded — every point keeps the mark it earned", "سُجّل جزء من العلامة — كل نقطة تحتفظ بالعلامة التي نالتها", "आंशिक अंक दर्ज — हर बिंदु को उसके मिले अंक बने रहते हैं", "আংশিক নম্বর নথিভুক্ত — প্রতিটি অংশ তার পাওয়া নম্বর রাখে");
+            ? tr("full marks — recorded on this concept as an independent answer", "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة", "पूरे अंक — इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज", "পূর্ণ নম্বর — এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত", "cikakken maki — an rubuta a wannan ra'ayi a matsayin amsa mai zaman kanta")
+            : tr("partial credit recorded — every point keeps the mark it earned", "سُجّل جزء من العلامة — كل نقطة تحتفظ بالعلامة التي نالتها", "आंशिक अंक दर्ज — हर बिंदु को उसके मिले अंक बने रहते हैं", "আংশিক নম্বর নথিভুক্ত — প্রতিটি অংশ তার পাওয়া নম্বর রাখে", "an rubuta maki kaɗan — kowane sashe yana riƙe da makin da ya samu");
         verdictEl.innerHTML =
           '<p class="reading" style="margin:0"><strong class="' + (verdict.correct ? "yes" : "no") + '" data-interaction-score="' + (verdict.correct ? "full" : "partial") + '">' + awarded + " / " + marks + "</strong> " +
             '<span class="small muted">' + esc(note) + "</span></p>" +
           '<div class="actions" style="margin-top:6px">' +
-            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-interaction="1">' + esc(tr("Try this item again", "أعد هذه الفقرة", "इस प्रश्न को फिर कीजिए", "এই প্রশ্নটি আবার করুন")) + "</button>" : "") +
-            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←", "एक और अंकित प्रश्न आज़माइए →", "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →")) + "</a>" +
-            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑", "गलत कदम देखिए ↑", "ভুল ধাপ দেখুন ↑")) + "</a>" : "") +
+            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-interaction="1">' + esc(tr("Try this item again", "أعد هذه الفقرة", "इस प्रश्न को फिर कीजिए", "এই প্রশ্নটি আবার করুন", "Gwada wannan tambaya kuma")) + "</button>" : "") +
+            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←", "एक और अंकित प्रश्न आज़माइए →", "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →", "Gwada wata tambaya mai maki →")) + "</a>" +
+            (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑", "गलत कदम देखिए ↑", "ভুল ধাপ দেখুন ↑", "Duba matakin da ba daidai ba ↑")) + "</a>" : "") +
           "</div>" +
           (verdict.parts ? verdict.parts.map(function (part) {
             var rows = (part.criteria || []).map(function (crit) {
@@ -1019,7 +1025,7 @@
         usedLearnerId = learnerId;
         $$("input, select", container).forEach(function (control) { control.disabled = true; });
         submitBtn.disabled = true;
-        submitBtn.textContent = tr("Recorded", "تم التسجيل", "दर्ज किया गया", "নথিভুক্ত হয়েছে");
+        submitBtn.textContent = tr("Recorded", "تم التسجيل", "दर्ज किया गया", "নথিভুক্ত হয়েছে", "An rubuta");
         if (opts && opts.write) {
           writeStoredAttempt(learnerId, meta.id, { answers: answers, verdict: verdict });
           var marks = verdict.marks != null ? verdict.marks : Math.max(1, answers.length);
@@ -1032,7 +1038,7 @@
         if (settled || busy || !started()) return;
         busy = true;
         submitBtn.disabled = true;
-        submitBtn.textContent = tr("Checking…", "جارٍ التحقق…", "जाँच हो रही है…", "যাচাই হচ্ছে…");
+        submitBtn.textContent = tr("Checking…", "جارٍ التحقق…", "जाँच हो रही है…", "যাচাই হচ্ছে…", "Ana dubawa…");
         var answers = readAnswers();
         var sid = submissionId || (submissionId = newSubmissionId());
         var err = $('[data-assessment-error="1"]', host);
@@ -1049,8 +1055,8 @@
         } catch (e) {
           busy = false;
           var msg = e && e.message === "no_profile"
-            ? tr("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.", "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت.", "इस समय इस डिवाइस पर निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। कनेक्ट होने पर फिर प्रयास कीजिए।", "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।")
-            : tr("This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.", "تعذّر تصحيح هذه الإجابة الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة.", "इस समय इस उत्तर को अंकित नहीं किया जा सका। आपके उत्तर ऊपर हैं — कुछ भी दर्ज नहीं हुआ। फिर प्रयास कीजिए।", "এই মুহূর্তে এই উত্তর যাচাই করা গেল না। আপনার উত্তর উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।");
+            ? tr("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.", "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت.", "इस समय इस डिवाइस पर निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। कनेक्ट होने पर फिर प्रयास कीजिए।", "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।", "Ba a iya buɗe rikod ɗin aiki na sirri a wannan na'ura a yanzu ba. Ba a rubuta komai ba. Sake ƙoƙari idan ka haɗu da intanet.")
+            : tr("This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.", "تعذّر تصحيح هذه الإجابة الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة.", "इस समय इस उत्तर को अंकित नहीं किया जा सका। आपके उत्तर ऊपर हैं — कुछ भी दर्ज नहीं हुआ। फिर प्रयास कीजिए।", "এই মুহূর্তে এই উত্তর যাচাই করা গেল না। আপনার উত্তর উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।", "Ba a iya ba da maki ga wannan amsar a yanzu ba. Amsoshinka na sama suke — ba a rubuta komai ba. Sake ƙoƙari.");
           host.appendChild(errorLine(msg));
           refreshControls();
         }
@@ -1066,7 +1072,7 @@
       });
       container.addEventListener("change", refreshControls);
       if (kind === "gaps") {
-        $$('div[aria-label="Word bank"] button, div[aria-label="بنك الكلمات"] button, div[aria-label="शब्द बैंक"] button', container).forEach(function (wordBtn) {
+        $('div[aria-label="Word bank"] button, div[aria-label="Ajiyar kalmomi"] button, div[aria-label="بنك الكلمات"] button, div[aria-label="शब्द बैंक"] button', container).forEach(function (wordBtn) {
           wordBtn.disabled = false;
           wordBtn.removeAttribute("disabled");
           wordBtn.addEventListener("click", function () {
@@ -1092,9 +1098,9 @@
           var ol = li.parentElement;
           var text = (btn.textContent || "").trim();
           var label = btn.getAttribute("aria-label") || "";
-          if (/^Up$/i.test(text) || /earlier/i.test(label) || /^تقديم$/.test(text) || /قدّم/.test(label) || /^(ऊपर|पहले)$/.test(text) || /ऊपर|पहले/.test(label)) {
+          if (/^Up$|^Sama$/i.test(text) || /earlier/i.test(label) || /sama/i.test(label) || /^تقديم$/.test(text) || /قدّم/.test(label) || /^(ऊपर|पहले)$/.test(text) || /ऊपर|पहले/.test(label)) {
             if (li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
-          } else if (/^Down$/i.test(text) || /later/i.test(label) || /^تأخير$/.test(text) || /أخّر/.test(label) || /^(नीचे|बाद)$/.test(text) || /नीचे|बाद/.test(label)) {
+          } else if (/^Down$|^Ƙasa$/i.test(text) || /later/i.test(label) || /ƙasa/i.test(label) || /^تأخير$/.test(text) || /أخّر/.test(label) || /^(नीचे|बाद)$/.test(text) || /नीचे|बाद/.test(label)) {
             if (li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
           }
           updateOrderButtons();
@@ -1102,7 +1108,7 @@
         });
         updateOrderButtons();
       }
-      submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء", "सभी भाग जाँचिए", "সব অংশ যাচাই করুন");
+      submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء", "सभी भाग जाँचिए", "সব অংশ যাচাই করুন", "Duba duk sassan");
       submitBtn.addEventListener("click", submit);
       refreshControls();
 
@@ -1181,7 +1187,7 @@
           return;
         }
         submitBtn.disabled = !started();
-        submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء", "सभी भाग जाँचिए", "সব অংশ যাচাই করুন");
+        submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء", "सभी भाग जाँचिए", "সব অংশ যাচাই করুন", "Duba duk sassan");
       }
       function removeVerdict() {
         if (verdictEl && verdictEl.parentNode) verdictEl.parentNode.removeChild(verdictEl);
@@ -1209,23 +1215,23 @@
         var marks = verdict.marks != null ? verdict.marks : parts.reduce(function (n, p) { return n + (p.marks || 0); }, 0);
         var awarded = verdict.awarded != null ? verdict.awarded : 0;
         var note = verdict.duplicate
-          ? tr("already recorded — this attempt was not counted twice", "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين", "पहले ही दर्ज — इस प्रयास को दो बार नहीं गिना गया", "আগেই নথিভুক্ত — এই চেষ্টা দুবার গোনা হয়নি")
+          ? tr("already recorded — this attempt was not counted twice", "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين", "पहले ही दर्ज — इस प्रयास को दो बार नहीं गिना गया", "আগেই নথিভুক্ত — এই চেষ্টা দুবার গোনা হয়নি", "an riga an rubuta — ba a ƙidaya wannan yunƙurin sau biyu ba")
           : awarded === marks
-            ? tr("full marks — recorded on this concept as an independent answer", "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة", "पूरे अंक — इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज", "পূর্ণ নম্বর — এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত")
-            : tr("partial credit recorded — every part keeps the marks it earned", "سُجّل جزء من العلامة — كل جزء يحتفظ بالعلامات التي نالها", "आंशिक अंक दर्ज — हर भाग को उसके मिले अंक बने रहते हैं", "আংশিক নম্বর নথিভুক্ত — প্রতিটি অংশ তার পাওয়া নম্বর রাখে");
+            ? tr("full marks — recorded on this concept as an independent answer", "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة", "पूरे अंक — इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज", "পূর্ণ নম্বর — এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত", "cikakken maki — an rubuta a wannan ra'ayi a matsayin amsa mai zaman kanta")
+            : tr("partial credit recorded — every part keeps the marks it earned", "سُجّل جزء من العلامة — كل جزء يحتفظ بالعلامات التي نالها", "आंशिक अंक दर्ज — हर भाग को उसके मिले अंक बने रहते हैं", "আংশিক নম্বর নথিভুক্ত — প্রতিটি অংশ তার পাওয়া নম্বর রাখে", "an rubuta maki kaɗan — kowane sashe yana riƙe da makin da ya samu");
         verdictEl.innerHTML =
           '<p class="reading" style="margin:0"><strong class="' + (awarded === marks ? "yes" : "no") + '" data-structured-score="' + (awarded === marks ? "full" : "partial") + '">' + awarded + " / " + marks + "</strong> " +
             '<span class="small muted">' + esc(note) + "</span></p>" +
           '<div class="actions" style="margin-top:6px">' +
-            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-structured="1">' + esc(tr("Try this item again", "أعد هذه الفقرة", "इस प्रश्न को फिर कीजिए", "এই প্রশ্নটি আবার করুন")) + "</button>" : "") +
-            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←", "एक और अंकित प्रश्न आज़माइए →", "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →")) + "</a>" +
-            (awarded !== marks ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑", "गलत कदम देखिए ↑", "ভুল ধাপ দেখুন ↑")) + "</a>" : "") +
+            (awarded !== marks ? '<button type="button" class="btn ghost small" data-retry-structured="1">' + esc(tr("Try this item again", "أعد هذه الفقرة", "इस प्रश्न को फिर कीजिए", "এই প্রশ্নটি আবার করুন", "Gwada wannan tambaya kuma")) + "</button>" : "") +
+            '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←", "एक और अंकित प्रश्न आज़माइए →", "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →", "Gwada wata tambaya mai maki →")) + "</a>" +
+            (awarded !== marks ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑", "गलत कदम देखिए ↑", "ভুল ধাপ দেখুন ↑", "Duba matakin da ba daidai ba ↑")) + "</a>" : "") +
           "</div>" +
           parts.map(function (part) {
             var criteria = (part.criteria || []).map(function (c) {
               return "<li>" + (c.met ? "✓" : "✗") + " " + esc(c.label) + " — " + c.awarded + " / " + c.marks + ". " + esc(c.why) + "</li>";
             }).join("");
-            return '<div data-structured-result="' + esc(part.partId) + '" style="margin-top:8px"><p class="reading small" style="margin:0"><strong>(' + esc(part.partId) + ") " + part.awarded + " / " + part.marks + '</strong> <span class="muted">' + (part.correct ? esc(tr("correct", "صحيح", "सही", "সঠিক")) : esc(tr("not yet", "ليس بعد", "अभी नहीं", "এখনও নয়"))) + '</span></p><ul class="reading small muted" style="margin-top:4px">' + criteria + "</ul></div>";
+            return '<div data-structured-result="' + esc(part.partId) + '" style="margin-top:8px"><p class="reading small" style="margin:0"><strong>(' + esc(part.partId) + ") " + part.awarded + " / " + part.marks + '</strong> <span class="muted">' + (part.correct ? esc(tr("correct", "صحيح", "सही", "সঠিক", "daidai")) : esc(tr("not yet", "ليس بعد", "अभी नहीं", "এখনও নয়", "ba tukuna ba"))) + '</span></p><ul class="reading small muted" style="margin-top:4px">' + criteria + "</ul></div>";
           }).join("") +
           '<p class="reading lesson-text small" style="margin-top:8px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
           '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
@@ -1239,7 +1245,7 @@
         usedLearnerId = learnerId;
         $$("input, select, textarea", container).forEach(function (control) { control.disabled = true; });
         submitBtn.disabled = true;
-        submitBtn.textContent = tr("Recorded", "تم التسجيل", "दर्ज किया गया", "নথিভুক্ত হয়েছে");
+        submitBtn.textContent = tr("Recorded", "تم التسجيل", "दर्ज किया गया", "নথিভুক্ত হয়েছে", "An rubuta");
         if (opts && opts.write) {
           writeStoredAttempt(learnerId, meta.id, { answers: answers, working: workings, verdict: verdict });
           var parts = verdict.parts || [];
@@ -1253,7 +1259,7 @@
         if (settled || busy || !started()) return;
         busy = true;
         submitBtn.disabled = true;
-        submitBtn.textContent = tr("Checking…", "جارٍ التحقق…", "जाँच हो रही है…", "যাচাই হচ্ছে…");
+        submitBtn.textContent = tr("Checking…", "جارٍ التحقق…", "जाँच हो रही है…", "যাচাই হচ্ছে…", "Ana dubawa…");
         var answers = readAnswers();
         var workings = readWorkings();
         var sid = submissionId || (submissionId = newSubmissionId());
@@ -1272,15 +1278,15 @@
         } catch (e) {
           busy = false;
           var msg = e && e.message === "no_profile"
-            ? tr("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.", "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت.", "इस समय इस डिवाइस पर निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। कनेक्ट होने पर फिर प्रयास कीजिए।", "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।")
-            : tr("These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.", "تعذّر تصحيح هذه الأجزاء الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة.", "इस समय इन भागों को अंकित नहीं किया जा सका। आपके उत्तर ऊपर हैं — कुछ भी दर्ज नहीं हुआ। फिर प्रयास कीजिए।", "এই মুহূর্তে এই অংশগুলি যাচাই করা গেল না। আপনার উত্তর উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।");
+            ? tr("A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.", "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت.", "इस समय इस डिवाइस पर निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। कनेक्ट होने पर फिर प्रयास कीजिए।", "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।", "Ba a iya buɗe rikod ɗin aiki na sirri a wannan na'ura a yanzu ba. Ba a rubuta komai ba. Sake ƙoƙari idan ka haɗu da intanet.")
+            : tr("These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.", "تعذّر تصحيح هذه الأجزاء الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة.", "इस समय इन भागों को अंकित नहीं किया जा सका। आपके उत्तर ऊपर हैं — कुछ भी दर्ज नहीं हुआ। फिर प्रयास कीजिए।", "এই মুহূর্তে এই অংশগুলি যাচাই করা গেল না। আপনার উত্তর উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।", "Ba a iya ba da maki ga waɗannan sassan a yanzu ba. Amsoshinka na sama suke — ba a rubuta komai ba. Sake ƙoƙari.");
           host.appendChild(errorLine(msg));
           refresh();
         }
       }
       container.addEventListener("input", refresh);
       container.addEventListener("change", refresh);
-      submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء", "सभी भाग जाँचिए", "সব অংশ যাচাই করুন");
+      submitBtn.textContent = tr("Check all parts", "تحقق من كل الأجزاء", "सभी भाग जाँचिए", "সব অংশ যাচাই করুন", "Duba duk sassan");
       submitBtn.addEventListener("click", submit);
       refresh();
       var saved = readStoredAttempt(learnerAtLoad, meta.id);
@@ -1568,12 +1574,21 @@
       } catch (e) { /* offline with no cache: fall back to English */ }
     }
     if (dict) applyLanguage(code, dir, dict);
-    else applyLanguage("en", "ltr", null);
+    else applyLanguage(code === lessonLang ? code : "en", "ltr", null);
     scheduleLessonLanguage(code);
   }
   function initLanguage() {
     var select = $("select.lang-compact");
     if (!select) return;
+    // A concept with a Hausa draft gets a lesson-only Hausa choice. Hausa is
+    // not one of the 15 interface dictionaries, so it is added here rather
+    // than to the global interface language list.
+    if (hasHausa && !select.querySelector('option[value="ha"]')) {
+      var haOption = document.createElement("option");
+      haOption.value = "ha";
+      haOption.textContent = "Hausa";
+      select.appendChild(haOption);
+    }
     select.addEventListener("change", function () {
       var code = select.value || "en";
       try { localStorage.setItem("openmind:lang", code); } catch (e) { /* blocked */ }
@@ -1586,7 +1601,7 @@
     // An explicit ?lang= wins over the stored preference; otherwise the stored
     // preference wins. A draft document must also declare its own lang even when
     // the learner has never opened the language menu.
-    var initial = urlLang === "sw" || urlLang === "fr" || urlLang === "pt" || urlLang === "es" || urlLang === "ar" || urlLang === "hi" || urlLang === "bn" || urlLang === "en" ? urlLang : (stored || "en");
+    var initial = urlLang === "sw" || urlLang === "fr" || urlLang === "pt" || urlLang === "es" || urlLang === "ar" || urlLang === "hi" || urlLang === "bn" || urlLang === "ha" || urlLang === "en" ? urlLang : (stored || "en");
     if (initial !== "en") setLanguage(initial);
     else applyLanguage("en", "ltr", null);
   }

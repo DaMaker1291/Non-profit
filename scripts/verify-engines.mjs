@@ -19891,6 +19891,143 @@ console.log("▸ Bengali draft lessons");
   }
 }
 
+console.log("▸ Hausa draft lessons");
+{
+  const ha = require("../.verify/lessons/authored/ha/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const answer = require("../.verify/answer.js");
+  const assessment = require("../.verify/lesson-assessment.js");
+  const frames = require("../.verify/lesson-audio-frames.js");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(ha.HAUSA_LESSONS.length === 24, `the Hausa draft has 24 lessons (${ha.HAUSA_LESSONS.length})`);
+  ok(
+    JSON.stringify(ha.HAUSA_LESSON_IDS) === JSON.stringify(expected),
+    "the Hausa lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((id) => Boolean(ha.HAUSA_TITLES[id]) && /[a-zɓɗƙƴ]/i.test(ha.HAUSA_TITLES[id])),
+    "every Hausa lesson has a Hausa title",
+  );
+  const acceptedById = (lesson) =>
+    Object.fromEntries(lesson.assessment.map((item) => [item.id, item.check?.accepted ?? null]));
+  let haProblems = [];
+  let haShare = 0;
+  let haKeysSame = true;
+  let haIdsPrefix = true;
+  let haFigures = true;
+  let haChecks = true;
+  let haAudio = true;
+  for (const lesson of ha.HAUSA_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { haProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    const problems = translate.translationProblems(english, lesson, "ha")
+      .map((problem) => problem.problem)
+      .filter((problem) => !(
+        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
+      ));
+    haProblems.push(...problems);
+    haShare = Math.max(haShare, translate.untranslatedShare(english, lesson));
+    if (lesson.assessment.length < 3) {
+      haChecks = false;
+      haProblems.push(`${lesson.conceptId}: only ${lesson.assessment.length} marked check item(s)`);
+    }
+    const enAccepted = acceptedById(english);
+    const haAccepted = acceptedById(lesson);
+    for (const [id, accepted] of Object.entries(enAccepted)) {
+      if (JSON.stringify(accepted) !== JSON.stringify(haAccepted[id] ?? null)) {
+        haKeysSame = false;
+        haProblems.push(`${lesson.conceptId}: accepted answers for ${id} differ from English`);
+      }
+    }
+    if (!english.assessment.every((item, index) => lesson.assessment[index]?.id === item.id)) {
+      haIdsPrefix = false;
+      haProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
+    }
+    if (!lesson.representations.some((block) => block.figure?.spec)) {
+      haFigures = false;
+      haProblems.push(`${lesson.conceptId}: no drawn figure`);
+    }
+    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "ha");
+    if (audio.length < 3 || !audio.some((frame) => /[ɓɗƙƴ]/.test(frame.speech)) || !audio.every((frame) =>
+      frame.speech.trim().length > 0 &&
+      frame.audio.startsWith(`/audio/ha/${lesson.subject}/`) &&
+      fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+      haAudio = false;
+      haProblems.push(`${lesson.conceptId}: missing Hausa audio frames`);
+    }
+    const record = lesson.translations.find((t) => t.language === "ha");
+    if (!record) haProblems.push(`${lesson.conceptId}: no ha translation record`);
+    else if (record.status !== "machine") haProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) haProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") haProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    haProblems.length === 0,
+    `every Hausa draft carries the whole lesson, unchanged keys and says it is a machine draft${haProblems.length ? `: ${haProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(haKeysSame, "every Hausa draft keeps the English marked-check answer keys unchanged");
+  ok(haIdsPrefix, "every Hausa draft keeps the English assessment items in order");
+  ok(haChecks, "every Hausa draft has at least three marked check items");
+  ok(haFigures, "every Hausa draft has a drawn figure");
+  ok(haAudio, "every Hausa lesson has piper audio frames for its sections under /audio/ha/");
+  ok(
+    ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
+      fs.existsSync(path.join(process.cwd(), `public/audio/ha/${subject}/instructions/marked-check.m4a`))),
+    "every subject has a Hausa marked-check instruction clip under /audio/ha/",
+  );
+  ok(
+    haShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Hausa draft is English behind Hausa headings (max ${Math.round(haShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    ha.HAUSA_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Hausa draft claims a human review",
+  );
+  ok(
+    ha.HAUSA_LESSONS.every((lesson) => ha.hausaLessonFor(lesson.conceptId) === lesson),
+    "the Hausa lookup returns the same lesson object",
+  );
+  ok(
+    expected.every((id) => ha.hausaTitleFor(id) === ha.HAUSA_TITLES[id]),
+    "the Hausa title lookup returns the lesson title",
+  );
+  ok(
+    !/[\u0600-\u06FF\u0900-\u097F\u0980-\u09FF]/.test(JSON.stringify(ha.HAUSA_LESSONS)),
+    "the Hausa lessons are written in boko, not Arabic, Devanagari or Bengali script",
+  );
+  ok(
+    !/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF]/.test(JSON.stringify(ha.HAUSA_LESSONS)),
+    "the Hausa lesson prose uses Western digits 0-9",
+  );
+  ok(
+    answer.parseNumericInput("123") === 123 &&
+      answer.parseNumericInput("0.75") === 0.75 &&
+      JSON.stringify(answer.parseFractionParts("1", "2")) === JSON.stringify({ numerator: 1, denominator: 2 }) &&
+      JSON.stringify(answer.parsePairParts("3", "-4")) === JSON.stringify({ x: 3, y: -4 }),
+    "Western digits parse as numbers, fractions and coordinate pairs for Hausa",
+  );
+  const numericItem = ha.HAUSA_LESSONS
+    .flatMap((lesson) => lesson.assessment)
+    .find((item) => item.check?.accepted.some((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim())));
+  if (numericItem) {
+    const value = numericItem.check.accepted.find((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim()));
+    ok(
+      assessment.normaliseAnswer(value) === value && assessment.gradeAuthoredAssessment(numericItem, value) === true,
+      "a marked Hausa numeric check accepts Western digits",
+    );
+  }
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

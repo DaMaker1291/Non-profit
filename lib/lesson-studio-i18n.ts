@@ -569,6 +569,115 @@ const BN: StudioChrome = {
   noCheck: "এই পাঠের দ্রুত যাচাই এখনও নেই; নিচে এর পরিচালিত অনুশীলন আছে।",
 };
 
+const HA_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "Magana",
+  "maths.number-line": "Layin lambobi",
+  "maths.area-model": "Tsarin yanki",
+  "maths.graph": "Jadawali",
+  "maths.proof": "Hujja",
+  "physics.equation": "Daidaito",
+  "physics.units": "Awo",
+  "physics.model": "Tsari",
+  "physics.graph": "Jadawali",
+  "physics.experiment": "Gwaji",
+  "chemistry.equation": "Daidaito",
+  "chemistry.formula": "Tsari",
+  "chemistry.particle-model": "Tsarin barbashi",
+  "chemistry.calculation": "Lissafi",
+  "biology.structure-function": "Tsari da aiki",
+  "biology.process": "Tsari",
+  "biology.diagram": "Zane",
+  "biology.experiment": "Gwaji",
+  "computing.code": "Lambobin tsari",
+  "computing.trace": "Bin diddigin",
+  "computing.test": "Gwaji",
+  "computing.debug": "Gano kurakurai",
+};
+
+const HA_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "Zanen Venn",
+  tree: "Itace",
+  bar: "Sandar sashi da duka",
+  scatter: "Jadawalin watsewa",
+  "number-line": "Layin lambobi",
+  rectangle: "Tsarin yanki",
+  "vertical-line": "Gwajin layi a tsaye",
+  "right-triangle": "Madaidaicin kusurwa mai suna",
+  pie: "Zangon madauwari",
+  ray: "Hanya daga arewa",
+  grid: "Gidan darajar wuri",
+};
+
+const HA: StudioChrome = {
+  title: "Koyi a yadda ya fi maka",
+  lead: "Zagaye mai jagoranci, katunan tunawa da dubawa ɗaya cikin sauri — duk an gina su daga wannan darasin. Babu abin da ake ba wa maki a nan.",
+  listenRecap: "Saurari taƙaitawar darasin",
+  modesLabel: "Yanayin darasin",
+  tabWalk: "1. Zagaye",
+  tabCards: "2. Katunan tunawa",
+  tabCheck: "3. Dubawa cikin sauri",
+  walkRegion: "Zagaye mai jagoranci",
+  readFrame: "Karanta wannan matakin",
+  back: "← Baya",
+  play: "Fara",
+  pause: "Tsaya",
+  playAgain: "Sake kunnawa",
+  next: "Gaba →",
+  walkNote:
+    "Zagayen hanya ce ta shiga, ba dukan darasin ba. Cikakken bayani, misalai, misalan da aka warware da kuma ayyuka suna ƙasa.",
+  startEyebrow: "Fara da wannan",
+  fallbackHookTitle: "Ra'ayin a wani yanayi",
+  fallbackIdeaTitle: "Ra'ayin",
+  fallbackExampleTitle: "Misalin da aka warware",
+  ideaEyebrow: "Ra'ayin",
+  ideaNumbered: (n) => `Ra'ayin · ${n}`,
+  seeEyebrow: "Duba",
+  watchOne: "Kalli ɗaya",
+  watchAnother: "Kalli wani",
+  watchAnotherNumbered: (n) => `Kalli wani · ${n}`,
+  trapEyebrow: "A hankali — matakin da ba daidai ba",
+  keepEyebrow: "Riƙe wannan",
+  recapTitle: (count) => {
+    if (count === 0) return "Riƙe wannan";
+    if (count === 1) return "Abu ɗaya da za a riƙe";
+    return `Abubuwa ${count} da za a riƙe`;
+  },
+  kindLabel: (kind) => HA_KINDS[kind],
+  figureLabel: (kind) => HA_FIGURES[kind],
+  cardsRegion: "Katunan tunawa",
+  answered: (known, again) =>
+    `${known + again} an amsa · ${known} an tuna · ${again} za a sake dubawa. Babu abin da ake rubutawa.`,
+  showAnswer: (front) => `Nuna amsa: ${front}`,
+  hideAnswer: (front) => `Ɓoye amsa: ${front}`,
+  recall: "Tunawa",
+  guidedQuestion: "Tambayar jagoranci",
+  misconception: "Ra'ayin da ba daidai ba",
+  answer: "Amsa",
+  answerPrefix: "Amsa:",
+  tapReveal: "Danna don ganin amsar",
+  hintTitle: "Alama, ba amsar ba",
+  previous: "← Baya",
+  nextCard: "Katin gaba →",
+  again: "Sake",
+  gotIt: "Na gane",
+  cardsNote:
+    "Waɗannan tambayoyin darasin ne da kansu. Ayyukan da ake ba da maki shi ne mataki na gaba; wannan jarin na taimaka maka ka yi shiri kawai.",
+  trueOrFalse: "Gaskiya ko ƙarya:",
+  checkRegion: "Dubawa cikin sauri",
+  checkLead:
+    "Ɗaya daga cikin tambayoyin jagoranci na wannan darasin. Rubuta amsa don ganin amsar marubucin da sharhinsa.",
+  checkLabel: "Duba amsata",
+  incorrectLabel: "Idan naka ya bambanta, duba wannan",
+  answerLabel: "Amsar",
+  yourAnswerLabel: "Amsarka",
+  compareLabel: "Kwatanta aikinka da wannan. Babu abin da ake ba wa maki ko rubutawa a nan.",
+  anotherQuestion: "Wata tambayar jagoranci",
+  tryAgain: "Sake wannan dubawa",
+  checkNote:
+    "Kana son tambaya mai maki? Aikin da ke ƙasa injin tambayoyi ne ke bayarwa kuma ana rubuta shi a bayananka.",
+  noCheck: "Wannan darasin ba shi da dubawa cikin sauri tukuna; aikin jagoranci yana ƙasa.",
+};
+
 const EN: StudioChrome = {
   title: "Learn it your way",
   lead: "A guided walkthrough, flashcards and one quick check — all built from this lesson. Nothing here is marked.",
@@ -970,5 +1079,6 @@ export function studioChrome(language: string | undefined): StudioChrome {
   if (code === "ar") return AR;
   if (code === "hi") return HI;
   if (code === "bn") return BN;
+  if (code === "ha") return HA;
   return EN;
 }

@@ -25,11 +25,14 @@ export default function AudioTranscript({
   const ar = code === "ar";
   const hi = code === "hi";
   const bn = code === "bn";
+  const ha = code === "ha";
   return (
-    <section className="audio-transcript" aria-label={bn ? "বলা পাঠটি লেখায়" : hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : "The spoken lesson in words"} lang={lang}>
+    <section className="audio-transcript" aria-label={ha ? "Darasin da aka yi magana a rubuce" : bn ? "বলা পাঠটি লেখায়" : hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : "The spoken lesson in words"} lang={lang}>
       <h2 className="audio-transcript-title">{heading}</h2>
       <p className="small muted" style={{ margin: "2px 0 8px" }}>
-        {bn
+        {ha
+          ? "Kowane mataki an rubuta shi a nan a yadda muryar take magana. Kana iya karanta dukkan darasin ba tare da kunna sauti ba kuma ba tare da danna Na gaba ba."
+          : bn
           ? "প্রতিটি ধাপ যেভাবে শোনানো হয় সেভাবেই এখানে লেখা আছে। কোনো শব্দ না চালিয়ে এবং পরের ধাপে না চেপে আপনি পুরো পাঠ পড়তে পারেন।"
           : hi
           ? "हर चरण उसी क्रम में यहाँ लिखा है जिस क्रम में आवाज़ बोलती है। आप कोई ध्वनि चलाए बिना और अगला दबाए बिना पूरा पाठ पढ़ सकते हैं।"

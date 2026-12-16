@@ -300,7 +300,26 @@ export default function ConceptPage() {
       .catch(() => { /* offline: the English/plan lesson stays readable */ });
     return () => { alive = false; };
   }, [conceptId, teachLang, profileLoading]);
-  const authoredLesson = (teachLang === "bn" ? bengaliLesson : null) ??
+  // THE HAUSA DRAFT IS FETCHED AFTER FIRST PAINT, like the Bengali one: the
+  // English bundle does not carry the 24 Hausa lessons. It is requested only
+  // when the profile's teaching language is Hausa.
+  const [hausaLesson, setHausaLesson] = useState<AuthoredLesson | null>(null);
+  useEffect(() => {
+    if (profileLoading) return;
+    if (teachLang !== "ha") {
+      setHausaLesson(null);
+      return;
+    }
+    let alive = true;
+    api.hausaLesson(conceptId)
+      .then((lesson) => {
+        if (alive && lesson) setHausaLesson(lesson);
+      })
+      .catch(() => { /* offline: the English/plan lesson stays readable */ });
+    return () => { alive = false; };
+  }, [conceptId, teachLang, profileLoading]);
+  const authoredLesson = (teachLang === "ha" ? hausaLesson : null) ??
+    (teachLang === "bn" ? bengaliLesson : null) ??
     (teachLang === "hi" ? hindiLesson : null) ??
     (teachLang === "ar" ? arabicLesson : null) ??
     (teachLang === "es" ? spanishLesson : null) ??
@@ -328,7 +347,7 @@ export default function ConceptPage() {
    *  where it is). One sentence per state, and each states a fact. */
   const taughtHere = teachLang !== "en" &&
     (teachingLanguages(conceptId).includes(teachLang) ||
-      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es" || teachLang === "ar" || teachLang === "hi" || teachLang === "bn") && Boolean(authoredLesson)));
+      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es" || teachLang === "ar" || teachLang === "hi" || teachLang === "bn" || teachLang === "ha") && Boolean(authoredLesson)));
   // The SERVED view, not the bank's Question: the answer is not on the wire,
   // and the type is what stops a surface from reaching for it.
   const [q, setQ] = useState<QuestionView | null>(null);
@@ -1005,6 +1024,11 @@ export default function ConceptPage() {
             <span lang="bn">{ui.draftNoticeBn}</span>{" "}
             <span lang="en">{ui.draftNoticeBnEn}</span>
           </>
+        ) : teachLang === "ha" ? (
+          <>
+            <span lang="ha">{ui.draftNoticeHa}</span>{" "}
+            <span lang="en">{ui.draftNoticeHaEn}</span>
+          </>
         ) : teachLang === "hi" ? (
           <>
             <span lang="hi">{ui.draftNoticeHi}</span>{" "}
@@ -1052,6 +1076,9 @@ export default function ConceptPage() {
             <br />
             <span lang="bn">{ui.draftNoticeBn}</span>{" "}
             <span lang="en">{ui.draftNoticeBnEn}</span>
+            <br />
+            <span lang="ha">{ui.draftNoticeHa}</span>{" "}
+            <span lang="en">{ui.draftNoticeHaEn}</span>
           </>
         )}
       </p>

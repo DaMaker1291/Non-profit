@@ -143,6 +143,26 @@ export function AuthoredLessonReading({
     "week-later": "এক সপ্তাহ পরে",
     "month-later": "এক মাস পরে",
   };
+  const HA_SECTION_LABELS: Record<string, string> = {
+    "lesson-objectives": "Abin da wannan darasi ya koyar",
+    "lesson-start": "Fara a nan",
+    "lesson-explanation": "Wannan ra'ayi, mataki-mataki",
+    "lesson-examples": "Misalan da aka warware",
+    "lesson-prior": "Kafin ka fara",
+    "lesson-representations": "Yadda ra'ayin yake kama",
+    "lesson-misconceptions": "Kuskuren mataki, da dalilin da ya sa yake gazawa",
+    "lesson-guided": "Mu yi wadannan tare",
+    "lesson-assessment": "Yi da kanka",
+    "lesson-transfer": "Wani wuri",
+    "lesson-retrieval": "Ka dawo wadannan daga baya",
+    "lesson-summary": "Abubuwa uku da za ka rike",
+    "lesson-about": "Game da wannan darasi",
+  };
+  const HA_WHEN: Record<string, string> = {
+    "next-day": "Washegari",
+    "week-later": "Bayan mako guda",
+    "month-later": "Bayan wata guda",
+  };
   const sectionLabel = (section: { id: string; label: string }) =>
     language === "ar"
       ? AR_SECTION_LABELS[section.id] ?? section.label
@@ -150,7 +170,9 @@ export function AuthoredLessonReading({
         ? HI_SECTION_LABELS[section.id] ?? section.label
         : language === "bn"
           ? BN_SECTION_LABELS[section.id] ?? section.label
-          : section.label;
+          : language === "ha"
+            ? HA_SECTION_LABELS[section.id] ?? section.label
+            : section.label;
   const retrievalWhen = (when: string) =>
     language === "ar"
       ? AR_WHEN[when] ?? when
@@ -158,7 +180,9 @@ export function AuthoredLessonReading({
         ? HI_WHEN[when] ?? when
         : language === "bn"
           ? BN_WHEN[when] ?? when
-          : when.replace("-", " ");
+          : language === "ha"
+            ? HA_WHEN[when] ?? when
+            : when.replace("-", " ");
   const show = (id: string) => !only || only.includes(id);
   const attemptLabels = language === "es" ? {
     hintLabel: "Una pista, no la respuesta",
@@ -196,6 +220,12 @@ export function AuthoredLessonReading({
     compareLabel: "নিজের কাজের সঙ্গে এটি মিলিয়ে দেখুন। এখানে কিছুই নম্বর দেওয়া বা নথিভুক্ত হয় না।",
     ifRightLabel: "উত্তর মিলে গেলে",
     ifNotLabel: "না মিললে",
+  } : language === "ha" ? {
+    hintLabel: "Shawara, ba amsar ba",
+    yourAnswerLabel: "Amsarka",
+    compareLabel: "Kwatanta aikinka da wannan. Babu abin da ake yi wa alama ko rubutawa a nan.",
+    ifRightLabel: "Idan amsarka ta dace",
+    ifNotLabel: "Idan ba ta dace ba",
   } : {};
   const attemptDir = language === "ar" ? "auto" : undefined;
   return (

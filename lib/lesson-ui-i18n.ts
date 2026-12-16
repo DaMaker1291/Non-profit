@@ -63,6 +63,8 @@ export interface LessonUi {
   readonly draftNoticeHiEn: string;
   readonly draftNoticeBn: string;
   readonly draftNoticeBnEn: string;
+  readonly draftNoticeHa: string;
+  readonly draftNoticeHaEn: string;
 }
 
 const EN: LessonUi = {
@@ -126,6 +128,8 @@ const EN: LessonUi = {
   draftNoticeHiEn: "The Hindi is a draft awaiting a native Hindi teacher check.",
   draftNoticeBn: "বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।",
   draftNoticeBnEn: "The Bengali is a draft awaiting a native Bengali teacher check.",
+  draftNoticeHa: "Hausa rubutu ne na farko; wani malamin Hausa na asali bai duba shi ba tukuna.",
+  draftNoticeHaEn: "The Hausa is a draft awaiting a native Hausa teacher check.",
 };
 
 const SW: LessonUi = {
@@ -189,6 +193,8 @@ const SW: LessonUi = {
   draftNoticeHiEn: "The Hindi is a draft awaiting a native Hindi teacher check.",
   draftNoticeBn: "বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।",
   draftNoticeBnEn: "The Bengali is a draft awaiting a native Bengali teacher check.",
+  draftNoticeHa: "Hausa rubutu ne na farko; wani malamin Hausa na asali bai duba shi ba tukuna.",
+  draftNoticeHaEn: "The Hausa is a draft awaiting a native Hausa teacher check.",
 };
 
 const FR: LessonUi = {
@@ -252,6 +258,8 @@ const FR: LessonUi = {
   draftNoticeHiEn: "The Hindi is a draft awaiting a native Hindi teacher check.",
   draftNoticeBn: "বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।",
   draftNoticeBnEn: "The Bengali is a draft awaiting a native Bengali teacher check.",
+  draftNoticeHa: "Hausa rubutu ne na farko; wani malamin Hausa na asali bai duba shi ba tukuna.",
+  draftNoticeHaEn: "The Hausa is a draft awaiting a native Hausa teacher check.",
 };
 
 const PT: LessonUi = {
@@ -315,6 +323,8 @@ const PT: LessonUi = {
   draftNoticeHiEn: "The Hindi is a draft awaiting a native Hindi teacher check.",
   draftNoticeBn: "বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।",
   draftNoticeBnEn: "The Bengali is a draft awaiting a native Bengali teacher check.",
+  draftNoticeHa: "Hausa rubutu ne na farko; wani malamin Hausa na asali bai duba shi ba tukuna.",
+  draftNoticeHaEn: "The Hausa is a draft awaiting a native Hausa teacher check.",
 };
 
 const ES: LessonUi = {
@@ -378,6 +388,8 @@ const ES: LessonUi = {
   draftNoticeHiEn: "The Hindi is a draft awaiting a native Hindi teacher check.",
   draftNoticeBn: "বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।",
   draftNoticeBnEn: "The Bengali is a draft awaiting a native Bengali teacher check.",
+  draftNoticeHa: "Hausa rubutu ne na farko; wani malamin Hausa na asali bai duba shi ba tukuna.",
+  draftNoticeHaEn: "The Hausa is a draft awaiting a native Hausa teacher check.",
 };
 
 export function lessonUi(language: string | undefined): LessonUi {
@@ -389,8 +401,74 @@ export function lessonUi(language: string | undefined): LessonUi {
   if (code === "ar") return AR;
   if (code === "hi") return HI;
   if (code === "bn") return BN;
+  if (code === "ha") return HA;
   return EN;
 }
+
+const HA: LessonUi = {
+  overview: "Bayanin darasin",
+  aboutMinutes: (n) => `Kusan minti ${n}`,
+  wordsToRead: (n) => `(kalmomi ${n} da za a karanta, tare da misalan da aka warware da kuma dubawa)`,
+  sections: (n) => `Sassan ${n}`,
+  noReview: "wani malamin fannin bai duba shi ba tukuna",
+  reviewCount: (n) => `dubawa ${n} ta malamin fannin`,
+  contents: "Abin da ke ciki",
+  lessonSections: "Sassan darasin",
+  printable: "Takardar aiki da za a buga",
+  teacher: "Yanayin malanta / rukuni",
+  objectives: "A ƙarshen za ka iya",
+  before: "Kafin ka fara",
+  priorIntro:
+    "Waɗannan su ne ra'ayoyin da wannan darasi ya dogara a kai. Idan amsa ta yi maka da wuya, fara duba wannan ra'ayin — ba gazawarka ba ne a wannan darasin.",
+  representations: (n) => `Yadda ra'ayin yake kama · ${n}`,
+  wrongMove: "Matakin da ba daidai ba, da dalilin da ya sa yake kasa",
+  guided: "Mu yi waɗannan tare",
+  transfer: (n) => `Wani wuri · ƙalubale ${n}`,
+  modelAnswer: "Amsar misali da tsarin ba da maki",
+  retrieval: (n) => `Ka dawo kan waɗannan · ${n}`,
+  retrievalNote:
+    "Tunawa tana aiki ne domin ana yin ta da tazara. Ya kamata a sake amsa waɗannan daga baya, ba yanzu ba.",
+  summary: (n) => `Abubuwa uku da za a riƙe · ${n}`,
+  about: "Game da wannan darasin",
+  version: "Sigar",
+  noReviewVersion: "babu malamin fannin da ya duba wannan sigar tukuna",
+  notTested: "ba a gwada shi da ɗalibai ba tukuna",
+  learnerTesting: (n) => `rikodin gwada ɗalibai ${n}`,
+  provenance: "Asali da marubuci",
+  writtenBy: "An rubuta ta",
+  noText: "Babu wani rubutu da aka kwafa.",
+  start: "Fara a nan",
+  explanation: "Ra'ayin, mataki-mataki",
+  worked: "Misalan da aka warware",
+  accessibility: "Yadda wannan darasin yake daidaitawa",
+  scope: "Iyakokin karatu",
+  why: "Dalili",
+  answer: "Amsa",
+  step: (n) => `Mataki na ${n}:`,
+  listenIntro: "Saurari gabatarwa",
+  listenSection: "Saurari wannan sashe",
+  listenExample: "Saurari wannan misali",
+  checkMyAnswer: "Duba amsata",
+  theAnswer: "Amsar",
+  wrong: "Ba daidai ba",
+  right: "Daidai",
+  draftNoticeSw: "Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua.",
+  draftNoticeEn: "The Swahili is a draft awaiting a native Swahili teacher check.",
+  draftNoticeFr: "Le français est une version provisoire en attente de vérification par un enseignant francophone natif.",
+  draftNoticeFrEn: "The French is a draft awaiting a native French teacher check.",
+  draftNoticePt: "O português é uma versão provisória que aguarda a revisão de um professor nativo de português.",
+  draftNoticePtEn: "The Portuguese is a draft awaiting a native Portuguese teacher check.",
+  draftNoticeEs: "El español es una versión provisional que espera la revisión de un profesor nativo de español.",
+  draftNoticeEsEn: "The Spanish is a draft awaiting a native Spanish teacher check.",
+  draftNoticeAr: "العربية نسخة أولية تنتظر مراجعة معلم عربي ناطق بالعربية.",
+  draftNoticeArEn: "The Arabic is a draft awaiting a native Arabic teacher check.",
+  draftNoticeHi: "हिंदी एक मसौदा है; किसी मातृभाषी हिंदी शिक्षक ने अभी इसकी समीक्षा नहीं की है।",
+  draftNoticeHiEn: "The Hindi is a draft awaiting a native Hindi teacher check.",
+  draftNoticeBn: "বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।",
+  draftNoticeBnEn: "The Bengali is a draft awaiting a native Bengali teacher check.",
+  draftNoticeHa: "Hausa rubutu ne na farko; wani malamin Hausa na asali bai duba shi ba tukuna.",
+  draftNoticeHaEn: "The Hausa is a draft awaiting a native Hausa teacher check.",
+};
 
 const BN: LessonUi = {
   overview: "পাঠের সংক্ষিপ্ত রূপ",
@@ -453,6 +531,8 @@ const BN: LessonUi = {
   draftNoticeHiEn: "The Hindi is a draft awaiting a native Hindi teacher check.",
   draftNoticeBn: "বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।",
   draftNoticeBnEn: "The Bengali is a draft awaiting a native Bengali teacher check.",
+  draftNoticeHa: "Hausa rubutu ne na farko; wani malamin Hausa na asali bai duba shi ba tukuna.",
+  draftNoticeHaEn: "The Hausa is a draft awaiting a native Hausa teacher check.",
 };
 
 
@@ -517,6 +597,8 @@ const HI: LessonUi = {
   draftNoticeHiEn: "The Hindi is a draft awaiting a native Hindi teacher check.",
   draftNoticeBn: "বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।",
   draftNoticeBnEn: "The Bengali is a draft awaiting a native Bengali teacher check.",
+  draftNoticeHa: "Hausa rubutu ne na farko; wani malamin Hausa na asali bai duba shi ba tukuna.",
+  draftNoticeHaEn: "The Hausa is a draft awaiting a native Hausa teacher check.",
 };
 
 const AR: LessonUi = {
@@ -580,6 +662,8 @@ const AR: LessonUi = {
   draftNoticeHiEn: "The Hindi is a draft awaiting a native Hindi teacher check.",
   draftNoticeBn: "বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।",
   draftNoticeBnEn: "The Bengali is a draft awaiting a native Bengali teacher check.",
+  draftNoticeHa: "Hausa rubutu ne na farko; wani malamin Hausa na asali bai duba shi ba tukuna.",
+  draftNoticeHaEn: "The Hausa is a draft awaiting a native Hausa teacher check.",
 };
 
 export function lessonStatusLabel(status: AuthoredLesson["declaredStatus"], language: string | undefined): string {
@@ -591,23 +675,24 @@ export function lessonStatusLabel(status: AuthoredLesson["declaredStatus"], lang
   const ar = code === "ar";
   const hi = code === "hi";
   const bn = code === "bn";
+  const ha = code === "ha";
   switch (status) {
     case "metadata_only":
-      return sw ? "maelezo pekee" : fr ? "métadonnées seules" : pt ? "apenas metadados" : es ? "solo metadatos" : ar ? "بيانات وصفية فقط" : hi ? "केवल मेटाडेटा" : bn ? "শুধু তথ্য" : "metadata only";
+      return sw ? "maelezo pekee" : fr ? "métadonnées seules" : pt ? "apenas metadados" : es ? "solo metadatos" : ar ? "بيانات وصفية فقط" : hi ? "केवल मेटाडेटा" : ha ? "bayanai kawai" : bn ? "শুধু তথ্য" : "metadata only";
     case "outline":
-      return sw ? "muhtasari" : fr ? "plan" : pt ? "esboço" : es ? "esquema" : ar ? "مخطط" : hi ? "रूपरेखा" : bn ? "রূপরেখা" : "outline";
+      return sw ? "muhtasari" : fr ? "plan" : pt ? "esboço" : es ? "esquema" : ar ? "مخطط" : hi ? "रूपरेखा" : ha ? "bayani" : bn ? "রূপরেখা" : "outline";
     case "draft":
-      return sw ? "rasimu" : fr ? "brouillon" : pt ? "rascunho" : es ? "borrador" : ar ? "مسودة" : hi ? "मसौदा" : bn ? "খসড়া" : "draft";
+      return sw ? "rasimu" : fr ? "brouillon" : pt ? "rascunho" : es ? "borrador" : ar ? "مسودة" : hi ? "मसौदा" : ha ? "rubutu ne na farko" : bn ? "খসড়া" : "draft";
     case "machine_checked":
-      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : pt ? "verificada automaticamente, ainda sem revisão de um professor" : es ? "comprobada automáticamente, aún sin revisión de un profesor" : ar ? "مفحوص آليًا، ولم يراجعه معلم بعد" : hi ? "स्वतः जाँचा, शिक्षक ने अभी समीक्षा नहीं की" : bn ? "স্বয়ংক্রিয়ভাবে যাচাই করা, শিক্ষক এখনও দেখেননি" : "automatically checked, not yet reviewed by a teacher";
+      return sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : pt ? "verificada automaticamente, ainda sem revisão de um professor" : es ? "comprobada automáticamente, aún sin revisión de un profesor" : ar ? "مفحوص آليًا، ولم يراجعه معلم بعد" : hi ? "स्वतः जाँचा, शिक्षक ने अभी समीक्षा नहीं की" : ha ? "an duba shi da inji, malanta bai duba ba tukuna" : bn ? "স্বয়ংক্রিয়ভাবে যাচাই করা, শিক্ষক এখনও দেখেননি" : "automatically checked, not yet reviewed by a teacher";
     case "educator_reviewed":
-      return sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : pt ? "revisada por um professor da matéria" : es ? "revisada por un profesor de la materia" : ar ? "راجعه معلم المادة" : hi ? "विषय-शिक्षक द्वारा समीक्षित" : bn ? "বিষয়-শিক্ষক যাচাই করেছেন" : "reviewed by a subject teacher";
+      return sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : pt ? "revisada por um professor da matéria" : es ? "revisada por un profesor de la materia" : ar ? "راجعه معلم المادة" : hi ? "विषय-शिक्षक द्वारा समीक्षित" : ha ? "malamin fannin ya duba shi" : bn ? "বিষয়-শিক্ষক যাচাই করেছেন" : "reviewed by a subject teacher";
     case "learner_tested":
-      return sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : pt ? "testada com estudantes" : es ? "probada con estudiantes" : ar ? "جُرّب مع المتعلمين" : hi ? "शिक्षार्थियों के साथ परीक्षित" : bn ? "শিক্ষার্থীদের সঙ্গে পরীক্ষিত" : "tested with learners";
+      return sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : pt ? "testada com estudantes" : es ? "probada con estudiantes" : ar ? "جُرّب مع المتعلمين" : hi ? "शिक्षार्थियों के साथ परीक्षित" : ha ? "an gwada shi da ɗalibai" : bn ? "শিক্ষার্থীদের সঙ্গে পরীক্ষিত" : "tested with learners";
     case "published":
-      return sw ? "imechapishwa" : fr ? "publiée" : pt ? "publicada" : es ? "publicada" : ar ? "منشور" : hi ? "प्रकाशित" : bn ? "প্রকাশিত" : "published";
+      return sw ? "imechapishwa" : fr ? "publiée" : pt ? "publicada" : es ? "publicada" : ar ? "منشور" : hi ? "प्रकाशित" : ha ? "an buga shi" : bn ? "প্রকাশিত" : "published";
     case "needs_revision":
-      return sw ? "inahitaji marekebisho" : fr ? "à réviser" : pt ? "precisa de revisão" : es ? "necesita revisión" : ar ? "يحتاج إلى مراجعة" : hi ? "सुधार आवश्यक" : bn ? "সংশোধন দরকার" : "needs revision";
+      return sw ? "inahitaji marekebisho" : fr ? "à réviser" : pt ? "precisa de revisão" : es ? "necesita revisión" : ar ? "يحتاج إلى مراجعة" : hi ? "सुधार आवश्यक" : ha ? "yana buƙatar gyara" : bn ? "সংশোধন দরকার" : "needs revision";
   }
 }
 
@@ -666,6 +751,17 @@ export function accessibilityNeedLabel(need: AccessibilityNeed, language: string
       motor: "चालन पहुँच",
       "no-audio": "बिना ऑडियो",
       "colour-vision": "वर्ण दृष्टि",
+    }[need];
+  }
+  if (code === "ha") {
+    return {
+      "low-vision": "Rashin gani sosai",
+      "screen-reader": "Mai karanta allo",
+      dyslexia: "Dyslexia",
+      cognitive: "Saukin fahimta",
+      motor: "Saukin motsi",
+      "no-audio": "Babu sauti",
+      "colour-vision": "Hangen launuka",
     }[need];
   }
   if (code === "bn") {

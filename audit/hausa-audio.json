@@ -1,0 +1,4964 @@
+{
+  "voice": "adab-tech/murya-piper-hausa-tts (piper community model, speaker F2 / id 0)",
+  "model": "adab-tech/murya-piper-hausa-tts",
+  "license": "CC BY-NC-SA 4.0",
+  "attribution": "https://huggingface.co/adab-tech/murya-piper-hausa-tts",
+  "language": "ha",
+  "normalization": "lowercase; digits written as spoken Hausa words; maths symbols written as spoken Hausa words",
+  "frames": {
+    "ha/maths/place-value/idea-1": {
+      "hash": "d8ddf716e43670a4",
+      "bytes": 21985,
+      "audio": "/audio/ha/maths/place-value/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/place-value/idea-2": {
+      "hash": "e775e9785a413881",
+      "bytes": 22308,
+      "audio": "/audio/ha/maths/place-value/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/place-value/why": {
+      "hash": "17c47d1f8c038bc8",
+      "bytes": 32512,
+      "audio": "/audio/ha/maths/place-value/why.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/place-value/start": {
+      "hash": "91c61c88807ea009",
+      "bytes": 40698,
+      "audio": "/audio/ha/maths/place-value/start.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 26,
+      "ttsWords": 26
+    },
+    "ha/maths/place-value/idea-3": {
+      "hash": "9245e486a7463d77",
+      "bytes": 26569,
+      "audio": "/audio/ha/maths/place-value/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/place-value/see-1": {
+      "hash": "986607577b5eb2a4",
+      "bytes": 38399,
+      "audio": "/audio/ha/maths/place-value/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 18,
+      "ttsWords": 25
+    },
+    "ha/maths/place-value/see-2": {
+      "hash": "4fcc0702c204d003",
+      "bytes": 33730,
+      "audio": "/audio/ha/maths/place-value/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/place-value/see-3": {
+      "hash": "15cc24842762e4ff",
+      "bytes": 37893,
+      "audio": "/audio/ha/maths/place-value/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 17,
+      "ttsWords": 19
+    },
+    "ha/maths/place-value/example-1-1": {
+      "hash": "d1029a4762e1f572",
+      "bytes": 19469,
+      "audio": "/audio/ha/maths/place-value/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 10,
+      "ttsWords": 10
+    },
+    "ha/maths/place-value/example-1-2": {
+      "hash": "d7c3e8c0786a3a57",
+      "bytes": 19120,
+      "audio": "/audio/ha/maths/place-value/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/place-value/example-1-3": {
+      "hash": "cd15f7d83cd647be",
+      "bytes": 15349,
+      "audio": "/audio/ha/maths/place-value/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 8,
+      "ttsWords": 8
+    },
+    "ha/maths/place-value/example-2-1": {
+      "hash": "f1645eb73c49ba23",
+      "bytes": 31201,
+      "audio": "/audio/ha/maths/place-value/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/place-value/trap-belief": {
+      "hash": "4f26928c8278f39a",
+      "bytes": 15863,
+      "audio": "/audio/ha/maths/place-value/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 8,
+      "ttsWords": 8
+    },
+    "ha/maths/place-value/example-2-3": {
+      "hash": "e340e599eefb0408",
+      "bytes": 34019,
+      "audio": "/audio/ha/maths/place-value/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/place-value/example-2-2": {
+      "hash": "7f225477865705e7",
+      "bytes": 42338,
+      "audio": "/audio/ha/maths/place-value/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 25,
+      "ttsWords": 25
+    },
+    "ha/maths/place-value/trap-fix": {
+      "hash": "c5e534d1c2aa70e9",
+      "bytes": 17314,
+      "audio": "/audio/ha/maths/place-value/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/place-value/recap-1": {
+      "hash": "9a023c733683444a",
+      "bytes": 25401,
+      "audio": "/audio/ha/maths/place-value/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/place-value/trap-why": {
+      "hash": "d1571cadd6fefe30",
+      "bytes": 37592,
+      "audio": "/audio/ha/maths/place-value/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/maths/place-value/recap-2": {
+      "hash": "2fafb84e2491f987",
+      "bytes": 31251,
+      "audio": "/audio/ha/maths/place-value/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/maths/place-value/recap-3": {
+      "hash": "3beebef6dcf75ea5",
+      "bytes": 22520,
+      "audio": "/audio/ha/maths/place-value/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "place-value",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/multiplication/start": {
+      "hash": "0e74c1bc588d5f4c",
+      "bytes": 29786,
+      "audio": "/audio/ha/maths/multiplication/start.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/multiplication/why": {
+      "hash": "2284399fa145f4cd",
+      "bytes": 35131,
+      "audio": "/audio/ha/maths/multiplication/why.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/maths/multiplication/idea-1": {
+      "hash": "fae94a47a0a90e2a",
+      "bytes": 45330,
+      "audio": "/audio/ha/maths/multiplication/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 26,
+      "ttsWords": 26
+    },
+    "ha/maths/multiplication/idea-2": {
+      "hash": "a3450369657b3461",
+      "bytes": 30996,
+      "audio": "/audio/ha/maths/multiplication/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/multiplication/idea-3": {
+      "hash": "9f82a3f1b2a48598",
+      "bytes": 31326,
+      "audio": "/audio/ha/maths/multiplication/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/maths/multiplication/idea-4": {
+      "hash": "5a45a91ef529ed6a",
+      "bytes": 34595,
+      "audio": "/audio/ha/maths/multiplication/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/multiplication/example-1-1": {
+      "hash": "5cffbfa9e74a801f",
+      "bytes": 32816,
+      "audio": "/audio/ha/maths/multiplication/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 19,
+      "ttsWords": 21
+    },
+    "ha/maths/multiplication/see-2": {
+      "hash": "74ec840089c4119a",
+      "bytes": 62098,
+      "audio": "/audio/ha/maths/multiplication/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 31,
+      "ttsWords": 36
+    },
+    "ha/maths/multiplication/see-1": {
+      "hash": "c9d4635f0f3a4e4a",
+      "bytes": 71330,
+      "audio": "/audio/ha/maths/multiplication/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 39,
+      "ttsWords": 48
+    },
+    "ha/maths/multiplication/example-1-2": {
+      "hash": "b113655f9710fd5b",
+      "bytes": 18632,
+      "audio": "/audio/ha/maths/multiplication/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 10,
+      "ttsWords": 10
+    },
+    "ha/maths/multiplication/see-3": {
+      "hash": "478d2ac8ef6cb124",
+      "bytes": 86054,
+      "audio": "/audio/ha/maths/multiplication/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 43,
+      "ttsWords": 54
+    },
+    "ha/maths/multiplication/example-2-1": {
+      "hash": "5f96ea99b2c15337",
+      "bytes": 26689,
+      "audio": "/audio/ha/maths/multiplication/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 11,
+      "ttsWords": 15
+    },
+    "ha/maths/multiplication/example-1-3": {
+      "hash": "505e26a324ff94d2",
+      "bytes": 44917,
+      "audio": "/audio/ha/maths/multiplication/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 25,
+      "ttsWords": 29
+    },
+    "ha/maths/multiplication/example-2-2": {
+      "hash": "6d1fa7a117fc947f",
+      "bytes": 25039,
+      "audio": "/audio/ha/maths/multiplication/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 12,
+      "ttsWords": 17
+    },
+    "ha/maths/multiplication/trap-belief": {
+      "hash": "63a99c05de137d5a",
+      "bytes": 20170,
+      "audio": "/audio/ha/maths/multiplication/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/multiplication/example-2-3": {
+      "hash": "0d1486a7d3c07ea6",
+      "bytes": 29079,
+      "audio": "/audio/ha/maths/multiplication/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 9,
+      "ttsWords": 19
+    },
+    "ha/maths/multiplication/trap-why": {
+      "hash": "c3e4d6866936c521",
+      "bytes": 28413,
+      "audio": "/audio/ha/maths/multiplication/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/multiplication/recap-1": {
+      "hash": "318271c54a20b4ff",
+      "bytes": 23281,
+      "audio": "/audio/ha/maths/multiplication/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/multiplication/trap-fix": {
+      "hash": "91e9fe9cd51c6f22",
+      "bytes": 36694,
+      "audio": "/audio/ha/maths/multiplication/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 9,
+      "ttsWords": 25
+    },
+    "ha/maths/multiplication/recap-2": {
+      "hash": "841c868c6e3c8eab",
+      "bytes": 22579,
+      "audio": "/audio/ha/maths/multiplication/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/multiplication/recap-3": {
+      "hash": "04f8538cc0b8e62f",
+      "bytes": 27911,
+      "audio": "/audio/ha/maths/multiplication/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/multiplication/recap-4": {
+      "hash": "64c5e0872ef45ed6",
+      "bytes": 24748,
+      "audio": "/audio/ha/maths/multiplication/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/negatives/why": {
+      "hash": "62f6481b5f5fdd55",
+      "bytes": 30835,
+      "audio": "/audio/ha/maths/negatives/why.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/negatives/start": {
+      "hash": "4edd6a732f4774f1",
+      "bytes": 46438,
+      "audio": "/audio/ha/maths/negatives/start.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 28,
+      "ttsWords": 28
+    },
+    "ha/maths/negatives/idea-1": {
+      "hash": "3c1f67a4a47a0bdd",
+      "bytes": 28707,
+      "audio": "/audio/ha/maths/negatives/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/negatives/idea-2": {
+      "hash": "9b64fec4ed8b851e",
+      "bytes": 20266,
+      "audio": "/audio/ha/maths/negatives/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/negatives/idea-3": {
+      "hash": "80c720b760806190",
+      "bytes": 25951,
+      "audio": "/audio/ha/maths/negatives/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/negatives/idea-4": {
+      "hash": "23b6d986bd8ae49f",
+      "bytes": 35549,
+      "audio": "/audio/ha/maths/negatives/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 25,
+      "ttsWords": 25
+    },
+    "ha/maths/negatives/see-1": {
+      "hash": "025412a50793e0e5",
+      "bytes": 30061,
+      "audio": "/audio/ha/maths/negatives/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 13,
+      "ttsWords": 14
+    },
+    "ha/maths/negatives/see-2": {
+      "hash": "77f908301fb7ddb4",
+      "bytes": 50110,
+      "audio": "/audio/ha/maths/negatives/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 29,
+      "ttsWords": 32
+    },
+    "ha/maths/negatives/see-3": {
+      "hash": "f5b01a526fc42e60",
+      "bytes": 36020,
+      "audio": "/audio/ha/maths/negatives/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 17,
+      "ttsWords": 18
+    },
+    "ha/maths/negatives/example-1-1": {
+      "hash": "dc91a10d92a6004a",
+      "bytes": 15692,
+      "audio": "/audio/ha/maths/negatives/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 9,
+      "ttsWords": 9
+    },
+    "ha/maths/negatives/example-1-2": {
+      "hash": "4840599ea3a4bfbf",
+      "bytes": 27725,
+      "audio": "/audio/ha/maths/negatives/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/negatives/example-2-1": {
+      "hash": "c104ddacdb9d6885",
+      "bytes": 27892,
+      "audio": "/audio/ha/maths/negatives/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/negatives/example-2-2": {
+      "hash": "9f6830a5b56452c4",
+      "bytes": 34435,
+      "audio": "/audio/ha/maths/negatives/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/maths/negatives/example-2-3": {
+      "hash": "414570c41c625c5b",
+      "bytes": 20588,
+      "audio": "/audio/ha/maths/negatives/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 12,
+      "ttsWords": 13
+    },
+    "ha/maths/negatives/example-1-3": {
+      "hash": "6b2036b061d8cbb1",
+      "bytes": 46156,
+      "audio": "/audio/ha/maths/negatives/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 25,
+      "ttsWords": 26
+    },
+    "ha/maths/negatives/trap-belief": {
+      "hash": "7efe7fb618945948",
+      "bytes": 18709,
+      "audio": "/audio/ha/maths/negatives/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/negatives/trap-fix": {
+      "hash": "8e94f1038b86dede",
+      "bytes": 27046,
+      "audio": "/audio/ha/maths/negatives/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 19,
+      "ttsWords": 20
+    },
+    "ha/maths/negatives/recap-1": {
+      "hash": "c2fbaa43d58858ee",
+      "bytes": 24966,
+      "audio": "/audio/ha/maths/negatives/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/negatives/trap-why": {
+      "hash": "61d18444d4e59abe",
+      "bytes": 34494,
+      "audio": "/audio/ha/maths/negatives/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/maths/negatives/recap-2": {
+      "hash": "70a26c37e78d7969",
+      "bytes": 30845,
+      "audio": "/audio/ha/maths/negatives/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/negatives/recap-4": {
+      "hash": "0cd51b06fad5eb9c",
+      "bytes": 31254,
+      "audio": "/audio/ha/maths/negatives/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/negatives/recap-3": {
+      "hash": "aec00620e072f55c",
+      "bytes": 33971,
+      "audio": "/audio/ha/maths/negatives/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "negatives",
+      "words": 18,
+      "ttsWords": 19
+    },
+    "ha/maths/fractions/start": {
+      "hash": "9353042a32b52c61",
+      "bytes": 39448,
+      "audio": "/audio/ha/maths/fractions/start.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 29,
+      "ttsWords": 29
+    },
+    "ha/maths/fractions/why": {
+      "hash": "19c66b39574773a5",
+      "bytes": 29023,
+      "audio": "/audio/ha/maths/fractions/why.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/fractions/idea-2": {
+      "hash": "574f242ec5139c24",
+      "bytes": 35282,
+      "audio": "/audio/ha/maths/fractions/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 24,
+      "ttsWords": 24
+    },
+    "ha/maths/fractions/idea-3": {
+      "hash": "442795c571b0b4dc",
+      "bytes": 30475,
+      "audio": "/audio/ha/maths/fractions/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/fractions/idea-1": {
+      "hash": "bf0808f1c7311cd5",
+      "bytes": 41833,
+      "audio": "/audio/ha/maths/fractions/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 26,
+      "ttsWords": 26
+    },
+    "ha/maths/fractions/idea-4": {
+      "hash": "6eb3f12c75125635",
+      "bytes": 36123,
+      "audio": "/audio/ha/maths/fractions/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 24,
+      "ttsWords": 24
+    },
+    "ha/maths/fractions/see-3": {
+      "hash": "c16da108ee0761ad",
+      "bytes": 16314,
+      "audio": "/audio/ha/maths/fractions/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 9,
+      "ttsWords": 9
+    },
+    "ha/maths/fractions/see-2": {
+      "hash": "b751f211ea87cc02",
+      "bytes": 39937,
+      "audio": "/audio/ha/maths/fractions/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 16,
+      "ttsWords": 21
+    },
+    "ha/maths/fractions/example-1-1": {
+      "hash": "093f7d182f012f25",
+      "bytes": 29078,
+      "audio": "/audio/ha/maths/fractions/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/fractions/see-1": {
+      "hash": "02c13f967406b4d9",
+      "bytes": 60427,
+      "audio": "/audio/ha/maths/fractions/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 29,
+      "ttsWords": 38
+    },
+    "ha/maths/fractions/example-1-2": {
+      "hash": "bdfba6b815c52665",
+      "bytes": 32539,
+      "audio": "/audio/ha/maths/fractions/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/maths/fractions/example-1-3": {
+      "hash": "0c10f6984d0969bc",
+      "bytes": 24218,
+      "audio": "/audio/ha/maths/fractions/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/fractions/example-2-1": {
+      "hash": "4cae97b061e0cb5d",
+      "bytes": 30930,
+      "audio": "/audio/ha/maths/fractions/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/fractions/example-2-2": {
+      "hash": "a9778d69ba59c165",
+      "bytes": 21582,
+      "audio": "/audio/ha/maths/fractions/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/fractions/trap-belief": {
+      "hash": "3212c85578b56cbb",
+      "bytes": 19671,
+      "audio": "/audio/ha/maths/fractions/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/fractions/example-2-3": {
+      "hash": "0ac896089ac1d310",
+      "bytes": 47366,
+      "audio": "/audio/ha/maths/fractions/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 32,
+      "ttsWords": 32
+    },
+    "ha/maths/fractions/trap-fix": {
+      "hash": "6032ee82c700bf88",
+      "bytes": 20711,
+      "audio": "/audio/ha/maths/fractions/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 11,
+      "ttsWords": 16
+    },
+    "ha/maths/fractions/trap-why": {
+      "hash": "634b76e792cd1672",
+      "bytes": 31959,
+      "audio": "/audio/ha/maths/fractions/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/fractions/recap-1": {
+      "hash": "02c580d2180ed073",
+      "bytes": 22356,
+      "audio": "/audio/ha/maths/fractions/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/fractions/recap-3": {
+      "hash": "1d7da8603448da9c",
+      "bytes": 20069,
+      "audio": "/audio/ha/maths/fractions/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/fractions/recap-2": {
+      "hash": "c64723c12956b1c3",
+      "bytes": 29734,
+      "audio": "/audio/ha/maths/fractions/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/fractions/recap-4": {
+      "hash": "63eb0e16ac064666",
+      "bytes": 32996,
+      "audio": "/audio/ha/maths/fractions/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "fractions",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/fraction-ops/start": {
+      "hash": "2da02c0d6c89f1a7",
+      "bytes": 31204,
+      "audio": "/audio/ha/maths/fraction-ops/start.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 20,
+      "ttsWords": 21
+    },
+    "ha/maths/fraction-ops/why": {
+      "hash": "f2ded7287abce975",
+      "bytes": 27650,
+      "audio": "/audio/ha/maths/fraction-ops/why.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/fraction-ops/idea-1": {
+      "hash": "545ce416ec7b9a44",
+      "bytes": 34458,
+      "audio": "/audio/ha/maths/fraction-ops/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/fraction-ops/idea-2": {
+      "hash": "45a8a4d01ed02da5",
+      "bytes": 24085,
+      "audio": "/audio/ha/maths/fraction-ops/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/fraction-ops/idea-4": {
+      "hash": "3324d996ba5680be",
+      "bytes": 30574,
+      "audio": "/audio/ha/maths/fraction-ops/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/fraction-ops/idea-3": {
+      "hash": "96ab499dcce236db",
+      "bytes": 46525,
+      "audio": "/audio/ha/maths/fraction-ops/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 32,
+      "ttsWords": 32
+    },
+    "ha/maths/fraction-ops/example-1-1": {
+      "hash": "99d3fc8850898772",
+      "bytes": 20942,
+      "audio": "/audio/ha/maths/fraction-ops/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/fraction-ops/see-2": {
+      "hash": "09454a60780618ae",
+      "bytes": 59532,
+      "audio": "/audio/ha/maths/fraction-ops/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 23,
+      "ttsWords": 35
+    },
+    "ha/maths/fraction-ops/see-3": {
+      "hash": "e33f04de1f4a92fd",
+      "bytes": 35727,
+      "audio": "/audio/ha/maths/fraction-ops/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 17,
+      "ttsWords": 22
+    },
+    "ha/maths/fraction-ops/see-1": {
+      "hash": "08943eaa56ca1e22",
+      "bytes": 67769,
+      "audio": "/audio/ha/maths/fraction-ops/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 23,
+      "ttsWords": 41
+    },
+    "ha/maths/fraction-ops/example-2-1": {
+      "hash": "19ea064d9c6ad354",
+      "bytes": 30172,
+      "audio": "/audio/ha/maths/fraction-ops/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/fraction-ops/example-1-3": {
+      "hash": "f11772963ad2dcb3",
+      "bytes": 36422,
+      "audio": "/audio/ha/maths/fraction-ops/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 11,
+      "ttsWords": 24
+    },
+    "ha/maths/fraction-ops/example-1-2": {
+      "hash": "71871a15700c2a28",
+      "bytes": 42541,
+      "audio": "/audio/ha/maths/fraction-ops/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 18,
+      "ttsWords": 25
+    },
+    "ha/maths/fraction-ops/example-2-2": {
+      "hash": "3492fd17303d444b",
+      "bytes": 42608,
+      "audio": "/audio/ha/maths/fraction-ops/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 19,
+      "ttsWords": 24
+    },
+    "ha/maths/fraction-ops/example-2-3": {
+      "hash": "b9a7aaed347c70cb",
+      "bytes": 21939,
+      "audio": "/audio/ha/maths/fraction-ops/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/fraction-ops/trap-belief": {
+      "hash": "dec3ffcea54d759b",
+      "bytes": 27393,
+      "audio": "/audio/ha/maths/fraction-ops/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/fraction-ops/trap-why": {
+      "hash": "81b537bba616a6f9",
+      "bytes": 47274,
+      "audio": "/audio/ha/maths/fraction-ops/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 26,
+      "ttsWords": 26
+    },
+    "ha/maths/fraction-ops/trap-fix": {
+      "hash": "f0482f7c4d99c344",
+      "bytes": 46826,
+      "audio": "/audio/ha/maths/fraction-ops/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 13,
+      "ttsWords": 31
+    },
+    "ha/maths/fraction-ops/recap-1": {
+      "hash": "cb30cfa36c652554",
+      "bytes": 24688,
+      "audio": "/audio/ha/maths/fraction-ops/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/fraction-ops/recap-2": {
+      "hash": "77d141bd3a52d7a8",
+      "bytes": 32935,
+      "audio": "/audio/ha/maths/fraction-ops/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/fraction-ops/recap-3": {
+      "hash": "a941c973ef0186da",
+      "bytes": 33482,
+      "audio": "/audio/ha/maths/fraction-ops/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/fraction-ops/recap-4": {
+      "hash": "e02be116184a3b9e",
+      "bytes": 33064,
+      "audio": "/audio/ha/maths/fraction-ops/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/maths/factors-primes/start": {
+      "hash": "da72f6ab1e6e2c50",
+      "bytes": 33829,
+      "audio": "/audio/ha/maths/factors-primes/start.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 19,
+      "ttsWords": 23
+    },
+    "ha/maths/factors-primes/why": {
+      "hash": "803da93565437a07",
+      "bytes": 32874,
+      "audio": "/audio/ha/maths/factors-primes/why.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 17,
+      "ttsWords": 20
+    },
+    "ha/maths/factors-primes/idea-1": {
+      "hash": "ba38253532fb3bba",
+      "bytes": 19123,
+      "audio": "/audio/ha/maths/factors-primes/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/factors-primes/idea-2": {
+      "hash": "6b76bc54be305e22",
+      "bytes": 27278,
+      "audio": "/audio/ha/maths/factors-primes/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/factors-primes/idea-3": {
+      "hash": "c1a8c8206debf0ad",
+      "bytes": 31580,
+      "audio": "/audio/ha/maths/factors-primes/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/factors-primes/idea-4": {
+      "hash": "ab1e37b81061bf90",
+      "bytes": 40109,
+      "audio": "/audio/ha/maths/factors-primes/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/maths/factors-primes/see-2": {
+      "hash": "0c308728f4b5f618",
+      "bytes": 54495,
+      "audio": "/audio/ha/maths/factors-primes/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 27,
+      "ttsWords": 32
+    },
+    "ha/maths/factors-primes/example-1-1": {
+      "hash": "08c251c328aa0f8e",
+      "bytes": 34628,
+      "audio": "/audio/ha/maths/factors-primes/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 16,
+      "ttsWords": 18
+    },
+    "ha/maths/factors-primes/see-1": {
+      "hash": "620cf0daa1230b4d",
+      "bytes": 88103,
+      "audio": "/audio/ha/maths/factors-primes/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 40,
+      "ttsWords": 61
+    },
+    "ha/maths/factors-primes/example-1-2": {
+      "hash": "c1cb44708ea81ef6",
+      "bytes": 24836,
+      "audio": "/audio/ha/maths/factors-primes/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/factors-primes/see-3": {
+      "hash": "21b3daa21b77294c",
+      "bytes": 103272,
+      "audio": "/audio/ha/maths/factors-primes/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 50,
+      "ttsWords": 59
+    },
+    "ha/maths/factors-primes/example-1-3": {
+      "hash": "464a4883ac75121d",
+      "bytes": 40965,
+      "audio": "/audio/ha/maths/factors-primes/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 21,
+      "ttsWords": 24
+    },
+    "ha/maths/factors-primes/example-2-1": {
+      "hash": "6b784e421b04b0ce",
+      "bytes": 34058,
+      "audio": "/audio/ha/maths/factors-primes/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 16,
+      "ttsWords": 19
+    },
+    "ha/maths/factors-primes/trap-belief": {
+      "hash": "cdb44a1374a2c924",
+      "bytes": 16742,
+      "audio": "/audio/ha/maths/factors-primes/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/factors-primes/example-2-2": {
+      "hash": "f46af86adef42f41",
+      "bytes": 40839,
+      "audio": "/audio/ha/maths/factors-primes/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 22,
+      "ttsWords": 25
+    },
+    "ha/maths/factors-primes/trap-why": {
+      "hash": "122805ff3409d0a7",
+      "bytes": 21772,
+      "audio": "/audio/ha/maths/factors-primes/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/factors-primes/example-2-3": {
+      "hash": "518db8277e0e6031",
+      "bytes": 48720,
+      "audio": "/audio/ha/maths/factors-primes/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 26,
+      "ttsWords": 30
+    },
+    "ha/maths/factors-primes/recap-1": {
+      "hash": "b96c79971b99ee19",
+      "bytes": 28572,
+      "audio": "/audio/ha/maths/factors-primes/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/factors-primes/trap-fix": {
+      "hash": "daeed5b73820f645",
+      "bytes": 34111,
+      "audio": "/audio/ha/maths/factors-primes/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 14,
+      "ttsWords": 16
+    },
+    "ha/maths/factors-primes/recap-2": {
+      "hash": "a78bbea17c18a5a9",
+      "bytes": 26675,
+      "audio": "/audio/ha/maths/factors-primes/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/maths/factors-primes/recap-3": {
+      "hash": "8ec9b772828fd6a2",
+      "bytes": 46568,
+      "audio": "/audio/ha/maths/factors-primes/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/maths/decimals/why": {
+      "hash": "9c7a89d4dbddfc81",
+      "bytes": 30773,
+      "audio": "/audio/ha/maths/decimals/why.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/maths/factors-primes/recap-4": {
+      "hash": "dab10344b6589009",
+      "bytes": 43951,
+      "audio": "/audio/ha/maths/factors-primes/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/maths/decimals/start": {
+      "hash": "07a9ab0d3ec233a0",
+      "bytes": 66262,
+      "audio": "/audio/ha/maths/decimals/start.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 26,
+      "ttsWords": 34
+    },
+    "ha/maths/decimals/idea-2": {
+      "hash": "66d0320d07dec7cf",
+      "bytes": 32419,
+      "audio": "/audio/ha/maths/decimals/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/decimals/idea-1": {
+      "hash": "72a7c2b9af292069",
+      "bytes": 38079,
+      "audio": "/audio/ha/maths/decimals/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/decimals/idea-4": {
+      "hash": "02d19cdc9aabfa84",
+      "bytes": 15800,
+      "audio": "/audio/ha/maths/decimals/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 9,
+      "ttsWords": 9
+    },
+    "ha/maths/decimals/idea-3": {
+      "hash": "a6e27d4229cf8725",
+      "bytes": 40911,
+      "audio": "/audio/ha/maths/decimals/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/maths/decimals/idea-5": {
+      "hash": "e55d210f68491dbf",
+      "bytes": 39357,
+      "audio": "/audio/ha/maths/decimals/idea-5.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 17,
+      "ttsWords": 25
+    },
+    "ha/maths/decimals/see-2": {
+      "hash": "ee59161f82a4789f",
+      "bytes": 44061,
+      "audio": "/audio/ha/maths/decimals/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 20,
+      "ttsWords": 26
+    },
+    "ha/maths/decimals/see-1": {
+      "hash": "bc011db11d116627",
+      "bytes": 63885,
+      "audio": "/audio/ha/maths/decimals/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 20,
+      "ttsWords": 39
+    },
+    "ha/maths/decimals/see-3": {
+      "hash": "6ed31a6861d68b85",
+      "bytes": 60897,
+      "audio": "/audio/ha/maths/decimals/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 29,
+      "ttsWords": 37
+    },
+    "ha/maths/decimals/example-1-1": {
+      "hash": "f66861336354eca2",
+      "bytes": 24685,
+      "audio": "/audio/ha/maths/decimals/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/decimals/example-1-3": {
+      "hash": "2c0862ba27b43957",
+      "bytes": 24451,
+      "audio": "/audio/ha/maths/decimals/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 13,
+      "ttsWords": 15
+    },
+    "ha/maths/decimals/example-1-2": {
+      "hash": "7364a54145a9451d",
+      "bytes": 36430,
+      "audio": "/audio/ha/maths/decimals/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/decimals/example-2-1": {
+      "hash": "f7a8b6bd5fd11c5a",
+      "bytes": 23417,
+      "audio": "/audio/ha/maths/decimals/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/decimals/example-2-3": {
+      "hash": "75f642f013a66388",
+      "bytes": 26578,
+      "audio": "/audio/ha/maths/decimals/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 14,
+      "ttsWords": 17
+    },
+    "ha/maths/decimals/example-2-2": {
+      "hash": "178eb94f5f713ddb",
+      "bytes": 58734,
+      "audio": "/audio/ha/maths/decimals/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 32,
+      "ttsWords": 36
+    },
+    "ha/maths/decimals/trap-belief": {
+      "hash": "bde3fb5e30d36d81",
+      "bytes": 26377,
+      "audio": "/audio/ha/maths/decimals/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 11,
+      "ttsWords": 18
+    },
+    "ha/maths/decimals/trap-why": {
+      "hash": "71994af986a83e34",
+      "bytes": 30228,
+      "audio": "/audio/ha/maths/decimals/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/maths/decimals/trap-fix": {
+      "hash": "bfa7695bbfa20c7a",
+      "bytes": 29713,
+      "audio": "/audio/ha/maths/decimals/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 15,
+      "ttsWords": 20
+    },
+    "ha/maths/decimals/recap-1": {
+      "hash": "a7133e22f36df603",
+      "bytes": 32622,
+      "audio": "/audio/ha/maths/decimals/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/decimals/recap-2": {
+      "hash": "e8ad25916db42599",
+      "bytes": 31499,
+      "audio": "/audio/ha/maths/decimals/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/decimals/recap-3": {
+      "hash": "0bcaca1190f7a6f8",
+      "bytes": 29428,
+      "audio": "/audio/ha/maths/decimals/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/decimals/recap-4": {
+      "hash": "625d64c0faa243cb",
+      "bytes": 23956,
+      "audio": "/audio/ha/maths/decimals/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "decimals",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/percentages/why": {
+      "hash": "ba1db462e71e5394",
+      "bytes": 28138,
+      "audio": "/audio/ha/maths/percentages/why.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/percentages/start": {
+      "hash": "11d189436b80bd69",
+      "bytes": 44905,
+      "audio": "/audio/ha/maths/percentages/start.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 25,
+      "ttsWords": 28
+    },
+    "ha/maths/percentages/idea-1": {
+      "hash": "3184f0a00fe189f5",
+      "bytes": 34660,
+      "audio": "/audio/ha/maths/percentages/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/maths/percentages/idea-3": {
+      "hash": "6dd1d82a83b77b5a",
+      "bytes": 30426,
+      "audio": "/audio/ha/maths/percentages/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 14,
+      "ttsWords": 18
+    },
+    "ha/maths/percentages/idea-2": {
+      "hash": "9dd0561505499aaf",
+      "bytes": 52416,
+      "audio": "/audio/ha/maths/percentages/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 30,
+      "ttsWords": 33
+    },
+    "ha/maths/percentages/see-2": {
+      "hash": "95499e2b43e6f173",
+      "bytes": 59193,
+      "audio": "/audio/ha/maths/percentages/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 31,
+      "ttsWords": 36
+    },
+    "ha/maths/percentages/see-1": {
+      "hash": "e39b6e450e61af5c",
+      "bytes": 61246,
+      "audio": "/audio/ha/maths/percentages/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 34,
+      "ttsWords": 39
+    },
+    "ha/maths/percentages/example-1-1": {
+      "hash": "ff434f836089a277",
+      "bytes": 37854,
+      "audio": "/audio/ha/maths/percentages/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 18,
+      "ttsWords": 23
+    },
+    "ha/maths/percentages/example-1-2": {
+      "hash": "29e361dc54f0573d",
+      "bytes": 25964,
+      "audio": "/audio/ha/maths/percentages/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 11,
+      "ttsWords": 15
+    },
+    "ha/maths/percentages/see-3": {
+      "hash": "ed274d739e764388",
+      "bytes": 65413,
+      "audio": "/audio/ha/maths/percentages/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 34,
+      "ttsWords": 47
+    },
+    "ha/maths/percentages/example-1-3": {
+      "hash": "2a1a97f0d4553719",
+      "bytes": 20697,
+      "audio": "/audio/ha/maths/percentages/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/percentages/example-2-1": {
+      "hash": "51b7f12c67f72edb",
+      "bytes": 29463,
+      "audio": "/audio/ha/maths/percentages/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 16,
+      "ttsWords": 18
+    },
+    "ha/maths/percentages/example-2-2": {
+      "hash": "b2d998a3093ab1c8",
+      "bytes": 28182,
+      "audio": "/audio/ha/maths/percentages/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 12,
+      "ttsWords": 17
+    },
+    "ha/maths/percentages/example-2-3": {
+      "hash": "4e12e932372d7f1e",
+      "bytes": 31492,
+      "audio": "/audio/ha/maths/percentages/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 12,
+      "ttsWords": 17
+    },
+    "ha/maths/percentages/trap-belief": {
+      "hash": "64b04dac0d0555f4",
+      "bytes": 45480,
+      "audio": "/audio/ha/maths/percentages/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 22,
+      "ttsWords": 29
+    },
+    "ha/maths/percentages/trap-why": {
+      "hash": "92f20e2475cf0600",
+      "bytes": 27014,
+      "audio": "/audio/ha/maths/percentages/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/percentages/recap-1": {
+      "hash": "387b7c98fb978362",
+      "bytes": 25075,
+      "audio": "/audio/ha/maths/percentages/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/percentages/trap-fix": {
+      "hash": "d18eb1e4d5b45859",
+      "bytes": 36964,
+      "audio": "/audio/ha/maths/percentages/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 13,
+      "ttsWords": 20
+    },
+    "ha/maths/percentages/recap-3": {
+      "hash": "3770e848c9f31c73",
+      "bytes": 19307,
+      "audio": "/audio/ha/maths/percentages/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 10,
+      "ttsWords": 12
+    },
+    "ha/maths/percentages/recap-2": {
+      "hash": "6d086112a82e9c76",
+      "bytes": 31975,
+      "audio": "/audio/ha/maths/percentages/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/percentages/recap-4": {
+      "hash": "71425324a711e08e",
+      "bytes": 30437,
+      "audio": "/audio/ha/maths/percentages/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "percentages",
+      "words": 14,
+      "ttsWords": 15
+    },
+    "ha/maths/order-ops/why": {
+      "hash": "05b8fff5d53722f8",
+      "bytes": 24829,
+      "audio": "/audio/ha/maths/order-ops/why.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/order-ops/start": {
+      "hash": "2cbbbb0e3ac80740",
+      "bytes": 42415,
+      "audio": "/audio/ha/maths/order-ops/start.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 24,
+      "ttsWords": 24
+    },
+    "ha/maths/order-ops/idea-1": {
+      "hash": "446292349bb90228",
+      "bytes": 30320,
+      "audio": "/audio/ha/maths/order-ops/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/order-ops/idea-2": {
+      "hash": "4e1cb926d6f704c9",
+      "bytes": 13020,
+      "audio": "/audio/ha/maths/order-ops/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 5,
+      "ttsWords": 5
+    },
+    "ha/maths/order-ops/idea-3": {
+      "hash": "b691034ca26d3f7c",
+      "bytes": 18053,
+      "audio": "/audio/ha/maths/order-ops/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/order-ops/see-2": {
+      "hash": "0330cbb6c87ea36b",
+      "bytes": 39232,
+      "audio": "/audio/ha/maths/order-ops/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 20,
+      "ttsWords": 21
+    },
+    "ha/maths/order-ops/see-1": {
+      "hash": "3efef0762efda00c",
+      "bytes": 40559,
+      "audio": "/audio/ha/maths/order-ops/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 23,
+      "ttsWords": 26
+    },
+    "ha/maths/order-ops/see-3": {
+      "hash": "b05f4cc4deec01a4",
+      "bytes": 36571,
+      "audio": "/audio/ha/maths/order-ops/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 18,
+      "ttsWords": 21
+    },
+    "ha/maths/order-ops/example-1-1": {
+      "hash": "4e3a5dc801a7c88c",
+      "bytes": 30384,
+      "audio": "/audio/ha/maths/order-ops/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 14,
+      "ttsWords": 17
+    },
+    "ha/maths/order-ops/example-2-1": {
+      "hash": "ca1e0da176a8ee5c",
+      "bytes": 25183,
+      "audio": "/audio/ha/maths/order-ops/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 15,
+      "ttsWords": 16
+    },
+    "ha/maths/order-ops/example-1-2": {
+      "hash": "9f9c1ae81323cc00",
+      "bytes": 34511,
+      "audio": "/audio/ha/maths/order-ops/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 18,
+      "ttsWords": 23
+    },
+    "ha/maths/order-ops/example-1-3": {
+      "hash": "821cbf3083d6734e",
+      "bytes": 35523,
+      "audio": "/audio/ha/maths/order-ops/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 20,
+      "ttsWords": 21
+    },
+    "ha/maths/order-ops/example-2-2": {
+      "hash": "97b0c71cc8464916",
+      "bytes": 30070,
+      "audio": "/audio/ha/maths/order-ops/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 15,
+      "ttsWords": 18
+    },
+    "ha/maths/order-ops/trap-why": {
+      "hash": "4c98bcd2942db2ba",
+      "bytes": 29554,
+      "audio": "/audio/ha/maths/order-ops/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/maths/order-ops/trap-belief": {
+      "hash": "0871a7028d556fa4",
+      "bytes": 31363,
+      "audio": "/audio/ha/maths/order-ops/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 18,
+      "ttsWords": 19
+    },
+    "ha/maths/order-ops/trap-fix": {
+      "hash": "81057a035f84c7fc",
+      "bytes": 31179,
+      "audio": "/audio/ha/maths/order-ops/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 18,
+      "ttsWords": 21
+    },
+    "ha/maths/order-ops/example-2-3": {
+      "hash": "a5be9d89a6f85e93",
+      "bytes": 52808,
+      "audio": "/audio/ha/maths/order-ops/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 22,
+      "ttsWords": 30
+    },
+    "ha/maths/order-ops/recap-2": {
+      "hash": "e27f9f2655b0724b",
+      "bytes": 22159,
+      "audio": "/audio/ha/maths/order-ops/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/order-ops/recap-1": {
+      "hash": "fd658c7235a09fab",
+      "bytes": 27916,
+      "audio": "/audio/ha/maths/order-ops/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/order-ops/recap-3": {
+      "hash": "37e7032c6c37dfb0",
+      "bytes": 19919,
+      "audio": "/audio/ha/maths/order-ops/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/order-ops/recap-4": {
+      "hash": "44aa5c6d8b520fb9",
+      "bytes": 34521,
+      "audio": "/audio/ha/maths/order-ops/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "words": 25,
+      "ttsWords": 25
+    },
+    "ha/maths/indices-intro/why": {
+      "hash": "0704050c8cf3236e",
+      "bytes": 23179,
+      "audio": "/audio/ha/maths/indices-intro/why.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/indices-intro/start": {
+      "hash": "c3cfa29fbae5fb4e",
+      "bytes": 28665,
+      "audio": "/audio/ha/maths/indices-intro/start.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 14,
+      "ttsWords": 16
+    },
+    "ha/maths/indices-intro/idea-1": {
+      "hash": "81acbbe861bde480",
+      "bytes": 47455,
+      "audio": "/audio/ha/maths/indices-intro/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 30,
+      "ttsWords": 31
+    },
+    "ha/maths/indices-intro/idea-2": {
+      "hash": "c57180e4fa75e7bc",
+      "bytes": 39986,
+      "audio": "/audio/ha/maths/indices-intro/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 26,
+      "ttsWords": 29
+    },
+    "ha/maths/indices-intro/idea-3": {
+      "hash": "2c46e170c81ad542",
+      "bytes": 36076,
+      "audio": "/audio/ha/maths/indices-intro/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 25,
+      "ttsWords": 26
+    },
+    "ha/maths/indices-intro/idea-4": {
+      "hash": "e027f3588c25c69c",
+      "bytes": 32771,
+      "audio": "/audio/ha/maths/indices-intro/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/indices-intro/example-1-1": {
+      "hash": "f0820f51f9582b13",
+      "bytes": 37215,
+      "audio": "/audio/ha/maths/indices-intro/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 18,
+      "ttsWords": 21
+    },
+    "ha/maths/indices-intro/see-1": {
+      "hash": "36f9706637b05fb1",
+      "bytes": 95682,
+      "audio": "/audio/ha/maths/indices-intro/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 57,
+      "ttsWords": 71
+    },
+    "ha/maths/indices-intro/see-2": {
+      "hash": "3f1ad2bfc20ee739",
+      "bytes": 84996,
+      "audio": "/audio/ha/maths/indices-intro/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 56,
+      "ttsWords": 65
+    },
+    "ha/maths/indices-intro/example-1-2": {
+      "hash": "2e838dea2f093023",
+      "bytes": 35616,
+      "audio": "/audio/ha/maths/indices-intro/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 20,
+      "ttsWords": 22
+    },
+    "ha/maths/indices-intro/see-3": {
+      "hash": "64ed0cdb7a0d427c",
+      "bytes": 108428,
+      "audio": "/audio/ha/maths/indices-intro/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 53,
+      "ttsWords": 69
+    },
+    "ha/maths/indices-intro/example-2-1": {
+      "hash": "9c91456ee63d2801",
+      "bytes": 22644,
+      "audio": "/audio/ha/maths/indices-intro/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/indices-intro/example-1-3": {
+      "hash": "8d3acef35816969f",
+      "bytes": 40400,
+      "audio": "/audio/ha/maths/indices-intro/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 17,
+      "ttsWords": 20
+    },
+    "ha/maths/indices-intro/example-2-2": {
+      "hash": "4639f11a3ad1307d",
+      "bytes": 31097,
+      "audio": "/audio/ha/maths/indices-intro/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 24,
+      "ttsWords": 26
+    },
+    "ha/maths/indices-intro/trap-belief": {
+      "hash": "b54ce32a0e6e8d70",
+      "bytes": 28455,
+      "audio": "/audio/ha/maths/indices-intro/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 16,
+      "ttsWords": 17
+    },
+    "ha/maths/indices-intro/trap-why": {
+      "hash": "8427a7624d1675aa",
+      "bytes": 24186,
+      "audio": "/audio/ha/maths/indices-intro/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/indices-intro/trap-fix": {
+      "hash": "0c3f83f983ea0391",
+      "bytes": 31034,
+      "audio": "/audio/ha/maths/indices-intro/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 17,
+      "ttsWords": 21
+    },
+    "ha/maths/indices-intro/example-2-3": {
+      "hash": "935cd7997c32bc2c",
+      "bytes": 54832,
+      "audio": "/audio/ha/maths/indices-intro/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 19,
+      "ttsWords": 39
+    },
+    "ha/maths/indices-intro/recap-1": {
+      "hash": "779ac437cdc1a06f",
+      "bytes": 21917,
+      "audio": "/audio/ha/maths/indices-intro/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/indices-intro/recap-2": {
+      "hash": "a0de0eaa705cb84d",
+      "bytes": 22252,
+      "audio": "/audio/ha/maths/indices-intro/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 10,
+      "ttsWords": 10
+    },
+    "ha/maths/indices-intro/recap-4": {
+      "hash": "0c0b4d833e1b6300",
+      "bytes": 15645,
+      "audio": "/audio/ha/maths/indices-intro/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 8,
+      "ttsWords": 10
+    },
+    "ha/maths/indices-intro/recap-3": {
+      "hash": "97ecd350348f0af3",
+      "bytes": 37394,
+      "audio": "/audio/ha/maths/indices-intro/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "words": 24,
+      "ttsWords": 28
+    },
+    "ha/maths/algebra-expressions/why": {
+      "hash": "91ec35678646c982",
+      "bytes": 34082,
+      "audio": "/audio/ha/maths/algebra-expressions/why.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 24,
+      "ttsWords": 24
+    },
+    "ha/maths/algebra-expressions/start": {
+      "hash": "d2d3aa011a270292",
+      "bytes": 47444,
+      "audio": "/audio/ha/maths/algebra-expressions/start.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 30,
+      "ttsWords": 30
+    },
+    "ha/maths/algebra-expressions/idea-2": {
+      "hash": "0a5fa5d651943bc0",
+      "bytes": 21801,
+      "audio": "/audio/ha/maths/algebra-expressions/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/algebra-expressions/idea-1": {
+      "hash": "ad2acc5e03035eb4",
+      "bytes": 39537,
+      "audio": "/audio/ha/maths/algebra-expressions/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/maths/algebra-expressions/idea-3": {
+      "hash": "71ab8d5743068434",
+      "bytes": 33121,
+      "audio": "/audio/ha/maths/algebra-expressions/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 22,
+      "ttsWords": 23
+    },
+    "ha/maths/algebra-expressions/idea-4": {
+      "hash": "bc39e38edf5feee6",
+      "bytes": 31343,
+      "audio": "/audio/ha/maths/algebra-expressions/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/algebra-expressions/see-1": {
+      "hash": "a4416bb39726a607",
+      "bytes": 52052,
+      "audio": "/audio/ha/maths/algebra-expressions/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 32,
+      "ttsWords": 32
+    },
+    "ha/maths/algebra-expressions/see-2": {
+      "hash": "4927b0d543079617",
+      "bytes": 61833,
+      "audio": "/audio/ha/maths/algebra-expressions/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 35,
+      "ttsWords": 42
+    },
+    "ha/maths/algebra-expressions/example-1-1": {
+      "hash": "afa7c4cae725c2bb",
+      "bytes": 21933,
+      "audio": "/audio/ha/maths/algebra-expressions/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/algebra-expressions/see-3": {
+      "hash": "db5d0c3c728eccf8",
+      "bytes": 59127,
+      "audio": "/audio/ha/maths/algebra-expressions/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 39,
+      "ttsWords": 43
+    },
+    "ha/maths/algebra-expressions/example-1-2": {
+      "hash": "5bfbfe1d8b7adbd8",
+      "bytes": 44556,
+      "audio": "/audio/ha/maths/algebra-expressions/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 26,
+      "ttsWords": 27
+    },
+    "ha/maths/algebra-expressions/example-1-3": {
+      "hash": "243d43b501901106",
+      "bytes": 40635,
+      "audio": "/audio/ha/maths/algebra-expressions/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 19,
+      "ttsWords": 24
+    },
+    "ha/maths/algebra-expressions/example-2-1": {
+      "hash": "1e42bed760ef80ab",
+      "bytes": 47862,
+      "audio": "/audio/ha/maths/algebra-expressions/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 23,
+      "ttsWords": 27
+    },
+    "ha/maths/algebra-expressions/example-2-2": {
+      "hash": "b7275bdf109d4024",
+      "bytes": 29668,
+      "audio": "/audio/ha/maths/algebra-expressions/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 16,
+      "ttsWords": 18
+    },
+    "ha/maths/algebra-expressions/example-2-3": {
+      "hash": "79120f2cdf497479",
+      "bytes": 27729,
+      "audio": "/audio/ha/maths/algebra-expressions/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 13,
+      "ttsWords": 16
+    },
+    "ha/maths/algebra-expressions/trap-belief": {
+      "hash": "410e7a73c9013080",
+      "bytes": 25060,
+      "audio": "/audio/ha/maths/algebra-expressions/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/algebra-expressions/trap-why": {
+      "hash": "a8ddb3736cee8260",
+      "bytes": 35308,
+      "audio": "/audio/ha/maths/algebra-expressions/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 26,
+      "ttsWords": 26
+    },
+    "ha/maths/algebra-expressions/trap-fix": {
+      "hash": "b6ee913413c5d45b",
+      "bytes": 22703,
+      "audio": "/audio/ha/maths/algebra-expressions/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/algebra-expressions/recap-1": {
+      "hash": "920450497da0584a",
+      "bytes": 22747,
+      "audio": "/audio/ha/maths/algebra-expressions/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/maths/algebra-expressions/recap-2": {
+      "hash": "e828c27d1119cb76",
+      "bytes": 35266,
+      "audio": "/audio/ha/maths/algebra-expressions/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/algebra-expressions/recap-4": {
+      "hash": "08583b8d6939392e",
+      "bytes": 33341,
+      "audio": "/audio/ha/maths/algebra-expressions/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/algebra-expressions/recap-3": {
+      "hash": "a34b8a0afdfe97f1",
+      "bytes": 36370,
+      "audio": "/audio/ha/maths/algebra-expressions/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "words": 18,
+      "ttsWords": 22
+    },
+    "ha/maths/algebra-expand/start": {
+      "hash": "89e6445d8f7ed2be",
+      "bytes": 36718,
+      "audio": "/audio/ha/maths/algebra-expand/start.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/maths/algebra-expand/why": {
+      "hash": "c708fdc9afe9c895",
+      "bytes": 22835,
+      "audio": "/audio/ha/maths/algebra-expand/why.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/algebra-expand/idea-1": {
+      "hash": "53ab4198aba5900b",
+      "bytes": 32147,
+      "audio": "/audio/ha/maths/algebra-expand/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 18,
+      "ttsWords": 19
+    },
+    "ha/maths/algebra-expand/idea-2": {
+      "hash": "b5a22d08d1e481a8",
+      "bytes": 35707,
+      "audio": "/audio/ha/maths/algebra-expand/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 19,
+      "ttsWords": 20
+    },
+    "ha/maths/algebra-expand/idea-4": {
+      "hash": "3cce248ab1d00534",
+      "bytes": 32499,
+      "audio": "/audio/ha/maths/algebra-expand/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 19,
+      "ttsWords": 21
+    },
+    "ha/maths/algebra-expand/idea-3": {
+      "hash": "80bc8c0c61921c16",
+      "bytes": 38732,
+      "audio": "/audio/ha/maths/algebra-expand/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/maths/algebra-expand/see-1": {
+      "hash": "ca1aa6dcdc057529",
+      "bytes": 53367,
+      "audio": "/audio/ha/maths/algebra-expand/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 29,
+      "ttsWords": 36
+    },
+    "ha/maths/algebra-expand/see-2": {
+      "hash": "ea768028e8c3764e",
+      "bytes": 62295,
+      "audio": "/audio/ha/maths/algebra-expand/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 40,
+      "ttsWords": 43
+    },
+    "ha/maths/algebra-expand/example-1-1": {
+      "hash": "dbccf2ba8f01bee7",
+      "bytes": 49286,
+      "audio": "/audio/ha/maths/algebra-expand/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 33,
+      "ttsWords": 33
+    },
+    "ha/maths/algebra-expand/see-3": {
+      "hash": "c0f1c898331c72e4",
+      "bytes": 75381,
+      "audio": "/audio/ha/maths/algebra-expand/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 46,
+      "ttsWords": 57
+    },
+    "ha/maths/algebra-expand/example-1-3": {
+      "hash": "89e7935f7709fc12",
+      "bytes": 36923,
+      "audio": "/audio/ha/maths/algebra-expand/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 18,
+      "ttsWords": 19
+    },
+    "ha/maths/algebra-expand/example-1-2": {
+      "hash": "de3032647b7ae760",
+      "bytes": 46199,
+      "audio": "/audio/ha/maths/algebra-expand/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 29,
+      "ttsWords": 31
+    },
+    "ha/maths/algebra-expand/example-2-1": {
+      "hash": "c33f112e8711d8ab",
+      "bytes": 43969,
+      "audio": "/audio/ha/maths/algebra-expand/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 25,
+      "ttsWords": 25
+    },
+    "ha/maths/algebra-expand/example-2-2": {
+      "hash": "56dbd1e6d2e9b34f",
+      "bytes": 39840,
+      "audio": "/audio/ha/maths/algebra-expand/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 19,
+      "ttsWords": 26
+    },
+    "ha/maths/algebra-expand/trap-belief": {
+      "hash": "21aee73b298ce8b6",
+      "bytes": 28145,
+      "audio": "/audio/ha/maths/algebra-expand/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 21,
+      "ttsWords": 22
+    },
+    "ha/maths/algebra-expand/example-2-3": {
+      "hash": "8e397becdbf94c8e",
+      "bytes": 32718,
+      "audio": "/audio/ha/maths/algebra-expand/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 24,
+      "ttsWords": 25
+    },
+    "ha/maths/algebra-expand/trap-why": {
+      "hash": "56f61bddd0427c6f",
+      "bytes": 28224,
+      "audio": "/audio/ha/maths/algebra-expand/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/algebra-expand/trap-fix": {
+      "hash": "cb1b915ed7b201b0",
+      "bytes": 12885,
+      "audio": "/audio/ha/maths/algebra-expand/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 12,
+      "ttsWords": 14
+    },
+    "ha/maths/algebra-expand/recap-1": {
+      "hash": "064ad3d93dde2129",
+      "bytes": 18054,
+      "audio": "/audio/ha/maths/algebra-expand/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/algebra-expand/recap-2": {
+      "hash": "677af34bb7c6916a",
+      "bytes": 27490,
+      "audio": "/audio/ha/maths/algebra-expand/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/algebra-expand/recap-4": {
+      "hash": "2c68852049aa9903",
+      "bytes": 26770,
+      "audio": "/audio/ha/maths/algebra-expand/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/algebra-expand/recap-3": {
+      "hash": "729fbaa09b4a9812",
+      "bytes": 41266,
+      "audio": "/audio/ha/maths/algebra-expand/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/maths/linear-equations/start": {
+      "hash": "ced01a04705c92a6",
+      "bytes": 25161,
+      "audio": "/audio/ha/maths/linear-equations/start.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/linear-equations/why": {
+      "hash": "487a101569a81e4f",
+      "bytes": 27225,
+      "audio": "/audio/ha/maths/linear-equations/why.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/linear-equations/idea-1": {
+      "hash": "20860634e60bebbc",
+      "bytes": 19848,
+      "audio": "/audio/ha/maths/linear-equations/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/linear-equations/idea-2": {
+      "hash": "717d392271164149",
+      "bytes": 28277,
+      "audio": "/audio/ha/maths/linear-equations/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 15,
+      "ttsWords": 18
+    },
+    "ha/maths/linear-equations/idea-3": {
+      "hash": "9f3bb69ef87c8eed",
+      "bytes": 50536,
+      "audio": "/audio/ha/maths/linear-equations/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 26,
+      "ttsWords": 29
+    },
+    "ha/maths/linear-equations/idea-4": {
+      "hash": "c18b9ec766405972",
+      "bytes": 41474,
+      "audio": "/audio/ha/maths/linear-equations/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 23,
+      "ttsWords": 25
+    },
+    "ha/maths/linear-equations/see-1": {
+      "hash": "9594a41cad0273ef",
+      "bytes": 48340,
+      "audio": "/audio/ha/maths/linear-equations/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 28,
+      "ttsWords": 33
+    },
+    "ha/maths/linear-equations/example-1-1": {
+      "hash": "38a9c556dd5100da",
+      "bytes": 43250,
+      "audio": "/audio/ha/maths/linear-equations/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 23,
+      "ttsWords": 26
+    },
+    "ha/maths/linear-equations/example-1-2": {
+      "hash": "28aac13281f738e4",
+      "bytes": 28465,
+      "audio": "/audio/ha/maths/linear-equations/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 16,
+      "ttsWords": 17
+    },
+    "ha/maths/linear-equations/see-2": {
+      "hash": "af6c04887bf94159",
+      "bytes": 82272,
+      "audio": "/audio/ha/maths/linear-equations/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 45,
+      "ttsWords": 55
+    },
+    "ha/maths/linear-equations/see-3": {
+      "hash": "7c606b546ab84a2b",
+      "bytes": 76267,
+      "audio": "/audio/ha/maths/linear-equations/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 48,
+      "ttsWords": 58
+    },
+    "ha/maths/linear-equations/example-2-2": {
+      "hash": "bd4eb785daf6f58e",
+      "bytes": 35378,
+      "audio": "/audio/ha/maths/linear-equations/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 21,
+      "ttsWords": 24
+    },
+    "ha/maths/linear-equations/example-2-1": {
+      "hash": "5732f325e49afa96",
+      "bytes": 48130,
+      "audio": "/audio/ha/maths/linear-equations/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 28,
+      "ttsWords": 31
+    },
+    "ha/maths/linear-equations/example-1-3": {
+      "hash": "b5d3c3ad9fd42cad",
+      "bytes": 52355,
+      "audio": "/audio/ha/maths/linear-equations/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 24,
+      "ttsWords": 30
+    },
+    "ha/maths/linear-equations/example-2-3": {
+      "hash": "385965dafccb6f23",
+      "bytes": 29470,
+      "audio": "/audio/ha/maths/linear-equations/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 16,
+      "ttsWords": 17
+    },
+    "ha/maths/linear-equations/trap-belief": {
+      "hash": "20b5c33b8fefd9a4",
+      "bytes": 20648,
+      "audio": "/audio/ha/maths/linear-equations/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/maths/linear-equations/recap-1": {
+      "hash": "2673b66632ac8603",
+      "bytes": 18623,
+      "audio": "/audio/ha/maths/linear-equations/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/linear-equations/trap-fix": {
+      "hash": "91479f8877a2c18c",
+      "bytes": 24966,
+      "audio": "/audio/ha/maths/linear-equations/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 14,
+      "ttsWords": 19
+    },
+    "ha/maths/linear-equations/trap-why": {
+      "hash": "9ede27e8dc2d79e1",
+      "bytes": 36008,
+      "audio": "/audio/ha/maths/linear-equations/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/linear-equations/recap-2": {
+      "hash": "aad02d22a1708bc8",
+      "bytes": 31239,
+      "audio": "/audio/ha/maths/linear-equations/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 19,
+      "ttsWords": 20
+    },
+    "ha/maths/linear-equations/recap-4": {
+      "hash": "aa9d0ab0084f2521",
+      "bytes": 22332,
+      "audio": "/audio/ha/maths/linear-equations/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/linear-equations/recap-3": {
+      "hash": "8baee286857bd758",
+      "bytes": 30632,
+      "audio": "/audio/ha/maths/linear-equations/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/coordinates/start": {
+      "hash": "c688d3fdc700ddc9",
+      "bytes": 20046,
+      "audio": "/audio/ha/maths/coordinates/start.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/coordinates/idea-1": {
+      "hash": "1b9ff1c7f8f3f234",
+      "bytes": 21753,
+      "audio": "/audio/ha/maths/coordinates/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/coordinates/why": {
+      "hash": "b89f0eb8dbf38bda",
+      "bytes": 21909,
+      "audio": "/audio/ha/maths/coordinates/why.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/coordinates/idea-2": {
+      "hash": "a534f5d01ceb3776",
+      "bytes": 21255,
+      "audio": "/audio/ha/maths/coordinates/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 12,
+      "ttsWords": 13
+    },
+    "ha/maths/coordinates/idea-3": {
+      "hash": "672b5dc0bf560553",
+      "bytes": 36882,
+      "audio": "/audio/ha/maths/coordinates/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 27,
+      "ttsWords": 29
+    },
+    "ha/maths/coordinates/idea-4": {
+      "hash": "af5f9b566746a41e",
+      "bytes": 34925,
+      "audio": "/audio/ha/maths/coordinates/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/coordinates/example-1-1": {
+      "hash": "d81742cd2a5976a2",
+      "bytes": 28940,
+      "audio": "/audio/ha/maths/coordinates/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 12,
+      "ttsWords": 14
+    },
+    "ha/maths/coordinates/see-2": {
+      "hash": "820745fa28e8c0eb",
+      "bytes": 76234,
+      "audio": "/audio/ha/maths/coordinates/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 46,
+      "ttsWords": 54
+    },
+    "ha/maths/coordinates/see-1": {
+      "hash": "0d7677ac9b691cea",
+      "bytes": 89381,
+      "audio": "/audio/ha/maths/coordinates/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 40,
+      "ttsWords": 48
+    },
+    "ha/maths/coordinates/example-1-2": {
+      "hash": "40cee7ef3e31c859",
+      "bytes": 27682,
+      "audio": "/audio/ha/maths/coordinates/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 15,
+      "ttsWords": 17
+    },
+    "ha/maths/coordinates/example-1-3": {
+      "hash": "aa8352c6fcd04455",
+      "bytes": 25165,
+      "audio": "/audio/ha/maths/coordinates/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 12,
+      "ttsWords": 14
+    },
+    "ha/maths/coordinates/example-2-1": {
+      "hash": "18e30e05176f3d26",
+      "bytes": 21988,
+      "audio": "/audio/ha/maths/coordinates/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 8,
+      "ttsWords": 12
+    },
+    "ha/maths/coordinates/see-3": {
+      "hash": "b1b0c83dcbf219f2",
+      "bytes": 100412,
+      "audio": "/audio/ha/maths/coordinates/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 45,
+      "ttsWords": 55
+    },
+    "ha/maths/coordinates/example-2-3": {
+      "hash": "f1451d87ae372c81",
+      "bytes": 29311,
+      "audio": "/audio/ha/maths/coordinates/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 17,
+      "ttsWords": 19
+    },
+    "ha/maths/coordinates/example-2-2": {
+      "hash": "aa53f5ed1fd618c8",
+      "bytes": 35146,
+      "audio": "/audio/ha/maths/coordinates/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 14,
+      "ttsWords": 17
+    },
+    "ha/maths/coordinates/trap-why": {
+      "hash": "2bf1bf5b65e7668a",
+      "bytes": 22327,
+      "audio": "/audio/ha/maths/coordinates/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/coordinates/trap-belief": {
+      "hash": "8d3955c256e62a49",
+      "bytes": 30603,
+      "audio": "/audio/ha/maths/coordinates/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/coordinates/recap-1": {
+      "hash": "89627faa9f49f053",
+      "bytes": 17476,
+      "audio": "/audio/ha/maths/coordinates/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/maths/coordinates/trap-fix": {
+      "hash": "f6c32051517ebca3",
+      "bytes": 23489,
+      "audio": "/audio/ha/maths/coordinates/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/coordinates/recap-2": {
+      "hash": "d4ab13e20cfccb2a",
+      "bytes": 28083,
+      "audio": "/audio/ha/maths/coordinates/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 16,
+      "ttsWords": 17
+    },
+    "ha/maths/coordinates/recap-3": {
+      "hash": "2c329f70360138a7",
+      "bytes": 25426,
+      "audio": "/audio/ha/maths/coordinates/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/coordinates/recap-4": {
+      "hash": "b23b7f4069a288d4",
+      "bytes": 38279,
+      "audio": "/audio/ha/maths/coordinates/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/maths/straight-lines/idea-1": {
+      "hash": "5bd63a2a2d4e2739",
+      "bytes": 26589,
+      "audio": "/audio/ha/maths/straight-lines/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/straight-lines/start": {
+      "hash": "80860406ec46cb60",
+      "bytes": 35558,
+      "audio": "/audio/ha/maths/straight-lines/start.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/straight-lines/why": {
+      "hash": "40b7b9e4894bb25c",
+      "bytes": 39933,
+      "audio": "/audio/ha/maths/straight-lines/why.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 25,
+      "ttsWords": 25
+    },
+    "ha/maths/straight-lines/idea-2": {
+      "hash": "433a3b7f1f724815",
+      "bytes": 22131,
+      "audio": "/audio/ha/maths/straight-lines/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 18,
+      "ttsWords": 20
+    },
+    "ha/maths/straight-lines/idea-3": {
+      "hash": "72429ec570d301d1",
+      "bytes": 23229,
+      "audio": "/audio/ha/maths/straight-lines/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 18,
+      "ttsWords": 19
+    },
+    "ha/maths/straight-lines/idea-4": {
+      "hash": "0021734f239d4ddd",
+      "bytes": 38503,
+      "audio": "/audio/ha/maths/straight-lines/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 18,
+      "ttsWords": 22
+    },
+    "ha/maths/straight-lines/see-1": {
+      "hash": "76a68779148490c8",
+      "bytes": 57162,
+      "audio": "/audio/ha/maths/straight-lines/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 34,
+      "ttsWords": 35
+    },
+    "ha/maths/straight-lines/see-2": {
+      "hash": "dd767395229c39dd",
+      "bytes": 53771,
+      "audio": "/audio/ha/maths/straight-lines/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 32,
+      "ttsWords": 33
+    },
+    "ha/maths/straight-lines/example-1-1": {
+      "hash": "b1fa4b9149cae9e5",
+      "bytes": 32188,
+      "audio": "/audio/ha/maths/straight-lines/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 18,
+      "ttsWords": 20
+    },
+    "ha/maths/straight-lines/example-1-2": {
+      "hash": "63a923c22f355f16",
+      "bytes": 38729,
+      "audio": "/audio/ha/maths/straight-lines/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 26,
+      "ttsWords": 29
+    },
+    "ha/maths/straight-lines/example-1-3": {
+      "hash": "9587a29bc25d1378",
+      "bytes": 25811,
+      "audio": "/audio/ha/maths/straight-lines/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 16,
+      "ttsWords": 18
+    },
+    "ha/maths/straight-lines/see-3": {
+      "hash": "bea83d1fae186dca",
+      "bytes": 79641,
+      "audio": "/audio/ha/maths/straight-lines/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 46,
+      "ttsWords": 53
+    },
+    "ha/maths/straight-lines/example-2-1": {
+      "hash": "07c07b92327f2dd8",
+      "bytes": 22317,
+      "audio": "/audio/ha/maths/straight-lines/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/straight-lines/trap-belief": {
+      "hash": "45d6ee33795d5d25",
+      "bytes": 11910,
+      "audio": "/audio/ha/maths/straight-lines/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 9,
+      "ttsWords": 9
+    },
+    "ha/maths/straight-lines/trap-why": {
+      "hash": "5701fbfae0aac59e",
+      "bytes": 25288,
+      "audio": "/audio/ha/maths/straight-lines/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/straight-lines/example-2-2": {
+      "hash": "d8ed120aca09d556",
+      "bytes": 34231,
+      "audio": "/audio/ha/maths/straight-lines/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 15,
+      "ttsWords": 19
+    },
+    "ha/maths/straight-lines/example-2-3": {
+      "hash": "512ec7c5daac3ee1",
+      "bytes": 44748,
+      "audio": "/audio/ha/maths/straight-lines/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 17,
+      "ttsWords": 24
+    },
+    "ha/maths/straight-lines/trap-fix": {
+      "hash": "b7373df93c0e2243",
+      "bytes": 29457,
+      "audio": "/audio/ha/maths/straight-lines/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 17,
+      "ttsWords": 18
+    },
+    "ha/maths/straight-lines/recap-1": {
+      "hash": "b393f1dd4d0f7a19",
+      "bytes": 26836,
+      "audio": "/audio/ha/maths/straight-lines/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 16,
+      "ttsWords": 17
+    },
+    "ha/maths/straight-lines/recap-2": {
+      "hash": "77a00db9d732cb22",
+      "bytes": 32731,
+      "audio": "/audio/ha/maths/straight-lines/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/straight-lines/recap-4": {
+      "hash": "d1026ff98a385391",
+      "bytes": 20154,
+      "audio": "/audio/ha/maths/straight-lines/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 10,
+      "ttsWords": 10
+    },
+    "ha/maths/straight-lines/recap-3": {
+      "hash": "0a4af5569b13ce91",
+      "bytes": 31614,
+      "audio": "/audio/ha/maths/straight-lines/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "words": 18,
+      "ttsWords": 20
+    },
+    "ha/maths/quadratics/start": {
+      "hash": "cf96a65de3adb4fc",
+      "bytes": 31154,
+      "audio": "/audio/ha/maths/quadratics/start.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/quadratics/why": {
+      "hash": "908aff2da885e9af",
+      "bytes": 39572,
+      "audio": "/audio/ha/maths/quadratics/why.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/quadratics/idea-1": {
+      "hash": "49cff58ce02dac03",
+      "bytes": 33803,
+      "audio": "/audio/ha/maths/quadratics/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/maths/quadratics/idea-2": {
+      "hash": "ed58ca6cc9f0bea8",
+      "bytes": 45727,
+      "audio": "/audio/ha/maths/quadratics/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 24,
+      "ttsWords": 24
+    },
+    "ha/maths/quadratics/idea-3": {
+      "hash": "1d5e56534812eb37",
+      "bytes": 49698,
+      "audio": "/audio/ha/maths/quadratics/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 28,
+      "ttsWords": 28
+    },
+    "ha/maths/quadratics/see-1": {
+      "hash": "9c172a1a4d0d556c",
+      "bytes": 45276,
+      "audio": "/audio/ha/maths/quadratics/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 29,
+      "ttsWords": 31
+    },
+    "ha/maths/quadratics/see-2": {
+      "hash": "227277d04a40e27b",
+      "bytes": 47272,
+      "audio": "/audio/ha/maths/quadratics/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 34,
+      "ttsWords": 37
+    },
+    "ha/maths/quadratics/example-1-1": {
+      "hash": "6763b73b21a8537f",
+      "bytes": 27771,
+      "audio": "/audio/ha/maths/quadratics/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/quadratics/see-3": {
+      "hash": "abf4dbdcd3c8d968",
+      "bytes": 60105,
+      "audio": "/audio/ha/maths/quadratics/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 38,
+      "ttsWords": 41
+    },
+    "ha/maths/quadratics/example-1-2": {
+      "hash": "78712124ddc1f332",
+      "bytes": 35210,
+      "audio": "/audio/ha/maths/quadratics/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 22,
+      "ttsWords": 24
+    },
+    "ha/maths/quadratics/example-2-1": {
+      "hash": "520388a60128a971",
+      "bytes": 15494,
+      "audio": "/audio/ha/maths/quadratics/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/maths/quadratics/example-1-3": {
+      "hash": "0d62bc4b0ed18f6a",
+      "bytes": 55805,
+      "audio": "/audio/ha/maths/quadratics/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 30,
+      "ttsWords": 34
+    },
+    "ha/maths/quadratics/example-2-3": {
+      "hash": "68ad48dde6fd7379",
+      "bytes": 26656,
+      "audio": "/audio/ha/maths/quadratics/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 14,
+      "ttsWords": 16
+    },
+    "ha/maths/quadratics/example-2-2": {
+      "hash": "8a825b0b548e2e55",
+      "bytes": 42381,
+      "audio": "/audio/ha/maths/quadratics/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 26,
+      "ttsWords": 31
+    },
+    "ha/maths/quadratics/trap-belief": {
+      "hash": "32016fea6fea3988",
+      "bytes": 26882,
+      "audio": "/audio/ha/maths/quadratics/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 20,
+      "ttsWords": 24
+    },
+    "ha/maths/quadratics/trap-why": {
+      "hash": "aaf7895ef975f451",
+      "bytes": 28595,
+      "audio": "/audio/ha/maths/quadratics/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/quadratics/recap-1": {
+      "hash": "8e2c3f1e21fd5b7c",
+      "bytes": 31690,
+      "audio": "/audio/ha/maths/quadratics/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/quadratics/trap-fix": {
+      "hash": "ddaf73fc2f8d262f",
+      "bytes": 46355,
+      "audio": "/audio/ha/maths/quadratics/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 32,
+      "ttsWords": 38
+    },
+    "ha/maths/quadratics/recap-2": {
+      "hash": "c4d1c40f68699ad7",
+      "bytes": 37223,
+      "audio": "/audio/ha/maths/quadratics/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 25,
+      "ttsWords": 25
+    },
+    "ha/maths/quadratics/recap-3": {
+      "hash": "335bd2aad10261ab",
+      "bytes": 30544,
+      "audio": "/audio/ha/maths/quadratics/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/quadratics/recap-4": {
+      "hash": "b424af1d01139912",
+      "bytes": 32673,
+      "audio": "/audio/ha/maths/quadratics/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/maths/surds/start": {
+      "hash": "529d3f656978c241",
+      "bytes": 27883,
+      "audio": "/audio/ha/maths/surds/start.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/surds/idea-1": {
+      "hash": "8a44bfb2421f4854",
+      "bytes": 30588,
+      "audio": "/audio/ha/maths/surds/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/maths/surds/why": {
+      "hash": "d371ba26a7fa033a",
+      "bytes": 51055,
+      "audio": "/audio/ha/maths/surds/why.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/maths/surds/idea-2": {
+      "hash": "5c9309ef808dbba1",
+      "bytes": 39626,
+      "audio": "/audio/ha/maths/surds/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 24,
+      "ttsWords": 28
+    },
+    "ha/maths/surds/idea-4": {
+      "hash": "23aa4163ca62cebd",
+      "bytes": 25689,
+      "audio": "/audio/ha/maths/surds/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/surds/idea-3": {
+      "hash": "46c5d61a666f20df",
+      "bytes": 59713,
+      "audio": "/audio/ha/maths/surds/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 25,
+      "ttsWords": 34
+    },
+    "ha/maths/surds/see-1": {
+      "hash": "893f34ffc1212074",
+      "bytes": 62672,
+      "audio": "/audio/ha/maths/surds/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 21,
+      "ttsWords": 38
+    },
+    "ha/maths/surds/example-1-1": {
+      "hash": "d34346516d16b373",
+      "bytes": 41930,
+      "audio": "/audio/ha/maths/surds/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 17,
+      "ttsWords": 26
+    },
+    "ha/maths/surds/see-2": {
+      "hash": "842d63dbedb6c130",
+      "bytes": 78476,
+      "audio": "/audio/ha/maths/surds/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 32,
+      "ttsWords": 46
+    },
+    "ha/maths/surds/see-3": {
+      "hash": "b240bc81c98fd533",
+      "bytes": 74786,
+      "audio": "/audio/ha/maths/surds/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 33,
+      "ttsWords": 48
+    },
+    "ha/maths/surds/example-1-2": {
+      "hash": "27beb76baa2505e7",
+      "bytes": 44930,
+      "audio": "/audio/ha/maths/surds/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 20,
+      "ttsWords": 28
+    },
+    "ha/maths/surds/example-1-3": {
+      "hash": "3e33032d85142e67",
+      "bytes": 26624,
+      "audio": "/audio/ha/maths/surds/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 13,
+      "ttsWords": 18
+    },
+    "ha/maths/surds/example-2-2": {
+      "hash": "a12fc0f9fb882d83",
+      "bytes": 43450,
+      "audio": "/audio/ha/maths/surds/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 23,
+      "ttsWords": 27
+    },
+    "ha/maths/surds/trap-belief": {
+      "hash": "da32ebf5bd517326",
+      "bytes": 33222,
+      "audio": "/audio/ha/maths/surds/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 17,
+      "ttsWords": 21
+    },
+    "ha/maths/surds/example-2-1": {
+      "hash": "2b5bb49011a25b88",
+      "bytes": 71721,
+      "audio": "/audio/ha/maths/surds/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 26,
+      "ttsWords": 40
+    },
+    "ha/maths/surds/trap-why": {
+      "hash": "5b3f848ac8d0f03b",
+      "bytes": 31156,
+      "audio": "/audio/ha/maths/surds/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 16,
+      "ttsWords": 17
+    },
+    "ha/maths/surds/example-2-3": {
+      "hash": "947b2faf8b407ff4",
+      "bytes": 71456,
+      "audio": "/audio/ha/maths/surds/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 29,
+      "ttsWords": 48
+    },
+    "ha/maths/surds/recap-1": {
+      "hash": "4d4f89759b292167",
+      "bytes": 22712,
+      "audio": "/audio/ha/maths/surds/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/surds/trap-fix": {
+      "hash": "41f37158050d61fe",
+      "bytes": 38088,
+      "audio": "/audio/ha/maths/surds/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 18,
+      "ttsWords": 24
+    },
+    "ha/maths/surds/recap-3": {
+      "hash": "4a32e8b0b6ea4ad1",
+      "bytes": 32676,
+      "audio": "/audio/ha/maths/surds/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/maths/surds/recap-2": {
+      "hash": "7d0967d7f99a7ce7",
+      "bytes": 46850,
+      "audio": "/audio/ha/maths/surds/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 17,
+      "ttsWords": 27
+    },
+    "ha/maths/surds/recap-4": {
+      "hash": "1ac57118f52b6276",
+      "bytes": 31916,
+      "audio": "/audio/ha/maths/surds/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "surds",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/maths/completing-square/start": {
+      "hash": "124548970634a618",
+      "bytes": 29913,
+      "audio": "/audio/ha/maths/completing-square/start.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/maths/completing-square/why": {
+      "hash": "57b66f01fd40b942",
+      "bytes": 34345,
+      "audio": "/audio/ha/maths/completing-square/why.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/completing-square/idea-1": {
+      "hash": "f9820bf61b807d3d",
+      "bytes": 39372,
+      "audio": "/audio/ha/maths/completing-square/idea-1.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 26,
+      "ttsWords": 26
+    },
+    "ha/maths/completing-square/idea-3": {
+      "hash": "768e53bda8c0228b",
+      "bytes": 25113,
+      "audio": "/audio/ha/maths/completing-square/idea-3.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 17,
+      "ttsWords": 18
+    },
+    "ha/maths/completing-square/idea-2": {
+      "hash": "d75a1412485f4644",
+      "bytes": 33025,
+      "audio": "/audio/ha/maths/completing-square/idea-2.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 31,
+      "ttsWords": 31
+    },
+    "ha/maths/completing-square/idea-4": {
+      "hash": "f0ff6ce186dfddf4",
+      "bytes": 35859,
+      "audio": "/audio/ha/maths/completing-square/idea-4.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 25,
+      "ttsWords": 26
+    },
+    "ha/maths/completing-square/see-1": {
+      "hash": "09b5aa1005be45fa",
+      "bytes": 46630,
+      "audio": "/audio/ha/maths/completing-square/see-1.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 34,
+      "ttsWords": 35
+    },
+    "ha/maths/completing-square/example-1-1": {
+      "hash": "118beff669c5c972",
+      "bytes": 18958,
+      "audio": "/audio/ha/maths/completing-square/example-1-1.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/completing-square/see-2": {
+      "hash": "42bff83c4540691b",
+      "bytes": 64722,
+      "audio": "/audio/ha/maths/completing-square/see-2.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 45,
+      "ttsWords": 48
+    },
+    "ha/maths/completing-square/see-3": {
+      "hash": "22022017610e3c34",
+      "bytes": 63354,
+      "audio": "/audio/ha/maths/completing-square/see-3.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 43,
+      "ttsWords": 45
+    },
+    "ha/maths/completing-square/example-1-3": {
+      "hash": "82253ae342690e4b",
+      "bytes": 17048,
+      "audio": "/audio/ha/maths/completing-square/example-1-3.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/completing-square/example-1-2": {
+      "hash": "6e7d0f3a051464a7",
+      "bytes": 35850,
+      "audio": "/audio/ha/maths/completing-square/example-1-2.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 22,
+      "ttsWords": 23
+    },
+    "ha/maths/completing-square/example-2-1": {
+      "hash": "9f5b0093081f452e",
+      "bytes": 29031,
+      "audio": "/audio/ha/maths/completing-square/example-2-1.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/completing-square/example-2-2": {
+      "hash": "a1132477fc029c3c",
+      "bytes": 36118,
+      "audio": "/audio/ha/maths/completing-square/example-2-2.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 17,
+      "ttsWords": 23
+    },
+    "ha/maths/completing-square/trap-why": {
+      "hash": "037f83b5da5057ff",
+      "bytes": 18557,
+      "audio": "/audio/ha/maths/completing-square/trap-why.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/maths/completing-square/trap-belief": {
+      "hash": "b3b7f296fe7c3328",
+      "bytes": 28527,
+      "audio": "/audio/ha/maths/completing-square/trap-belief.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/maths/completing-square/trap-fix": {
+      "hash": "74410f07985897c4",
+      "bytes": 14175,
+      "audio": "/audio/ha/maths/completing-square/trap-fix.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 11,
+      "ttsWords": 12
+    },
+    "ha/maths/completing-square/example-2-3": {
+      "hash": "2f64a77de26e73e0",
+      "bytes": 52160,
+      "audio": "/audio/ha/maths/completing-square/example-2-3.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 28,
+      "ttsWords": 32
+    },
+    "ha/maths/completing-square/recap-1": {
+      "hash": "0a2c015903e90947",
+      "bytes": 26578,
+      "audio": "/audio/ha/maths/completing-square/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/maths/completing-square/recap-2": {
+      "hash": "52bda0ca76af8a4c",
+      "bytes": 25583,
+      "audio": "/audio/ha/maths/completing-square/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/maths/completing-square/recap-3": {
+      "hash": "6c23f88aa1ac87aa",
+      "bytes": 27835,
+      "audio": "/audio/ha/maths/completing-square/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/physics/electricity-circuits/start": {
+      "hash": "4fb838c42418a16d",
+      "bytes": 14095,
+      "audio": "/audio/ha/physics/electricity-circuits/start.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 6,
+      "ttsWords": 6
+    },
+    "ha/physics/electricity-circuits/why": {
+      "hash": "8ed791be1f6c9e0f",
+      "bytes": 14736,
+      "audio": "/audio/ha/physics/electricity-circuits/why.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 9,
+      "ttsWords": 9
+    },
+    "ha/maths/completing-square/recap-4": {
+      "hash": "b71f6a58f24473a9",
+      "bytes": 43275,
+      "audio": "/audio/ha/maths/completing-square/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/physics/electricity-circuits/idea-1": {
+      "hash": "ab804728a845164a",
+      "bytes": 32166,
+      "audio": "/audio/ha/physics/electricity-circuits/idea-1.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/physics/electricity-circuits/idea-3": {
+      "hash": "3bee636368ed6139",
+      "bytes": 26016,
+      "audio": "/audio/ha/physics/electricity-circuits/idea-3.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/physics/electricity-circuits/idea-4": {
+      "hash": "752cbcf24c975f55",
+      "bytes": 28380,
+      "audio": "/audio/ha/physics/electricity-circuits/idea-4.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/physics/electricity-circuits/idea-2": {
+      "hash": "7503a21fc935ec44",
+      "bytes": 40152,
+      "audio": "/audio/ha/physics/electricity-circuits/idea-2.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 25,
+      "ttsWords": 25
+    },
+    "ha/physics/electricity-circuits/see-1": {
+      "hash": "b73e335c0994bd05",
+      "bytes": 32850,
+      "audio": "/audio/ha/physics/electricity-circuits/see-1.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 19,
+      "ttsWords": 20
+    },
+    "ha/physics/electricity-circuits/see-2": {
+      "hash": "8d323ab3c61eeb15",
+      "bytes": 35497,
+      "audio": "/audio/ha/physics/electricity-circuits/see-2.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 29,
+      "ttsWords": 28
+    },
+    "ha/physics/electricity-circuits/example-1-1": {
+      "hash": "122b65bcb735c802",
+      "bytes": 30797,
+      "audio": "/audio/ha/physics/electricity-circuits/example-1-1.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 17,
+      "ttsWords": 18
+    },
+    "ha/physics/electricity-circuits/see-3": {
+      "hash": "426b810db88785d5",
+      "bytes": 49988,
+      "audio": "/audio/ha/physics/electricity-circuits/see-3.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/physics/electricity-circuits/example-1-3": {
+      "hash": "ffb891383dc3be1a",
+      "bytes": 24604,
+      "audio": "/audio/ha/physics/electricity-circuits/example-1-3.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/physics/electricity-circuits/example-1-2": {
+      "hash": "d21b83fb8383249c",
+      "bytes": 43759,
+      "audio": "/audio/ha/physics/electricity-circuits/example-1-2.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 21,
+      "ttsWords": 26
+    },
+    "ha/physics/electricity-circuits/example-2-1": {
+      "hash": "86ddb53ab323cf42",
+      "bytes": 42174,
+      "audio": "/audio/ha/physics/electricity-circuits/example-2-1.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 24,
+      "ttsWords": 27
+    },
+    "ha/physics/electricity-circuits/example-2-3": {
+      "hash": "720d518f584ec0f7",
+      "bytes": 37227,
+      "audio": "/audio/ha/physics/electricity-circuits/example-2-3.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 21,
+      "ttsWords": 24
+    },
+    "ha/physics/electricity-circuits/example-2-2": {
+      "hash": "da926275baa4a63f",
+      "bytes": 56932,
+      "audio": "/audio/ha/physics/electricity-circuits/example-2-2.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 32,
+      "ttsWords": 39
+    },
+    "ha/physics/electricity-circuits/trap-belief": {
+      "hash": "233d01fbcb819b7c",
+      "bytes": 27934,
+      "audio": "/audio/ha/physics/electricity-circuits/trap-belief.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/physics/electricity-circuits/trap-why": {
+      "hash": "31549406fbd7ebc0",
+      "bytes": 29563,
+      "audio": "/audio/ha/physics/electricity-circuits/trap-why.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/physics/electricity-circuits/recap-1": {
+      "hash": "9a72a8009fe007de",
+      "bytes": 25113,
+      "audio": "/audio/ha/physics/electricity-circuits/recap-1.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/physics/electricity-circuits/trap-fix": {
+      "hash": "21f67c5a3756aebd",
+      "bytes": 28001,
+      "audio": "/audio/ha/physics/electricity-circuits/trap-fix.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/physics/electricity-circuits/recap-2": {
+      "hash": "6f39010e3811355b",
+      "bytes": 28044,
+      "audio": "/audio/ha/physics/electricity-circuits/recap-2.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/physics/electricity-circuits/recap-3": {
+      "hash": "5b029ce497e329dd",
+      "bytes": 23841,
+      "audio": "/audio/ha/physics/electricity-circuits/recap-3.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 18,
+      "ttsWords": 19
+    },
+    "ha/chemistry/moles-calcs/why": {
+      "hash": "ecf77c3aa889dbaa",
+      "bytes": 24222,
+      "audio": "/audio/ha/chemistry/moles-calcs/why.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/physics/electricity-circuits/recap-4": {
+      "hash": "381efde546c150e7",
+      "bytes": 31337,
+      "audio": "/audio/ha/physics/electricity-circuits/recap-4.m4a",
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/chemistry/moles-calcs/idea-1": {
+      "hash": "096d58b880f22b3a",
+      "bytes": 31612,
+      "audio": "/audio/ha/chemistry/moles-calcs/idea-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 13,
+      "ttsWords": 18
+    },
+    "ha/chemistry/moles-calcs/start": {
+      "hash": "a5ae33f8c10268ce",
+      "bytes": 39236,
+      "audio": "/audio/ha/chemistry/moles-calcs/start.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 20,
+      "ttsWords": 25
+    },
+    "ha/chemistry/moles-calcs/idea-2": {
+      "hash": "7f2d402a8d158194",
+      "bytes": 32446,
+      "audio": "/audio/ha/chemistry/moles-calcs/idea-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/chemistry/moles-calcs/idea-5": {
+      "hash": "5e1a46f47a4ee600",
+      "bytes": 25510,
+      "audio": "/audio/ha/chemistry/moles-calcs/idea-5.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 10,
+      "ttsWords": 10
+    },
+    "ha/chemistry/moles-calcs/idea-3": {
+      "hash": "7e161b4000bf0937",
+      "bytes": 44560,
+      "audio": "/audio/ha/chemistry/moles-calcs/idea-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 30,
+      "ttsWords": 30
+    },
+    "ha/chemistry/moles-calcs/idea-4": {
+      "hash": "550967e5ba7adc4e",
+      "bytes": 46607,
+      "audio": "/audio/ha/chemistry/moles-calcs/idea-4.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 28,
+      "ttsWords": 28
+    },
+    "ha/chemistry/moles-calcs/see-1": {
+      "hash": "55d77550b9cfc793",
+      "bytes": 63380,
+      "audio": "/audio/ha/chemistry/moles-calcs/see-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 35,
+      "ttsWords": 48
+    },
+    "ha/chemistry/moles-calcs/example-1-1": {
+      "hash": "ff0397a73f78fa28",
+      "bytes": 41120,
+      "audio": "/audio/ha/chemistry/moles-calcs/example-1-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 25,
+      "ttsWords": 25
+    },
+    "ha/chemistry/moles-calcs/see-3": {
+      "hash": "380a388196a3b006",
+      "bytes": 82752,
+      "audio": "/audio/ha/chemistry/moles-calcs/see-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 49,
+      "ttsWords": 63
+    },
+    "ha/chemistry/moles-calcs/see-2": {
+      "hash": "d9c64afa71df520a",
+      "bytes": 96195,
+      "audio": "/audio/ha/chemistry/moles-calcs/see-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 42,
+      "ttsWords": 73
+    },
+    "ha/chemistry/moles-calcs/example-1-2": {
+      "hash": "476caecf13f125f9",
+      "bytes": 33020,
+      "audio": "/audio/ha/chemistry/moles-calcs/example-1-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 19,
+      "ttsWords": 23
+    },
+    "ha/chemistry/moles-calcs/example-1-3": {
+      "hash": "b38eee6650311bd4",
+      "bytes": 30699,
+      "audio": "/audio/ha/chemistry/moles-calcs/example-1-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 15,
+      "ttsWords": 19
+    },
+    "ha/chemistry/moles-calcs/example-2-1": {
+      "hash": "d41b08bb297a638c",
+      "bytes": 25658,
+      "audio": "/audio/ha/chemistry/moles-calcs/example-2-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 15,
+      "ttsWords": 17
+    },
+    "ha/chemistry/moles-calcs/trap-belief": {
+      "hash": "bdfdef34fd91932a",
+      "bytes": 19742,
+      "audio": "/audio/ha/chemistry/moles-calcs/trap-belief.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/chemistry/moles-calcs/example-2-2": {
+      "hash": "126eafc75690e686",
+      "bytes": 61130,
+      "audio": "/audio/ha/chemistry/moles-calcs/example-2-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 23,
+      "ttsWords": 41
+    },
+    "ha/chemistry/moles-calcs/trap-why": {
+      "hash": "52af502365230f21",
+      "bytes": 33456,
+      "audio": "/audio/ha/chemistry/moles-calcs/trap-why.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 15,
+      "ttsWords": 20
+    },
+    "ha/chemistry/moles-calcs/example-2-3": {
+      "hash": "b6ae05d03f5472de",
+      "bytes": 69163,
+      "audio": "/audio/ha/chemistry/moles-calcs/example-2-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 30,
+      "ttsWords": 47
+    },
+    "ha/chemistry/moles-calcs/trap-fix": {
+      "hash": "138744610a11f5bc",
+      "bytes": 37318,
+      "audio": "/audio/ha/chemistry/moles-calcs/trap-fix.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 24,
+      "ttsWords": 24
+    },
+    "ha/chemistry/moles-calcs/recap-3": {
+      "hash": "56f75accf16ee6cd",
+      "bytes": 29905,
+      "audio": "/audio/ha/chemistry/moles-calcs/recap-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/chemistry/moles-calcs/recap-1": {
+      "hash": "61fa895d2ede2475",
+      "bytes": 42163,
+      "audio": "/audio/ha/chemistry/moles-calcs/recap-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 21,
+      "ttsWords": 26
+    },
+    "ha/chemistry/moles-calcs/recap-2": {
+      "hash": "7010bbe256b41c72",
+      "bytes": 39823,
+      "audio": "/audio/ha/chemistry/moles-calcs/recap-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 30,
+      "ttsWords": 32
+    },
+    "ha/chemistry/moles-calcs/recap-4": {
+      "hash": "0a7fb58f6b0a1ef2",
+      "bytes": 43905,
+      "audio": "/audio/ha/chemistry/moles-calcs/recap-4.m4a",
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/chemistry/equations-stoich/why": {
+      "hash": "384ce242e7034049",
+      "bytes": 23427,
+      "audio": "/audio/ha/chemistry/equations-stoich/why.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/chemistry/equations-stoich/idea-1": {
+      "hash": "a7045b593d1325e5",
+      "bytes": 33699,
+      "audio": "/audio/ha/chemistry/equations-stoich/idea-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/chemistry/equations-stoich/idea-2": {
+      "hash": "f40132881b76b9eb",
+      "bytes": 25461,
+      "audio": "/audio/ha/chemistry/equations-stoich/idea-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/chemistry/equations-stoich/start": {
+      "hash": "d2ae0e9114423d54",
+      "bytes": 44136,
+      "audio": "/audio/ha/chemistry/equations-stoich/start.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/chemistry/equations-stoich/idea-3": {
+      "hash": "956a1e744d1fe2ba",
+      "bytes": 33150,
+      "audio": "/audio/ha/chemistry/equations-stoich/idea-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 25,
+      "ttsWords": 25
+    },
+    "ha/chemistry/equations-stoich/idea-4": {
+      "hash": "041db3689fbde77b",
+      "bytes": 30112,
+      "audio": "/audio/ha/chemistry/equations-stoich/idea-4.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/chemistry/equations-stoich/see-2": {
+      "hash": "408778cc3a69948f",
+      "bytes": 41144,
+      "audio": "/audio/ha/chemistry/equations-stoich/see-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 32,
+      "ttsWords": 32
+    },
+    "ha/chemistry/equations-stoich/see-1": {
+      "hash": "7784fc440a41a43c",
+      "bytes": 46715,
+      "audio": "/audio/ha/chemistry/equations-stoich/see-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 33,
+      "ttsWords": 33
+    },
+    "ha/chemistry/equations-stoich/example-1-1": {
+      "hash": "23bab9a55e4e9c49",
+      "bytes": 26474,
+      "audio": "/audio/ha/chemistry/equations-stoich/example-1-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/chemistry/equations-stoich/see-3": {
+      "hash": "ea6d37a9ed581e25",
+      "bytes": 40474,
+      "audio": "/audio/ha/chemistry/equations-stoich/see-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 29,
+      "ttsWords": 29
+    },
+    "ha/chemistry/equations-stoich/example-1-2": {
+      "hash": "73a5bcd9e2124a70",
+      "bytes": 22480,
+      "audio": "/audio/ha/chemistry/equations-stoich/example-1-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/chemistry/equations-stoich/example-1-3": {
+      "hash": "db7973b31ba51051",
+      "bytes": 23342,
+      "audio": "/audio/ha/chemistry/equations-stoich/example-1-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/chemistry/equations-stoich/example-2-2": {
+      "hash": "da94d0713d5c511d",
+      "bytes": 19842,
+      "audio": "/audio/ha/chemistry/equations-stoich/example-2-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/chemistry/equations-stoich/example-2-1": {
+      "hash": "5bfb63ab8e47dafb",
+      "bytes": 30656,
+      "audio": "/audio/ha/chemistry/equations-stoich/example-2-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 14,
+      "ttsWords": 20
+    },
+    "ha/chemistry/equations-stoich/trap-belief": {
+      "hash": "d7afed35b1bf3342",
+      "bytes": 19457,
+      "audio": "/audio/ha/chemistry/equations-stoich/trap-belief.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/chemistry/equations-stoich/example-2-3": {
+      "hash": "4abc8b4287946b4c",
+      "bytes": 29241,
+      "audio": "/audio/ha/chemistry/equations-stoich/example-2-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 11,
+      "ttsWords": 17
+    },
+    "ha/chemistry/equations-stoich/trap-fix": {
+      "hash": "f47f94dd44971c08",
+      "bytes": 19746,
+      "audio": "/audio/ha/chemistry/equations-stoich/trap-fix.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/chemistry/equations-stoich/recap-1": {
+      "hash": "e9fab78e51469495",
+      "bytes": 17405,
+      "audio": "/audio/ha/chemistry/equations-stoich/recap-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 9,
+      "ttsWords": 9
+    },
+    "ha/chemistry/equations-stoich/trap-why": {
+      "hash": "f3a5b49d6836dfe4",
+      "bytes": 32416,
+      "audio": "/audio/ha/chemistry/equations-stoich/trap-why.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/chemistry/equations-stoich/recap-2": {
+      "hash": "80192ebf82951e90",
+      "bytes": 23064,
+      "audio": "/audio/ha/chemistry/equations-stoich/recap-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 10,
+      "ttsWords": 10
+    },
+    "ha/chemistry/equations-stoich/recap-3": {
+      "hash": "07954ddc9f132d5d",
+      "bytes": 15512,
+      "audio": "/audio/ha/chemistry/equations-stoich/recap-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 9,
+      "ttsWords": 9
+    },
+    "ha/chemistry/equations-stoich/recap-4": {
+      "hash": "4c425af19fdd4b79",
+      "bytes": 22940,
+      "audio": "/audio/ha/chemistry/equations-stoich/recap-4.m4a",
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/chemistry/energy-changes/start": {
+      "hash": "e75c2b7cb700dee2",
+      "bytes": 25733,
+      "audio": "/audio/ha/chemistry/energy-changes/start.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/chemistry/energy-changes/why": {
+      "hash": "045c35df0e355661",
+      "bytes": 39136,
+      "audio": "/audio/ha/chemistry/energy-changes/why.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/chemistry/energy-changes/idea-1": {
+      "hash": "0eecf5a16cfec898",
+      "bytes": 35133,
+      "audio": "/audio/ha/chemistry/energy-changes/idea-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/chemistry/energy-changes/idea-2": {
+      "hash": "ce8b4334bfb25198",
+      "bytes": 31361,
+      "audio": "/audio/ha/chemistry/energy-changes/idea-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/chemistry/energy-changes/idea-3": {
+      "hash": "548ae46d0bed4e4f",
+      "bytes": 38445,
+      "audio": "/audio/ha/chemistry/energy-changes/idea-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/chemistry/energy-changes/idea-4": {
+      "hash": "27ba2fda84cfd889",
+      "bytes": 29370,
+      "audio": "/audio/ha/chemistry/energy-changes/idea-4.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/chemistry/energy-changes/see-1": {
+      "hash": "652140b1497c4d03",
+      "bytes": 42235,
+      "audio": "/audio/ha/chemistry/energy-changes/see-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/chemistry/energy-changes/see-3": {
+      "hash": "28b810c2169645c6",
+      "bytes": 42486,
+      "audio": "/audio/ha/chemistry/energy-changes/see-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/chemistry/energy-changes/example-1-1": {
+      "hash": "577aa6583b2f793a",
+      "bytes": 33999,
+      "audio": "/audio/ha/chemistry/energy-changes/example-1-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 22,
+      "ttsWords": 24
+    },
+    "ha/chemistry/energy-changes/see-2": {
+      "hash": "1630fc2c026cc10c",
+      "bytes": 72290,
+      "audio": "/audio/ha/chemistry/energy-changes/see-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 33,
+      "ttsWords": 53
+    },
+    "ha/chemistry/energy-changes/example-1-2": {
+      "hash": "3729b164c3f2d45b",
+      "bytes": 58367,
+      "audio": "/audio/ha/chemistry/energy-changes/example-1-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 21,
+      "ttsWords": 39
+    },
+    "ha/chemistry/energy-changes/example-1-3": {
+      "hash": "83948f12891fe00c",
+      "bytes": 51869,
+      "audio": "/audio/ha/chemistry/energy-changes/example-1-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 21,
+      "ttsWords": 35
+    },
+    "ha/chemistry/energy-changes/example-2-1": {
+      "hash": "51273d28d76e723f",
+      "bytes": 64694,
+      "audio": "/audio/ha/chemistry/energy-changes/example-2-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 30,
+      "ttsWords": 47
+    },
+    "ha/chemistry/energy-changes/example-2-2": {
+      "hash": "416471e65e42b94f",
+      "bytes": 55817,
+      "audio": "/audio/ha/chemistry/energy-changes/example-2-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 24,
+      "ttsWords": 40
+    },
+    "ha/chemistry/energy-changes/trap-belief": {
+      "hash": "e5d654111eea47fd",
+      "bytes": 25352,
+      "audio": "/audio/ha/chemistry/energy-changes/trap-belief.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/chemistry/energy-changes/trap-why": {
+      "hash": "d45515a6ebb553d4",
+      "bytes": 21763,
+      "audio": "/audio/ha/chemistry/energy-changes/trap-why.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/chemistry/energy-changes/example-2-3": {
+      "hash": "2f2a678fe53156d7",
+      "bytes": 67856,
+      "audio": "/audio/ha/chemistry/energy-changes/example-2-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 20,
+      "ttsWords": 44
+    },
+    "ha/chemistry/energy-changes/trap-fix": {
+      "hash": "8772210bfc18109a",
+      "bytes": 37167,
+      "audio": "/audio/ha/chemistry/energy-changes/trap-fix.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 23,
+      "ttsWords": 23
+    },
+    "ha/chemistry/energy-changes/recap-1": {
+      "hash": "262576aacffd153c",
+      "bytes": 35563,
+      "audio": "/audio/ha/chemistry/energy-changes/recap-1.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/chemistry/energy-changes/recap-3": {
+      "hash": "40e3c28c834d6d90",
+      "bytes": 25815,
+      "audio": "/audio/ha/chemistry/energy-changes/recap-3.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 20,
+      "ttsWords": 21
+    },
+    "ha/chemistry/energy-changes/recap-2": {
+      "hash": "e7b6cd063b4d3810",
+      "bytes": 39502,
+      "audio": "/audio/ha/chemistry/energy-changes/recap-2.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 24,
+      "ttsWords": 25
+    },
+    "ha/biology/cells/start": {
+      "hash": "3a0e674f893c7b91",
+      "bytes": 22006,
+      "audio": "/audio/ha/biology/cells/start.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/chemistry/energy-changes/recap-4": {
+      "hash": "4a387385b1431a8f",
+      "bytes": 44161,
+      "audio": "/audio/ha/chemistry/energy-changes/recap-4.m4a",
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "words": 28,
+      "ttsWords": 28
+    },
+    "ha/biology/cells/idea-1": {
+      "hash": "102c5c107503953a",
+      "bytes": 18876,
+      "audio": "/audio/ha/biology/cells/idea-1.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 11,
+      "ttsWords": 11
+    },
+    "ha/biology/cells/why": {
+      "hash": "553fb4e8bd5773ff",
+      "bytes": 32329,
+      "audio": "/audio/ha/biology/cells/why.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/biology/cells/idea-2": {
+      "hash": "e50e7dd3d9845e26",
+      "bytes": 26621,
+      "audio": "/audio/ha/biology/cells/idea-2.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/biology/cells/idea-3": {
+      "hash": "3e6579c0f9789033",
+      "bytes": 21697,
+      "audio": "/audio/ha/biology/cells/idea-3.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/biology/cells/idea-4": {
+      "hash": "793a2c442faa6e0e",
+      "bytes": 34622,
+      "audio": "/audio/ha/biology/cells/idea-4.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/biology/cells/see-1": {
+      "hash": "ffc0b16996c157e2",
+      "bytes": 26928,
+      "audio": "/audio/ha/biology/cells/see-1.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/biology/cells/example-1-1": {
+      "hash": "7679d40719f3455b",
+      "bytes": 24339,
+      "audio": "/audio/ha/biology/cells/example-1-1.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 15,
+      "ttsWords": 15
+    },
+    "ha/biology/cells/see-3": {
+      "hash": "140fdb66489a6c94",
+      "bytes": 41210,
+      "audio": "/audio/ha/biology/cells/see-3.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/biology/cells/example-1-2": {
+      "hash": "e4180c34c4305b8e",
+      "bytes": 31149,
+      "audio": "/audio/ha/biology/cells/example-1-2.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/biology/cells/see-2": {
+      "hash": "ac5f1ef4092b3c83",
+      "bytes": 68281,
+      "audio": "/audio/ha/biology/cells/see-2.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 41,
+      "ttsWords": 41
+    },
+    "ha/biology/cells/example-1-3": {
+      "hash": "4d11866b0ec7c72d",
+      "bytes": 32638,
+      "audio": "/audio/ha/biology/cells/example-1-3.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/biology/cells/example-2-1": {
+      "hash": "d69698d5589f5868",
+      "bytes": 29900,
+      "audio": "/audio/ha/biology/cells/example-2-1.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 19,
+      "ttsWords": 19
+    },
+    "ha/biology/cells/example-2-2": {
+      "hash": "5c01b2554b3ea147",
+      "bytes": 40362,
+      "audio": "/audio/ha/biology/cells/example-2-2.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/biology/cells/trap-why": {
+      "hash": "d253265fb6eb86e2",
+      "bytes": 17054,
+      "audio": "/audio/ha/biology/cells/trap-why.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 8,
+      "ttsWords": 8
+    },
+    "ha/biology/cells/trap-belief": {
+      "hash": "8ffcc662863b7a5d",
+      "bytes": 16639,
+      "audio": "/audio/ha/biology/cells/trap-belief.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 10,
+      "ttsWords": 10
+    },
+    "ha/biology/cells/example-2-3": {
+      "hash": "3e201912368428d7",
+      "bytes": 38405,
+      "audio": "/audio/ha/biology/cells/example-2-3.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 27,
+      "ttsWords": 27
+    },
+    "ha/biology/cells/trap-fix": {
+      "hash": "c37e80c2bfd8e5f0",
+      "bytes": 21090,
+      "audio": "/audio/ha/biology/cells/trap-fix.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/biology/cells/recap-1": {
+      "hash": "711f618cc26beae8",
+      "bytes": 29115,
+      "audio": "/audio/ha/biology/cells/recap-1.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/biology/cells/recap-3": {
+      "hash": "d5e6e77bf1a1f61a",
+      "bytes": 24902,
+      "audio": "/audio/ha/biology/cells/recap-3.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/biology/cells/recap-2": {
+      "hash": "1e74e989a82182cb",
+      "bytes": 39936,
+      "audio": "/audio/ha/biology/cells/recap-2.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/biology/cells/recap-4": {
+      "hash": "5a3405a9dfe361a3",
+      "bytes": 35464,
+      "audio": "/audio/ha/biology/cells/recap-4.m4a",
+      "subject": "biology",
+      "conceptId": "cells",
+      "words": 20,
+      "ttsWords": 20
+    },
+    "ha/biology/photosynthesis/start": {
+      "hash": "3bf37006942d3792",
+      "bytes": 30035,
+      "audio": "/audio/ha/biology/photosynthesis/start.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/biology/photosynthesis/idea-1": {
+      "hash": "8071fa9af48dda1e",
+      "bytes": 25205,
+      "audio": "/audio/ha/biology/photosynthesis/idea-1.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/biology/photosynthesis/why": {
+      "hash": "f7fc0081f4088fe4",
+      "bytes": 43005,
+      "audio": "/audio/ha/biology/photosynthesis/why.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/biology/photosynthesis/idea-2": {
+      "hash": "1453413c90e2f80c",
+      "bytes": 23881,
+      "audio": "/audio/ha/biology/photosynthesis/idea-2.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/biology/photosynthesis/idea-3": {
+      "hash": "3fb934db65e4c7f9",
+      "bytes": 29895,
+      "audio": "/audio/ha/biology/photosynthesis/idea-3.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 14,
+      "ttsWords": 14
+    },
+    "ha/biology/photosynthesis/idea-4": {
+      "hash": "524bd8d26aca84ff",
+      "bytes": 32454,
+      "audio": "/audio/ha/biology/photosynthesis/idea-4.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/biology/photosynthesis/see-1": {
+      "hash": "c2fb2db1842e3e56",
+      "bytes": 47246,
+      "audio": "/audio/ha/biology/photosynthesis/see-1.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 34,
+      "ttsWords": 34
+    },
+    "ha/biology/photosynthesis/see-2": {
+      "hash": "932e8d6d95da4382",
+      "bytes": 44818,
+      "audio": "/audio/ha/biology/photosynthesis/see-2.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/biology/photosynthesis/see-3": {
+      "hash": "d348538537e0c740",
+      "bytes": 45865,
+      "audio": "/audio/ha/biology/photosynthesis/see-3.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 24,
+      "ttsWords": 24
+    },
+    "ha/biology/photosynthesis/example-1-2": {
+      "hash": "f1d02bac3af6ade8",
+      "bytes": 26845,
+      "audio": "/audio/ha/biology/photosynthesis/example-1-2.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 16,
+      "ttsWords": 16
+    },
+    "ha/biology/photosynthesis/example-1-3": {
+      "hash": "70eabc7c3234e98e",
+      "bytes": 17751,
+      "audio": "/audio/ha/biology/photosynthesis/example-1-3.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 9,
+      "ttsWords": 9
+    },
+    "ha/biology/photosynthesis/example-1-1": {
+      "hash": "930c363b5378700c",
+      "bytes": 50207,
+      "audio": "/audio/ha/biology/photosynthesis/example-1-1.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 29,
+      "ttsWords": 29
+    },
+    "ha/biology/photosynthesis/example-2-1": {
+      "hash": "4fbe4cec96d36070",
+      "bytes": 20639,
+      "audio": "/audio/ha/biology/photosynthesis/example-2-1.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 10,
+      "ttsWords": 10
+    },
+    "ha/biology/photosynthesis/example-2-3": {
+      "hash": "a434173f9d6cd037",
+      "bytes": 21069,
+      "audio": "/audio/ha/biology/photosynthesis/example-2-3.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 9,
+      "ttsWords": 9
+    },
+    "ha/biology/photosynthesis/trap-belief": {
+      "hash": "5d371b6525d6818b",
+      "bytes": 24277,
+      "audio": "/audio/ha/biology/photosynthesis/trap-belief.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 13,
+      "ttsWords": 13
+    },
+    "ha/biology/photosynthesis/example-2-2": {
+      "hash": "91be5213693f65d1",
+      "bytes": 33977,
+      "audio": "/audio/ha/biology/photosynthesis/example-2-2.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 18,
+      "ttsWords": 18
+    },
+    "ha/biology/photosynthesis/trap-why": {
+      "hash": "266a09894bc908b8",
+      "bytes": 34246,
+      "audio": "/audio/ha/biology/photosynthesis/trap-why.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 21,
+      "ttsWords": 21
+    },
+    "ha/biology/photosynthesis/trap-fix": {
+      "hash": "23d8e4a010dc2341",
+      "bytes": 35713,
+      "audio": "/audio/ha/biology/photosynthesis/trap-fix.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/biology/photosynthesis/recap-1": {
+      "hash": "4588d2ecf04514ef",
+      "bytes": 38841,
+      "audio": "/audio/ha/biology/photosynthesis/recap-1.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/biology/photosynthesis/recap-2": {
+      "hash": "cc1d122de7c3b8ee",
+      "bytes": 34365,
+      "audio": "/audio/ha/biology/photosynthesis/recap-2.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 22,
+      "ttsWords": 22
+    },
+    "ha/biology/photosynthesis/recap-3": {
+      "hash": "feb6eb50cf81b889",
+      "bytes": 24039,
+      "audio": "/audio/ha/biology/photosynthesis/recap-3.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 12,
+      "ttsWords": 12
+    },
+    "ha/biology/photosynthesis/recap-4": {
+      "hash": "ce76cd4c5b564cb0",
+      "bytes": 34144,
+      "audio": "/audio/ha/biology/photosynthesis/recap-4.m4a",
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "words": 17,
+      "ttsWords": 17
+    },
+    "ha/maths/instructions/marked-check": {
+      "hash": "d09ff50a4af6bff6",
+      "bytes": 78604,
+      "audio": "/audio/ha/maths/instructions/marked-check.m4a",
+      "subject": "maths",
+      "conceptId": "instructions",
+      "words": 45,
+      "ttsWords": 45
+    },
+    "ha/chemistry/instructions/marked-check": {
+      "hash": "745ffee7296cff36",
+      "bytes": 81455,
+      "audio": "/audio/ha/chemistry/instructions/marked-check.m4a",
+      "subject": "chemistry",
+      "conceptId": "instructions",
+      "words": 46,
+      "ttsWords": 46
+    },
+    "ha/physics/instructions/marked-check": {
+      "hash": "26997ed6012a05ed",
+      "bytes": 78290,
+      "audio": "/audio/ha/physics/instructions/marked-check.m4a",
+      "subject": "physics",
+      "conceptId": "instructions",
+      "words": 45,
+      "ttsWords": 45
+    },
+    "ha/biology/instructions/marked-check": {
+      "hash": "f25237ad9e4a6d43",
+      "bytes": 78051,
+      "audio": "/audio/ha/biology/instructions/marked-check.m4a",
+      "subject": "biology",
+      "conceptId": "instructions",
+      "words": 46,
+      "ttsWords": 46
+    },
+    "ha/computing/instructions/marked-check": {
+      "hash": "f32ea1d8175db76f",
+      "bytes": 78514,
+      "audio": "/audio/ha/computing/instructions/marked-check.m4a",
+      "subject": "computing",
+      "conceptId": "instructions",
+      "words": 45,
+      "ttsWords": 45
+    }
+  },
+  "lessons": {
+    "maths/place-value": {
+      "subject": "maths",
+      "conceptId": "place-value",
+      "frames": 20,
+      "bytes": 565531
+    },
+    "maths/multiplication": {
+      "subject": "maths",
+      "conceptId": "multiplication",
+      "frames": 22,
+      "bytes": 787614
+    },
+    "maths/negatives": {
+      "subject": "maths",
+      "conceptId": "negatives",
+      "frames": 22,
+      "bytes": 677710
+    },
+    "maths/fractions": {
+      "subject": "maths",
+      "conceptId": "fractions",
+      "frames": 22,
+      "bytes": 692071
+    },
+    "maths/fraction-ops": {
+      "subject": "maths",
+      "conceptId": "fraction-ops",
+      "frames": 22,
+      "bytes": 797810
+    },
+    "maths/factors-primes": {
+      "subject": "maths",
+      "conceptId": "factors-primes",
+      "frames": 22,
+      "bytes": 873100
+    },
+    "maths/decimals": {
+      "subject": "maths",
+      "conceptId": "decimals",
+      "frames": 23,
+      "bytes": 830562
+    },
+    "maths/percentages": {
+      "subject": "maths",
+      "conceptId": "percentages",
+      "frames": 21,
+      "bytes": 766301
+    },
+    "maths/order-ops": {
+      "subject": "maths",
+      "conceptId": "order-ops",
+      "frames": 21,
+      "bytes": 650089
+    },
+    "maths/indices-intro": {
+      "subject": "maths",
+      "conceptId": "indices-intro",
+      "frames": 22,
+      "bytes": 899925
+    },
+    "maths/algebra-expressions": {
+      "subject": "maths",
+      "conceptId": "algebra-expressions",
+      "frames": 22,
+      "bytes": 803518
+    },
+    "maths/algebra-expand": {
+      "subject": "maths",
+      "conceptId": "algebra-expand",
+      "frames": 22,
+      "bytes": 821450
+    },
+    "maths/linear-equations": {
+      "subject": "maths",
+      "conceptId": "linear-equations",
+      "frames": 22,
+      "bytes": 820896
+    },
+    "maths/coordinates": {
+      "subject": "maths",
+      "conceptId": "coordinates",
+      "frames": 22,
+      "bytes": 776712
+    },
+    "maths/straight-lines": {
+      "subject": "maths",
+      "conceptId": "straight-lines",
+      "frames": 22,
+      "bytes": 752531
+    },
+    "maths/quadratics": {
+      "subject": "maths",
+      "conceptId": "quadratics",
+      "frames": 21,
+      "bytes": 789886
+    },
+    "maths/surds": {
+      "subject": "maths",
+      "conceptId": "surds",
+      "frames": 22,
+      "bytes": 987219
+    },
+    "maths/completing-square": {
+      "subject": "maths",
+      "conceptId": "completing-square",
+      "frames": 22,
+      "bytes": 746028
+    },
+    "physics/electricity-circuits": {
+      "subject": "physics",
+      "conceptId": "electricity-circuits",
+      "frames": 22,
+      "bytes": 703206
+    },
+    "chemistry/moles-calcs": {
+      "subject": "chemistry",
+      "conceptId": "moles-calcs",
+      "frames": 23,
+      "bytes": 993622
+    },
+    "chemistry/equations-stoich": {
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "frames": 22,
+      "bytes": 620893
+    },
+    "chemistry/energy-changes": {
+      "subject": "chemistry",
+      "conceptId": "energy-changes",
+      "frames": 22,
+      "bytes": 918114
+    },
+    "biology/cells": {
+      "subject": "biology",
+      "conceptId": "cells",
+      "frames": 22,
+      "bytes": 673563
+    },
+    "biology/photosynthesis": {
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "frames": 22,
+      "bytes": 718517
+    },
+    "maths/instructions": {
+      "subject": "maths",
+      "conceptId": "instructions",
+      "frames": 1,
+      "bytes": 78604
+    },
+    "chemistry/instructions": {
+      "subject": "chemistry",
+      "conceptId": "instructions",
+      "frames": 1,
+      "bytes": 81455
+    },
+    "physics/instructions": {
+      "subject": "physics",
+      "conceptId": "instructions",
+      "frames": 1,
+      "bytes": 78290
+    },
+    "biology/instructions": {
+      "subject": "biology",
+      "conceptId": "instructions",
+      "frames": 1,
+      "bytes": 78051
+    },
+    "computing/instructions": {
+      "subject": "computing",
+      "conceptId": "instructions",
+      "frames": 1,
+      "bytes": 78514
+    }
+  },
+  "renderedAt": "2026-12-16T02:37:02.278Z",
+  "totals": {
+    "lessons": 24,
+    "subjects": 5,
+    "frames": 530,
+    "lessonFrames": 525,
+    "instructionClips": 5
+  }
+}

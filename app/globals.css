@@ -5031,3 +5031,96 @@ h1 { overflow-wrap: break-word; }
     overflow: visible;
   }
 }
+
+/* ── HAUSA: LINE HEIGHT, LONG WORDS AND FORMULA ISOLATION ──────────────────
+   Hausa reads left to right with boko and the hooked letters ɓ, ɗ, ƙ and ƴ.
+   Hooked letters and long words (for example maɗaukaki, daidaitawa,
+   lissafin) need a little more line height and must wrap rather than clip at
+   320 px. Maths, formulae, Latin variables and code stay isolated LTR. */
+[lang="ha"],
+[lang="ha"] .reading,
+[lang="ha"] .lesson-text,
+[lang="ha"] .lesson-frame-body,
+[lang="ha"] .lesson-frame-caption,
+[lang="ha"] .lesson-frame-note,
+[lang="ha"] .lede,
+[lang="ha"] .lead,
+[lang="ha"] .audio-caption,
+[lang="ha"] .audio-transcript-list,
+[lang="ha"] .authored-lesson p,
+[lang="ha"] .authored-lesson li,
+[lang="ha"] .lesson-studio p,
+[lang="ha"] .lesson-studio li {
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+[lang="ha"] h1,
+[lang="ha"] h1.visually-small,
+[lang="ha"] h2,
+[lang="ha"] h3,
+[lang="ha"] h4,
+[lang="ha"] .lesson-frame-title,
+[lang="ha"] .lesson-card-title {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+[lang="ha"] button,
+[lang="ha"] .btn,
+[lang="ha"] summary,
+[lang="ha"] label,
+[lang="ha"] .tag,
+[lang="ha"] .eyebrow,
+[lang="ha"] .lesson-flashcard-front,
+[lang="ha"] .lesson-flashcard-back {
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+[lang="ha"] .math {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+[lang="ha"] .math .mfrac,
+[lang="ha"] .math .mrad,
+[lang="ha"] .math .mmatrix {
+  direction: ltr;
+}
+[lang="ha"] .math-notation,
+[lang="ha"] .lesson-frame-notation,
+[lang="ha"] .code-block,
+[lang="ha"] pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+[lang="ha"] .lesson-frame-figure svg,
+[lang="ha"] .authored-figure svg,
+[lang="ha"] .authored-block svg,
+[lang="ha"] .qfigure svg {
+  direction: ltr;
+}
+@media (max-width: 360px) {
+  [lang="ha"],
+  [lang="ha"] .reading,
+  [lang="ha"] .lesson-text,
+  [lang="ha"] .lesson-frame-body,
+  [lang="ha"] .lesson-frame-caption,
+  [lang="ha"] .lesson-frame-note,
+  [lang="ha"] .lede,
+  [lang="ha"] .lead,
+  [lang="ha"] .audio-caption,
+  [lang="ha"] .audio-transcript-list,
+  [lang="ha"] .authored-lesson p,
+  [lang="ha"] .authored-lesson li,
+  [lang="ha"] .lesson-studio p,
+  [lang="ha"] .lesson-studio li {
+    line-height: 1.85;
+  }
+  [lang="ha"] .authored-figure,
+  [lang="ha"] .authored-block figure {
+    overflow: visible;
+  }
+  [lang="ha"] .audio-title,
+  [lang="ha"] .lesson-card-title {
+    overflow-wrap: anywhere;
+  }
+}

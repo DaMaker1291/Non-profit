@@ -101,6 +101,7 @@ export function audioRoot(subject: AudioSubject | string): string {
 /** Bengali audio lives under its own root, so it can never collide with the
  *  English take of the same lesson and a voice cannot mix languages. */
 function localizedAudioRoot(subject: AudioSubject | string, language = "en"): string {
+  if (language === "ha") return `/audio/ha/${subject}`;
   return language === "bn" ? `/audio/bn/${subject}` : audioRoot(subject);
 }
 
@@ -120,6 +121,14 @@ export function markedCheckAudio(subject: AudioSubject | string, language = "en"
 /** Spoken before a marked check in THIS subject. It says what the check asks,
  *  how to hear it again, and that the page explains the answer. */
 export function markedCheckInstructions(subject: AudioSubject | string, language = "en"): string {
+  if (language === "ha") {
+    const names: Record<string, string> = {
+      maths: "lissafi", chemistry: "kimiyyar sinadari", physics: "fizik", biology: "ilmin halitta", computing: "kwamfuta",
+    };
+    return `Wannan gwajin ${names[subject] ?? subject} ne mai maki. Saurari tambayar, sannan ka zaɓi amsa ɗaya. ` +
+      "Za ka iya sake sauraron tambayar da amsoshin da maɓallin sauti da ke gefensa. " +
+      "Ana ba da makin amsarka da zarar ka zaɓe ta. Bayan haka shafin zai gaya maka ma'anar amsarka.";
+  }
   if (language === "bn") {
     const names: Record<string, string> = {
       maths: "গণিত", chemistry: "রসায়ন", physics: "পদার্থবিজ্ঞান", biology: "জীববিজ্ঞান", computing: "কম্পিউটিং",
