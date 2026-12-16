@@ -459,6 +459,11 @@ export default function TeacherPage() {
             {t("teach.entryStudent")}{" "}
             <Link href={state ? "/dashboard" : "/onboarding"}>{state ? t("nav.home") : t("home.start")}</Link>
           </p>
+          <p className="small muted" style={{ marginTop: 10, marginBottom: 0 }}>
+            Not a class teacher, or want the printable pre/post test first?{" "}
+            <Link href="/class-test">Open the class test pack</Link>{" · "}
+            <Link href="/for-teachers">Read the short teacher page</Link>.
+          </p>
         </div>
       </main>
     );

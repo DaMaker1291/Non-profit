@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
+import { DraftNoticeDetails } from "@/components/draft-notice-details";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
 import AudioTranscript from "@/components/audio-transcript";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
@@ -245,94 +246,7 @@ export default async function PublicLessonPage(
       </p>
       <h1 lang={lessonLang}>{pageTitle}</h1>
       <p className="lede" style={{ maxWidth: 760 }}>{c.blurb}</p>
-      <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        {lessonLang === "bn" ? (
-          <>
-            <span lang="bn">{ui.draftNoticeBn}</span>{" "}
-            <span lang="en">{ui.draftNoticeBnEn}</span>
-          </>
-        ) : lessonLang === "id" ? (
-          <>
-            <span lang="id">{ui.draftNoticeId}</span>{" "}
-            <span lang="en">{ui.draftNoticeIdEn}</span>
-          </>
-        ) : lessonLang === "vi" ? (
-          <>
-            <span lang="vi">{ui.draftNoticeVi}</span>{" "}
-            <span lang="en">{ui.draftNoticeViEn}</span>
-          </>
-        ) : lessonLang === "am" ? (
-          <>
-            <span lang="am">{ui.draftNoticeAm}</span>{" "}
-            <span lang="en">{ui.draftNoticeAmEn}</span>
-          </>
-        ) : lessonLang === "ha" ? (
-          <>
-            <span lang="ha">{ui.draftNoticeHa}</span>{" "}
-            <span lang="en">{ui.draftNoticeHaEn}</span>
-          </>
-        ) : lessonLang === "hi" ? (
-          <>
-            <span lang="hi">{ui.draftNoticeHi}</span>{" "}
-            <span lang="en">{ui.draftNoticeHiEn}</span>
-          </>
-        ) : lessonLang === "ar" ? (
-          <>
-            <span lang="ar">{ui.draftNoticeAr}</span>{" "}
-            <span lang="en">{ui.draftNoticeArEn}</span>
-          </>
-        ) : lessonLang === "es" ? (
-          <>
-            <span lang="es">{ui.draftNoticeEs}</span>{" "}
-            <span lang="en">{ui.draftNoticeEsEn}</span>
-          </>
-        ) : lessonLang === "pt" ? (
-          <>
-            <span lang="pt">{ui.draftNoticePt}</span>{" "}
-            <span lang="en">{ui.draftNoticePtEn}</span>
-          </>
-        ) : lessonLang === "fr" ? (
-          <>
-            <span lang="fr">{ui.draftNoticeFr}</span>{" "}
-            <span lang="en">{ui.draftNoticeFrEn}</span>
-          </>
-        ) : (
-          <>
-            <span lang="sw">{ui.draftNoticeSw}</span>{" "}
-            <span lang="en">{ui.draftNoticeEn}</span>
-            <br />
-            <span lang="fr">{ui.draftNoticeFr}</span>{" "}
-            <span lang="en">{ui.draftNoticeFrEn}</span>
-            <br />
-            <span lang="pt">{ui.draftNoticePt}</span>{" "}
-            <span lang="en">{ui.draftNoticePtEn}</span>
-            <br />
-            <span lang="es">{ui.draftNoticeEs}</span>{" "}
-            <span lang="en">{ui.draftNoticeEsEn}</span>
-            <br />
-            <span lang="ar">{ui.draftNoticeAr}</span>{" "}
-            <span lang="en">{ui.draftNoticeArEn}</span>
-            <br />
-            <span lang="hi">{ui.draftNoticeHi}</span>{" "}
-            <span lang="en">{ui.draftNoticeHiEn}</span>
-            <br />
-            <span lang="bn">{ui.draftNoticeBn}</span>{" "}
-            <span lang="en">{ui.draftNoticeBnEn}</span>
-            <br />
-            <span lang="ha">{ui.draftNoticeHa}</span>{" "}
-            <span lang="en">{ui.draftNoticeHaEn}</span>
-            <br />
-            <span lang="am">{ui.draftNoticeAm}</span>{" "}
-            <span lang="en">{ui.draftNoticeAmEn}</span>
-            <br />
-            <span lang="id">{ui.draftNoticeId}</span>{" "}
-            <span lang="en">{ui.draftNoticeIdEn}</span>
-            <br />
-            <span lang="vi">{ui.draftNoticeVi}</span>{" "}
-            <span lang="en">{ui.draftNoticeViEn}</span>
-          </>
-        )}
-      </p>
+      <DraftNoticeDetails lessonLang={lessonLang} />
 
       <p className="small muted" style={{ margin: "0 0 10px" }}>
         {path.route
@@ -444,7 +358,7 @@ export default async function PublicLessonPage(
           )}</p>
         <div className="actions" style={{ marginTop: 10 }}>
           <a className="btn" href="#lesson-studio">{lessonLang === "bn" ? "হেঁটে দেখা শুরু করুন →" : lessonLang === "id" ? "Mulai penelusuran →" : lessonLang === "vi" ? "Bắt đầu xem từng bước →" : lessonLang === "am" ? "የአካሄድ ጉዞውን ይጀምሩ →" : lessonLang === "ha" ? "Fara tafiyar mataki-mataki →" : lessonLang === "hi" ? "भ्रमण शुरू करें →" : lessonLang === "ar" ? "ابدأ الجولة →" : lessonLang === "es" ? "Empezar el recorrido →" : lessonLang === "pt" ? "Começar o percurso →" : lessonLang === "fr" ? "Commencer le parcours →" : lessonLang === "sw" ? "Anza mwongozo →" : "Start the walkthrough →"}</a>
-          <Link className="btn secondary" href={`/try/${c.id}`}>{lessonLang === "bn" ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : lessonLang === "id" ? "Coba soal bertanda lain →" : lessonLang === "vi" ? "Thử một câu hỏi có chấm điểm khác →" : lessonLang === "am" ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : lessonLang === "ha" ? "Gwada wata tambaya mai alama →" : lessonLang === "hi" ? "एक और अंकित प्रश्न आज़माइए →" : lessonLang === "ar" ? "جرّب سؤالًا مُصحَّحًا آخر →" : lessonLang === "es" ? "Probar otra pregunta calificada →" : lessonLang === "pt" ? "Tentar outra pergunta avaliada →" : lessonLang === "fr" ? "Essayer une autre question notée →" : lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
+          <Link className="btn secondary" href={lessonLang === "en" ? `/try/${c.id}` : "#lesson-assessment"}>{lessonLang === "bn" ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : lessonLang === "id" ? "Coba soal bertanda lain →" : lessonLang === "vi" ? "Thử một câu hỏi có chấm điểm khác →" : lessonLang === "am" ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : lessonLang === "ha" ? "Gwada wata tambaya mai alama →" : lessonLang === "hi" ? "एक और अंकित प्रश्न आज़माइए →" : lessonLang === "ar" ? "جرّب سؤالًا مُصحَّحًا آخر →" : lessonLang === "es" ? "Probar otra pregunta calificada →" : lessonLang === "pt" ? "Tentar outra pergunta avaliada →" : lessonLang === "fr" ? "Essayer une autre question notée →" : lessonLang === "sw" ? "Jaribu swali lingine la alama →" : "Try another marked question →"}</Link>
           {spoken && (
             <SpeakButton
               text={spoken}
@@ -728,9 +642,11 @@ export default async function PublicLessonPage(
                   so no one can claim it improves learning.
                 </p>
                 <p style={{ margin: 0 }}>
-                  {lessonLang === "sw"
-                    ? "Maandishi ya somo hili ni rasimu ya Kiswahili. Sauti ya kusoma inategemea sauti za kifaa chako; hakuna rekodi ya sauti ya Kiswahili iliyothibitishwa."
-                    : "The teaching text is in English, and the read-aloud voice speaks English. These full lesson texts are not translated into the other interface languages; a draft Swahili version is available from the language menu."}{" "}
+                  {lessonLang === "sw" ? (
+                    <span lang="sw">Maandishi ya somo hili ni rasimu ya Kiswahili. Sauti ya kusoma inategemea sauti za kifaa chako; hakuna rekodi ya sauti ya Kiswahili iliyothibitishwa.</span>
+                  ) : (
+                    <span lang="en">The teaching text is in English, and the read-aloud voice speaks English. These full lesson texts are not translated into the other interface languages; a draft Swahili version is available from the language menu.</span>
+                  )}{" "}
                   {hasTeachingSources && (
                     <a href={`#teaching-sources-${c.id}`}>See the second explanation.</a>
                   )}

@@ -321,7 +321,10 @@ export function buildLessonHtml(
   // The React page shows a probe status while it resolves the account. The
   // plain page resolves identity only on first submission, so the status would
   // otherwise be a permanent lie.
-  html = html.replace(/<p class="small muted" role="status">Checking this device[^<]*before marking…<\/p>/g, "");
+  // The status paragraph is localized (Indonesian, Vietnamese, Amharic, …),
+  // so match the exact class/role pair rather than only the English sentence.
+  // The progress line has an extra class (assessment-progress) and is kept.
+  html = html.replace(/<p class="small muted" role="status">[^<]*<\/p>/g, "");
 
   // The hidden Python sandbox iframe would start loading on first view even
   // though no learner has pressed Run. The plain client creates it on first use.

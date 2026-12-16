@@ -47,7 +47,10 @@ export default function TryConceptPage() {
   // independent while the same answer on /learn said so.
   const [demonstrated, setDemonstrated] = useState<{ mode?: string; hints?: number; source?: string; retained?: boolean } | null>(null);
   const [flare, setFlare] = useState<FlarePayload | null>(null);
-  const [busy, setBusy] = useState(false);
+  // Start busy: the first render is before the fetch effect runs. With false
+  // here the server HTML painted "Something went wrong" and a child on slow 3G
+  // saw an error page for several seconds before the question appeared.
+  const [busy, setBusy] = useState(true);
   const [err, setErr] = useState("");
   /** The answer is held on this device and will be marked on reconnect. Not an
    *  error, and not a verdict — a third outcome, said in the learner's words. */

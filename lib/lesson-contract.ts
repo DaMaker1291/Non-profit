@@ -309,6 +309,10 @@ export interface AssessmentItem {
    *  before the item is serialised to the browser, and this flag is what keeps
    *  the item rendering as a marked control without carrying the key with it. */
   readonly markable?: boolean;
+  /** CLIENT VIEW ONLY. True when the withheld key is one plain number or money
+   *  amount (for example "9" or "£80"), so a phone can open its numeric
+   *  keypad for that answer box. It carries no digits and no answer. */
+  readonly numericAnswer?: boolean;
   /** A runnable exercise attached to a code assessment. Its checks are
    *  browser-side practice evidence, not a hidden server test; the marking
    *  criteria remain the record of what the learner can explain. */

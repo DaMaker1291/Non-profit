@@ -462,6 +462,14 @@ export default function CurriculumPage() {
     <main className="container" style={{ paddingTop: 40 }}>
       <h1>{t("curr.title")}</h1>
       <p className="lead">{t("curr.sub")}</p>
+      {/* A GUEST LANDS HERE AFTER SETUP AND NOTHING SAID WHERE A LESSON WAS.
+          The only controls on this screen are course fields; the bottom Learn
+          tab bounces a learner without a course straight back here. Give them a
+          door to a real lesson and the free library before the form. */}
+      <div className="actions" style={{ margin: "10px 0 14px" }}>
+        <Link href="/start" className="btn secondary">{t("home.start")} →</Link>
+        <Link href="/concepts" className="btn ghost">{t("home.freeLessons")} →</Link>
+      </div>
 
       {/* WHY THIS SCREEN, WHEN THE SHELL SENT YOU HERE.
           `lib/app-state.ts` makes the course a REQUIRED field and routes every

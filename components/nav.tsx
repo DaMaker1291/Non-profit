@@ -520,7 +520,7 @@ export function Topbar() {
         // A visitor's one action on every marketing page is the one the front
         // page leads with. It used to read "Create account" on a product whose
         // whole promise is that an account is optional.
-        <Link href="/onboarding" className="btn small">
+        <Link href="/start" className="btn small">
           <span className="btn-label">{t("home.start")}</span>
           <span className="btn-arrow" aria-hidden="true">→</span>
         </Link>

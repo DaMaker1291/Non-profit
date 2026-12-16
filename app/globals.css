@@ -71,6 +71,11 @@
   --on-gold: #183247;
   --line: #d8e1dc;
   --line-soft: #e6ede9;
+  /* A stronger rule for diagram strokes and dividers. This token was used by
+     the authored-assessment diagrams (and a few rules) but never declared, so
+     every stroke using it computed to none and the bar diagram's parts and
+     shading vanished. */
+  --line-strong: #aebfb9;
   /* `--rule` IS AN ALIAS, and it exists because a dozen components reached for
      `var(--rule, #e5e7eb)` / `var(--rule, #ddd)` in inline styles — a token that
      was never declared. The fallback is a LIGHT grey baked into the markup, so
@@ -250,6 +255,7 @@
   --pencil: #9fb3b1;
   --line: #24404a;
   --line-soft: #1b333a;
+  --line-strong: #3a5c66;
   --margin-red: #f0a19a;
   --tick-green: #7fd3a4;
   --amber: #e8c07a;
@@ -3049,7 +3055,6 @@ html.access-calm .hand-underline svg path { stroke-dashoffset: 0; }
 }
 
 @media (max-width: 640px) {
-  .hero { padding: var(--s3) 0 var(--s2); }
   /* THE BREADCRUMB STEPS ASIDE ON A PHONE. It is a flex item with `min-width: 0`
      and it was collapsed to 12px at 375 — "Mathematics /" printed into a sliver
      while the page name it belongs to sat in the H1 a few lines below. Measured
@@ -3848,6 +3853,33 @@ body:has(.onboarding) .footer .container { max-width: 640px; }
 @media (max-width: 560px) {
   .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
   .hero-actions .btn { width: 100%; }
+}
+/* THE FIRST SCREEN HAS TO HOLD BOTH LEARNER ACTIONS ABOVE THE FIXED BOTTOM
+   BAR. On 360×640 the heading and lead pushed "Start learning →" under the bar
+   (its centre tap opened Teachers) and "Free lessons, no account →" below the
+   fold; on 320×568 even the second button was under the bar. These rules sit
+   after the two-column hero block above so they win the cascade, and the
+   duplicate hero language picker is hidden because the top bar already has
+   one. Re-tested on the production build (16 Dec 2026): both buttons end at
+   y=484, with the bottom bar starting at y=583 on 360×640 and y=506 on
+   320×568. */
+@media (max-width: 640px) {
+  .hero { padding: 8px 0 var(--s2); }
+  .hero h1 { font-size: 28px; line-height: 1.12; margin-bottom: 8px; }
+  .hero .lead { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+  .hero .actions { margin-top: 12px; }
+  .hero-actions { gap: 8px; }
+  .hero-actions .btn { min-height: 52px; padding: 12px 20px; font-size: var(--t17); }
+  .hero-lang { display: none !important; }
+  .hero p.small a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 360px) {
+  .hero { padding-top: 4px; }
+  .hero h1 { font-size: 26px; }
+  .hero .lead { font-size: 14px; line-height: 1.45; }
+  .hero .actions { margin-top: 8px; }
+  .hero-actions { gap: 6px; }
+  .hero-actions .btn { min-height: 46px; padding: 8px 16px; font-size: 15px; }
 }
 .hero-panel {
   background: var(--surface);

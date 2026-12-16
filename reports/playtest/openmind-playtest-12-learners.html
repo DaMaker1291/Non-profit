@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenMind playtest with 12 learners</title>
+<style>
+  @page { size: A4; margin: 13mm 12mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10pt/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #17201d; }
+  h1 { font-size: 25pt; line-height: 1.1; margin: 0 0 6px; letter-spacing: -0.02em; color: #0f3d3a; }
+  h2 { font-size: 14pt; margin: 22px 0 8px; color: #0f3d3a; border-bottom: 2px solid #d8e1dc; padding-bottom: 3px; }
+  h3 { font-size: 11pt; margin: 14px 0 5px; color: #0f3d3a; }
+  p { margin: 0 0 8px; }
+  .meta { color: #4a5b55; font-size: 9pt; margin-bottom: 14px; }
+  .lead { font-size: 11.5pt; line-height: 1.5; }
+  .c { text-align: center; }
+  .mini { font-size: 7.8pt; color: #41524c; line-height: 1.35; }
+  .quote { font-size: 8.2pt; color: #33443e; font-style: italic; }
+  .page { word-break: break-word; }
+  .stats { display: flex; gap: 8px; margin: 10px 0 4px; }
+  .stat { flex: 1; border: 1px solid #cfdad5; border-radius: 6px; padding: 8px 10px; text-align: center; background: #f7faf8; }
+  .stat b { display: block; font-size: 18pt; line-height: 1.05; color: #0f3d3a; }
+  .stat span { font-size: 8pt; color: #41524c; }
+  .box { border: 1px solid #cfdad5; background: #f7faf8; border-radius: 6px; padding: 10px 12px; margin: 10px 0; }
+  .box.warn { background: #fff8e8; border-color: #e6c66a; }
+  ol, ul { margin: 4px 0 8px; padding-left: 18px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; page-break-inside: avoid; }
+  th { background: #0f3d3a; color: #fff; text-align: left; font-size: 8pt; padding: 5px 6px; }
+  td { border-bottom: 1px solid #d8e1dc; padding: 5px 6px; vertical-align: top; font-size: 8.4pt; }
+  tbody tr:nth-child(even) td { background: #f8fbf9; }
+  .sev { font-weight: 700; font-size: 7.6pt; text-transform: uppercase; letter-spacing: 0.02em; width: 9%; }
+  .sev.blocker { color: #9c1c1c; }
+  .sev.serious { color: #8a4b00; }
+  .sev.minor { color: #35586b; }
+  .sev.polish { color: #59665f; }
+  .findings th:nth-child(1) { width: 9%; }
+  .findings th:nth-child(2) { width: 15%; }
+  .findings th:nth-child(3) { width: 16%; }
+  .findings table { font-size: 8pt; }
+  .personas th:nth-child(1) { width: 5%; }
+  .personas th:nth-child(2) { width: 24%; }
+  .personas th:nth-child(3) { width: 7%; }
+  .fixes th:nth-child(1) { width: 18%; }
+  .fixes th:nth-child(2) { width: 16%; }
+  .fixes th:nth-child(3) { width: 33%; }
+  .fixes td { font-size: 8pt; }
+  .pagebreak { break-before: page; page-break-before: always; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 8.2pt; }
+</style>
+</head>
+<body>
+  <h1>OpenMind playtest with 12 learners</h1>
+  <p class="meta">16 December 2026 · Live site tested: https://non-profit-bay.vercel.app · Report generated from reports/playtest/findings.json</p>
+  <p class="lead">Twelve simulated learner situations used the real live site for 61–1,500 seconds each. They recorded 100 findings: 5 blockers, 49 serious, 39 minor and 7 polish. This report lists them in severity order, names the three changes that would help a 10-year-old most, and records the fixes made and re-tested on the production build before this report was written.</p>
+
+  <div class="stats">
+    <div class="stat"><b>12</b><span>personas</span></div>
+    <div class="stat"><b>5</b><span>blocker</span></div>
+    <div class="stat"><b>49</b><span>serious</span></div>
+    <div class="stat"><b>39</b><span>minor</span></div>
+    <div class="stat"><b>7</b><span>polish</span></div>
+  </div>
+
+  <div class="box warn">
+    <strong>What this is and is not.</strong> Each persona was a separate silent-browser session driven like a child on the live site. No real child, teacher or class has used the site yet. No learning gain is claimed. No sound was played on the test computer: audio files were measured with ffmpeg only. The class test pack was checked as a file (5 A4 pages, 225,022 bytes) but has not been tested with a class.
+  </div>
+
+  <h2>The three changes that would help a 10-year-old most</h2>
+  <ol>
+    <li><strong>Give every child a working way into a lesson from the first screen.</strong> Two visible controls said “Start learning” on the home page and went to different places; the top one opened an account form. On a 360×640 phone the fixed bottom bar covered the hero “Start learning →” button, so a centre tap opened Teachers. A guest who finished setup landed on “Your curriculum” with no lesson link. Together these stopped the tired child (P12) within two minutes and blocked the playtest of others. Fixed and re-tested in this pass.</li>
+    <li><strong>Remove the reading walls before the teaching, and stop the diagram giving the answers away.</strong> Eleven language draft notices printed as a solid wall at the top of the lessons hub and every English lesson, filling the first phone screen before any subject or teaching. The fractions Q3 bar diagram had no visible parts or shading (a CSS colour token was never defined) while its visible caption listed all four correct mappings. The notice wall is now one sentence plus a closed disclosure (all notices kept); the diagram now has dividers and distinct shading and its caption is only the accessible label. Fixed and re-tested.</li>
+    <li><strong>Make the marked check work in the child’s language and on a phone.</strong> Indonesian, Vietnamese, Amharic and Hausa lessons sent answers to a server lookup that did not know those languages, so marking criteria came back in English; a localized “Checking this device’s account…” line also stuck on plain lesson pages; Amharic position choices were in English; numeric answers did not ask for the number keypad; and /try showed an error before loading on slow 3G. Fixed and re-tested.</li>
+  </ol>
+
+  <h2>What was fixed and re-tested in this pass</h2>
+  <p class="mini">Re-tests ran on the production build at 127.0.0.1:4173 in the same silent Chrome. <code>npx tsc --noEmit</code>, <code>npm run build</code> and <code>npm run verify</code> all passed (exit 0). The honest catalogue, lesson questions, claims, class test answers and draft status were not changed.</p>
+  <table class="fixes">
+    <thead><tr><th>Finding</th><th>Where</th><th>Change</th><th>Re-test result</th></tr></thead>
+    <tbody>
+      <tr><td><strong>p12-f1, p12-f2, p12-f3 (also p01-f2, p08-f1)</strong></td><td>/, /curriculum</td><td>Every visible “Start learning” now opens /start (top bar and hero); the phone hero fits above the bottom bar at 360×640 and 320×568; a guest who finishes setup on /curriculum now gets “Start learning →” and “Free lessons, no account →” above the form.</td><td>Re-tested at 360×640, 320×568 and 390×844: hero centre taps open /start and /concepts (not Teachers); both buttons end above the bottom bar (484 vs 506 on 320×568; 484 vs 583 on 360×640). Real guest setup ended on /curriculum with both links at y=305 and y=374.</td></tr><tr><td><strong>p01-f1, p02-f6, p03-f5, p05-f1, p06-f1, p07-f3, p08-f2, p12-f5 (the notice wall)</strong></td><td>/concepts and English lesson pages</td><td>The 11-language draft-notice wall is collapsed into one plain sentence and a closed “See the draft notice for each language” disclosure. All 11 notices stay in the page inside the disclosure. Draft links to አማርኛ, Hausa and Tiếng Việt are now on /concepts.</td><td>At 320×568 the disclosure is closed (summary 22px high at y=370); the first subject card moved from beyond the wall to y=1273 after the intro; all 11 notices are still present when opened.</td></tr><tr><td><strong>p06-f3</strong></td><td>/concepts/fractions#lesson-assessment</td><td>Defined the missing --line-strong token (light and dark) so the Q3 bar diagram has visible dividers, changed the shaded fill to a distinct colour, and removed the visible caption that printed all four mapping answers (kept as the SVG accessible label).</td><td>Computed styles in the live local page: three shaded rects rgb(180,217,211), one unshaded rgb(237,242,239), stroke rgb(174,191,185) 2px at x=20/100/180/260. Visible caption gone; aria-label intact; screenshot checked.</td></tr><tr><td><strong>p02-f4, p03-f1, p04-f2</strong></td><td>app/api/progress/route.ts (lessonCheck)</td><td>The server lesson lookup for a lesson check now knows ha, am, id and vi, so marking criteria and explanations come from the learner’s lesson instead of falling back to English.</td><td>Answered Indonesian fractions Q4 with 8/12 on the local build: verdict contains Indonesian criteria and no English criteria.</td></tr><tr><td><strong>p04-f3 (also p03-f9)</strong></td><td>Plain lesson pages (all locales)</td><td>The localized “Checking this device’s account…” status line is stripped from plain lesson HTML for every language (not only the English string); the “Question 1 of 5” progress line is kept.</td><td>Indonesian plain lesson: no “Memeriksa…” checking line; “Pertanyaan 1 dari 5” present.</td></tr><tr><td><strong>p02-f5 (position labels only)</strong></td><td>/concepts/fractions (Amharic)</td><td>Q3 diagram position choices now read ቦታ 1–4 instead of English “Position 1–4”. Other untranslated words and term consistency in the Amharic draft are not changed.</td><td>Amharic page option labels: ቦታ ይምረጡ…, ቦታ 1, ቦታ 2, ቦታ 3, ቦታ 4.</td></tr><tr><td><strong>p02-f3</strong></td><td>Lesson page “Try another marked question”</td><td>On non-English lessons the button now goes to the on-page marked check (#lesson-assessment) in the same language instead of an English generated /try page.</td><td>Indonesian plain page link href is #lesson-assessment (was /try/fractions).</td></tr><tr><td><strong>p08-f7, p09-f2</strong></td><td>/try/fractions</td><td>The /try page starts in its loading state, so slow 3G no longer shows “Something went wrong” before the question loads.</td><td>Server HTML contains “Loading…” only; after hydration the question “Work out 3/4 of 20” renders with no error text.</td></tr><tr><td><strong>p05-f6</strong></td><td>Numeric answer boxes</td><td>Numeric answer boxes (for example the percentages lesson’s “9” and “£80”) ask phones for the decimal keypad via a client-only numericAnswer flag; no answer digits cross to the browser.</td><td>Percentages inputs: percentages-a1 and percentages-a4 both report inputmode=decimal; fractions Q4 (8/12) stays text.</td></tr><tr><td><strong>p07-f1</strong></td><td>Floating access button on plain lesson pages</td><td>The “How should OpenMind teach you?” button on plain lesson pages now opens /access (it had no handler after the React shell was stripped).</td><td>Clicked on /concepts/fractions: landed on /access, heading “Make OpenMind fit you”.</td></tr><tr><td><strong>p11-f1, p11-f3 (link size only)</strong></td><td>/teacher and /for-teachers</td><td>The visitor door on /teacher now links to the class test pack and the short teacher page; the class test link on /for-teachers is a 53px button instead of a 16px inline text link. The floating access button can still cover content on phones.</td><td>Both links present on /teacher; /for-teachers class-test link is a 241×53px secondary button.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Still open (not changed in this pass)</h2>
+  <table>
+    <thead><tr><th style="width:17%">Level</th><th>Open item</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Blocker (partly open)</strong></td><td>Amharic (also Hausa and Vietnamese) is still not in the home or /access language menus. It is now reachable from /concepts links and the lesson-page language menu. Adding draft languages to the global pickers is a product decision.</td></tr><tr><td><strong>Serious</strong></td><td>The marked check starts on written questions marked “(not marked)”, shows no total or pass result after the last question, and still promises 70% opens the next lesson. Changing questions or claims was out of scope.</td></tr><tr><td><strong>Serious</strong></td><td>Reloading the page loses the child’s place and answers; “Try another marked question” still opens a generated question that may not match the lesson.</td></tr><tr><td><strong>Serious</strong></td><td>Draft translations in Indonesian, Vietnamese, Amharic and others need a native maths teacher check; several meaning-breaking terms were recorded. Draft status is unchanged.</td></tr><tr><td><strong>Serious</strong></td><td>Recorded audio frames are only on /learn (behind account setup), not on the public lesson page; the player has two Pause buttons and Play all restarts at frame 1. No sound was played; audio files were measured with ffmpeg only.</td></tr><tr><td><strong>Serious</strong></td><td>A teacher who downloads the class test pack from the website still has no way to send marks back; the email section is written as sb’s outbound email. The class test has not been tested with a class.</td></tr><tr><td><strong>Serious</strong></td><td>The home paragraph and marked-check rules still use adult words (device, checkpoints, sync, constructed responses, criteria); 26 secondary tap targets on a lesson are under 44px; the fixed access button still covers content and test sheets on phones.</td></tr><tr><td><strong>Serious</strong></td><td>/curriculum’s Learn tab still bounces a guest without a course back to /curriculum; the new links at the top give them a way out. Long page length (~23,000px on a phone) is unchanged.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The 12 personas</h2>
+  <table class="personas">
+    <thead><tr><th>#</th><th>Persona and setup</th><th>Time</th><th>What happened</th></tr></thead>
+    <tbody>
+  <tr>
+    <td class="c">P1</td>
+    <td><strong>Nigeria, 10, cheap Android 360x640, slow 3G, English as a second language</strong><br><span class="mini">Headless Chrome (silent), 360x640 mobile viewport, CDP slow 3G (400ms RTT, 400kbps down/up), fresh profile, no account, start URL /</span></td>
+    <td class="c">840s</td>
+    <td>A 10-year-old on slow 3G could reach a Fractions lesson and get a marked question right, but had to get past an 11-language draft-notice wall, a 2-screen scroll before the first action, and 27 screens to the marked check. The first question of the 'marked check' is not marked. Once on Q4, '8/12' was marked correct in 2.2s with clear marking points.</td>
+  </tr>
+  <tr>
+    <td class="c">P2</td>
+    <td><strong>Ethiopia, 9, reads Amharic better than English, 360x640</strong><br><span class="mini">360x640 phone viewport, headless Chrome muted with speech stubbed, fresh profile, no account. Live site. 26 page actions, ~14 min.</span></td>
+    <td class="c">840s</td>
+    <td>Could not find Amharic on the home page, lessons list or /access (15-language pickers, no am). Amharic exists only as an option inside the lesson-page picker (18 options, 80x44 px), reached after navigating English pages and scrolling 2665 px past an 883 px wall of 11 draft notices. Once in /concepts/fractions?lang=am, the lesson body and walkthrough are Amharic and marked-check marking is correct, but site chrome, summary lines, marked-check criteria/feedback, the try-another-question page and the return to lessons are all English; Amharic is lost on leaving the lesson. Amharic maths terms are inconsistent and Q3/Q4 keep English words. No horizontal overflow; Ethiopic text renders cleanly.</td>
+  </tr>
+  <tr>
+    <td class="c">P3</td>
+    <td><strong>Indonesia, 10, shared family phone, 360x640, Bahasa Indonesia</strong><br><span class="mini">360x640 headless Chrome via repo browser harness (silent). Live site https://non-profit-bay.vercel.app. Home -&gt; topbar language select -&gt; Bahasa Indonesia -&gt; bottom nav Pelajaran (/concepts) -&gt; Pecahan (/concepts/fractions?lang=id) -&gt; marked check Q1-Q5 -&gt; answered Q4 8/12 -&gt; Coba soal bertanda lain (/try/fractions). No account created; no sound.</span></td>
+    <td class="c">1500s</td>
+    <td>Switching to Bahasa Indonesia works and persists, and the Indonesian lesson's marked check marked 8/12 correctly. But the Indonesian marked-check rubric comes back in English (the API language list omits id), the catalogue and much of the lesson page stay English, the machine translation changes key maths meanings (shaded='berbayar'/paid, one half='satu setengah'/1.5, quarters='suku'), and a wall of 11 draft notices pushes the first lesson 1,929 px down on /concepts.</td>
+  </tr>
+  <tr>
+    <td class="c">P4</td>
+    <td><strong>Vietnam, 10, Vietnamese, 320x568 cramped cracked phone</strong><br><span class="mini">Headless Chrome via /tmp/openmind-playtest/lib.mjs, 320x568, live site https://non-profit-bay.vercel.app, no account, muted/no sound, screenshots /tmp/openmind-playtest/screens/p04-*.png</span></td>
+    <td class="c">1200s</td>
+    <td>A Vietnamese 10-year-old on a 320x568 phone cannot choose Tieng Viet from the Home, Catalogue or Teacher language menus (15 options, no Vietnamese); the option appears only inside an English lesson page (18 options). /access lists 'Tiếng Việt (bản nháp)' under TEACHING but selecting it and pressing Save leaves the lesson English and gives no confirmation. Once in the Vietnamese lesson (?lang=vi), the body is Vietnamese and Q4 8/12 is marked 'Đúng' without an account in 2.38 s, but the marking bullets are English, a permanent 'Đang kiểm tra tài khoản…' waiting line stays above the check, the check is 19,843 px down a 26,185 px page, and the near-top marked-question button opens an English /try/fractions page. No horizontal overflow at 320; several links are 16-25 px tall; 'Tiếng Việt' is clipped to 'Tiếng Vi' in the 80 px topbar select.</td>
+  </tr>
+  <tr>
+    <td class="c">P5</td>
+    <td><strong>Strong at maths, reads slowly, 10</strong><br><span class="mini">390x844 phone viewport, headless Chrome via repo silent browser harness, live site https://non-profit-bay.vercel.app, English, no account, unthrottled. Pages opened: /concepts/percentages, /try/percentages.</span></td>
+    <td class="c">150s</td>
+    <td>Strong-at-maths 10-year-old on a 390x844 phone took the Percentages lesson and marked check. Server marking was correct on all three attempts (9 correct, 57.8 wrong with £80 shown, 80 correct), no sideways scroll, and the check controls are large. But the first screen is 11 draft notices in 11 languages; the real marked check is 17.6 phone screens down under the label 'On your own' among look-alike unmarked checks; the rules are an 88-word jargon paragraph; and after the final question there is no score, no pass result and no next-lesson link at all, even though the page promises the check opens the next lesson.</td>
+  </tr>
+  <tr>
+    <td class="c">P6</td>
+    <td><strong>Behind in fractions, 10 years old, 390x844 phone</strong><br><span class="mini">Headless Chrome via /tmp/openmind-playtest/lib.mjs, 390x844, silent (muted, speech stubbed). Start https://non-profit-bay.vercel.app/. ~13 min wall clock including analysis; no account created; no live data changed.</span></td>
+    <td class="c">780s</td>
+    <td>A confused 10-year-old reached the Fractions lesson from the home page in a few taps, but the first screen of /concepts and of the lesson was a 12-line wall of draft notices in 10 scripts. The lesson page is 21,597px long and 3,844 words; the actual lesson starts at y=5761 and the marked check at y=16466, with 3 of its 5 questions labelled '(not marked)' and no total score at the end. Q3's bar diagram is visually unreadable (no dividers, near-identical fills, stroke token undefined) while its visible caption lists the answers. Q4 gave unclear wrong-answer feedback for '8'. The walkthrough, quick check, Before-you-start checks and the server-marked Q4 with '8/12' worked well.</td>
+  </tr>
+  <tr>
+    <td class="c">P7</td>
+    <td><strong>Dyslexia, 10, 390x844</strong><br><span class="mini">Silent headless Chrome via repo harness, 390x844, fresh profile, no account. Start /concepts/fractions. Audio not played or judged. Evidence from interrupted run (p07-explore/settings/more/verify logs + screenshots) plus resume probe p07-final-probe.mjs.</span></td>
+    <td class="c">660s</td>
+    <td>A dyslexic 10-year-old meets a full-screen wall of 11 foreign-language draft notices before any lesson content, and the floating accessibility button on the lesson page is completely dead (it works on /access). Reading settings do apply and persist, but they are buried about two screens down a 3,599px /access form. The walkthrough is the clearest part; the marked check is 19.5 screens down under the name 'On your own' among many unmarked 'Check my answer' buttons.</td>
+  </tr>
+  <tr>
+    <td class="c">P8</td>
+    <td><strong>First-time user, 1280x800 desktop</strong><br><span class="mini">First-time user (a 10-year-old or parent) landing on https://non-profit-bay.vercel.app/ with no help. Real headless Chrome 1280x800, silent harness, no account.</span></td>
+    <td class="c">90s</td>
+    <td>A newcomer can find a lesson: 'Free lessons, no account' leads to /concepts and two clicks reach a real lesson in about 4.4 seconds, and /start offers a clear 'Start with lesson 1' route. But two buttons labelled 'Start learning' go to different places, and the top-bar one lands on 'Create your account'. The /concepts library and every lesson begin with a wall of 9 to 11 draft notices in foreign scripts, pushing the search box to y=797 and the first lesson card to y=1,076 on an 800px screen. The Fractions lesson first screen shows no teaching, the walkthrough starts 2,767px down and the marked check 12,216px down in a 15,613px page.</td>
+  </tr>
+  <tr>
+    <td class="c">P9</td>
+    <td><strong>Wrong tap / back / lost page, 10, 360x640</strong><br><span class="mini">360x640 phone, headless Chrome via repo scripts/browser.mjs (muted, speech stubbed). Start https://non-profit-bay.vercel.app/concepts/fractions. Three evidence runs (p09, p09b, p09c) plus focused probes. No repo edits, no account, no sound.</span></td>
+    <td class="c">61s</td>
+    <td>A 10-year-old who taps the wrong thing or refreshes loses typed answers and their place in the marked check. Back/Forward within the browser restores the page, but reload resets the check to Question 1 and clears the box, even after submitting a correct answer. 'Try another marked question' first shows 'Something went wrong' for seconds (still at 8s on slow 3G; question at ~13s). A bad /learn URL sends the child to 'Create your account', and on the onboarding screen 'Continue without an account' is below the 640px fold. A bad /concepts URL is an unstyled 282-byte 404 page. The marked check sits ~27 screens down with its only shortcut at the bottom, the model-answer disclosure is 24px tall, and the disabled '← Back' at Q1 looks enabled. Marking itself was correct (Q4 8/12 correct in 3.48s) and Back/Forward kept typed text.</td>
+  </tr>
+  <tr>
+    <td class="c">P10</td>
+    <td><strong>Audio on phone, 10, 360x640</strong><br><span class="mini">Live site https://non-profit-bay.vercel.app, Chrome 360x640, muted (speech stubbed, no sound played). Started /learn/maths/fractions (guest profile) and /concepts/fractions (fresh). Audio files measured with ffprobe only.</span></td>
+    <td class="c">720s</td>
+    <td>Recorded audio on /learn/maths/fractions works well with a guest profile: small faststart AAC files, 417 ms tap-to-play on simulated 3G, clear Play/Pause/Next/Play all/check-instructions controls, no overflow. But the public /concepts/fractions page linked from the catalogue has no recorded audio at all (only 9 speech-synthesis buttons, first at y=4377); reaching /learn audio as a new child requires a 3-step 'Create your account' onboarding plus a curriculum course/tier step; translated pages (?lang=am, ?lang=id) also have 0 audio elements despite localized audio files existing. Smaller issues: two Pause buttons at once, Play all restarts at Frame 1, check instructions 24 screens above the marked check, and the top Listen first clip is only 6.4 s with the full player ~1700 px lower.</td>
+  </tr>
+  <tr>
+    <td class="c">P11</td>
+    <td><strong>Teacher, class test, 1280x900 + 390 phone</strong><br><span class="mini">Busy teacher wanting the pre/post test for one class; 1280x900 desktop plus brief 390x844 phone check; live site https://non-profit-bay.vercel.app; no account; silent headless Chrome with real clicks.</span></td>
+    <td class="c">780s</td>
+    <td>The class test pack content is accurate and well made: the page, 5-page A4 PDF (byte-identical to the repo), mark scheme, one-page teacher sheet and sb's email match; every required fact is present; print layout and mobile mark scheme are clear. The problems are reaching and returning from the pack: the 'Teachers' door (/teacher) has no link to the class test pack or /for-teachers, step 4 assumes the pack arrived by email and gives no contact route for website visitors, the /for-teachers link is a 16px inline link partly covered by the floating access button on a phone, the email section is ambiguously addressed, and the fixed access button covers sheet text on a 390px phone.</td>
+  </tr>
+  <tr>
+    <td class="c">P12</td>
+    <td><strong>Tired child, 8pm, 10, 360x640, gave up at 120s</strong><br><span class="mini">360x640 phone, silent headless Chrome via /tmp/openmind-playtest/lib.mjs, fresh profile, start https://non-profit-bay.vercel.app/, 120-second limit. Clean run: p12r-timed.log/json + screens/p12r-*.png; geometry and after-quit probe: p12-probe-final.log/json.</span></td>
+    <td class="c">119s</td>
+    <td>A tired 10-year-old tapped the fully visible top-right 'Start learning', was taken to 'Create your account', chose 'Continue without an account', filled three setup steps (name, country, subjects), and landed on 'Your curriculum' with no lesson link and no saved course. Tapping the bottom 'Learn' tab bounced back to 'Your curriculum?return=%2Flearn'. After scrolling the whole page and finding no lesson, the child stopped trying at 23.6 s and gave up at 119.1 s with zero lessons opened.</td>
+  </tr></tbody>
+  </table>
+
+  <h2 class="pagebreak">All findings, sorted by severity</h2>
+  <p class="mini">Order: blocker → serious → minor → polish. Each row shows the finding ID, persona, page on the live site, the exact problem, the child’s quote where one was recorded, and the evidence path from the playtest (screenshots under /tmp/openmind-playtest/screens and source file:line).</p>
+  <table class="findings">
+    <thead><tr><th>Severity</th><th>Finding · persona</th><th>Page</th><th>Exact problem</th></tr></thead>
+    <tbody>
+  <tr>
+    <td class="sev blocker">blocker</td>
+    <td class="mini"><strong>p02-f1</strong><br>P2 · Ethiopia, 9, reads Amharic better than English, 360x640</td>
+    <td class="mini page">/ ; /concepts ; /access ; /concepts/fractions</td>
+    <td><strong>Amharic is hidden from home, lesson list and access page; only a lesson-page dropdown offers it</strong><br>A 9-year-old who reads Amharic better than English lands on an all-English home page with no Amharic option. To reach Amharic they must navigate English pages, scroll 2665 px down /concepts past an 883 px draft-notice block, open the English lesson, find an 80x44 px dropdown showing 'English' and pick the second-to-last option. The Amharic draft notice on /concepts is plain text, not a link.<br><span class="quote">Quote: “Home/lessons/access language lists end at 'বাংলা' (15 options; /access Teaching adds 'Tiếng Việt (bản nháp)' only). Only the lesson page select contains 'አማርኛ' (18 options).”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p02-home-360.png; p02-concepts-360.png; p02-access-360.png; p02-lesson-am-360-top.png. Code: lib/i18n-core.ts:31-47 (LANGS 15, no am); lib/i18n-core.ts:77-84 (TEACHING_LANGS adds vi only); public/lesson-client.js:1606-1622 (adds ha/am/vi only on lesson pages).</span></td>
+  </tr>
+  <tr>
+    <td class="sev blocker">blocker</td>
+    <td class="mini"><strong>p06-f3</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment (Question 3 of 5)</td>
+    <td><strong>Q3 bar diagram has no visible parts or shading, and its visible caption gives away all four answers</strong><br>The drawing is one pale rectangle with dots 1-4: no dividers, no visible shading difference. Computed fills are rgb(228,242,239) for the three 'shaded' rects vs rgb(237,242,239) for the 'unshaded' one; every stroke computes to none because --line-strong is empty. The caption is printed visibly under the picture and states which position is which, so it leaks all four matches.<br><span class="quote">Quote: “The bar is split into four equal parts and three of them are shaded. … A rectangle divided into four equal vertical sections. The left three sections are shaded and the right section is unshaded. Position 1 marks a single shaded part (one quarter of the bar). Position 2 marks the unshaded part (the final quarter). Position 3 marks below the bar (the whole cut into four equal parts, the denominator). Position 4 marks above the bar (the shaded parts counted, three, the numerator).”</span><br><span class="mini">Evidence: Screenshots p06-q3-figure.png, p06-q3.png, p06-q3-feedback.png, p06-q3-diagram-closeup.png. Source: components/authored-assessment.tsx:1223, :1226, :1229, :1240 (visible caption); components/offline-authored-assessment.tsx:72-78; lib/lessons/authored/maths-fractions.ts:386-392; app/globals.css:41 (--accent-soft #e4f2ef), :28 (--paper-deep #edf2ef), :195 (--surface-sunken), --line-strong used at :4002-4802 but never defined.</span></td>
+  </tr>
+  <tr>
+    <td class="sev blocker">blocker</td>
+    <td class="mini"><strong>p12-f1</strong><br>P12 · Tired child, 8pm, 10, 360x640</td>
+    <td class="mini page">/</td>
+    <td><strong>Top-right 'Start learning' opens 'Create your account' instead of a lesson</strong><br>Two controls on the same home screen say 'Start learning' and go to different places. The top-bar one (107x44px, fully visible) links to /onboarding, the account form with Email, Password and Your name. The hero one (328x58px, partly covered) links to /start. A child taps the obvious visible button and is asked to create an account.<br><span class="quote">Quote: “Start learning→ (top bar); Start learning → (hero); next screen h1: Create your account”</span><br><span class="mini">Evidence: screens/p12r-000-home.png, screens/p12r-010-onboarding.png; p12-probe-final.log HOME block (top href /onboarding, hero href /start); components/nav.tsx:523-526 vs components/landing.tsx:158-161</span></td>
+  </tr>
+  <tr>
+    <td class="sev blocker">blocker</td>
+    <td class="mini"><strong>p12-f2</strong><br>P12 · Tired child, 8pm, 10, 360x640</td>
+    <td class="mini page">/ (360x640)</td>
+    <td><strong>Hero 'Start learning →' is covered by the fixed bottom bar; its centre tap opens 'Teachers'</strong><br>Hero 'Start learning →' is at y=555-613 while the fixed bottom nav is at y=583-640. Tapping the centre of the button (x=180, y=584) hits the bottom-nav 'Teachers' link (/teacher), not /start. Only the top 28px of the 58px button is uncovered. 'Free lessons, no account →' is at y=629-687, below the fold and behind the bottom bar.<br><span class="quote">Quote: “Start learning →; Free lessons, no account →; bottom tab: Teachers”</span><br><span class="mini">Evidence: screens/p12r-000-home.png; p12-probe-final.log HOME block (hitHeroCentre tag a, text Teachers, href /teacher; hero y 555 h 58 bottom 613; nav y 583 h 57); app/globals.css:665-668 (.bottomnav position fixed bottom 0 z-index 60)</span></td>
+  </tr>
+  <tr>
+    <td class="sev blocker">blocker</td>
+    <td class="mini"><strong>p12-f3</strong><br>P12 · Tired child, 8pm, 10, 360x640</td>
+    <td class="mini page">/curriculum ; /curriculum?return=%2Flearn ; /learn</td>
+    <td><strong>Guest setup ends on 'Your curriculum' with no lesson link, and the 'Learn' tab loops back to it</strong><br>After choosing 'Continue without an account' and completing three setup steps, 'Start learning' lands on a course/country/grade-level form with no lesson link. The only controls are Mathematics (y=800), 'Save my course' (y=1119) and 'Change subjects and support' -&gt; /access (y=1604). Tapping the bottom 'Learn' tab goes to /learn, which redirects back to /curriculum?return=%2Flearn after ~2s; direct /learn does the same. The child scrolled the full 2004px page, found no lesson, and gave up at 120s.<br><span class="quote">Quote: “Your curriculum — Choose the course and tier you actually sit… Your course and subjects are not set yet — that is what makes practice match your exam. Save my course. Change subjects and support.”</span><br><span class="mini">Evidence: screens/p12r-030-curriculum.png, screens/p12r-050-scroll-1.png .. p12r-050-scroll-5.png, screens/p12r-120-quit.png; p12r-timed.log; p12-probe-final.log AFTER LEARN TAB (1975ms) and LEARN DIRECT; lib/app-state.ts:807-809 redirects /learn to /curriculum when !courseReady; lib/app-state.ts:537 gate for /learn</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p01-f1</strong><br>P1 · Nigeria, 10, 360x640, slow 3G, ESL</td>
+    <td class="mini page">/concepts ; /concepts/fractions</td>
+    <td><strong>Eleven-language draft-notice wall fills the first screen of the lessons hub and tops the lesson</strong><br>All 11 language draft notices render as a solid paragraph at the top. On /concepts it runs y=395-1182 on a 360x640 phone, so no subject, search or lesson is on the first screen. On /concepts/fractions it runs from y=274 and pushes the first action buttons to y=1294.<br><span class="quote">Quote: “Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua. The Swahili is a draft awaiting a native Swahili teacher check. Le français est une version provisoire en attente de vérification par un enseignant francophone natif. ...”</span><br><span class="mini">Evidence: screens/p01-after-free-lessons.png; screens/p01-fractions-at-6s.png; screens/p01-concepts-first-lesson.png; app/concepts/page.tsx:118-152; app/concepts/[concept]/page.tsx:251-295</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p01-f2</strong><br>P1 · Nigeria, 10, 360x640, slow 3G, ESL</td>
+    <td class="mini page">/</td>
+    <td><strong>Free-lessons door is below the fold; visible 'Start learning' goes to onboarding</strong><br>At 360x640 the fixed bottom nav (y=584-640) covers the lower half of the hero 'Start learning →' (y=555-613, href /start), and 'Free lessons, no account →' (y=629-687, href /concepts) is off-screen. The only fully visible action is the header 'Start learning' (href /onboarding), which asks for profile setup instead of a lesson.<br><span class="quote">Quote: “Start learning (header) · Start learning → · Free lessons, no account →”</span><br><span class="mini">Evidence: screens/p01-home.png; measured element boxes; components/landing.tsx:158-164; components/nav.tsx:524</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p01-f3</strong><br>P1 · Nigeria, 10, 360x640, slow 3G, ESL</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment</td>
+    <td><strong>'Marked check' opens on an unmarked written question; marked question is 3 Next taps away</strong><br>The lesson calls this 'the marked check', but Q1 and Q2 (and Q5) are written and '(not marked)'; only Q3 and Q4 are marked by the server. A child looking for the marked question sees '(not marked)' and may stop or write a long unmarked answer. Nothing says the marked questions come later.<br><span class="quote">Quote: “Question 1 of 5 · 1. Explain why one eighth is smaller than one quarter. Say why eight being larger than four does not decide it. · Your answer (not marked) · Compare with the model answer and criteria”</span><br><span class="mini">Evidence: screens/p01-assessment-q1-real.png; screens/p01-assessment-q4-typed.png; components/authored-assessment.tsx (step carousel)</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p01-f5</strong><br>P1 · Nigeria, 10, 360x640, slow 3G, ESL</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>First action is 2 screens down and the marked check is 27 phone screens down in a 23,099px page</strong><br>After the draft notices, policy/status text pushes the first action buttons to y=1294. The page is 23,099px tall (~36 screens at 640px); the assessment starts at y=17,607. Only a 16px-high contents link jumps there. A child on a cheap phone will not scroll through 27 screens.<br><span class="quote">Quote: “Start the walkthrough → · Try another marked question → (at y=1294) ... ON YOUR OWN (assessment at y=17,607)”</span><br><span class="mini">Evidence: screens/p01-fractions-at-6s.png; measured positions notices y=274, actions y=1294, assessment y=17607, pageH 23099</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p02-f2</strong><br>P2 · Ethiopia, 9, reads Amharic better than English, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=am</td>
+    <td><strong>Amharic lesson keeps English site chrome and English summary lines</strong><br>The lesson body is Amharic but breadcrumb, summary, a section heading, bottom navigation, page title and half the draft notice stay English, while html lang=am. A child who reads Amharic better than English cannot read the navigation or the lesson summary.<br><span class="quote">Quote: “LESSONS · MATHEMATICS | Equal parts of a whole, written as a ratio of two integers. | Step 7 of 18 on the beginner route · Mathematics | Read the spoken lesson | bottom nav: Lessons / Your curriculum / Teachers / More | title: Fractions — free lesson, worked example and practice · OpenMind | The Amharic is a draft awaiting a native Amharic teacher check.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p02-lesson-am-360-top.png; p02-am-lesson-top.png. Code: app/concepts/[concept]/page.tsx:240-243 (English eyebrow + blurb), :339 (Step ... beginner route); lib/lesson-html.tsx:256-312 (changes html lang but keeps raw English chrome); lib/i18n-core.ts:31-47 (15 interface languages, no am).</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p02-f3</strong><br>P2 · Ethiopia, 9, reads Amharic better than English, 360x640</td>
+    <td class="mini page">/try/fractions ; /concepts</td>
+    <td><strong>Amharic is lost when the child leaves the lesson; 'try another marked question' opens English</strong><br>A child who finally found Amharic loses it on the next tap. The try-another-question link drops the language and returning to lessons resets the page to English with no Amharic option, so the English navigation must be repeated.<br><span class="quote">Quote: “'ሌላ የነጥብ ጥያቄ ይሞክሩ →' goes to /try/fractions (no ?lang=am): h1 'Can you solve this?', 'Work out 2 / 4 of 20.', 'YOUR WORKING', 'YOUR ANSWER'. Bottom-nav 'Lessons' goes to /concepts with html lang=en, h1 'Find a lesson', picker 15 options, hasAm=false.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p02-try-english-after-am.png. Code: app/concepts/[concept]/page.tsx:447 and :812 render href={`/try/${c.id}`} with no language; app/concepts/page.tsx:110 fixes lang=en and uses the 15-option picker.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p02-f4</strong><br>P2 · Ethiopia, 9, reads Amharic better than English, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=am (marked check Q4)</td>
+    <td><strong>Marked-check feedback and marking criteria come back in English</strong><br>The verdict is Amharic but the explanation is English. A child who reads Amharic better than English is told right/not yet in their language and then cannot read why. The Amharic lesson source already has Amharic marking; the server returns the English lesson's criteria (also affects ha, id, vi).<br><span class="quote">Quote: “ትክክል — በዚህ ሐሳብ ላይ ገልልተኛ መልስ ሆኖ ተመዝግቧል ... Multiplies the denominator by four to reach twelve. / Multiplies the numerator by the same factor, four, to get eight. / States that the value is unchanged because both parts were scaled by the same number.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p02-lesson-am-check-q4-feedback.png; p02-am-check-q4-wrong.png. Code: app/api/progress/route.ts:949-959 selects a localized lesson only for ar, hi, bn, sw, fr, pt, es and falls back to the English authoredLessonFor(conceptId); public/lesson-client.js:674 sends language: lessonLang; lib/lessons/authored/am/maths-fractions.ts:471-475 has Amharic marking.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p02-f5</strong><br>P2 · Ethiopia, 9, reads Amharic better than English, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=am (Q3 and Q4)</td>
+    <td><strong>Amharic maths terms are inconsistent and untranslated English remains in the marked check</strong><br>The parts of a fraction are named three different ways (ጠራቢ for the lower number in the explanation, ቁጥሩ for the upper number, ጠርጣሪ for denominator in Q3), and Q4 asks for denominator 12 with 'ጠራቢ 12' — the word just used for the lower number. 'Position 1-4' and 'unshaded' stay English inside the Amharic question. This is an admitted machine draft, but a child still has to answer it.<br><span class="quote">Quote: “ዝቅተኛው ቁጥር ጠራቢ ይባላል … ከላይ ያለው ቁጥር ቁጥሩ ይባላል. | ቀኝ ክፍል unshaded ነው. … ጠርጣሪ … | options: ቦታ ይምረጡ…, Position 1, Position 2, Position 3, Position 4 | Q4: ሁለት ሦስተኛ ጋር የሚመጣጠን ክፍልፋይ ይጻፉ ጠራቢ 12 .”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p02-lesson-am-check-q4.png; p02-lesson-am-check-q4-feedback.png. Code: lib/lessons/authored/am/maths-fractions.ts:386 (unshaded), :469-475 (Q4 prompt and marking); components/authored-assessment.tsx:1258-1260 (Position label translations lack an am branch).</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p02-f6</strong><br>P2 · Ethiopia, 9, reads Amharic better than English, 360x640</td>
+    <td class="mini page">/concepts ; /concepts/fractions</td>
+    <td><strong>Eleven-language draft-notice wall blocks the first screen of the lessons list and English lesson</strong><br>Under 'Find a lesson' and under 'Fractions' the first content is an 11-line, 1610-character, 883 px tall paragraph of draft notices in 11 languages with English translations. It fills more than one phone screen; no lesson is visible above the fold on /concepts and the Fractions card is 2665 px down. The Amharic sentence is buried and is not a link.<br><span class="quote">Quote: “Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua. The Swahili is a draft awaiting a native Swahili teacher check. Le français est une version provisoire… … ይህ የአማርኛ ትምህርት ረቂቅ ነው… … Bài học tiếng Việt này là bản nháp của máy…”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p02-concepts-360.png; p02-lesson-360.png; measured paragraph height 883 px, 11 lines, 1610 chars. Code: app/concepts/page.tsx:118-152; app/concepts/[concept]/page.tsx:245-295.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p03-f1</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=id</td>
+    <td><strong>Indonesian marked check returns English marking criteria and marks with the English key</strong><br>After answering Q4 correctly in the Indonesian lesson, the verdict is Indonesian but the three marking criteria are English. The Indonesian item has its own Indonesian rubric in the repo, but app/api/progress/route.ts:950-958 maps ar, hi, bn, sw, fr, pt, es and omits id (also vi, am, ha), so lessonCheck falls back to the English authored lesson and returns its model answer/marking and accepted list. A child who reads only Indonesian cannot read the feedback, and Indonesian answer forms are not in the English accepted list.<br><span class="quote">Quote: “Benar — tercatat pada konsep ini sebagai jawaban mandiri ... Multiplies the denominator by four to reach twelve. Multiplies the numerator by the same factor, four, to get eight. States that the value is unchanged because both parts were scaled by the same number.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p03-q4-after-answer.png; app/api/progress/route.ts:950-958; lib/lessons/authored/id/maths-fractions.ts:467-477; lib/lessons/authored/maths-fractions.ts:408-410</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p03-f2</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">/concepts and /concepts/fractions?lang=id</td>
+    <td><strong>Catalogue and lesson page stay largely English after choosing Bahasa Indonesia</strong><br>After the interface language is Bahasa Indonesia, /concepts is still hardcoded English (headings, subject names, lesson titles, search labels) under &lt;main lang='en'&gt; (app/concepts/page.tsx:109-169). On the lesson page the H1 is 'Pecahan' but the blurb, step line, resource sections and next-lesson links are English, and the bottom nav/sidebar revert to English even though the select value is id, lang=id and the topbar search says 'Cari pelajaran'. On /concepts the same nav is Indonesian ('Pelajaran | Kurikulummu | Guru | Lainnya'). A 10-year-old reading Indonesian still needs English to find and navigate a lesson.<br><span class="quote">Quote: “Find a lesson ... 136 free lessons, in teaching order. Search a topic, or choose the subject you are studying. ... Place value ... Fractions — Equal parts of a whole, written as a ratio of two integers. ... Step 7 of 18 on the beginner route · Mathematics ... Read the spoken lesson ... LESSON RESOURCES ... More ways into Fractions ... Lessons | Your curriculum | Teachers | More”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p03-concepts-id.png; /tmp/openmind-playtest/screens/p03-fractions-top-id.png; app/concepts/page.tsx:109-169; measured bottomnav 'Lessons | Your curriculum | Teachers | More' on /concepts/fractions?lang=id vs 'Pelajaran | Kurikulummu | Guru | Lainnya' on /concepts</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p03-f3</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">/try/fractions</td>
+    <td><strong>'Coba soal bertanda lain →' leads to an English-only question</strong><br>The Indonesian lesson's own button 'Coba soal bertanda lain →' opens /try/fractions with Indonesian chrome but the actual question is English ('Work out 4/6 of 24.') because the generated prompt comes from the English question bank. A child who reads Indonesian cannot answer the question.<br><span class="quote">Quote: “Bisa menyelesaikan ini? Pecahan — Bagian sama besar dari satu kesatuan, ditulis sebagai rasio dua bilangan bulat. Pelajari ide ini → ... Work out 4/6 of 24.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p03-try-page-from-id.png; app/try/[concept]/page.tsx question card with lang='en'</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p03-f4</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=id</td>
+    <td><strong>Machine translation changes the maths in the Indonesian fractions lesson</strong><br>The Indonesian draft uses 'berbayar' (paid) for shaded, 'satu setengah' (1.5) for one half, 'dua suku' (two terms) for two quarters, 'kuartal' for quarters, 'pass saham' (stock share) for share passing, and four different words for denominator/numerator (denominator, penamaan, sebutan, pemutar, penghitung). Marked check Q2/Q3 and the transfer task then state wrong or meaningless maths for a 10-year-old. Same 'berbayar' for shaded appears in percentages.ts:85, fraction-ops.ts:103 and maths-quadratics.ts:396.<br><span class="quote">Quote: “Bar dibagi menjadi empat bagian yang sama dan tiga dari mereka berbayar. ... Sam menuliskan satu setengah ditambah satu setengah sama dengan dua suku. ... Kelas mana yang memiliki pass saham yang lebih besar? ... Ini disebut penamaan ... pemutar ... sebutan”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p03-assessment-q2.png; /tmp/openmind-playtest/screens/p03-assessment-q3.png; lib/lessons/authored/id/maths-fractions.ts:106-108, 364, 375-386, 450-499; lib/lessons/authored/id/percentages.ts:85</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p03-f5</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">/concepts</td>
+    <td><strong>Wall of 11 draft notices hides the lesson list on /concepts</strong><br>The top of /concepts shows all 11 draft notices (each in its own language plus an English translation) regardless of the language chosen. On a 360x640 phone it fills the first screen with languages the child does not read; the first lesson link '01 Place value' is at y=1929 px, almost three viewport heights down. Source: app/concepts/page.tsx:118-152 hardcodes the block.<br><span class="quote">Quote: “Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua. The Swahili is a draft awaiting a native Swahili teacher check. Le français est une version provisoire ... The French is a draft ... ... Pelajaran bahasa Indonesia ini adalah draf mesin; belum ada guru penutur asli bahasa Indonesia yang meninjaunya. The Indonesian is a draft ...”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p03-concepts-id.png; measured first lesson top=1929 px</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p04-f1</strong><br>P4 · Vietnam, 10, Vietnamese, 320x568 cramped phone</td>
+    <td class="mini page">/ ; /catalogue ; /for-teachers ; /class-test ; vs /concepts/fractions</td>
+    <td><strong>Home and Catalogue language menus have no Tiếng Việt; it appears only inside a lesson</strong><br>A Vietnamese child tapping the language box on Home sees no Tiếng Việt. Only after opening an English lesson does the same-looking top-left box offer Tiếng Việt (took 3.79 s to switch). The only other door is the honest catalogue Vietnamese card at y=24,892 (page 25,528 px) with a 216x16 px link. /access offers 'Tiếng Việt (bản nháp)' under TEACHING but choosing it and pressing Save leaves the lesson English with no confirmation.<br><span class="quote">Quote: “Home/topbar picker: English, Español, Français, Português, العربية, Kiswahili, हिन्दी, Bahasa Indonesia, Filipino, اردو, فارسی, Deutsch, 日本語, 中文, বাংলা (15 options). Lesson-page picker adds: Hausa, አማርኛ, Tiếng Việt (18 options).”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p04-01-home-320.png, p04-07-concept-lang-vi-top-320.png, p04-18-catalogue-vi-link-view-320.png; lib/i18n-core.ts:31-46 (LANGS 15 entries), lib/i18n-core.ts:77-80 (TEACHING_LANGS adds only vi), public/lesson-client.js:1601-1635 (adds ha/am/id/vi options only on lesson pages), components/nav.tsx:480, components/landing.tsx:144, app/access/page.tsx:87-105</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p04-f2</strong><br>P4 · Vietnam, 10, Vietnamese, 320x568 cramped phone</td>
+    <td class="mini page">/concepts/fractions?lang=vi (Q4 answer 8/12)</td>
+    <td><strong>Vietnamese marked question is marked with English criteria</strong><br>The child gets the question and the 'Đúng' verdict in Vietnamese but the explanation of why is in English, which she cannot read. Vietnamese criteria exist in lib/lessons/authored/vi/maths-fractions.ts:472-476 ('Nhân mẫu số với bốn để đạt đến mười hai.' etc.). The API omits vi from its lesson lookup and falls back to the English lesson.<br><span class="quote">Quote: “Prompt: 'Viết một phân số tương đương với hai phần ba với mẫu số là mười hai.' Verdict: 'Đúng — được ghi cho khái niệm này như một câu trả lời tự làm'. Bullets: 'Multiplies the denominator by four to reach twelve.' / 'Multiplies the numerator by the same factor, four, to get eight.' / 'States that the value is unchanged because both parts were scaled by the same number.'”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p04-13-vi-q4-feedback-320.png; public/lesson-client.js:671 sends language: lessonLang; app/api/progress/route.ts:954-962 lists ar, hi, bn, sw, fr, pt, es but not vi (nor ha, am, id), then falls back to authoredLessonFor(conceptId); lib/lessons/authored/vi/maths-fractions.ts:472-476 has Vietnamese criteria</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p04-f3</strong><br>P4 · Vietnam, 10, Vietnamese, 320x568 cramped phone</td>
+    <td class="mini page">/concepts/fractions?lang=vi (#lesson-assessment)</td>
+    <td><strong>Permanent 'Đang kiểm tra tài khoản của thiết bị này trước khi chấm…' status on the Vietnamese lesson</strong><br>The status line above the marked questions stays visible at +1 s, +1.5 s, +3 s, +5 s and +8 s after load, so the check looks stuck or not ready; yet Q4 was marked correctly in 2.38 s. It is server-rendered into the plain lesson page and only the English string is stripped, so the localized Vietnamese copy remains permanently.<br><span class="quote">Quote: “Đang kiểm tra tài khoản của thiết bị này trước khi chấm…”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p04-09-vi-assessment-320.png, p04-21-vi-assessment-top-320.png; components/authored-assessment.tsx:94,396-398; lib/lesson-html.tsx:324 strips only '&lt;p class=&quot;small muted&quot; role=&quot;status&quot;&gt;Checking this device[^&lt;]*before marking…&lt;/p&gt;'</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p04-f4</strong><br>P4 · Vietnam, 10, Vietnamese, 320x568 cramped phone</td>
+    <td class="mini page">/concepts/fractions?lang=vi -&gt; /try/fractions</td>
+    <td><strong>Marked check is ~20,000 px down; the near-top marked-question button opens an English question</strong><br>The lesson's own marked check starts at y=19,843 in a 26,185 px page (~35 screens at 320x568). The obvious marked-question button near the top leaves the lesson for a different question in English, so a Vietnamese child loses Vietnamese and never reaches the lesson's check. The contents jump link 'Tự làm một mình' is only 104x16 px at y=5,913.<br><span class="quote">Quote: “Near top: 'Thử một câu hỏi có chấm điểm khác →'. On /try/fractions: 'Can you solve this? Fractions — Equal parts of a whole, written as a ratio of two integers. … Work out 3/5 of 20. … YOUR ANSWER Check' (html lang=en).”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p04-14-try-from-vi-320.png; measured assessmentY=19843, pageH=26185; public/lesson-client.js:871 builds /try/&lt;concept&gt; without a language; app/concepts/[concept]/page.tsx:447; app/lesson-html/[concept]/route.ts:58-71</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p05-f1</strong><br>P5 · Strong maths, slow reader, 10, 390x844</td>
+    <td class="mini page">/concepts/percentages</td>
+    <td><strong>First screen is a wall of 11 draft notices in 11 languages</strong><br>On the English page, the 390x844 first screen shows the title, a one-line blurb, then eleven draft notices (Swahili, French, Portuguese, Spanish, Arabic, Hindi, Bengali, Hausa, Amharic, Indonesian, Vietnamese) with English repeats, before 'Free. No account needed...' and the first action. The lesson does not start on screen one. A slow reader must scroll past several screens of foreign scripts; the same draft status is repeated 22 times (11 notices, each in its own language and in English).<br><span class="quote">Quote: “Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua. ... ይህ የአማርኛ ትምህርት ረቂቅ ነው፤ አማርኛ ተናጋሪ መምህር እስካሁን አልገመገመውም።”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p05-01-lesson-top.png; app/concepts/[concept]/page.tsx:299-333 (the English branch renders all 11 notices; every other language branch renders one); live page measured 3,393 words in main text.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p05-f2</strong><br>P5 · Strong maths, slow reader, 10, 390x844</td>
+    <td class="mini page">/concepts/percentages#lesson-assessment</td>
+    <td><strong>Marked check ends with no score, no result and no next lesson, though the page promises it opens the next lesson</strong><br>I answered both server-marked questions correctly (9 and 80). After the last question the card says only 'That is the last question.' and 'Next question →' is disabled. There is no score, no 'you passed', no next-lesson link and no progress card anywhere on the page: the DOM has no #device-progress, no 'Mark lesson read' button and no 'Next:' link. localStorage openmind:public-progress:v1 did record a1 1/1 and a4 1/1. The public /concepts/* page is static HTML built by lib/lesson-html.tsx, which strips React scripts and loads only /lesson-client.js, so PublicLessonProgress never mounts and /lesson-client.js has no progress or next-step logic.<br><span class="quote">Quote: “The marked check at the end opens the next lesson: answer every marked question and get 70% of the marks right. ... That is the last question.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p05-14-after-check-complete.png, p05-13-q4-correct-feedback.png; app/concepts/[concept]/page.tsx:441-442 and 785-790; lib/lesson-html.tsx:265-371; components/public-lesson-progress.tsx:88-130; public/lesson-client.js:772; step6 log (hasCard false, no next link).</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p05-f3</strong><br>P5 · Strong maths, slow reader, 10, 390x844</td>
+    <td class="mini page">/concepts/percentages#lesson-assessment</td>
+    <td><strong>The marked check has 4 questions but only 2 are marked, and the rules are an 88-word jargon paragraph</strong><br>Before Question 1 a slow reader meets 88 words with about eight assessment terms (graded items, private anonymous profile, constructed responses, criteria, scored automatically, model score, model answer, judge your reasoning). Questions 2 and 3 then say 'Your answer (not marked)' and 'Compare with the model answer and criteria'; only Q1 and Q4 are server-marked (localStorage recorded only a1 and a4). The page promises '70% of the marks' but never says that only 2 of the 4 questions count, and no score is shown at the end. A child who writes a careful answer to Q2 or Q3 gets no verdict.<br><span class="quote">Quote: “No account is needed. Graded items are marked by the server against a private anonymous profile on this device, and your marked answers can be brought into an account at sign-up. Constructed responses are checked against the criteria below; they are not scored automatically, and no model score is invented from your words. A graded item's model answer is not shown until the server has marked your attempt. A constructed response is not scored: write it first, then open the model answer and criteria to judge your reasoning.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p05-11-on-your-own-top.png, p05-12-q2-details-open.png; components/authored-assessment.tsx:380-400; lib/lesson-assessment.ts (isGradable); localStorage after completion held a1 and a4 only.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p05-f4</strong><br>P5 · Strong maths, slow reader, 10, 390x844</td>
+    <td class="mini page">/concepts/percentages</td>
+    <td><strong>The real marked check is 18 phone screens down under another name, among look-alike 'Check' controls</strong><br>The page is 19,356px tall at 390x844 (22.9 phone screens). The marked check starts at 14,835px (17.6 screens down). The Contents list that could jump there is collapsed and itself 4,939px (5.9 screens) down; its link is labelled 'On your own' and is 79x16px, not 'Marked check'. Before it are two 'Before you start' Check my answer boxes, three 'Let's do these together' Check my answer boxes, an unmarked Quick check and a walkthrough. The only top link with 'marked' in it, 'Try another marked question →', leaves the lesson for /try/percentages. A slow reader can easily do an unmarked 'Check my answer' and think it was the marked check, or never scroll 17 screens.<br><span class="quote">Quote: “Start the walkthrough → ... Try another marked question → ... Check my answer ... 1. Walkthrough 2. Flashcards 3. Quick check ... Nothing here is marked. ... On your own ... Back to the marked check ↑”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p05-01-lesson-top.png, p05-02-marked-check-q1.png, p05-11-on-your-own-top.png, p05-19-toc-jump-marked-check.png; measured docH 19356, assessment top 14835, contents summary top 4939; app/concepts/[concept]/page.tsx:446-447, 835; lib/lesson-studio-i18n.ts:1010.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p06-f1</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/concepts and /concepts/fractions</td>
+    <td><strong>Wall of 12 draft notices in 10 scripts fills the first screen on /concepts and the fractions lesson</strong><br>At 390x844 the notice block is 801px tall on /concepts (search box starts at y=1370, first lesson card y=1767, Fractions y=2485) and 640px tall on /concepts/fractions (first lesson line at y=871, below the 844px screen). A confused child sees only foreign writing and thinks the page is broken or not for them.<br><span class="quote">Quote: “Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua. The Swahili is a draft awaiting a native Swahili teacher check. … The Vietnamese is a draft awaiting a native Vietnamese teacher check.”</span><br><span class="mini">Evidence: Screenshots p06-concepts-top.png, p06-concepts-search.png, p06-fractions-top.png. Source: app/concepts/page.tsx:118; app/concepts/[concept]/page.tsx:300-333 (English fallback prints all 11 translated notices); app/learn/[subject]/[concept]/page.tsx:1078.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p06-f2</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>Lesson and marked check buried in a 21,597px page (lesson starts at y=5761, check at y=16466)</strong><br>Page is 21,597px tall (25.6 screens) and main text is 3,844 words. Order: notices (640px) → intro (430px) → 'Read the spoken lesson' transcript 2,592px → walkthrough 955px → overview y=5391 → 'By the end you can' y=5761 → marked check y=16466. No top link goes to the on-page check; the closed Contents (y=5515) calls it 'On your own', and the only direct link is at y=20799. The 30-minute label discourages a struggling learner.<br><span class="quote">Quote: “About 30 minutes (1,859 words to read, plus the worked examples and the check· 13 sections) … The marked check at the end opens the next lesson: answer every marked question and get 70% of the marks right.”</span><br><span class="mini">Evidence: Screenshots p06-after-cta.png, p06-objectives.png, p06-walkthrough-start.png, p06-markedcheck-top.png; browser-measured section offsets. Source order: app/concepts/[concept]/page.tsx:746 (AudioTranscript), :756 (LessonStudio), :773 (AuthoredLessonReading), :447 (top 'Try another' link goes to /try); components/authored-lesson.tsx:328-487.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p06-f4</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment</td>
+    <td><strong>'Marked check' labels 3 of 5 questions '(not marked)' and never shows a total or pass result</strong><br>Questions 1, 2 and 5 are written '(not marked)' and are self-checked; only Q3 (4 parts) and Q4 are server-marked. The page promises 70% opens the next lesson, but after Q5 the Next button is disabled with 'That is the last question.' and no total, score or pass/fail result appears anywhere.<br><span class="quote">Quote: “Your answer (not marked) … Constructed responses are checked against the criteria below; they are not scored automatically, and no model score is invented from your words. … That is the last question.”</span><br><span class="mini">Evidence: Screenshots p06-markedcheck-top.png, p06-q1-not-marked.png, p06-q5.png. Source: components/authored-assessment.tsx:382-387, :785; lib/lessons/authored/maths-fractions.ts:337-425 (a1/a2/a5 constructed-response, a3 diagram, a4 short-answer); 70% text at app/concepts/[concept]/page.tsx:438-442.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p06-f5</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment (Question 4 of 5)</td>
+    <td><strong>Q4 wrong-answer feedback does not say what went wrong or how to write a fraction</strong><br>Typing '8' (just the numerator) returns adult wording and then '8/12' with generic criteria, with no sentence saying only the top number was written or that the answer needs top/bottom. The empty text box has no placeholder or example; only '8/12', 'eight twelfths' and 'eight-twelfths' are accepted.<br><span class="quote">Quote: “Write a fraction equivalent to two thirds with denominator twelve. … Not yet — recorded as a wrong first attempt; evidence, not a failure … 8/12 … Multiplies the denominator by four to reach twelve.”</span><br><span class="mini">Evidence: Screenshots p06-q4-before.png, p06-q4-feedback.png, p06-q4-wrong-8.png. Source: lib/lessons/authored/maths-fractions.ts:405-413; components/authored-assessment.tsx:729 (verdict wording); input near :1050-1110.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p06-f6</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/try/fractions</td>
+    <td><strong>'Try another marked question' leaves the lesson for a bare challenge question the fractions lesson never taught</strong><br>The button promises another marked question but opens a different 'learning link' page with one generated numeric question, no teaching, a 'Create account' button, and 'Work out 2/5 of 25' (reload: 'Work out 3/4 of 20') — a fraction-of-an-amount task not taught anywhere in the fractions lesson text. Question appeared ~1.5-2.5s after navigation; no error was visible in the browser (SSR fallback text did not show).<br><span class="quote">Quote: “LEARNING LINK / Can you solve this? / Fractions — Equal parts of a whole, written as a ratio of two integers. / Learn this idea → / Work out 2/5 of 25.”</span><br><span class="mini">Evidence: Screenshot p06-try-page.png. Source: components/authored-assessment.tsx:737; app/concepts/[concept]/page.tsx:447; lib/genome.ts:25 lists frac-of-amount under fractions; search of lib/lessons/authored/maths-fractions.ts and live page finds no fraction-of-amount teaching.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p06-f7</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment</td>
+    <td><strong>Marked-check instructions and status messages use adult jargon a 10-year-old cannot parse</strong><br>A 92-word paragraph before Question 1 uses 'graded items', 'constructed responses', 'criteria', 'anonymous profile', 'model score' and 'partial credit recorded'. The fractions blurb adds 'ratio of two integers'. A confused child will skip it or think the check is for older students.<br><span class="quote">Quote: “No account is needed. Graded items are marked by the server against a private anonymous profile on this device, and your marked answers can be brought into an account at sign-up. Constructed responses are checked against the criteria below; they are not scored automatically, and no model score is invented from your words.”</span><br><span class="mini">Evidence: Screenshots p06-markedcheck-top.png, p06-q1-not-marked.png, p06-q4-wrong-8.png, p06-q3-feedback.png. Source: components/authored-assessment.tsx:382-387, :729; lib/genome.ts:25.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p07-f1</strong><br>P7 · Dyslexia, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>Floating accessibility button does nothing on the lesson page</strong><br>Real mouse click and keyboard Enter on the 46x46 floating button open no panel and no dialog; URL does not change. The same button works on /access. The plain-HTML lesson route strips the React handler, so the one visible reading-help control on the lesson page is dead.<br><span class="quote">Quote: “aria-label &quot;How should OpenMind teach you?&quot;; intended panel: &quot;Teach me my way&quot; / &quot;Choose how OpenMind adapts to you. Change it any time.&quot;”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p07-final-probe.log (afterClickOnConcept panel:false dialog:false; afterClickOnAccessPage panel:true); screenshots p07-lesson-top.png, p07-access-panel-open.png (identical), p07-access-panel-works-on-access-page.png; proxy.ts:16-18; lib/lesson-html.tsx:266-284, :370; public/lesson-client.js:1512 (no access handler); components/access-provider.tsx:108-120.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p07-f2</strong><br>P7 · Dyslexia, 10, 390x844</td>
+    <td class="mini page">/access</td>
+    <td><strong>Reading help buried in a 3,599px /access form, with different labels from the panel</strong><br>To change text size, spacing or contrast the child must leave the lesson and find /access (e.g. More -&gt; Access &amp; language), scroll to 'Reading &amp; voice' at y=1626 (~2 screens) and Save at y=3259 (~4 screens). The panel and the page use different names for the same settings.<br><span class="quote">Quote: “Panel: &quot;Read controls aloud when I tap&quot;, &quot;Calm screen (less motion)&quot;, &quot;I'd rather speak than type&quot;. /access: &quot;Read aloud&quot;, &quot;I prefer speaking&quot;, &quot;Roomier lines&quot;, &quot;High contrast&quot;, &quot;Calm screen&quot;.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p07-verify2.log (ACCESS POS readingTop:1626 docH:3599 saveTop:3259); p07-settings.log; p07-final-probe.log; screenshots p07-access-reading-section.png, p07-access-panel-works-on-access-page.png.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p07-f3</strong><br>P7 · Dyslexia, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>11-language draft-notice wall fills the whole first screen before any lesson content</strong><br>The first screen shows the title, the blurb 'Equal parts of a whole, written as a ratio of two integers.' and then 640px / 1264 characters / 215 words of foreign-script notices with English translations. No lesson sentence or action is visible; 'Start the walkthrough' is at y=1138 and the first teaching section at y=7576.<br><span class="quote">Quote: “Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua. The Swahili is a draft awaiting a native Swahili teacher check. (then French, Portuguese, Spanish, Arabic, Hindi, Bengali, Hausa, Amharic, Indonesian, Vietnamese)”</span><br><span class="mini">Evidence: screens/p07-lesson-top.png; p07-more.log (draft top:221 h:640 chars:1264 words:215); p07-final-probe.log (walkthrough:1138 explanation:7576); app/concepts/[concept]/page.tsx:302-335.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p07-f4</strong><br>P7 · Dyslexia, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>30 minutes, 1,859 words, 13 sections and a 25-screen page</strong><br>Page is 21,597px tall at 390x844 (25.6 screens). 20 teaching paragraphs, 5 over 80 words (max 103), 1,859 words plus worked examples and 13 sections. Sentences are short (max 15 words, average 8-10.3) but the total reading load is a wall before any success; the short walkthrough is not the default visible path.<br><span class="quote">Quote: “About 30 minutes (1,859 words to read, plus the worked examples and the check· 13 sections)”</span><br><span class="mini">Evidence: p07-more.log (PARA SUMMARY count:20 maxWords:103 maxSentence:15 over80Words:5 over120Words:0; WALKTHROUGH top:3945 h:955); p07-final-probe.log (docH:21597); p07-verify.log (17px/27.5px body, 320px text column); screenshots p07-walkthrough-start.png, p07-quick-check.png.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p07-f5</strong><br>P7 · Dyslexia, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment</td>
+    <td><strong>Marked check is 19.5 screens down, called 'On your own', among many unmarked check buttons</strong><br>The real marked check sits at y=16,466 with no top link; its heading is 'On your own', not 'marked check', and several unmarked 'Check my answer' controls in Before you start, worked examples and Quick check come earlier. Inside the check, some questions say '(not marked)' while others are server-marked.<br><span class="quote">Quote: “The marked check at the end opens the next lesson: answer every marked question and get 70% of the marks right. ... Nothing here is marked. ... On your own ... Question 1 of 5 ... Your answer (not marked)”</span><br><span class="mini">Evidence: p07-final-probe.log (check:16466 docH:21597); p07-more.log (QUICK CHECK text); live #lesson-assessment HTML ('On your own', 'Question 1 of 5', 'Your answer (not marked)', 'Constructed responses are checked against the criteria below...').</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p08-f1</strong><br>P8 · First-time user, 1280x800 desktop</td>
+    <td class="mini page">/ and /onboarding</td>
+    <td><strong>Two 'Start learning →' buttons go to different places; the top-bar one asks for an account</strong><br>A first-time child taps the most prominent top-right 'Start learning' and is asked to create an account with email and password. The same words on the same screen mean two different things. Even 'Continue without an account' still puts the child through a 3-step setup form and requires a name before anything opens. The only clear no-account door above the fold is the ghost button 'Free lessons, no account →'.<br><span class="quote">Quote: “Top bar: 'Start learning→' (links to /onboarding). Hero: 'Start learning →' (links to /start). After tapping the top-bar one: 'SET UP YOUR LEARNING PROFILE · Step 1/3 · Create your account · An account saves everything you do and lets you carry on from any device.' Choosing 'Continue without an account' gives a heading 'Continue without an account' with the same subtitle 'An account saves everything you do and lets you carry on from any device.', then 'Step 2/3 · About you · Tell us a few things and OpenMind adapts...' with 'YOUR NAME' and 'CHOOSE A NAME TO CONTINUE — A NICKNAME IS FINE.' and Next disabled until a name is typed.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p08-home-1280.png; p08-start-learning.png; p08-onboarding-continue.png; p08-onboarding-step2-empty.png; components/nav.tsx:523-526 (top-bar link href='/onboarding'); components/landing.tsx:159-163 (hero link href='/start'); measured in p08c-run.log homeAboveFold</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p08-f2</strong><br>P8 · First-time user, 1280x800 desktop</td>
+    <td class="mini page">/concepts and /concepts/fractions</td>
+    <td><strong>A wall of 9 to 11 draft notices in foreign scripts hides the lesson library and the lesson itself</strong><br>On /concepts the notice block is 366px tall at 1280x800 (y=205 to 571). The search box starts at y=797, at the very bottom edge of the screen, and the first lesson card is at y=1,076: zero lesson cards and zero subject buttons are visible in the first 800px screen. On /concepts/fractions the block is 9 notices / 1,264 characters and 343px tall (y=205 to 548) before even 'Step 7 of 18 on the beginner route · Mathematics'. A first-time user sees a wall of foreign text before any lesson, and on a phone it pushes content several screens down (P1, P2, P3, P4, P5, P6 all measured the same wall).<br><span class="quote">Quote: “'Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua. The Swahili is a draft awaiting a native Swahili teacher check. Le français est une version provisoire en attente de vérification par un enseignant francophone natif. The French is a draft awaiting a native French teacher check. ...' (continues through Portuguese, Spanish, Arabic, Hindi, Bengali, Hausa, Amharic, Indonesian, Vietnamese).”</span><br><span class="mini">Evidence: p08-concepts-first.png; p08-concepts-after-scroll.png; p08-lesson-top.png; measured live at 1280x800: notices 205-571, search 797, first lesson 1,076, lessons in first screen 0; app/concepts/page.tsx:118-157; app/concepts/[concept]/page.tsx:248-333</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p08-f3</strong><br>P8 · First-time user, 1280x800 desktop</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>The lesson first screen has no teaching, the walkthrough is 2,767px down and the marked check 12,216px down</strong><br>At 1280x800 the first screen of the lesson is the title, the blurb, nine draft notices and this card; no explanation, worked example or question is visible. Measured live: page height 15,613px, #lesson-studio (walkthrough) top=2,767px, #lesson-assessment (the marked check) top=12,216px, about 15 screenfuls down. The card's second button 'Try another marked question →' leads to a different one-off question (/try/fractions: 'Can you solve this? Work out 2/9 of 27.'), not the lesson's check, so a newcomer can easily think that is the check. The page promises 'the marked check at the end opens the next lesson' but a first-timer cannot see where the end is or how long the lesson is from the top.<br><span class="quote">Quote: “'Free. No account needed. This lesson is a draft. No subject teacher has checked it yet. Start with the guided walkthrough below, one small step at a time. The marked check at the end opens the next lesson: answer every marked question and get 70% of the marks right.' Buttons: 'Start the walkthrough →' and 'Try another marked question →'.”</span><br><span class="mini">Evidence: p08-lesson-top.png; live metrics at 1280x800: docHeight 15613, studioTop 2767, assessmentTop 12216; p08b-run.log click-start-walkthrough scrollY=2767; app/concepts/[concept]/page.tsx:439-447; /try/fractions screenshot p08-try-fractions.png</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p09-f1</strong><br>P9 · Wrong tap / back / lost page, 10, 360x640</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>Reload erases the written answer and sends the child back to Question 1</strong><br>A child who bumps refresh, loses the tab or comes back later loses the typed answer and the question they were on. After submitting, a reload hides the verdict so they cannot tell whether the answer was saved. The page stays scrolled at about y=17,800 but shows Question 1, which looks like the check restarted.<br><span class="quote">Quote: “Before reload: 'Question 4 of 5' and the box contains '8/12'. After reload: 'Question 1 of 5' and 'Your answer (not marked)' with an empty box. After submitting Q4: 'Correct — recorded on this concept as an independent answer' disappears on reload.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p09-60-q4-typed-before-reload.png, p09-61-after-reload-shows-q1.png, p09-44-q4-verdict.png, p09-45-after-verdict-reload.png; p09c-run.log; components/authored-assessment.tsx:109 (const [step, setStep] = useState(0)), :405 (hidden={index !== step}), :548 (in-memory answer state); no draft restore on mount.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p09-f2</strong><br>P9 · Wrong tap / back / lost page, 10, 360x640</td>
+    <td class="mini page">/try/fractions</td>
+    <td><strong>'Try another marked question →' first shows 'Something went wrong'</strong><br>Tapping 'Try another marked question →' looks like the site broke. The server HTML literally contains 'Something went wrong', and under slow 3G it was still on screen at 8 seconds; a second 3G run showed 'Loading…' at 9s and the question at 13s. Fast runs took 2.84s and 7.68s to show a question.<br><span class="quote">Quote: “Can you solve this? · Fractions — Equal parts of a whole, written as a ratio of two integers. · Learn this idea → · Something went wrong”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p09-run.log (7.68s), p09c-run.log (2.84s), 3G DOM probes at 400-8000ms and 2-24s; screenshots p09-48-try-question-loaded.png, p09-66-try-3g-loaded.png; raw curl HTML; app/try/[concept]/page.tsx:50 (busy starts false) and :234 ({!q &amp;&amp; &lt;p&gt;{busy ? t('common.loading') : t('common.error')}&lt;/p&gt;}).</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p09-f3</strong><br>P9 · Wrong tap / back / lost page, 10, 360x640</td>
+    <td class="mini page">/learn/maths/not-a-topic</td>
+    <td><strong>A wrong /learn/... address asks the child to create an account instead of saying the lesson is missing</strong><br>A mistyped tap or stale link looks like the site demands an account. The same wrong topic on /concepts/not-a-topic says 'Lesson not found', so the two doors behave differently. The server returns HTTP 200 and its HTML contains 'Concept not found', but the client redirects anonymous visitors before showing it.<br><span class="quote">Quote: “SET UP YOUR LEARNING PROFILE · Step 1/3 · Create your account · An account saves everything you do and lets you carry on from any device.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p09-run.log, p09c-run.log; screenshots p09-14-bad-lesson-url.png, p09-49-bad-learn-url.png; curl HTTP 200 HTML containing 'Concept not found'; app/learn/[subject]/[concept]/page.tsx:675 (not-found branch) and lib/client.tsx:920 (requireProfile pushes to /onboarding).</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p09-f4</strong><br>P9 · Wrong tap / back / lost page, 10, 360x640</td>
+    <td class="mini page">/concepts/not-a-topic</td>
+    <td><strong>A wrong /concepts/... address shows an unstyled 404 page</strong><br>A 404 page with no styling or navigation looks like the site crashed. There is no way back except one small raw link.<br><span class="quote">Quote: “Lesson not found · All free lessons — in Times New Roman with a default blue underlined link and no site header, navigation or stylesheet.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p09-50-bad-concept-url.png; curl HTTP 404, 282 bytes, no stylesheet; app/lesson-html/[concept]/route.ts:22-25 (notFound() returns a bare HTML string).</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p09-f5</strong><br>P9 · Wrong tap / back / lost page, 10, 360x640</td>
+    <td class="mini page">/onboarding?return=%2Flearn%2Fmaths%2Ffractions</td>
+    <td><strong>'Adaptive lesson and record' opens 'Create your account'; 'Continue without an account' is below the 640px screen</strong><br>After tapping the next lesson door, the child sees a sign-up screen. At 360x640 the mode radios sit at y=593 (Create account/Sign in) and 'Continue without an account' at y=650 (48px high), below the viewport and the fixed bottom nav (y=584-640). Picking guest works (leads to Step 2/3 About you then Step 3/3), but the child must know to scroll.<br><span class="quote">Quote: “Create your account · An account saves everything you do and lets you carry on from any device. Modes: Create account · Sign in · Continue without an account”</span><br><span class="mini">Evidence: Screenshots p09-46-adaptive-onboarding.png, p09-62-onboarding-return.png, p09-63-onboarding-radios.png, p09-64-guest-selected.png, p09-65-guest-landed.png; measured guest label y=650 h=48 on a 360x640 viewport; app/onboarding/page.tsx:1021, :1043-1063.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p09-f6</strong><br>P9 · Wrong tap / back / lost page, 10, 360x640</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>The marked check is about 27 screens down and the only shortcut is at the very bottom</strong><br>On a 360x640 phone the page is 23,099px tall and the check starts at about y=17,607px (about 27.5 screens). The top has no 'Marked check' link. If the child scrolls up, taps the wrong link or comes back to the top, they must scroll through the whole lesson again. The 'Back to the marked check ↑' link only exists at the bottom.<br><span class="quote">Quote: “Start the walkthrough → · Try another marked question → (top) … On your own … Back to the marked check ↑ (bottom)”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p09-run.log (scrollH 23099, scrollY 17607), p09c-run.log; p09-01-lesson-top.png, p09-02-marked-check-top.png; app/concepts/[concept]/page.tsx:447 (top link is /try), :835 (bottom anchor).</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p10-f1</strong><br>P10 · Audio on phone, 10, 360x640</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>Public lesson page linked from the catalogue has no recorded audio player</strong><br>A child who opens Fractions from Lessons/catalogue lands on the plain /concepts page. The recorded frame player exists only on /learn/maths/fractions. The public page offers only device speech-synthesis buttons, so on a phone without the right voice there is no working audio player at all.<br><span class="quote">Quote: “0 &lt;audio&gt; elements; no 'Listen first', 'Play all' or 'Play the check instructions'. Only speech buttons: 'Listen to the lesson recap' (first at y≈4377), 'Listen to the introduction', 'Listen to this section' ×4, 'Listen to this example' ×2.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p10-clean.log; screenshots /tmp/openmind-playtest/screens/p10-01-concept-top.png, p10-02-concept-listen.png; code components/quick-listen.tsx:12, app/learn/[subject]/[concept]/layout.tsx:40, components/subject-lesson.tsx:78, lib/lesson-html.tsx:35-50, public/lesson-client.js:118-140</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p10-f2</strong><br>P10 · Audio on phone, 10, 360x640</td>
+    <td class="mini page">/learn/maths/fractions -&gt; /onboarding?return=%2Flearn%2Fmaths%2Ffractions -&gt; /curriculum?return=%2Flearn%2Fmaths%2Ffractions</td>
+    <td><strong>New child must finish 'Create your account' onboarding and curriculum setup before any /learn audio</strong><br>A child who wants to hear a lesson faces an account form (guest is hidden as one radio among five), then name/country, then subject, then exam/course+tier. Measured: 3.3 s to gate, 4.8 s after guest pick, 6.4 s after name step, 9.4 s after 'Start learning →' and still not on the lesson. The audio player only appears after the curriculum step.<br><span class="quote">Quote: “h1 'Create your account'; 'Step 1/3'; 'New here? Tell us where you study and we will build your plan.'; 'Continue without an account' is a small radio under Create account / Sign in; 'What are you studying?'; 'Your curriculum'; 'Save my course' (disabled until course/tier chosen).”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p10-gate-flow.log; screenshots p10-16-fresh-learn-gate.png, p10-03-onboarding-step0.png, p10-03-onboarding-step2.png, p10-03-step3.png, p10-07-curriculum-filled.png; code lib/client.tsx:914-922, app/onboarding/page.tsx:1021, lib/app-state.ts:805</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p10-f3</strong><br>P10 · Audio on phone, 10, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=am and ?lang=id</td>
+    <td><strong>Translated public lessons have no recorded audio although localized audio files exist</strong><br>The repo has recorded .m4a frames for these languages (public/audio/am, public/audio/id; lib/lesson-audio-frames.ts:218 builds localized paths) and /learn has localized player labels, but the public translated page exposes only device speech synthesis, which is unreliable for Amharic/Indonesian on cheap phones.<br><span class="quote">Quote: “audioCount: 0, visibleAudio: 0, no 'Listen first', no 'Read or listen', no 'Play the check instructions'; only 9 speech buttons such as aria-label 'Dengarkan ringkasan pelajaran' (id) and 'የትምህርቱን ማጠቃለያ ያዳምጡ' (am).”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p10-clean.log; screenshot p10-19-lang-am-top.png; code lib/lesson-audio-frames.ts:218, lib/lesson-audio-config.ts:111-112, app/lesson-html/[concept]/route.ts, lib/lesson-html.tsx:35-50, public/lesson-client.js:118-140</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p11-f1</strong><br>P11 · Teacher, class test, 1280x900 + 390 phone</td>
+    <td class="mini page">/teacher</td>
+    <td><strong>The 'Teachers' door has no link to the class test pack or /for-teachers</strong><br>A teacher who wants the printable pre/post test taps 'Teachers' in the sidebar or 'I'm a teacher →' on home and is sent to an account sign-in page. That page has no link to /class-test or /for-teachers, so the pack is only reachable via the quiet 'Try one lesson with a class →' link on home, /catalogue, or knowing the URL. A busy teacher may stop at the sign-in screen.<br><span class="quote">Quote: “Teacher tools — Create a class, share the join code, and see per-concept mastery — anonymised by design. Works with one shared device or thirty. [buttons: Create a teacher account / Sign in] — no mention of the class test pack or one-class trial. Home links: &quot;I'm a teacher →&quot; and &quot;TeachersCreate a class, share the join code, and see per-con…&quot; both point to /teacher.”</span><br><span class="mini">Evidence: Browser probe of /teacher main links (only /onboarding links and /onboarding learner link); screenshots p11-for-teachers-1280.png, p11-catalogue-callout-1280.png; code components/nav.tsx:54,84,96 (Teachers → /teacher), components/landing.tsx:115,170 ('I'm a teacher' → /teacher; separate /for-teachers link line 178), app/teacher/page.tsx:441-462.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p11-f2</strong><br>P11 · Teacher, class test, 1280x900 + 390 phone</td>
+    <td class="mini page">/class-test#teacher-sheet (PDF page 4)</td>
+    <td><strong>Step 4 assumes an email brought the pack; a teacher who downloads it from the website has no way to send marks back</strong><br>A teacher arriving from /for-teachers and clicking 'Open the class test pack' downloads the pack directly; no message brought it. The page gives no email address, mailto link, form or other way to return the marks. The footer's 'If something does not work, tell us.' goes to /help, a general help index with no contact form, mailto or address (verified: /help HTML has no mailto, no email address, only the topbar search form). Step 4 therefore cannot be completed by a teacher who used the public page.<br><span class="quote">Quote: “Send back the two sets of marks. Mark each sheet out of 10 using the mark scheme. Send back the two sets of marks to sb by reply to the message that brought this pack. You can send two totals, or a list of scores per pupil if you prefer.”</span><br><span class="mini">Evidence: Probe of /class-test links (only internal anchors, /concepts, /catalogue, /for-teachers, /help; no mailto); /help HTML checked; screenshots p11-section-teacher-sheet-1280.png, p11/page4-4.png; code lib/class-test.ts:224-225, app/class-test/page.tsx:258-263.</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p12-f4</strong><br>P12 · Tired child, 8pm, 10, 360x640</td>
+    <td class="mini page">/onboarding (steps 1-3)</td>
+    <td><strong>'Continue without an account' is the third option on an account screen; setup asks name, country and subjects before any lesson</strong><br>Default selected option is 'Create account' with Email, Password and Your name fields. 'Continue without an account' is last in the radio group. Choosing it still takes three screens: About you (name + 251-country select + 15-language select), then subject checkboxes, then a 'Setting up…' pause of ~1.4s. From tapping Start learning at 4.8s to landing on Your curriculum at 13.6s the child spent ~9s on forms and still saw no lesson.<br><span class="quote">Quote: “Create your account; An account saves everything you do and lets you carry on from any device. Create account; Sign in; Continue without an account; About you; CHOOSE A NAME TO CONTINUE — A NICKNAME IS FINE.; What are you studying?; Start learning →; Setting up…”</span><br><span class="mini">Evidence: screens/p12r-010-onboarding.png, screens/p12r-012-no-account.png, screens/p12r-016-about-you.png, screens/p12r-025-step3.png; p12r-timed.log ONBOARDING FORM (251 country options, 15 language options); p12-probe-final.log setupMs 1357; app/onboarding/page.tsx:1048-1055 (mode radios, guest last) and app/onboarding/page.tsx:1345</span></td>
+  </tr>
+  <tr>
+    <td class="sev serious">serious</td>
+    <td class="mini"><strong>p12-f5</strong><br>P12 · Tired child, 8pm, 10, 360x640</td>
+    <td class="mini page">/start ; /concepts/place-value</td>
+    <td><strong>One tap away, /start works — but its first lesson opens on a wall of 11-language draft notices before any teaching</strong><br>The after-quit probe shows the route the child needed: home hero 'Start learning →' -&gt; /start ('You do not need an account, a course, a qualification or a subject choice.') with a 53px-high 'Start with Place value →' button at y=379. One tap further, /concepts/place-value opens with the title and blurb followed by draft-translation notices in 11 languages; 'Start the walkthrough' is at y=1294 on a 20,196px page (about 2 phone screens down). A tired child sees foreign paragraphs before any lesson words.<br><span class="quote">Quote: “Start with Place value →; Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua. The Swahili is a draft awaiting a native Swahili teacher check. Le français est une version provisoire en attente de vérification par un enseignant francophone natif. O português é uma versão provisória… El español es una versión provisional…; Start the walkthrough”</span><br><span class="mini">Evidence: screens/p12r-probe-start.png, screens/p12r-probe-place-value.png; p12-probe-final.log PLACE_VALUE TOP (h1 y=144, walkthroughY=1294, scrollH=20196); app/concepts/[concept]/page.tsx:248-333 renders all draft notices in the English branch</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p01-f4</strong><br>P1 · Nigeria, 10, 360x640, slow 3G, ESL</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment</td>
+    <td><strong>Assessment instructions use adult jargon above the first question</strong><br>About 90 words of nested adult sentences sit directly above question 1. A 10-year-old ESL reader has to decode 'graded items', 'anonymous profile', 'constructed responses', 'criteria', 'model score' before seeing the question.<br><span class="quote">Quote: “No account is needed. Graded items are marked by the server against a private anonymous profile on this device, and your marked answers can be brought into an account at sign-up. Constructed responses are checked against the criteria below; they are not scored automatically, and no model score is invented from your words.”</span><br><span class="mini">Evidence: screens/p01-assessment-q1-real.png; components/authored-assessment.tsx:382-391</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p01-f6</strong><br>P1 · Nigeria, 10, 360x640, slow 3G, ESL</td>
+    <td class="mini page">/concepts/fractions (Q4)</td>
+    <td><strong>Fraction answer box is blank with no format hint</strong><br>The single text box has no placeholder or example. I guessed '8/12' and it was marked correct, but a child who types '8' or '8 over 12' has no format hint before pressing Check.<br><span class="quote">Quote: “4. Write a fraction equivalent to two thirds with denominator twelve. · Your answer · Check”</span><br><span class="mini">Evidence: screens/p01-assessment-q4-typed.png; input has placeholder empty and aria-label null (label element exists)</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p01-f7</strong><br>P1 · Nigeria, 10, 360x640, slow 3G, ESL</td>
+    <td class="mini page">/concepts/fractions ; /</td>
+    <td><strong>26 visible controls under 44px on the lesson, mostly 16px-high contents and footer links</strong><br>Main buttons are 48-58px high and fine, but 26 secondary controls are under 44px on the lesson page; on a cheap touchscreen a child's finger misses them (contents list links are 16px high, footer links 16-18px, logo 79x26, dark mode 42x44).<br><span class="quote">Quote: “What this lesson teaches (157x16), Start here (62x16), On your own (79x16), I'm a teacher → (102x16), Sign in (42x16)”</span><br><span class="mini">Evidence: p01-part8.json allTiny sample; element boxes measured in browser</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p01-f8</strong><br>P1 · Nigeria, 10, 360x640, slow 3G, ESL</td>
+    <td class="mini page">/</td>
+    <td><strong>Home paragraph uses unexplained words (device, checkpoints, sync)</strong><br>An ESL 10-year-old is unlikely to know 'device', 'checkpoints' or 'sync'; the paragraph explains architecture before saying what the child can do.<br><span class="quote">Quote: “Work is marked on the device; free-lesson reading checkpoints stay on this device, and only an account can sync marked work.”</span><br><span class="mini">Evidence: screens/p01-home.png</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p02-f7</strong><br>P2 · Ethiopia, 9, reads Amharic better than English, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=am (Q4)</td>
+    <td><strong>Fraction answer is a bare text box with no format hint; stray space in prompt</strong><br>The child must guess to type 8/12 into a plain text box with no hint or example. 8/12 was accepted as correct and 6/12 marked not yet with the model answer 8/12, so marking is sound; the friction is knowing what format to type.<br><span class="quote">Quote: “4. ሁለት ሦስተኛ ጋር የሚመጣጠን ክፍልፋይ ይጻፉ ጠራቢ 12 . / መልስዎ / ያረጋግጡ”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p02-lesson-am-check-q4.png; p02-am-check-q4-wrong.png.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p02-f8</strong><br>P2 · Ethiopia, 9, reads Amharic better than English, 360x640</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>Tiny 80 px language picker and sub-44 px link targets</strong><br>The only control that reveals Amharic looks like a small 'English' dropdown and gives no clue it contains lesson languages. Three controls in the first viewport are under 44 px high, including the breadcrumb Lessons link and logo link.<br><span class="quote">Quote: “Top-bar select shows only 'English' (or 'አማርኛ'); 18 options live behind an 80x44 px box at 13 px text. Breadcrumb 'Lessons' is 59x19 px; logo 'OpenMind' is 79x26 px.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p02-lesson-am-360-top.png; measured select 80x44, 13 px, 18 options; tapTargets count 3.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p03-f6</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">All pages at 360x640</td>
+    <td><strong>Topbar language selector is clipped to 'Bahasa I' at 360 px</strong><br>The persistent topbar language select is 80 px wide and truncates the selected option 'Bahasa Indonesia' to 'Bahasa I'. The hero select on home shows the full name but the topbar one does not.<br><span class="quote">Quote: “Bahasa I”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p03-home-after-switch.png; /tmp/openmind-playtest/screens/p03-fractions-top-id.png; measured w=80 h=44; app/globals.css:617-626</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p03-f7</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">/</td>
+    <td><strong>Indonesian home page has different hero copy and leftover English</strong><br>Switching to Indonesian replaces the English hero ('Free learning that works without a signal.' plus the low-cost-phone/offline explanation) with a different, older generic adaptive-learning message; the offline/no-signal promise disappears. The page title stays English, and several sections stay English because they are hardcoded (components/landing.tsx:243, components/my-lessons.tsx:51).<br><span class="quote">Quote: “Pembelajaran adaptif gratis untuk setiap siswa. OpenMind mempelajari apa yang kamu kuasai, menemukan apa yang kamu butuhkan berikutnya, dan memberi latihan yang tepat. ... ON THIS PHONE ... My lessons ... Set up a free profile to save a lesson for no signal. ... Honest catalogue: every lesson, exam source and language draft →”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p03-home-after-switch.png; /tmp/openmind-playtest/screens/p03-home-mixed-english.png; lib/i18n-dicts/en.ts:1199-1200 vs lib/i18n-dicts/id.ts:1470-1471</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p03-f8</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">/ and lesson pages</td>
+    <td><strong>Small tap targets for inline links and theme button</strong><br>At 360 px the home inline links measure 16 px tall (41–238 px wide), the brand link is 79x26 px, and the theme button is 42x44 px; on lesson pages the inline 'Lessons' link is 59x18 px. These are small for a child's finger and below the 24 px minimum target size.<br><span class="quote">Quote: “Saya guru →; Buat profil belajar Anda →; Coba satu pelajaran dengan kelas →; Buka dasbormu →; Masuk”</span><br><span class="mini">Evidence: b.tapTargets() measurements at 360x640</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p03-f9</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=id</td>
+    <td><strong>'Memeriksa akun perangkat ini sebelum menilai…' persisted over 20 s once</strong><br>In one run the assessment status line stayed visible for more than 20 seconds before the account probe settled, leaving the Check button disabled; a later run resolved it in about 1.5 s and Q4 submitted in under a second. Seen once while multiple browser runs were active; not reproduced in the next two runs. On a slow phone this delay is unexplained to a child.<br><span class="quote">Quote: “Memeriksa akun perangkat ini sebelum menilai…”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p03-fractions-assessment-id.png; components/authored-assessment.tsx:94; lib/client.tsx:411-470</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p04-f5</strong><br>P4 · Vietnam, 10, Vietnamese, 320x568 cramped phone</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>English lesson opens with a 760 px wall of draft notices in nine languages</strong><br>Before any lesson content, a 320 px phone shows 760 px of draft notices in scripts a Vietnamese 10-year-old cannot read; the first action 'Start the walkthrough →' is at y=1,391 (2.4 screens down). This is what she sees first when she opens the English lesson to look for Vietnamese.<br><span class="quote">Quote: “Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua. The Swahili is a draft awaiting a native Swahili teacher check. Le français est une version provisoire en attente de vérification par un enseignant francophone natif. The French is a draft awaiting a native French teacher check. O português é uma versão provisória … (11 line breaks; 760 px tall paragraph at y=271-1,032)”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p04-15-en-concept-top-320.png, p04-06-concept-after-teaching-vi-top.png; app/concepts/[concept]/page.tsx:246-248 (.swahili-draft-note paragraph lists every draft notice)</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p04-f6</strong><br>P4 · Vietnam, 10, Vietnamese, 320x568 cramped phone</td>
+    <td class="mini page">/access -&gt; /concepts/fractions</td>
+    <td><strong>TEACHING = Tiếng Việt in /access does nothing to the public lesson and Save is silent</strong><br>Choosing 'Tiếng Việt (bản nháp)' in TEACHING stores openmind:teaching=vi, but after pressing Save and loading /concepts/fractions the lesson is still English (title 'Fractions'). Pressing Save as a guest gives no confirmation, no error and no change, so the child cannot tell whether anything worked.<br><span class="quote">Quote: “SAVE; 'Access choices stay on your device until you save them to your profile.'; 'Nothing here needs an account.'”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p04-06-concept-after-teaching-vi-top.png, p04-16-access-after-save-320.png; app/access/page.tsx:88-112 returns early without a local profile; app/concepts/[concept]/page.tsx:140 and app/lesson-html/[concept]/route.ts:33 read only query ?lang=</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p04-f7</strong><br>P4 · Vietnam, 10, Vietnamese, 320x568 cramped phone</td>
+    <td class="mini page">/concepts/fractions?lang=vi and /catalogue</td>
+    <td><strong>Several links are tiny tap targets on a 320x568 cracked phone</strong><br>Standalone links sit between 16 px lines with tap boxes 16-25 px high, hard to hit on a cramped/cracked screen; main buttons (topbar select 80x44, 'Câu hỏi tiếp theo →' 247x50, 'Kiểm tra' 107x51) are fine.<br><span class="quote">Quote: “'Lessons' breadcrumb 59x18 px; contents link 'Tự làm một mình' 104x16 px; feedback link 'Thử một câu hỏi có chấm điểm khác →' 242x25 px; catalogue link 'Open a Vietnamese draft lesson →' 216x16 px”</span><br><span class="mini">Evidence: Step 8 and step 12 measurements; /tmp/openmind-playtest/screens/p04-18-catalogue-vi-link-view-320.png</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p04-f8</strong><br>P4 · Vietnam, 10, Vietnamese, 320x568 cramped phone</td>
+    <td class="mini page">/concepts/fractions?lang=vi</td>
+    <td><strong>Top-left language box clips 'Tiếng Việt' to 'Tiếng Vi' at 320 px and omits the draft marker</strong><br>The child cannot see the full name of her own language in the control she just used, and the lesson language picker gives no hint that the Vietnamese lesson is an unreviewed machine draft until after switching.<br><span class="quote">Quote: “Select value 'Tiếng Việt' (61 px text width) in an 80 px select; screenshot shows 'Tiếng Vi'. Lesson picker option is 'Tiếng Việt' with no '(bản nháp)', while /access shows 'Tiếng Việt (bản nháp)'.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p04-20-vi-page-top-320.png, p04-07-concept-lang-vi-top-320.png; app/globals.css:620 (.lang-compact max-width:150px) and app/globals.css:3185; public/lesson-client.js:1628-1632 (viOption.textContent = 'Tiếng Việt'); components/lang-quick.tsx:22</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p04-f9</strong><br>P4 · Vietnam, 10, Vietnamese, 320x568 cramped phone</td>
+    <td class="mini page">/concepts/fractions?lang=vi</td>
+    <td><strong>Vietnamese lesson keeps an English subtitle and English page chrome</strong><br>The first screen mixes the Vietnamese title 'Phân số' with four English sentences/labels; a child reading Vietnamese must skip English lines before the Vietnamese draft notice and buttons. The browser title is correctly Vietnamese ('Phân số — bài học tiếng Việt (bản nháp)'), so the mix is avoidable.<br><span class="quote">Quote: “Subtitle 'Equal parts of a whole, written as a ratio of two integers.'; breadcrumb 'LESSONS · MATHEMATICS'; 'Step 7 of 18 on the beginner route · Mathematics'; topbar label 'Fractions'”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p04-20-vi-page-top-320.png, p04-07-concept-lang-vi-top-320.png; app/concepts/[concept]/page.tsx:242-243 renders h1 in lessonLang but c.blurb untranslated; app/lesson-html/[concept]/route.ts:58-71</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p05-f5</strong><br>P5 · Strong maths, slow reader, 10, 390x844</td>
+    <td class="mini page">/concepts/percentages#lesson-assessment</td>
+    <td><strong>Verdicts use adult assessment language and 'Try another marked question' appears after the first of four questions</strong><br>I know I got the answer right, but 'independent answer', 'evidence, not a failure' and 'builds the amount from 10% and 8%' are not words a 10-year-old uses. After Q1 is marked right, 'Try another marked question →' sits directly under the verdict, above 'Question 1 of 4' and the Next button; it leads out of the check to /try/percentages, a separate page with one question ('Can you solve this?' — 'A price of 120 rises by 20%. What is the new price?'). A child can leave before Q2–Q4.<br><span class="quote">Quote: “Correct — recorded on this concept as an independent answer ... Not yet — recorded as a wrong first attempt; evidence, not a failure ... Multiplies by 0.18 or builds the amount from 10% and 8% rather than adding the percentage to the amount. Gives the result as 9. ... Try another marked question →”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p05-03-q1-correct-feedback.png, p05-09-q4-wrong-feedback.png, p05-15-try-percentages-loaded.png; components/authored-assessment.tsx:728-729; app/concepts/[concept]/page.tsx:447.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p05-f6</strong><br>P5 · Strong maths, slow reader, 10, 390x844</td>
+    <td class="mini page">/concepts/percentages#lesson-assessment</td>
+    <td><strong>Number answer boxes open a full text keyboard on a phone</strong><br>The answer boxes for 'Work out 18% of 50.' and the £68 reverse-percentage question are type=&quot;text&quot; with no inputmode, enterkeyhint or placeholder. On a phone a child typing 80 or 57.8 gets the full letter keyboard and must find the digit keys; the blank box gives no hint what to type. The box is a good size (220x50 CSS px).<br><span class="quote">Quote: “Your answer ... 4. After a 15% discount, a bicycle costs £68. Work out the price before the discount.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p05-11-on-your-own-top.png; DOM attributes type=text, inputmode=null, enterkeyhint=null, placeholder=null; components/authored-assessment.tsx:686-700.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p05-f7</strong><br>P5 · Strong maths, slow reader, 10, 390x844</td>
+    <td class="mini page">/concepts/percentages</td>
+    <td><strong>Heavy reading load before the check: 1,692 words, 13 sections, 48 long paragraphs</strong><br>The page itself warns the lesson is 30 minutes and 1,692 words over 13 sections. Measured: 3,440 words in main (including transcript and resources) and 48 paragraphs over 100 characters (average 44 words, longest 181). Text size 17px with 27.5px line height and median sentence length 8 words are fine, but a slow reader faces 13 sections and 17 screens before the marked check, with no shorter route on the page to the marked check.<br><span class="quote">Quote: “Lesson overview About 30 minutes (1,692 words to read, plus the worked examples and the check · 13 sections)”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p05-01-lesson-top.png; step4 reading stats (mainWords 3440, parasOver100 48, avgParaWords 44.0, longestParaWords 181); lib/lesson-html.tsx (static public lesson).</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p06-f11</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions#lesson-studio</td>
+    <td><strong>Quick-check footer points to 'the practice below' and 'your profile'</strong><br>After the unmarked quick check the text says the marked practice is 'below', but the lesson overview and hundreds of lines follow and the real check is y=16,466 down under 'On your own'. It also mentions 'your profile' although the page says no account is needed and 'Nothing here is marked'.<br><span class="quote">Quote: “Want a marked question? The practice below is served by the question engine and recorded against your profile.”</span><br><span class="mini">Evidence: Screenshot p06-quickcheck-feedback.png; text at lib/lesson-studio-i18n.ts:1074.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p06-f8</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment and #lesson-studio</td>
+    <td><strong>Anchor links land with the heading hidden above the top bar</strong><br>A child following an anchor lands mid-sentence with no heading because the fixed 58px top bar covers it.<br><span class="quote">Quote: “First visible line at #lesson-assessment: 'the server against a private anonymous profile on this device…' (heading 'ON YOUR OWN' is above the viewport); at #lesson-studio: 'check — all built from this lesson. Nothing here is marked.' (heading 'LEARN IT YOUR WAY' is above).”</span><br><span class="mini">Evidence: Screenshots p06-markedcheck-top.png, p06-walkthrough-start.png; measured #lesson-assessment top y=16466 equals scroll position.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p06-f9</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/</td>
+    <td><strong>Home-page secondary links are 16px-tall tap targets</strong><br>Five inline links are only 16px tall (e.g. 'Sign in' 42x16, 'I'm a teacher →' 102x16); the logo is 79x26 and the dark-mode button 42x44. Small targets are hard for a 10-year-old on a phone. Main buttons and marked-check controls are 44px+.<br><span class="quote">Quote: “I'm a teacher →, Set up your learning profile →, Try one lesson with a class →, Go to your dashboard →, Sign in”</span><br><span class="mini">Evidence: Screenshot p06-home.png; measured with the shared tap-target check at 390x844 (7 controls under 44px on home; only logo and toggle on the marked check).</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p07-f6</strong><br>P7 · Dyslexia, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>Adult jargon in blurb and instructions</strong><br>Words a dyslexic 10-year-old is unlikely to read fluently: ratio, integers, graded items, anonymous profile, constructed responses, criteria, cancelling, factor, numerator, denominator, improper fraction. Several are in the instructions directly above the check.<br><span class="quote">Quote: “Equal parts of a whole, written as a ratio of two integers. ... Constructed responses are checked against the criteria below; they are not scored automatically, and no model score is invented from your words. ... Cancelling assumes the factor you remove is not zero.”</span><br><span class="mini">Evidence: Live concept page text; screenshots p07-lesson-top.png, p07-quick-check.png.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p07-f7</strong><br>P7 · Dyslexia, 10, 390x844</td>
+    <td class="mini page">/access</td>
+    <td><strong>Access panel wording does not match the /access page</strong><br>The same preference has two different names; 'Read controls aloud when I tap' sounds like it only reads buttons, not the lesson, so a child looking for read-aloud help would not recognise it.<br><span class="quote">Quote: “Panel: &quot;Read controls aloud when I tap&quot; / &quot;Calm screen (less motion)&quot; / &quot;I'd rather speak than type&quot; vs /access: &quot;Read aloud&quot; / &quot;Calm screen&quot; / &quot;I prefer speaking&quot;.”</span><br><span class="mini">Evidence: p07-final-probe.log (panel text); p07-settings.log (pressed labels); screenshot p07-access-panel-works-on-access-page.png.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p07-f8</strong><br>P7 · Dyslexia, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>Small tap targets on the first screen and fixed button covers text</strong><br>Three controls on the first screen are under 44x44; the fixed 46x46 access button overlaps the right end of draft-notice text at the bottom of the viewport. Main lesson buttons are 44-55px and there is no sideways overflow.<br><span class="quote">Quote: “OpenMind (79x26), Toggle dark mode (42x44), Lessons (59x20)”</span><br><span class="mini">Evidence: p07-final-probe.log (tapTargets); screenshot p07-lesson-top.png.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p08-f4</strong><br>P8 · First-time user, 1280x800 desktop</td>
+    <td class="mini page">/</td>
+    <td><strong>Above the fold the home page does not say which subjects or ages it teaches, and uses adult offline/sync words</strong><br>A newcomer cannot tell from the first screen that this is school maths and science for children; no subject or age/level is named above the fold. Words like 'checkpoints', 'sync' and 'The evidence' are not a 10-year-old's words. The subject table (Mathematics 68, Physics 18, Chemistry 16, Biology 16, Computing 18) and 'Maths covers primary to A-level; chemistry is a GCSE-level strand' come below the fold. The first stats band leads with three zeros before saying what the site is; the honesty is required, but the order makes a first-time visitor wonder if anything is finished.<br><span class="quote">Quote: “H1: 'Free learning that works without a signal.' Paragraph: 'Save one subject on Wi-Fi, then read lessons and answer questions on a low-cost phone. Work is marked on the device; free-lesson reading checkpoints stay on this device, and only an account can sync marked work.' Panel: 'HOW IT WORKS · 1 Learn · 2 Practice · 3 The evidence · 4 Your next step'. Later stats: '136 FREE LESSONS, NO ACCOUNT · 90 AUTHORED BASE LESSONS · 0 STAGE-SPECIFIC VARIANTS · 0 EDUCATOR-REVIEWED LESSONS · 0 LEARNER-TESTED LESSONS'.”</span><br><span class="mini">Evidence: p08-home-1280.png; p08-run.log HOME TEXT; components/landing.tsx:150-200, 232-236; 466 words on home page per p08-data.json</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p08-f5</strong><br>P8 · First-time user, 1280x800 desktop</td>
+    <td class="mini page">/concepts</td>
+    <td><strong>The lesson list uses UK exam terms and gives 136 choices with only a 16px-tall 'Start with lesson 1' link</strong><br>A 10-year-old outside the UK may not know 'A-level' or 'GCSE'. After the draft wall, the first real help is a 16px-tall inline link 'New here? Start with lesson 1 →'; the subject chips below are 44px high and the search box is there too, but the page offers 136 lessons with no age or level help. The link itself works well and opens /start ('Start from the beginning' with 'Start with Place value →' going to /concepts/place-value, no account needed).<br><span class="quote">Quote: “'136 free lessons, in teaching order. Search a topic, or choose the subject you are studying.' ... 'The subjects cover different ranges. Mathematics has 68 lessons from primary to A-level; chemistry has 16 lessons at GCSE level. The totals are not a like-for-like count.' ... 'New here? Start with lesson 1 →' (130x16px). 'Showing 40 of 136 lessons: the first 8 in each subject. Search or choose a subject for the full list.'”</span><br><span class="mini">Evidence: p08-concepts-first.png; p08-concepts-after-scroll.png; p08-concepts-newhere-landed.png; p08c-run.log NEW HERE and NEW HERE LANDED; app/concepts/page.tsx:152-170</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p08-f6</strong><br>P8 · First-time user, 1280x800 desktop</td>
+    <td class="mini page">/catalogue</td>
+    <td><strong>The honest catalogue is titled in jargon and defines lessons with system words</strong><br>The page is honest and has a clear top button 'Read the free lessons, no account →', but a first-time user or 10-year-old meets technical terms ('exam-mapping claim', 'piper audio', 'server-marked', 'authored text') rather than plain words. Its title does not say 'catalogue' or 'lessons' in words a child would search for. The required honesty ('No teacher has reviewed the lessons. No learner trial has been run. No human has listened to the audio. No learning gain is claimed...') is clear and should stay.<br><span class="quote">Quote: “H1: 'What OpenMind has, and what it has not proved'. 'Use it to choose a lesson, check an exam-mapping claim, or see whether a language has been reviewed before you depend on it.' 'A full lesson has authored text, a drawn figure, piper audio and at least three marked checks.' 'The 136 lesson pages hold 605 marked-check items. 301 are marked by the server; 304 are written answers that the learner checks against published criteria.' Tabs: 'Exam mappings (92)', 'Languages (12)', 'Class test pack'.”</span><br><span class="mini">Evidence: p08-catalogue-1280.png; p08-data.json screens.catalogue.mainText; app/catalogue/page.tsx</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p08-f7</strong><br>P8 · First-time user, 1280x800 desktop</td>
+    <td class="mini page">/try/fractions</td>
+    <td><strong>/try/fractions shows 'Something went wrong' in the raw page until JavaScript loads</strong><br>On the live browser the page recovers within about 0.1s on a fast desktop connection, but the server HTML contains an error fallback and the no-JS view stays on 'Something went wrong'. On slow 3G (P1 measured about 4s) a child can see that error before the question arrives. A first-time user following 'Try another marked question →' may think the link is broken.<br><span class="quote">Quote: “Raw server response and no-JS view: 'LEARNING LINK · Can you solve this? · Fractions — Equal parts of a whole, written as a ratio of two integers. · Learn this idea → · Something went wrong'. After JS runs: 'Work out 2/9 of 27.' with 'YOUR ANSWER' and a 'Check' button.”</span><br><span class="mini">Evidence: p08c-run.log TRY FLASH [{&quot;ms&quot;:17,&quot;wrong&quot;:true,&quot;question&quot;:true},{&quot;ms&quot;:98,&quot;wrong&quot;:false,&quot;question&quot;:true,&quot;ready&quot;:&quot;complete&quot;}] and TRY NOJS; p08-try-fractions.png; app/try/[concept]/page.tsx (client component)</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p09-f7</strong><br>P9 · Wrong tap / back / lost page, 10, 360x640</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment</td>
+    <td><strong>The model-answer disclosure is only 24px tall</strong><br>Measured 290x24px on the 360px phone, under the 44px touch target. It is the only way to see the model answer and criteria for written questions, so a thumb slightly off does nothing. Other small targets: brand 'OpenMind' 79x26, 'Lessons' breadcrumb 59x20, dark mode 42x44.<br><span class="quote">Quote: “Compare with the model answer and criteria”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p09-51-tap-targets-check.png; p09-run.log (tap targets at marked check); components/authored-assessment.tsx:492 (className='reading small', not disclosure-row); app/globals.css:1124 (44px only for summary.disclosure-row).</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p09-f8</strong><br>P9 · Wrong tap / back / lost page, 10, 360x640</td>
+    <td class="mini page">/concepts/fractions#lesson-assessment</td>
+    <td><strong>The disabled '← Back' at Question 1 looks enabled</strong><br>At Q1 the Back button is disabled but looks identical to the enabled Back at Q5 (same text colour rgb(24,50,71), transparent background, same border, opacity 1). On a touch screen there is no cursor hint, so a child taps it, nothing happens, and thinks the page is stuck. The disabled 'Next question →' at Q5 is correctly greyed out.<br><span class="quote">Quote: “← Back (disabled at Question 1 of 5)”</span><br><span class="mini">Evidence: Computed-style probe at Q1 and Q5; p09-67-q1-disabled-back.png, p09-68-q5-disabled-next.png; app/globals.css:1106 (.btn:disabled) is overridden by app/globals.css:1111 (.btn.ghost).</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p10-f4</strong><br>P10 · Audio on phone, 10, 360x640</td>
+    <td class="mini page">/learn/maths/fractions (audio player, y≈1709-1827)</td>
+    <td><strong>Two enabled Pause buttons appear at once while playing</strong><br>Two controls with the same word sit next to each other; a child may tap the wrong one or wonder which stops the audio.<br><span class="quote">Quote: “While playing: big button '❚❚ Pause' (aria-label 'Pause this frame', 294×56) and small 'Pause' (143×44) next to '▶ Play all' and 'Next →'.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p10-dup.log; screenshots p10-21-two-pause-buttons.png, p10-09b-player-playing.png; code components/lesson-audio-player.tsx:183-207</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p10-f5</strong><br>P10 · Audio on phone, 10, 360x640</td>
+    <td class="mini page">/learn/maths/fractions (audio player)</td>
+    <td><strong>Play all jumps back to Frame 1 from a later frame</strong><br>The hint says 'Tap Next when you are ready, or Play all to hear the whole lesson.' From frame 2, Play all restarts at frame 1, so a child may think the Next tap was lost.<br><span class="quote">Quote: “After Next → 'Frame 2 of 22' (why.m4a, 0:05), tapping '▶ Play all' showed 'Frame 1 of 22' and '0:00 of 0:06 · 5% of the lesson'.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p10-clean.log; screenshots p10-11b-next-frame.png, p10-12b-play-all.png; code components/lesson-audio-player.tsx:136-142 (setIndex(0))</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p10-f6</strong><br>P10 · Audio on phone, 10, 360x640</td>
+    <td class="mini page">/learn/maths/fractions</td>
+    <td><strong>Recorded check-instructions button is ~24 phone screens above the marked check</strong><br>A child who reads the instruction near the top must remember it 15,000 px later; at the marked check only a device-speech 'Read question' button is visible.<br><span class="quote">Quote: “'The marked check is spoken too' / 'Tap play before you start the check. You will hear what the check asks and how your answer is marked. The question itself has a sound button beside it.' + '▶ Play the check instructions' at y≈5431-5558; 'Question 1 of 5' at y≈20696 of 23127.”</span><br><span class="mini">Evidence: position probe in /tmp/openmind-playtest/p10-clean.log; screenshots p10-13b-check-before.png, p10-14b-check-playing.png, p10-15b-speak-clicked.png; code components/subject-lesson.tsx:95-128</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p10-f7</strong><br>P10 · Audio on phone, 10, 360x640</td>
+    <td class="mini page">/learn/maths/fractions</td>
+    <td><strong>Top 'Listen first' clip is only 6.4 s and the full player is ~1,700 px lower</strong><br>The first control a child taps plays only 6.4 s of a 22-frame lesson; the note pointing to the full player is small and the player is ~1,700 px down, after the offline-save card.<br><span class="quote">Quote: “'Listen first · frame 1' native player '0:00 / 0:06' with small muted text 'English, computer voice. This control works before the rest of the page finishes loading; the full lesson player is below.'”</span><br><span class="mini">Evidence: screenshots p10-05-listen-panel.png, p10-08b-player-paused.png; /tmp/openmind-playtest/p10-clean.log (audio at y=175, .audio-play at y=1709); code components/quick-listen.tsx:12-19, components/lesson-audio-player.tsx</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p10-f8</strong><br>P10 · Audio on phone, 10, 360x640</td>
+    <td class="mini page">/concepts/fractions (and translated plain lesson pages)</td>
+    <td><strong>Speech buttons on the public lesson fail silently or use an English voice</strong><br>public/lesson-client.js speakText returns silently when speechSynthesis is missing, and if no voice matches the requested language it falls back to any English voice. A child on a cheap phone can tap and hear nothing or English-accented gibberish, with no message. The React SpeakButton has a fallback, but SpeakMarkup on the plain page does not.<br><span class="quote">Quote: “9 always-visible speak buttons on ?lang=am / ?lang=id (e.g. 'Listen to the lesson recap', 'Dengarkan ringkasan pelajaran', 'የትምህርቱን ማጠቃለያ ያዳምጡ').”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/p10-clean.log; code lib/lesson-html.tsx:35-50, public/lesson-client.js:118-140 and 202-208, components/speak-button.tsx:45-55</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p11-f3</strong><br>P11 · Teacher, class test, 1280x900 + 390 phone</td>
+    <td class="mini page">/for-teachers</td>
+    <td><strong>Class test link on /for-teachers is a 16px inline text link and its first line is covered by the floating access button on a phone</strong><br>On desktop the link is a 155x16 px inline text link inside a small-text paragraph, while the page's only primary button is 'Choose a lesson →' (to /concepts). On 390x844 at scrollY 0 the link wraps to two lines; its first line box (x 304-362, y 734-750) overlaps the fixed 46x46 'How should OpenMind teach you?' button (x 330-376, y 728-774), and document.elementFromPoint at that covered part returns the access button rather than the link. Its tap height is 38 px over two lines (16 px per line).<br><span class="quote">Quote: “Class test pack. A printable pre-test and post-test of the same 10 questions on fractions, decimals, percentages, negatives and ratio, with a mark scheme and a one-page teacher sheet. The test is ready and not yet run anywhere. Not yet tested with a class. Open the class test pack.”</span><br><span class="mini">Evidence: Probe output: link {x:16,y:734,w:346,h:38}, overlap true, covered hit = access button; screenshots p11-for-teachers-1280.png, p11-for-teachers-390.png, p11-mobile-forteachers-resume.png; code app/for-teachers/page.tsx:47-53 and :55-57.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p11-f4</strong><br>P11 · Teacher, class test, 1280x900 + 390 phone</td>
+    <td class="mini page">/class-test#email (PDF page 5)</td>
+    <td><strong>The 'Email to a teacher' section is addressed to sb on a page teachers open, and says sb will send the pack that is already on the page</strong><br>A teacher reading the public pack sees a heading addressed to them and the instruction 'Send this from your own address' — 'your' reads as the teacher — while the message starts 'I am sb' and is sb's outbound email. It is not clear the section is a copy block for sb, not an action for the teacher, and 'I will send the short pack' conflicts with the pack already being downloadable here and with step 4's 'message that brought this pack'.<br><span class="quote">Quote: “Email to a teacher — Exact wording from sb · Short and polite · No deadline · The teacher can say no — Send this from your own address. The subject and message below are the exact wording, ready to use as they are. … If you can help, please reply and I will send the short pack.”</span><br><span class="mini">Evidence: Screenshot p11-section-email-1280.png; code app/class-test/page.tsx:223-232, lib/class-test.ts:234-251.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p11-f5</strong><br>P11 · Teacher, class test, 1280x900 + 390 phone</td>
+    <td class="mini page">/class-test at 390x844</td>
+    <td><strong>Fixed 'How should OpenMind teach you?' button covers test-sheet and mark-scheme content on a 390px phone</strong><br>Sampling every 600 px down the 6,247 px page, 10 of 11 scroll positions had a content element intersecting the fixed 46x46 button. Words are hidden under it and a tap near the right edge hits the accessibility button instead of the page. Nothing is permanently unreachable, but it obstructs the sheets on a phone.<br><span class="quote">Quote: “At scrollY 0 the fixed 46x46 button (x=330, y=728) covers part of 'The PDF and this page use the same 10 questions, mark scheme…'; while scrolling it covers question 1/2 list items, the mark-scheme table/cards and the teacher-sheet paragraph 'This is a short test on five maths topics…'.”</span><br><span class="mini">Evidence: Overlap log at y=0,600,1200,1800,2400,3000,3600,4200,4800,5400; screenshots p11-class-test-top-390.png, p11-class-test-mark-scheme-390.png, p11-mobile-class-test-resume.png; code components/access-provider.tsx:113-114, app/globals.css:2501-2511 and :3023.</span></td>
+  </tr>
+  <tr>
+    <td class="sev minor">minor</td>
+    <td class="mini"><strong>p12-f6</strong><br>P12 · Tired child, 8pm, 10, 360x640</td>
+    <td class="mini page">/</td>
+    <td><strong>Four lines of adult wording before any lesson action on home</strong><br>A tired 10-year-old has to parse 'subject', 'Wi-Fi', 'marked on the device', 'checkpoints' and 'sync' before reaching a working button. It explains storage instead of what to do now.<br><span class="quote">Quote: “Save one subject on Wi-Fi, then read lessons and answer questions on a low-cost phone. Work is marked on the device; free-lesson reading checkpoints stay on this device, and only an account can sync marked work.”</span><br><span class="mini">Evidence: screens/p12r-000-home.png</span></td>
+  </tr>
+  <tr>
+    <td class="sev polish">polish</td>
+    <td class="mini"><strong>p01-f9</strong><br>P1 · Nigeria, 10, 360x640, slow 3G, ESL</td>
+    <td class="mini page">/</td>
+    <td><strong>Two identical Language dropdowns on the home screen</strong><br>The same language choice appears twice on the first screen; a child may not know which to tap.<br><span class="quote">Quote: “Language · English (two &lt;select aria-label=&quot;Language&quot;&gt; controls: top bar 80x44 at y=59, hero 168x48 at y=471)”</span><br><span class="mini">Evidence: screens/p01-home.png; DOM shows two selects</span></td>
+  </tr>
+  <tr>
+    <td class="sev polish">polish</td>
+    <td class="mini"><strong>p02-f9</strong><br>P2 · Ethiopia, 9, reads Amharic better than English, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=am</td>
+    <td><strong>Stray punctuation and leftover English label</strong><br>Small polish issues: space before the full stop looks like a typo, and 'LESSON RESOURCES' remains English inside an Amharic page.<br><span class="quote">Quote: “ጠራቢ 12 . | LESSON RESOURCES”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p02-lesson-am-check-q4-feedback.png; lib/lessons/authored/am/maths-fractions.ts:469.</span></td>
+  </tr>
+  <tr>
+    <td class="sev polish">polish</td>
+    <td class="mini"><strong>p03-f10</strong><br>P3 · Indonesia, 10, shared phone, 360x640</td>
+    <td class="mini page">/concepts/fractions?lang=id</td>
+    <td><strong>Draft notice repeated in English and English document title</strong><br>The English repeat adds a line the child cannot read; the page title is 'Fractions — free lesson, worked example and practice · OpenMind'.<br><span class="quote">Quote: “Pelajaran bahasa Indonesia ini adalah draf mesin; belum ada guru penutur asli bahasa Indonesia yang meninjaunya. The Indonesian is a draft awaiting a native Indonesian teacher check.”</span><br><span class="mini">Evidence: /tmp/openmind-playtest/screens/p03-fractions-top-id.png; document.title measured</span></td>
+  </tr>
+  <tr>
+    <td class="sev polish">polish</td>
+    <td class="mini"><strong>p06-f10</strong><br>P6 · Behind in fractions, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions (lesson overview)</td>
+    <td><strong>Missing space in 'check· 13 sections'</strong><br>The rendered sentence runs 'check· 13 sections' with no space before the dot.<br><span class="quote">Quote: “About 30 minutes (1,859 words to read, plus the worked examples and the check· 13 sections)”</span><br><span class="mini">Evidence: Screenshot p06-objectives.png; components/authored-lesson.tsx:340-341; lib/lesson-ui-i18n.ts:79.</span></td>
+  </tr>
+  <tr>
+    <td class="sev polish">polish</td>
+    <td class="mini"><strong>p07-f9</strong><br>P7 · Dyslexia, 10, 390x844</td>
+    <td class="mini page">/concepts/fractions</td>
+    <td><strong>Missing space before the middle dot in the overview line</strong><br>'check· 13 sections' is missing a space before the middle dot.<br><span class="quote">Quote: “About 30 minutes (1,859 words to read, plus the worked examples and the check· 13 sections)”</span><br><span class="mini">Evidence: p07-more.log overviewLine.</span></td>
+  </tr>
+  <tr>
+    <td class="sev polish">polish</td>
+    <td class="mini"><strong>p08-f8</strong><br>P8 · First-time user, 1280x800 desktop</td>
+    <td class="mini page">/</td>
+    <td><strong>Utility links are 16px tall and the home page shows two language dropdowns</strong><br>The quiet utility links are only 16px high, hard to hit for a child or on a small screen. Two identical language dropdowns on the same screen make a first-time user wonder which one to use (both list the same 15 languages).<br><span class="quote">Quote: “'I'm a teacher →' (102x16px), 'Set up your learning profile →' (195x16px), 'Try one lesson with a class →' (192x16px), 'Go to your dashboard →' (152x16px), 'Sign in' (42x16px). Top bar has a language select ('English'); the hero has a second 'Language' select ('English').”</span><br><span class="mini">Evidence: p08c-run.log HOME ABOVE FOLD measurements; p08-home-1280.png; components/landing.tsx hero language select and top-bar select</span></td>
+  </tr>
+  <tr>
+    <td class="sev polish">polish</td>
+    <td class="mini"><strong>p11-f6</strong><br>P11 · Teacher, class test, 1280x900 + 390 phone</td>
+    <td class="mini page">/class-test</td>
+    <td><strong>Footer links on /class-test are 16px-high tap targets</strong><br>Each footer link is 16 px high (measured), below the 44 px touch-target guideline for phone use.<br><span class="quote">Quote: “tell us · Honest catalogue · For teachers · Read the free lessons →”</span><br><span class="mini">Evidence: Link measurement (h=16 for /help, /catalogue, /for-teachers, /concepts); code app/class-test/page.tsx:258-266.</span></td>
+  </tr></tbody>
+  </table>
+
+  <h2>How the playtest and re-tests were run</h2>
+  <ul>
+    <li>Each persona was a separate headless Chrome session using the repository’s own <code>scripts/browser.mjs</code> with muted audio and the speech synthesiser stubbed. Personas behaved like children, not testers: tap targets, visible text, scroll positions, timings and quotes were recorded, and the production site was not modified during the playtest.</li>
+    <li>Audio was checked with ffmpeg/ffprobe only (start.m4a: 29,640 bytes, 6.405 s; marked-check.m4a: 90,141 bytes, 21.449 s; faststart AAC mono). No sound was played on the computer.</li>
+    <li>Fixes were re-tested locally against the production build, with the same silent browser and with server HTML checks. Final live verification after deploy checks the same pages on https://non-profit-bay.vercel.app.</li>
+    <li>Evidence: reports/playtest/findings.json (machine-readable), reports/playtest/openmind-playtest-12-learners.html (this report’s source), scripts/build-playtest-pdf.mjs, public/playtest/openmind-playtest-12-learners.pdf.</li>
+  </ul>
+</body>
+</html>

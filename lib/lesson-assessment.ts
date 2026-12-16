@@ -158,6 +158,9 @@ function clientAssessmentItem(item: AssessmentItem): AssessmentItem {
     prompt: item.prompt,
     modelAnswer: item.modelAnswer,
     marking: item.marking,
+    ...(item.numericAnswer === true || /^[£$€]?\s*-?\d+(?:\.\d+)?\s*%?$/.test((item.modelAnswer ?? "").trim())
+      ? { numericAnswer: true }
+      : {}),
     ...(item.code ? { code: item.code } : {}),
     ...(item.markable === undefined ? {} : { markable: item.markable }),
   };

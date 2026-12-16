@@ -69,10 +69,10 @@ function OfflineDiagram({ item, answers, onChange, disabled }: {
       >
         {diagram.shapes.map((shape, index) => {
           if (shape.kind === "rect") {
-            return <rect key={index} x={shape.x} y={shape.y} width={shape.width} height={shape.height} rx={shape.rx ?? 0} fill={shape.filled ? "var(--accent-soft)" : "var(--surface-sunken)"} stroke="var(--line-strong)" strokeWidth="2" />;
+            return <rect key={index} x={shape.x} y={shape.y} width={shape.width} height={shape.height} rx={shape.rx ?? 0} fill={shape.filled ? "var(--accent-line)" : "var(--surface-sunken)"} stroke="var(--line-strong)" strokeWidth="2" />;
           }
           if (shape.kind === "circle") {
-            return <circle key={index} cx={shape.cx} cy={shape.cy} r={shape.r} fill={shape.filled ? "var(--accent-soft)" : "var(--surface-sunken)"} stroke="var(--line-strong)" strokeWidth="2" />;
+            return <circle key={index} cx={shape.cx} cy={shape.cy} r={shape.r} fill={shape.filled ? "var(--accent-line)" : "var(--surface-sunken)"} stroke="var(--line-strong)" strokeWidth="2" />;
           }
           if (shape.kind === "line") {
             return <line key={index} x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} stroke="var(--line-strong)" strokeWidth="2" strokeDasharray={shape.dash} />;
@@ -86,7 +86,6 @@ function OfflineDiagram({ item, answers, onChange, disabled }: {
           </g>
         ))}
       </svg>
-      <p className="small muted" style={{ marginTop: 6 }}>{diagram.caption}</p>
       {diagram.labels.map((label, index) => (
         <label key={label.id} className="small" style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 8, flexWrap: "wrap" }}>
           <span style={{ flex: "1 1 180px" }}>{label.text}</span>

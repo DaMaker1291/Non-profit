@@ -12,7 +12,7 @@ import ResumeLearning from "@/components/resume-learning";
 import { SUBJECT_IDS, subjectLabel } from "@/lib/subjects";
 import { lessonMatches, lessonSearchFields, lessonSearchHref } from "@/lib/lesson-search";
 import { translator } from "@/lib/i18n";
-import { lessonUi } from "@/lib/lesson-ui-i18n";
+import { DraftNoticeDetails } from "@/components/draft-notice-details";
 
 /**
  * THE PUBLIC LESSON INDEX — every authored lesson, as a path.
@@ -115,39 +115,12 @@ export default async function ConceptsHubPage({ searchParams }: { searchParams: 
         {lessons.length} free lessons, in teaching order. Search a topic, or choose the subject
         you are studying.
       </p>
-      <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        <span lang="sw">{lessonUi("en").draftNoticeSw}</span>{" "}
-        <span lang="en">{lessonUi("en").draftNoticeEn}</span>
-        <br />
-        <span lang="fr">{lessonUi("en").draftNoticeFr}</span>{" "}
-        <span lang="en">{lessonUi("en").draftNoticeFrEn}</span>
-        <br />
-        <span lang="pt">{lessonUi("en").draftNoticePt}</span>{" "}
-        <span lang="en">{lessonUi("en").draftNoticePtEn}</span>
-        <br />
-        <span lang="es">{lessonUi("en").draftNoticeEs}</span>{" "}
-        <span lang="en">{lessonUi("en").draftNoticeEsEn}</span>
-        <br />
-        <span lang="ar">{lessonUi("en").draftNoticeAr}</span>{" "}
-        <span lang="en">{lessonUi("en").draftNoticeArEn}</span>
-        <br />
-        <span lang="hi">{lessonUi("en").draftNoticeHi}</span>{" "}
-        <span lang="en">{lessonUi("en").draftNoticeHiEn}</span>
-        <br />
-        <span lang="bn">{lessonUi("en").draftNoticeBn}</span>{" "}
-        <span lang="en">{lessonUi("en").draftNoticeBnEn}</span>
-        <br />
-        <span lang="ha">{lessonUi("en").draftNoticeHa}</span>{" "}
-        <span lang="en">{lessonUi("en").draftNoticeHaEn}</span>
-        <br />
-        <span lang="am">{lessonUi("en").draftNoticeAm}</span>{" "}
-        <span lang="en">{lessonUi("en").draftNoticeAmEn}</span>
-        <br />
-        <span lang="id">{lessonUi("id").draftNoticeId}</span>{" "}
-        <span lang="en">{lessonUi("id").draftNoticeIdEn}</span>
-        <br />
-        <span lang="vi">{lessonUi("vi").draftNoticeVi}</span>{" "}
-        <span lang="en">{lessonUi("vi").draftNoticeViEn}</span>
+      <DraftNoticeDetails />
+      <p className="small muted" style={{ margin: "0 0 10px" }}>
+        Draft lessons in other languages:{" "}
+        <Link href="/concepts/fractions?lang=am" lang="am">አማርኛ</Link>{" · "}
+        <Link href="/concepts/fractions?lang=ha" lang="ha">Hausa</Link>{" · "}
+        <Link href="/concepts/fractions?lang=vi" lang="vi">Tiếng Việt</Link>.
       </p>
       <p className="small muted" style={{ margin: "var(--s1) 0 0", maxWidth: 760 }}>
         The subjects cover different ranges. Mathematics has {mathsTopics} lessons from primary

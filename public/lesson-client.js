@@ -1649,6 +1649,17 @@
   }
 
   // ── Theme toggle (same storage key as the rest of the app) ─────────────────
+  // The plain lesson page strips the React shell, so the floating access
+  // button ("How should OpenMind teach you?") had no handler and did nothing.
+  // Send it to the reading settings page, which is where its options live.
+  function initAccess() {
+    var btn = $(".access-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      window.location.href = "/access";
+    });
+  }
+
   function initTheme() {
     var btn = $(".theme-btn");
     if (!btn) return;
@@ -1670,5 +1681,6 @@
   initStudio();
   initAssessment();
   initLanguage();
+  initAccess();
   initTheme();
 })();

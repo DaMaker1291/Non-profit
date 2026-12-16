@@ -139,7 +139,7 @@ export function Landing({
         {/* The first decision a learner in a second language makes is which
             language they can read. It was a small control in the corner; here
             it is beside the promise, with the full language names. */}
-        <label className="small muted" style={{ display: "inline-flex", alignItems: "center", gap: 8, margin: "0 0 12px" }}>
+        <label className="small muted hero-lang" style={{ display: "inline-flex", alignItems: "center", gap: 8, margin: "0 0 12px" }}>
           <span>{t("common.language")}</span>
           <LanguagePicker />
         </label>

@@ -695,6 +695,9 @@ function AssessmentRow({
               // editing the box would look like a second submission while the
               // first is the one in the evidence record. Practice is where a
               // learner tries again.
+              inputMode={item.numericAnswer ? "decimal" : "text"}
+              enterKeyHint="done"
+              autoComplete="off"
               disabled={busy || !!verdict || waitingForAccount}
               style={{ flex: "1 1 220px" }}
             />
@@ -1220,10 +1223,10 @@ function DiagramLabels({
       >
         {diagram.shapes.map((shape, shapeIndex) => {
           if (shape.kind === "rect") {
-            return <rect key={`s${shapeIndex}`} x={shape.x} y={shape.y} width={shape.width} height={shape.height} rx={shape.rx ?? 0} fill={shape.filled ? "var(--accent-soft)" : "var(--surface-sunken)"} stroke="var(--line-strong)" strokeWidth="2" />;
+            return <rect key={`s${shapeIndex}`} x={shape.x} y={shape.y} width={shape.width} height={shape.height} rx={shape.rx ?? 0} fill={shape.filled ? "var(--accent-line)" : "var(--surface-sunken)"} stroke="var(--line-strong)" strokeWidth="2" />;
           }
           if (shape.kind === "circle") {
-            return <circle key={`s${shapeIndex}`} cx={shape.cx} cy={shape.cy} r={shape.r} fill={shape.filled ? "var(--accent-soft)" : "var(--surface-sunken)"} stroke="var(--line-strong)" strokeWidth="2" />;
+            return <circle key={`s${shapeIndex}`} cx={shape.cx} cy={shape.cy} r={shape.r} fill={shape.filled ? "var(--accent-line)" : "var(--surface-sunken)"} stroke="var(--line-strong)" strokeWidth="2" />;
           }
           if (shape.kind === "line") {
             return <line key={`s${shapeIndex}`} x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} stroke="var(--line-strong)" strokeWidth="2" strokeDasharray={shape.dash} />;
@@ -1237,7 +1240,9 @@ function DiagramLabels({
           </g>
         ))}
       </svg>
-      <p className="reading small muted" style={{ marginTop: 6 }}>{diagram.caption}</p>
+      {/* The caption is the SVG's accessible description, not a visible answer
+          key: it names which position matches each label, so printing it under
+          the diagram gave the whole matching item away. */}
       {diagram.labels.map((label) => (
         <label
           key={label.id}
@@ -1257,7 +1262,7 @@ function DiagramLabels({
           >
             <option value="">{ar ? "اختر موضعًا…" : hi ? "स्थान चुनिए…" : bn ? "স্থান বেছে নিন…" : id ? "Pilih posisi…" : vi ? "Chọn vị trí…" : am ? "ቦታ ይምረጡ…" : ha ? "Zaɓi wuri…" : "Choose a position…"}</option>
             {diagram.targets.map((target) => (
-              <option key={target.id} value={target.id}>{ar ? `الموضع ${position(target.id)}` : hi ? `स्थान ${position(target.id)}` : bn ? `স্থান ${position(target.id)}` : id ? `Posisi ${position(target.id)}` : vi ? `Vị trí ${position(target.id)}` : ha ? `Wuri ${position(target.id)}` : `Position ${position(target.id)}`}</option>
+              <option key={target.id} value={target.id}>{ar ? `الموضع ${position(target.id)}` : hi ? `स्थान ${position(target.id)}` : bn ? `স্থান ${position(target.id)}` : id ? `Posisi ${position(target.id)}` : vi ? `Vị trí ${position(target.id)}` : am ? `ቦታ ${position(target.id)}` : ha ? `Wuri ${position(target.id)}` : `Position ${position(target.id)}`}</option>
             ))}
           </select>
         </label>

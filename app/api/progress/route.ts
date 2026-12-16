@@ -49,6 +49,10 @@ import { spanishLessonFor } from "@/lib/lessons/authored/es";
 import { arabicLessonFor } from "@/lib/lessons/authored/ar";
 import { hindiLessonFor } from "@/lib/lessons/authored/hi";
 import { bengaliLessonFor } from "@/lib/lessons/authored/bn";
+import { hausaLessonFor } from "@/lib/lessons/authored/ha";
+import { amharicLessonFor } from "@/lib/lessons/authored/am";
+import { indonesianLessonFor } from "@/lib/lessons/authored/id";
+import { vietnameseLessonFor } from "@/lib/lessons/authored/vi";
 // The Number checkpoint's own item bank. It is deliberately NOT an authored
 // lesson: these items appear on no lesson page, so sitting the checkpoint is
 // new evidence rather than a re-read of a model answer the learner could reveal.
@@ -955,6 +959,10 @@ export async function POST(req: Request): Promise<NextResponse> {
         (body.language === "fr" ? frenchLessonFor(conceptId) : null) ??
         (body.language === "pt" ? portugueseLessonFor(conceptId) : null) ??
         (body.language === "es" ? spanishLessonFor(conceptId) : null) ??
+        (body.language === "ha" ? hausaLessonFor(conceptId) : null) ??
+        (body.language === "am" ? amharicLessonFor(conceptId) : null) ??
+        (body.language === "id" ? indonesianLessonFor(conceptId) : null) ??
+        (body.language === "vi" ? vietnameseLessonFor(conceptId) : null) ??
         authoredLessonFor(conceptId);
       const item = lesson?.assessment.find((a) => a.id === itemId);
       if (!lesson || !item) return NextResponse.json({ error: "no such assessment" }, { status: 404 });
