@@ -11,6 +11,7 @@ import { hindiLessonFor } from "@/lib/lessons/authored/hi";
 import { bengaliLessonFor } from "@/lib/lessons/authored/bn";
 import { hausaLessonFor } from "@/lib/lessons/authored/ha";
 import { amharicLessonFor } from "@/lib/lessons/authored/am";
+import { indonesianLessonFor } from "@/lib/lessons/authored/id";
 import { hasPublicLesson } from "@/lib/public-lessons";
 import { fetchRawLessonPage } from "@/lib/server/lesson-raw";
 
@@ -38,9 +39,10 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ conc
   const bengali = found && requestedLang === "bn" ? bengaliLessonFor(found.id) : null;
   const hausa = found && requestedLang === "ha" ? hausaLessonFor(found.id) : null;
   const amharic = found && requestedLang === "am" ? amharicLessonFor(found.id) : null;
-  const lesson = amharic ?? hausa ?? arabic ?? hindi ?? bengali ?? spanish ?? portuguese ?? french ?? swahili ?? english;
+  const indonesian = found && requestedLang === "id" ? indonesianLessonFor(found.id) : null;
+  const lesson = indonesian ?? amharic ?? hausa ?? arabic ?? hindi ?? bengali ?? spanish ?? portuguese ?? french ?? swahili ?? english;
   if (!found || !lesson || !hasPublicLesson(found.id)) return notFound();
-  const language = amharic ? "am" : hausa ? "ha" : arabic ? "ar" : hindi ? "hi" : bengali ? "bn" : spanish ? "es" : portuguese ? "pt" : french ? "fr" : swahili ? "sw" : "en";
+  const language = indonesian ? "id" : amharic ? "am" : hausa ? "ha" : arabic ? "ar" : hindi ? "hi" : bengali ? "bn" : spanish ? "es" : portuguese ? "pt" : french ? "fr" : swahili ? "sw" : "en";
 
   let raw: string;
   try {
@@ -62,6 +64,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ conc
     hasBengali: Boolean(found && bengaliLessonFor(found.id)),
     hasHausa: Boolean(found && hausaLessonFor(found.id)),
     hasAmharic: Boolean(found && amharicLessonFor(found.id)),
+    hasIndonesian: Boolean(found && indonesianLessonFor(found.id)),
   });
   return new Response(html, {
     status: 200,

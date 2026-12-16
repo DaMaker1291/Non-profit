@@ -336,7 +336,26 @@ export default function ConceptPage() {
       .catch(() => { /* offline: the English/plan lesson stays readable */ });
     return () => { alive = false; };
   }, [conceptId, teachLang, profileLoading]);
-  const authoredLesson = (teachLang === "am" ? amharicLesson : null) ??
+  // THE INDONESIAN DRAFT IS FETCHED AFTER FIRST PAINT, like the other draft sets:
+  // the English bundle does not carry the 24 Indonesian lessons. It is requested
+  // only when the profile's teaching language is Indonesian.
+  const [indonesianLesson, setIndonesianLesson] = useState<AuthoredLesson | null>(null);
+  useEffect(() => {
+    if (profileLoading) return;
+    if (teachLang !== "id") {
+      setIndonesianLesson(null);
+      return;
+    }
+    let alive = true;
+    api.indonesianLesson(conceptId)
+      .then((lesson) => {
+        if (alive && lesson) setIndonesianLesson(lesson);
+      })
+      .catch(() => { /* offline: the English/plan lesson stays readable */ });
+    return () => { alive = false; };
+  }, [conceptId, teachLang, profileLoading]);
+  const authoredLesson = (teachLang === "id" ? indonesianLesson : null) ??
+    (teachLang === "am" ? amharicLesson : null) ??
     (teachLang === "ha" ? hausaLesson : null) ??
     (teachLang === "bn" ? bengaliLesson : null) ??
     (teachLang === "hi" ? hindiLesson : null) ??
@@ -366,7 +385,7 @@ export default function ConceptPage() {
    *  where it is). One sentence per state, and each states a fact. */
   const taughtHere = teachLang !== "en" &&
     (teachingLanguages(conceptId).includes(teachLang) ||
-      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es" || teachLang === "ar" || teachLang === "hi" || teachLang === "bn" || teachLang === "ha" || teachLang === "am") && Boolean(authoredLesson)));
+      ((teachLang === "sw" || teachLang === "fr" || teachLang === "pt" || teachLang === "es" || teachLang === "ar" || teachLang === "hi" || teachLang === "bn" || teachLang === "ha" || teachLang === "am" || teachLang === "id") && Boolean(authoredLesson)));
   // The SERVED view, not the bank's Question: the answer is not on the wire,
   // and the type is what stops a surface from reaching for it.
   const [q, setQ] = useState<QuestionView | null>(null);
@@ -1043,6 +1062,11 @@ export default function ConceptPage() {
             <span lang="bn">{ui.draftNoticeBn}</span>{" "}
             <span lang="en">{ui.draftNoticeBnEn}</span>
           </>
+        ) : teachLang === "id" ? (
+          <>
+            <span lang="id">{ui.draftNoticeId}</span>{" "}
+            <span lang="en">{ui.draftNoticeIdEn}</span>
+          </>
         ) : teachLang === "am" ? (
           <>
             <span lang="am">{ui.draftNoticeAm}</span>{" "}
@@ -1106,6 +1130,9 @@ export default function ConceptPage() {
             <br />
             <span lang="am">{ui.draftNoticeAm}</span>{" "}
             <span lang="en">{ui.draftNoticeAmEn}</span>
+            <br />
+            <span lang="id">{ui.draftNoticeId}</span>{" "}
+            <span lang="en">{ui.draftNoticeIdEn}</span>
           </>
         )}
       </p>

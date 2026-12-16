@@ -5217,3 +5217,97 @@ h1 { overflow-wrap: break-word; }
     overflow-wrap: anywhere;
   }
 }
+
+
+/* ── INDONESIAN: LINE HEIGHT, LONG WORDS AND FORMULA ISOLATION ─────────────
+   Indonesian uses Latin script; it needs comfortable line height and must
+   wrap long words at 320 px rather than clip. Indonesian is left to right.
+   Maths, formulae, Latin science terms, variables and code stay isolated LTR
+   so they remain readable inside Indonesian prose. */
+[lang="id"],
+[lang="id"] .reading,
+[lang="id"] .lesson-text,
+[lang="id"] .lesson-frame-body,
+[lang="id"] .lesson-frame-caption,
+[lang="id"] .lesson-frame-note,
+[lang="id"] .lede,
+[lang="id"] .lead,
+[lang="id"] .audio-caption,
+[lang="id"] .audio-transcript-list,
+[lang="id"] .authored-lesson p,
+[lang="id"] .authored-lesson li,
+[lang="id"] .lesson-studio p,
+[lang="id"] .lesson-studio li {
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+[lang="id"] h1,
+[lang="id"] h1.visually-small,
+[lang="id"] h2,
+[lang="id"] h3,
+[lang="id"] h4,
+[lang="id"] .lesson-frame-title,
+[lang="id"] .lesson-card-title {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+[lang="id"] button,
+[lang="id"] .btn,
+[lang="id"] summary,
+[lang="id"] label,
+[lang="id"] .tag,
+[lang="id"] .eyebrow,
+[lang="id"] .lesson-flashcard-front,
+[lang="id"] .lesson-flashcard-back {
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+[lang="id"] .math {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+[lang="id"] .math .mfrac,
+[lang="id"] .math .mrad,
+[lang="id"] .math .mmatrix {
+  direction: ltr;
+}
+[lang="id"] .math-notation,
+[lang="id"] .lesson-frame-notation,
+[lang="id"] .code-block,
+[lang="id"] pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+[lang="id"] .lesson-frame-figure svg,
+[lang="id"] .authored-figure svg,
+[lang="id"] .authored-block svg,
+[lang="id"] .qfigure svg {
+  direction: ltr;
+}
+@media (max-width: 360px) {
+  [lang="id"],
+  [lang="id"] .reading,
+  [lang="id"] .lesson-text,
+  [lang="id"] .lesson-frame-body,
+  [lang="id"] .lesson-frame-caption,
+  [lang="id"] .lesson-frame-note,
+  [lang="id"] .lede,
+  [lang="id"] .lead,
+  [lang="id"] .audio-caption,
+  [lang="id"] .audio-transcript-list,
+  [lang="id"] .authored-lesson p,
+  [lang="id"] .authored-lesson li,
+  [lang="id"] .lesson-studio p,
+  [lang="id"] .lesson-studio li {
+    line-height: 1.85;
+  }
+  [lang="id"] .authored-figure,
+  [lang="id"] .authored-block figure {
+    overflow: visible;
+  }
+  [lang="id"] .audio-title,
+  [lang="id"] .lesson-card-title {
+    overflow-wrap: anywhere;
+  }
+}

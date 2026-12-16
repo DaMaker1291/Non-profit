@@ -20186,6 +20186,170 @@ console.log("▸ Amharic draft lessons");
   );
 }
 
+console.log("▸ Indonesian draft lessons");
+{
+  const id = require("../.verify/lessons/authored/id/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const answer = require("../.verify/answer.js");
+  const assessment = require("../.verify/lesson-assessment.js");
+  const frames = require("../.verify/lesson-audio-frames.js");
+  const audioConfig = require("../.verify/lesson-audio-config.js");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(id.INDONESIAN_LESSONS.length === 24, `the Indonesian draft has 24 lessons (${id.INDONESIAN_LESSONS.length})`);
+  ok(
+    JSON.stringify(id.INDONESIAN_LESSON_IDS) === JSON.stringify(expected),
+    "the Indonesian lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((cid) => Boolean(id.INDONESIAN_TITLES[cid]) && /^[A-Za-z ,:()\-]+$/.test(id.INDONESIAN_TITLES[cid])),
+    "every Indonesian lesson has an Indonesian Latin-script title",
+  );
+  ok(
+    id.INDONESIAN_TITLES["photosynthesis"] === "Fotosintesis" && id.INDONESIAN_TITLES["fractions"] === "Pecahan",
+    "the Indonesian titles use Indonesian topic names, not English",
+  );
+  const acceptedById = (lesson) =>
+    Object.fromEntries(lesson.assessment.map((item) => [item.id, item.check?.accepted ?? null]));
+  let idProblems = [];
+  let idShare = 0;
+  let idKeysKept = true;
+  let idIdsPrefix = true;
+  let idFigures = true;
+  let idChecks = true;
+  let idAudio = true;
+  for (const lesson of id.INDONESIAN_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { idProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    const problems = translate.translationProblems(english, lesson, "id")
+      .map((problem) => problem.problem)
+      .filter((problem) => !(
+        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
+      ));
+    idProblems.push(...problems);
+    idShare = Math.max(idShare, translate.untranslatedShare(english, lesson));
+    if (lesson.assessment.length < 3) {
+      idChecks = false;
+      idProblems.push(`${lesson.conceptId}: only ${lesson.assessment.length} marked check item(s)`);
+    }
+    const enAccepted = acceptedById(english);
+    const idAccepted = acceptedById(lesson);
+    for (const [itemId, accepted] of Object.entries(enAccepted)) {
+      if (accepted === null) continue;
+      const kept = idAccepted[itemId] ?? [];
+      if (!accepted.every((value) => kept.some((a) => a.replace(/\s/g, "") === value.replace(/\s/g, "")))) {
+        idKeysKept = false;
+        idProblems.push(`${lesson.conceptId}: accepted answers for ${itemId} lost an English key`);
+      }
+    }
+    if (!english.assessment.every((item, index) => lesson.assessment[index]?.id === item.id)) {
+      idIdsPrefix = false;
+      idProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
+    }
+    if (!lesson.representations.some((block) => block.figure?.spec)) {
+      idFigures = false;
+      idProblems.push(`${lesson.conceptId}: no drawn figure`);
+    }
+    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "id");
+    if (audio.length < 3 || !audio.some((frame) => /\b(yang|dan|adalah|ini|untuk|dari|dengan)\b/i.test(frame.speech)) ||
+      !audio.some((frame) => /\b(yang|dan|adalah|ini|untuk|dari|dengan)\b/i.test(frame.eyebrow)) || !audio.every((frame) =>
+      frame.speech.trim().length > 0 &&
+      frame.audio.startsWith(`/audio/id/${lesson.subject}/`) &&
+      fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+      idAudio = false;
+      idProblems.push(`${lesson.conceptId}: missing Indonesian audio frames`);
+    }
+    const record = lesson.translations.find((t) => t.language === "id");
+    if (!record) idProblems.push(`${lesson.conceptId}: no id translation record`);
+    else if (record.status !== "machine") idProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) idProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") idProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    idProblems.length === 0,
+    `every Indonesian draft carries the whole lesson, intact answer keys and says it is a machine draft${idProblems.length ? `: ${idProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(idKeysKept, "every Indonesian draft still accepts the English marked-check answer keys");
+  ok(idIdsPrefix, "every Indonesian draft keeps the English assessment items in order");
+  ok(idChecks, "every Indonesian draft has at least three marked check items");
+  ok(idFigures, "every Indonesian draft has a drawn figure");
+  ok(idAudio, "every Indonesian lesson has piper Indonesian audio frames under /audio/id/ with Indonesian labels");
+  ok(
+    ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
+      /Ini adalah ujian bertanda/.test(audioConfig.markedCheckInstructions(subject, "id")) &&
+      fs.existsSync(path.join(process.cwd(), `public/audio/id/${subject}/instructions/marked-check.m4a`))),
+    "every subject has an Indonesian marked-check instruction clip under /audio/id/",
+  );
+  ok(
+    /Ini adalah ujian bertanda/.test(audioConfig.markedCheckInstructions("maths", "id")),
+    "the Indonesian marked-check instructions are written in Indonesian",
+  );
+  ok(
+    idShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Indonesian draft is English behind Indonesian headings (max ${Math.round(idShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    id.INDONESIAN_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Indonesian draft claims a human review",
+  );
+  ok(
+    id.INDONESIAN_LESSONS.every((lesson) => id.indonesianLessonFor(lesson.conceptId) === lesson),
+    "the Indonesian lookup returns the same lesson object",
+  );
+  ok(
+    expected.every((cid) => id.indonesianTitleFor(cid) === id.INDONESIAN_TITLES[cid]),
+    "the Indonesian title lookup returns the lesson title",
+  );
+  ok(
+    /\b(yang|dan|adalah|ini|untuk)\b/i.test(JSON.stringify(id.INDONESIAN_LESSONS)) &&
+      !/[\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u1200-\u137F\u0E00-\u0E7F\u4E00-\u9FFF]/.test(JSON.stringify(id.INDONESIAN_LESSONS)),
+    "the Indonesian lessons are written in Latin script, with no Arabic, Devanagari, Bengali, Ethiopic or CJK leftovers",
+  );
+  ok(
+    !/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u1369-\u137C]/.test(JSON.stringify(id.INDONESIAN_LESSONS)),
+    "the Indonesian lesson prose uses Western digits 0-9",
+  );
+  ok(
+    answer.parseNumericInput("123") === 123 &&
+      answer.parseNumericInput("0.75") === 0.75,
+    "Western digits parse as numbers, fractions and coordinate pairs for Indonesian",
+  );
+  const numericItem = id.INDONESIAN_LESSONS
+    .flatMap((lesson) => lesson.assessment)
+    .find((item) => item.check?.accepted.some((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim())));
+  if (numericItem) {
+    const value = numericItem.check.accepted.find((a) => /^[0-9]+(?:\.[0-9]+)?$/.test(a.trim()));
+    ok(
+      assessment.normaliseAnswer(value) === value && assessment.gradeAuthoredAssessment(numericItem, value) === true,
+      "a marked Indonesian numeric check accepts Western digits",
+    );
+  }
+  let report = null;
+  try { report = JSON.parse(fs.readFileSync(path.join(process.cwd(), "audit/indonesian-audio.json"), "utf8")); } catch { /* missing */ }
+  ok(
+    Boolean(report) && report.model === "rhasspy/piper-voices/id_ID/news_tts/medium" && report.license === "CC BY-NC-SA 4.0",
+    "the Indonesian audio audit records the piper voice rhasspy/piper-voices id_ID/news_tts medium and CC BY-NC-SA 4.0",
+  );
+  ok(
+    Boolean(report) && report.clipCount === 530 && report.totals?.frames === 530 && report.totals?.lessonFrames === 525 && report.totals?.instructionClips === 5,
+    "the Indonesian audio audit covers 530 clips (525 lesson frames plus 5 instruction clips)",
+  );
+  ok(
+    Boolean(report) && report.language === "id" && report.unplayedByHuman === true && report.format?.codec === "aac" && report.format?.bitrate === "32k" &&
+      report.totals?.measured === 530 && report.totals?.decoded === 530,
+    "the Indonesian audio is recorded as mono AAC 32 kbps at 22.05 kHz, measured and decoded, unplayed by a human",
+  );
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

@@ -787,6 +787,115 @@ const AM: StudioChrome = {
   noCheck: "ይህ ትምህርት እስካሁን ፈጣን ማረጋገጫ የለውም፤ የመመሪያ ልምምዱ ከዚህ በታች አለ።",
 };
 
+const ID_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "Ekspresi",
+  "maths.number-line": "Garis bilangan",
+  "maths.area-model": "Model luas",
+  "maths.graph": "Grafik",
+  "maths.proof": "Bukti",
+  "physics.equation": "Persamaan",
+  "physics.units": "Satuan",
+  "physics.model": "Model",
+  "physics.graph": "Grafik",
+  "physics.experiment": "Eksperimen",
+  "chemistry.equation": "Persamaan",
+  "chemistry.formula": "Rumus",
+  "chemistry.particle-model": "Model partikel",
+  "chemistry.calculation": "Perhitungan",
+  "biology.structure-function": "Struktur dan fungsi",
+  "biology.process": "Proses",
+  "biology.diagram": "Diagram",
+  "biology.experiment": "Eksperimen",
+  "computing.code": "Kode",
+  "computing.trace": "Lacak",
+  "computing.test": "Uji",
+  "computing.debug": "Debug",
+};
+
+const ID_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "Diagram Venn",
+  tree: "Diagram pohon",
+  bar: "Batang bagian-keseluruhan",
+  scatter: "Grafik sebar",
+  "number-line": "Garis bilangan",
+  rectangle: "Model luas",
+  "vertical-line": "Uji garis vertikal",
+  "right-triangle": "Segitiga siku-siku berlabel",
+  pie: "Sektor lingkaran",
+  ray: "Sinar dari utara",
+  grid: "Kisi nilai tempat",
+};
+
+const ID: StudioChrome = {
+  title: "Belajar dengan cara Anda",
+  lead: "Panduan langkah demi langkah, kartu belajar, dan satu pemeriksaan cepat — semuanya dibuat dari pelajaran ini. Tidak ada yang dinilai di sini.",
+  listenRecap: "Dengarkan ringkasan pelajaran",
+  modesLabel: "Mode pelajaran",
+  tabWalk: "1. Panduan",
+  tabCards: "2. Kartu",
+  tabCheck: "3. Pemeriksaan cepat",
+  walkRegion: "Panduan langkah demi langkah",
+  readFrame: "Baca langkah ini",
+  back: "← Kembali",
+  play: "Putar",
+  pause: "Jeda",
+  playAgain: "Putar lagi",
+  next: "Berikutnya →",
+  walkNote:
+    "Panduan ini adalah pintu masuk, bukan seluruh pelajaran. Penjelasan lengkap, gambar, contoh yang dikerjakan, dan latihan ada di bawah.",
+  startEyebrow: "Mulai di sini",
+  fallbackHookTitle: "Gagasan dalam satu situasi",
+  fallbackIdeaTitle: "Gagasan",
+  fallbackExampleTitle: "Contoh yang dikerjakan",
+  ideaEyebrow: "Gagasan",
+  ideaNumbered: (n) => `Gagasan · ${n}`,
+  seeEyebrow: "Lihat ini",
+  watchOne: "Lihat satu contoh",
+  watchAnother: "Lihat contoh lain",
+  watchAnotherNumbered: (n) => `Lihat contoh lain · ${n}`,
+  trapEyebrow: "Hati-hati — langkah yang salah",
+  keepEyebrow: "Ingat ini",
+  recapTitle: (count) => {
+    if (count === 0) return "Ingat ini";
+    if (count === 1) return "Satu hal untuk diingat";
+    return `${count} hal untuk diingat`;
+  },
+  kindLabel: (kind) => ID_KINDS[kind],
+  figureLabel: (kind) => ID_FIGURES[kind],
+  cardsRegion: "Kartu belajar",
+  answered: (known, again) =>
+    `${known + again} dijawab · ${known} sudah tahu · ${again} ulangi. Tidak ada yang dicatat.`,
+  showAnswer: (front) => `Tampilkan jawaban: ${front}`,
+  hideAnswer: (front) => `Sembunyikan jawaban: ${front}`,
+  recall: "Mengulang",
+  guidedQuestion: "Pertanyaan terbimbing",
+  misconception: "Kesalahpahaman",
+  answer: "Jawaban",
+  answerPrefix: "Jawaban:",
+  tapReveal: "Ketuk untuk melihat jawaban",
+  hintTitle: "Petunjuk, bukan jawaban",
+  previous: "← Sebelumnya",
+  nextCard: "Kartu berikutnya →",
+  again: "Lagi",
+  gotIt: "Saya sudah tahu",
+  cardsNote:
+    "Ini adalah pertanyaan dari pelajaran ini sendiri. Latihan bertanda adalah langkah berikutnya; tumpukan kartu ini hanya membantu Anda berlatih.",
+  trueOrFalse: "Benar atau salah:",
+  checkRegion: "Pemeriksaan cepat",
+  checkLead:
+    "Salah satu pertanyaan terbimbing dari pelajaran ini. Tulis jawaban untuk melihat jawaban penulis dan penjelasannya.",
+  checkLabel: "Periksa jawaban saya",
+  incorrectLabel: "Jika jawaban Anda berbeda, perhatikan ini",
+  answerLabel: "Jawabannya",
+  yourAnswerLabel: "Jawaban Anda",
+  compareLabel: "Bandingkan pekerjaan Anda dengan ini. Tidak ada yang dinilai atau dicatat di sini.",
+  anotherQuestion: "Pertanyaan terbimbing lain",
+  tryAgain: "Ulangi pemeriksaan ini",
+  checkNote:
+    "Ingin pertanyaan bertanda? Latihan di bawah dilayani oleh mesin soal dan dicatat di profil Anda.",
+  noCheck: "Pelajaran ini belum memiliki pemeriksaan cepat; latihan terbimbingnya ada di bawah.",
+};
+
 const EN: StudioChrome = {
   title: "Learn it your way",
   lead: "A guided walkthrough, flashcards and one quick check — all built from this lesson. Nothing here is marked.",
@@ -1190,5 +1299,6 @@ export function studioChrome(language: string | undefined): StudioChrome {
   if (code === "bn") return BN;
   if (code === "ha") return HA;
   if (code === "am") return AM;
+  if (code === "id") return ID;
   return EN;
 }

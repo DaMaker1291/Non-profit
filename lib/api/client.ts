@@ -603,6 +603,16 @@ export async function amharicLesson(conceptId: string): Promise<AuthoredLesson |
   return json.lesson ?? null;
 }
 
+/** The Indonesian draft lesson, fetched only when the learner chose Indonesian as the
+ *  teaching language. A 404 means this concept has no Indonesian draft. */
+export async function indonesianLesson(conceptId: string): Promise<AuthoredLesson | null> {
+  const json = await send<{ lesson?: AuthoredLesson }>(
+    `/api/indonesian-lesson/${encodeURIComponent(conceptId)}`,
+    { method: "GET", tolerate: [404] },
+  );
+  return json.lesson ?? null;
+}
+
 /** The Arabic draft lesson, fetched only when the learner chose Arabic.
  *  This goes through the same transport as every other read; a page must not
  *  call `fetch` directly. A 404 means this concept has no Arabic draft. */

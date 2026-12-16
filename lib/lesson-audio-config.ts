@@ -101,6 +101,7 @@ export function audioRoot(subject: AudioSubject | string): string {
 /** Bengali audio lives under its own root, so it can never collide with the
  *  English take of the same lesson and a voice cannot mix languages. */
 function localizedAudioRoot(subject: AudioSubject | string, language = "en"): string {
+  if (language === "id") return `/audio/id/${subject}`;
   if (language === "am") return `/audio/am/${subject}`;
   if (language === "ha") return `/audio/ha/${subject}`;
   return language === "bn" ? `/audio/bn/${subject}` : audioRoot(subject);
@@ -122,6 +123,14 @@ export function markedCheckAudio(subject: AudioSubject | string, language = "en"
 /** Spoken before a marked check in THIS subject. It says what the check asks,
  *  how to hear it again, and that the page explains the answer. */
 export function markedCheckInstructions(subject: AudioSubject | string, language = "en"): string {
+  if (language === "id") {
+    const names: Record<string, string> = {
+      maths: "matematika", chemistry: "kimia", physics: "fisika", biology: "biologi", computing: "informatika",
+    };
+    return `Ini adalah ujian bertanda untuk pelajaran ${names[subject] ?? subject}. Dengarkan pertanyaannya, lalu pilih satu jawaban. ` +
+      "Anda dapat mendengarkan pertanyaan dan pilihannya lagi dengan tombol suara di sampingnya. " +
+      "Jawaban Anda langsung dinilai saat dipilih. Halaman lalu menjelaskan arti jawaban Anda.";
+  }
   if (language === "am") {
     const names: Record<string, string> = {
       maths: "ሂሳብ", chemistry: "ኬሚስትሪ", physics: "ፊዚክስ", biology: "ባዮሎጂ", computing: "ኮምፒውቲንግ",

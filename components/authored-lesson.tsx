@@ -163,6 +163,26 @@ export function AuthoredLessonReading({
     "week-later": "ከአንድ ሳምንት በኋላ",
     "month-later": "ከአንድ ወር በኋላ",
   };
+  const ID_SECTION_LABELS: Record<string, string> = {
+    "lesson-objectives": "Apa yang diajarkan pelajaran ini",
+    "lesson-start": "Mulai di sini",
+    "lesson-explanation": "Gagasan, langkah demi langkah",
+    "lesson-examples": "Contoh yang dikerjakan",
+    "lesson-prior": "Sebelum mulai",
+    "lesson-representations": "Bentuk gagasannya",
+    "lesson-misconceptions": "Langkah yang salah, dan mengapa itu gagal",
+    "lesson-guided": "Mari kerjakan bersama",
+    "lesson-assessment": "Kerjakan sendiri",
+    "lesson-transfer": "Di tempat lain",
+    "lesson-retrieval": "Kembali ke ini nanti",
+    "lesson-summary": "Tiga hal yang perlu diingat",
+    "lesson-about": "Tentang pelajaran ini",
+  };
+  const ID_WHEN: Record<string, string> = {
+    "next-day": "Hari berikutnya",
+    "week-later": "Seminggu kemudian",
+    "month-later": "Sebulan kemudian",
+  };
   const HA_SECTION_LABELS: Record<string, string> = {
     "lesson-objectives": "Abin da wannan darasi ya koyar",
     "lesson-start": "Fara a nan",
@@ -194,6 +214,8 @@ export function AuthoredLessonReading({
             ? HA_SECTION_LABELS[section.id] ?? section.label
             : language === "am"
               ? AM_SECTION_LABELS[section.id] ?? section.label
+            : language === "id"
+              ? ID_SECTION_LABELS[section.id] ?? section.label
               : section.label;
   const retrievalWhen = (when: string) =>
     language === "ar"
@@ -206,6 +228,8 @@ export function AuthoredLessonReading({
             ? HA_WHEN[when] ?? when
             : language === "am"
               ? AM_WHEN[when] ?? when
+            : language === "id"
+              ? ID_WHEN[when] ?? when
               : when.replace("-", " ");
   const show = (id: string) => !only || only.includes(id);
   const attemptLabels = language === "es" ? {
@@ -250,6 +274,12 @@ export function AuthoredLessonReading({
     compareLabel: "Kwatanta aikinka da wannan. Babu abin da ake yi wa alama ko rubutawa a nan.",
     ifRightLabel: "Idan amsarka ta dace",
     ifNotLabel: "Idan ba ta dace ba",
+  } : language === "id" ? {
+    hintLabel: "Petunjuk, bukan jawaban",
+    yourAnswerLabel: "Jawaban Anda",
+    compareLabel: "Bandingkan pekerjaan Anda dengan ini. Tidak ada yang dinilai atau dicatat di sini.",
+    ifRightLabel: "Jika jawaban Anda cocok",
+    ifNotLabel: "Jika tidak cocok",
   } : language === "am" ? {
     hintLabel: "ጥቆማ፣ መልስ አይደለም",
     yourAnswerLabel: "መልስዎ",
