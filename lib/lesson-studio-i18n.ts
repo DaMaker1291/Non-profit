@@ -896,6 +896,115 @@ const ID: StudioChrome = {
   noCheck: "Pelajaran ini belum memiliki pemeriksaan cepat; latihan terbimbingnya ada di bawah.",
 };
 
+const VI_KINDS: Record<StudioBlockKind, string> = {
+  "maths.expression": "Biểu thức",
+  "maths.number-line": "Trục số",
+  "maths.area-model": "Mô hình diện tích",
+  "maths.graph": "Đồ thị",
+  "maths.proof": "Chứng minh",
+  "physics.equation": "Phương trình",
+  "physics.units": "Đơn vị",
+  "physics.model": "Mô hình",
+  "physics.graph": "Đồ thị",
+  "physics.experiment": "Thí nghiệm",
+  "chemistry.equation": "Phương trình",
+  "chemistry.formula": "Công thức",
+  "chemistry.particle-model": "Mô hình hạt",
+  "chemistry.calculation": "Tính toán",
+  "biology.structure-function": "Cấu trúc và chức năng",
+  "biology.process": "Quá trình",
+  "biology.diagram": "Sơ đồ",
+  "biology.experiment": "Thí nghiệm",
+  "computing.code": "Mã",
+  "computing.trace": "Truy vết",
+  "computing.test": "Kiểm thử",
+  "computing.debug": "Gỡ lỗi",
+};
+
+const VI_FIGURES: Record<LessonFigureKind, string> = {
+  venn: "Biểu đồ Ven",
+  tree: "Sơ đồ cây",
+  bar: "Thanh phần trên tổng thể",
+  scatter: "Đồ thị phân tán",
+  "number-line": "Trục số",
+  rectangle: "Mô hình diện tích",
+  "vertical-line": "Kiểm tra đường thẳng đứng",
+  "right-triangle": "Tam giác vuông có nhãn",
+  pie: "Hình quạt tròn",
+  ray: "Tia từ phương bắc",
+  grid: "Lưới giá trị theo vị trí",
+};
+
+const VI: StudioChrome = {
+  title: "Học theo cách của bạn",
+  lead: "Một lộ trình từng bước, thẻ ghi nhớ và một bài kiểm tra nhanh — tất cả đều dựng từ bài học này. Không có gì được chấm ở đây.",
+  listenRecap: "Nghe tóm tắt bài học",
+  modesLabel: "Chế độ bài học",
+  tabWalk: "1. Xem từng bước",
+  tabCards: "2. Thẻ ghi nhớ",
+  tabCheck: "3. Kiểm tra nhanh",
+  walkRegion: "Lộ trình từng bước",
+  readFrame: "Đọc bước này",
+  back: "← Quay lại",
+  play: "Phát",
+  pause: "Tạm dừng",
+  playAgain: "Phát lại",
+  next: "Tiếp theo →",
+  walkNote:
+    "Phần xem từng bước là lối vào, không phải toàn bộ bài học. Toàn bộ phần giải thích, hình vẽ, ví dụ đã giải và bài luyện tập nằm bên dưới.",
+  startEyebrow: "Bắt đầu với điều này",
+  fallbackHookTitle: "Ý tưởng trong một tình huống",
+  fallbackIdeaTitle: "Ý tưởng",
+  fallbackExampleTitle: "Một ví dụ đã giải",
+  ideaEyebrow: "Ý tưởng",
+  ideaNumbered: (n) => `Ý tưởng · ${n}`,
+  seeEyebrow: "Xem hình này",
+  watchOne: "Xem một ví dụ",
+  watchAnother: "Xem ví dụ khác",
+  watchAnotherNumbered: (n) => `Xem ví dụ khác · ${n}`,
+  trapEyebrow: "Chú ý — bước làm sai",
+  keepEyebrow: "Ghi nhớ điều này",
+  recapTitle: (count) => {
+    if (count === 0) return "Ghi nhớ điều này";
+    if (count === 1) return "Một điều cần nhớ";
+    return `${count} điều cần nhớ`;
+  },
+  kindLabel: (kind) => VI_KINDS[kind],
+  figureLabel: (kind) => VI_FIGURES[kind],
+  cardsRegion: "Thẻ ghi nhớ",
+  answered: (known, again) =>
+    `${known + again} đã trả lời · ${known} đã nhớ · ${again} cần xem lại. Không có gì được ghi lại.`,
+  showAnswer: (front) => `Hiện đáp án: ${front}`,
+  hideAnswer: (front) => `Ẩn đáp án: ${front}`,
+  recall: "Nhớ lại",
+  guidedQuestion: "Câu hỏi hướng dẫn",
+  misconception: "Hiểu nhầm",
+  answer: "Đáp án",
+  answerPrefix: "Đáp án:",
+  tapReveal: "Chạm để xem đáp án",
+  hintTitle: "Gợi ý, không phải đáp án",
+  previous: "← Trước",
+  nextCard: "Thẻ tiếp theo →",
+  again: "Lại",
+  gotIt: "Tôi đã hiểu",
+  cardsNote:
+    "Đây là những câu hỏi của chính bài học này. Phần luyện tập có chấm điểm là bước tiếp theo; chồng thẻ này chỉ giúp bạn luyện tập.",
+  trueOrFalse: "Đúng hay sai:",
+  checkRegion: "Kiểm tra nhanh",
+  checkLead:
+    "Một trong những câu hỏi hướng dẫn của bài học này. Hãy viết câu trả lời để xem đáp án của tác giả và phần giải thích.",
+  checkLabel: "Kiểm tra câu trả lời của tôi",
+  incorrectLabel: "Nếu câu trả lời của bạn khác, hãy xem điều này",
+  answerLabel: "Đáp án",
+  yourAnswerLabel: "Câu trả lời của bạn",
+  compareLabel: "So sánh bài làm của bạn với nội dung này. Không có gì được chấm hay ghi lại ở đây.",
+  anotherQuestion: "Câu hỏi hướng dẫn khác",
+  tryAgain: "Thử lại bài kiểm tra này",
+  checkNote:
+    "Muốn câu hỏi có chấm điểm? Phần luyện tập bên dưới do hệ thống câu hỏi cung cấp và được ghi vào hồ sơ của bạn.",
+  noCheck: "Bài học này chưa có bài kiểm tra nhanh; phần luyện tập có hướng dẫn nằm bên dưới.",
+};
+
 const EN: StudioChrome = {
   title: "Learn it your way",
   lead: "A guided walkthrough, flashcards and one quick check — all built from this lesson. Nothing here is marked.",
@@ -1300,5 +1409,6 @@ export function studioChrome(language: string | undefined): StudioChrome {
   if (code === "ha") return HA;
   if (code === "am") return AM;
   if (code === "id") return ID;
+  if (code === "vi") return VI;
   return EN;
 }

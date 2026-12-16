@@ -69,6 +69,8 @@ export interface LessonUi {
   readonly draftNoticeAmEn: string;
   readonly draftNoticeId?: string;
   readonly draftNoticeIdEn?: string;
+  readonly draftNoticeVi?: string;
+  readonly draftNoticeViEn?: string;
 }
 
 const EN: LessonUi = {
@@ -418,6 +420,7 @@ export function lessonUi(language: string | undefined): LessonUi {
   if (code === "ha") return HA;
   if (code === "am") return AM;
   if (code === "id") return ID;
+  if (code === "vi") return VI;
   return EN;
 }
 
@@ -810,6 +813,58 @@ const ID: LessonUi = {
   draftNoticeIdEn: "The Indonesian is a draft awaiting a native Indonesian teacher check.",
 };
 
+const VI: LessonUi = {
+  ...EN,
+  overview: "Tổng quan bài học",
+  aboutMinutes: (n) => `Khoảng ${n} phút`,
+  wordsToRead: (n) => `(${n} từ để đọc, cộng với các ví dụ đã giải và phần kiểm tra`,
+  sections: (n) => `${n} phần`,
+  noReview: "chưa có giáo viên bộ môn nào kiểm tra",
+  reviewCount: (n) => `${n} lượt giáo viên bộ môn kiểm tra`,
+  contents: "Nội dung",
+  lessonSections: "Các phần của bài học",
+  printable: "Phiếu bài tập có thể in",
+  teacher: "Chế độ giáo viên / nhóm",
+  objectives: "Sau bài học, bạn có thể",
+  before: "Trước khi bắt đầu",
+  priorIntro:
+    "Đây là những ý tưởng làm nền cho bài học này. Nếu câu trả lời nào còn chưa chắc, hãy xem ý tưởng đó trước — đây không phải là bạn học kém bài này.",
+  representations: (n) => `Hình dung ý tưởng · ${n}`,
+  wrongMove: "Bước làm sai, và vì sao nó thất bại",
+  guided: "Cùng làm những bài này",
+  transfer: (n) => `Ở nơi khác · ${n} thử thách`,
+  modelAnswer: "Đáp án mẫu và tiêu chí chấm",
+  retrieval: (n) => `Quay lại những bài này sau · ${n}`,
+  retrievalNote:
+    "Việc nhớ lại có hiệu quả vì được giãn cách theo thời gian. Nên trả lời lại những câu này sau, không phải ngay bây giờ.",
+  summary: (n) => `Ba điều cần nhớ · ${n}`,
+  about: "Về bài học này",
+  version: "Phiên bản",
+  noReviewVersion: "chưa có giáo viên bộ môn nào kiểm tra phiên bản này",
+  notTested: "chưa được thử với người học",
+  learnerTesting: (n) => `${n} bản ghi thử với người học`,
+  provenance: "Nguồn gốc và tác giả",
+  writtenBy: "Tác giả",
+  noText: "Không sao chép văn bản nào.",
+  start: "Bắt đầu tại đây",
+  explanation: "Ý tưởng, từng bước một",
+  worked: "Ví dụ đã giải",
+  accessibility: "Cách bài học này thích ứng",
+  scope: "Phạm vi",
+  why: "Vì sao",
+  answer: "Đáp án",
+  step: (n) => `Bước ${n}:`,
+  listenIntro: "Nghe phần giới thiệu",
+  listenSection: "Nghe phần này",
+  listenExample: "Nghe ví dụ này",
+  checkMyAnswer: "Kiểm tra câu trả lời của tôi",
+  theAnswer: "Đáp án",
+  wrong: "Sai",
+  right: "Đúng",
+  draftNoticeVi: "Bài học tiếng Việt này là bản nháp của máy; chưa có giáo viên người Việt bản ngữ nào kiểm tra.",
+  draftNoticeViEn: "The Vietnamese is a draft awaiting a native Vietnamese teacher check.",
+};
+
 export function lessonStatusLabel(status: AuthoredLesson["declaredStatus"], language: string | undefined): string {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
   const sw = code === "sw";
@@ -822,23 +877,24 @@ export function lessonStatusLabel(status: AuthoredLesson["declaredStatus"], lang
   const ha = code === "ha";
   const am = code === "am";
   const id = code === "id";
+  const vi = code === "vi";
   switch (status) {
     case "metadata_only":
-      return id ? "hanya metadata" : sw ? "maelezo pekee" : fr ? "métadonnées seules" : pt ? "apenas metadados" : es ? "solo metadatos" : ar ? "بيانات وصفية فقط" : hi ? "केवल मेटाडेटा" : am ? "ሜታዳታ ብቻ" : ha ? "bayanai kawai" : bn ? "শুধু তথ্য" : "metadata only";
+      return vi ? "chỉ siêu dữ liệu" : id ? "hanya metadata" : sw ? "maelezo pekee" : fr ? "métadonnées seules" : pt ? "apenas metadados" : es ? "solo metadatos" : ar ? "بيانات وصفية فقط" : hi ? "केवल मेटाडेटा" : am ? "ሜታዳታ ብቻ" : ha ? "bayanai kawai" : bn ? "শুধু তথ্য" : "metadata only";
     case "outline":
-      return id ? "garis besar" : sw ? "muhtasari" : fr ? "plan" : pt ? "esboço" : es ? "esquema" : ar ? "مخطط" : hi ? "रूपरेखा" : am ? "ዝርዝር" : ha ? "bayani" : bn ? "রূপরেখা" : "outline";
+      return vi ? "đề cương" : id ? "garis besar" : sw ? "muhtasari" : fr ? "plan" : pt ? "esboço" : es ? "esquema" : ar ? "مخطط" : hi ? "रूपरेखा" : am ? "ዝርዝር" : ha ? "bayani" : bn ? "রূপরেখা" : "outline";
     case "draft":
-      return id ? "draf" : sw ? "rasimu" : fr ? "brouillon" : pt ? "rascunho" : es ? "borrador" : ar ? "مسودة" : hi ? "मसौदा" : am ? "ረቂቅ" : ha ? "rubutu ne na farko" : bn ? "খসড়া" : "draft";
+      return vi ? "bản nháp" : id ? "draf" : sw ? "rasimu" : fr ? "brouillon" : pt ? "rascunho" : es ? "borrador" : ar ? "مسودة" : hi ? "मसौदा" : am ? "ረቂቅ" : ha ? "rubutu ne na farko" : bn ? "খসড়া" : "draft";
     case "machine_checked":
-      return id ? "diperiksa mesin, belum ditinjau guru" : sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : pt ? "verificada automaticamente, ainda sem revisão de um professor" : es ? "comprobada automáticamente, aún sin revisión de un profesor" : ar ? "مفحوص آليًا، ولم يراجعه معلم بعد" : hi ? "स्वतः जाँचा, शिक्षक ने अभी समीक्षा नहीं की" : am ? "በማሽን ተመርምሯል፣ በመምህር አልተገመገመምም" : ha ? "an duba shi da inji, malanta bai duba ba tukuna" : bn ? "স্বয়ংক্রিয়ভাবে যাচাই করা, শিক্ষক এখনও দেখেননি" : "automatically checked, not yet reviewed by a teacher";
+      return vi ? "máy đã kiểm tra, chưa có giáo viên duyệt" : id ? "diperiksa mesin, belum ditinjau guru" : sw ? "imekaguliwa kwa mashine, bado mwalimu hajakagua" : fr ? "vérifiée automatiquement, pas encore relue par un enseignant" : pt ? "verificada automaticamente, ainda sem revisão de um professor" : es ? "comprobada automáticamente, aún sin revisión de un profesor" : ar ? "مفحوص آليًا، ولم يراجعه معلم بعد" : hi ? "स्वतः जाँचा, शिक्षक ने अभी समीक्षा नहीं की" : am ? "በማሽን ተመርምሯል፣ በመምህር አልተገመገመምም" : ha ? "an duba shi da inji, malanta bai duba ba tukuna" : bn ? "স্বয়ংক্রিয়ভাবে যাচাই করা, শিক্ষক এখনও দেখেননি" : "automatically checked, not yet reviewed by a teacher";
     case "educator_reviewed":
-      return id ? "ditinjau guru mata pelajaran" : sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : pt ? "revisada por um professor da matéria" : es ? "revisada por un profesor de la materia" : ar ? "راجعه معلم المادة" : hi ? "विषय-शिक्षक द्वारा समीक्षित" : am ? "በባለሙያ መምህር ተገምግሟል" : ha ? "malamin fannin ya duba shi" : bn ? "বিষয়-শিক্ষক যাচাই করেছেন" : "reviewed by a subject teacher";
+      return vi ? "giáo viên bộ môn đã kiểm tra" : id ? "ditinjau guru mata pelajaran" : sw ? "imekaguliwa na mwalimu wa somo" : fr ? "relue par un enseignant de la matière" : pt ? "revisada por um professor da matéria" : es ? "revisada por un profesor de la materia" : ar ? "راجعه معلم المادة" : hi ? "विषय-शिक्षक द्वारा समीक्षित" : am ? "በባለሙያ መምህር ተገምግሟል" : ha ? "malamin fannin ya duba shi" : bn ? "বিষয়-শিক্ষক যাচাই করেছেন" : "reviewed by a subject teacher";
     case "learner_tested":
-      return id ? "diuji dengan pelajar" : sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : pt ? "testada com estudantes" : es ? "probada con estudiantes" : ar ? "جُرّب مع المتعلمين" : hi ? "शिक्षार्थियों के साथ परीक्षित" : am ? "ከተማሪዎች ጋር ተፈትኗል" : ha ? "an gwada shi da ɗalibai" : bn ? "শিক্ষার্থীদের সঙ্গে পরীক্ষিত" : "tested with learners";
+      return vi ? "đã thử với người học" : id ? "diuji dengan pelajar" : sw ? "imejaribiwa na wanafunzi" : fr ? "testée avec des élèves" : pt ? "testada com estudantes" : es ? "probada con estudiantes" : ar ? "جُرّب مع المتعلمين" : hi ? "शिक्षार्थियों के साथ परीक्षित" : am ? "ከተማሪዎች ጋር ተፈትኗል" : ha ? "an gwada shi da ɗalibai" : bn ? "শিক্ষার্থীদের সঙ্গে পরীক্ষিত" : "tested with learners";
     case "published":
-      return id ? "diterbitkan" : sw ? "imechapishwa" : fr ? "publiée" : pt ? "publicada" : es ? "publicada" : ar ? "منشور" : hi ? "प्रकाशित" : am ? "ታትሟል" : ha ? "an buga shi" : bn ? "প্রকাশিত" : "published";
+      return vi ? "đã xuất bản" : id ? "diterbitkan" : sw ? "imechapishwa" : fr ? "publiée" : pt ? "publicada" : es ? "publicada" : ar ? "منشور" : hi ? "प्रकाशित" : am ? "ታትሟል" : ha ? "an buga shi" : bn ? "প্রকাশিত" : "published";
     case "needs_revision":
-      return id ? "perlu revisi" : sw ? "inahitaji marekebisho" : fr ? "à réviser" : pt ? "precisa de revisão" : es ? "necesita revisión" : ar ? "يحتاج إلى مراجعة" : hi ? "सुधार आवश्यक" : am ? "ማሻሻያ ይፈልጋል" : ha ? "yana buƙatar gyara" : bn ? "সংশোধন দরকার" : "needs revision";
+      return vi ? "cần chỉnh sửa" : id ? "perlu revisi" : sw ? "inahitaji marekebisho" : fr ? "à réviser" : pt ? "precisa de revisão" : es ? "necesita revisión" : ar ? "يحتاج إلى مراجعة" : hi ? "सुधार आवश्यक" : am ? "ማሻሻያ ይፈልጋል" : ha ? "yana buƙatar gyara" : bn ? "সংশোধন দরকার" : "needs revision";
   }
 }
 
@@ -908,6 +964,17 @@ export function accessibilityNeedLabel(need: AccessibilityNeed, language: string
       motor: "Akses motorik",
       "no-audio": "Tanpa audio",
       "colour-vision": "Penglihatan warna",
+    }[need];
+  }
+  if (code === "vi") {
+    return {
+      "low-vision": "Thị lực thấp",
+      "screen-reader": "Trình đọc màn hình",
+      dyslexia: "Chứng khó đọc",
+      cognitive: "Hỗ trợ nhận thức",
+      motor: "Hỗ trợ vận động",
+      "no-audio": "Không có âm thanh",
+      "colour-vision": "Thị lực màu",
     }[need];
   }
   if (code === "am") {

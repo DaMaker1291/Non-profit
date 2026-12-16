@@ -255,7 +255,7 @@ function escapeJson(value: unknown): string {
 export function buildLessonHtml(
   raw: string,
   lesson: AuthoredLesson,
-  options: { language?: string; hasSwahili?: boolean; hasFrench?: boolean; hasPortuguese?: boolean; hasSpanish?: boolean; hasArabic?: boolean; hasHindi?: boolean; hasBengali?: boolean; hasHausa?: boolean; hasAmharic?: boolean; hasIndonesian?: boolean } = {},
+  options: { language?: string; hasSwahili?: boolean; hasFrench?: boolean; hasPortuguese?: boolean; hasSpanish?: boolean; hasArabic?: boolean; hasHindi?: boolean; hasBengali?: boolean; hasHausa?: boolean; hasAmharic?: boolean; hasIndonesian?: boolean; hasVietnamese?: boolean } = {},
 ): string {
   const language = options.language ?? "en";
   const ui = lessonUi(language);
@@ -292,6 +292,9 @@ export function buildLessonHtml(
     // attribute keeps Indonesian shaping and read-aloud voices correct, while
     // formula blocks stay isolated LTR.
     html = html.replace(/<html\b[^>]*>/i, '<html lang="id" dir="ltr">');
+  } else if (language === "vi") {
+    // Vietnamese uses Latin script with diacritics and reads left to right.
+    html = html.replace(/<html\b[^>]*>/i, '<html lang="vi" dir="ltr">');
   } else if (language === "am") {
     // Amharic uses Ethiopic script and reads left to right. The language
     // attribute keeps Ethiopic shaping and read-aloud voices correct, while
@@ -357,6 +360,7 @@ export function buildLessonHtml(
     hasHausa: Boolean(options.hasHausa),
     hasAmharic: Boolean(options.hasAmharic),
     hasIndonesian: Boolean(options.hasIndonesian),
+    hasVietnamese: Boolean(options.hasVietnamese),
   };
   const trailing = `<script type="application/json" id="lesson-data">${escapeJson(data)}</script><script src="/lesson-client.js" defer></script>`;
   if (html.includes("</body>")) html = html.replace("</body>", `${trailing}</body>`);

@@ -101,6 +101,7 @@ export function audioRoot(subject: AudioSubject | string): string {
 /** Bengali audio lives under its own root, so it can never collide with the
  *  English take of the same lesson and a voice cannot mix languages. */
 function localizedAudioRoot(subject: AudioSubject | string, language = "en"): string {
+  if (language === "vi") return `/audio/vi/${subject}`;
   if (language === "id") return `/audio/id/${subject}`;
   if (language === "am") return `/audio/am/${subject}`;
   if (language === "ha") return `/audio/ha/${subject}`;
@@ -123,6 +124,14 @@ export function markedCheckAudio(subject: AudioSubject | string, language = "en"
 /** Spoken before a marked check in THIS subject. It says what the check asks,
  *  how to hear it again, and that the page explains the answer. */
 export function markedCheckInstructions(subject: AudioSubject | string, language = "en"): string {
+  if (language === "vi") {
+    const names: Record<string, string> = {
+      maths: "toán", chemistry: "hóa học", physics: "vật lí", biology: "sinh học", computing: "tin học",
+    };
+    return `Đây là bài kiểm tra có chấm điểm cho bài học ${names[subject] ?? subject}. Hãy nghe câu hỏi, rồi chọn một đáp án. ` +
+      "Bạn có thể nghe lại câu hỏi và các lựa chọn bằng nút âm thanh bên cạnh. " +
+      "Câu trả lời của bạn được chấm ngay khi chọn. Sau đó trang sẽ giải thích ý nghĩa của câu trả lời.";
+  }
   if (language === "id") {
     const names: Record<string, string> = {
       maths: "matematika", chemistry: "kimia", physics: "fisika", biology: "biologi", computing: "informatika",

@@ -27,12 +27,15 @@ export default function AudioTranscript({
   const bn = code === "bn";
   const ha = code === "ha";
   const id = code === "id";
+  const vi = code === "vi";
   const am = code === "am";
   return (
-    <section className="audio-transcript" aria-label={id ? "Pelajaran lisan dalam teks" : am ? "የተነገረው ትምህርት በጽሑፍ" : ha ? "Darasin da aka yi magana a rubuce" : bn ? "বলা পাঠটি লেখায়" : hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : "The spoken lesson in words"} lang={lang}>
+    <section className="audio-transcript" aria-label={vi ? "Bài học nói bằng chữ" : id ? "Pelajaran lisan dalam teks" : am ? "የተነገረው ትምህርት በጽሑፍ" : ha ? "Darasin da aka yi magana a rubuce" : bn ? "বলা পাঠটি লেখায়" : hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : "The spoken lesson in words"} lang={lang}>
       <h2 className="audio-transcript-title">{heading}</h2>
       <p className="small muted" style={{ margin: "2px 0 8px" }}>
-        {id
+        {vi
+          ? "Mỗi bước được viết ra ở đây theo đúng thứ tự của giọng nói. Bạn có thể đọc toàn bộ bài học mà không cần phát âm thanh và không cần bấm Tiếp theo."
+          : id
           ? "Setiap langkah ditulis di sini dalam urutan suaranya. Anda dapat membaca seluruh pelajaran tanpa memutar suara dan tanpa menekan Berikutnya."
           : am
           ? "እያንዳንዱ ደረጃ ድምጹ በሚናገርበት ቅደም ተከተል እዚህ ተጽፏል። ምንም ድምጽ ሳያጫውቱና ቀጣይን ሳይጫኑ ሙሉውን ትምህርት ማንበብ ይችላሉ።"

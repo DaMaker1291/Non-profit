@@ -5311,3 +5311,97 @@ h1 { overflow-wrap: break-word; }
     overflow-wrap: anywhere;
   }
 }
+
+
+/* ── VIETNAMESE: LINE HEIGHT, LONG WORDS AND FORMULA ISOLATION ─────────────
+   Vietnamese uses Latin script; it needs comfortable line height and must
+   wrap long words at 320 px rather than clip. Vietnamese is left to right.
+   Maths, formulae, Latin science terms, variables and code stay isolated LTR
+   so they remain readable inside Vietnamese prose. */
+[lang="vi"],
+[lang="vi"] .reading,
+[lang="vi"] .lesson-text,
+[lang="vi"] .lesson-frame-body,
+[lang="vi"] .lesson-frame-caption,
+[lang="vi"] .lesson-frame-note,
+[lang="vi"] .lede,
+[lang="vi"] .lead,
+[lang="vi"] .audio-caption,
+[lang="vi"] .audio-transcript-list,
+[lang="vi"] .authored-lesson p,
+[lang="vi"] .authored-lesson li,
+[lang="vi"] .lesson-studio p,
+[lang="vi"] .lesson-studio li {
+  line-height: 1.75;
+  overflow-wrap: break-word;
+}
+[lang="vi"] h1,
+[lang="vi"] h1.visually-small,
+[lang="vi"] h2,
+[lang="vi"] h3,
+[lang="vi"] h4,
+[lang="vi"] .lesson-frame-title,
+[lang="vi"] .lesson-card-title {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+[lang="vi"] button,
+[lang="vi"] .btn,
+[lang="vi"] summary,
+[lang="vi"] label,
+[lang="vi"] .tag,
+[lang="vi"] .eyebrow,
+[lang="vi"] .lesson-flashcard-front,
+[lang="vi"] .lesson-flashcard-back {
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+[lang="vi"] .math {
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+[lang="vi"] .math .mfrac,
+[lang="vi"] .math .mrad,
+[lang="vi"] .math .mmatrix {
+  direction: ltr;
+}
+[lang="vi"] .math-notation,
+[lang="vi"] .lesson-frame-notation,
+[lang="vi"] .code-block,
+[lang="vi"] pre {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+[lang="vi"] .lesson-frame-figure svg,
+[lang="vi"] .authored-figure svg,
+[lang="vi"] .authored-block svg,
+[lang="vi"] .qfigure svg {
+  direction: ltr;
+}
+@media (max-width: 360px) {
+  [lang="vi"],
+  [lang="vi"] .reading,
+  [lang="vi"] .lesson-text,
+  [lang="vi"] .lesson-frame-body,
+  [lang="vi"] .lesson-frame-caption,
+  [lang="vi"] .lesson-frame-note,
+  [lang="vi"] .lede,
+  [lang="vi"] .lead,
+  [lang="vi"] .audio-caption,
+  [lang="vi"] .audio-transcript-list,
+  [lang="vi"] .authored-lesson p,
+  [lang="vi"] .authored-lesson li,
+  [lang="vi"] .lesson-studio p,
+  [lang="vi"] .lesson-studio li {
+    line-height: 1.85;
+  }
+  [lang="vi"] .authored-figure,
+  [lang="vi"] .authored-block figure {
+    overflow: visible;
+  }
+  [lang="vi"] .audio-title,
+  [lang="vi"] .lesson-card-title {
+    overflow-wrap: anywhere;
+  }
+}

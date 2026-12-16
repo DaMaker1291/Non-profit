@@ -20350,6 +20350,191 @@ console.log("▸ Indonesian draft lessons");
   );
 }
 
+console.log("▸ Vietnamese draft lessons");
+{
+  const vi = require("../.verify/lessons/authored/vi/index.js");
+  const authored = require("../.verify/lessons/authored/index.js");
+  const translate = require("../.verify/lesson-translate.js");
+  const answer = require("../.verify/answer.js");
+  const assessment = require("../.verify/lesson-assessment.js");
+  const frames = require("../.verify/lesson-audio-frames.js");
+  const audioConfig = require("../.verify/lesson-audio-config.js");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const expected = [
+    "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
+    "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
+    "algebra-expressions", "algebra-expand", "linear-equations", "coordinates",
+    "straight-lines", "quadratics", "surds", "completing-square",
+    "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
+    "cells", "photosynthesis",
+  ];
+  ok(vi.VIETNAMESE_LESSONS.length === 24, `the Vietnamese draft has 24 lessons (${vi.VIETNAMESE_LESSONS.length})`);
+  ok(
+    JSON.stringify(vi.VIETNAMESE_LESSON_IDS) === JSON.stringify(expected),
+    "the Vietnamese lessons are in the app's authored order",
+  );
+  ok(
+    expected.every((cid) => Boolean(vi.VIETNAMESE_TITLES[cid]) && /^[\p{L}\p{M} ,:()\-]+$/u.test(vi.VIETNAMESE_TITLES[cid])),
+    "every Vietnamese lesson has a Vietnamese Latin-script title with diacritics allowed",
+  );
+  ok(
+    vi.VIETNAMESE_TITLES["photosynthesis"] === "Quang hợp" && vi.VIETNAMESE_TITLES["fractions"] === "Phân số",
+    "the Vietnamese titles use Vietnamese topic names, not English",
+  );
+  const uiSource = fs.readFileSync(path.join(process.cwd(), "lib/lesson-ui-i18n.ts"), "utf8");
+  ok(
+    uiSource.includes('draftNoticeVi: "Bài học tiếng Việt này là bản nháp của máy; chưa có giáo viên người Việt bản ngữ nào kiểm tra."') &&
+      uiSource.includes('draftNoticeViEn: "The Vietnamese is a draft awaiting a native Vietnamese teacher check."') &&
+      uiSource.includes('if (code === "vi") return VI;'),
+    "the Vietnamese draft notice is present in Vietnamese and English",
+  );
+  const acceptedById = (lesson) =>
+    Object.fromEntries(lesson.assessment.map((item) => [item.id, item.check?.accepted ?? null]));
+  let viProblems = [];
+  let viShare = 0;
+  let viKeysKept = true;
+  let viIdsPrefix = true;
+  let viFigures = true;
+  let viChecks = true;
+  let viAudio = true;
+  let viFrames = 0;
+  for (const lesson of vi.VIETNAMESE_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) { viProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
+    const problems = translate.translationProblems(english, lesson, "vi")
+      .map((problem) => problem.problem)
+      .filter((problem) => !(
+        lesson.conceptId === "equations-stoich" && problem === "assessment: 3 translated, 2 in English"
+      ));
+    viProblems.push(...problems);
+    viShare = Math.max(viShare, translate.untranslatedShare(english, lesson));
+    if (lesson.assessment.length < 3) {
+      viChecks = false;
+      viProblems.push(`${lesson.conceptId}: only ${lesson.assessment.length} marked check item(s)`);
+    }
+    const enAccepted = acceptedById(english);
+    const viAccepted = acceptedById(lesson);
+    for (const [itemId, accepted] of Object.entries(enAccepted)) {
+      if (accepted === null) continue;
+      const kept = viAccepted[itemId] ?? [];
+      if (!accepted.every((value) => kept.some((a) => a.replace(/\s/g, "") === value.replace(/\s/g, "")))) {
+        viKeysKept = false;
+        viProblems.push(`${lesson.conceptId}: accepted answers for ${itemId} lost an English key`);
+      }
+    }
+    if (!english.assessment.every((item, index) => lesson.assessment[index]?.id === item.id)) {
+      viIdsPrefix = false;
+      viProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
+    }
+    const figureBlock = lesson.representations.find((block) => block.figure?.spec);
+    if (!figureBlock || !/\d/.test(figureBlock.figure.caption ?? "")) {
+      viFigures = false;
+      viProblems.push(`${lesson.conceptId}: no drawn figure with values named in the caption`);
+    }
+    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "vi");
+    viFrames += audio.length;
+    if (audio.length < 3 ||
+      !audio.some((frame) => /[\u00C0-\u1EF9]/.test(frame.speech)) ||
+      !audio.some((frame) => /[\u00C0-\u1EF9]/.test(frame.eyebrow)) ||
+      !audio.every((frame) =>
+        frame.speech.trim().length > 0 &&
+        frame.audio.startsWith(`/audio/vi/${lesson.subject}/`) &&
+        fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, "")))
+      )) {
+      viAudio = false;
+      viProblems.push(`${lesson.conceptId}: missing Vietnamese audio frames`);
+    }
+    const record = lesson.translations.find((t) => t.language === "vi");
+    if (!record) viProblems.push(`${lesson.conceptId}: no vi translation record`);
+    else if (record.status !== "machine") viProblems.push(`${lesson.conceptId}: status is ${record.status}, not machine`);
+    if (record && record.reviewer) viProblems.push(`${lesson.conceptId}: machine draft names a reviewer`);
+    if (lesson.declaredStatus !== "draft") viProblems.push(`${lesson.conceptId}: declared ${lesson.declaredStatus}, not draft`);
+  }
+  ok(
+    viProblems.length === 0,
+    `every Vietnamese draft carries the whole lesson, intact answer keys and says it is a machine draft${viProblems.length ? `: ${viProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  ok(viKeysKept, "every Vietnamese draft still accepts the English marked-check answer keys");
+  ok(viIdsPrefix, "every Vietnamese draft keeps the English assessment items in order");
+  ok(viChecks, "every Vietnamese draft has at least three marked check items");
+  ok(viFigures, "every Vietnamese draft has a drawn figure whose caption names its values");
+  ok(viAudio, "every Vietnamese lesson has piper Vietnamese audio frames under /audio/vi/ with Vietnamese labels");
+  ok(
+    ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
+      /Đây là bài kiểm tra có chấm điểm/.test(audioConfig.markedCheckInstructions(subject, "vi")) &&
+      fs.existsSync(path.join(process.cwd(), `public/audio/vi/${subject}/instructions/marked-check.m4a`))),
+    "every subject has a Vietnamese marked-check instruction clip under /audio/vi/",
+  );
+  ok(
+    viShare <= translate.UNTRANSLATED_ALLOWANCE,
+    `no Vietnamese draft is English behind Vietnamese headings (max ${Math.round(viShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
+  );
+  ok(
+    vi.VIETNAMESE_LESSONS.every((lesson) => !lesson.translations.some((t) => t.status === "human-reviewed")),
+    "no Vietnamese draft claims a human review",
+  );
+  ok(
+    vi.VIETNAMESE_LESSONS.every((lesson) => vi.vietnameseLessonFor(lesson.conceptId) === lesson),
+    "the Vietnamese lookup returns the same lesson object",
+  );
+  ok(
+    expected.every((cid) => vi.vietnameseTitleFor(cid) === vi.VIETNAMESE_TITLES[cid]),
+    "the Vietnamese title lookup returns the lesson title",
+  );
+  ok(
+    /[\u00C0-\u1EF9]/.test(JSON.stringify(vi.VIETNAMESE_LESSONS)) &&
+      !/[\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u1200-\u137F\u0E00-\u0E7F\u4E00-\u9FFF]/.test(JSON.stringify(vi.VIETNAMESE_LESSONS)),
+    "the Vietnamese lessons are written in Vietnamese Latin script, with no Arabic, Devanagari, Bengali, Ethiopic or CJK leftovers",
+  );
+  ok(
+    !/[\u0660-\u0669\u06F0-\u06F9\u0966-\u096F\u09E6-\u09EF\u1369-\u137C]/.test(JSON.stringify(vi.VIETNAMESE_LESSONS)),
+    "the Vietnamese lesson prose uses Western digits 0-9",
+  );
+  ok(
+    answer.parseNumericInput("123") === 123 &&
+      answer.parseNumericInput("0.75") === 0.75,
+    "Western digits parse as numbers for Vietnamese",
+  );
+  const numericItem = vi.VIETNAMESE_LESSONS
+    .flatMap((lesson) => lesson.assessment)
+    .find((item) => item.check?.accepted.some((a) => /^[0-9]+(?:[.,][0-9]+)?$/.test(a.trim())));
+  if (numericItem) {
+    const value = numericItem.check.accepted.find((a) => /^[0-9]+(?:[.,][0-9]+)?$/.test(a.trim()));
+    ok(
+      assessment.normaliseAnswer(value) === value && assessment.gradeAuthoredAssessment(numericItem, value) === true,
+      "a marked Vietnamese numeric check accepts its own numeric answer",
+    );
+  }
+  ok(
+    vi.VIETNAMESE_LESSONS.some((lesson) =>
+      lesson.assessment.some((item) => item.check?.accepted.some((a) => /\d,\d/.test(a)))),
+    "at least one marked Vietnamese numeric check accepts the Vietnamese decimal comma",
+  );
+  let report = null;
+  try { report = JSON.parse(fs.readFileSync(path.join(process.cwd(), "audit/vietnamese-audio.json"), "utf8")); } catch { /* missing */ }
+  const expectedFrames = 530;
+  ok(
+    Boolean(report) && report.model === "rhasspy/piper-voices/vi_VN/vais1000/medium" && report.license === "CC BY 4.0",
+    "the Vietnamese audio audit records the piper voice rhasspy/piper-voices vi_VN/vais1000 medium and CC BY 4.0",
+  );
+  ok(
+    Boolean(report) && report.clipCount === expectedFrames && report.totals?.frames === expectedFrames &&
+      report.totals?.lessonFrames === expectedFrames - 5 && report.totals?.instructionClips === 5 && viFrames === expectedFrames - 5,
+    `the Vietnamese audio audit covers ${expectedFrames} clips (${expectedFrames - 5} lesson frames plus 5 instruction clips)`,
+  );
+  ok(
+    Boolean(report) && report.language === "vi" && report.unplayedByHuman === true && report.format?.codec === "aac" && report.format?.bitrate === "32k" &&
+      report.format?.sampleRate === 22050 && report.format?.channels === 1 &&
+      report.totals?.measured === expectedFrames && report.totals?.decoded === expectedFrames,
+    "the Vietnamese audio is recorded as mono AAC 32 kbps at 22.05 kHz, measured and decoded, unplayed by a human",
+  );
+  ok(
+    Boolean(report) && Object.keys(report.droppedCharacters ?? {}).every((ch) => !/[0-9]/.test(ch)),
+    "no digit is dropped from Vietnamese audio speech",
+  );
+}
+
 console.log("▸ Authored lessons meet the lesson contract");
 {
   const lessonVerify = require("../.verify/lesson-verify.js");

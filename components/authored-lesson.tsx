@@ -183,6 +183,26 @@ export function AuthoredLessonReading({
     "week-later": "Seminggu kemudian",
     "month-later": "Sebulan kemudian",
   };
+  const VI_SECTION_LABELS: Record<string, string> = {
+    "lesson-objectives": "Bài học này dạy những gì",
+    "lesson-start": "Bắt đầu tại đây",
+    "lesson-explanation": "Ý tưởng, từng bước một",
+    "lesson-examples": "Ví dụ đã giải",
+    "lesson-prior": "Trước khi bắt đầu",
+    "lesson-representations": "Hình dung ý tưởng",
+    "lesson-misconceptions": "Bước làm sai, và vì sao nó thất bại",
+    "lesson-guided": "Cùng làm những bài này",
+    "lesson-assessment": "Tự làm một mình",
+    "lesson-transfer": "Ở nơi khác",
+    "lesson-retrieval": "Quay lại những bài này sau",
+    "lesson-summary": "Ba điều cần nhớ",
+    "lesson-about": "Về bài học này",
+  };
+  const VI_WHEN: Record<string, string> = {
+    "next-day": "Ngày hôm sau",
+    "week-later": "Một tuần sau",
+    "month-later": "Một tháng sau",
+  };
   const HA_SECTION_LABELS: Record<string, string> = {
     "lesson-objectives": "Abin da wannan darasi ya koyar",
     "lesson-start": "Fara a nan",
@@ -216,6 +236,8 @@ export function AuthoredLessonReading({
               ? AM_SECTION_LABELS[section.id] ?? section.label
             : language === "id"
               ? ID_SECTION_LABELS[section.id] ?? section.label
+            : language === "vi"
+              ? VI_SECTION_LABELS[section.id] ?? section.label
               : section.label;
   const retrievalWhen = (when: string) =>
     language === "ar"
@@ -230,6 +252,8 @@ export function AuthoredLessonReading({
               ? AM_WHEN[when] ?? when
             : language === "id"
               ? ID_WHEN[when] ?? when
+            : language === "vi"
+              ? VI_WHEN[when] ?? when
               : when.replace("-", " ");
   const show = (id: string) => !only || only.includes(id);
   const attemptLabels = language === "es" ? {
@@ -280,6 +304,12 @@ export function AuthoredLessonReading({
     compareLabel: "Bandingkan pekerjaan Anda dengan ini. Tidak ada yang dinilai atau dicatat di sini.",
     ifRightLabel: "Jika jawaban Anda cocok",
     ifNotLabel: "Jika tidak cocok",
+  } : language === "vi" ? {
+    hintLabel: "Gợi ý, không phải đáp án",
+    yourAnswerLabel: "Câu trả lời của bạn",
+    compareLabel: "So sánh bài làm của bạn với nội dung này. Không có gì được chấm hay ghi lại ở đây.",
+    ifRightLabel: "Nếu câu trả lời của bạn khớp",
+    ifNotLabel: "Nếu không khớp",
   } : language === "am" ? {
     hintLabel: "ጥቆማ፣ መልስ አይደለም",
     yourAnswerLabel: "መልስዎ",
