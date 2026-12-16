@@ -186,6 +186,15 @@ console.log("\n▸ Teacher sheet: plain English, 20 minutes before and after, no
     /mark scheme/.test(TEACHER.steps[3].body) && /two totals/.test(TEACHER.steps[3].body) &&
     /list of scores per pupil/.test(TEACHER.steps[3].body),
   "step 4: mark out of 10 and send back two totals or a list of scores per pupil");
+  ok(C.CLASS_TEST_RETURN && C.CLASS_TEST_RETURN.email === "storage.me29@gmail.com" &&
+    C.CLASS_TEST_RETURN.mailto === "mailto:storage.me29@gmail.com" &&
+    C.CLASS_TEST_RETURN.url === "https://github.com/DaMaker1291/Non-profit/issues/new",
+    "the class test names sb's email and a public contact page for returns");
+  ok(/contact page/i.test(TEACHER.steps[3].body) && TEACHER.steps[3].body.includes(C.CLASS_TEST_RETURN.url) &&
+    TEACHER.steps[3].body.includes(C.CLASS_TEST_RETURN.email) &&
+    /by email to/i.test(TEACHER.steps[3].body) &&
+    /downloaded it from the website/i.test(TEACHER.steps[3].body) && /reply to that message/i.test(TEACHER.steps[3].body),
+  "step 4 gives a working return path (email or contact page) for a website download and for an emailed pack");
   ok(/No names are needed/.test(TEACHER.noNames), "the teacher sheet says clearly: no names are needed");
   ok(/Neither sb nor OpenMind keeps any pupil data/.test(TEACHER.noNames),
     "the teacher sheet says clearly: neither sb nor OpenMind keeps any pupil data");
@@ -230,8 +239,12 @@ console.log("\n▸ The public page: one content source, print and PDF doors, no 
   ok(!/["']use client["']/.test(pageRaw), "the /class-test page is a server component (only the shared PrintButton is client)");
   ok(page.includes('from "@/lib/class-test"') && page.includes("CLASS_TEST_QUESTIONS") &&
     page.includes("CLASS_TEST_TEACHER_SHEET") && page.includes("CLASS_TEST_EMAIL") &&
-    page.includes("CLASS_TEST_PDF") && page.includes("CLASS_TEST_STATUS"),
+    page.includes("CLASS_TEST_PDF") && page.includes("CLASS_TEST_STATUS") && page.includes("CLASS_TEST_RETURN"),
   "the page reads the shared class-test content module");
+  ok(page.includes("Teachers do not need to send it") && page.includes("CLASS_TEST_RETURN.url") &&
+    page.includes("CLASS_TEST_RETURN.mailto") &&
+    page.includes("Downloaded the pack from this website?"),
+  "the page says the email is sb's copy and shows the website return path (email and contact page)");
   ok(page.includes("href={CLASS_TEST_PDF.href}") && page.includes("download={CLASS_TEST_PDF.downloadName}"),
     "the page links the downloadable PDF from the shared content module");
   ok(page.includes("<PrintButton") && page.includes('label="Print this page"'),
@@ -369,8 +382,8 @@ console.log("\n▸ The printable PDF: 5 A4 pages from the same content");
     "PDF page 4 has the 20-minute timings, the free lessons link and phone or computer");
     ok(["Give the pre-test.", "Teach with the lessons for the agreed time.", "Give the post-test.",
       "Send back the two sets of marks.", "No names are needed.", "Neither sb nor OpenMind keeps any pupil data",
-      "It cannot prove that the lessons caused"].every((s) => p4.includes(s)),
-    "PDF page 4 has the four steps, the no-names rule, the no-pupil-data statement and the limit");
+      "It cannot prove that the lessons caused", "storage.me29@gmail.com", "issues/new"].every((s) => p4.includes(s)),
+    "PDF page 4 has the four steps, the no-names rule, the no-pupil-data statement, the limit and both return routes");
     ok(!p4.includes("Email to a teacher") && !p4.includes("Subject: One class"), "PDF page 4 does not carry the email");
     ok(p5.startsWith("OPENMIND CLASS TEST PACK") && p5.includes("Email to a teacher") &&
       p5.includes("One class for a short maths test") && p5.includes("I am sb.") &&

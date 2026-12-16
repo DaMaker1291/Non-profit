@@ -173,6 +173,20 @@ const html = `<!doctype html>
     </tbody>
   </table>
 
+  <div class="box">
+    <h2 style="margin-top:0">Closing note: Batch 55 fixes (16 December 2026)</h2>
+    <p><strong>Fixed in Batch 55.</strong> The playtest report above is kept as first written. This note records the next pass.</p>
+    <ul>
+      <li><strong>p02-f1 (blocker):</strong> Amharic, Hausa and Vietnamese now appear in the home language menu under “Draft lessons” and in the /access teaching language menu. The 15 interface languages are unchanged.</li>
+      <li><strong>Marked check (p03-f2, p09-f1, p09-f8 and related):</strong> it now starts on marked questions, uses short child-friendly rules and shows a total with a pass or not-yet result in the lesson language. Typed answers and the current question survive a reload. The disabled Back button is greyed out.</li>
+      <li><strong>Recorded audio (p10-f1, p10-f3, p10-f4, p10-f5):</strong> the recorded frame player now works on public /concepts lesson pages for English and for the languages with recorded audio (Bengali, Hausa, Amharic, Indonesian, Vietnamese). Translated audio says it is a computer draft not checked by a native teacher. The duplicate small Pause button is gone, and Play all continues from the current frame.</li>
+      <li><strong>Class test pack:</strong> the teacher sheet and page now give a clear return path for marks after a website download (sb’s email address, or the OpenMind contact page) as well as a reply to an emailed pack. The page explains that the email text is sb’s outbound copy, and the email wording is plainer. The 10 questions, mark scheme, answers and 5-page PDF are unchanged.</li>
+      <li><strong>Wording, tap targets and access button:</strong> the home lead and marked-check rules are shorter and plainer; small links, disclosures and controls are at least 44 px on phone pages (home, /access, /concepts, lessons, class test, /start, /catalogue, /about and /help). The floating access button is hidden on phones and tablets where /access is already in More, so it no longer covers lesson text or the footer.</li>
+      <li><strong>Learn tab loop:</strong> a guest without a course now gets the free /concepts lessons from the Learn tab instead of being sent back to /curriculum.</li>
+    </ul>
+    <p><strong>Still open.</strong> Draft translations still need a native maths teacher check, and their draft status is unchanged. The class test has not been run with a class and no learning gain is claimed. The marked check is still far down the long lesson page (~23,000 px on a phone), and findings not named above remain as recorded in the “Still open” table and “All findings”.</p>
+  </div>
+
   <h2>The 12 personas</h2>
   <table class="personas">
     <thead><tr><th>#</th><th>Persona and setup</th><th>Time</th><th>What happened</th></tr></thead>

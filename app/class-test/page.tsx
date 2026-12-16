@@ -22,6 +22,7 @@ import {
   CLASS_TEST_MARKING_RULES,
   CLASS_TEST_PDF,
   CLASS_TEST_QUESTIONS,
+  CLASS_TEST_RETURN,
   CLASS_TEST_STATUS,
   CLASS_TEST_TEACHER_SHEET,
   CLASS_TEST_TOTAL_MARKS,
@@ -213,6 +214,11 @@ export default function ClassTestPage() {
             </li>
           ))}
         </ol>
+        <p className="class-test-return print-hide">
+          <strong>Downloaded the pack from this website?</strong> There is no message to reply to. Send the marks by email to{" "}
+          <a href={CLASS_TEST_RETURN.mailto}>{CLASS_TEST_RETURN.email}</a> or through{" "}
+          <a href={CLASS_TEST_RETURN.url} target="_blank" rel="noopener noreferrer">{CLASS_TEST_RETURN.label}</a>.
+        </p>
         <h3>No names needed</h3>
         <p>{CLASS_TEST_TEACHER_SHEET.noNames}</p>
         <p className="class-test-limits">{CLASS_TEST_TEACHER_SHEET.limits}</p>
@@ -225,8 +231,8 @@ export default function ClassTestPage() {
           <p className="class-test-meta">Exact wording from sb · Short and polite · No deadline · The teacher can say no</p>
         </header>
         <p>
-          Send this from your own address. The subject and message below are the exact wording, ready to use as they
-          are.
+          This is the email sb sends to a teacher. Teachers do not need to send it. The subject and message below are
+          the exact words, ready to use as they are.
         </p>
         <div className="class-test-email">
           <p className="class-test-email-line">
@@ -242,7 +248,8 @@ export default function ClassTestPage() {
       <footer className="class-test-end print-hide">
         <p className="small muted">
           Every word on the printed pack comes from the same content as this page. It has not been run in a classroom
-          yet. If something does not work, <Link href="/help">tell us</Link>.
+          yet. If something does not work,{" "}
+          <a href={CLASS_TEST_RETURN.mailto}>email sb at {CLASS_TEST_RETURN.email}</a>.
         </p>
         <p className="small">
           <Link href="/catalogue">Honest catalogue</Link> · <Link href="/for-teachers">For teachers</Link> ·{" "}

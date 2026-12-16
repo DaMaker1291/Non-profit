@@ -28,10 +28,14 @@ export default function SubjectLesson({
   lesson,
   figure,
   lang = "en",
+  showTranscript = true,
 }: {
   lesson: AuthoredLesson;
   figure: AudioLessonFigure;
   lang?: string;
+  /** FALSE on the public lesson page, which renders its own transcript below
+   *  the player; avoids printing the same 22 frames twice. */
+  showTranscript?: boolean;
 }) {
   const bn = lang === "bn";
   const ha = lang === "ha";
@@ -78,19 +82,21 @@ export default function SubjectLesson({
       <LessonAudioPlayer frames={frames} lang={lang} label={vi ? "Nghe bài học này" : id ? "Dengarkan pelajaran ini" : am ? "ትምህርቱን ያዳምጡ" : ha ? "Saurari darasin" : bn ? "পাঠটি শুনুন" : `Listen to ${lesson.conceptId}`} />
       <p className="small muted audio-intro-note">
         {vi
-          ? "Mỗi bước có hai câu, một hình và giọng đọc riêng. Những từ giống nhau được in dưới hình và viết đầy đủ ở bên dưới. Giọng này do máy tạo và chỉ nói tiếng Việt. Không có gì được phát cho đến khi bạn bấm Phát."
+          ? "Mỗi bước có hai câu, một hình và giọng đọc riêng. Những từ giống nhau được in dưới hình và viết đầy đủ ở bên dưới. Giọng này do máy tạo và chỉ nói tiếng Việt. Bản thu là bản nháp; chưa có giáo viên bản ngữ nào kiểm tra. Không có gì được phát cho đến khi bạn bấm Phát."
           : id
-          ? "Dua kalimat, satu gambar, dan suaranya sendiri untuk setiap langkah. Kata-kata yang sama dicetak di bawah gambar dan semuanya ditulis di bawah. Suara ini dibuat komputer dan hanya berbicara bahasa Indonesia. Tidak ada yang diputar sampai Anda menekan Putar."
+          ? "Dua kalimat, satu gambar, dan suaranya sendiri untuk setiap langkah. Kata-kata yang sama dicetak di bawah gambar dan semuanya ditulis di bawah. Suara ini dibuat komputer dan hanya berbicara bahasa Indonesia. Rekaman ini draf; belum ada guru penutur asli yang memeriksanya. Tidak ada yang diputar sampai Anda menekan Putar."
           : am
-          ? "ለእያንዳንዱ ደረጃ ሁለት ዓረፍተ ነገሮች፣ አንድ ሥዕልና የራሱ ድምጽ። ተመሳሳዩ ቃላት ከሥዕሉ በታች ታትመዋል፣ ሁሉም ከዚህ በታችም ተጽፈዋል። ድምጹ በማሽን የተሠራና አማርኛ ብቻ የሚናገር ነው። አጫውት እስኪጫኑ ድረስ ምንም አይነዛም።"
+          ? "ለእያንዳንዱ ደረጃ ሁለት ዓረፍተ ነገሮች፣ አንድ ሥዕልና የራሱ ድምጽ። ተመሳሳዩ ቃላት ከሥዕሉ በታች ታትመዋል፣ ሁሉም ከዚህ በታችም ተጽፈዋል። ድምጹ በማሽን የተሠራና አማርኛ ብቻ የሚናገር ነው። ቅጂው ረቂቅ ነው፤ ተወላጅ አስተማሪ አላረጋገጠውም። አጫውት እስኪጫኑ ድረስ ምንም አይነዛም።"
           : ha
-          ? "Jumloli biyu, hoto ɗaya da muryarta don kowane mataki. Waɗannan kalmomin an buga su a ƙarƙashin hoton kuma an rubuta su duka a ƙasa. Muryar na'ura ce kuma tana magana da Hausa kawai. Babu abin da yake kunna har sai ka danna Kunna."
+          ? "Jumloli biyu, hoto ɗaya da muryarta don kowane mataki. Waɗannan kalmomin an buga su a ƙarƙashin hoton kuma an rubuta su duka a ƙasa. Muryar na'ura ce kuma tana magana da Hausa kawai. Rikodin rubutu ne; babu malamin Hausa na asali da ya duba shi tukuna. Babu abin da yake kunna har sai ka danna Kunna."
           : bn
-          ? "প্রতিটি ধাপে দুটি বাক্য, একটি ছবি আর তার নিজের কণ্ঠ। একই কথা ছবির নিচে ছাপা আছে এবং নিচে সব লেখা আছে। কণ্ঠটি যন্ত্রের, বাংলায় কথা বলে। চালান চাপা পর্যন্ত কিছু বাজে না।"
+          ? "প্রতিটি ধাপে দুটি বাক্য, একটি ছবি আর তার নিজের কণ্ঠ। একই কথা ছবির নিচে ছাপা আছে এবং নিচে সব লেখা আছে। কণ্ঠটি যন্ত্রের, বাংলায় কথা বলে। রেকর্ডিংটি খসড়া; দেশি শিক্ষক এখনও যাচাই করেননি। চালান চাপা পর্যন্ত কিছু বাজে না।"
           : "Two sentences, one picture and its own voice for each frame. The same words are printed under the picture and all of them are written out below. The voice is computer-generated and speaks English only. Nothing plays until you tap Play."}
       </p>
 
-      <AudioTranscript frames={frames} lang={lang} heading={vi ? "Đọc từng bước" : id ? "Baca setiap langkah" : am ? "እያንዳንዱን ደረጃ ያንብቡ" : ha ? "Karanta kowane mataki" : bn ? "প্রতিটি ধাপ পড়ুন" : "Read every frame"} />
+      {showTranscript && (
+        <AudioTranscript frames={frames} lang={lang} heading={vi ? "Đọc từng bước" : id ? "Baca setiap langkah" : am ? "እያንዳንዱን ደረጃ ያንብቡ" : ha ? "Karanta kowane mataki" : bn ? "প্রতিটি ধাপ পড়ুন" : "Read every frame"} />
+      )}
 
       <div className="audio-marked">
 
@@ -110,21 +116,28 @@ export default function SubjectLesson({
         </p>
         <audio
           ref={audio}
+          data-audio-instructions-el="1"
           src={markedCheckAudio(lesson.subject, lang)}
           preload="none"
           onEnded={() => setInstructionsPlaying(false)}
           onError={() => setInstructionsFailed(true)}
         />
-        <button type="button" className="audio-btn" onClick={playInstructions}>
+        <button
+          type="button"
+          className="audio-btn"
+          data-audio-instructions="1"
+          data-label-paused={vi ? "▶ Phát hướng dẫn kiểm tra" : id ? "▶ Putar petunjuk pemeriksaan" : am ? "▶ የማረጋገጫ መመሪያውን አጫውት" : ha ? "▶ Kunna umarnin gwajin" : bn ? "▶ যাচাইয়ের নির্দেশনা চালান" : "▶ Play the check instructions"}
+          data-label-playing={vi ? "❚❚ Tạm dừng hướng dẫn" : id ? "❚❚ Jeda petunjuk" : am ? "❚❚ መመሪያውን ለአፍታ ማቆም" : ha ? "❚❚ Tsayar da umarnin" : bn ? "❚❚ নির্দেশনা থামান" : "❚❚ Pause the instructions"}
+          data-instructions-text={instructions}
+          onClick={playInstructions}
+        >
           {instructionsPlaying
             ? (vi ? "❚❚ Tạm dừng hướng dẫn" : id ? "❚❚ Jeda petunjuk" : am ? "❚❚ መመሪያውን ለአፍታ ማቆም" : ha ? "❚❚ Tsayar da umarnin" : bn ? "❚❚ নির্দেশনা থামান" : "❚❚ Pause the instructions")
             : (vi ? "▶ Phát hướng dẫn kiểm tra" : id ? "▶ Putar petunjuk pemeriksaan" : am ? "▶ የማረጋገጫ መመሪያውን አጫውት" : ha ? "▶ Kunna umarnin gwajin" : bn ? "▶ যাচাইয়ের নির্দেশনা চালান" : "▶ Play the check instructions")}
         </button>
-        {instructionsFailed ? (
-          <p className="audio-fallback" role="note">
-            {vi ? "Âm thanh hướng dẫn không tải được. Nội dung là: " : id ? "Audio petunjuk tidak termuat. Kata-katanya adalah: " : am ? "የመመሪያው ድምጽ አልመጣም። ቃላቱ፦ " : ha ? "Sautin umarnin bai shigo ba. Kalmomin su ne: " : bn ? "নির্দেশনার শব্দটি আসেনি। কথা হলো: " : "The instructions audio did not load. The words are: "}{instructions}
-          </p>
-        ) : null}
+        <p className="audio-fallback" role="note" data-audio-instructions-fallback="1" hidden={!instructionsFailed}>
+          {vi ? "Âm thanh hướng dẫn không tải được. Nội dung là: " : id ? "Audio petunjuk tidak termuat. Kata-katanya adalah: " : am ? "የመመሪያው ድምጽ አልመጣም። ቃላቱ፦ " : ha ? "Sautin umarnin bai shigo ba. Kalmomin su ne: " : bn ? "নির্দেশনার শব্দটি আসেনি। কথা হলো: " : "The instructions audio did not load. The words are: "}{instructions}
+        </p>
       </div>
     </section>
   );

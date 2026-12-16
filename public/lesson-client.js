@@ -44,7 +44,155 @@
   var lessonAm = lessonLang === "am";
   var lessonId = lessonLang === "id";
   var lessonVi = lessonLang === "vi";
-  function tr(en, ar, hi, bn, ha, am, id, vi) { return lessonVi ? (vi || en) : lessonId ? (id || en) : lessonAm ? (am || en) : lessonHa ? ha : lessonBn ? bn : lessonHi ? hi : lessonAr ? ar : en; }
+  var lessonEs = lessonLang === "es";
+  var lessonFr = lessonLang === "fr";
+  var lessonPt = lessonLang === "pt";
+  var lessonSw = lessonLang === "sw";
+  // The four older draft lessons (es/fr/pt/sw) use the same marked-check UI.
+  // They were missing from tr(), so after hydration their progress line and
+  // verdict buttons fell back to English. Keyed by the English source string so
+  // every existing call site gets the translation without changing its tuple.
+  var EXTRA_TR = {
+    es: {
+      "If your answer matches": "Si tu respuesta coincide",
+      "If it doesn't": "Si no coincide",
+      "The answer": "La respuesta",
+      "Compare your working with this. Nothing here is marked or recorded.": "Compara tu razonamiento con esto. Aquí no se califica ni se registra nada.",
+      "questionOf": "Pregunta {n} de {total}",
+      "That is the last question.": "Esa es la última pregunta.",
+      "Check": "Comprobar",
+      "Checking…": "Comprobando…",
+      "this retry updated your local check; the first recorded attempt remains the evidence entry": "este nuevo intento actualizó tu comprobación local; el primer intento registrado sigue siendo la entrada de evidencia",
+      "recorded on this concept as an independent answer": "registrado en este concepto como una respuesta independiente",
+      "recorded as a wrong first attempt; evidence, not a failure": "registrado como un primer intento incorrecto; es evidencia, no un fallo",
+      "Correct": "Correcto",
+      "Not yet": "Todavía no",
+      "Try this item again": "Intentar esta pregunta otra vez",
+      "Try another marked question →": "Probar otra pregunta calificada →",
+      "Review the wrong move ↑": "Repasar el error frecuente ↑",
+      "Answered": "Respondido",
+      "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.": "No se pudo abrir ahora un registro de práctica privado en este dispositivo. No se registró nada. Inténtalo de nuevo cuando tengas conexión.",
+      "This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.": "Esta respuesta no se pudo calificar ahora. Tu texto sigue arriba; no se ha registrado nada. Inténtalo de nuevo.",
+      "Check all parts": "Comprobar todas las partes",
+      "already recorded — this attempt was not counted twice": "ya registrado; este intento no se contó dos veces",
+      "full marks — recorded on this concept as an independent answer": "puntuación completa: registrado en este concepto como una respuesta independiente",
+      "partial credit recorded — every point keeps the mark it earned": "crédito parcial registrado: cada punto conserva la nota que ganó",
+      "Recorded": "Registrado",
+      "This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Esta respuesta no se pudo calificar ahora. Tus respuestas siguen arriba; no se ha registrado nada. Inténtalo de nuevo.",
+      "partial credit recorded — every part keeps the marks it earned": "crédito parcial registrado: cada parte conserva los puntos que ganó",
+      "correct": "correcto",
+      "not yet": "todavía no",
+      "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Estas partes no se pudieron calificar ahora. Tus respuestas siguen arriba; no se ha registrado nada. Inténtalo de nuevo.",
+      "Read-aloud is not available for this language on this device. The text is still readable.": "La lectura en voz alta no está disponible para este idioma en este dispositivo. El texto se sigue leyendo."
+    },
+    fr: {
+      "If your answer matches": "Si ta réponse correspond",
+      "If it doesn't": "Si elle ne correspond pas",
+      "The answer": "La réponse",
+      "Compare your working with this. Nothing here is marked or recorded.": "Compare ton travail avec ceci. Rien n'est noté ni enregistré.",
+      "questionOf": "Question {n} sur {total}",
+      "That is the last question.": "C'est la dernière question.",
+      "Check": "Vérifier",
+      "Checking…": "Vérification…",
+      "this retry updated your local check; the first recorded attempt remains the evidence entry": "cette nouvelle tentative a mis à jour ta vérification locale ; la première tentative enregistrée reste la preuve",
+      "recorded on this concept as an independent answer": "enregistré sur ce concept comme une réponse autonome",
+      "recorded as a wrong first attempt; evidence, not a failure": "enregistré comme une première tentative fausse ; une preuve, pas un échec",
+      "Correct": "Juste",
+      "Not yet": "Pas encore",
+      "Try this item again": "Réessayer cette question",
+      "Try another marked question →": "Essayer une autre question notée →",
+      "Review the wrong move ↑": "Revoir l'erreur fréquente ↑",
+      "Answered": "Répondu",
+      "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.": "Un carnet d'exercice privé n'a pas pu être ouvert sur cet appareil maintenant. Rien n'a été enregistré. Réessaie quand tu seras connecté.",
+      "This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.": "Cette réponse n'a pas pu être notée pour l'instant. Ton texte est toujours ci-dessus ; rien n'a été enregistré. Réessaie.",
+      "Check all parts": "Vérifier toutes les parties",
+      "already recorded — this attempt was not counted twice": "déjà enregistré — cette tentative n'a pas été comptée deux fois",
+      "full marks — recorded on this concept as an independent answer": "note maximale — enregistré sur ce concept comme une réponse autonome",
+      "partial credit recorded — every point keeps the mark it earned": "note partielle enregistrée — chaque point garde la note obtenue",
+      "Recorded": "Enregistré",
+      "This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Cette réponse n'a pas pu être notée pour l'instant. Tes réponses sont toujours ci-dessus ; rien n'a été enregistré. Réessaie.",
+      "partial credit recorded — every part keeps the marks it earned": "note partielle enregistrée — chaque partie garde les points obtenus",
+      "correct": "juste",
+      "not yet": "pas encore",
+      "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Ces parties n'ont pas pu être notées pour l'instant. Tes réponses sont toujours ci-dessus ; rien n'a été enregistré. Réessaie.",
+      "Read-aloud is not available for this language on this device. The text is still readable.": "La lecture à voix haute n'est pas disponible pour cette langue sur cet appareil. Le texte reste lisible."
+    },
+    pt: {
+      "If your answer matches": "Se sua resposta corresponder",
+      "If it doesn't": "Se ela não corresponder",
+      "The answer": "A resposta",
+      "Compare your working with this. Nothing here is marked or recorded.": "Compare seu trabalho com isto. Nada aqui é avaliado nem registrado.",
+      "questionOf": "Pergunta {n} de {total}",
+      "That is the last question.": "Essa é a última pergunta.",
+      "Check": "Conferir",
+      "Checking…": "Conferindo…",
+      "this retry updated your local check; the first recorded attempt remains the evidence entry": "esta nova tentativa atualizou sua verificação local; a primeira tentativa registrada continua sendo a evidência",
+      "recorded on this concept as an independent answer": "registrado neste conceito como uma resposta independente",
+      "recorded as a wrong first attempt; evidence, not a failure": "registrado como uma primeira tentativa errada; é evidência, não falha",
+      "Correct": "Certo",
+      "Not yet": "Ainda não",
+      "Try this item again": "Tentar esta pergunta de novo",
+      "Try another marked question →": "Tentar outra pergunta avaliada →",
+      "Review the wrong move ↑": "Rever o erro comum ↑",
+      "Answered": "Respondido",
+      "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.": "Não foi possível abrir agora um registro de prática privado neste dispositivo. Nada foi registrado. Tente novamente quando estiver conectado.",
+      "This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.": "Esta resposta não pôde ser avaliada agora. Sua escrita continua acima; nada foi registrado. Tente novamente.",
+      "Check all parts": "Conferir todas as partes",
+      "already recorded — this attempt was not counted twice": "já registrado — esta tentativa não foi contada duas vezes",
+      "full marks — recorded on this concept as an independent answer": "nota máxima — registrado neste conceito como uma resposta independente",
+      "partial credit recorded — every point keeps the mark it earned": "crédito parcial registrado — cada ponto mantém a nota que ganhou",
+      "Recorded": "Registrado",
+      "This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Esta resposta não pôde ser avaliada agora. Suas respostas continuam acima; nada foi registrado. Tente novamente.",
+      "partial credit recorded — every part keeps the marks it earned": "crédito parcial registrado — cada parte mantém os pontos que ganhou",
+      "correct": "correto",
+      "not yet": "ainda não",
+      "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Estas partes não puderam ser avaliadas agora. Suas respostas continuam acima; nada foi registrado. Tente novamente.",
+      "Read-aloud is not available for this language on this device. The text is still readable.": "A leitura em voz alta não está disponível para este idioma neste dispositivo. O texto continua legível."
+    },
+    sw: {
+      "If your answer matches": "Ikiwa jibu lako linalingana",
+      "If it doesn't": "Kama hayalingani",
+      "The answer": "Jibu",
+      "Compare your working with this. Nothing here is marked or recorded.": "Linganisha kazi yako na hii. Hakuna kinachopimwa au kurekodiwa hapa.",
+      "questionOf": "Swali {n} kati ya {total}",
+      "That is the last question.": "Hilo ndilo swali la mwisho.",
+      "Check": "Angalia",
+      "Checking…": "Inaangaliwa…",
+      "this retry updated your local check; the first recorded attempt remains the evidence entry": "jaribio hili jipya limesasisha ukaguzi wako wa ndani; jaribio la kwanza lililorekodiwa linaendelea kuwa ushahidi",
+      "recorded on this concept as an independent answer": "limerekodiwa kwenye dhana hii kama jibu huru",
+      "recorded as a wrong first attempt; evidence, not a failure": "limerekodiwa kama jaribio la kwanza lisilo sahihi; ni ushahidi, si kushindwa",
+      "Correct": "Sahihi",
+      "Not yet": "Bado",
+      "Try this item again": "Jaribu swali hili tena",
+      "Try another marked question →": "Jaribu swali lingine lenye alama →",
+      "Review the wrong move ↑": "Pitia hatua isiyo sahihi ↑",
+      "Answered": "Imejibiwa",
+      "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.": "Rekodi ya faragha ya mazoezi haikuweza kufunguliwa kwenye kifaa hiki sasa. Hakuna kilichorekodiwa. Jaribu tena ukiwa umeunganishwa.",
+      "This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.": "Jibu hili halikuweza kupewa alama sasa. Maandishi yako bado yapo juu — hakuna kilichorekodiwa. Jaribu tena.",
+      "Check all parts": "Angalia sehemu zote",
+      "already recorded — this attempt was not counted twice": "tayari limerekodiwa — jaribio hili halikuhesabiwa mara mbili",
+      "full marks — recorded on this concept as an independent answer": "alama kamili — limerekodiwa kwenye dhana hii kama jibu huru",
+      "partial credit recorded — every point keeps the mark it earned": "alama za sehemu zimerekodiwa — kila hoja inabaki na alama iliyoipata",
+      "Recorded": "Limerekodiwa",
+      "This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Jibu hili halikuweza kupewa alama sasa. Majibu yako bado yapo juu — hakuna kilichorekodiwa. Jaribu tena.",
+      "partial credit recorded — every part keeps the marks it earned": "alama za sehemu zimerekodiwa — kila sehemu inabaki na alama iliyoipata",
+      "correct": "sahihi",
+      "not yet": "bado",
+      "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Sehemu hizi hazikuweza kupewa alama sasa. Majibu yako bado yapo juu — hakuna kilichorekodiwa. Jaribu tena.",
+      "Read-aloud is not available for this language on this device. The text is still readable.": "Kusoma kwa sauti hakupatikani kwa lugha hii kwenye kifaa hiki. Maandishi bado yanaweza kusomwa."
+    }
+  };
+  function extraTr(en) {
+    var T = lessonEs ? EXTRA_TR.es : lessonFr ? EXTRA_TR.fr : lessonPt ? EXTRA_TR.pt : lessonSw ? EXTRA_TR.sw : null;
+    if (!T) return "";
+    if (Object.prototype.hasOwnProperty.call(T, en)) return T[en];
+    var m = /^Question (\d+) of (\d+)$/.exec(en);
+    return m ? T.questionOf.replace("{n}", m[1]).replace("{total}", m[2]) : "";
+  }
+  function tr(en, ar, hi, bn, ha, am, id, vi) {
+    if (lessonEs || lessonFr || lessonPt || lessonSw) return extraTr(en) || en;
+    return lessonVi ? (vi || en) : lessonId ? (id || en) : lessonAm ? (am || en) : lessonHa ? ha : lessonBn ? bn : lessonHi ? hi : lessonAr ? ar : en;
+  }
 
   // ── Draft lessons, after first paint ─────────────────────────────────────
   // The English document never contains the Swahili or French lesson. When the
@@ -116,8 +264,8 @@
 
   // ── Read aloud ────────────────────────────────────────────────────────────
   function speakText(text, lang) {
-    if (!text) return;
-    if (typeof window.speechSynthesis === "undefined" || typeof window.SpeechSynthesisUtterance === "undefined") return;
+    if (!text) return false;
+    if (typeof window.speechSynthesis === "undefined" || typeof window.SpeechSynthesisUtterance === "undefined") return false;
     try {
       window.speechSynthesis.cancel();
       var u = new window.SpeechSynthesisUtterance(String(text));
@@ -125,17 +273,46 @@
       var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
       if (voices && voices.length) {
         var want = u.lang.toLowerCase();
+        var base = want.split("-")[0];
         var v = voices.find(function (voice) {
           return String(voice.lang || "").toLowerCase() === want;
         }) || voices.find(function (voice) {
-          return String(voice.lang || "").toLowerCase().indexOf("en") === 0;
+          return String(voice.lang || "").toLowerCase().indexOf(base + "-") === 0 || String(voice.lang || "").toLowerCase() === base;
         });
+        // NEVER hand a non-English sentence to an English voice. If no voice
+        // speaks this language, say so instead of reading gibberish.
+        if (!v && base !== "en") return false;
         if (v) u.voice = v;
       }
       window.speechSynthesis.speak(u);
+      return true;
     } catch (e) {
       /* No speech engine: the lesson text stays fully readable. */
+      return false;
     }
+  }
+  function showSpeechFallback(btn) {
+    if (!btn || !btn.parentElement) return;
+    var host = btn.parentElement;
+    var note = host.querySelector('[data-speech-fallback="1"]');
+    if (!note) {
+      note = document.createElement("span");
+      note.className = "small muted";
+      note.style.marginInlineStart = "6px";
+      note.setAttribute("role", "note");
+      note.setAttribute("data-speech-fallback", "1");
+      host.appendChild(note);
+    }
+    note.textContent = tr(
+      "Read-aloud is not available for this language on this device. The text is still readable.",
+      "القراءة بصوت عالٍ غير متاحة لهذه اللغة على هذا الجهاز. النص يبقى مقروءًا.",
+      "इस डिवाइस पर इस भाषा के लिए पढ़कर सुनाना उपलब्ध नहीं है। पाठ पढ़ा जा सकता है।",
+      "এই ডিভাইসে এই ভাষার জন্য পড়ে শোনানো নেই। পাঠ পড়া যায়।",
+      "Karatu da murya baya samuwa ga wannan harshe a wannan na'ura. Rubutun yana nan.",
+      "በዚህ መሣሪያ ላይ ለዚህ ቋንቋ ጮክ አንባቢ የለም። ጽሑፉ ይነበባል።",
+      "Pembaca suara untuk bahasa ini tidak tersedia di perangkat ini. Teks tetap dapat dibaca.",
+      "Đọc thành tiếng cho ngôn ngữ này không có trên thiết bị. Văn bản vẫn đọc được."
+    );
   }
 
   // ── Attempt comparison (same rules as lib/attempt-feedback.ts) ────────────
@@ -205,7 +382,8 @@
       var studio = document.getElementById("lesson-studio");
       if (studio && studio._setPlaying) studio._setPlaying(false);
     }
-    speakText(btn.getAttribute("data-speak") || "", btn.getAttribute("data-speak-lang") || "en");
+    var spoke = speakText(btn.getAttribute("data-speak") || "", btn.getAttribute("data-speak-lang") || "en");
+    if (!spoke) showSpeechFallback(btn);
   });
 
   // ── Studio ────────────────────────────────────────────────────────────────
@@ -766,12 +944,118 @@
     var navBack = nav ? $$("button", nav)[0] : null;
     var navNext = nav ? $$("button", nav)[1] : null;
     var navNote = nav ? $("p", nav) : null;
+    // THE CHECK REMEMBERS ITS PLACE, TYPED ANSWERS AND MARKS ON THIS DEVICE.
+    // A reload used to drop the child back at question 1 with an empty box.
+    var aRoot = steps[0].closest("section") || document;
+    var uiKey = "openmind:assessment-ui:v1:" + conceptId + ":" + lessonLang;
+    var savedUi = {};
+    try { savedUi = JSON.parse(localStorage.getItem(uiKey) || "{}") || {}; } catch (e) { savedUi = {}; }
+    var drafts = savedUi.drafts && typeof savedUi.drafts === "object" ? savedUi.drafts : {};
+    var results = savedUi.results && typeof savedUi.results === "object" ? savedUi.results : {};
+    var summary = data.assessmentSummary || null;
+    var resultEl = $("[data-assessment-result]", aRoot);
+    var resultTextEl = resultEl ? $("[data-assessment-result-text]", resultEl) : null;
+    var nextEl = resultEl ? $("[data-assessment-next]", resultEl) : null;
+    var currentStep = 0;
+    var booting = true;
+    function saveUi() {
+      try { localStorage.setItem(uiKey, JSON.stringify({ step: currentStep, drafts: drafts, results: results })); } catch (e) { /* blocked */ }
+    }
+    function recordResult(itemId, awarded, marks) {
+      if (!itemId || !isFinite(awarded) || !isFinite(marks) || marks <= 0) return;
+      results[itemId] = { awarded: Number(awarded), marks: Number(marks) };
+      saveUi();
+      updateSummary();
+    }
+    function clearResult(itemId) {
+      if (itemId && Object.prototype.hasOwnProperty.call(results, itemId)) {
+        delete results[itemId];
+        saveUi();
+        updateSummary();
+      }
+    }
+    function updateSummary() {
+      if (!resultEl || !summary) return;
+      var assessed = (data.assessment || []).filter(function (m) { return m && m.gradable; });
+      var totalMarks = 0;
+      var awarded = 0;
+      var done = assessed.length > 0;
+      assessed.forEach(function (m) {
+        var entry = results[m.id];
+        var marks = entry && typeof entry.marks === "number" && entry.marks > 0 ? entry.marks : Number(m.marks || 0);
+        totalMarks += marks;
+        if (entry && typeof entry.marks === "number" && entry.marks > 0) {
+          awarded += Math.max(0, Math.min(marks, Number(entry.awarded) || 0));
+        } else {
+          done = false;
+        }
+      });
+      if (!done || totalMarks <= 0) {
+        resultEl.hidden = true;
+        if (nextEl) nextEl.hidden = true;
+        return;
+      }
+      var percent = Number(summary.passPercent || 70);
+      var passed = awarded / totalMarks >= percent / 100;
+      var template = String(passed ? summary.passTemplate : summary.failTemplate || "");
+      var text = template
+        .replace(/\{awarded\}/g, String(awarded))
+        .replace(/\{marks\}/g, String(totalMarks))
+        .replace(/\{percent\}/g, String(percent));
+      if (resultTextEl) resultTextEl.innerHTML = "<strong>" + esc(text) + "</strong>";
+      else resultEl.textContent = text;
+      resultEl.className = "assessment-result " + (passed ? "is-pass" : "is-fail");
+      resultEl.hidden = false;
+      if (nextEl) nextEl.hidden = !passed;
+    }
+    function collectDrafts() {
+      $$("input[id],textarea[id],select[id]", aRoot).forEach(function (el) {
+        if (el.value) drafts[el.id] = el.value;
+        else delete drafts[el.id];
+      });
+      (data.assessment || []).forEach(function (meta) {
+        if (!meta || !meta.interaction || meta.interaction.kind !== "ordering") return;
+        var stepEl = steps[meta.step - 1];
+        if (!stepEl) return;
+        var container = $('[data-interaction-item="' + meta.id + '"]', stepEl);
+        var ol = container ? $("ol", container) : null;
+        if (!ol) return;
+        drafts["order:" + meta.id] = $$("li[data-order-id]", ol).map(function (li) { return li.getAttribute("data-order-id"); }).join(",");
+      });
+      saveUi();
+    }
+    function applyDrafts() {
+      Object.keys(drafts).forEach(function (key) {
+        var value = drafts[key];
+        if (value == null) return;
+        if (key.indexOf("order:") === 0) {
+          var metaId = key.slice(6);
+          var meta = (data.assessment || []).find(function (m) { return m && m.id === metaId; });
+          if (!meta) return;
+          var stepEl = steps[meta.step - 1];
+          if (!stepEl) return;
+          var container = $('[data-interaction-item="' + metaId + '"]', stepEl);
+          var ol = container ? $("ol", container) : null;
+          if (!ol) return;
+          String(value).split(",").forEach(function (id) {
+            if (!id) return;
+            var li = ol.querySelector('li[data-order-id="' + id + '"]');
+            if (li) ol.appendChild(li);
+          });
+        } else {
+          var el = document.getElementById(key);
+          if (el && el.value !== value) el.value = value;
+        }
+      });
+    }
     function setStep(index) {
+      currentStep = index;
       steps.forEach(function (stepEl, i) { stepEl.hidden = i !== index; });
       if (progressEl) progressEl.textContent = tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " में से " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length, "Tambaya " + (index + 1) + " cikin " + steps.length, "ጥያቄ " + (index + 1) + " ከ" + steps.length, "Pertanyaan " + (index + 1) + " dari " + steps.length, "Câu hỏi " + (index + 1) + " / " + steps.length);
       if (navNote) navNote.textContent = index === steps.length - 1 ? tr("That is the last question.", "هذا هو السؤال الأخير.", "यह अंतिम प्रश्न है।", "এটি শেষ প্রশ্ন।", "Wannan shi ne tambaya ta ƙarshe.", "ይህ የመጨረሻው ጥያቄ ነው።", "Ini pertanyaan terakhir.", "Đây là câu hỏi cuối cùng.") : tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " में से " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length, "Tambaya " + (index + 1) + " cikin " + steps.length, "ጥያቄ " + (index + 1) + " ከ" + steps.length, "Pertanyaan " + (index + 1) + " dari " + steps.length, "Câu hỏi " + (index + 1) + " / " + steps.length);
       if (navBack) navBack.disabled = index === 0;
       if (navNext) navNext.disabled = index === steps.length - 1;
+      if (!booting) saveUi();
     }
     if (navBack) navBack.addEventListener("click", function () {
       var current = steps.findIndex(function (s) { return !s.hidden; });
@@ -782,6 +1066,7 @@
       setStep(Math.min(steps.length - 1, current + 1));
     });
     setStep(0);
+    applyDrafts();
 
     var learnerAtLoad = null;
     try { learnerAtLoad = localStorage.getItem("openmind:profileId"); } catch (e) { /* blocked */ }
@@ -802,6 +1087,18 @@
       }
       initShortAnswer(meta, stepEl, learnerAtLoad);
     });
+
+    booting = false;
+    setStep(Math.min(steps.length - 1, Math.max(0, Number(savedUi.step) || 0)));
+    updateSummary();
+    var draftTimer = null;
+    function scheduleDrafts() {
+      if (draftTimer) clearTimeout(draftTimer);
+      draftTimer = setTimeout(collectDrafts, 120);
+    }
+    aRoot.addEventListener("input", scheduleDrafts);
+    aRoot.addEventListener("change", scheduleDrafts);
+    aRoot.addEventListener("click", function () { setTimeout(collectDrafts, 0); });
 
     function initShortAnswer(meta, stepEl, learnerAtLoad) {
       var input = document.getElementById(conceptId + "-" + meta.id);
@@ -842,6 +1139,7 @@
         input.disabled = false;
         input.removeAttribute("disabled");
         button.textContent = tr("Check", "تحقق", "जाँचिए", "যাচাই করুন", "Duba", "ያረጋግጡ", "Periksa", "Kiểm tra");
+        clearResult(meta.id);
         refresh();
       }
       function showVerdict(verdict) {
@@ -882,6 +1180,9 @@
           writeStoredAttempt(learnerId, meta.id, { answer: opts.answer, verdict: verdict });
           recordPublicAssessment(meta.id, verdict.correct ? 1 : 0, 1);
         }
+        var marks = verdict.marks != null ? verdict.marks : 1;
+        var awarded = verdict.awarded != null ? verdict.awarded : (verdict.correct ? marks : 0);
+        recordResult(meta.id, awarded, marks);
         showVerdict(verdict);
       }
       async function submit() {
@@ -1001,6 +1302,7 @@
         removeVerdict();
         $$("input, select", container).forEach(function (control) { control.disabled = false; });
         if (kind === "ordering") updateOrderButtons();
+        clearResult(meta.id);
         refreshControls();
       }
       function showVerdict(verdict, answers) {
@@ -1044,12 +1346,13 @@
         $$("input, select", container).forEach(function (control) { control.disabled = true; });
         submitBtn.disabled = true;
         submitBtn.textContent = tr("Recorded", "تم التسجيل", "दर्ज किया गया", "নথিভুক্ত হয়েছে", "An rubuta", "ተመዝግቧል", "Tercatat", "Đã ghi lại");
+        var marks = verdict.marks != null ? verdict.marks : Math.max(1, answers.length);
+        var awarded = verdict.awarded != null ? verdict.awarded : (verdict.correct ? marks : 0);
         if (opts && opts.write) {
           writeStoredAttempt(learnerId, meta.id, { answers: answers, verdict: verdict });
-          var marks = verdict.marks != null ? verdict.marks : Math.max(1, answers.length);
-          var awarded = verdict.awarded != null ? verdict.awarded : (verdict.correct ? marks : 0);
           recordPublicAssessment(meta.id, awarded, marks);
         }
+        recordResult(meta.id, awarded, marks);
         showVerdict(verdict, answers);
       }
       async function submit() {
@@ -1220,6 +1523,7 @@
         busy = false;
         removeVerdict();
         $$("input, select, textarea", container).forEach(function (control) { control.disabled = false; });
+        clearResult(meta.id);
         refresh();
       }
       function showVerdict(verdict) {
@@ -1264,13 +1568,14 @@
         $$("input, select, textarea", container).forEach(function (control) { control.disabled = true; });
         submitBtn.disabled = true;
         submitBtn.textContent = tr("Recorded", "تم التسجيل", "दर्ज किया गया", "নথিভুক্ত হয়েছে", "An rubuta", "ተመዝግቧል", "Tercatat", "Đã ghi lại");
+        var parts = verdict.parts || [];
+        var marks = verdict.marks != null ? verdict.marks : parts.reduce(function (n, p) { return n + (p.marks || 0); }, 0);
+        var awarded = verdict.awarded != null ? verdict.awarded : 0;
         if (opts && opts.write) {
           writeStoredAttempt(learnerId, meta.id, { answers: answers, working: workings, verdict: verdict });
-          var parts = verdict.parts || [];
-          var marks = verdict.marks != null ? verdict.marks : parts.reduce(function (n, p) { return n + (p.marks || 0); }, 0);
-          var awarded = verdict.awarded != null ? verdict.awarded : 0;
           recordPublicAssessment(meta.id, awarded, marks);
         }
+        recordResult(meta.id, awarded, marks);
         showVerdict(verdict);
       }
       async function submit() {
@@ -1595,6 +1900,256 @@
     else applyLanguage(code === lessonLang ? code : "en", "ltr", null);
     scheduleLessonLanguage(code);
   }
+  // ── Recorded audio player (public /concepts pages) ────────────────────────
+  // The React player is stripped from the plain lesson page, so the same
+  // controls are wired here from data.audioFrames / data.audioLabels. Nothing
+  // starts until the learner taps Play.
+  function initAudio() {
+    var root = $("[data-audio-player]");
+    var frames = data.audioFrames || [];
+    var labels = data.audioLabels || {};
+    if (!root || !frames.length) return;
+    var audio = $("[data-audio-el]", root);
+    if (!audio) return;
+    var lang = root.getAttribute("lang") || lessonLang || "en";
+    var eyebrow = $("[data-audio-eyebrow]", root);
+    var count = $("[data-audio-count]", root);
+    var toggle = $('[data-audio-action="toggle"]', root);
+    var back = $('[data-audio-action="back"]', root);
+    var all = $('[data-audio-action="all"]', root);
+    var next = $('[data-audio-action="next"]', root);
+    var finish = $("[data-audio-finish]", root);
+    var progress = $("[data-audio-progress]", root);
+    var progressFill = $("[data-audio-progress-fill]", root);
+    var time = $("[data-audio-time]", root);
+    var fallback = $("[data-audio-fallback]", root);
+    var caption = $("[data-audio-caption]", root);
+    var notation = $("[data-audio-notation]", root);
+    var hint = $("[data-audio-hint]", root);
+    var icon = $("[data-audio-icon]", root);
+    var toggleLabel = $("[data-audio-label]", root);
+    var index = 0;
+    var playing = false;
+    var playAll = false;
+    var failed = {};
+    var token = 0;
+    function fillLabel(template, values) {
+      return String(template || "").replace(/\{(\w+)\}/g, function (match, key) {
+        return Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match;
+      });
+    }
+    function clock(seconds) {
+      if (!isFinite(seconds) || seconds <= 0) return "0:00";
+      var whole = Math.floor(seconds);
+      return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+    }
+    function isFailed() {
+      return Boolean(frames[index] && failed[frames[index].id]);
+    }
+    function updatePlayButton() {
+      if (toggle) {
+        var playFrame = toggle.getAttribute("data-audio-play-label") || labels.playFrame || "Play this frame";
+        var pauseFrame = toggle.getAttribute("data-audio-pause-label") || labels.pauseFrame || "Pause this frame";
+        toggle.setAttribute("aria-label", playing ? pauseFrame : playFrame);
+      }
+      if (icon) icon.textContent = playing ? "❚❚" : "▶";
+      if (toggleLabel) toggleLabel.textContent = playing ? (labels.pause || "Pause") : (labels.play || "Play");
+      root.setAttribute("data-audio-playing", playing ? "1" : "0");
+    }
+    function updateSpeakButton() {
+      var holder = $("[data-audio-speak]", root);
+      if (!holder) return;
+      var frame = frames[index] || {};
+      var label = labels.readFrame || "Read this frame aloud";
+      var btn = $("button", holder);
+      if (!btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "speak-btn with-label";
+        btn.innerHTML = '<span aria-hidden="true">🔈</span> <span></span>';
+        holder.appendChild(btn);
+      }
+      btn.setAttribute("data-speak", frame.speech || "");
+      btn.setAttribute("data-speak-lang", lang);
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      var span = btn.querySelector("span:last-child");
+      if (span) span.textContent = label;
+    }
+    function updateTime() {
+      if (!time) return;
+      var dur = isFinite(audio.duration) ? audio.duration : 0;
+      var elapsed = isFinite(audio.currentTime) ? audio.currentTime : 0;
+      var pct = Math.round(((index + 1) / Math.max(1, frames.length)) * 100);
+      time.textContent = fillLabel(labels.timeOf || "{elapsed} of {duration} · {percent}% of the lesson", {
+        elapsed: clock(elapsed), duration: clock(dur), percent: pct,
+      });
+    }
+    function applyFrame(autoplay) {
+      var frame = frames[index] || {};
+      root.setAttribute("data-audio-frame", String(index));
+      root.setAttribute("data-audio-total", String(frames.length));
+      if (eyebrow) eyebrow.textContent = frame.eyebrow || "";
+      var countText = fillLabel(labels.frameOf || "Frame {n} of {total}", { n: index + 1, total: frames.length });
+      if (count) count.textContent = countText;
+      if (caption) caption.innerHTML = frame.captionHtml || esc(frame.caption || "");
+      if (notation) {
+        notation.innerHTML = frame.notationHtml || "";
+        notation.hidden = !frame.hasNotation;
+      }
+      if (progress) {
+        progress.setAttribute("aria-valuenow", String(index + 1));
+        progress.setAttribute("aria-label", countText);
+      }
+      if (progressFill) progressFill.style.width = Math.round(((index + 1) / Math.max(1, frames.length)) * 100) + "%";
+      if (back) back.disabled = index === 0;
+      if (next) next.disabled = index >= frames.length - 1;
+      if (finish) finish.hidden = index !== frames.length - 1;
+      if (hint) hint.textContent = index < frames.length - 1 ? (labels.hintNext || "") : (labels.hintEnd || "");
+      if (fallback) fallback.hidden = !isFailed();
+      updateSpeakButton();
+      audio.src = frame.audio || "";
+      try { audio.load(); } catch (e) { /* no media support */ }
+      updateTime();
+      if (autoplay) {
+        var myToken = ++token;
+        var p = audio.play();
+        if (p && p.catch) p.catch(function () {
+          if (myToken !== token) return;
+          if (frame.id) failed[frame.id] = true;
+          playing = false;
+          playAll = false;
+          updatePlayButton();
+          if (fallback) fallback.hidden = false;
+        });
+      }
+    }
+    function speakCurrent() {
+      var frame = frames[index];
+      var holder = $("[data-audio-speak] button", root);
+      if (!frame || !holder) return;
+      var spoke = speakText(frame.speech || "", lang);
+      if (!spoke) showSpeechFallback(holder);
+    }
+    if (toggle) toggle.addEventListener("click", function () {
+      if (isFailed()) { speakCurrent(); return; }
+      if (playing) {
+        audio.pause();
+        playing = false;
+        playAll = false;
+        updatePlayButton();
+        return;
+      }
+      playAll = false;
+      playing = true;
+      updatePlayButton();
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () {
+        if (frames[index]) failed[frames[index].id] = true;
+        playing = false;
+        playAll = false;
+        updatePlayButton();
+        if (fallback) fallback.hidden = false;
+      });
+    });
+    if (back) back.addEventListener("click", function () {
+      if (index <= 0) return;
+      playAll = false; playing = false; updatePlayButton();
+      try { audio.pause(); } catch (e) { /* ignore */ }
+      index -= 1;
+      applyFrame(false);
+    });
+    if (next) next.addEventListener("click", function () {
+      if (index >= frames.length - 1) return;
+      playAll = false; playing = false; updatePlayButton();
+      try { audio.pause(); } catch (e) { /* ignore */ }
+      index += 1;
+      applyFrame(false);
+    });
+    if (all) all.addEventListener("click", function () {
+      if (isFailed()) { speakCurrent(); return; }
+      if (index >= frames.length - 1) index = 0;
+      playAll = true;
+      playing = true;
+      applyFrame(true);
+      updatePlayButton();
+    });
+    audio.addEventListener("play", function () { playing = true; updatePlayButton(); });
+    audio.addEventListener("pause", function () {
+      if (!audio.ended) { playing = false; updatePlayButton(); }
+    });
+    audio.addEventListener("ended", function () {
+      if (playAll && index < frames.length - 1) {
+        index += 1;
+        applyFrame(true);
+        return;
+      }
+      playAll = false; playing = false; updatePlayButton();
+    });
+    audio.addEventListener("timeupdate", updateTime);
+    audio.addEventListener("loadedmetadata", updateTime);
+    audio.addEventListener("durationchange", updateTime);
+    audio.addEventListener("error", function () {
+      if (frames[index]) failed[frames[index].id] = true;
+      playing = false; playAll = false;
+      updatePlayButton();
+      if (fallback) fallback.hidden = false;
+    });
+    updatePlayButton();
+    updateSpeakButton();
+    updateTime();
+  }
+
+  function initInstructionsAudio() {
+    var btn = $("[data-audio-instructions]");
+    if (!btn) return;
+    var host = btn.closest(".audio-marked") || btn.parentElement;
+    var audio = host ? $("[data-audio-instructions-el]", host) : null;
+    var fallback = host ? $("[data-audio-instructions-fallback]", host) : null;
+    var text = btn.getAttribute("data-instructions-text") || "";
+    var pausedLabel = btn.getAttribute("data-label-paused") || "▶ Play the check instructions";
+    var playingLabel = btn.getAttribute("data-label-playing") || "❚❚ Pause the instructions";
+    var failed = false;
+    function setPlaying(on) {
+      btn.textContent = on ? playingLabel : pausedLabel;
+      btn.setAttribute("data-playing", on ? "1" : "0");
+    }
+    btn.addEventListener("click", function () {
+      if (!audio || failed) {
+        var spoke = speakText(text, lessonLang || "en");
+        if (!spoke) {
+          if (fallback) fallback.hidden = false;
+          else showSpeechFallback(btn);
+        }
+        return;
+      }
+      if (audio.paused) {
+        var p = audio.play();
+        if (p && p.then) {
+          p.then(function () { setPlaying(true); }).catch(function () {
+            failed = true;
+            if (fallback) fallback.hidden = false;
+            setPlaying(false);
+          });
+        } else {
+          setPlaying(true);
+        }
+      } else {
+        audio.pause();
+        setPlaying(false);
+      }
+    });
+    if (audio) {
+      audio.addEventListener("ended", function () { setPlaying(false); });
+      audio.addEventListener("pause", function () { setPlaying(false); });
+      audio.addEventListener("error", function () {
+        failed = true;
+        if (fallback) fallback.hidden = false;
+        setPlaying(false);
+      });
+    }
+  }
+
   function initLanguage() {
     var select = $("select.lang-compact");
     if (!select) return;
@@ -1680,6 +2235,8 @@
 
   initStudio();
   initAssessment();
+  initAudio();
+  initInstructionsAudio();
   initLanguage();
   initAccess();
   initTheme();

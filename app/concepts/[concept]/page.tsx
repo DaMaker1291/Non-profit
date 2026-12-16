@@ -7,6 +7,8 @@ import { AuthoredLessonReading } from "@/components/authored-lesson";
 import { DraftNoticeDetails } from "@/components/draft-notice-details";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
 import AudioTranscript from "@/components/audio-transcript";
+import SubjectLesson from "@/components/subject-lesson";
+import { hasRecordedAudio, isAudioSubject } from "@/lib/lesson-audio-config";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { audioFramesFor, audioFigureFor } from "@/lib/lesson-audio-frames";
 import LessonStudio from "@/components/lesson-studio";
@@ -657,6 +659,14 @@ export default async function PublicLessonPage(
         </details>
       </section>
 
+      {/* RECORDED AUDIO ON THE PUBLIC LESSON TOO. It is shown only when the
+          concept's subject has recorded frames and the lesson language has its
+          own recorded set; other translated languages keep the text and device
+          read-aloud rather than playing English audio under translated words. */}
+      {isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && (
+        <SubjectLesson lesson={lesson} figure={audioFigure} lang={lessonLang} showTranscript={false} />
+      )}
+
       {/* THE SPOKEN LESSON IN WORDS, FIRST AND ALWAYS VISIBLE. Reading is the
           primary path: no speaker, no earphone and no Next press are needed. */}
       <AudioTranscript
@@ -686,7 +696,15 @@ export default async function PublicLessonPage(
         <LessonPlanFigure spec={plan.figure.spec} caption={plan.figure.caption} />
       )}
 
-      <AuthoredLessonReading lesson={lesson} learnerId={null} anonymous complete language={lessonLang} />
+      <AuthoredLessonReading
+        lesson={lesson}
+        learnerId={null}
+        anonymous
+        complete
+        language={lessonLang}
+        nextHref={path.next ? `/concepts/${path.next.id}` : undefined}
+        nextTitle={path.next?.title}
+      />
 
       <LessonResourceSet conceptId={c.id} />
 

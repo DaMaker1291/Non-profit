@@ -48,7 +48,7 @@ export function DraftNoticeDetails({ lessonLang = "en" }: { lessonLang?: string 
         Some translated lessons are machine drafts. No native-speaking teacher has checked them yet.
       </p>
       <details>
-        <summary className="small">See the draft notice for each language</summary>
+        <summary className="small disclosure-row">See the draft notice for each language</summary>
         <p className="small muted" style={{ margin: "6px 0 0" }}>
           {notices.map((notice, index) => (
             <span key={notice.code}>

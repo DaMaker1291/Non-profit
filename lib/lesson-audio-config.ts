@@ -108,6 +108,15 @@ function localizedAudioRoot(subject: AudioSubject | string, language = "en"): st
   return language === "bn" ? `/audio/bn/${subject}` : audioRoot(subject);
 }
 
+/** Languages with checked-in recorded frames. Other translated lessons only
+ *  have the English audio root, so a public page must not play that as if it
+ *  were the lesson's own language. */
+export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn"];
+
+export function hasRecordedAudio(language = "en"): boolean {
+  return RECORDED_AUDIO_LANGS.includes(language);
+}
+
 export function lessonAudioPath(subject: AudioSubject | string, conceptId: string, frameId: string, language = "en"): string {
   return `${localizedAudioRoot(subject, language)}/${conceptId}/${frameId}.${LESSON_AUDIO_CONFIG.format}`;
 }

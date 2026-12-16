@@ -141,10 +141,19 @@ export function gradableAssessmentItems(lesson: AuthoredLesson): AssessmentItem[
  * remembered to strip it.
  */
 export function clientAssessmentView(lesson: AuthoredLesson): AuthoredLesson {
+  const viewed = lesson.assessment.map(clientAssessmentItem);
   return {
     ...lesson,
-    assessment: lesson.assessment.map(clientAssessmentItem),
+    // MARKED QUESTIONS COME FIRST. A learner starts on a question the computer
+    // can mark, not on a long written answer; the written self-check items
+    // stay in their authored order after the marked ones.
+    assessment: [...viewed.filter(isGradable), ...viewed.filter((item) => !isGradable(item))],
   };
+}
+
+/** The same order on the server (plain HTML metadata) and in the client view. */
+export function orderedAssessmentItems(lesson: AuthoredLesson): AssessmentItem[] {
+  return [...lesson.assessment.filter(isGradable), ...lesson.assessment.filter((item) => !isGradable(item))];
 }
 
 function clientAssessmentItem(item: AssessmentItem): AssessmentItem {

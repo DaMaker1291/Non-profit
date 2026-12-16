@@ -18,7 +18,7 @@ export default function LangQuick({ profileLang }: { profileLang?: string }) {
         <select value={langs.teaching} onChange={(e) => set({ teaching: e.target.value })}>
           {TEACHING_LANGS.map((l) => (
             <option key={l.code} value={l.code}>
-              {l.native}{l.code === "vi" ? " (bản nháp)" : ""}
+              {l.native}{l.code === "vi" ? " (bản nháp)" : l.code === "am" ? " (ረቂቅ)" : l.code === "ha" ? " (rubutu)" : ""}
             </option>
           ))}
         </select>

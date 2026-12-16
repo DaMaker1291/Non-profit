@@ -11,7 +11,7 @@ import {
   deriveLifecycle, profileStatusOf, resolveRoute, safeReturnPath, withReturn,
   type AuthStatus, type Lifecycle, type ProfileStatus, type RouteDecision,
 } from "./app-state";
-import { LANGS, TEACHING_LANGS, isRtl, langMeta, translator } from "./i18n-core";
+import { DRAFT_LESSON_LANGS, LANGS, TEACHING_LANGS, isRtl, langMeta, translator } from "./i18n-core";
 import { loadLanguageDict } from "./i18n-client";
 import { clearKioskSession } from "./kiosk-session";
 import { clearOfflineLearner } from "./offline-pack";
@@ -769,11 +769,19 @@ export function useI18n(): I18nCtx {
 
 export function LanguagePicker({ compact }: { compact?: boolean }) {
   const { lang, setLang, t } = useI18n();
+  const onChange = (value: string) => {
+    if (DRAFT_LESSON_LANGS.some((l) => l.code === value)) {
+      try { window.localStorage.setItem("openmind:teaching", value); } catch { /* storage blocked */ }
+      window.location.assign(`/concepts/fractions?lang=${value}`);
+      return;
+    }
+    setLang(value);
+  };
   return (
     <select
       aria-label={t("common.language")}
       value={lang}
-      onChange={(e) => setLang(e.target.value)}
+      onChange={(e) => onChange(e.target.value)}
       /* A CLASS, NOT AN INLINE STYLE. This was `style={{ maxWidth: 150 }}`, and
          an inline style outranks every rule in `app/globals.css` — `min-width:
          0` and the phone's own `5.75rem` cap were both silently ignored, so at
@@ -788,6 +796,13 @@ export function LanguagePicker({ compact }: { compact?: boolean }) {
           {l.status === "draft" ? "◐" : ""}
         </option>
       ))}
+      <optgroup label="Draft lessons">
+        {DRAFT_LESSON_LANGS.map((l) => (
+          <option key={l.code} value={l.code}>
+            {l.native} (draft lesson)
+          </option>
+        ))}
+      </optgroup>
     </select>
   );
 }

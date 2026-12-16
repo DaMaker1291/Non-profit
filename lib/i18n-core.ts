@@ -76,15 +76,25 @@ export const LANG_CODES = LANGS.map((l) => l.code);
  *  and the 15 interface dictionaries must stay unchanged. */
 export const TEACHING_LANGS: LangMeta[] = [
   ...LANGS,
+  { code: "am", name: "Amharic", native: "አማርኛ", dir: "ltr", status: "draft", sample: "Ethiopia" },
+  { code: "ha", name: "Hausa", native: "Hausa", dir: "ltr", status: "draft", sample: "Nigeria, Niger" },
   { code: "vi", name: "Vietnamese", native: "Tiếng Việt", dir: "ltr", status: "draft", sample: "Vietnam" },
 ];
+
+/** The draft languages a learner can open as lessons but not as the site
+ *  interface. The 15 interface dictionaries stay unchanged. */
+export const DRAFT_LESSON_LANGS: LangMeta[] = TEACHING_LANGS.filter(
+  (l) => !LANGS.some((x) => x.code === l.code),
+);
 
 export function isTeachingLang(code: string): boolean {
   return TEACHING_LANGS.some((l) => l.code === code);
 }
 
 export function langMeta(code: string): LangMeta {
-  return LANGS.find((l) => l.code === code) ?? LANGS[0];
+  return LANGS.find((l) => l.code === code)
+    ?? TEACHING_LANGS.find((l) => l.code === code)
+    ?? LANGS[0];
 }
 
 export function isRtl(code: string): boolean {

@@ -1197,7 +1197,7 @@ const dict: Dict = {
   "nav.help": "Help",
   "theme.toggle": "Toggle dark mode",
   "home.tagline": "Free learning that works without a signal.",
-  "home.sub": "Save one subject on Wi-Fi, then read lessons and answer questions on a low-cost phone. Work is marked on the device; free-lesson reading checkpoints stay on this device, and only an account can sync marked work.",
+  "home.sub": "Read free lessons on this phone. No account needed.",
   "home.worked": "The decision, for one recorded learner",
   "home.record": "The record it read",
   "home.decider": "the answer that decided it",

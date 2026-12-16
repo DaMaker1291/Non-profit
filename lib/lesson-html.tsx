@@ -28,7 +28,14 @@ import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { vietnameseTitleFor } from "@/lib/lessons/authored/vi";
-import { isGradable } from "@/lib/lesson-assessment";
+import { assessmentItemMarks, isGradable, orderedAssessmentItems } from "@/lib/lesson-assessment";
+import { assessmentIntro, assessmentResultTemplates, nextLessonLabel } from "@/lib/lesson-assessment-i18n";
+import { publicLessonPath } from "@/lib/public-lessons";
+import { PUBLIC_REVIEW_THRESHOLD } from "@/lib/public-progress";
+import { hasRecordedAudio, isAudioSubject } from "@/lib/lesson-audio-config";
+import { audioFramesFor, audioFigureFor } from "@/lib/lesson-audio-frames";
+import { planFor } from "@/lib/lesson-plans";
+import { audioPlayerLabels } from "@/lib/lesson-audio-labels";
 import type { AuthoredLesson } from "@/lib/lesson-contract";
 import type { StoryboardFrame } from "@/lib/lesson-storyboard";
 
@@ -161,17 +168,20 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     };
   }
 
-  const assessment = lesson.assessment.map((item, index) => {
+  const orderedAssessment = orderedAssessmentItems(lesson);
+  const assessment = orderedAssessment.map((item, index) => {
     let interaction: { kind: string; order: string[] } | undefined;
     if (item.gaps) interaction = { kind: "gaps", order: item.gaps.gaps.map((gap) => gap.id) };
     else if (item.matching) interaction = { kind: "matching", order: item.matching.left.map((left) => left.id) };
     else if (item.ordering) interaction = { kind: "ordering", order: item.ordering.items.map((entry) => entry.id) };
     else if (item.diagram) interaction = { kind: "diagram", order: item.diagram.labels.map((label) => label.id) };
+    const gradable = isGradable(item);
     return {
       id: item.id,
       step: index + 1,
       kind: item.kind,
-      gradable: isGradable(item),
+      gradable,
+      marks: gradable ? assessmentItemMarks(item) : 0,
       interaction,
       structured: item.structured ? item.structured.parts.map((part) => part.id) : undefined,
       code: item.kind === "code",
@@ -184,6 +194,42 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
         : undefined,
     };
   });
+  const markedItems = orderedAssessment.filter(isGradable);
+  const markedCount = markedItems.length;
+  const writtenCount = orderedAssessment.length - markedCount;
+  const totalMarks = markedItems.reduce((sum, item) => sum + assessmentItemMarks(item), 0);
+  const navigation = publicLessonPath(conceptId);
+  const nextHref = navigation?.next ? `/concepts/${navigation.next.id}` : null;
+  const nextTitle = navigation?.next?.title ?? "";
+  const passPercent = Math.round(PUBLIC_REVIEW_THRESHOLD * 100);
+  const resultTemplates = assessmentResultTemplates(language);
+  const assessmentSummary = {
+    intro: assessmentIntro(language, { marked: markedCount, written: writtenCount, anonymous: true, signedIn: false }),
+    marked: markedCount,
+    written: writtenCount,
+    totalMarks,
+    passPercent,
+    passTemplate: resultTemplates.pass,
+    failTemplate: resultTemplates.fail,
+    nextHref,
+    nextTitle,
+    nextLabel: nextLessonLabel(language),
+  };
+
+  const audioFigure = audioFigureFor(lesson, language === "en" ? planFor(conceptId)?.figure ?? null : null);
+  const audioFrames = isAudioSubject(lesson.subject) && hasRecordedAudio(language) && audioFigure
+    ? audioFramesFor(lesson, audioFigure, language)
+    : [];
+  const audioFrameData = audioFrames.map((frame) => ({
+    id: frame.id,
+    eyebrow: frame.eyebrow,
+    captionHtml: renderToStaticMarkup(<MathText text={frame.caption} />),
+    notationHtml: frame.notation ? renderToStaticMarkup(<MathText text={frame.notation} />) : "",
+    hasNotation: Boolean(frame.notation),
+    audio: frame.audio,
+    speech: frame.speech,
+  }));
+  const audioLabels = audioPlayerLabels(language);
 
   const headSpeech = [studio.frames[0]?.speech ?? "", studio.frames[studio.frames.length - 1]?.speech ?? ""]
     .join(" ")
@@ -240,6 +286,9 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     quickItems,
     attempts,
     assessment,
+    assessmentSummary,
+    audioFrames: audioFrameData,
+    audioLabels,
     chrome: chromeData,
   };
 }

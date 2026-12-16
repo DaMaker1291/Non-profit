@@ -4724,6 +4724,15 @@ h1 { overflow-wrap: break-word; }
    mounted (so a typed answer survives Back) and `hidden` keeps them out of the
    layout, the tab order and the accessibility tree. */
 .assessment-progress { margin: 12px 0 0; }
+.assessment-result {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 14px;
+  flex-wrap: wrap; margin: 12px 0 0; padding: 12px 14px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--surface-sunken);
+}
+.assessment-result.is-pass { border-color: #2f6b46; background: #eef6f0; }
+.assessment-result.is-fail { border-color: #8a5a24; background: #fdf6ec; }
+.assessment-result[hidden], .assessment-result [hidden] { display: none !important; }
+[hidden] { display: none !important; }
 .assessment-step-nav {
   display: flex; align-items: center; justify-content: space-between;
   gap: 12px; flex-wrap: wrap;
@@ -5543,6 +5552,12 @@ h1 { overflow-wrap: break-word; }
 .class-test-nav a {
   display: inline-flex; align-items: center; min-height: 44px; font-weight: 600;
 }
+.class-test-return {
+  margin: 10px 0 12px; padding: 10px 12px; border-radius: 8px;
+  border-inline-start: 4px solid var(--accent); background: var(--surface-sunken);
+}
+.class-test-return a { display: inline-flex; align-items: center; min-height: 44px; }
+.class-test-end a { display: inline-flex; align-items: center; min-height: 44px; }
 .class-test-sheet {
   margin-top: var(--s2); padding: var(--s4) var(--s4) var(--s3);
   border: 1px solid var(--line); border-radius: var(--radius-card);
@@ -5774,4 +5789,39 @@ h1 { overflow-wrap: break-word; }
   .class-test-email-line { margin: 0 0 6px; font-size: 10.5pt; }
   .class-test-email-body { font-size: 10.5pt; line-height: 1.45; white-space: pre-wrap; }
   .class-test-page a { color: #111 !important; text-decoration: none !important; }
+}
+
+/* ── Batch 55: phone touch targets and the floating access button ──────────
+   Measured on 320 px and 360 px: several standalone controls were 20–32 px
+   high, and the fixed ♿ button sat over lesson text and the footer sentence. */
+.skip-link { display: inline-flex; align-items: center; min-height: 44px; }
+.topbar-logo { align-items: center; min-height: 44px; }
+.theme-btn { width: 44px; min-width: 44px; height: 44px; }
+.speak-btn { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+.speak-btn.with-label { width: auto; min-height: 44px; }
+.eyebrow a { display: inline-flex; align-items: center; min-height: 44px; }
+.btn.ghost:disabled, .btn.ghost:disabled:hover {
+  background: var(--surface-sunken); color: var(--text-muted); border-color: var(--line);
+}
+.details-contents a, .lesson-contents a { display: inline-flex; align-items: center; min-height: 44px; }
+/* On every width with the phone/tablet bottom bar, /access is already in More.
+   Hiding the fixed button here stops it covering lesson text and the footer;
+   the footer gets its full width back too. */
+@media (max-width: 900px) {
+  .access-btn, .access-panel { display: none !important; }
+  .footer .container { padding-inline-end: 0; }
+  .lesson-list a, .class-test-end a { display: inline-flex; align-items: center; min-height: 44px; }
+  .topbar-logo { min-height: 44px; }
+}
+
+/* Every remaining small link on a phone is still a tap target: the lesson
+   foot links, the home setup and exam lines, the /concepts language links and
+   the /access offline link measured 16 px high. The inline-flex keeps the
+   text in its sentence and gives the thumb 44 px of height. */
+@media (max-width: 640px) {
+  main a[href]:not(.btn):not(.chip):not(.card):not(.skip-link) {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px;
+  }
+  .hero p.small a { min-width: 44px; justify-content: center; }
 }

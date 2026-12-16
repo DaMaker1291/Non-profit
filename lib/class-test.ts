@@ -184,6 +184,16 @@ export const CLASS_TEST_PDF = {
   pages: 5,
 } as const;
 
+/** Where a teacher sends marks when the pack came from the website rather than
+ *  an email from sb. The email works without any account; the public contact
+ *  page is an alternative for teachers who prefer it. */
+export const CLASS_TEST_RETURN = {
+  email: "storage.me29@gmail.com",
+  mailto: "mailto:storage.me29@gmail.com",
+  url: "https://github.com/DaMaker1291/Non-profit/issues/new",
+  label: "the OpenMind contact page",
+} as const;
+
 export const CLASS_TEST_STATUS = {
   /** The short line the catalogue and this page must carry. */
   readyLine: "The test is ready and not yet run anywhere.",
@@ -222,7 +232,7 @@ export const CLASS_TEST_TEACHER_SHEET = {
     },
     {
       title: "Send back the two sets of marks.",
-      body: "Mark each sheet out of 10 using the mark scheme. Send back the two sets of marks to sb by reply to the message that brought this pack. You can send two totals, or a list of scores per pupil if you prefer.",
+      body: "Mark each sheet out of 10 using the mark scheme. You can send two totals, or a list of scores per pupil if you prefer. If the pack came by email, reply to that message. If you downloaded it from the website, send the marks by email to storage.me29@gmail.com or through the OpenMind contact page: https://github.com/DaMaker1291/Non-profit/issues/new",
     },
   ],
   noNames:
@@ -237,11 +247,11 @@ export const CLASS_TEST_EMAIL = {
   body: [
     "Hello,",
     "",
-    "I am sb. I am building OpenMind, a free set of maths and science lessons for phones and computers.",
+    "I am sb. I am making OpenMind, a free set of maths and science lessons for phones and computers.",
     "",
     "Could one class help me with a short test? Pupils would answer the same 10 questions before and after the lessons. Each round takes about 20 minutes. The lessons are free, and no account is needed. You can choose the class and the time.",
     "",
-    "No names are needed. You can send two totals, or a list of scores if you prefer. You can say no, and that is fine.",
+    "No names are needed. You can send two totals, or a list of scores per pupil if you prefer. You can say no, and that is fine.",
     "",
     "If you can help, please reply and I will send the short pack.",
     "",

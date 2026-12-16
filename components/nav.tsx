@@ -143,8 +143,14 @@ export function Nav() {
   // the serving gate uses decides it, and an unfinished profile is a visitor
   // too: the learner's list assumes a course that is not there yet.
   const visitor = !state?.profile || !state.profile.onboardedAt || isGuestPracticeProfile(state.profile);
-  const items = visitor ? VISITOR_PRIMARY : primary;
-  const phoneItems = visitor ? VISITOR_PRIMARY.slice(0, 3) : phone;
+  // A guest who finished setup but has no course cannot open /learn: the route
+  // guard sends them back to /curriculum, which is the loop the playtest found.
+  // Send the Learn tab to the free lessons instead (the sidebar follows).
+  const needsCourse = !visitor && !isTeacher && !lifecycle.courseReady;
+  const withFreeLearn = <T extends { href: string }>(list: T[]): T[] =>
+    needsCourse ? list.map((i) => (i.href === "/learn" ? { ...i, href: "/concepts" } : i)) : list;
+  const items = visitor ? VISITOR_PRIMARY : withFreeLearn(primary);
+  const phoneItems = visitor ? VISITOR_PRIMARY.slice(0, 3) : withFreeLearn(phone);
   /** ONE DESTINATION, ONE ENTRY. A menu that repeats a row already visible above
    *  it makes the learner read the same label twice and — because React keys on
    *  the href — logged two errors per render once the visitor's Help was both a
@@ -231,7 +237,7 @@ export function Nav() {
                   : t("nav.setup")}
               </span>
             </Link>
-            <Link href="/learn" className="sidebar-subjects">
+            <Link href={needsCourse ? "/concepts" : "/learn"} className="sidebar-subjects">
               {(state?.profile.subjects ?? []).map((s: SubjectId) => t(SUBJECT_LABELS[s] ?? `subj.${s}`)).join(" · ")}
               {" →"}
             </Link>

@@ -39,6 +39,8 @@ export function AuthoredLessonReading({
   compact = false,
   only,
   language = "en",
+  nextHref,
+  nextTitle,
 }: {
   lesson: AuthoredLesson;
   /** Present when someone is signed in on this device. Without it an assessment
@@ -69,6 +71,9 @@ export function AuthoredLessonReading({
    *  count, and one tap opens it. The sections the learner must MEET in order
    *  (prior knowledge, the wrong moves, guided practice, the check) stay open. */
   compact?: boolean;
+  /** Shown with a passing marked-check result, when a next lesson exists. */
+  nextHref?: string;
+  nextTitle?: string;
   /** Render ONLY these section ids. The read is stepped (`components/lesson-steps`),
    *  so one step has to carry the prior-knowledge checks, another the picture
    *  blocks, another the wrong moves, another the check. With `only` set the
@@ -488,7 +493,7 @@ export function AuthoredLessonReading({
         {/* THE SERVER PRODUCES THE BROWSER'S VIEW. Passing the authored lesson
             itself put every deterministic key and model answer in the RSC
             payload, where a disclosure cannot hide it. */}
-        <AssessmentBlock lesson={clientAssessmentView(lesson)} learnerId={learnerId} anonymous={anonymous} language={language} />
+        <AssessmentBlock lesson={clientAssessmentView(lesson)} learnerId={learnerId} anonymous={anonymous} language={language} nextHref={nextHref} nextTitle={nextTitle} />
       </div>
       )}
 
