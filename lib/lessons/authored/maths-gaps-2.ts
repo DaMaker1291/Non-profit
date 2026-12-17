@@ -1045,7 +1045,7 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
         "x, y are sides (metres); P is perimeter (metres); A is area (square metres). The rule gives P = 2x + 2y = 20, so y = 10 − x and A = 10x − x²; squared means times itself.",
       notation: "P = 2x + 2y = 20 ⇒ y = 10 − x; A = x(10 − x) = 10x − x²",
       caption:
-        "Differentiating gives 10 − 2x, so x = 5 and y = 5. The maximum area is 25 square units, and a square attains it here. That shape is the best one for any fixed length of wall.",
+        "Differentiating gives 10 − 2x, so x = 5 and y = 5. The maximum area is 25 square units, and a square attains it here. That shape is the best one for any fixed perimeter.",
     },
   ],
   workedExamples: [

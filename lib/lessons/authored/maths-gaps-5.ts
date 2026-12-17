@@ -429,7 +429,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       heading: "North is the reference line",
       paragraphs: [
         "A bearing tells you which way to face. It is an angle, counted clockwise, starting at north. Draw a short line pointing up and call it north. Zero sits on that line. Turn to the right and the numbers grow. East is 090°, south is 180°, and west is 270°. The flat edge of the paper never matters. Only the north line is the starting point. A whole turn reaches 360°, which points north again.",
-        "Bearings are written with three digits, so they always look the same. The angle 45° becomes 045°. The angle 5° becomes 005°. This habit stops a reader confusing a bearing with a slope. It also marks the value as a bearing at a glance. Keep the answer between 000° and 360°. A full turn counts as 000°, not 360°. Any larger number has gone round the full circle. Some questions give a turn anticlockwise. To convert it, subtract that angle from 360°. A bearing of that size is still read clockwise from north.",
+        "Bearings are written with three digits, so they always look the same. The angle 45° becomes 045°. The angle 5° becomes 005°. This habit stops a reader confusing a bearing with a slope. It also marks the value as a bearing at a glance. Keep the answer from 000° up to but not including 360°. A full turn counts as 000°, not 360°. Any larger number has gone round the full circle. Some questions give a turn anticlockwise. To convert it, subtract that angle from 360°. A bearing of that size is still read clockwise from north.",
       ],
     },
     {
@@ -442,7 +442,7 @@ export const MATHS_BEARINGS = defineGapLesson({
     {
       heading: "Bearings turn into triangle problems",
       paragraphs: [
-        "Two routes leaving one point form the arms of an angle. Subtract the smaller bearing from the larger one. That difference is the angle inside the triangle. It is the included angle between the two sides. Now pick the right rule. If you know two sides and the angle between them, use the cosine rule. If you know a matching side and angle pair, the sine rule fits. The bearings help you build the triangle. Work through the triangle to find lengths or missing angles. Label each side with its length before you calculate. Keep the units in the final answer. The cosine rule assumes a flat triangle with straight sides. It also assumes the two side lengths stay constant along the legs.",
+        "Two routes leaving one point form the arms of an angle. Subtract the smaller bearing from the larger one. If the difference is more than 180°, subtract it from 360°. That result is the angle inside the triangle. It is the included angle between the two sides. Now pick the right rule. If you know two sides and the angle between them, use the cosine rule. If you know a matching side and angle pair, the sine rule fits. The bearings help you build the triangle. Work through the triangle to find lengths or missing angles. Label each side with its length before you calculate. Keep the units in the final answer. The cosine rule assumes a flat triangle with straight sides. It also assumes the two side lengths stay constant along the legs.",
         "An angle found by a rule is not yet a heading. Turn it back into a bearing and think about direction. The same sized angle could point towards many headings. A sketch shows which side of north your answer lies on. Draw north, then the direction, then mark the angle. Write the answer with three digits, just as the question expects. If a total passes 360°, subtract 360° to bring it back. For example, an angle of 40° east of north is 040°. An angle of 40° west of north is 320°. The sketch and the number should tell one story. A quick drawing catches an answer that points the wrong way.",
       ],
     },
@@ -452,7 +452,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "θ is the forward bearing in degrees, measured clockwise from north. The rule says the reverse bearing is θ + 180°, and if the answer passes 360° you subtract 360° to stay between 000° and 360°.",
+        "θ is the forward bearing in degrees, measured clockwise from north. The rule says the reverse bearing is θ + 180°, and if the answer passes 360° you subtract 360° to stay from 000° up to but not including 360°.",
       notation: "reverse bearing = θ + 180° (mod 360°)",
       caption:
         "For 060° the back bearing is 240°. For 310°, add 180° to get 490°. Then subtract 360° to get 130°.",
@@ -461,10 +461,10 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "r2",
       kind: "maths.graph",
       body:
-        "Both bearings are measured clockwise from the same north line. The diagram shows the angle between the two routes is the difference 110° − 30° = 80°, which is the angle inside the triangle.",
+        "Both bearings start from the same north line, so the diagram shows the angle inside the triangle is 110° − 30° = 80°; if the difference is more than 180°, subtract it from 360°.",
       notation: "bearing 030° and bearing 110° ⇒ included angle = 80°",
       caption:
-        "Both bearings start at the same north line. Subtract the smaller from the larger. The triangle uses that angle, not the bearings.",
+        "Both bearings start at the same north line. Subtract the smaller from the larger; if the difference is more than 180°, subtract it from 360°. The triangle uses that angle, not the bearings.",
     },
     {
       id: "r3",
@@ -479,9 +479,9 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "r4",
       kind: "maths.expression",
       body:
-        "The steps show a physical method: draw a vertical north line through the point, put the protractor centre on the point with 0° on north, and read clockwise from north. Write the angle with three digits between 000° and 360°.",
+        "The steps show a physical method: draw a vertical north line through the point, put the protractor centre on the point with 0° on north, and read clockwise from north. Write the angle with three digits from 000° up to but not including 360°.",
       notation:
-        "1. Draw a vertical north line through the point.\n2. Place the protractor centre on the point, with 0° on the north line.\n3. Read clockwise from north.\n4. Write the angle with three digits, between 000° and 360°.",
+        "1. Draw a vertical north line through the point.\n2. Place the protractor centre on the point, with 0° on the north line.\n3. Read clockwise from north.\n4. Write the angle with three digits, from 000° up to but not including 360°.",
       caption:
         "A measured 45° is written 045°. A protractor read anticlockwise gives the wrong direction. The number can still look sensible.",
       // THE DRAWING OF A BEARING IS A RAY FROM NORTH. It used to be a scatter
@@ -509,7 +509,7 @@ export const MATHS_BEARINGS = defineGapLesson({
         {
           move: "Add 180° to 060° to get 240°.",
           why:
-            "The answer is between 000° and 360°. So no adjustment is needed.",
+            "The answer is in the range 000° up to but not including 360°. So no adjustment is needed.",
         },
         {
           move: "Write the answer with three digits: 240°.",
@@ -550,7 +550,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       whyItFails:
         "Doubling a bearing does not reverse it. The opposite direction is a half turn, 180°. So 060° goes to 240°. Adding 60° turns 60° further round. It does not face the way back.",
       correction:
-        "Add or subtract 180°. Keep the answer between 000° and 360°. Draw both north lines to see the two directions.",
+        "Add or subtract 180°. Keep the answer from 000° up to but not including 360°. Draw both north lines to see the two directions.",
       contrast: {
         wrong: "060° back is 120°",
         right: "060° back is 240°",
@@ -589,14 +589,14 @@ export const MATHS_BEARINGS = defineGapLesson({
       feedback: {
         correct: "You added a half turn to get the opposite direction.",
         incorrect:
-          "135° + 180° = 315°, which is already between 000° and 360°. The reverse bearing is 315°.",
+          "135° + 180° = 315°, which is already in the range 000° up to but not including 360°. The reverse bearing is 315°.",
       },
     },
     {
       id: "p3",
       prompt:
         "Two bearings from the same point are 040° and 120°. What is the angle between the routes?",
-      hint: "Subtract the smaller bearing from the larger.",
+      hint: "Subtract the smaller bearing from the larger; if the difference is more than 180°, subtract it from 360°.",
       answer: "80°.",
       feedback: {
         correct: "You used the difference of the bearings as the included angle.",
@@ -638,7 +638,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       modelAnswer: "310°",
       marking: [
         "Adds 180° for the reverse direction.",
-        "Keeps the result in the range 000° to 360°.",
+        "Keeps the result from 000° up to but not including 360°.",
       ],
       check: { accepted: ["310", "310°"] },
     },
@@ -648,9 +648,9 @@ export const MATHS_BEARINGS = defineGapLesson({
       prompt:
         "Explain how to find the angle between two routes from their bearings. Explain why that angle is not yet a bearing.",
       modelAnswer:
-        "Both bearings start at the same north line. The angle between the routes is the difference between them. That difference is an angle inside the triangle. It is not a direction from north. After the sine or cosine rule, convert the angle back. Sketch the north line. Write the clockwise angle with three digits.",
+        "Both bearings start at the same north line. The angle between the routes is the difference between them; if that difference is more than 180°, subtract it from 360°. That result is an angle inside the triangle. It is not a direction from north. After the sine or cosine rule, convert the angle back. Sketch the north line. Write the clockwise angle with three digits.",
       marking: [
-        "Uses the difference of the bearings as the included angle.",
+        "Uses the difference of the bearings as the included angle, adjusting by 360° when the difference exceeds 180°.",
         "Distinguishes an interior triangle angle from a bearing.",
         "Converts the result back using the north line and clockwise direction.",
       ],
@@ -663,7 +663,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       modelAnswer:
         "The angle between them is 100° − 40° = 60°. c² = 10² + 7² − 2(10)(7) cos 60°. That gives 100 + 49 − 70 = 79. So c = √79 ≈ 8.89 km.",
       marking: [
-        "Uses the difference of the bearings as the included angle.",
+        "Uses the difference of the bearings as the included angle, adjusting by 360° when the difference exceeds 180°.",
         "Applies the cosine rule with sides 10 and 7 and angle 60°.",
         "Gives the positive square root, about 8.89 km.",
       ],
@@ -679,7 +679,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       answer:
         "The included angle is 110° − 50° = 60°. The distance squared is 12² + 9² − 2 × 12 × 9 × cos 60° = 144 + 81 − 108 = 117, so the distance is √117 ≈ 10.8 km. To find the bearing from the first boat to the second, use the sine rule for the angle at the first boat: sin θ / 9 = sin 60° / 10.8, so θ ≈ 46°. The first boat's direction back to the harbour is the reverse of 110°, which is 290°. The second boat lies 46° clockwise from that return direction, so the bearing is 290° + 46° = 336°, not 110° − 46°. A sketch with north lines at both boats confirms that the second boat is west of north from the first.",
       marking: [
-        "Uses the difference of bearings as the included angle.",
+        "Uses the difference of bearings as the included angle, adjusting by 360° when the difference exceeds 180°.",
         "Applies the cosine rule and gets about 10.8 km.",
         "Uses the sine rule, then adds the angle to the reverse bearing 290° to get about 336°.",
       ],
@@ -701,14 +701,14 @@ export const MATHS_BEARINGS = defineGapLesson({
     {
       id: "x3",
       prompt: "How do you find the angle between two routes from the same point?",
-      answer: "Subtract the smaller bearing from the larger.",
+      answer: "Subtract the smaller bearing from the larger; if the difference is more than 180°, subtract it from 360°.",
       when: "month-later",
     },
   ],
   summary: [
     "A bearing is measured clockwise from north and written with three digits.",
-    "The back bearing differs by 180°. Adjust it into 000° to 360°.",
-    "The angle between two routes from one point is the difference of their bearings.",
+    "The back bearing differs by 180°. Adjust it into the range 000° up to but not including 360°.",
+    "The angle between two routes from one point is the difference of their bearings, adjusted by 360° if the difference exceeds 180°.",
     "After the triangle, convert the angle back to a bearing. Use a north-line sketch.",
   ],
 });

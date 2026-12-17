@@ -5,10 +5,10 @@ Date: 17 December 2026
 ## Summary
 
 - Total authored lessons: **136**
-- Rewritten as a question-first taught path: **119** (18 Physics, 16 Chemistry, 16 Biology, 18 Computing, 51 Maths)
-- Still using the tell-only pattern: **17** (Maths only)
+- Rewritten as a question-first taught path: **136** (18 Physics, 16 Chemistry, 16 Biology, 18 Computing, 68 Maths)
+- Still using the tell-only pattern: **0**
 
-The 119 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 17 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
+All 136 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The English taught path is complete.
 
 ## Physics lessons rewritten (18)
 
@@ -98,7 +98,7 @@ The 119 taught lessons now open each idea with a question or prediction, then gi
 | 17 | Data analysis & statistics | `statistics-data` | 3 |
 | 18 | How the web works | `web-stack` | 3 |
 
-## Maths lessons rewritten (51)
+## Maths lessons rewritten (68)
 
 | # | Lesson | Concept id | Sections |
 |---:|---|---|---:|
@@ -153,38 +153,37 @@ The 119 taught lessons now open each idea with a question or prediction, then gi
 | 49 | Word problems & modelling | `mixture-problems` | 3 |
 | 50 | Exponential growth & decay | `growth-decay` | 3 |
 | 51 | Logarithms | `logs` | 3 |
+| 52 | Differentiation | `calculus-diff` | 3 |
+| 53 | Integration | `calculus-int` | 3 |
+| 54 | Kinematics | `kinematics` | 3 |
+| 55 | Proof & reasoning | `proof` | 3 |
+| 56 | Matrices | `matrices-intro` | 3 |
+| 57 | Sets & Venn diagrams | `sets-venn` | 3 |
+| 58 | Financial mathematics | `financial-maths` | 3 |
+| 59 | Error bounds & limits of accuracy | `bounds` | 3 |
+| 60 | Loci & constructions | `loci-constructions` | 3 |
+| 61 | Bearings & navigation | `bearings` | 3 |
+| 62 | Proportional graphs | `proportional-graphs` | 3 |
+| 63 | Quadratic graphs | `quadratic-graphs` | 3 |
+| 64 | Algebraic fractions | `algebraic-fractions` | 3 |
+| 65 | Numerical iteration | `iteration` | 3 |
+| 66 | Advanced circle geometry | `circle-geometry-adv` | 5 |
+| 67 | Number bases & binary | `number-bases` | 3 |
+| 68 | Logic & truth tables | `logic-maths` | 3 |
 
-## Remaining lessons still tell-only (17)
+## Remaining lessons still tell-only (0)
 
 | Subject | Lessons | Still tell-only |
 |---|---:|---:|
-| Maths | 68 | 17 |
+| Maths | 68 | 0 |
+| Physics | 18 | 0 |
 | Chemistry | 16 | 0 |
 | Biology | 16 | 0 |
 | Computing | 18 | 0 |
 
-### Maths (17)
-
-- Differentiation — `calculus-diff`
-- Integration — `calculus-int`
-- Kinematics — `kinematics`
-- Proof & reasoning — `proof`
-- Matrices — `matrices-intro`
-- Sets & Venn diagrams — `sets-venn`
-- Financial mathematics — `financial-maths`
-- Error bounds & limits of accuracy — `bounds`
-- Loci & constructions — `loci-constructions`
-- Bearings & navigation — `bearings`
-- Proportional graphs — `proportional-graphs`
-- Quadratic graphs — `quadratic-graphs`
-- Algebraic fractions — `algebraic-fractions`
-- Numerical iteration — `iteration`
-- Advanced circle geometry — `circle-geometry-adv`
-- Number bases & binary — `number-bases`
-- Logic & truth tables — `logic-maths`
+No authored English lesson still uses the tell-only pattern.
 
 ## What is not claimed
 
-- The 17 remaining Maths lessons are not fixed. They still use the tell-only pattern.
 - This audit counts the authored lesson data. It is not a visual review of every page.
 - Translated versions of the taught lessons keep their existing translation status; the taught path is authored in English.

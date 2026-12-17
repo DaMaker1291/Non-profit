@@ -66,7 +66,7 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
     {
       heading: "A tangent and a secant from the same point",
       paragraphs: [
-        "A tangent from P touches the circle at one point, T. A secant from P cuts the circle at A and B, with A nearer P. Then PT² = PA × PB. Here PA is the outside part and PB is the whole secant. The square appears because the tangent counts twice in the similarity. The product uses the whole secant, not only the piece outside the circle. The outside part is 4 cm and the whole secant is 9 cm. The product is 36. The tangent is 6 cm, because 6 × 6 = 36. Using 4 × 5 would take only the inner chord. That gives 20, and the square root is not a whole number.",
+        "A tangent from P touches the circle at one point, T. A secant from P cuts the circle at A and B, with A nearer P. Then PT² = PA × PB. Here PA is the outside part and PB is the whole secant. The square appears because the tangent counts twice in the similarity. The product uses the whole secant, not only the piece outside the circle. The outside part is 4 cm and the whole secant is 9 cm. The product is 36. The tangent is 6 cm, because 6 × 6 = 36. Using 4 × 5 would multiply the outside part by the inner chord only. That gives 20, and the square root is not a whole number.",
       ],
     },
     {

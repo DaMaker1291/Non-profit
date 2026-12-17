@@ -736,7 +736,7 @@ export const MATHS_PROOF = defineGapLesson({
         "n is a whole number, with no unit. The forms show an odd number as 2n + 1, an even number as 2n, and consecutive numbers as n and n + 1.",
       notation: "odd: 2n + 1; even: 2n; consecutive: n and n + 1",
       caption:
-        "Adding two odd numbers gives (2n + 1) + (2n + 1) = 4n + 2 = 2(2n + 1). The bracket is a whole number, so the sum is even; one line covers every pair.",
+        "Adding two odd numbers gives (2m + 1) + (2n + 1) = 2m + 2n + 2 = 2(m + n + 1). The bracket is a whole number, so the sum is even; one line covers every pair.",
     },
     {
       id: "r2",
@@ -1022,7 +1022,7 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
       heading: "Matrix multiplication composes transformations",
       paragraphs: [
         "A matrix is a rectangular array of numbers. Its order tells you how many rows and columns it has. The numbers inside are called elements. A 2×3 matrix has two rows and three columns. Multiplying matrices needs the columns of one to match the rows of the other. A 2×3 times a 3×2 gives a 2×2 answer. Write that order first, because it rules out impossible products. The transpose swaps rows and columns, which reverses its order. Addition and subtraction work entry by entry, but only for matrices of the same order.",
-        "Each entry of the product comes from one row and one column. Multiply matching entries and add the results. Take the left matrix with rows (2, 1) and (0, 3). The right matrix has columns (1, 2) and (4, 0). The product has rows (6, 4) and (12, 0). Check one entry: 2 × 1 + 1 × 4 = 6. Reversing the order of those two matrices gives rows (2, 7) and (8, 4) instead. So the product changes when the order changes. Matrix multiplication is associative, though; the brackets in a product can be moved. The identity matrix has 1s along the main diagonal and 0s elsewhere. Multiplying by it leaves any matrix unchanged. This rule assumes the inner dimensions match.",
+        "Each entry of the product comes from one row and one column. Multiply matching entries and add the results. Take the left matrix with rows (2, 1) and (0, 3). The right matrix has rows (1, 4) and (2, 0). The product has rows (4, 8) and (6, 0). Check one entry: 2 × 1 + 1 × 2 = 4. Reversing the order of those two matrices gives rows (2, 13) and (4, 2) instead. So the product changes when the order changes. Matrix multiplication is associative, though; the brackets in a product can be moved. The identity matrix has 1s along the main diagonal and 0s elsewhere. Multiplying by it leaves any matrix unchanged. This rule assumes the inner dimensions match.",
       ],
     },
     {

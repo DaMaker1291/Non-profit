@@ -78728,7 +78728,7 @@
     "concepts": [
       "proof"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -79246,7 +79246,7 @@
     "concepts": [
       "proof"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -79502,7 +79502,7 @@
     "concepts": [
       "proof"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -79630,7 +79630,7 @@
     "concepts": [
       "proof"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,

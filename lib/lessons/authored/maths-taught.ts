@@ -6754,4 +6754,1759 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
       "Can you solve aˣ = b by taking logs and use the change-of-base formula?",
     ],
   },
+
+  "calculus-diff": {
+    hook:
+      "A ball's height is h = 20t − 5t². At what time does it stop rising? The height changes at every instant, so a single gradient for the whole curve cannot answer that. What tool gives the gradient at one point?",
+    why:
+      "The derivative is often taught as a rule for bringing down a power. The idea behind the rule is a limit: the gradient of a curve at a point is the gradient of the tangent there. This lesson links the rule to that geometry, then uses stationary points and optimisation.",
+    sections: [
+      {
+        heading: "The derivative is the gradient at a point",
+        paragraphs: [
+          "A straight line keeps one gradient along its whole length. A curve changes slope, so its gradient belongs to a chosen point. Imagine two points on the curve and the chord between them. Slide one point toward the other, and the chord settles toward the tangent. The gradient of that tangent is the derivative, the rate of change at that exact instant.",
+          "The power rule comes from that same limiting idea. For f(x) = xⁿ, compare f(x + h) with f(x). Expanding (x + h)ⁿ gives xⁿ plus n xⁿ⁻¹ h and smaller terms. Subtract xⁿ and divide by h; every remaining term still carries a factor h. Let h shrink to zero and only n xⁿ⁻¹ survives. For n = 2 the quotient is 2x + h, which tends to 2x.",
+          "Two more rules finish polynomials. A constant has zero gradient, because its graph is flat. A constant multiplier stays in front of the derivative. Together they let you differentiate term by term: y = 4x³ − 7x + 2 becomes dy/dx = 12x² − 7.",
+        ],
+        keyTerms: ["derivative", "tangent", "power rule", "gradient"],
+        question: "What is the gradient of y = x² at x = 3?",
+        choices: [
+          c("6", true, "The derivative of x² is 2x, so at x = 3 the gradient is 2 × 3 = 6."),
+          c("3", false, "This uses x itself. The gradient of x² is 2x, so at x = 3 it is 6."),
+          c("9", false, "This is the value of y = x² at x = 3, not the gradient there."),
+          c("2", false, "This is the coefficient in 2x. At x = 3 the gradient is 2 × 3 = 6."),
+        ],
+        why: "The derivative of x² is 2x, so at x = 3 the gradient is 6.",
+        rule: "The derivative is the gradient of the tangent at a point; for xⁿ it is n xⁿ⁻¹, and a constant differentiates to zero.",
+        formula: {
+          notation: "d/dx (axⁿ) = an xⁿ⁻¹\nd/dx (constant) = 0\ny = 4x³ − 7x + 2 ⇒ dy/dx = 12x² − 7\nat x = 2: 12(4) − 7 = 41",
+          meaning: "Multiply by the power, then lower the power by one. A constant term disappears because it does not change the gradient.",
+          example: "For y = 3x² − 4x + 1, dy/dx = 6x − 4. At x = 2 the gradient is 6(2) − 4 = 8, so the curve rises there.",
+        },
+        quickGo: q("Differentiate y = 5x³ − 2x.", [
+          c("15x² − 2", true, "Differentiate 5x³ to 15x² and −2x to −2, giving 15x² − 2."),
+          c("15x²", false, "This differentiates 5x³ correctly but drops the −2 from the −2x term."),
+          c("5x² − 2", false, "This lowers the power but forgets to multiply by the old power 3."),
+          c("15x³ − 2", false, "This multiplies by 3 but does not lower the power of x by one."),
+        ]),
+      },
+      {
+        heading: "Stationary points are where the gradient is zero",
+        paragraphs: [
+          "At a maximum or minimum the tangent runs flat, so the derivative equals zero there. Solve dy/dx = 0 to find the x values of stationary points, then put each x back into the original equation to get y. A flat spot is not always a turn: a point of inflection is stationary too, yet the curve continues in the same direction. A zero gradient alone therefore settles nothing.",
+          "The second derivative describes how the gradient itself changes. Differentiate once more to find it. If the second derivative is positive, the gradient is growing and the curve bends upward, so the point is a minimum. If it is negative, the gradient is shrinking and the curve bends downward, so the point is a maximum. When it is zero the test gives no answer, so check the sign of dy/dx just either side.",
+          "Work it on y = 3x² − 12x + 5. The derivative is 6x − 12, which is zero at x = 2, and the y value there is −7. The second derivative is 6, which is positive, so (2, −7) is a minimum.",
+        ],
+        keyTerms: ["stationary point", "second derivative", "minimum", "maximum", "point of inflection"],
+        question: "For y = x² − 6x + 1, where is the stationary point?",
+        choices: [
+          c("x = 3", true, "dy/dx = 2x − 6, which is zero at x = 3."),
+          c("x = 6", false, "This uses the constant 6 without halving it. 2x − 6 = 0 gives x = 3."),
+          c("x = −3", false, "The sign is wrong: 2x − 6 = 0 gives x = 3, not −3."),
+          c("x = 0", false, "At x = 0 the gradient is −6, not zero. Solve 2x − 6 = 0 for x = 3."),
+        ],
+        why: "dy/dx = 2x − 6, which is zero at x = 3.",
+        rule: "A stationary point has zero gradient; classify it with the second derivative or a sign change.",
+        formula: {
+          notation: "y = 3x² − 12x + 5\ndy/dx = 6x − 12 = 0 ⇒ x = 2\ny = 3(4) − 24 + 5 = −7\nd²y/dx² = 6 > 0 ⇒ minimum at (2, −7)",
+          meaning: "Set the first derivative to zero for the x value, use the original equation for y, then read the sign of the second derivative.",
+          example: "For y = x³ at x = 0, dy/dx = 3x² = 0 and d²y/dx² = 6x = 0. The gradient is positive on both sides, so (0, 0) is a point of inflection, not a turn.",
+        },
+        quickGo: q("For y = x² + 4x + 1, what is the y value at the stationary point?", [
+          c("−3", true, "The stationary point is at x = −2, so y = 4 − 8 + 1 = −3."),
+          c("−1", false, "This has an arithmetic slip: 4 − 8 + 1 = −3, not −1."),
+          c("1", false, "This uses x = 0, giving y = 1. The stationary point is at x = −2, giving −3."),
+          c("3", false, "This has the wrong sign. At x = −2, y = 4 − 8 + 1 = −3."),
+        ]),
+      },
+      {
+        heading: "Optimisation turns a constraint into one variable",
+        paragraphs: [
+          "An optimisation problem asks for a largest or smallest value. A constraint ties two variables together, so use it to rewrite the target in one variable. For a rectangle with perimeter 20, the sides are x and 10 − x. The area is A = x(10 − x) = 10x − x². Differentiate to get 10 − 2x, set it to zero and x = 5. The second derivative is negative, so the area is a maximum there.",
+          "The allowed domain belongs in every answer. A side length must be positive, so x lies between 0 and 10. A stationary point outside that range means nothing here. The two ends of the range are candidates as well, so compare them with the stationary value before you conclude. Differentiation finds turning points; it does not tell you whether a boundary wins.",
+        ],
+        keyTerms: ["optimisation", "constraint", "domain", "stationary value"],
+        question: "A rectangle has perimeter 16 cm. If one side is x, what is the other side?",
+        choices: [
+          c("8 − x", true, "The perimeter gives 2x + 2y = 16, so x + y = 8 and y = 8 − x."),
+          c("16 − x", false, "This forgets to halve the perimeter. 2x + 2y = 16 gives x + y = 8."),
+          c("8 + x", false, "The sides must add to 8, so the other side is 8 − x, not 8 + x."),
+          c("4 − x", false, "This divides 16 by 4 instead of 2. The other side is 8 − x."),
+        ],
+        why: "The perimeter gives 2x + 2y = 16, so x + y = 8 and y = 8 − x.",
+        rule: "Use the constraint to write the target in one variable, differentiate, and check the stationary point against the valid domain and the ends.",
+        formula: {
+          notation: "P = 2x + 2y = 20 ⇒ y = 10 − x\nA = x(10 − x) = 10x − x²\ndA/dx = 10 − 2x = 0 ⇒ x = 5\nd²A/dx² = −2 < 0 ⇒ maximum\nA = 5 × 5 = 25 cm²",
+          meaning: "The constraint removes one variable. Setting the derivative to zero finds the turning point, and the negative second derivative confirms a maximum.",
+          example: "A rectangle has perimeter 24 cm, so y = 12 − x and A = 12x − x². Then dA/dx = 12 − 2x = 0 gives x = 6 and y = 6, with area 36 cm².",
+        },
+        quickGo: q("A rectangle has perimeter 12 cm. What is its maximum area?", [
+          c("9 cm²", true, "The sides are x and 6 − x, so A = 6x − x² and dA/dx = 6 − 2x = 0 gives x = 3; area = 9 cm²."),
+          c("12 cm²", false, "This confuses perimeter with area. The maximum is the square 3 cm by 3 cm, giving 9 cm²."),
+          c("6 cm²", false, "This uses a 3 cm by 2 cm rectangle, which has perimeter 10 cm, not 12 cm."),
+          c("36 cm²", false, "This is the maximum area for perimeter 24, not 12. For perimeter 12 the maximum is 9 cm²."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain the derivative as the gradient of the tangent at a point and use the power rule?",
+      "Can you differentiate a polynomial term by term, including constants and constant multipliers?",
+      "Can you find a stationary point and classify it with the second derivative or a sign change?",
+      "Can you use a constraint to optimise a quantity and check the answer against the valid domain?",
+    ],
+  },
+
+  "calculus-int": {
+    hook:
+      "A speedometer shows how fast a car goes at each moment. How can you work out the distance travelled from that speed alone? Adding up many thin strips of speed times time gives the distance, and integration is the rule for that sum.",
+    why:
+      "Integration is often taught as a rule: add one to the power, then divide. The rule works, but it hides the meaning. The meaning is accumulation: multiply a rate by a tiny interval and add the amounts. The constant of integration appears because many functions share one derivative.",
+    sections: [
+      {
+        heading: "Integration reverses the power rule",
+        paragraphs: [
+          "Differentiation reduces the power of x by one and multiplies by the old power. Integration runs that process backwards: raise the power by one, then divide by the new power. So the integral of xⁿ is xⁿ⁺¹ over n + 1, as long as n is not −1. Check it by differentiating the answer: you get the original expression back. A constant factor stays outside the integral, and a sum is dealt with one term at a time.",
+          "The answer is called an antiderivative, or an indefinite integral. Look at 6x²: raising the power gives x³, and dividing by 3 gives x³ over 3 times 6, which is 2x³. Differentiate 2x³ to get 6x². The reverse is not unique: x², x² + 3 and x² − 100 all differentiate to 2x. A constant disappears under differentiation, so its value cannot be recovered. The indefinite integral therefore carries + C, which marks a whole family of curves that are vertical shifts of one another.",
+        ],
+        keyTerms: ["integration", "antiderivative", "indefinite integral", "constant factor"],
+        question: "What is the derivative of x³?",
+        choices: [
+          c("3x²", true, "The power rule multiplies by 3 and lowers the power by one, giving 3x²."),
+          c("x²", false, "This lowers the power but forgets to multiply by the old power 3."),
+          c("3x³", false, "This multiplies by 3 but does not lower the power of x by one."),
+          c("x³/3", false, "This integrates x² instead of differentiating x³."),
+        ],
+        why: "The power rule multiplies by 3 and lowers the power by one, giving 3x².",
+        rule: "Integration reverses differentiation: raise the power by one, divide by the new power, and add C for an indefinite integral.",
+        formula: {
+          notation: "∫ xⁿ dx = xⁿ⁺¹/(n + 1) + C, for n ≠ −1\n∫ 6x² dx = 2x³ + C\ncheck: d/dx (2x³) = 6x²\n∫ (3x² + 2x) dx = x³ + x² + C",
+          meaning: "Raise the power, divide by the new power, and add the constant C. Differentiating the result checks the answer.",
+          example: "∫ 4x³ dx = x⁴ + C, because the derivative of x⁴ is 4x³. A constant factor such as 4 stays in front of the integral.",
+        },
+        quickGo: q("Find ∫ 10x⁴ dx.", [
+          c("2x⁵ + C", true, "Raise the power to 5 and divide by 5: 10x⁵/5 = 2x⁵, then add C."),
+          c("10x⁵ + C", false, "This raises the power but forgets to divide by the new power 5."),
+          c("40x³ + C", false, "This differentiates instead of integrating, multiplying by 4 and lowering the power."),
+          c("2x⁴ + C", false, "This divides by 5 but does not raise the power from 4 to 5."),
+        ]),
+      },
+      {
+        heading: "A definite integral is a difference of boundary values",
+        paragraphs: [
+          "To evaluate a definite integral, find any antiderivative F, work out F at the upper limit and F at the lower limit, then subtract the second from the first. The notation with a and b at the ends is an instruction to subtract, not a multiplication. The result is a number, not a function. Multiply the units of the integrand by the units of x to get the units of the answer: velocity in metres per second over seconds gives metres.",
+          "Try the integral of 2x from 1 to 3. An antiderivative is x². At x = 3 that is 9, and at x = 1 it is 1, so the difference is 8. Try x² from 0 to 2: its antiderivative is x³ over 3. At 2 that is 8/3, about 2.667, and at 0 it is 0, so the integral is about 2.667.",
+          "The fundamental theorem explains why area and antiderivatives agree. Let A(x) be the accumulated area from a to x. Increase x by a tiny amount h; that adds a thin strip of height about f(x) and width h, so A changes by roughly f(x) times h. Divide by h and let h shrink to zero: the gradient of A becomes f(x). The accumulation function is therefore an antiderivative of the height, and the area from a to b is F(b) − F(a).",
+        ],
+        keyTerms: ["definite integral", "upper limit", "lower limit", "fundamental theorem"],
+        question: "What is the antiderivative of 2x?",
+        choices: [
+          c("x² + C", true, "Raise the power to 2 and divide by 2: 2x²/2 = x², then add C."),
+          c("2 + C", false, "This differentiates 2x to 2 instead of integrating it."),
+          c("x²/2 + C", false, "This divides by 2 twice. 2x²/2 simplifies to x², not x²/2."),
+          c("2x² + C", false, "This raises the power but forgets to divide by the new power 2."),
+        ],
+        why: "Raise the power to 2 and divide by 2: 2x²/2 = x², then add C.",
+        rule: "A definite integral is F(b) − F(a): evaluate an antiderivative at both limits and subtract.",
+        formula: {
+          notation: "∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) − F(a)\n∫₁³ 2x dx = [x²]₁³ = 9 − 1 = 8\n∫₀² x² dx = [x³/3]₀² = 8/3 − 0 = 8/3\n∫₁³ 3x² dx = [x³]₁³ = 27 − 1 = 26",
+          meaning: "Find any antiderivative, substitute the upper limit and the lower limit, and subtract. The constant C cancels, so a definite integral is a single number.",
+          example: "For velocity v = 3t² metres per second, displacement from t = 0 to t = 4 is ∫₀⁴ 3t² dt = [t³]₀⁴ = 64 − 0 = 64 metres.",
+        },
+        quickGo: q("Evaluate ∫₀² 4x³ dx.", [
+          c("16", true, "∫ 4x³ dx = x⁴, so [x⁴]₀² = 16 − 0 = 16."),
+          c("8", false, "This halves 16. The antiderivative is x⁴, and 2⁴ = 16."),
+          c("32", false, "This multiplies 16 by 2. The antiderivative is x⁴, so the value is 16."),
+          c("64", false, "This uses 4 × 2⁴ = 64 and forgets to divide by the new power 4."),
+        ]),
+      },
+      {
+        heading: "Signed area and context need interpretation",
+        paragraphs: [
+          "A definite integral counts area below the x-axis as negative. That habit suits displacement, because moving back cancels moving forward, but it does not equal total distance travelled. For distance, split the interval where the curve crosses the axis, integrate each piece, then make every piece positive and add them. Take the integral of 2x from −2 to 2: by symmetry the two signed areas cancel and the result is 0. The total area is not 0; it is 4 plus 4, which is 8.",
+          "In modelling, the constant and the limits answer different questions. An initial condition selects one curve from the family: if a tank holds 500 litres at time zero, substituting that pair fixes C. A definite integral instead answers a question about one stretch of time, so adding + C to a definite answer shows the roles are mixed up.",
+          "The trapezium rule offers a numerical check when the function is awkward. It slices the area into strips and treats each as a trapezium. With two strips, take the average of the end heights, add the middle height, then multiply by the strip width. More strips give a closer estimate, because the curve is closer to a straight line on each narrow strip.",
+        ],
+        keyTerms: ["signed area", "displacement", "initial condition", "trapezium rule"],
+        question: "What is ∫₋₁¹ 2x dx?",
+        choices: [
+          c("0", true, "An antiderivative is x², so [x²]₋₁¹ = 1 − 1 = 0; the signed areas cancel."),
+          c("2", false, "This is the total area, not the signed integral. The two signed areas cancel to 0."),
+          c("1", false, "This is the area on one side only. The two sides cancel to 0."),
+          c("4", false, "This doubles the total area. The signed integral is 1 − 1 = 0."),
+        ],
+        why: "An antiderivative is x², so [x²]₋₁¹ = 1 − 1 = 0; the signed areas cancel.",
+        rule: "A definite integral gives signed area; split at axis crossings and make each piece positive for total distance.",
+        formula: {
+          notation: "∫₋₂² 2x dx = [x²]₋₂² = 4 − 4 = 0\narea = ∫₋₂⁰ (−2x) dx + ∫₀² 2x dx = 4 + 4 = 8\ntrapezium rule, two strips: width × (½y₀ + y₁ + ½y₂)",
+          meaning: "Signed area cancels above and below the axis. Total area makes each region positive. The trapezium rule estimates area by averaging each strip's end heights.",
+          example: "For v = 3t² from t = 0 to 4, the integral is 64 m. If a tank starts with 500 litres, an initial condition fixes C; a definite integral over a time interval does not need C.",
+        },
+        quickGo: q("A velocity graph lies below the time axis from t = 0 to 2 and above it from t = 2 to 5. What does ∫₀⁵ v dt give?", [
+          c("Displacement", true, "A definite integral of velocity gives signed displacement; total distance needs each region made positive."),
+          c("Total distance", false, "Total distance makes both regions positive. The signed integral cancels the negative part."),
+          c("Acceleration", false, "Acceleration is the gradient of a velocity-time graph, not its integral."),
+          c("Average speed", false, "Average speed is total distance divided by time, not the signed integral."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you reverse the power rule to find an indefinite integral and check it by differentiating?",
+      "Can you explain why an indefinite integral needs + C while a definite integral is a single number?",
+      "Can you evaluate a definite integral by subtracting the antiderivative at the limits?",
+      "Can you interpret signed area, total distance and the trapezium rule in context?",
+    ],
+  },
+
+  kinematics: {
+    hook:
+      "A train speeds up from 10 m/s to 26 m/s in 4 seconds. How far does it travel? The average speed is 18 m/s, so in 4 seconds it covers 72 m. Which graph shows why that works?",
+    why:
+      "The constant-acceleration equations are often memorised as letters with no link to a graph. The graph explains the formulas and their limits: gradient is acceleration and area is displacement. This lesson picks the equation from the information given, then checks the answer against the graph and the signs.",
+    sections: [
+      {
+        heading: "Five quantities, four equations",
+        paragraphs: [
+          "Five quantities describe motion with a steady acceleration: displacement s, starting velocity u, final velocity v, acceleration a and time t. Each equation in the list leaves one of the five out. v = u + at has no s; s = ut + ½at² has no v; v² = u² + 2as has no t; and s = ½(u + v)t has no a.",
+          "Choosing an equation starts with a list. Write the three values the question gives, mark the value it asks for, then pick the equation that does not use the fourth detail. That single rule removes most wrong choices. Reading a formula from memory can add a quantity that never appeared; the letters you were given decide the equation.",
+          "These equations assume a constant acceleration along a straight line, and that the motion starts at the moment you time from. When a car speeds up, cruises and then brakes, no single value of a fits. Cut the trip into stages and treat each stage alone, or read the story off a velocity-time graph. Set a positive direction before any numbers go in.",
+        ],
+        keyTerms: ["displacement", "acceleration", "constant acceleration", "velocity-time graph"],
+        question: "A car starts at 5 m/s and accelerates at 2 m/s² for 3 s. What is its final velocity?",
+        choices: [
+          c("11 m/s", true, "v = u + at = 5 + 2 × 3 = 11 m/s."),
+          c("6 m/s", false, "This uses at = 2 × 3 = 6 and forgets to add the starting velocity 5 m/s."),
+          c("10 m/s", false, "This multiplies 5 by 2. The rule is v = u + at = 5 + 6 = 11 m/s."),
+          c("16 m/s", false, "This adds 10 and 6. The acceleration term is 2 × 3 = 6, so v = 5 + 6 = 11 m/s."),
+        ],
+        why: "v = u + at = 5 + 2 × 3 = 11 m/s.",
+        rule: "List u, v, a, s and t, then choose the constant-acceleration equation that omits the quantity you neither know nor need.",
+        formula: {
+          notation: "v = u + at\ns = ut + ½at²\nv² = u² + 2as\ns = ½(u + v)t\nfor u = 10, a = 4, t = 4: v = 26 m/s, s = 72 m",
+          meaning: "Each equation links four of the five quantities. The missing letter tells you which equation to choose.",
+          example: "A cyclist starts at 10 m/s and accelerates at 4 m/s² for 4 s. v = 10 + 4 × 4 = 26 m/s and s = 10 × 4 + ½ × 4 × 16 = 40 + 32 = 72 m.",
+        },
+        quickGo: q("A ball starts from rest and accelerates at 3 m/s² for 4 s. How far does it travel?", [
+          c("24 m", true, "u = 0, so s = ½at² = ½ × 3 × 16 = 24 m."),
+          c("12 m", false, "This uses 3 × 4 = 12, which is the final velocity, not the distance."),
+          c("48 m", false, "This uses at² = 3 × 16 = 48 and forgets the factor of ½."),
+          c("7 m", false, "This adds 3 and 4 instead of using s = ½at²."),
+        ]),
+      },
+      {
+        heading: "The velocity-time graph is the model",
+        paragraphs: [
+          "On a velocity-time graph the gradient gives the acceleration. Gradient means rise over run, so metres per second over seconds. A flat stretch means no acceleration; a rising line means positive acceleration and a falling line negative acceleration. The space between the line and the time axis gives the displacement.",
+          "A trapezium under a straight line has parallel sides u and v and height t. Its area is ½(u + v)t, which is one of the four equations. Substitute v = u + at into that area and out drops s = ut + ½at². Square the first equation and tidy the algebra to get v² = u² + 2as. So the graph is not a rival method; it is the source of the algebra and a check on it. A negative area below the axis counts as negative displacement.",
+        ],
+        keyTerms: ["gradient", "trapezium", "displacement", "velocity-time graph"],
+        question: "On a velocity-time graph, what does the area under the line represent?",
+        choices: [
+          c("Displacement", true, "Velocity in m/s times time in s gives metres, so the area is displacement."),
+          c("Acceleration", false, "Acceleration is the gradient of the line, not the area under it."),
+          c("Speed", false, "Speed is read from the height of the line, not from the area."),
+          c("Time", false, "Time is read along the horizontal axis, not from the area."),
+        ],
+        why: "Velocity in m/s times time in s gives metres, so the area is displacement.",
+        rule: "On a velocity-time graph, the gradient is acceleration and the area under the line is displacement.",
+        formula: {
+          notation: "gradient = Δv/Δt = acceleration\narea = ½(u + v)t = displacement\narea = ½(10 + 26) × 4 = 72 m\nv = u + at ⇒ s = ut + ½at²",
+          meaning: "The gradient reads acceleration from the slope. The area between the line and the time axis reads displacement, with area below the axis negative.",
+          example: "For u = 10 m/s, v = 26 m/s and t = 4 s, the trapezium area is ½(10 + 26) × 4 = 72 m, matching s = ut + ½at².",
+        },
+        quickGo: q("A velocity-time graph is a horizontal line at 6 m/s for 5 s. What is the displacement?", [
+          c("30 m", true, "The area is a rectangle: 6 × 5 = 30 m."),
+          c("11 m", false, "This adds 6 and 5. The area is the product 6 × 5 = 30 m."),
+          c("6 m", false, "This ignores the 5 seconds. The rectangle area is 6 × 5 = 30 m."),
+          c("1.2 m", false, "This divides 6 by 5. The area is the product 6 × 5 = 30 m."),
+        ]),
+      },
+      {
+        heading: "Signs and stopping distances",
+        paragraphs: [
+          "Braking is ordinary motion with a deceleration: the acceleration points backwards. Choose the direction of travel as positive, then write the acceleration as a negative number. A car slows from 20 m/s at 5 m/s². Its stopping time is 4 s and its stopping distance is 40 m. Take the same car at 30 m/s and the distance is 90 m. Doubling a speed can quadruple the distance, because v² is in the formula.",
+          "Units catch other mistakes. Velocity is metres per second, acceleration metres per second squared, and time seconds. Then ut is a distance and so is ½at². Suppose an answer arrives in metres per second when the question wanted metres; then the wrong equation was used. Check the size too: a bicycle braking gently needs a few metres, not a few hundred.",
+          "One check ties everything together. List u, v, a, s and t with their signs under one sign convention, pick the equation that skips the unused letter, and work it out. Then look at the velocity-time graph in your head: does the area look like the distance, and does the gradient look like the acceleration? If the two agree, the answer is ready.",
+        ],
+        keyTerms: ["braking", "deceleration", "sign convention", "stopping distance"],
+        question: "A car at 20 m/s brakes at 5 m/s². How long does it take to stop?",
+        choices: [
+          c("4 s", true, "v = u + at gives 0 = 20 − 5t, so t = 4 s."),
+          c("5 s", false, "This divides 20 by 4 instead of 5. 0 = 20 − 5t gives t = 4 s."),
+          c("100 s", false, "This multiplies 20 by 5. The time is 20 ÷ 5 = 4 s."),
+          c("2 s", false, "This divides 20 by 10. The deceleration is 5 m/s², so t = 20 ÷ 5 = 4 s."),
+        ],
+        why: "v = u + at gives 0 = 20 − 5t, so t = 4 s.",
+        rule: "Choose a positive direction, give velocity and acceleration consistent signs, and check units and size against the graph.",
+        formula: {
+          notation: "u = 20 m/s, v = 0, a = −5 m/s²\nv = u + at ⇒ 0 = 20 − 5t ⇒ t = 4 s\nv² = u² + 2as ⇒ 0 = 400 + 2(−5)s ⇒ s = 40 m\nat 30 m/s: s = 900/10 = 90 m",
+          meaning: "With forward positive, braking acceleration is negative. The squared-speed equation gives stopping distance without needing time.",
+          example: "A car at 30 m/s braking at 5 m/s² stops in 90 m, because 0 = 900 − 10s. Doubling speed from 20 to 40 m/s would raise the distance from 40 m to 160 m.",
+        },
+        quickGo: q("A car brakes from 12 m/s to rest at 3 m/s². What is its stopping distance?", [
+          c("24 m", true, "v² = u² + 2as gives 0 = 144 − 6s, so s = 24 m."),
+          c("12 m", false, "This uses the initial speed 12 m/s as the distance. The distance is 144 ÷ 6 = 24 m."),
+          c("48 m", false, "This forgets the 2 in 2as: 144 ÷ 3 = 48. The correct distance is 144 ÷ 6 = 24 m."),
+          c("4 m", false, "This divides 12 by 3, which gives the stopping time, not the distance."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you list the five motion quantities and choose the equation that omits the unused one?",
+      "Can you read acceleration as the gradient and displacement as the area on a velocity-time graph?",
+      "Can you set a positive direction and give velocity and acceleration consistent signs?",
+      "Can you split a journey when acceleration changes and check units and size?",
+    ],
+  },
+
+  proof: {
+    hook:
+      "Someone says every odd square is one more than a multiple of eight. Checking 3, 5 and 7 works, but does that prove it for every odd number? What kind of argument covers every case at once?",
+    why:
+      "Proof is where mathematics stops being a set of calculations and becomes an argument. This lesson separates three methods: direct algebra for all integers, exhaustion for a finite list, and a counterexample for a false claim. Notation is part of the reasoning: an odd number is 2n + 1, not an odd-looking number.",
+    sections: [
+      {
+        heading: "Algebra turns a pattern into a general statement",
+        paragraphs: [
+          "An even integer has the form 2n, and an odd integer has the form 2n + 1, where n is any integer. That form covers every odd number, not a chosen few. Two odd numbers can be written 2m + 1 and 2n + 1. Two consecutive integers are n and n + 1, and consecutive odd integers are 2n + 1 and 2n + 3. Once the letters are in place, the working covers all cases at once.",
+          "A direct proof begins from definitions such as these, and each step follows by valid algebra. The last line must show the structure the claim names. A sum is even when it is written as 2 times an integer, and a product is divisible by 3 when it ends as 3 times an integer. Ending with a phrase like it looks even is not enough; the required form has to be visible on the page.",
+        ],
+        keyTerms: ["even integer", "odd integer", "consecutive integers", "direct proof"],
+        question: "How can you write any odd integer algebraically?",
+        choices: [
+          c("2n + 1", true, "An odd integer is one more than an even integer, and every even integer is 2n."),
+          c("2n", false, "This form is even, because it is a multiple of 2."),
+          c("n² + 1", false, "This is not always odd: for n = 1 it gives 2, which is even."),
+          c("n + 1", false, "This is not always odd: for n = 1 it gives 2, which is even."),
+        ],
+        why: "An odd integer is one more than an even integer, and every even integer is 2n.",
+        rule: "Represent even and odd integers as 2n and 2n + 1, then end a direct proof in the structure the claim names.",
+        formula: {
+          notation: "even: 2n; odd: 2n + 1\nconsecutive: n and n + 1\n(2m + 1) + (2n + 1) = 2(m + n + 1)\nn² + (n + 1)² = 2(n² + n) + 1",
+          meaning: "The letters stand for any integers. Factoring out 2 proves a sum is even; leaving 2k + 1 proves it is odd.",
+          example: "The sum of two odd integers is (2m + 1) + (2n + 1) = 2m + 2n + 2 = 2(m + n + 1), which is 2 times an integer, so it is even.",
+        },
+        quickGo: q("Prove that the sum of an even integer and an odd integer is odd. Which final form completes the proof?", [
+          c("2(m + n) + 1", true, "2m + (2n + 1) = 2(m + n) + 1, which is one more than an even number."),
+          c("2(m + n)", false, "This form is even, so it cannot prove the sum is odd."),
+          c("2mn + 1", false, "This multiplies m and n instead of adding them; the sum is 2m + 2n + 1."),
+          c("m + n + 1", false, "This omits the factor 2 that makes the even part explicit."),
+        ]),
+      },
+      {
+        heading: "One counterexample defeats a universal claim",
+        paragraphs: [
+          "A universal statement says that something holds for every case. One valid exception is enough to disprove it, and that exception is called a counterexample. The counterexample must satisfy the conditions of the statement. Testing n = 0 against a claim about positive integers proves nothing; testing an integer squarely where it belongs does prove something.",
+          "A counterexample also has a limit. It proves the general claim is false, but it does not show the property fails for every value. The square of 2 is 4, which is even; that one case ends the claim that all squares are odd, while other squares such as 9 and 25 are still odd. So the careful conclusion is narrow: the claim is not true for all integers. The converse of a statement may also be false, and a proof of one direction says nothing about the other.",
+        ],
+        keyTerms: ["universal statement", "counterexample", "converse"],
+        question: "Which value is a counterexample to the claim “every prime number is odd”?",
+        choices: [
+          c("2", true, "2 is prime and even, so it satisfies the conditions and breaks the claim."),
+          c("3", false, "3 is prime and odd, so it supports the claim rather than breaking it."),
+          c("4", false, "4 is not prime, so it does not satisfy the conditions of the claim."),
+          c("9", false, "9 is not prime, so it does not satisfy the conditions of the claim."),
+        ],
+        why: "2 is prime and even, so it satisfies the conditions and breaks the claim.",
+        rule: "One valid counterexample disproves a universal statement, but it does not prove the property fails for every value.",
+        formula: {
+          notation: "claim: n² is odd for every integer n\ncounterexample: n = 2, n² = 4, which is even\nconclusion: the claim is false\nnot proved: that every square is even",
+          meaning: "A counterexample must meet the claim's conditions and break its conclusion. It disproves the universal claim only.",
+          example: "The claim “every prime is odd” fails at 2, because 2 is prime and even. That does not show every prime is even; 3, 5 and 7 are odd.",
+        },
+        quickGo: q("A student checks n = 1, 2 and 3 and finds n² + n + 41 is prime. What can they conclude?", [
+          c("Nothing about all integers", true, "Three examples cannot prove a universal claim; a proof or a counterexample is needed."),
+          c("It is prime for every integer", false, "Examples show only those three values, not every integer."),
+          c("It is composite for every integer", false, "No counterexample has been found, so this conclusion is also unsupported."),
+          c("It is prime for n = 4 only", false, "n = 4 was not tested, and the claim was about all integers."),
+        ]),
+      },
+      {
+        heading: "Exhaustion is for a finite set of cases",
+        paragraphs: [
+          "Proof by exhaustion checks every case that could occur. It only works when the list of cases is finite. Modulo 4 gives four cases, namely remainders 0, 1, 2 and 3, and a square modulo 4 is never 3. Check each remainder and the claim is settled. The same idea works for the last digit of a square: a square can only end in 0, 1, 4, 5, 6 or 9, and those six endings cover every possible integer.",
+          "Exhaustion fails when the set is infinite. Integers go on with no end, so no checklist reaches them; checking 1, 2 and 3 only proves those three cases. State why the case split covers every possibility. The last digit works because there are ten digits and no more, and a remainder list works because division by k has exactly k remainders. Write that reason beside the cases, and the argument is complete.",
+        ],
+        keyTerms: ["proof by exhaustion", "finite", "case split", "remainder"],
+        question: "How many cases must be checked to prove a claim about remainders modulo 5?",
+        choices: [
+          c("5", true, "Division by 5 has exactly five possible remainders: 0, 1, 2, 3 and 4."),
+          c("4", false, "This misses one remainder. Modulo 5 has five cases: 0, 1, 2, 3 and 4."),
+          c("10", false, "This confuses remainders with decimal digits. Modulo 5 has five cases."),
+          c("Infinitely many", false, "Modulo 5 has only five possible remainders, so the list is finite."),
+        ],
+        why: "Division by 5 has exactly five possible remainders: 0, 1, 2, 3 and 4.",
+        rule: "Proof by exhaustion is valid only when the case list is finite and you state why it covers every possibility.",
+        formula: {
+          notation: "mod 4: remainders 0, 1, 2, 3\nn = 4k: n² ≡ 0\nn = 4k + 1: n² ≡ 1\nn = 4k + 2: n² ≡ 0\nn = 4k + 3: n² ≡ 1\nso a square is never 3 mod 4",
+          meaning: "Every integer has one of the four remainders modulo 4. Checking all four cases proves the claim for every integer.",
+          example: "Last digits of squares: 0² = 0, 1² = 1, 2² = 4, 3² = 9, 4² = 16, 5² = 25, 6² = 36, 7² = 49, 8² = 64, 9² = 81. The possible endings are 0, 1, 4, 5, 6 and 9.",
+        },
+        quickGo: q("A claim is made about all multiples of 7. Why can checking 7, 14 and 21 not prove it?", [
+          c("There are infinitely many multiples", true, "The list of multiples of 7 is infinite, so checking three cases is only a sample."),
+          c("7 is not a multiple", false, "7 is a multiple of 7, so this reason is false."),
+          c("Three cases are too few for any proof", false, "A finite list of three cases can be exhausted; this list is infinite."),
+          c("Multiples of 7 are all odd", false, "Multiples of 7 include even numbers such as 14, so this reason is false."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you represent even and odd integers algebraically and build a direct proof?",
+      "Can you end a proof in the required form, such as 2k for even or 2k + 1 for odd?",
+      "Can you use a valid counterexample to disprove a universal claim and state the limit of that conclusion?",
+      "Can you use exhaustion for a finite case list and explain why the list is complete?",
+    ],
+  },
+
+  "matrices-intro": {
+    hook:
+      "A computer rotates an image by 90°, then reflects it. Applying the transformations in the other order gives a different picture. How can an array of numbers record that order?",
+    why:
+      "A matrix is often introduced as a grid of numbers to multiply by a rule. The rule is row-by-column because each output component is a dot product of a row with the input vector. Once that is clear, the determinant and inverse have geometric meanings: area scaling and undoing a transformation.",
+    sections: [
+      {
+        heading: "Matrix multiplication composes transformations",
+        paragraphs: [
+          "A matrix is a rectangular array of numbers. Its order tells you how many rows and columns it has, and the numbers inside are called elements. A 2×3 matrix has two rows and three columns. Multiplying matrices needs the columns of one to match the rows of the other: a 2×3 times a 3×2 gives a 2×2 answer. The transpose swaps rows and columns, which reverses its order. Addition and subtraction work entry by entry, but only for matrices of the same order.",
+          "Each entry of the product comes from one row and one column: multiply matching entries and add the results. Take the left matrix with rows (2, 1) and (0, 3), and the right matrix with rows (1, 4) and (2, 0). The product has rows (4, 8) and (6, 0). Check one entry: 2 × 1 + 1 × 2 = 4. Reversing the order gives rows (2, 13) and (4, 2) instead, so the product changes when the order changes. Matrix multiplication is associative, though, and the identity matrix has 1s along the main diagonal and 0s elsewhere.",
+        ],
+        keyTerms: ["matrix", "order", "transpose", "identity matrix", "associative"],
+        question: "What is the order of the product of a 2×3 matrix and a 3×4 matrix?",
+        choices: [
+          c("2×4", true, "The inner dimensions 3 match, and the outer dimensions 2 and 4 give a 2×4 product."),
+          c("3×3", false, "This uses the matching inner dimensions. The product takes the outer dimensions, 2×4."),
+          c("4×2", false, "This reverses the outer dimensions. The product is 2×4, not 4×2."),
+          c("2×3", false, "This copies the left matrix. The product of 2×3 and 3×4 is 2×4."),
+        ],
+        why: "The inner dimensions 3 match, and the outer dimensions 2 and 4 give a 2×4 product.",
+        rule: "Multiply matrices row by column, matching inner dimensions; the product has the outer dimensions and order matters.",
+        formula: {
+          notation: "[[a, b], [c, d]] × [[e, f], [g, h]] = [[ae + bg, af + bh], [ce + dg, cf + dh]]\n[[2, 1], [0, 3]] × [[1, 4], [2, 0]] = [[4, 8], [6, 0]]\nreversed: [[2, 13], [4, 2]]",
+          meaning: "Each output entry pairs a row of the left matrix with a column of the right matrix. Reversing the order usually changes the product.",
+          example: "For A = [[1, 2], [3, 4]] and B = [[2, 0], [1, 1]], AB = [[4, 2], [10, 4]]: the top-left entry is 1 × 2 + 2 × 1 = 4.",
+        },
+        quickGo: q("What is the top-left entry of [[3, 1], [2, 0]] × [[2, 5], [4, 1]]?", [
+          c("10", true, "Top-left = first row dot first column = 3 × 2 + 1 × 4 = 10."),
+          c("6", false, "This uses only 3 × 2 and omits 1 × 4. The entry is 6 + 4 = 10."),
+          c("16", false, "This pairs the first row with the second column: 3 × 5 + 1 × 1 = 16."),
+          c("7", false, "This adds 3 and 4 instead of multiplying and adding the matching entries."),
+        ]),
+      },
+      {
+        heading: "The determinant measures area scaling",
+        paragraphs: [
+          "For a 2×2 matrix the determinant is quick to work out. With rows (a, b) and (c, d), it is ad − bc: subtract the two cross products in that order. Take the matrix with rows (2, 3) and (1, 4). Its determinant is 2 × 4 − 3 × 1 = 5. The size of the number is the area scale factor, so a unit square gains an area of five under this map. A determinant of 0.5 halves every area instead. The sum of the diagonal entries is called the trace.",
+          "The sign of the determinant is the second piece of information. It says whether orientation has been kept or reversed. A negative determinant means a reflection has flipped the plane, so clockwise and anticlockwise swap over. A determinant of zero is a special alarm: the whole plane is squashed onto one line or one point, areas shrink to nothing, and two different inputs can land on the same output. No inverse can pull them apart again, which is why a zero determinant rules out an inverse. A matrix with zero determinant is called singular.",
+          "Determinants behave nicely when maps are chained together: the determinant of a product equals the product of the determinants. One map doubles area and the next triples it, so together the pair scales area by six. A rotation has determinant 1, because area and orientation both survive. A reflection has determinant −1; area survives while orientation flips. A rotation after a reflection therefore has determinant −1.",
+        ],
+        keyTerms: ["determinant", "area scale factor", "trace", "singular", "orientation"],
+        question: "What is the determinant of [[3, 2], [1, 4]]?",
+        choices: [
+          c("10", true, "det = 3 × 4 − 2 × 1 = 12 − 2 = 10."),
+          c("14", false, "This adds the cross products. The determinant subtracts: 12 − 2 = 10."),
+          c("5", false, "This halves 10. The determinant is 3 × 4 − 2 × 1 = 10."),
+          c("−10", false, "The sign is wrong: 12 − 2 = 10, not −10."),
+        ],
+        why: "det = 3 × 4 − 2 × 1 = 12 − 2 = 10.",
+        rule: "For a 2×2 matrix, det = ad − bc; its size scales area, its sign records orientation, and zero means no inverse.",
+        formula: {
+          notation: "det [[a, b], [c, d]] = ad − bc\ndet [[2, 3], [1, 4]] = 2 × 4 − 3 × 1 = 5\ndet(AB) = det A × det B\nrotation: det 1; reflection: det −1",
+          meaning: "The determinant is the difference of the diagonal products. Its absolute value is the area scale factor, and its sign tells whether orientation is preserved.",
+          example: "For [[2, 3], [1, 4]], det = 8 − 3 = 5, so areas are multiplied by 5 and orientation is preserved. A matrix with det 0 collapses area and is singular.",
+        },
+        quickGo: q("What does a determinant of −3 tell you about a transformation?", [
+          c("Area scales by 3 and orientation flips", true, "The size 3 is the area scale factor, and the negative sign shows orientation is reversed."),
+          c("Area scales by 3 and orientation is kept", false, "This ignores the negative sign. A negative determinant reverses orientation."),
+          c("Area shrinks by 3", false, "The size 3 is a scale factor greater than 1, so area grows by 3, not shrinks."),
+          c("The matrix has no inverse", false, "Only a zero determinant rules out an inverse; −3 is non-zero, so an inverse exists."),
+        ]),
+      },
+      {
+        heading: "Inverses undo a transformation",
+        paragraphs: [
+          "The inverse of a 2×2 matrix undoes its map. Swap the two diagonal entries and negate the other two, then divide every entry by the determinant. Multiply a matrix by its inverse and you get the identity matrix, which leaves every vector exactly as it started. So an inverse exists only when the determinant is not zero.",
+          "The matrix with rows (2, 3) and (1, 4) has determinant 5. Swapping the diagonal entries gives (4, 2), and negating the off-diagonal entries gives (−3, −1). Dividing by 5 gives rows (4/5, −3/5) and (−1/5, 2/5).",
+          "Inverse matrices solve simultaneous equations written as a matrix equation. If A times x equals b, then x equals A inverse times b, provided A is invertible. This is the same elimination method in compact form. The determinant condition is the matrix version of independent equations: when the determinant is zero, the two equations share a dependency, so the system has either no solution or infinitely many.",
+        ],
+        keyTerms: ["inverse", "identity matrix", "invertible", "simultaneous equations"],
+        question: "What is the inverse of [[1, 0], [0, 1]]?",
+        choices: [
+          c("[[1, 0], [0, 1]]", true, "The identity matrix has determinant 1, and swapping and negating leaves it unchanged."),
+          c("[[0, 1], [1, 0]]", false, "This swaps the two coordinates, which is not the inverse of the identity."),
+          c("[[−1, 0], [0, −1]]", false, "This negates the identity. Multiplying by it gives the negative of each vector."),
+          c("It has no inverse", false, "Its determinant is 1, which is not zero, so the inverse exists."),
+        ],
+        why: "The identity matrix has determinant 1, and swapping and negating leaves it unchanged.",
+        rule: "A⁻¹ = (1/(ad − bc))[[d, −b], [−c, a]], and it exists only when ad − bc ≠ 0.",
+        formula: {
+          notation: "A = [[a, b], [c, d]]\nA⁻¹ = (1/(ad − bc)) [[d, −b], [−c, a]]\nA = [[2, 3], [1, 4]], det = 5\nA⁻¹ = (1/5)[[4, −3], [−1, 2]] = [[4/5, −3/5], [−1/5, 2/5]]\nA A⁻¹ = I",
+          meaning: "Swap the diagonal entries, negate the off-diagonal entries, and divide by the determinant. The product with the original matrix is the identity.",
+          example: "Check the top-left entry of A A⁻¹: 2(4/5) + 3(−1/5) = 8/5 − 3/5 = 1. The top-right is 2(−3/5) + 3(2/5) = 0, as the identity requires.",
+        },
+        quickGo: q("For A = [[4, 1], [2, 3]], what is the top-left entry of A⁻¹?", [
+          c("3/10", true, "det = 10, and the top-left entry of A⁻¹ is d/det = 3/10."),
+          c("4/10", false, "This uses a instead of d. The top-left entry of A⁻¹ is d/det = 3/10."),
+          c("−1/10", false, "This is the top-right entry, −b/det. The top-left entry is 3/10."),
+          c("10/3", false, "This is the reciprocal of the correct entry. The top-left entry is 3/10."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you multiply matrices row by column and explain why order matters?",
+      "Can you compute a 2×2 determinant and read its area scale and orientation?",
+      "Can you explain why a zero determinant means the matrix is singular and has no inverse?",
+      "Can you find a 2×2 inverse and use it to undo a transformation?",
+    ],
+  },
+
+  "sets-venn": {
+    hook:
+      "A survey asks 30 pupils about football and tennis. Eighteen play football, twelve play tennis and five play both. How many pupils play neither sport? Adding 18 and 12 counts the five who play both twice, so a Venn diagram is needed to see the overlap.",
+    why:
+      "Set notation is short, and the short form can hide the decision that matters: does a pupil sit in one set, the other, both, or neither? The addition rule is what happens when two lists overlap. This lesson fills the diagram from the overlap outward, then the arithmetic follows the regions.",
+    sections: [
+      {
+        heading: "The four regions of a two-set diagram",
+        paragraphs: [
+          "Two sets drawn as circles split a whole group into four separate areas. One area holds the people in A alone, another holds the people in B alone, the middle area holds the people in both, and the last area outside the circles holds everyone in neither. The rectangle around the circles is the universal set. The union A ∪ B covers the first three areas together, the intersection A ∩ B is just the middle overlap, and the complement A′ is everything outside the A circle, including the outside area.",
+          "Read each symbol before you fill anything in. Union joins two lists into one, so it means in either set or in both. Intersection keeps only the members that appear on both lists. Complement flips membership, so A′ means everything not in A, including the region outside both circles. A set lying inside another is a subset: if every member of A sits in B too, then the A circle sits wholly inside B.",
+        ],
+        keyTerms: ["universal set", "union", "intersection", "complement", "subset"],
+        question: "In a Venn diagram, which region is A ∩ B?",
+        choices: [
+          c("The overlap of the two circles", true, "Intersection means members in both sets, which is the middle overlap."),
+          c("Everything outside both circles", false, "This is the neither region, the complement of the union."),
+          c("Both circles together", false, "This is the union A ∪ B, which includes the overlap and both exclusive parts."),
+          c("Only the part of A outside B", false, "This is A only. The intersection is the part shared by both sets."),
+        ],
+        why: "Intersection means members in both sets, which is the middle overlap.",
+        rule: "A two-set Venn diagram has four regions: only A, only B, both and neither.",
+        formula: {
+          notation: "A ∪ B = in A or B or both\nA ∩ B = in both\nA′ = everything outside A\nn(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
+          meaning: "Union covers both circles, intersection is the overlap, and complement is everything outside the named set. The addition rule subtracts the overlap once.",
+          example: "For A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7}, the shared elements are 4 and 5, so n(A ∪ B) = 5 + 4 − 2 = 7.",
+        },
+        quickGo: q("If A = {1, 2, 3} and B = {3, 4}, what is A ∩ B?", [
+          c("{3}", true, "The only element in both sets is 3."),
+          c("{1, 2, 3, 4}", false, "This is the union A ∪ B, which joins all the elements together."),
+          c("{1, 2, 4}", false, "This leaves out the shared element 3. The intersection is {3}."),
+          c("Empty set", false, "The sets share the element 3, so the intersection is not empty."),
+        ]),
+      },
+      {
+        heading: "Build from the overlap outward",
+        paragraphs: [
+          "Start with a survey of thirty pupils about two sports. Eighteen play football, twelve play tennis, and five play both. The five belongs in the middle, where the circles overlap. Next work outwards from that middle figure: subtract five from eighteen to get thirteen football-only, and subtract five from twelve to get seven tennis-only. The three inside areas total thirteen plus five plus seven, which is twenty-five. Thirty minus twenty-five leaves five pupils outside both circles.",
+          "The addition rule says the union size is eighteen plus twelve minus five, which gives twenty-five and matches the diagram. The subtraction repairs a double count: each pupil in the middle sits in both lists, so adding both totals counts those five twice. Taking the overlap off once leaves every person counted exactly once. Write it as |A ∪ B| = 18 + 12 − 5 = 25.",
+          "Sometimes the overlap is the missing piece. Suppose thirty pupils name tea or coffee, with eight naming neither. Fourteen like tea and eleven like coffee. The union is thirty minus eight, which is twenty-two. The overlap must make fourteen plus eleven drop to twenty-two, so the overlap is twenty-five minus twenty-two, which is three. The regions then read eleven tea only, eight coffee only, three both, and eight neither.",
+        ],
+        keyTerms: ["overlap", "double count", "addition rule", "regions"],
+        question: "In a class of 20, 12 play football, 9 play tennis and 4 play both. How many play neither?",
+        choices: [
+          c("3", true, "The union is 12 + 9 − 4 = 17, so 20 − 17 = 3 play neither."),
+          c("1", false, "This adds 12 and 9 and subtracts 20, ignoring the overlap. The union is 17, so 3 play neither."),
+          c("4", false, "This is the overlap, not the neither region. The union is 17, so 3 play neither."),
+          c("8", false, "This counts football only, not the neither region. The union is 17, so 3 play neither."),
+        ],
+        why: "The union is 12 + 9 − 4 = 17, so 20 − 17 = 3 play neither.",
+        rule: "Fill the overlap first, subtract it from each set total, then subtract the union from the universal total.",
+        formula: {
+          notation: "football only = 18 − 5 = 13\ntennis only = 12 − 5 = 7\nboth = 5\nunion = 13 + 5 + 7 = 25\nneither = 30 − 25 = 5",
+          meaning: "The overlap is counted in both set totals, so subtract it once to get the union. The neither region is the universal total minus the union.",
+          example: "For 30 pupils with 14 liking tea, 11 liking coffee and 8 liking neither, the union is 22, so the overlap is 14 + 11 − 22 = 3.",
+        },
+        quickGo: q("In a survey of 40 pupils, 25 like maths, 20 like science and 10 like both. How many like at least one?", [
+          c("35", true, "The union is 25 + 20 − 10 = 35."),
+          c("45", false, "This adds 25 and 20 and counts the 10 who like both twice. The union is 35."),
+          c("30", false, "This subtracts the overlap from the total 40 instead of using the union rule. The union is 35."),
+          c("15", false, "This counts only one subject. At least one includes both, giving 35."),
+        ]),
+      },
+      {
+        heading: "“Either” and “only one” are different questions",
+        paragraphs: [
+          "Now read carefully what the question asks for. Plays either sport covers the union, both included. Plays only one sport means the union minus the overlap, which is twenty here: thirteen football-only plus seven tennis-only. Probability puts a region's count over the universal total. The chance a pupil plays both is five over thirty, which simplifies to one sixth. The chance a pupil plays either is twenty-five over thirty, which is five sixths, and the chance of neither is the complement, one sixth.",
+          "The rule for adding probabilities assumes each pupil is equally likely to be chosen. Check that every probability sits between zero and one. The union's chance cannot be smaller than one set's chance; if it is, you probably added the overlap instead of subtracting it.",
+        ],
+        keyTerms: ["either", "only one", "probability", "equally likely"],
+        question: "In the 30-pupil survey, how many play only one of football and tennis?",
+        choices: [
+          c("20", true, "Only one sport is 13 football-only plus 7 tennis-only, which is 20."),
+          c("25", false, "This is the union, which includes the 5 who play both. Only one is 20."),
+          c("5", false, "This is the number who play both, not only one. Only one is 13 + 7 = 20."),
+          c("18", false, "This is the football total, which includes the 5 who play both. Only one is 20."),
+        ],
+        why: "Only one sport is 13 football-only plus 7 tennis-only, which is 20.",
+        rule: "“Either” includes both sets; “only one” excludes the overlap, and probability is a region count over the universal total.",
+        formula: {
+          notation: "both = 5/30 = 1/6\neither = 25/30 = 5/6\nneither = 5/30 = 1/6\nonly one = 13 + 7 = 20\ncheck: neither + either = 1/6 + 5/6 = 1",
+          meaning: "A probability is a region count divided by the universal total. “Either” uses the union, while “only one” uses the two exclusive regions.",
+          example: "For the 30 pupils, the chance of playing both is 5/30 = 1/6. The chance of playing neither is also 5/30 = 1/6, and the chance of playing either is 25/30 = 5/6.",
+        },
+        quickGo: q("In a class of 40, 15 play piano, 12 play guitar and 5 play both. What is the probability a pupil plays only one instrument?", [
+          c("17/40", true, "Piano only is 10 and guitar only is 7, so 17 of 40 play only one."),
+          c("22/40", false, "This is the union, which includes the 5 who play both. Only one is 17/40."),
+          c("5/40", false, "This is the probability of playing both, not only one. Only one is 17/40."),
+          c("27/40", false, "This adds 15 and 12 and counts the 5 who play both twice. Only one is 17/40."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you name the four regions of a two-set Venn diagram and the symbols for union, intersection and complement?",
+      "Can you fill a Venn diagram from the overlap outward and check the totals?",
+      "Can you use n(A ∪ B) = n(A) + n(B) − n(A ∩ B) to remove a double count?",
+      "Can you tell “either” from “only one” and turn a region into a probability?",
+    ],
+  },
+
+  "financial-maths": {
+    hook:
+      "Two accounts both advertise 4%. One pays simple interest and the other pays compound. After one year the balances match. Why is the compound account ahead after ten years?",
+    why:
+      "Financial maths is percentage change with time added. Three choices decide the answer: does the rate act on the original amount or the current balance, is the rate yearly or monthly, and are fees paid once or every period? This lesson computes both interest types and applies the same multipliers to depreciation.",
+    sections: [
+      {
+        heading: "Simple interest uses the original amount every time",
+        paragraphs: [
+          "Simple interest pays a set percentage of the starting sum at every period. The starting sum has a name: the principal. Put £500 in an account at 4% simple interest. Each year pays 4% of £500, which is £20. After three years the interest totals £60, and the balance is £560. The rule multiplies principal, rate and number of years; interest is never added to the base, so the base never grows.",
+          "That rule assumes the rate stays fixed for the whole term and that no money is paid in or taken out. Under those conditions the growth is linear: ten years at the same rate adds £200, and the balance is £700. Most bank accounts do not work this way. They add interest to the balance, and then pay interest on that larger figure.",
+          "Read the wording of a question with care. Interest on the original sum means simple interest; interest on the current balance means compound interest. The two phrases look alike but give different totals. A short loan of one year hides the gap, because both methods agree after one period; the difference appears in the second year and widens after that.",
+        ],
+        keyTerms: ["simple interest", "principal", "linear", "compound interest"],
+        question: "What is the simple interest on £200 at 5% per year for 3 years?",
+        choices: [
+          c("£30", true, "Simple interest is P × r × t = 200 × 0.05 × 3 = £30."),
+          c("£10", false, "This is one year's interest. Three years gives 3 × £10 = £30."),
+          c("£31.53", false, "This is compound interest, not simple interest. Simple interest is £30."),
+          c("£230", false, "This is the total amount, including the £200 principal. The interest is £30."),
+        ],
+        why: "Simple interest is P × r × t = 200 × 0.05 × 3 = £30.",
+        rule: "Simple interest is I = P × r × t, calculated on the original principal every period.",
+        formula: {
+          notation: "I = P × r × t\nA = P + I\nP = £500, r = 0.04, t = 3\nI = 500 × 0.04 × 3 = £60\nA = 500 + 60 = £560",
+          meaning: "The rate is a decimal, and the time is in the same period as the rate. The principal stays fixed, so each year pays the same interest.",
+          example: "For £500 at 4% simple interest for ten years, I = 500 × 0.04 × 10 = £200, so the balance is £700.",
+        },
+        quickGo: q("What is the simple interest on £800 at 3% per year for 4 years?", [
+          c("£96", true, "I = 800 × 0.03 × 4 = £96."),
+          c("£24", false, "This is one year's interest. Four years gives 4 × £24 = £96."),
+          c("£100.41", false, "This is compound interest, not simple interest. Simple interest is £96."),
+          c("£896", false, "This is the total amount, including the £800 principal. The interest is £96."),
+        ]),
+      },
+      {
+        heading: "Compound interest applies the rate to the current balance",
+        paragraphs: [
+          "Compound interest adds each payment to the balance before the next period, so the next percentage works on a bigger amount. Add 4% to £500 and you get £520 after one year. The second year pays 4% of £520, which is £20.80, and the third year pays 4% of £540.80, which is £21.63. The balance rounds to £562.43.",
+          "The formula collects those steps into one line. Write the multiplier as 1 + r, where r is the decimal rate. After n periods the balance is P(1 + r)ⁿ. Put P = £500, r = 0.04 and n = 3: you get 500 × 1.04³, which is £562.43. The extra £2.43 over simple interest is interest paid on interest.",
+          "The period must match the rate. A yearly rate of 4% paid monthly uses 4%/12 each month, and three years then gives 36 periods, not three. The effective annual rate puts both accounts on one footing: it is the single yearly percentage that gives the same year-end total. The formula assumes the rate never changes and interest is added on a fixed schedule. Round only at the end, because rounding each year's interest builds an error.",
+        ],
+        keyTerms: ["compound interest", "multiplier", "period", "effective annual rate"],
+        question: "What is the multiplier for a 6% annual increase?",
+        choices: [
+          c("1.06", true, "A 6% increase keeps 100% and adds 6%, so the multiplier is 1 + 0.06 = 1.06."),
+          c("0.06", false, "This is the rate as a decimal. The multiplier is 1 + 0.06 = 1.06."),
+          c("1.6", false, "This places the decimal wrongly. A 6% increase gives 1.06, not 1.6."),
+          c("0.94", false, "This is the multiplier for a 6% decrease, not an increase."),
+        ],
+        why: "A 6% increase keeps 100% and adds 6%, so the multiplier is 1 + 0.06 = 1.06.",
+        rule: "Compound growth uses A = P(1 + r)ⁿ, with the rate and the number of periods in matching units.",
+        formula: {
+          notation: "A = P(1 + r)ⁿ\nP = £500, r = 0.04, n = 3\nA = 500 × 1.04³ = 500 × 1.124864 = £562.43\nsimple interest: £560; extra = £2.43",
+          meaning: "Each period multiplies the current balance by 1 + r. The exponent counts periods, so the rate and the time must use the same period.",
+          example: "For £500 at 4% compound for three years, 500 × 1.04³ = £562.43. The extra £2.43 over simple interest is interest on interest.",
+        },
+        quickGo: q("What is the value of £1,000 after 2 years at 5% compound interest per year?", [
+          c("£1,102.50", true, "A = 1000 × 1.05² = 1000 × 1.1025 = £1,102.50."),
+          c("£1,100", false, "This is simple interest: 1000 + 2 × 50 = £1,100. Compound interest gives £1,102.50."),
+          c("£1,050", false, "This is the value after one year. Two years gives 1000 × 1.05² = £1,102.50."),
+          c("£1,102", false, "This drops the 50p instead of keeping the full amount. The exact amount is £1,102.50."),
+        ]),
+      },
+      {
+        heading: "Depreciation and loans are the same structure",
+        paragraphs: [
+          "Depreciation is the same method with a multiplier below one. A car worth £12,000 loses 15% of its value each year, so each year it keeps 85% and the multiplier is 0.85. Three years of loss give 12000 × 0.85³, which is about £7,369.50. Do not take 15% of the original every year: that would give £6,600, which is too low. Later losses come from a smaller base.",
+          "A discount or tax uses the same kind of multiplier, and profit and loss use the same percentage change on a cost price. A loan uses the same growth in reverse. Each payment covers the interest first, then cuts the principal. Early payments are mostly interest, because the balance is large; later payments reduce the principal faster.",
+          "Two offers compare fairly only on total cost. Add every fee, use the same term, and state when repayment happens. That total, worked over the same period, is the honest comparison.",
+        ],
+        keyTerms: ["depreciation", "multiplier", "principal", "total cost"],
+        question: "What is the multiplier for a 20% annual decrease?",
+        choices: [
+          c("0.8", true, "Keeping 80% of the value means multiplying by 0.8 each year."),
+          c("0.2", false, "This is the fraction lost. The fraction kept is 1 − 0.2 = 0.8."),
+          c("1.2", false, "This is the multiplier for a 20% increase, not a decrease."),
+          c("0.98", false, "This places the decimal wrongly. A 20% decrease leaves 80%, so the multiplier is 0.8."),
+        ],
+        why: "Keeping 80% of the value means multiplying by 0.8 each year.",
+        rule: "Depreciation multiplies by 1 − r each period; compare loans by total cost over the same term.",
+        formula: {
+          notation: "V = P(1 − r)ᵗ\nP = £12,000, r = 0.15, t = 3\nV = 12000 × 0.85³ = £7,369.50\nstraight 15% of original: 12000 − 3 × 1800 = £6,600",
+          meaning: "A 15% loss leaves 85% each year, so the multiplier is 0.85. The loss shrinks as the value falls, unlike subtracting 15% of the original.",
+          example: "After one year the car is worth £10,200; after two years £8,670; after three years about £7,369.50. The first year loses £1,800 and the second only £1,530.",
+        },
+        quickGo: q("A laptop worth £800 loses 10% of its value each year. What is it worth after 2 years?", [
+          c("£648", true, "V = 800 × 0.9² = 800 × 0.81 = £648."),
+          c("£640", false, "This subtracts 20% of the original £800. Depreciation acts on the current value, giving £648."),
+          c("£720", false, "This is the value after one year. Two years gives 800 × 0.9² = £648."),
+          c("£650", false, "This rounds £648 to the nearest £10. The exact value is £648."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you calculate simple interest from the original principal and explain why it grows linearly?",
+      "Can you use A = P(1 + r)ⁿ for compound interest and match the rate to the period?",
+      "Can you apply the same multiplier structure to depreciation with a factor below one?",
+      "Can you compare financial offers fairly by total cost over the same term?",
+    ],
+  },
+
+  bounds: {
+    hook:
+      "A table is measured as 120 cm to the nearest centimetre. Its true length is not exactly 120 cm; it could be 119.6 cm or 120.3 cm. If the width is rounded too, what range of areas is possible?",
+    why:
+      "Bounds are the arithmetic of uncertainty. A rounded measurement stands for an interval, and a calculation combines intervals. The rules are not arbitrary: a maximum product uses both upper bounds, because both factors can be largest, while a minimum difference uses the lower first value and the upper second.",
+    sections: [
+      {
+        heading: "A rounded value represents an interval",
+        paragraphs: [
+          "Rounding to the nearest whole number puts the true value within 0.5 of the report. So 12 stands for the interval 11.5 ≤ x < 12.5. The lower bound is included and the upper bound is not, because a value of exactly 12.5 would round up to 13, not down to 12. The half-step comes from the rounding place, not from the digits written down.",
+          "One decimal place uses a half-step of 0.05, so 7.4 stands for 7.35 ≤ x < 7.45. Two decimal places use 0.005. That rule assumes the rounding was done in the usual way, to the nearest value. Write the interval first, and the rest of the lesson becomes a question about ranges.",
+          "Some questions round to significant figures instead of decimal places. A value reported as 47 to two significant figures has its own interval: it stands for 46.5 ≤ x < 47.5, because the step between neighbouring reports is one and the half-step is 0.5. The inequality signs matter as much as the numbers: the lower bound is included and the upper bound is left out. Writing ≤ at the top would make 47.5 round to two different reports at once.",
+        ],
+        keyTerms: ["interval", "lower bound", "upper bound", "significant figures"],
+        question: "What is the error interval for 8 rounded to the nearest whole number?",
+        choices: [
+          c("7.5 ≤ x < 8.5", true, "The half-step is 0.5, and 8.5 would round up to 9, so the upper bound is excluded."),
+          c("7.6 ≤ x < 8.4", false, "This interval is too narrow. The half-step for whole numbers is 0.5, giving 7.5 to 8.5."),
+          c("7.5 ≤ x ≤ 8.5", false, "This includes 8.5, but 8.5 rounds up to 9, so the upper bound must be excluded."),
+          c("7 ≤ x < 9", false, "This interval is too wide. The half-step is 0.5, not 1."),
+        ],
+        why: "The half-step is 0.5, and 8.5 would round up to 9, so the upper bound is excluded.",
+        rule: "A rounded value stands for an interval of half a unit of the last reported place on each side, with the upper bound excluded.",
+        formula: {
+          notation: "12 to nearest whole: 11.5 ≤ x < 12.5\n7.4 to 1 d.p.: 7.35 ≤ x < 7.45\n47 to 2 s.f.: 46.5 ≤ x < 47.5\nhalf-step = ½ × place value",
+          meaning: "The true value lies within half a step of the reported value. The lower bound is included and the upper bound is excluded.",
+          example: "For 3.6 to one decimal place, the half-step is 0.05, so 3.55 ≤ x < 3.65. A value of 3.65 would round up to 3.7.",
+        },
+        quickGo: q("What is the error interval for 20 rounded to the nearest ten?", [
+          c("15 ≤ x < 25", true, "The rounding place is ten, so the half-step is 5; 25 rounds up to 30, so it is excluded."),
+          c("19.5 ≤ x < 20.5", false, "This is the interval for rounding to the nearest whole number, not the nearest ten."),
+          c("15 ≤ x ≤ 25", false, "This includes 25, but 25 rounds up to 30, so the upper bound must be excluded."),
+          c("10 ≤ x < 30", false, "This interval is too wide. The half-step for the nearest ten is 5, not 10."),
+        ]),
+      },
+      {
+        heading: "Combine bounds according to the operation",
+        paragraphs: [
+          "For a sum, the largest possible total uses both upper bounds, and the smallest uses both lower bounds. For a difference, the largest answer takes the upper first value and the lower second, while the smallest reverses that pair. Subtraction is where the wrong pair is easiest to choose, because its direction matters.",
+          "Try 9 and 4, each rounded to the nearest whole number. The sum lies between 8.5 + 3.5 = 12 and 9.5 + 4.5 = 14. The difference lies between 8.5 − 4.5 = 4 and 9.5 − 3.5 = 6. Notice that the second pairing gives a smaller answer than the first.",
+          "For a product of positive amounts, the maximum uses both upper bounds and the minimum uses both lower bounds. For a quotient, the maximum divides the upper numerator by the lower denominator, and the minimum divides the lower numerator by the upper denominator. Test it on a rectangle: a table top measures 5 cm by 4 cm to the nearest centimetre. The smallest area is 4.5 × 3.5 = 15.75 square centimetres, and the largest is 5.5 × 4.5 = 24.75 square centimetres. The reported 20 square centimetres sits between them.",
+        ],
+        keyTerms: ["upper bounds", "lower bounds", "difference", "quotient"],
+        question: "If a is between 6 and 7 and b is between 2 and 3, what is the largest possible value of a − b?",
+        choices: [
+          c("5", true, "To make a difference large, use the largest a and the smallest b: 7 − 2 = 5."),
+          c("4", false, "This uses 6 − 2 = 4. The largest difference uses the largest a, 7, giving 7 − 2 = 5."),
+          c("1", false, "This subtracts 6 from 7. The difference a − b uses one value from each interval, giving at most 5."),
+          c("9", false, "This adds 7 and 2 instead of subtracting. The largest difference is 7 − 2 = 5."),
+        ],
+        why: "To make a difference large, use the largest a and the smallest b: 7 − 2 = 5.",
+        rule: "For a difference, max(a − b) = a_upper − b_lower and min(a − b) = a_lower − b_upper.",
+        formula: {
+          notation: "max(a + b) = a_upper + b_upper\nmin(a + b) = a_lower + b_lower\nmax(a − b) = a_upper − b_lower\nmin(a − b) = a_lower − b_upper\nmax(ab) = a_upper × b_upper\nmin(ab) = a_lower × b_lower",
+          meaning: "Choose the bounds that push the result to the end you want. Addition pushes both the same way, while subtraction turns the second value around.",
+          example: "For a between 7 and 8 and b between 2 and 3, a − b ranges from 7 − 3 = 4 to 8 − 2 = 6. For a 5 cm by 4 cm rectangle to the nearest centimetre, the area ranges from 4.5 × 3.5 = 15.75 to 5.5 × 4.5 = 24.75 cm².",
+        },
+        quickGo: q("A rectangle measures 8 cm by 3 cm to the nearest centimetre. What is its minimum possible area?", [
+          c("18.75 cm²", true, "Minimum area = 7.5 × 2.5 = 18.75 cm²."),
+          c("24 cm²", false, "This is the reported area 8 × 3. The minimum uses the lower bounds, giving 18.75 cm²."),
+          c("29.75 cm²", false, "This is the maximum area 8.5 × 3.5. The minimum uses the lower bounds, giving 18.75 cm²."),
+          c("21 cm²", false, "This uses 7 × 3, mixing a lower bound with the reported value. The minimum is 7.5 × 2.5 = 18.75 cm²."),
+        ]),
+      },
+      {
+        heading: "Report the interval, not a false precision",
+        paragraphs: [
+          "A result cannot be sharper than the measurements behind it. The two sides are known only to the nearest centimetre, so quoting an area to five decimal places is false precision. The honest report gives the central value together with its bounds, or states the error interval beside a rounded number. That habit stops a learner treating a rounded figure as exact.",
+          "Bounds show when a claim is unsafe. A part may need a length of at least 50 mm. Measure it as 50 mm to the nearest millimetre: that reading has a lower bound of 49.5 mm. That lower bound sits below the threshold, so the measurement does not prove a fit. The central value looked fine, but the bound tells the truth. That is why tolerances appear on an engineering drawing. Choose the bound that matters for the decision, not the number that looks neat.",
+        ],
+        keyTerms: ["false precision", "error interval", "tolerance", "threshold"],
+        question: "A length is 40 mm to the nearest millimetre. What is its lower bound?",
+        choices: [
+          c("39.5 mm", true, "The half-step for the nearest millimetre is 0.5 mm, so the lower bound is 40 − 0.5 = 39.5 mm."),
+          c("39 mm", false, "This subtracts 1 mm. The half-step is 0.5 mm, so the lower bound is 39.5 mm."),
+          c("40.5 mm", false, "This is the upper bound, not the lower bound. The lower bound is 39.5 mm."),
+          c("35 mm", false, "This is the lower bound if the value were rounded to the nearest ten, not the nearest millimetre."),
+        ],
+        why: "The half-step for the nearest millimetre is 0.5 mm, so the lower bound is 40 − 0.5 = 39.5 mm.",
+        rule: "Report a calculated result with its error interval, and use the bound that matters for the decision.",
+        formula: {
+          notation: "measured 50 mm to nearest mm: 49.5 ≤ x < 50.5\nthreshold: at least 50 mm\nlower bound 49.5 < 50, so fit is not proved\nreport: 20 cm² with interval 15.75 to 24.75 cm²",
+          meaning: "A rounded result carries an interval. A claim is only safe if the relevant bound still meets the requirement.",
+          example: "A 5 cm by 4 cm table top to the nearest centimetre has area between 15.75 and 24.75 cm². Reporting 20 cm² alone hides that range.",
+        },
+        quickGo: q("A rod must be at least 80 mm long. It measures 80 mm to the nearest millimetre. What is its lower bound?", [
+          c("79.5 mm", true, "The half-step is 0.5 mm, so the lower bound is 80 − 0.5 = 79.5 mm."),
+          c("79 mm", false, "This subtracts 1 mm. The half-step is 0.5 mm, so the lower bound is 79.5 mm."),
+          c("80.5 mm", false, "This is the upper bound, not the lower bound. The lower bound is 79.5 mm."),
+          c("75 mm", false, "This is the lower bound if the value were rounded to the nearest ten, not the nearest millimetre."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you write the error interval for a value rounded to a given place or significant figure?",
+      "Can you combine bounds for sums, differences, products and quotients?",
+      "Can you use the correct pair of bounds for a maximum or minimum?",
+      "Can you report a result with its interval and judge whether a claim is safe?",
+    ],
+  },
+
+  "loci-constructions": {
+    hook:
+      "A gardener wants a tree 5 metres from a wall and 3 metres from a tap. The wall rule alone gives two parallel lines, one on each side, and the tap rule gives a circle. Where can the tree stand?",
+    why:
+      "Loci are often taught as a list of shapes to learn. The reasoning matters more, because it carries over to new problems. A fixed distance from a point gives a circle, since every radius is equal. A fixed distance from two points gives the perpendicular bisector of the two points.",
+    sections: [
+      {
+        heading: "A locus is a set defined by a condition",
+        paragraphs: [
+          "A locus is the collection of every point that obeys one rule. It is never a single point, unless the rule leaves only one. The wording of the rule decides the shape you draw. Take a fixed point A: all points exactly 4 cm from A form a circle with radius 4 cm. Now change the wording to no more than 4 cm; the locus becomes the whole filled disc, edge included. Read carefully for words such as exactly, at least and at most.",
+          "Distance from a straight line is always measured at right angles. Points a set distance from a line form two parallel lines, one on either side. A line segment has two ends, and past each end the nearest point changes: beyond an endpoint, the closest part of the segment is that endpoint. So around each end the locus is a semicircle, and the full locus is two parallel lines joined by two semicircles.",
+        ],
+        keyTerms: ["locus", "circle", "parallel lines", "semicircle"],
+        question: "What is the locus of points exactly 3 cm from a fixed point P?",
+        choices: [
+          c("A circle of radius 3 cm centred on P", true, "Every point at exactly 3 cm from P lies on the circle with centre P and radius 3 cm."),
+          c("A filled disc of radius 3 cm", false, "A filled disc answers “at most 3 cm”, not “exactly 3 cm”."),
+          c("A line 3 cm from P", false, "A fixed distance from a point gives a circle, not a line."),
+          c("Two parallel lines 3 cm apart", false, "Two parallel lines come from a fixed distance from a line, not a point."),
+        ],
+        why: "Every point at exactly 3 cm from P lies on the circle with centre P and radius 3 cm.",
+        rule: "A locus is the set of points satisfying a rule; an equality gives a boundary and an inequality gives a region.",
+        formula: {
+          notation: "locus = {P : OP = r}\nr = 3 cm ⇒ circle of radius 3 cm\nOP ≤ 3 cm ⇒ filled disc\npoints d cm from a line ⇒ two parallel lines",
+          meaning: "A fixed distance from a point draws a circle. A fixed distance from a line draws two parallel lines, one on each side.",
+          example: "For r = 3 cm, every point on the circle is exactly 3 cm from O. The inside of the circle is not part of the locus; only a rule of “at most” includes it.",
+        },
+        quickGo: q("What is the locus of points 2 cm from a straight line?", [
+          c("Two parallel lines 2 cm from the line", true, "Distance from a line is measured at right angles, so there is a parallel line on each side."),
+          c("A circle of radius 2 cm", false, "A circle comes from a fixed distance from a point, not from a line."),
+          c("One line 2 cm away", false, "Points can lie on either side of the line, so there are two parallel lines."),
+          c("A filled strip 2 cm wide", false, "A filled strip answers “at most 2 cm”, not “exactly 2 cm”."),
+        ]),
+      },
+      {
+        heading: "Equal distances produce bisectors",
+        paragraphs: [
+          "Two points A and B can be equally far from a third point P. Every point with PA equal to PB lies on one special line: the perpendicular bisector of AB. It crosses AB at the midpoint, and it meets AB at 90°. To construct it, set a compass wider than half of AB. Draw arcs of the same radius from A, above and below the segment, then do the same from B with the radius unchanged. Join the two crossing points with a straight edge.",
+          "An angle can also be cut into two equal halves. The line that does this is called the angle bisector, and any point on that line has the same perpendicular distance to each arm. Start with an arc centred on the corner, cutting both arms at D and E. From D, draw an arc inside the angle, and with the same radius draw an arc from E. The two arcs meet at F, and a straight line from the corner through F divides the angle equally.",
+        ],
+        keyTerms: ["perpendicular bisector", "midpoint", "angle bisector", "perpendicular distance"],
+        question: "What is the locus of points equidistant from two points A and B?",
+        choices: [
+          c("The perpendicular bisector of AB", true, "Every point on the perpendicular bisector has equal distances to A and B."),
+          c("A circle through A and B", false, "Points on a circle through A and B are not all equally far from A and B."),
+          c("A line parallel to AB", false, "A parallel line does not keep equal distances to A and B."),
+          c("The midpoint of AB", false, "The midpoint is only one point; the full locus is the whole perpendicular bisector."),
+        ],
+        why: "Every point on the perpendicular bisector has equal distances to A and B.",
+        rule: "Equidistance from two points gives the perpendicular bisector; equidistance from two lines gives the angle bisectors.",
+        formula: {
+          notation: "locus = {P : PA = PB}\n⇒ perpendicular bisector of AB\ncrosses AB at its midpoint at 90°\nangle bisector: equal perpendicular distance to both arms",
+          meaning: "Equal distances to two fixed points place P on the perpendicular bisector. Equal distances to two lines place P on an angle bisector.",
+          example: "To bisect AB, draw equal-radius arcs from A and B above and below AB. Join the two crossing points; the line meets AB at its midpoint at 90°.",
+        },
+        quickGo: q("A point P is equally far from both arms of an angle. Which line contains P?", [
+          c("The angle bisector", true, "Points equally far from both arms lie on the angle bisector of the corner."),
+          c("The perpendicular bisector of a segment", false, "That locus is for equal distances from two points, not two lines."),
+          c("A circle", false, "A circle is the locus for a fixed distance from one point."),
+          c("The corner only", false, "Every point on the angle bisector is equally far from both arms, not only the corner."),
+        ]),
+      },
+      {
+        heading: "Combine loci by intersecting their boundaries",
+        paragraphs: [
+          "Some questions give a point two conditions at the same time. Draw the locus for each condition separately, and the answer is found where the two drawings meet, so you are intersecting the two loci. A tree five metres from a wall lies on two parallel lines, and a tree three metres from a tap lies on a circle. Places that fit both rules sit where the circle cuts the lines. Count those crossing points before you write the answer: a circle might cut a line twice, once, or not at all.",
+          "Sometimes the rule uses inequalities rather than one exact distance. Then each condition describes a region instead of a curve, and the solution is the overlap, the area satisfying both conditions. Its border is built from parts of the two loci. Say which arcs and line pieces make the boundary, and say also which side of each boundary counts. A useful check is to pick one test point inside your region and test it against both conditions.",
+        ],
+        keyTerms: ["intersecting", "region", "boundary", "test point"],
+        question: "A point is 4 m from a wall and 2 m from a tap. How many possible positions can there be at most?",
+        choices: [
+          c("4", true, "The wall gives two parallel lines and the circle can cut each line twice, giving at most four points."),
+          c("2", false, "This counts one line only. There are two parallel lines, so the circle can cut each twice."),
+          c("1", false, "This counts one crossing. The circle can cut each of the two lines twice, giving at most four."),
+          c("0", false, "The circle may miss the lines, but it can also cut them, so the maximum is not zero."),
+        ],
+        why: "The wall gives two parallel lines and the circle can cut each line twice, giving at most four points.",
+        rule: "Combine loci by intersecting their boundaries, and test a point to confirm a shaded region.",
+        formula: {
+          notation: "5 m from a wall: two parallel lines\n3 m from a tap: a circle\nsolution = intersections of the circle with the lines\nat most 4 points (2 per line)",
+          meaning: "Both conditions must hold, so the answer is where the two loci meet. For inequalities, the answer is the overlapping region.",
+          example: "A tree 5 m from a wall and 3 m from a tap must sit where the 3 m circle cuts the two lines 5 m from the wall. Count the crossing points before you answer.",
+        },
+        quickGo: q("A point must be within 3 m of A and within 2 m of B. What is the solution?", [
+          c("The overlap of the two discs", true, "“Within” gives a filled disc for each condition, so both hold in their overlap."),
+          c("The two circles only", false, "“Within” includes the inside of each disc, not only the boundary circles."),
+          c("The points outside both circles", false, "This is the complement of the conditions, not the points satisfying both."),
+          c("The line joining A and B", false, "The solution is a region, not the line joining the two centres."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you describe the locus for a fixed distance from a point or from a line segment?",
+      "Can you construct the perpendicular bisector and the angle bisector with equal-radius arcs?",
+      "Can you combine two loci by finding their intersections and counting the points?",
+      "Can you shade a region for inequalities and check it with a test point?",
+    ],
+  },
+
+  bearings: {
+    hook:
+      "A ship leaves port on a bearing of 060°. To go home, it cannot steer 060° again, because that would take it further out. Which direction takes it straight back?",
+    why:
+      "A bearing is one rule plus some geometry. The rule is easy to state and easy to break: clockwise, from north, three digits. The geometry is what travels to new problems. A journey there and back turns the direction by a half turn, and a journey between two places makes a triangle.",
+    sections: [
+      {
+        heading: "North is the reference line",
+        paragraphs: [
+          "A bearing tells you which way to face. It is an angle, counted clockwise, starting at north. Draw a short line pointing up and call it north; zero sits on that line. Turn to the right and the numbers grow: east is 090°, south is 180°, and west is 270°. The flat edge of the paper never matters; only the north line is the starting point. A whole turn reaches 360°, which points north again.",
+          "Bearings are written with three digits, so they always look the same. The angle 45° becomes 045°, and 5° becomes 005°. This habit stops a reader confusing a bearing with a slope, and it marks the value as a bearing at a glance. Keep the answer from 000° up to but not including 360°; a full turn counts as 000°, not 360°. Some questions give a turn anticlockwise, so subtract that angle from 360° to convert it.",
+        ],
+        keyTerms: ["bearing", "clockwise", "north", "three digits"],
+        question: "What is the bearing of east?",
+        choices: [
+          c("090°", true, "East is a quarter turn clockwise from north, which is 090°."),
+          c("000°", false, "000° is north, not east. East is a quarter turn clockwise, giving 090°."),
+          c("180°", false, "180° is south. East is halfway between north and south, giving 090°."),
+          c("270°", false, "270° is west. East is a quarter turn clockwise from north, giving 090°."),
+        ],
+        why: "East is a quarter turn clockwise from north, which is 090°.",
+        rule: "A bearing is measured clockwise from north and written with three digits from 000° up to but not including 360°.",
+        formula: {
+          notation: "north = 000°\neast = 090°\nsouth = 180°\nwest = 270°\n45° clockwise from north = 045°\n30° anticlockwise from north = 330°",
+          meaning: "Start at north and turn clockwise. Write three digits so the value is clearly a bearing.",
+          example: "A direction 40° east of north is 040°. A direction 40° west of north is 360° − 40° = 320°.",
+        },
+        quickGo: q("What is the bearing of south-west?", [
+          c("225°", true, "South-west is halfway between south 180° and west 270°, which is 225°."),
+          c("135°", false, "135° is south-east, halfway between south and east. South-west is 225°."),
+          c("315°", false, "315° is north-west, halfway between north and west. South-west is 225°."),
+          c("270°", false, "270° is due west. South-west is halfway between south and west, giving 225°."),
+        ]),
+      },
+      {
+        heading: "The back bearing is a half turn",
+        paragraphs: [
+          "Suppose a boat leaves A on a bearing and reaches B. The direction from B back to A is the back bearing. It looks back along the same straight line, so the two directions differ by exactly half a turn. Add 180° to the outward bearing; if the total reaches 360° or more, subtract 360°. Try 060°: adding 180° gives 240°. Try 310°: adding 180° gives 490°, then subtracting 360° gives 130°.",
+          "Every separate leg of a journey has its own bearing. Turning a corner starts a new bearing from the new point, so never add a back bearing to the next leg. Instead, draw a fresh north line at every station. Sketch the points roughly to scale before you calculate anything, and a sketch with those parallel north lines keeps each angle honest. The drawing assumes every north line points in the same direction across the page, which is a good model for a small area of the Earth.",
+        ],
+        keyTerms: ["back bearing", "half a turn", "north line", "station"],
+        question: "What is the back bearing of 070°?",
+        choices: [
+          c("250°", true, "Add 180°: 70° + 180° = 250°, which is in the range 000° up to but not including 360°."),
+          c("110°", false, "This adds 40°, not 180°. The back bearing is 70° + 180° = 250°."),
+          c("290°", false, "This subtracts 70° from 360°. The back bearing is 70° + 180° = 250°."),
+          c("070°", false, "This repeats the outward bearing. The back bearing is a half turn away, 250°."),
+        ],
+        why: "Add 180°: 70° + 180° = 250°, which is in the range 000° up to but not including 360°.",
+        rule: "The back bearing is θ + 180°, adjusted into the range 000° up to but not including 360° by subtracting 360° if needed.",
+        formula: {
+          notation: "back bearing = θ + 180° (mod 360°)\n060° → 240°\n310° + 180° = 490° → 490° − 360° = 130°\n070° → 250°",
+          meaning: "The return direction is a half turn from the outward direction. If the sum passes 360°, subtract 360°.",
+          example: "A ship sails from A to B on 060°. The bearing of A from B is 060° + 180° = 240°.",
+        },
+        quickGo: q("What is the back bearing of 200°?", [
+          c("020°", true, "200° + 180° = 380°, and subtracting 360° gives 020°."),
+          c("380°", false, "This is the raw sum, but a bearing must lie from 000° up to but not including 360°."),
+          c("160°", false, "This subtracts 200° from 360°. The back bearing is 200° + 180° = 380°, then 020°."),
+          c("180°", false, "This is only the half turn, not the back bearing. 200° + 180° gives 020°."),
+        ]),
+      },
+      {
+        heading: "Bearings turn into triangle problems",
+        paragraphs: [
+          "Two routes leaving one point form the arms of an angle. Subtract the smaller bearing from the larger one; if the difference is more than 180°, subtract it from 360°. That result is the angle inside the triangle, the included angle between the two sides. Now pick the right rule: if you know two sides and the angle between them, use the cosine rule; if you know a matching side and angle pair, the sine rule fits. The bearings help you build the triangle, so work through the triangle to find lengths or missing angles.",
+          "An angle found by a rule is not yet a heading. Turn it back into a bearing and think about direction, because the same sized angle could point towards many headings. A sketch shows which side of north your answer lies on. Draw north, then the direction, then mark the angle. Write the answer with three digits, just as the question expects. If a total passes 360°, subtract 360° to bring it back. For example, an angle of 40° east of north is 040°, and 40° west of north is 320°.",
+        ],
+        keyTerms: ["included angle", "cosine rule", "sine rule", "heading"],
+        question: "Two ships leave a port on bearings 040° and 100°. What is the angle between their routes?",
+        choices: [
+          c("60°", true, "Both bearings start from the same north line, so the angle between them is 100° − 40° = 60°."),
+          c("140°", false, "This adds the bearings. The angle between the routes is their difference, 60°."),
+          c("80°", false, "This subtracts 20° from 100°. The angle between the routes is 100° − 40° = 60°."),
+          c("40°", false, "This is one bearing only. The angle between the routes is 100° − 40° = 60°."),
+        ],
+        why: "Both bearings start from the same north line, so the angle between them is 100° − 40° = 60°.",
+        rule: "The angle between two routes from one point is the difference of their bearings, adjusted by 360° if it exceeds 180°; then use the cosine or sine rule.",
+        formula: {
+          notation: "included angle = larger bearing − smaller bearing\nif difference > 180°, included angle = 360° − difference\n100° − 40° = 60°\nc² = a² + b² − 2ab cos C\nfor a = 8, b = 5, C = 60°: c² = 64 + 25 − 40 = 49, c = 7",
+          meaning: "Subtract the bearings to get the angle at the shared point. If the difference is more than 180°, subtract it from 360° to get the smaller angle inside the triangle.",
+          example: "Two ships leave a port, one sailing 8 km on 030° and the other 5 km on 090°. The angle is 60°, so c² = 64 + 25 − 2 × 8 × 5 × 0.5 = 49 and c = 7 km. For bearings 010° and 300°, the difference is 290°, so the included angle is 360° − 290° = 70°.",
+        },
+        quickGo: q("Two ships leave a port on bearings 020° and 080°, sailing 6 km and 4 km. How far apart are they?", [
+          c("√28 km", true, "The angle is 60°, so c² = 36 + 16 − 24 = 28 and c = √28 km."),
+          c("√76 km", false, "This adds the cross term instead of subtracting it. The cosine rule subtracts 2ab cos C, giving √28 km."),
+          c("√52 km", false, "This omits the cross term 2ab cos C. Including it gives c² = 28."),
+          c("10 km", false, "This adds the two sides. The angle between them is 60°, so the distance is √28 km."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you measure and write a bearing clockwise from north with three digits?",
+      "Can you find a back bearing by adding 180° and adjusting into range?",
+      "Can you find the included angle between two routes from their bearings?",
+      "Can you use the cosine or sine rule and convert the result back to a bearing?",
+    ],
+  },
+
+  "proportional-graphs": {
+    hook:
+      "A shop sells notebooks at one price. Twice as many notebooks cost twice as much, and the graph of cost against number is straight and starts at zero. A car on a fixed journey behaves differently: twice the speed means half the time. How can one word describe both relationships?",
+    why:
+      "Direct and inverse proportion are often two formulas to memorise. The graph tells you which one fits: a straight line through the origin is direct, and a curve that never touches an axis is inverse. The constant of proportionality links the two quantities, so one known pair gives every other pair.",
+    sections: [
+      {
+        heading: "Direct proportion keeps the ratio fixed",
+        paragraphs: [
+          "In direct proportion, y divided by x never changes. Call that fixed value k; then the rule is y = kx. Every pair on the line gives the same ratio, and the graph is a straight line that passes through the origin. Zero of x gives zero of y, and the gradient of that line is k. Double x and y doubles; triple x and y triples.",
+          "A straight line that misses the origin is not direct proportion. It may have a fixed starting cost, and then the ratio y/x changes as x grows. The origin is part of the definition, not a drawing detail. Read the axes before you decide: a taxi fare with a fixed charge is one example, because its graph starts above zero. The 5 in y = 2x + 5 is that starting charge, and at x = 0 the fare is already 5.",
+        ],
+        keyTerms: ["direct proportion", "ratio", "origin", "gradient"],
+        question: "y is directly proportional to x, and y = 12 when x = 4. What is k?",
+        choices: [
+          c("3", true, "Direct proportion means y = kx, so k = y/x = 12/4 = 3."),
+          c("48", false, "This multiplies 12 by 4. Direct proportion uses the ratio y/x = 12/4 = 3."),
+          c("8", false, "This subtracts 4 from 12. The constant is the ratio 12/4 = 3."),
+          c("1/3", false, "This is the reciprocal of the constant. k = y/x = 12/4 = 3."),
+        ],
+        why: "Direct proportion means y = kx, so k = y/x = 12/4 = 3.",
+        rule: "Direct proportion means y = kx: the ratio y/x is constant and the graph is a straight line through the origin.",
+        formula: {
+          notation: "y = kx\ny/x = k\ny = 6 when x = 4 ⇒ k = 6/4 = 1.5\nthen x = 10 ⇒ y = 1.5 × 10 = 15",
+          meaning: "The constant k is the value of y for one unit of x, and it is the gradient of the line. The line must pass through (0, 0).",
+          example: "For y = 1.5x, the points (0, 0), (2, 3), (4, 6) and (10, 15) lie on one straight line through the origin.",
+        },
+        quickGo: q("y is directly proportional to x, and y = 20 when x = 5. What is y when x = 8?", [
+          c("32", true, "k = 20/5 = 4, so y = 4 × 8 = 32."),
+          c("23", false, "This adds the increase in x (8 − 5 = 3) to 20 instead of multiplying by k = 4."),
+          c("2.5", false, "This treats the relationship as inverse: 20/8 = 2.5. Direct proportion gives 32."),
+          c("40", false, "This doubles 20. Since x rises from 5 to 8, y = 4 × 8 = 32."),
+        ]),
+      },
+      {
+        heading: "Inverse proportion keeps the product fixed",
+        paragraphs: [
+          "Inverse proportion keeps a product fixed, not a ratio. Multiply the two quantities and the answer never changes. Call that product k; then the rule is y = k/x. The graph is a curve that bends towards both axes. It never touches an axis, because y can never be zero. As x grows, y shrinks; as x gets close to zero, y grows without limit. Doubling x halves y.",
+          "A falling straight line is not inverse proportion. That line also drops as x rises, so the pattern looks similar, but a straight line crosses an axis in the end and its product xy is not constant. Multiply a few pairs on y = 10 − x and see the product change. Inverse proportion keeps xy at 24 in every pair, while a subtraction pattern falls by a fixed amount instead. A fixed journey is the everyday example: twice the speed takes half the time, so speed times time stays the same.",
+        ],
+        keyTerms: ["inverse proportion", "product", "curve", "constant"],
+        question: "y is inversely proportional to x, and y = 8 when x = 3. What is k?",
+        choices: [
+          c("24", true, "Inverse proportion means xy = k, so k = 8 × 3 = 24."),
+          c("8/3", false, "This is the ratio y/x, which belongs to direct proportion. Inverse proportion uses the product 24."),
+          c("11", false, "This adds 8 and 3. The constant is the product 8 × 3 = 24."),
+          c("3/8", false, "This is the reciprocal of the ratio. The constant is the product 8 × 3 = 24."),
+        ],
+        why: "Inverse proportion means xy = k, so k = 8 × 3 = 24.",
+        rule: "Inverse proportion means y = k/x: the product xy is constant and the graph is a curve that never touches an axis.",
+        formula: {
+          notation: "y = k/x\nxy = k\ny = 6 when x = 4 ⇒ k = 24\nthen x = 8 ⇒ y = 24/8 = 3",
+          meaning: "The constant k is the fixed product xy. Doubling x halves y, and the curve approaches both axes without touching them.",
+          example: "For y = 24/x, the points (1, 24), (2, 12), (3, 8), (4, 6) and (8, 3) all have xy = 24.",
+        },
+        quickGo: q("y is inversely proportional to x, and y = 10 when x = 2. What is y when x = 5?", [
+          c("4", true, "k = 10 × 2 = 20, so y = 20/5 = 4."),
+          c("25", false, "This treats the relationship as direct: y = 5 × 5 = 25. Inverse proportion gives 4."),
+          c("10", false, "This repeats the original y. Since x rises from 2 to 5, y falls to 4."),
+          c("2", false, "This is the original x, not the new y. y = 20/5 = 4."),
+        ]),
+      },
+      {
+        heading: "Choose the model from the relationship",
+        paragraphs: [
+          "Two points can fit more than one model, so test both. Direct proportion needs a constant ratio, and inverse proportion needs a constant product. With several pairs, work out both values in a table; the one that stays steady is the model. A steady difference means neither model fits. With a description, reason about the cause instead: a fixed distance makes speed and time inverse, and a fixed price makes cost and quantity direct. Ask what happens when one quantity doubles, and the answer names the model.",
+          "The constant carries units, and the units say what it means. In a direct model, k is the amount of y for each unit of x. In an inverse model, k is a product, so its units are multiplied. Units tell a rate from a total, and they also catch an upside-down model. A tidy number with the wrong units is still wrong. Suppose 4 pens cost £6; then k is £1.50 for each pen. Suppose 6 painters take 4 days; then k is 24 painter-days.",
+        ],
+        keyTerms: ["constant ratio", "constant product", "units", "model"],
+        question: "A fixed journey is driven at different speeds. How are speed and time related?",
+        choices: [
+          c("Inversely proportional", true, "A fixed distance means speed × time is constant, so doubling speed halves time."),
+          c("Directly proportional", false, "Direct proportion would make speed and time rise together, but a fixed journey makes time fall as speed rises."),
+          c("Linearly with a positive intercept", false, "A fixed journey gives a constant product, not a straight-line graph with an intercept."),
+          c("Not related", false, "Speed and time are linked by the fixed distance, so they are related."),
+        ],
+        why: "A fixed distance means speed × time is constant, so doubling speed halves time.",
+        rule: "Choose direct proportion for a constant ratio and inverse proportion for a constant product; check the units of k.",
+        formula: {
+          notation: "direct: y/x = k, y = kx\ninverse: xy = k, y = k/x\n4 pens cost £6 ⇒ k = £1.50 per pen\n6 painters take 4 days ⇒ k = 24 painter-days",
+          meaning: "A steady ratio names direct proportion, and a steady product names inverse proportion. The units of k say whether it is a rate or a total.",
+          example: "For 4 pens costing £6, k = 6/4 = £1.50 per pen, so 10 pens cost £15. For 6 painters taking 4 days, k = 24 painter-days, so 8 painters take 3 days.",
+        },
+        quickGo: q("A table shows xy = 36 for every pair. What relationship is this?", [
+          c("y = 36/x", true, "A constant product xy = 36 rearranges to y = 36/x, the inverse proportion rule."),
+          c("y = 36x", false, "This is direct proportion, where y/x is constant. A constant product gives y = 36/x."),
+          c("y = 36 − x", false, "This is a linear relationship with a constant sum, not a constant product."),
+          c("y = x/36", false, "This rearranges to xy = x²/36, which is not constant. The rule is y = 36/x."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you recognise direct proportion from a constant ratio and a line through the origin?",
+      "Can you recognise inverse proportion from a constant product and a curve that misses both axes?",
+      "Can you tell a linear graph with an intercept from direct proportion?",
+      "Can you choose the model from a table or a description and interpret the units of k?",
+    ],
+  },
+
+  "quadratic-graphs": {
+    hook:
+      "A ball goes up, slows, turns and falls. Its height over time is a quadratic, and the graph holds the whole story. What do the roots and the vertex tell you about the ball?",
+    why:
+      "Plotting points gives a shape, but no reason. The algebra gives the structure: factorise for the roots, complete the square for the vertex, and read the y-intercept from the constant. The axis of symmetry sits halfway between the roots, so a sketch becomes an argument.",
+    sections: [
+      {
+        heading: "The coefficient of x² decides the shape",
+        paragraphs: [
+          "Every quadratic graph is a curve called a parabola. Its equation has the form y = ax² + bx + c. The sign of a tells you which way the arms point: when a is positive, both arms rise and the curve has a lowest point; when a is negative, both arms fall and the curve has a highest point. A bigger value of a squeezes the curve narrower, and a small fraction below one widens it. The number c is the height where the curve meets the y-axis, because putting x equal to zero leaves only c; that point is the y-intercept.",
+          "Where the curve crosses the x-axis, the value of y is zero, and those crossing points are the roots of the equation. A quadratic can cross twice, touch once or miss the axis. The discriminant, written b² − 4ac, settles which case occurs: a positive result means two separate crossings, zero means the curve just touches the axis, and a negative result means the curve never reaches y = 0. The graph and the algebra must tell the same story.",
+        ],
+        keyTerms: ["parabola", "y-intercept", "roots", "discriminant"],
+        question: "For y = x² − 5x + 6, what is the y-intercept?",
+        choices: [
+          c("6", true, "Put x = 0: y = 0 − 0 + 6 = 6, so the curve meets the y-axis at (0, 6)."),
+          c("−5", false, "This is the coefficient of x. The y-intercept is the constant term, 6."),
+          c("1", false, "This is the coefficient of x². The y-intercept is the constant term, 6."),
+          c("0", false, "This would mean the curve passes through the origin. At x = 0, y = 6."),
+        ],
+        why: "Put x = 0: y = 0 − 0 + 6 = 6, so the curve meets the y-axis at (0, 6).",
+        rule: "The sign of a decides whether a parabola opens upward or downward, and c is the y-intercept.",
+        formula: {
+          notation: "y = ax² + bx + c\na > 0 opens upward; a < 0 opens downward\ny-intercept = c\nroots: y = 0\ndiscriminant = b² − 4ac\n> 0 two roots; = 0 one root; < 0 no real roots",
+          meaning: "The coefficient a sets the direction and width, c gives the y-intercept, and the discriminant counts the x-intercepts.",
+          example: "For y = x² − 4x + 3, a = 1 > 0 so the parabola opens upward, c = 3 so the y-intercept is (0, 3), and b² − 4ac = 16 − 12 = 4 > 0 so there are two roots.",
+        },
+        quickGo: q("How many times does y = x² + 2x + 5 cross the x-axis?", [
+          c("0", true, "b² − 4ac = 4 − 20 = −16 < 0, so the curve never reaches y = 0."),
+          c("1", false, "One crossing needs b² − 4ac = 0. Here it is −16, so there are no crossings."),
+          c("2", false, "Two crossings need b² − 4ac > 0. Here it is −16, so there are no crossings."),
+          c("3", false, "A quadratic can cross the x-axis at most twice, and here it does not cross at all."),
+        ]),
+      },
+      {
+        heading: "Completing the square locates the vertex",
+        paragraphs: [
+          "Rewriting a quadratic by completing the square shows the turning point at a glance. The pattern looks like y = (x − h)² + k. A square can never be negative, so its smallest value is zero, and that happens when x equals h. At that moment y equals k, so the point (h, k) is the vertex. When the arms point upward, the vertex is a minimum; a reflected pattern such as y = −(x − h)² + k gives a maximum instead.",
+          "Take y = x² − 4x + 3. Completing the square turns it into (x − 2)² − 1, so the vertex is (2, −1). The vertical line through a vertex cuts the curve into two mirror halves, and that line is the axis of symmetry, with equation x = h. When two roots exist, the axis lies exactly halfway between them: add the roots and halve the total. For roots 1 and 3, the midpoint is 2, which agrees with the vertex at x = 2.",
+        ],
+        keyTerms: ["completing the square", "vertex", "minimum", "axis of symmetry"],
+        question: "What is the vertex of y = (x − 3)² + 2?",
+        choices: [
+          c("(3, 2)", true, "The bracket is zero at x = 3, and then y = 2, so the vertex is (3, 2)."),
+          c("(−3, 2)", false, "The sign of the x-coordinate is wrong: x − 3 = 0 gives x = 3, not −3."),
+          c("(3, −2)", false, "The sign of the y-coordinate is wrong: the constant is +2, so y = 2."),
+          c("(−3, −2)", false, "Both signs are wrong: x − 3 = 0 gives x = 3 and the constant is +2."),
+        ],
+        why: "The bracket is zero at x = 3, and then y = 2, so the vertex is (3, 2).",
+        rule: "The completed-square form y = (x − h)² + k gives the vertex (h, k) and the axis of symmetry x = h.",
+        formula: {
+          notation: "y = (x − h)² + k ⇒ vertex (h, k), axis x = h\ny = x² − 4x + 3 = (x − 2)² − 1\nvertex (2, −1), axis x = 2\nroots 1 and 3: midpoint (1 + 3)/2 = 2",
+          meaning: "The bracket is zero at x = h, so the smallest or largest y is k. The axis of symmetry is the vertical line through the vertex.",
+          example: "For y = (x + 2)² − 9, the bracket is zero at x = −2, so the vertex is (−2, −9) and the axis is x = −2.",
+        },
+        quickGo: q("What is the vertex of y = (x + 4)² − 5?", [
+          c("(−4, −5)", true, "Set x + 4 = 0 to get x = −4, and then y = −5, so the vertex is (−4, −5)."),
+          c("(4, −5)", false, "The x-coordinate has the wrong sign: x + 4 = 0 gives x = −4."),
+          c("(−4, 5)", false, "The y-coordinate has the wrong sign: the constant is −5, so y = −5."),
+          c("(4, 5)", false, "Both signs are wrong: x + 4 = 0 gives x = −4 and the constant is −5."),
+        ]),
+      },
+      {
+        heading: "Sketch the shape from the algebra",
+        paragraphs: [
+          "A reliable sketch shows four features, not a scatter of plotted points. Mark the roots on the x-axis where the curve crosses, mark the y-intercept where x is zero, mark the vertex with a clear minimum or maximum, and make the arms follow the sign of a. Those four pieces fix the shape well enough to answer questions, and they show where the graph is positive or negative. A short table of values can add detail, but it should not decide the shape.",
+          "The same sketch solves quadratic inequalities. Picture a curve that opens upward and crosses at 1 and 3. Between those roots the curve dips below the x-axis, and outside them both arms rise above it. So x² − 4x + 3 is negative for values strictly between 1 and 3, and positive when x is less than 1 or greater than 3. Reading this from a sketch works only when your roots and direction are right.",
+        ],
+        keyTerms: ["sketch", "roots", "vertex", "quadratic inequalities"],
+        question: "For y = x² − 4x + 3, where is the graph below the x-axis?",
+        choices: [
+          c("Between x = 1 and x = 3", true, "The curve opens upward and crosses at 1 and 3, so it dips below the axis between the roots."),
+          c("x < 1 or x > 3", false, "This is where the curve is above the x-axis, not below it."),
+          c("Only at x = 2", false, "The vertex at x = 2 is the lowest point, but the curve stays below the axis from x = 1 to x = 3."),
+          c("Everywhere", false, "The curve crosses the x-axis at 1 and 3, so it is not below the axis everywhere."),
+        ],
+        why: "The curve opens upward and crosses at 1 and 3, so it dips below the axis between the roots.",
+        rule: "Sketch a quadratic from its roots, y-intercept, vertex and the sign of a, then read inequalities from the curve.",
+        formula: {
+          notation: "y = x² − 4x + 3 = (x − 1)(x − 3)\nroots 1 and 3; y-intercept 3; vertex (2, −1)\nopens upward (a = 1 > 0)\ny < 0 for 1 < x < 3\ny > 0 for x < 1 or x > 3",
+          meaning: "The roots and the sign of a show where the curve is above or below the x-axis. The vertex and y-intercept fix the shape.",
+          example: "The sketch of y = x² − 4x + 3 passes through (0, 3), (1, 0), (2, −1), (3, 0) and (4, 3), so it is negative only between x = 1 and x = 3.",
+        },
+        quickGo: q("For y = (x − 2)(x + 1), where is the graph below the x-axis?", [
+          c("−1 < x < 2", true, "The roots are −1 and 2, and a = 1 > 0, so the curve is below the axis between them."),
+          c("x < −1 or x > 2", false, "This is where the curve is above the x-axis, not below it."),
+          c("−2 < x < 1", false, "The roots are −1 and 2, not −2 and 1. The curve is below the axis between −1 and 2."),
+          c("x > 0", false, "This includes values above the axis. The curve is below the axis only between −1 and 2."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you use the sign of a and the value c to describe a parabola's direction and y-intercept?",
+      "Can you use the discriminant to count the real roots of a quadratic?",
+      "Can you complete the square to find the vertex and the axis of symmetry?",
+      "Can you sketch a quadratic from its key features and solve a quadratic inequality?",
+    ],
+  },
+
+  "algebraic-fractions": {
+    hook:
+      "The fraction (x² − 9)/(x + 3) looks hard until the top is factorised. Then it is (x − 3)(x + 3) over (x + 3), and the common bracket cancels. What condition must stay beside the simplified answer?",
+    why:
+      "An algebraic fraction is an ordinary fraction with letters, and the same rules hold. Factorise before you cancel, and build a common denominator before you add. Multiply through before you solve. The new part is the domain: cancelling leaves a hole, and multiplying can add a false solution.",
+    sections: [
+      {
+        heading: "Factorise before cancelling",
+        paragraphs: [
+          "A fraction can shrink only when its top and its bottom share a factor. Take (x² − 9)/(x + 3). The top is a difference of squares, so it factorises to (x − 3)(x + 3). Now the bracket x + 3 appears above and below the line; cancel that shared bracket and x − 3 remains. Many learners try to cancel single letters straight away, and that fails: in (x + 2)/3, the x does not divide the 3. You may remove a factor, and never an addend.",
+          "The cancelled factor can itself be zero. In the example, x + 3 = 0 when x = −3, so the original fraction is undefined there because its bottom is zero. The simplified form x − 3 gives −6 at x = −3, so the two expressions disagree at that one point. Write x ≠ −3 beside the answer. Cancelling assumes the bracket you remove is not zero, and every cancelled factor needs this check.",
+        ],
+        keyTerms: ["factor", "difference of squares", "undefined", "cancelled factor"],
+        question: "Simplify (x² − 16)/(x + 4).",
+        choices: [
+          c("x − 4, x ≠ −4", true, "(x² − 16) = (x − 4)(x + 4), so the x + 4 cancels, leaving x − 4 with x ≠ −4."),
+          c("x − 4, for all x", false, "This misses the hole at x = −4, where the original denominator is zero."),
+          c("x + 4, x ≠ 4", false, "This cancels the wrong factor. The shared factor is x + 4, leaving x − 4."),
+          c("x² − 4", false, "This cancels only the 4s, which are terms, not factors."),
+        ],
+        why: "(x² − 16) = (x − 4)(x + 4), so the x + 4 cancels, leaving x − 4 with x ≠ −4.",
+        rule: "Factorise top and bottom, cancel whole factors only, and state the values that make a cancelled factor zero.",
+        formula: {
+          notation: "(x² − 9)/(x + 3) = (x − 3)(x + 3)/(x + 3) = x − 3, x ≠ −3\ncheck x = 5: 16/8 = 2 and 5 − 3 = 2\n(x + 2)/3 cannot cancel the x",
+          meaning: "Only common factors cancel. The simplified expression keeps the restriction from the original denominator.",
+          example: "For (x² − 16)/(x + 4), factorise to (x − 4)(x + 4)/(x + 4) = x − 4, with x ≠ −4.",
+        },
+        quickGo: q("Simplify (x² − 25)/(x − 5).", [
+          c("x + 5, x ≠ 5", true, "(x² − 25) = (x − 5)(x + 5), so the x − 5 cancels, leaving x + 5 with x ≠ 5."),
+          c("x + 5, for all x", false, "This misses the hole at x = 5, where the original denominator is zero."),
+          c("x − 5, x ≠ 5", false, "This cancels the wrong factor. The shared factor is x − 5, leaving x + 5."),
+          c("x² + 5", false, "This cancels only the 5s, which are terms, not factors."),
+        ]),
+      },
+      {
+        heading: "A common denominator is built from factors",
+        paragraphs: [
+          "Adding fractions needs equal bottoms. For 1/x and 1/(x + 1), the bottoms x and x + 1 differ. Multiply the top and bottom of the first by (x + 1), and multiply the second by x. Now both share the common denominator x(x + 1). Do not add the bottoms to get 2x + 1; that slip is a common exam error. The numerators become (x + 1) and x, and adding them gives 2x + 1, so the sum is (2x + 1)/(x(x + 1)).",
+          "Sometimes the two bottoms already share a factor. Look at 1/(x + 1) and 1/(x + 1)². The smallest common denominator here is (x + 1)²; using (x + 1)³ also works, but it forces extra cancelling later. Factorise each bottom first to see what they share, then build the smallest denominator that fits. Subtraction follows the same plan: change the plus to a minus and subtract the numerators, while the denominator stays the same.",
+        ],
+        keyTerms: ["common denominator", "factorise", "numerator", "denominator"],
+        question: "What is the common denominator for 1/x and 1/(x + 2)?",
+        choices: [
+          c("x(x + 2)", true, "The distinct factors are x and x + 2, so the smallest common denominator is x(x + 2)."),
+          c("2x + 2", false, "This adds the denominators. The common denominator is the product x(x + 2)."),
+          c("x + 2", false, "This omits the factor x. Both fractions need x(x + 2) on the bottom."),
+          c("x² + 2", false, "This squares x but leaves 2 unchanged. The product is x(x + 2) = x² + 2x."),
+        ],
+        why: "The distinct factors are x and x + 2, so the smallest common denominator is x(x + 2).",
+        rule: "Build the smallest common denominator from the distinct factors, then add or subtract only the numerators.",
+        formula: {
+          notation: "1/x + 1/(x + 1) = (x + 1)/(x(x + 1)) + x/(x(x + 1)) = (2x + 1)/(x(x + 1))\n1/(x + 1) + 1/(x + 1)² = (x + 1 + 1)/(x + 1)² = (x + 2)/(x + 1)²",
+          meaning: "Each fraction is multiplied top and bottom by the factor its own denominator lacks. The denominators are never added together.",
+          example: "For 1/x + 1/(x + 1), the common denominator is x(x + 1), so the sum is (2x + 1)/(x(x + 1)), with x ≠ 0 and x ≠ −1.",
+        },
+        quickGo: q("Write 1/x + 1/(x − 1) as a single fraction.", [
+          c("(2x − 1)/(x(x − 1))", true, "The common denominator is x(x − 1), and the numerators are (x − 1) + x = 2x − 1."),
+          c("(2x + 1)/(x(x − 1))", false, "The numerator sign is wrong: (x − 1) + x = 2x − 1, not 2x + 1."),
+          c("2/(2x − 1)", false, "This adds the denominators. The common denominator is x(x − 1)."),
+          c("1/(x(x − 1))", false, "This omits the numerators. They add to (x − 1) + x = 2x − 1."),
+        ]),
+      },
+      {
+        heading: "Multiplying through can create false solutions",
+        paragraphs: [
+          "To solve 3/(x − 1) = 2, first note that x cannot equal 1. Then multiply both sides by x − 1. The left side becomes 3 and the right side becomes 2(x − 1), so 3 = 2x − 2, which gives x = 2.5. Check the candidate in the original: 3/(2.5 − 1) = 3/1.5 = 2, so the answer works.",
+          "Some equations give a candidate that fails. Consider x/(x − 2) = 2/(x − 2). Cross multiplying gives x = 2, but x = 2 makes both bottoms zero, so the original equation has no value there. Such a candidate is extraneous and must be rejected, so this equation has no solution at all. Checking every candidate in the original catches this; checking only the cleared equation would not.",
+          "Dividing by a fraction means multiplying by its reciprocal. Take x/(x − 2) divided by 3/(x − 2). Flip the second fraction and multiply: x/(x − 2) × (x − 2)/3 = x/3 for x ≠ 2. Simplifying keeps an expression, while solving finds a value; both need the forbidden values listed first, and the final answer carries the condition the algebra created.",
+        ],
+        keyTerms: ["extraneous", "reciprocal", "forbidden values", "candidate"],
+        question: "Solve 4/(x − 2) = 2.",
+        choices: [
+          c("x = 4", true, "Multiply by x − 2: 4 = 2(x − 2), so 4 = 2x − 4 and x = 4; x ≠ 2."),
+          c("x = 2", false, "x = 2 makes the denominator zero, so it is forbidden and cannot be the solution."),
+          c("x = 3", false, "Check: 4/(3 − 2) = 4, not 2. The solution is x = 4."),
+          c("x = 6", false, "Check: 4/(6 − 2) = 1, not 2. The solution is x = 4."),
+        ],
+        why: "Multiply by x − 2: 4 = 2(x − 2), so 4 = 2x − 4 and x = 4; x ≠ 2.",
+        rule: "List forbidden values first, multiply through, then reject any candidate that makes an original denominator zero.",
+        formula: {
+          notation: "3/(x − 1) = 2, x ≠ 1\n3 = 2(x − 1) ⇒ 3 = 2x − 2 ⇒ x = 2.5\ncheck: 3/(2.5 − 1) = 3/1.5 = 2\nx/(x − 2) = 2/(x − 2) ⇒ x = 2, rejected because x ≠ 2",
+          meaning: "Multiplying by a denominator can introduce a value that makes it zero. Check every candidate in the original equation.",
+          example: "For x/(x − 2) = 2/(x − 2), cross multiplying gives x = 2, but x = 2 makes both denominators zero, so there is no solution.",
+        },
+        quickGo: q("Solve 6/(x + 1) = 3.", [
+          c("x = 1", true, "Multiply by x + 1: 6 = 3(x + 1), so 6 = 3x + 3 and x = 1; x ≠ −1."),
+          c("x = −1", false, "x = −1 makes the denominator zero, so it is forbidden and cannot be the solution."),
+          c("x = 2", false, "Check: 6/(2 + 1) = 2, not 3. The solution is x = 1."),
+          c("x = 3", false, "Check: 6/(3 + 1) = 1.5, not 3. The solution is x = 1."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you factorise and cancel only common factors in an algebraic fraction?",
+      "Can you state the values that make a denominator zero and exclude them?",
+      "Can you build a common denominator from factors to add or subtract fractions?",
+      "Can you solve an equation by multiplying through and reject extraneous solutions?",
+    ],
+  },
+
+  iteration: {
+    hook:
+      "A calculator's solve button does not factorise. It starts with a guess, applies a rule, and feeds the result back in. How can repeating a simple rule settle on a root?",
+    why:
+      "Iteration is number work, not symbol work. The equation is rewritten as x = g(x), and each output becomes the next input. A good rearrangement closes in fast, while a poor one drifts away even when the root is the same. This lesson starts with a simple rule, so convergence is visible.",
+    sections: [
+      {
+        heading: "A rearrangement turns a root into a fixed point",
+        paragraphs: [
+          "Some equations cannot be neatly solved by factorising, and iteration offers a way to approximate their roots. First rewrite the equation in the form x = g(x). For x³ + x = 20, one rewrite is x = ∛(20 − x), where the right-hand side is the rule g. A root of the original makes both sides equal, so the input matches the output; such a value is called a fixed point of g.",
+          "The notation xₙ₊₁ = g(xₙ) marks the step number. A small number beside x is a step label, not a power. Start with x₀, a chosen starting value, then x₁ = g(x₀) and x₂ = g(x₁). Pick the rearrangement with care: x = (x + 2)/x and x = x² − 2 both rearrange x² − x − 2 = 0, yet one can close in while the other moves away. Near the root 2, the second has a gradient of 4, so a gap there is multiplied by about four each step.",
+        ],
+        keyTerms: ["iteration", "fixed point", "rearrangement", "starting value"],
+        question: "If xₙ₊₁ = (xₙ + 5)/2 and x₀ = 1, what is x₁?",
+        choices: [
+          c("3", true, "x₁ = (1 + 5)/2 = 6/2 = 3."),
+          c("2.5", false, "This divides 5 by 2 and ignores x₀. x₁ = (1 + 5)/2 = 3."),
+          c("6", false, "This adds 1 and 5 but forgets to divide by 2. x₁ = 6/2 = 3."),
+          c("4", false, "This is x₂, not x₁. x₁ = (1 + 5)/2 = 3."),
+        ],
+        why: "x₁ = (1 + 5)/2 = 6/2 = 3.",
+        rule: "An iteration rewrites an equation as x = g(x) and feeds each output back as the next input.",
+        formula: {
+          notation: "xₙ₊₁ = g(xₙ)\nfixed point: x = g(x)\nx³ + x = 20 ⇒ x = ∛(20 − x)\nx² − x − 2 = 0 ⇒ x = (x + 2)/x or x = x² − 2",
+          meaning: "A fixed point of g is a root of the original equation. The step label n counts iterations and is not a power.",
+          example: "For g(x) = (x + 5)/2 with x₀ = 1, x₁ = (1 + 5)/2 = 3 and x₂ = (3 + 5)/2 = 4. The fixed point is x = 5, because 5 = (5 + 5)/2.",
+        },
+        quickGo: q("If xₙ₊₁ = xₙ² − 3 and x₀ = 2, what is x₁?", [
+          c("1", true, "x₁ = 2² − 3 = 4 − 3 = 1."),
+          c("4", false, "This squares 2 but forgets to subtract 3. x₁ = 4 − 3 = 1."),
+          c("7", false, "This adds 3 instead of subtracting it. x₁ = 4 − 3 = 1."),
+          c("−1", false, "This has the wrong sign: 2² − 3 = 4 − 3 = 1, not −1."),
+        ]),
+      },
+      {
+        heading: "Convergence is a shrinking gap",
+        paragraphs: [
+          "Start with x₀ = 1 and use xₙ₊₁ = (xₙ + 5)/2. The values go 1, 3, 4, 4.5, 4.75 and so on. The gaps are 2, 1, 0.5 and 0.25, so each gap is half the gap before it. The sequence settles toward the fixed point 5, and a sequence like this is said to converge. The rule has gradient 1/2, and its size is below one, which is why every step shrinks the gap.",
+          "Other sequences behave badly. A poor rearrangement makes the gaps grow, and the values then run away from the root; that behaviour is called divergence. Some rules swing between two values forever, which is oscillation and never settles. Test a few steps before you trust a rule, and watch the gaps rather than one value alone. A single quiet step can still be the start of a drift, so write down every value so you can see the pattern.",
+        ],
+        keyTerms: ["converge", "divergence", "oscillation", "gaps"],
+        question: "A sequence goes 10, 7, 5.5, 4.75. What is happening to the gaps?",
+        choices: [
+          c("They are halving", true, "The gaps are 3, 1.5 and 0.75, so each gap is half the one before."),
+          c("They are doubling", false, "The gaps are 3, 1.5 and 0.75, which shrink rather than double."),
+          c("They are constant", false, "The gaps change from 3 to 1.5 to 0.75, so they are not constant."),
+          c("They are growing", false, "The gaps are shrinking: 3, 1.5, 0.75. They are not growing."),
+        ],
+        why: "The gaps are 3, 1.5 and 0.75, so each gap is half the one before.",
+        rule: "An iteration converges when the gaps shrink toward zero; growing gaps mean divergence and a two-value swing is oscillation.",
+        formula: {
+          notation: "g(x) = (x + 5)/2, x₀ = 1\nx₁ = 3, x₂ = 4, x₃ = 4.5, x₄ = 4.75\ngaps: 2, 1, 0.5, 0.25\nfixed point: x = 5\ngradient 1/2 < 1 ⇒ gaps shrink",
+          meaning: "When the rule's gradient near the fixed point has size below one, each step shrinks the gap and the sequence converges.",
+          example: "Starting at 1, the rule (x + 5)/2 gives 1, 3, 4, 4.5, 4.75, approaching 5. The gaps halve each time.",
+        },
+        quickGo: q("A sequence goes 2, 6, 2, 6, 2. What behaviour is this?", [
+          c("Oscillation", true, "The sequence swings between two values forever, which is oscillation rather than convergence."),
+          c("Convergence", false, "Convergence means the values settle toward one limit, but this sequence keeps swinging."),
+          c("Divergence to infinity", false, "The values stay between 2 and 6; they do not grow without limit."),
+          c("A fixed point", false, "A fixed point would repeat one value, but this sequence alternates between two."),
+        ]),
+      },
+      {
+        heading: "Accuracy and checking",
+        paragraphs: [
+          "An iteration gives an approximation, so report it to the accuracy asked. Stop when two successive values round to the same answer, then state your answer to that many decimal places. Always check the final value in the original equation: substitute it into x³ + x = 20 and find the residual. A value may satisfy the rearrangement and fail the original if a rounding slip or a different fixed point is involved. Round only at the end, and keep extra digits while you work.",
+          "Your starting value decides which root you find, because a rule can have more than one fixed point. A sketch or a sign change shows where the root lies, so pick a start on the correct side of it. For x³ + x = 20, x₀ = 2 gives x₁ ≈ 2.621, then x₂ ≈ 2.590 and x₃ ≈ 2.592. The values have settled near 2.59. Check it: 2.59³ + 2.59 ≈ 19.96, which is close to 20, and 2.59 is the root to two decimal places.",
+        ],
+        keyTerms: ["approximation", "residual", "starting value", "accuracy"],
+        question: "Why check an iterative answer in the original equation?",
+        choices: [
+          c("To confirm it satisfies the original, not just the rearrangement", true, "The rearrangement can have extra fixed points or rounding errors, so the original equation is the real test."),
+          c("To find the next iterate", false, "Checking the original equation tests the answer; it does not produce the next iterate."),
+          c("To round it to fewer places", false, "Rounding is separate from checking. The original equation tests whether the value is a root."),
+          c("To choose a starting value", false, "The starting value is chosen before iterating, not from the final check."),
+        ],
+        why: "The rearrangement can have extra fixed points or rounding errors, so the original equation is the real test.",
+        rule: "Stop when successive values agree to the required accuracy, then check the result in the original equation.",
+        formula: {
+          notation: "xₙ₊₁ = ∛(20 − xₙ), x₀ = 2\nx₁ = ∛18 ≈ 2.621\nx₂ = ∛(20 − 2.621) ≈ 2.590\nx₃ ≈ 2.592\ncheck: 2.59³ + 2.59 ≈ 19.96 ≈ 20",
+          meaning: "Two successive values agreeing to the required decimal places suggest convergence. Substituting into the original equation checks the residual.",
+          example: "For x³ + x = 20, the iteration from x₀ = 2 settles near 2.59. Since 2.59³ + 2.59 ≈ 19.96, the root is 2.59 to two decimal places.",
+        },
+        quickGo: q("An iteration gives x₂ = 1.414 and x₃ = 1.415. To how many decimal places do they agree?", [
+          c("Two", true, "Both values round to 1.41 to two decimal places, but they differ in the third decimal place."),
+          c("Three", false, "To three decimal places they are 1.414 and 1.415, which differ in the last digit."),
+          c("One", false, "They agree to two decimal places, not only one; both round to 1.41."),
+          c("Four", false, "They differ in the third decimal place, so they do not agree to four places."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you rearrange an equation as x = g(x) and explain what a fixed point is?",
+      "Can you carry out an iteration from a starting value and record each step?",
+      "Can you tell convergence from divergence or oscillation by watching the gaps?",
+      "Can you check an approximation in the original equation and report it to the required accuracy?",
+    ],
+  },
+
+  "number-bases": {
+    hook:
+      "A computer stores the number 11 as 1011. Those four digits are not a count of ones; each one marks a place value of 8, 4, 2 or 1. How does a different base change what a digit is worth?",
+    why:
+      "A number base is place value with a different multiplier. Once that is clear, conversion is not a set of tricks. Going one way, you expand the number in powers of the base; going the other way, you divide again and again and keep the remainders. Binary is base 2 and hexadecimal is base 16.",
+    sections: [
+      {
+        heading: "Every base is place value",
+        paragraphs: [
+          "A base tells you how many symbols a counting system uses. Base ten has ten digits, 0 to 9; base two has just 0 and 1; base sixteen needs sixteen symbols, so it borrows the letters A to F for ten through fifteen. Base eight uses the digits 0 to 7. Whichever base you pick, the place value rule is the same: a digit is worth its face value times its column value, and the columns grow by a factor of the base each time you step left.",
+          "In base two, the right-hand columns are worth 1, 2, 4, 8 and 16. Take the numeral 1011 with a small 2 after it; that small 2 is a subscript and names the base. The columns with a 1 switched on are 8, 2 and 1, while the 4 column holds a 0 and adds nothing. Total those values to get eleven. Never read 1011 as one thousand and eleven here; check the base before you read any digits.",
+        ],
+        keyTerms: ["base", "place value", "subscript", "column"],
+        question: "What is 101₂ in base ten?",
+        choices: [
+          c("5", true, "The places are 4, 2 and 1, so 101₂ = 4 + 0 + 1 = 5."),
+          c("101", false, "This reads the digits as a decimal number and ignores the base 2 subscript."),
+          c("3", false, "This adds 1 and 2 instead of 4 and 1. The places are 4, 2 and 1, so 101₂ = 5."),
+          c("10", false, "This treats 101₂ as ten. The places are 4, 2 and 1, giving 5."),
+        ],
+        why: "The places are 4, 2 and 1, so 101₂ = 4 + 0 + 1 = 5.",
+        rule: "In base b, each place is a power of b, and a digit is worth its face value times its place value.",
+        formula: {
+          notation: "1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11\n2A₁₆ = 2×16 + 10×1 = 42\n132₅ = 1×25 + 3×5 + 2 = 42",
+          meaning: "The subscript names the base. Each place is a power of that base, starting from 1 on the right.",
+          example: "For 1011₂, the places from the right are 1, 2, 4 and 8. The 1s sit in the 8, 2 and 1 columns, so 1011₂ = 8 + 2 + 1 = 11.",
+        },
+        quickGo: q("What is 1101₂ in base ten?", [
+          c("13", true, "1101₂ = 8 + 4 + 0 + 1 = 13."),
+          c("11", false, "This uses 1011₂, not 1101₂. The places give 8 + 4 + 1 = 13."),
+          c("14", false, "This uses the 2 column instead of the 1 column. 1101₂ = 8 + 4 + 1 = 13."),
+          c("26", false, "This doubles 13. The base-ten value of 1101₂ is 13."),
+        ]),
+      },
+      {
+        heading: "Expanding goes one way. Division goes the other",
+        paragraphs: [
+          "Going the other way means writing a base-ten number in a new base. Divide the number by that base and note the remainder; the remainder is the least significant digit. Divide the quotient again and record the next remainder, and keep going until the quotient reaches zero. The remainders, read from the last one back to the first, spell the numeral.",
+          "Let us use 42 and base two. 42 ÷ 2 = 21 with remainder 0; 21 ÷ 2 = 10 with remainder 1; 10 ÷ 2 = 5 with remainder 0; 5 ÷ 2 = 2 with remainder 1; 2 ÷ 2 = 1 with remainder 0; 1 ÷ 2 = 0 with remainder 1. Read upward: 101010. Expanding it back gives 32 + 8 + 2 = 42.",
+          "Try base five with the same number, 42. 42 ÷ 5 = 8 with remainder 2; 8 ÷ 5 = 1 with remainder 3; 1 ÷ 5 = 0 with remainder 1. Read upward: 132. Check it by expanding: 1 × 25 + 3 × 5 + 2 = 42. Changing the base never changes the number; it only changes the symbols used to write it.",
+        ],
+        keyTerms: ["remainder", "quotient", "least significant digit", "expand"],
+        question: "When converting 13 to base 2, what is the first remainder?",
+        choices: [
+          c("1", true, "13 ÷ 2 = 6 remainder 1, so the first remainder is 1."),
+          c("0", false, "13 is odd, so dividing by 2 leaves remainder 1, not 0."),
+          c("6", false, "6 is the quotient, not the remainder. 13 ÷ 2 = 6 remainder 1."),
+          c("2", false, "2 is the base, not the remainder. 13 ÷ 2 leaves remainder 1."),
+        ],
+        why: "13 ÷ 2 = 6 remainder 1, so the first remainder is 1.",
+        rule: "To convert from base ten, divide repeatedly by the new base and read the remainders upward.",
+        formula: {
+          notation: "42 ÷ 2: remainders 0, 1, 0, 1, 0, 1 ⇒ 101010₂\n42 ÷ 5: remainders 2, 3, 1 ⇒ 132₅\ncheck: 1×25 + 3×5 + 2 = 42\nread remainders from last to first",
+          meaning: "Each remainder is the next digit from the right. The first remainder is the least significant digit, so read the list upward.",
+          example: "For 42 in base two, the remainders 0, 1, 0, 1, 0, 1 read upward give 101010₂, which expands to 32 + 8 + 2 = 42.",
+        },
+        quickGo: q("What is 19 in base 2?", [
+          c("10011₂", true, "19 = 16 + 2 + 1, so the binary numeral is 10011₂."),
+          c("11001₂", false, "11001₂ = 16 + 8 + 1 = 25, not 19. The correct numeral is 10011₂."),
+          c("10001₂", false, "10001₂ = 16 + 1 = 17, not 19. The correct numeral is 10011₂."),
+          c("10101₂", false, "10101₂ = 16 + 4 + 1 = 21, not 19. The correct numeral is 10011₂."),
+        ]),
+      },
+      {
+        heading: "Hexadecimal is shorthand for four bits",
+        paragraphs: [
+          "Sixteen is two to the fourth power, which is why one hexadecimal digit matches exactly four binary digits. A single binary digit is called a bit. Split a binary numeral into groups of four, starting from the right-hand end; if the leftmost group is short, pad it with leading zeros. Convert each group separately using the sixteen four-bit patterns. 1010 1010 becomes AA, and 1111 0000 becomes F0. Eight bits make a byte, so two hex digits describe one byte.",
+          "Grouping must begin at the right, where the ones column sits, because that least significant group sets the ones digit of the hex numeral. Padding on the left adds nothing to the value, while padding on the right would multiply the whole number by a power of two. A leading zero inside a four-bit group still keeps its place; dropping it would change 0011 from three into a one-bit value. Treat every group as four columns, even when some hold zeros.",
+        ],
+        keyTerms: ["hexadecimal", "bit", "byte", "leading zeros"],
+        question: "What is 1111₂ in hexadecimal?",
+        choices: [
+          c("F", true, "1111₂ = 8 + 4 + 2 + 1 = 15, and 15 is written F in hexadecimal."),
+          c("E", false, "E is 14 in hexadecimal. 1111₂ = 15, which is F."),
+          c("15", false, "This is the decimal value. In hexadecimal, 15 is written F."),
+          c("1F", false, "This adds an extra digit. 1111₂ is a single hex digit, F."),
+        ],
+        why: "1111₂ = 8 + 4 + 2 + 1 = 15, and 15 is written F in hexadecimal.",
+        rule: "One hexadecimal digit represents four bits, because 16 = 2⁴; group binary digits in fours from the right.",
+        formula: {
+          notation: "16 = 2⁴ ⇒ 1 hex digit = 4 bits\n1010 1010 = AA\n1111 0000 = F0\n0110 = 6\nC3 = 1100 0011\n8 bits = 1 byte = 2 hex digits",
+          meaning: "Each group of four binary digits becomes one hexadecimal digit. Group from the right and pad the leftmost group with leading zeros.",
+          example: "For 1010 1100, the groups are 1010 = A and 1100 = C, so the hexadecimal numeral is AC.",
+        },
+        quickGo: q("What is 1011 0110 in hexadecimal?", [
+          c("B6", true, "1011₂ = 11 = B and 0110₂ = 6, so the hexadecimal numeral is B6."),
+          c("6B", false, "This reverses the groups. 1011 is B and 0110 is 6, giving B6."),
+          c("116", false, "This reads the groups as decimal numbers. 1011₂ is B and 0110₂ is 6."),
+          c("B3", false, "0110₂ = 6, not 3. The correct hexadecimal numeral is B6."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain place value in any base and expand a numeral into base ten?",
+      "Can you convert a base-ten number into another base by repeated division?",
+      "Can you read remainders upward and check the result by expanding?",
+      "Can you convert between binary and hexadecimal by grouping four bits?",
+    ],
+  },
+
+  "circle-geometry-adv": {
+    hook:
+      "Two chords cross inside a circle. Multiply the two parts of one chord, then do the same for the other. Why do the two products match, even when the chords differ in length?",
+    why:
+      "People often learn the advanced circle theorems as separate facts, then cannot tell which one a diagram needs. The shared idea is similarity: triangles made by chords and tangents share angles, so their sides are in proportion. The product rules are those ratios written without fractions.",
+    sections: [
+      {
+        heading: "Two chords that cross inside the circle",
+        paragraphs: [
+          "Two chords AB and CD cross at P inside the circle. Join the four endpoints to make two triangles. Those triangles share two angles, so they are similar, and their sides are in proportion. Cross-multiplying that proportion gives PA × PB = PC × PD. The rule works for any two chords, even when they are not perpendicular, and it works with a diameter as well.",
+          "Measure each part from the crossing point P. The whole chord is 10 cm; one part is 4 cm, so the other part is 6 cm. The usual arithmetic error is mixing a whole chord with a part. Label both parts at P before you substitute, and then the product on each chord is safe.",
+        ],
+        keyTerms: ["chords", "similar", "proportion", "crossing point"],
+        question: "Two chords cross at P. PA = 3 cm, PB = 8 cm and PC = 4 cm. What is PD?",
+        choices: [
+          c("6 cm", true, "PA × PB = PC × PD gives 3 × 8 = 4 × PD, so PD = 24/4 = 6 cm."),
+          c("5 cm", false, "This subtracts 3 from 8. The rule multiplies: 3 × 8 = 4 × PD gives 6 cm."),
+          c("12 cm", false, "This doubles 6. The product 3 × 8 = 24 gives PD = 24 ÷ 4 = 6 cm."),
+          c("2 cm", false, "This divides 8 by 4. The rule gives 3 × 8 = 4 × PD, so PD = 6 cm."),
+        ],
+        why: "PA × PB = PC × PD gives 3 × 8 = 4 × PD, so PD = 24/4 = 6 cm.",
+        rule: "When two chords cross inside a circle, the products of their parts are equal: PA × PB = PC × PD.",
+        formula: {
+          notation: "PA × PB = PC × PD\nPA = 4, PB = 6, PC = 3\n4 × 6 = 3 × PD ⇒ 24 = 3 × PD ⇒ PD = 8\ncheck: 3 × 8 = 24",
+          meaning: "Each chord is split into two parts at the crossing point. The product of the parts is the same for both chords.",
+          example: "For chords crossing at P with PA = 4 cm, PB = 6 cm and PC = 3 cm, PD = 24 ÷ 3 = 8 cm.",
+        },
+        quickGo: q("Two chords cross at P. PA = 5 cm, PB = 6 cm and PC = 2 cm. What is PD?", [
+          c("15 cm", true, "5 × 6 = 2 × PD, so 30 = 2 × PD and PD = 15 cm."),
+          c("11 cm", false, "This adds 5 and 6. The rule multiplies: 5 × 6 = 2 × PD gives 15 cm."),
+          c("30 cm", false, "This is the product 5 × 6. It must be divided by PC = 2, giving 15 cm."),
+          c("3 cm", false, "This divides 6 by 2. The rule gives 5 × 6 = 2 × PD, so PD = 15 cm."),
+        ]),
+      },
+      {
+        heading: "A tangent and a secant from the same point",
+        paragraphs: [
+          "A tangent from P touches the circle at one point, T. A secant from P cuts the circle at A and B, with A nearer P. Then PT² = PA × PB. Here PA is the outside part and PB is the whole secant. The square appears because the tangent counts twice in the similarity. The product uses the whole secant, not only the piece outside the circle.",
+          "The outside part is 4 cm and the whole secant is 9 cm, so the product is 36 and the tangent is 6 cm, because 6 × 6 = 36. Using 4 × 5 would multiply the outside part by the inner chord only; that gives 20, and the square root is not a whole number.",
+        ],
+        keyTerms: ["tangent", "secant", "outside part", "whole secant"],
+        question: "From P, a tangent PT and a secant PAB are drawn. PA = 3 cm and AB = 5 cm. What is PT?",
+        choices: [
+          c("√24 cm", true, "PB = 3 + 5 = 8 cm, so PT² = 3 × 8 = 24 and PT = √24 cm."),
+          c("√15 cm", false, "This uses PA × AB = 3 × 5. The theorem uses the whole secant PB = 8, giving √24 cm."),
+          c("4 cm", false, "This squares to 16, not 24. PT² = 3 × 8 = 24, so PT = √24 cm."),
+          c("8 cm", false, "This is the whole secant PB, not the tangent. PT² = 3 × 8 = 24, so PT = √24 cm."),
+        ],
+        why: "PB = 3 + 5 = 8 cm, so PT² = 3 × 8 = 24 and PT = √24 cm.",
+        rule: "A tangent squared equals the outside part times the whole secant: PT² = PA × PB.",
+        formula: {
+          notation: "PT² = PA × PB\nPA = 4, PB = 9 ⇒ PT² = 4 × 9 = 36 ⇒ PT = 6\nPB = PA + AB\nwrong: 4 × 5 = 20 uses the outside part times the inner chord, not the whole secant",
+          meaning: "The tangent squared equals the outside part multiplied by the whole secant from the same external point.",
+          example: "For PA = 4 cm and AB = 5 cm, PB = 9 cm, so PT² = 4 × 9 = 36 and PT = 6 cm.",
+        },
+        quickGo: q("From P, a tangent PT and a secant PAB are drawn. PA = 5 cm and AB = 4 cm. What is PT?", [
+          c("√45 cm", true, "PB = 5 + 4 = 9 cm, so PT² = 5 × 9 = 45 and PT = √45 cm."),
+          c("√20 cm", false, "This uses PA × AB = 5 × 4. The theorem uses the whole secant PB = 9, giving √45 cm."),
+          c("√9 cm", false, "This uses the whole secant 9 alone instead of multiplying by PA = 5. The product is 45, giving √45 cm."),
+          c("9 cm", false, "This is the whole secant PB, not the tangent. PT² = 45, so PT = √45 cm."),
+        ]),
+      },
+      {
+        heading: "The angle at the centre is twice the angle at the edge",
+        paragraphs: [
+          "Two points A and B on a circle subtend an angle at the centre. They subtend another angle at a point on the rest of the circle. The centre angle is twice the edge angle, because both angles stand on the same arc AB. If the centre angle is 80°, the edge angle is 40°, and the rule holds for every point on that arc.",
+          "A special case is the angle in a semicircle. The centre angle is then 180°, so the edge angle is 90°. That is the reason a triangle with a diameter as its longest side has a right angle.",
+        ],
+        keyTerms: ["centre angle", "edge angle", "same arc", "semicircle"],
+        question: "An angle at the centre is 120°. What is the angle at the edge on the same arc?",
+        choices: [
+          c("60°", true, "The centre angle is twice the edge angle, so the edge angle is 120° ÷ 2 = 60°."),
+          c("120°", false, "This repeats the centre angle. The edge angle is half of it, 60°."),
+          c("240°", false, "This doubles the centre angle. The edge angle is half, 60°."),
+          c("30°", false, "This quarters the centre angle. The edge angle is half, 60°."),
+        ],
+        why: "The centre angle is twice the edge angle, so the edge angle is 120° ÷ 2 = 60°.",
+        rule: "The angle at the centre is twice the angle at the edge when both stand on the same arc.",
+        formula: {
+          notation: "centre angle = 2 × edge angle\ncentre 80° ⇒ edge 40°\ncentre 180° ⇒ edge 90° (angle in a semicircle)\ncentre 120° ⇒ edge 60°",
+          meaning: "Both angles stand on the same arc AB. The centre angle is double the edge angle, and a diameter gives a right angle at the edge.",
+          example: "If ∠ACB = 28° on the major arc AB, then ∠AOB = 2 × 28° = 56° at the centre.",
+        },
+        quickGo: q("An angle at the edge on the same arc as a 150° centre angle is what size?", [
+          c("75°", true, "The edge angle is half the centre angle: 150° ÷ 2 = 75°."),
+          c("150°", false, "This repeats the centre angle. The edge angle is half of it, 75°."),
+          c("300°", false, "This doubles the centre angle. The edge angle is half, 75°."),
+          c("30°", false, "This divides 150° by 5 instead of 2. The edge angle is 75°."),
+        ]),
+      },
+      {
+        heading: "A cyclic quadrilateral has opposite angles that add to 180°",
+        paragraphs: [
+          "Every corner of a cyclic quadrilateral sits on one circle. Each pair of opposite angles adds to 180°. If one angle is 95°, the angle opposite it is 85°. The rule finds an angle from one fact, but check the pairing first: opposite means across the shape, not next to it.",
+          "The reason uses the centre angle. Each opposite angle is half of its own arc, and the two arcs together make the whole circle, so the two halves add to 180°.",
+        ],
+        keyTerms: ["cyclic quadrilateral", "opposite angles", "arc", "circle"],
+        question: "A cyclic quadrilateral has one angle of 110°. What is the opposite angle?",
+        choices: [
+          c("70°", true, "Opposite angles in a cyclic quadrilateral add to 180°, so 180° − 110° = 70°."),
+          c("110°", false, "This repeats the given angle. Opposite angles add to 180°, giving 70°."),
+          c("90°", false, "This assumes a right angle. Opposite angles add to 180°, giving 70°."),
+          c("180°", false, "This is the sum of the pair, not the opposite angle. 180° − 110° = 70°."),
+        ],
+        why: "Opposite angles in a cyclic quadrilateral add to 180°, so 180° − 110° = 70°.",
+        rule: "Opposite angles of a cyclic quadrilateral add to 180°.",
+        formula: {
+          notation: "cyclic quadrilateral: opposite angles sum to 180°\n95° + 85° = 180°\n110° + 70° = 180°\nreason: each angle is half its arc; the two arcs make 360°",
+          meaning: "Each pair of opposite angles is supplementary. The two arcs they stand on together make the whole circle.",
+          example: "If one angle of a cyclic quadrilateral is 95°, the angle opposite it is 180° − 95° = 85°.",
+        },
+        quickGo: q("A cyclic quadrilateral has angles 75° and 100° next to each other. What is the angle opposite the 75° angle?", [
+          c("105°", true, "The angle opposite 75° is 180° − 75° = 105°; the 100° angle is adjacent to it."),
+          c("80°", false, "This subtracts 100° from 180°, which gives the angle opposite 100°, not 75°."),
+          c("75°", false, "This repeats the given angle. The opposite angle is 180° − 75° = 105°."),
+          c("125°", false, "This adds 50° to 75° instead of subtracting 75° from 180°. The opposite angle is 105°."),
+        ]),
+      },
+      {
+        heading: "The alternate segment, equal tangents and a chain of reasons",
+        paragraphs: [
+          "A tangent and a chord meet at the point of contact. The angle between them equals the angle in the alternate segment, which lies on the other side of the chord. The rule turns a tangent angle into a circle angle. Two tangents from one external point are equal in length, so their triangle is isosceles.",
+          "A longer problem chains these steps. Move an angle with the alternate segment rule, mark the isosceles triangle made by the equal tangents, then use the angle sum of the triangle. Write the name of the theorem beside each step. A correct number with no reason is not a full answer, and a named reason also makes a wrong turn easy to spot.",
+        ],
+        keyTerms: ["alternate segment", "point of contact", "isosceles", "angle sum"],
+        question: "Two tangents PA and PB meet at P with angle APB = 50°. What is angle PAB?",
+        choices: [
+          c("65°", true, "PA = PB makes triangle APB isosceles, so the base angles are (180° − 50°) ÷ 2 = 65°."),
+          c("50°", false, "This repeats the angle at P. The base angles are (180° − 50°) ÷ 2 = 65°."),
+          c("90°", false, "This assumes a right angle. The base angles are (180° − 50°) ÷ 2 = 65°."),
+          c("130°", false, "This subtracts 50° from 180° without halving. Each base angle is 65°."),
+        ],
+        why: "PA = PB makes triangle APB isosceles, so the base angles are (180° − 50°) ÷ 2 = 65°.",
+        rule: "The tangent-chord angle equals the angle in the alternate segment, and tangents from one external point are equal.",
+        formula: {
+          notation: "tangent-chord angle = angle in the alternate segment\nPA = PB ⇒ triangle APB is isosceles\nangle APB = 40° ⇒ base angles = (180° − 40°)/2 = 70°\nangle PAB = 70° = alternate segment angle",
+          meaning: "The alternate segment rule moves an angle between a tangent and a chord. Equal tangents give an isosceles triangle, so the base angles match.",
+          example: "For two tangents PA and PB with angle APB = 40°, triangle APB is isosceles, so angle PAB = (180° − 40°) ÷ 2 = 70°. The alternate segment angle is also 70°.",
+        },
+        quickGo: q("Two tangents PA and PB meet at P with angle APB = 80°. What is angle PAB?", [
+          c("50°", true, "PA = PB makes the triangle isosceles, so the base angles are (180° − 80°) ÷ 2 = 50°."),
+          c("80°", false, "This repeats the angle at P. The base angles are (180° − 80°) ÷ 2 = 50°."),
+          c("100°", false, "This subtracts 80° from 180° without halving. Each base angle is 50°."),
+          c("40°", false, "This halves 80°. The base angles are (180° − 80°) ÷ 2 = 50°."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you use the intersecting-chords theorem to find a missing chord part?",
+      "Can you use the tangent-secant theorem with the whole secant?",
+      "Can you apply the centre-angle, semicircle and cyclic-quadrilateral angle rules?",
+      "Can you use the alternate segment theorem and equal tangents, naming a reason at each step?",
+    ],
+  },
+
+  "logic-maths": {
+    hook:
+      "A website promises free delivery to members. When is that promise broken? Only when a member does not get free delivery. A non-member who gets free delivery does not break it. Why does an implication fail in just one case?",
+    why:
+      "Logic turns everyday words into rules with exact truth conditions. AND, OR and NOT work like intersection, union and complement, so set diagrams and truth tables support each other. Implication is the one that surprises people: it fails only when the premise is true and the conclusion is false.",
+    sections: [
+      {
+        heading: "Propositions and the basic connectives",
+        paragraphs: [
+          "A proposition is a sentence we can call true or false. “The bus is late” counts as one; “Is the bus late?” does not, and neither does “Wait there”. Joining two propositions with connectives builds a compound proposition. AND says both parts hold, OR says at least one part holds and allows both, and NOT flips whatever value the statement had.",
+          "A truth table lists every possible input combination and then works out the result for each row. Two propositions produce four rows, in a fixed order such as TT, TF, FT, FF. These connectives mirror set operations you already know: AND matches intersection, OR matches union, and NOT matches the complement. Three inputs double the row count to eight, and every extra input doubles the table again.",
+        ],
+        keyTerms: ["proposition", "compound proposition", "connectives", "truth table"],
+        question: "Which sentence is a proposition?",
+        choices: [
+          c("The bus is late", true, "A proposition can be called true or false; a question or command cannot."),
+          c("Is the bus late?", false, "This is a question, so it cannot be called true or false."),
+          c("Wait there", false, "This is a command, so it cannot be called true or false."),
+          c("Please sit down", false, "This is a request, so it cannot be called true or false."),
+        ],
+        why: "A proposition can be called true or false; a question or command cannot.",
+        rule: "A proposition is true or false; AND needs both, OR needs at least one, and NOT reverses the value.",
+        formula: {
+          notation: "P AND Q true only when both are true\nP OR Q true when at least one is true\nNOT P true when P is false\n2 inputs ⇒ 4 rows; 3 inputs ⇒ 8 rows",
+          meaning: "AND matches intersection, OR matches union, and NOT matches complement. A truth table lists every input combination.",
+          example: "For P true and Q false, P AND Q is false and P OR Q is true. The two connectives differ on that row.",
+        },
+        quickGo: q("How many rows does a truth table with four propositions have?", [
+          c("16", true, "Each proposition doubles the rows, so four inputs give 2⁴ = 16 rows."),
+          c("8", false, "This is the count for three propositions. Four propositions give 2⁴ = 16 rows."),
+          c("4", false, "This is the count for two propositions. Four propositions give 16 rows."),
+          c("32", false, "This is the count for five propositions. Four propositions give 16 rows."),
+        ]),
+      },
+      {
+        heading: "Implication has one false case",
+        paragraphs: [
+          "The conditional “if P then Q” is written P → Q. It fails in just one row: P true and Q false. Every other row counts as true, including both rows where P is false. The statement is not a claim that P causes Q; it says only that P true with Q false never happens. Some call those false-premise rows vacuously true. The test is always the same: look for the forbidden pair.",
+          "Swapping the two halves gives the converse, Q → P, which is a new statement with its own truth conditions. “If the shape is a square, it is a rectangle” holds, but its converse claims that every rectangle is a square, and a long thin rectangle breaks that claim. Negating both halves and keeping their order gives the inverse, NOT P → NOT Q, which has the same truth values as the converse. The contrapositive negates both halves and also swaps them: NOT Q → NOT P. It always matches the original implication, row for row.",
+        ],
+        keyTerms: ["conditional", "converse", "inverse", "contrapositive"],
+        question: "For P → Q, which row makes the implication false?",
+        choices: [
+          c("P true, Q false", true, "An implication fails only when the premise is true and the conclusion is false."),
+          c("P false, Q true", false, "A false premise makes the implication vacuously true, not false."),
+          c("P false, Q false", false, "A false premise makes the implication vacuously true, not false."),
+          c("P true, Q true", false, "This row satisfies the implication, so it is true."),
+        ],
+        why: "An implication fails only when the premise is true and the conclusion is false.",
+        rule: "P → Q is false only when P is true and Q is false; its contrapositive NOT Q → NOT P is equivalent.",
+        formula: {
+          notation: "P → Q false only when P true, Q false\nconverse: Q → P\ninverse: NOT P → NOT Q\ncontrapositive: NOT Q → NOT P\nP → Q ≡ NOT Q → NOT P",
+          meaning: "The implication fails on one row only. The converse swaps the parts, the inverse negates both, and the contrapositive does both.",
+          example: "“If it is a square, it has four sides” is true. Its converse, “if it has four sides, it is a square”, is false for a long thin rectangle.",
+        },
+        quickGo: q("“If a number is divisible by 4, it is even” is true. Which statement is its converse?", [
+          c("If a number is even, it is divisible by 4", true, "The converse swaps premise and conclusion: if it is even, then it is divisible by 4."),
+          c("If a number is not divisible by 4, it is not even", false, "This negates both parts without swapping, which is the inverse."),
+          c("If a number is not even, it is not divisible by 4", false, "This negates and swaps, which is the contrapositive."),
+          c("If a number is divisible by 4, it is not even", false, "This negates only the conclusion, not the converse."),
+        ]),
+      },
+      {
+        heading: "Truth tables test equivalence",
+        paragraphs: [
+          "Two compound propositions are logically equivalent when their output columns agree on every row. The check does not rely on intuition or a feeling. For instance, NOT (P AND Q) gives false only when both inputs are true, while (NOT P) OR (NOT Q) is false on that same row alone. The columns match exactly, so the two expressions are equivalent. This pair is known as one of De Morgan's laws. A single differing row would be enough to show they are not equivalent.",
+          "Build both columns side by side in one table, keep the input order identical between the parts you compare, and label the output columns clearly so you compare values, not positions. When the columns agree, write one sentence saying what the match proves. A complete table covers every possible combination, so nothing is left untested. That completeness is why a truth table counts as a proof for finite cases, though it cannot replace an algebraic proof for infinitely many values.",
+        ],
+        keyTerms: ["logically equivalent", "De Morgan's laws", "output columns", "complete table"],
+        question: "Which expression is equivalent to NOT (P OR Q)?",
+        choices: [
+          c("(NOT P) AND (NOT Q)", true, "Negating “P or Q” means neither holds, so both P and Q are false."),
+          c("(NOT P) OR (NOT Q)", false, "This is the De Morgan form for NOT (P AND Q), not NOT (P OR Q)."),
+          c("P AND Q", false, "This is P AND Q, which is true only when both hold; it is not equivalent to NOT (P OR Q)."),
+          c("NOT P → Q", false, "This is an implication, not the negation of a disjunction."),
+        ],
+        why: "Negating “P or Q” means neither holds, so both P and Q are false.",
+        rule: "Two propositions are logically equivalent when their truth-table output columns match on every row.",
+        formula: {
+          notation: "NOT (P AND Q) = (NOT P) OR (NOT Q)\nNOT (P OR Q) = (NOT P) AND (NOT Q)\ncheck all 4 rows: TT, TF, FT, FF\none differing row ⇒ not equivalent",
+          meaning: "De Morgan's laws move a NOT inside a bracket and swap AND with OR. Matching output columns prove equivalence.",
+          example: "NOT (P AND Q) is false only on the TT row. (NOT P) OR (NOT Q) is false on that same row alone, so the two columns match.",
+        },
+        quickGo: q("On which row is NOT (P AND Q) false?", [
+          c("P true, Q true", true, "P AND Q is true only when both are true, so its negation is false only on that row."),
+          c("P true, Q false", false, "P AND Q is false here, so NOT (P AND Q) is true."),
+          c("P false, Q true", false, "P AND Q is false here, so NOT (P AND Q) is true."),
+          c("P false, Q false", false, "P AND Q is false here, so NOT (P AND Q) is true."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you identify propositions and evaluate AND, OR and NOT with truth tables?",
+      "Can you explain why an implication is false only when the premise is true and the conclusion is false?",
+      "Can you distinguish the converse, inverse and contrapositive of an implication?",
+      "Can you use a truth table to prove logical equivalence, including De Morgan's laws?",
+    ],
+  },
 };
