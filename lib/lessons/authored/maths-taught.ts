@@ -4324,7 +4324,7 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
           meaning: "SOH-CAH-TOA links each ratio to one pair of sides. Pick the pair that matches the known and wanted sides.",
           example: "If the adjacent side is 24 and the hypotenuse is 25, cos θ = 24/25. If the opposite side is 7 and the adjacent is 24, tan θ = 7/24.",
         },
-        quickGo: q("A right triangle has an angle of 40°, an adjacent side of 9 cm and a hypotenuse of 12 cm. Which ratio is cos 40°?", [
+        quickGo: q("In a right triangle with acute angle θ, the side adjacent to θ is 9 cm and the hypotenuse is 12 cm. Which ratio is cos θ?", [
           c("9/12", true, "Cosine is adjacent ÷ hypotenuse = 9/12."),
           c("12/9", false, "This is hypotenuse ÷ adjacent, the reciprocal. Cosine is adjacent ÷ hypotenuse = 9/12."),
           c("opposite/12", false, "This is sine: opposite ÷ hypotenuse, not cosine."),
@@ -4695,7 +4695,7 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
           meaning: "The centre angle is twice the edge angle, so divide by 2 to find the edge angle and multiply by 2 to find the centre angle, provided both stand on the same arc.",
           example: "In a circle with centre O, if ∠ACB = 41° on the same arc as ∠AOB, then ∠AOB = 2 × 41° = 82°. The check is 82° ÷ 2 = 41°.",
         },
-        quickGo: q("A, B and C lie on a circle with centre O on the same arc. ∠ACB = 28°. What is ∠AOB?", [
+        quickGo: q("A, B and C lie on a circle with centre O. C lies on the major arc AB and ∠ACB = 28°. What is ∠AOB?", [
           c("56°", true, "∠AOB = 2 × 28° = 56°."),
           c("14°", false, "This halves the edge angle. The centre angle is twice the edge angle on the same arc, so 2 × 28° = 56°."),
           c("152°", false, "This subtracts 28° from 180°, which is not the theorem. Double 28° to get 56°."),
@@ -5030,7 +5030,7 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
           c("40 cm³", true, "Volume = l × w × h = 5 × 4 × 2 = 40 cm³."),
           c("11 cm³", false, "This adds 5 + 4 + 2. Volume multiplies the three lengths: 5 × 4 × 2 = 40 cm³."),
           c("40 cm²", false, "The number is right but the unit is wrong. Three lengths multiplied give cubic units: 40 cm³."),
-          c("22 cm²", false, "This adds the lengths; volume is the product 5 × 4 × 2 = 40 cm³."),
+          c("22 cm²", false, "This doubles the sum of the lengths (5 + 4 + 2 = 11), giving 22; volume is the product 5 × 4 × 2 = 40 cm³."),
         ],
         why: "Volume = l × w × h = 5 × 4 × 2 = 40 cm³; three lengths multiplied give cubic units.",
         rule: "Volume counts unit cubes: multiply the three lengths in the same unit and write the answer in cubic units.",
@@ -5557,7 +5557,7 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
           c("(−1, −1)", true, "(2 − 4 + 1, −5 + 1 + 3) = (−1, −1)."),
           c("(7, −1)", false, "This adds absolute values horizontally. Add signed parts: 2 − 4 + 1 = −1, so (−1, −1)."),
           c("(−1, 9)", false, "This adds absolute values vertically. −5 + 1 + 3 = −1, so (−1, −1)."),
-          c("(3, 1)", false, "This adds the numbers without their signs. The signed sum is (−1, −1)."),
+          c("(7, 9)", false, "This adds the sizes and ignores the signs: 2 + 4 + 1 = 7 and 5 + 1 + 3 = 9. With signs, the resultant is (−1, −1)."),
         ]),
       },
       {
@@ -5895,7 +5895,7 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
         why: "A falling cloud has negative direction, and its strength depends on how tightly the points hug the line.",
         rule: "Read direction from the cloud (rising positive, falling negative, formless none), then read strength separately from how tightly the points follow the pattern.",
         formula: {
-          notation: "positive: both rise together\nnegative: one falls as the other rises\nnone: no clear run\nstrength: tightness around the trend\nsteep falling cloud = strong negative, not none",
+          notation: "positive: both rise together\nnegative: one falls as the other rises\nnone: no clear run\nstrength: tightness around the trend\nfalling cloud = negative direction, not none; strength = tightness",
           meaning: "Direction gives the sign of the link and strength gives its tightness. Steepness belongs to neither question.",
           example: "Hours studied against score rises gently but tightly: positive and strong. Temperature against hot drinks falls: negative. Shoe size against score forms a shapeless cloud: no correlation.",
         },
@@ -5958,7 +5958,7 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
         quickGo: q("A line of best fit is y = 2.5x + 30. What does it predict at x = 10?", [
           c("55", true, "y = 2.5 × 10 + 30 = 25 + 30 = 55."),
           c("32.5", false, "This adds 2.5 + 30 = 32.5, which is the value at x = 1. At x = 10, y = 2.5 × 10 + 30 = 55."),
-          c("250", false, "This multiplies 10 by 2.5 × 10? Substitute x = 10: 2.5 × 10 + 30 = 25 + 30 = 55."),
+          c("250", false, "This uses 2.5 × 100 = 250, as if x were 100. At x = 10: 2.5 × 10 + 30 = 55."),
           c("25", false, "This is only 2.5 × 10 and omits the intercept 30. The prediction is 25 + 30 = 55."),
         ]),
       },
@@ -6317,8 +6317,8 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
         },
         quickGo: q("In a triangle, a = 6, A = 30° and b = 10. What is sin B?", [
           c("5/6", true, "sin B = b sin A ÷ a = 10 × 0.5 ÷ 6 = 5/6."),
-          c("6/5", false, "This is sin A × a ÷ b, upside down. sin B = b sin A ÷ a = 5/6."),
-          c("5/3", false, "This omits dividing by a = 6. sin B = 10 × 0.5 ÷ 6 = 5/6."),
+          c("6/5", false, "This computes a ÷ (b sin A) = 6 ÷ 5 = 6/5, the reciprocal of sin B. The rule gives sin B = b sin A ÷ a = 5/6."),
+          c("5", false, "This is b sin A = 10 × 0.5 = 5 and forgets to divide by a = 6. sin B = 5/6."),
           c("1/2", false, "This is sin A. Multiply by b and divide by a: 10 × 0.5 ÷ 6 = 5/6."),
         ]),
       },
@@ -6511,7 +6511,7 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
         formula: {
           notation: "2 : 3 parts → whole 5 parts → 2/5 and 3/5\n20 L at 30%: concentrate = 0.3 × 20 = 6 L\nadd x L pure: (6 + x)/(20 + x) = 0.5\n6 + x = 10 + 0.5x → 0.5x = 4 → x = 8 L\ncheck: 14 L in 28 L = 50%",
           meaning: "Adding pure concentrate increases both the concentrate and the total volume. The new share is the new concentrate divided by the new total.",
-          example: "Mix 20 litres at 30% with 20 litres at 50%: concentrate = 6 + 10 = 16 litres in 40 litres, so the strength is 40%, between 30% and 50%.",
+          example: "Mix 10 litres at 20% with 30 litres at 60%: concentrate = 2 + 18 = 20 litres in 40 litres, so the strength is 50%, between 20% and 60%.",
         },
         quickGo: q("20 litres of 30% juice is mixed with 20 litres of 50% juice. What is the strength of the mixture?", [
           c("40%", true, "Concentrate = 6 + 10 = 16 litres in 40 litres, so 16/40 = 40%."),
@@ -6631,7 +6631,7 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
           c("1/8", true, "15 ÷ 5 = 3 half-lives, and (1/2)³ = 1/8 remains."),
           c("0", false, "Each half-life halves what is left; it never reaches zero. After 3 half-lives, 1/8 remains."),
           c("1/2", false, "1/2 remains after one half-life. Fifteen years is three half-lives, leaving (1/2)³ = 1/8."),
-          c("3/8", false, "This subtracts three halves from 1? The amount is multiplied by 1/2 three times, leaving 1/8."),
+          c("3/8", false, "The amount is multiplied by 1/2 three times, not subtracted from 1. After three half-lives, (1/2)³ = 1/8 remains."),
         ],
         why: "Three half-lives leave (1/2)³ = 1/8 of the original mass.",
         rule: "Decay multiplies by a factor below 1 each period, and for half-life or doubling the exponent is the time divided by the interval: A = A₀(1/2)^(t/h) or A₀ × 2^(t/d).",
