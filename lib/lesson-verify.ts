@@ -508,6 +508,10 @@ export function auditLesson(lesson: AuthoredLesson): LessonProblem[] {
   }
 
   // ── 7. The taught path, when present ───────────────────────────────────────
+  const taughtCount = lesson.explanation.filter((section) => section.taught).length;
+  if (taughtCount > 0 && taughtCount < lesson.explanation.length) {
+    add(`taught path covers ${taughtCount} of ${lesson.explanation.length} sections`);
+  }
   for (const [index, section] of lesson.explanation.entries()) {
     const taught = section.taught;
     if (!taught) continue;

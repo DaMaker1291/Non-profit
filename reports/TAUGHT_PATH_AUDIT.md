@@ -5,10 +5,10 @@ Date: 17 December 2026
 ## Summary
 
 - Total authored lessons: **136**
-- Rewritten as a question-first taught path: **18** (all Physics lessons)
-- Still using the tell-only pattern: **118** (Maths, Chemistry, Biology, Computing)
+- Rewritten as a question-first taught path: **30** (18 Physics, 8 Chemistry, 4 Biology)
+- Still using the tell-only pattern: **106** (68 Maths, 8 Chemistry, 12 Biology, 18 Computing)
 
-The 18 Physics lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 118 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
+The 30 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 106 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
 
 ## Physics lessons rewritten (18)
 
@@ -33,13 +33,35 @@ The 18 Physics lessons now open each idea with a question or prediction, then gi
 | 17 | Atomic structure | `atoms-nucleus` | 3 |
 | 18 | Gravity & orbits | `gravity-fields` | 3 |
 
-## Remaining lessons still tell-only (118)
+## Chemistry lessons rewritten (8)
+
+| # | Lesson | Concept id | Sections |
+|---:|---|---|---:|
+| 1 | Chemical equations | `equations-stoich` | 4 |
+| 2 | The periodic table | `periodic-table` | 4 |
+| 3 | Compounds & mixtures | `compounds-mixtures` | 4 |
+| 4 | Atoms & elements | `atoms-elements` | 4 |
+| 5 | Electron configuration | `electron-shells` | 4 |
+| 6 | Acids, bases & salts | `acids-bases` | 4 |
+| 7 | Covalent bonding | `covalent-bonding` | 5 |
+| 8 | Electrolysis | `electrolysis` | 5 |
+
+## Biology lessons rewritten (4)
+
+| # | Lesson | Concept id | Sections |
+|---:|---|---|---:|
+| 1 | Photosynthesis | `photosynthesis` | 4 |
+| 2 | Cells | `cells` | 4 |
+| 3 | Enzymes | `enzymes` | 4 |
+| 4 | Diffusion, osmosis & transport | `diffusion` | 4 |
+
+## Remaining lessons still tell-only (106)
 
 | Subject | Lessons | Still tell-only |
 |---|---:|---:|
 | Maths | 68 | 68 |
-| Chemistry | 16 | 16 |
-| Biology | 16 | 16 |
+| Chemistry | 16 | 8 |
+| Biology | 16 | 12 |
 | Computing | 18 | 18 |
 
 ### Maths (68)
@@ -113,16 +135,8 @@ The 18 Physics lessons now open each idea with a question or prediction, then gi
 - Number bases & binary — `number-bases`
 - Logic & truth tables — `logic-maths`
 
-### Chemistry (16)
+### Chemistry (8)
 
-- Chemical equations — `equations-stoich`
-- The periodic table — `periodic-table`
-- Compounds & mixtures — `compounds-mixtures`
-- Atoms & elements — `atoms-elements`
-- Electron configuration — `electron-shells`
-- Acids, bases & salts — `acids-bases`
-- Covalent bonding — `covalent-bonding`
-- Electrolysis — `electrolysis`
 - Energy changes & bonding — `energy-changes`
 - Chemical analysis — `analysis-tests`
 - Ionic bonding — `ionic-bonding`
@@ -132,12 +146,8 @@ The 18 Physics lessons now open each idea with a question or prediction, then gi
 - Reversible reactions & equilibrium — `equilibria`
 - Rates of reaction — `rates-reaction`
 
-### Biology (16)
+### Biology (12)
 
-- Photosynthesis — `photosynthesis`
-- Cells — `cells`
-- Enzymes — `enzymes`
-- Diffusion, osmosis & transport — `diffusion`
 - Respiration — `respiration`
 - Gas exchange — `breathing-gas`
 - Digestion — `digestion`
@@ -174,6 +184,6 @@ The 18 Physics lessons now open each idea with a question or prediction, then gi
 
 ## What is not claimed
 
-- The 118 non-Physics lessons are not fixed. They still use the tell-only pattern.
+- The 106 remaining lessons are not fixed. They still use the tell-only pattern.
 - This audit counts the authored lesson data. It is not a visual review of every page.
-- Translated versions of the Physics lessons keep their existing translation status; the taught path is authored in English.
+- Translated versions of the taught lessons keep their existing translation status; the taught path is authored in English.

@@ -3,8 +3,8 @@
   "frames": {
     "chemistry/atoms-elements/idea-2": {
       "hash": "010c73f772a8953e",
-      "bytes": 18969,
-      "seconds": 4.06,
+      "bytes": 19050,
+      "seconds": 4.21,
       "audio": "/audio/chemistry/atoms-elements/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -12,8 +12,8 @@
     },
     "chemistry/atoms-elements/idea-1": {
       "hash": "e1e7d8206a474b75",
-      "bytes": 31693,
-      "seconds": 7.07,
+      "bytes": 33341,
+      "seconds": 7.39,
       "audio": "/audio/chemistry/atoms-elements/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -21,8 +21,8 @@
     },
     "chemistry/atoms-elements/start": {
       "hash": "de902b9d32f3d5bc",
-      "bytes": 45356,
-      "seconds": 10.58,
+      "bytes": 48655,
+      "seconds": 11.05,
       "audio": "/audio/chemistry/atoms-elements/start.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -30,8 +30,8 @@
     },
     "chemistry/atoms-elements/why": {
       "hash": "39055899c58a33da",
-      "bytes": 36866,
-      "seconds": 8.5,
+      "bytes": 38479,
+      "seconds": 8.9,
       "audio": "/audio/chemistry/atoms-elements/why.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -39,8 +39,8 @@
     },
     "chemistry/atoms-elements/idea-3": {
       "hash": "ab1a495d01b6bba4",
-      "bytes": 49547,
-      "seconds": 10.44,
+      "bytes": 55915,
+      "seconds": 10.88,
       "audio": "/audio/chemistry/atoms-elements/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -48,8 +48,8 @@
     },
     "chemistry/atoms-elements/see-2": {
       "hash": "8a5323aba97f186c",
-      "bytes": 66840,
-      "seconds": 15.7,
+      "bytes": 70515,
+      "seconds": 16.04,
       "audio": "/audio/chemistry/atoms-elements/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -57,8 +57,8 @@
     },
     "chemistry/atoms-elements/idea-4": {
       "hash": "0b9aefec21edeb55",
-      "bytes": 61155,
-      "seconds": 14.35,
+      "bytes": 65909,
+      "seconds": 15.03,
       "audio": "/audio/chemistry/atoms-elements/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -66,8 +66,8 @@
     },
     "chemistry/atoms-elements/see-1": {
       "hash": "579eabb8630ae3d5",
-      "bytes": 98097,
-      "seconds": 23.6,
+      "bytes": 104299,
+      "seconds": 24.4,
       "audio": "/audio/chemistry/atoms-elements/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -75,8 +75,8 @@
     },
     "chemistry/atoms-elements/example-1-1": {
       "hash": "117f6ebee124c698",
-      "bytes": 42416,
-      "seconds": 9.77,
+      "bytes": 44274,
+      "seconds": 10.22,
       "audio": "/audio/chemistry/atoms-elements/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -84,8 +84,8 @@
     },
     "chemistry/atoms-elements/example-1-2": {
       "hash": "957f6658eeb63fcf",
-      "bytes": 45487,
-      "seconds": 10.24,
+      "bytes": 49830,
+      "seconds": 10.64,
       "audio": "/audio/chemistry/atoms-elements/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -93,8 +93,8 @@
     },
     "chemistry/atoms-elements/example-1-3": {
       "hash": "c46c8e8cf1daf557",
-      "bytes": 36703,
-      "seconds": 8.46,
+      "bytes": 39069,
+      "seconds": 8.79,
       "audio": "/audio/chemistry/atoms-elements/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -102,8 +102,8 @@
     },
     "chemistry/atoms-elements/see-3": {
       "hash": "726f602a45110cc0",
-      "bytes": 91850,
-      "seconds": 21.8,
+      "bytes": 97797,
+      "seconds": 22.36,
       "audio": "/audio/chemistry/atoms-elements/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -111,8 +111,8 @@
     },
     "chemistry/atoms-elements/example-2-1": {
       "hash": "c2b4fd1b8f86e488",
-      "bytes": 19385,
-      "seconds": 4.35,
+      "bytes": 23034,
+      "seconds": 4.55,
       "audio": "/audio/chemistry/atoms-elements/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -120,8 +120,8 @@
     },
     "chemistry/atoms-elements/example-2-2": {
       "hash": "6e90d241f08d9ec6",
-      "bytes": 41329,
-      "seconds": 9.48,
+      "bytes": 42691,
+      "seconds": 9.93,
       "audio": "/audio/chemistry/atoms-elements/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -129,8 +129,8 @@
     },
     "chemistry/atoms-elements/trap-belief": {
       "hash": "e108b228f22b364b",
-      "bytes": 23964,
-      "seconds": 5.41,
+      "bytes": 24898,
+      "seconds": 5.66,
       "audio": "/audio/chemistry/atoms-elements/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -138,8 +138,8 @@
     },
     "chemistry/atoms-elements/example-2-3": {
       "hash": "79a200330ce84cf2",
-      "bytes": 47939,
-      "seconds": 11.15,
+      "bytes": 52957,
+      "seconds": 11.67,
       "audio": "/audio/chemistry/atoms-elements/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -147,8 +147,8 @@
     },
     "chemistry/atoms-elements/trap-why": {
       "hash": "0951616e0397a155",
-      "bytes": 48530,
-      "seconds": 11.31,
+      "bytes": 50557,
+      "seconds": 11.87,
       "audio": "/audio/chemistry/atoms-elements/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
@@ -156,62 +156,62 @@
     },
     "chemistry/atoms-elements/trap-fix": {
       "hash": "e1160d522f311ded",
-      "bytes": 36301,
-      "seconds": 8.28,
+      "bytes": 38322,
+      "seconds": 8.63,
       "audio": "/audio/chemistry/atoms-elements/trap-fix.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
       "words": 10
     },
     "chemistry/atoms-elements/recap-1": {
-      "hash": "fa20be993c2e9c7d",
-      "bytes": 45769,
-      "seconds": 10.56,
+      "hash": "40d61f9746541e77",
+      "bytes": 17722,
+      "seconds": 3.49,
       "audio": "/audio/chemistry/atoms-elements/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
-      "words": 25
+      "words": 11
     },
     "chemistry/atoms-elements/recap-2": {
-      "hash": "f08b14325f526be0",
-      "bytes": 36987,
-      "seconds": 8.47,
+      "hash": "deb616a6067aea99",
+      "bytes": 15351,
+      "seconds": 3.25,
       "audio": "/audio/chemistry/atoms-elements/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
-      "words": 19
+      "words": 10
     },
     "chemistry/atoms-elements/recap-3": {
-      "hash": "025dbb0b7401470e",
-      "bytes": 35281,
-      "seconds": 8.08,
+      "hash": "c2ea2446342b95a3",
+      "bytes": 11763,
+      "seconds": 2.37,
       "audio": "/audio/chemistry/atoms-elements/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
-      "words": 19
+      "words": 6
     },
     "chemistry/compounds-mixtures/why": {
       "hash": "60c1d5fa7873c47a",
-      "bytes": 15319,
-      "seconds": 3.08,
+      "bytes": 15872,
+      "seconds": 3.28,
       "audio": "/audio/chemistry/compounds-mixtures/why.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
       "words": 7
     },
     "chemistry/atoms-elements/recap-4": {
-      "hash": "b1434fcd915238bc",
-      "bytes": 30061,
-      "seconds": 6.81,
+      "hash": "98a8ff1e2d9a93c2",
+      "bytes": 18400,
+      "seconds": 3.93,
       "audio": "/audio/chemistry/atoms-elements/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "atoms-elements",
-      "words": 23
+      "words": 10
     },
     "chemistry/compounds-mixtures/start": {
       "hash": "8f614eae3a5a7cf0",
-      "bytes": 50242,
-      "seconds": 10.91,
+      "bytes": 50450,
+      "seconds": 11.71,
       "audio": "/audio/chemistry/compounds-mixtures/start.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -219,8 +219,8 @@
     },
     "chemistry/compounds-mixtures/idea-1": {
       "hash": "98c8b1cfca5aed51",
-      "bytes": 13312,
-      "seconds": 2.77,
+      "bytes": 14230,
+      "seconds": 2.96,
       "audio": "/audio/chemistry/compounds-mixtures/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -228,8 +228,8 @@
     },
     "chemistry/compounds-mixtures/idea-2": {
       "hash": "ad2bd856a76db7ba",
-      "bytes": 33831,
-      "seconds": 7.74,
+      "bytes": 36109,
+      "seconds": 8.37,
       "audio": "/audio/chemistry/compounds-mixtures/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -237,8 +237,8 @@
     },
     "chemistry/compounds-mixtures/idea-4": {
       "hash": "781a88109a2fc60f",
-      "bytes": 26795,
-      "seconds": 6.07,
+      "bytes": 28417,
+      "seconds": 6.53,
       "audio": "/audio/chemistry/compounds-mixtures/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -246,8 +246,8 @@
     },
     "chemistry/compounds-mixtures/idea-3": {
       "hash": "6336af9d3bc85ad4",
-      "bytes": 57606,
-      "seconds": 13.41,
+      "bytes": 65410,
+      "seconds": 14.48,
       "audio": "/audio/chemistry/compounds-mixtures/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -255,8 +255,8 @@
     },
     "chemistry/compounds-mixtures/see-1": {
       "hash": "f73dbd7cad2c4422",
-      "bytes": 96903,
-      "seconds": 23.1,
+      "bytes": 102621,
+      "seconds": 24.15,
       "audio": "/audio/chemistry/compounds-mixtures/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -264,8 +264,8 @@
     },
     "chemistry/compounds-mixtures/see-3": {
       "hash": "cea679591ce260b7",
-      "bytes": 78813,
-      "seconds": 18.6,
+      "bytes": 87949,
+      "seconds": 19.64,
       "audio": "/audio/chemistry/compounds-mixtures/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -273,8 +273,8 @@
     },
     "chemistry/compounds-mixtures/example-1-1": {
       "hash": "f67692686c8be707",
-      "bytes": 48316,
-      "seconds": 10.9,
+      "bytes": 55583,
+      "seconds": 11.65,
       "audio": "/audio/chemistry/compounds-mixtures/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -282,8 +282,8 @@
     },
     "chemistry/compounds-mixtures/see-2": {
       "hash": "24e5cccff0c5a36b",
-      "bytes": 89015,
-      "seconds": 21.5,
+      "bytes": 97626,
+      "seconds": 22.87,
       "audio": "/audio/chemistry/compounds-mixtures/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -291,8 +291,8 @@
     },
     "chemistry/compounds-mixtures/example-1-2": {
       "hash": "de0b8fc9a3936e4f",
-      "bytes": 46500,
-      "seconds": 10.35,
+      "bytes": 49639,
+      "seconds": 11.16,
       "audio": "/audio/chemistry/compounds-mixtures/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -300,8 +300,8 @@
     },
     "chemistry/compounds-mixtures/example-2-1": {
       "hash": "9794c767f631ffa6",
-      "bytes": 28112,
-      "seconds": 5.82,
+      "bytes": 30067,
+      "seconds": 6.17,
       "audio": "/audio/chemistry/compounds-mixtures/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -309,8 +309,8 @@
     },
     "chemistry/compounds-mixtures/example-1-3": {
       "hash": "c4c243fa03cceb34",
-      "bytes": 52922,
-      "seconds": 12.04,
+      "bytes": 55204,
+      "seconds": 12.94,
       "audio": "/audio/chemistry/compounds-mixtures/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -318,8 +318,8 @@
     },
     "chemistry/compounds-mixtures/example-2-2": {
       "hash": "3bab06a8bb85a0ac",
-      "bytes": 29891,
-      "seconds": 6.54,
+      "bytes": 32928,
+      "seconds": 7.03,
       "audio": "/audio/chemistry/compounds-mixtures/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -327,8 +327,8 @@
     },
     "chemistry/compounds-mixtures/example-2-3": {
       "hash": "855f99ea09f17080",
-      "bytes": 36206,
-      "seconds": 7.99,
+      "bytes": 37784,
+      "seconds": 8.53,
       "audio": "/audio/chemistry/compounds-mixtures/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -336,8 +336,8 @@
     },
     "chemistry/compounds-mixtures/trap-belief": {
       "hash": "7d8096f72acd082f",
-      "bytes": 26672,
-      "seconds": 6.02,
+      "bytes": 28547,
+      "seconds": 6.48,
       "audio": "/audio/chemistry/compounds-mixtures/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -345,8 +345,8 @@
     },
     "chemistry/compounds-mixtures/trap-why": {
       "hash": "ff0bf167c93cf2cb",
-      "bytes": 37073,
-      "seconds": 8.54,
+      "bytes": 39509,
+      "seconds": 9.21,
       "audio": "/audio/chemistry/compounds-mixtures/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
@@ -354,53 +354,53 @@
     },
     "chemistry/compounds-mixtures/trap-fix": {
       "hash": "4f194f58a877be7b",
-      "bytes": 33779,
-      "seconds": 7.72,
+      "bytes": 36222,
+      "seconds": 8.31,
       "audio": "/audio/chemistry/compounds-mixtures/trap-fix.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
       "words": 14
     },
     "chemistry/compounds-mixtures/recap-2": {
-      "hash": "919a4816a6f204ce",
-      "bytes": 38022,
-      "seconds": 8.81,
+      "hash": "68eaac21843a75ac",
+      "bytes": 14448,
+      "seconds": 3.08,
       "audio": "/audio/chemistry/compounds-mixtures/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
-      "words": 20
+      "words": 9
     },
     "chemistry/compounds-mixtures/recap-1": {
-      "hash": "bed9f678b1152ad2",
-      "bytes": 62736,
-      "seconds": 14.54,
+      "hash": "d47b828fc069c1fe",
+      "bytes": 18900,
+      "seconds": 3.91,
       "audio": "/audio/chemistry/compounds-mixtures/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
-      "words": 31
+      "words": 13
     },
     "chemistry/compounds-mixtures/recap-4": {
-      "hash": "e24e9bca3544b168",
-      "bytes": 55077,
-      "seconds": 12.74,
+      "hash": "a02cc50442fea374",
+      "bytes": 19915,
+      "seconds": 4.47,
       "audio": "/audio/chemistry/compounds-mixtures/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
-      "words": 26
+      "words": 11
     },
     "chemistry/compounds-mixtures/recap-3": {
-      "hash": "18d5b155fc483b3b",
-      "bytes": 60310,
-      "seconds": 14.2,
+      "hash": "d8b89916a73d511a",
+      "bytes": 18950,
+      "seconds": 3.9,
       "audio": "/audio/chemistry/compounds-mixtures/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "compounds-mixtures",
-      "words": 25
+      "words": 11
     },
     "chemistry/periodic-table/why": {
       "hash": "8388a559fcb0bae6",
-      "bytes": 48720,
-      "seconds": 10.92,
+      "bytes": 51842,
+      "seconds": 11.9,
       "audio": "/audio/chemistry/periodic-table/why.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -408,8 +408,8 @@
     },
     "chemistry/periodic-table/start": {
       "hash": "97725112d86092cc",
-      "bytes": 58341,
-      "seconds": 12.77,
+      "bytes": 59162,
+      "seconds": 13.9,
       "audio": "/audio/chemistry/periodic-table/start.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -417,8 +417,8 @@
     },
     "chemistry/periodic-table/idea-1": {
       "hash": "c21127d5ecef240a",
-      "bytes": 42060,
-      "seconds": 9.82,
+      "bytes": 46901,
+      "seconds": 10.73,
       "audio": "/audio/chemistry/periodic-table/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -426,8 +426,8 @@
     },
     "chemistry/periodic-table/idea-2": {
       "hash": "9ef6ff97b617bef8",
-      "bytes": 55189,
-      "seconds": 12.74,
+      "bytes": 59132,
+      "seconds": 13.88,
       "audio": "/audio/chemistry/periodic-table/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -435,8 +435,8 @@
     },
     "chemistry/periodic-table/idea-4": {
       "hash": "804a8bcf40d72319",
-      "bytes": 39426,
-      "seconds": 8.98,
+      "bytes": 41965,
+      "seconds": 9.77,
       "audio": "/audio/chemistry/periodic-table/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -444,8 +444,8 @@
     },
     "chemistry/periodic-table/idea-3": {
       "hash": "e04d234d26c55e5f",
-      "bytes": 55636,
-      "seconds": 12.86,
+      "bytes": 59145,
+      "seconds": 14,
       "audio": "/audio/chemistry/periodic-table/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -453,8 +453,8 @@
     },
     "chemistry/periodic-table/see-2": {
       "hash": "3b21b1b7f14fc745",
-      "bytes": 72399,
-      "seconds": 17.5,
+      "bytes": 80081,
+      "seconds": 18.57,
       "audio": "/audio/chemistry/periodic-table/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -462,8 +462,8 @@
     },
     "chemistry/periodic-table/see-1": {
       "hash": "5602ab0450e71108",
-      "bytes": 77593,
-      "seconds": 18,
+      "bytes": 87818,
+      "seconds": 19.14,
       "audio": "/audio/chemistry/periodic-table/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -471,8 +471,8 @@
     },
     "chemistry/periodic-table/example-1-1": {
       "hash": "d45f23de64156c60",
-      "bytes": 37715,
-      "seconds": 8.61,
+      "bytes": 42656,
+      "seconds": 9.35,
       "audio": "/audio/chemistry/periodic-table/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -480,8 +480,8 @@
     },
     "chemistry/periodic-table/see-3": {
       "hash": "c0e74944fdc827b7",
-      "bytes": 91130,
-      "seconds": 21.2,
+      "bytes": 102233,
+      "seconds": 22.49,
       "audio": "/audio/chemistry/periodic-table/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -489,8 +489,8 @@
     },
     "chemistry/periodic-table/example-1-2": {
       "hash": "56156c0452b7274d",
-      "bytes": 32785,
-      "seconds": 7.35,
+      "bytes": 35128,
+      "seconds": 7.98,
       "audio": "/audio/chemistry/periodic-table/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -498,8 +498,8 @@
     },
     "chemistry/periodic-table/example-1-3": {
       "hash": "fd1cd6816fe30e2f",
-      "bytes": 41676,
-      "seconds": 8.78,
+      "bytes": 45044,
+      "seconds": 9.56,
       "audio": "/audio/chemistry/periodic-table/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -507,8 +507,8 @@
     },
     "chemistry/periodic-table/example-2-1": {
       "hash": "c5b9a9d9cb9f898b",
-      "bytes": 33855,
-      "seconds": 7.05,
+      "bytes": 34403,
+      "seconds": 7.67,
       "audio": "/audio/chemistry/periodic-table/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -516,8 +516,8 @@
     },
     "chemistry/periodic-table/example-2-2": {
       "hash": "63c7995243894f31",
-      "bytes": 30805,
-      "seconds": 7.03,
+      "bytes": 33297,
+      "seconds": 7.64,
       "audio": "/audio/chemistry/periodic-table/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -525,8 +525,8 @@
     },
     "chemistry/periodic-table/trap-belief": {
       "hash": "d385b2558704741a",
-      "bytes": 24936,
-      "seconds": 5.5,
+      "bytes": 26941,
+      "seconds": 5.99,
       "audio": "/audio/chemistry/periodic-table/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -534,8 +534,8 @@
     },
     "chemistry/periodic-table/example-2-3": {
       "hash": "c1577c2cb71e30ac",
-      "bytes": 46682,
-      "seconds": 10.72,
+      "bytes": 50683,
+      "seconds": 11.66,
       "audio": "/audio/chemistry/periodic-table/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -543,8 +543,8 @@
     },
     "chemistry/periodic-table/trap-fix": {
       "hash": "c02c29425e34764d",
-      "bytes": 32247,
-      "seconds": 7.54,
+      "bytes": 35279,
+      "seconds": 8.2,
       "audio": "/audio/chemistry/periodic-table/trap-fix.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
@@ -552,53 +552,53 @@
     },
     "chemistry/periodic-table/trap-why": {
       "hash": "693676fb6d218237",
-      "bytes": 57952,
-      "seconds": 13.66,
+      "bytes": 62828,
+      "seconds": 14.89,
       "audio": "/audio/chemistry/periodic-table/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
       "words": 31
     },
     "chemistry/periodic-table/recap-1": {
-      "hash": "446684b6b9422a59",
-      "bytes": 31645,
-      "seconds": 7.28,
+      "hash": "b279f7e4e0e99ad1",
+      "bytes": 16299,
+      "seconds": 3.44,
       "audio": "/audio/chemistry/periodic-table/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
-      "words": 15
+      "words": 11
     },
     "chemistry/periodic-table/recap-2": {
-      "hash": "ea65a02ddb618681",
-      "bytes": 51375,
-      "seconds": 12.06,
+      "hash": "d8a1ffe440826ebc",
+      "bytes": 17998,
+      "seconds": 3.93,
       "audio": "/audio/chemistry/periodic-table/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
-      "words": 21
+      "words": 11
     },
     "chemistry/periodic-table/recap-3": {
-      "hash": "97a77a71289a396d",
-      "bytes": 41843,
-      "seconds": 9.48,
+      "hash": "91b35560dea1ecc6",
+      "bytes": 19859,
+      "seconds": 4.34,
       "audio": "/audio/chemistry/periodic-table/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
-      "words": 18
+      "words": 12
     },
     "chemistry/periodic-table/recap-4": {
-      "hash": "cf096b991efbed31",
-      "bytes": 32623,
-      "seconds": 7.31,
+      "hash": "6a00a8f07b7e770f",
+      "bytes": 16703,
+      "seconds": 3.67,
       "audio": "/audio/chemistry/periodic-table/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "periodic-table",
-      "words": 16
+      "words": 10
     },
     "chemistry/electron-shells/start": {
       "hash": "8bafac1c3c671f02",
-      "bytes": 56546,
-      "seconds": 13.15,
+      "bytes": 62565,
+      "seconds": 13.52,
       "audio": "/audio/chemistry/electron-shells/start.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -606,8 +606,8 @@
     },
     "chemistry/electron-shells/why": {
       "hash": "00c1f4211fc67cff",
-      "bytes": 44016,
-      "seconds": 10.06,
+      "bytes": 47404,
+      "seconds": 10.34,
       "audio": "/audio/chemistry/electron-shells/why.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -615,8 +615,8 @@
     },
     "chemistry/electron-shells/idea-2": {
       "hash": "a95ed60957558152",
-      "bytes": 31156,
-      "seconds": 6.84,
+      "bytes": 31888,
+      "seconds": 6.99,
       "audio": "/audio/chemistry/electron-shells/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -624,8 +624,8 @@
     },
     "chemistry/electron-shells/idea-1": {
       "hash": "e68dd4d378f903f7",
-      "bytes": 52782,
-      "seconds": 12.19,
+      "bytes": 53630,
+      "seconds": 12.55,
       "audio": "/audio/chemistry/electron-shells/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -633,8 +633,8 @@
     },
     "chemistry/electron-shells/idea-3": {
       "hash": "34bdd56e85138515",
-      "bytes": 49214,
-      "seconds": 11.11,
+      "bytes": 50324,
+      "seconds": 11.44,
       "audio": "/audio/chemistry/electron-shells/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -642,8 +642,8 @@
     },
     "chemistry/electron-shells/idea-4": {
       "hash": "05dcf2b22fbf4339",
-      "bytes": 63358,
-      "seconds": 13.72,
+      "bytes": 64944,
+      "seconds": 14.07,
       "audio": "/audio/chemistry/electron-shells/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -651,8 +651,8 @@
     },
     "chemistry/electron-shells/see-2": {
       "hash": "144214848fed3056",
-      "bytes": 77163,
-      "seconds": 18.2,
+      "bytes": 80187,
+      "seconds": 18.32,
       "audio": "/audio/chemistry/electron-shells/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -660,8 +660,8 @@
     },
     "chemistry/electron-shells/see-1": {
       "hash": "35e506d9521e08ad",
-      "bytes": 108494,
-      "seconds": 25.7,
+      "bytes": 107829,
+      "seconds": 24.72,
       "audio": "/audio/chemistry/electron-shells/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -669,8 +669,8 @@
     },
     "chemistry/electron-shells/see-3": {
       "hash": "5436b3f4d64eebce",
-      "bytes": 121883,
-      "seconds": 29.5,
+      "bytes": 127113,
+      "seconds": 30.04,
       "audio": "/audio/chemistry/electron-shells/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -678,8 +678,8 @@
     },
     "chemistry/electron-shells/example-1-1": {
       "hash": "8f430a0f41ada862",
-      "bytes": 55079,
-      "seconds": 12.76,
+      "bytes": 59521,
+      "seconds": 13.18,
       "audio": "/audio/chemistry/electron-shells/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -687,8 +687,8 @@
     },
     "chemistry/electron-shells/example-1-2": {
       "hash": "f65ec6c4efad4690",
-      "bytes": 40901,
-      "seconds": 9.35,
+      "bytes": 46404,
+      "seconds": 9.56,
       "audio": "/audio/chemistry/electron-shells/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -696,8 +696,8 @@
     },
     "chemistry/electron-shells/example-1-3": {
       "hash": "ba5b15f46f4766e3",
-      "bytes": 36316,
-      "seconds": 8.06,
+      "bytes": 36575,
+      "seconds": 8.25,
       "audio": "/audio/chemistry/electron-shells/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -705,8 +705,8 @@
     },
     "chemistry/electron-shells/example-2-1": {
       "hash": "20d56d03e966e186",
-      "bytes": 49041,
-      "seconds": 11.43,
+      "bytes": 54826,
+      "seconds": 11.64,
       "audio": "/audio/chemistry/electron-shells/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -714,8 +714,8 @@
     },
     "chemistry/electron-shells/example-2-2": {
       "hash": "b0bca2f559cd0957",
-      "bytes": 46502,
-      "seconds": 10.56,
+      "bytes": 50259,
+      "seconds": 10.79,
       "audio": "/audio/chemistry/electron-shells/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -723,8 +723,8 @@
     },
     "chemistry/electron-shells/example-2-3": {
       "hash": "4a7dafeda55d1eb6",
-      "bytes": 37818,
-      "seconds": 8.78,
+      "bytes": 41644,
+      "seconds": 9.01,
       "audio": "/audio/chemistry/electron-shells/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -732,8 +732,8 @@
     },
     "chemistry/electron-shells/trap-belief": {
       "hash": "1576a7b6aaab01fe",
-      "bytes": 32114,
-      "seconds": 7.33,
+      "bytes": 32775,
+      "seconds": 7.57,
       "audio": "/audio/chemistry/electron-shells/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -741,8 +741,8 @@
     },
     "chemistry/electron-shells/trap-fix": {
       "hash": "81611b24fa350532",
-      "bytes": 22168,
-      "seconds": 4.9,
+      "bytes": 22547,
+      "seconds": 5.04,
       "audio": "/audio/chemistry/electron-shells/trap-fix.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
@@ -750,39 +750,39 @@
     },
     "chemistry/electron-shells/trap-why": {
       "hash": "a909bf838cb36fac",
-      "bytes": 68670,
-      "seconds": 15.15,
+      "bytes": 75303,
+      "seconds": 15.54,
       "audio": "/audio/chemistry/electron-shells/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
       "words": 32
     },
     "chemistry/electron-shells/recap-1": {
-      "hash": "d2ccbeb6dbe6f25a",
-      "bytes": 43878,
-      "seconds": 9.91,
+      "hash": "13d1cc580c8bf380",
+      "bytes": 20036,
+      "seconds": 4.3,
       "audio": "/audio/chemistry/electron-shells/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
-      "words": 24
+      "words": 13
     },
     "chemistry/electron-shells/recap-2": {
-      "hash": "febbc172070d849b",
-      "bytes": 56011,
-      "seconds": 12.82,
+      "hash": "55894c60497f7a02",
+      "bytes": 16580,
+      "seconds": 3.59,
       "audio": "/audio/chemistry/electron-shells/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
-      "words": 29
+      "words": 12
     },
     "chemistry/electron-shells/recap-3": {
-      "hash": "1cae522bbffaaca0",
-      "bytes": 38409,
-      "seconds": 8.68,
+      "hash": "8d3bdb6eb32f55df",
+      "bytes": 12083,
+      "seconds": 2.55,
       "audio": "/audio/chemistry/electron-shells/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
-      "words": 22
+      "words": 9
     },
     "chemistry/ionic-bonding/start": {
       "hash": "99b5ba070c3c16ab",
@@ -794,13 +794,13 @@
       "words": 16
     },
     "chemistry/electron-shells/recap-4": {
-      "hash": "29f9864469e4a7ac",
-      "bytes": 40249,
-      "seconds": 9.12,
+      "hash": "b08b95eb3a2dc3d6",
+      "bytes": 12874,
+      "seconds": 2.68,
       "audio": "/audio/chemistry/electron-shells/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "electron-shells",
-      "words": 21
+      "words": 10
     },
     "chemistry/ionic-bonding/why": {
       "hash": "e0212906eed112a5",
@@ -993,8 +993,8 @@
     },
     "chemistry/covalent-bonding/start": {
       "hash": "f8d795ace82e3cdd",
-      "bytes": 17259,
-      "seconds": 3.66,
+      "bytes": 19668,
+      "seconds": 4.12,
       "audio": "/audio/chemistry/covalent-bonding/start.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1002,8 +1002,8 @@
     },
     "chemistry/covalent-bonding/why": {
       "hash": "fbfd70b37f013894",
-      "bytes": 63975,
-      "seconds": 15.07,
+      "bytes": 72602,
+      "seconds": 17.17,
       "audio": "/audio/chemistry/covalent-bonding/why.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1011,8 +1011,8 @@
     },
     "chemistry/covalent-bonding/idea-2": {
       "hash": "f9b666b48d10e6f1",
-      "bytes": 43821,
-      "seconds": 10.22,
+      "bytes": 49366,
+      "seconds": 11.6,
       "audio": "/audio/chemistry/covalent-bonding/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1020,8 +1020,8 @@
     },
     "chemistry/covalent-bonding/idea-1": {
       "hash": "0c4a26148b39d74d",
-      "bytes": 56374,
-      "seconds": 12.27,
+      "bytes": 62642,
+      "seconds": 13.92,
       "audio": "/audio/chemistry/covalent-bonding/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1029,8 +1029,8 @@
     },
     "chemistry/covalent-bonding/idea-3": {
       "hash": "655223ab4f75c85a",
-      "bytes": 59451,
-      "seconds": 13.16,
+      "bytes": 63863,
+      "seconds": 14.94,
       "audio": "/audio/chemistry/covalent-bonding/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1038,8 +1038,8 @@
     },
     "chemistry/covalent-bonding/idea-4": {
       "hash": "7167a0db3dbaba53",
-      "bytes": 44235,
-      "seconds": 10.04,
+      "bytes": 48984,
+      "seconds": 11.31,
       "audio": "/audio/chemistry/covalent-bonding/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1047,8 +1047,8 @@
     },
     "chemistry/covalent-bonding/idea-5": {
       "hash": "dc393e37776e860b",
-      "bytes": 43975,
-      "seconds": 10.14,
+      "bytes": 49755,
+      "seconds": 11.45,
       "audio": "/audio/chemistry/covalent-bonding/idea-5.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1056,8 +1056,8 @@
     },
     "chemistry/covalent-bonding/see-2": {
       "hash": "1b258edc7d8f869f",
-      "bytes": 93620,
-      "seconds": 21.2,
+      "bytes": 102279,
+      "seconds": 23.74,
       "audio": "/audio/chemistry/covalent-bonding/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1065,8 +1065,8 @@
     },
     "chemistry/covalent-bonding/see-1": {
       "hash": "4bf38a1e6ccb5b40",
-      "bytes": 123095,
-      "seconds": 29.6,
+      "bytes": 140833,
+      "seconds": 33.37,
       "audio": "/audio/chemistry/covalent-bonding/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1074,8 +1074,8 @@
     },
     "chemistry/covalent-bonding/example-1-1": {
       "hash": "7500931936860f16",
-      "bytes": 46386,
-      "seconds": 10.33,
+      "bytes": 50483,
+      "seconds": 11.64,
       "audio": "/audio/chemistry/covalent-bonding/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1083,8 +1083,8 @@
     },
     "chemistry/covalent-bonding/see-3": {
       "hash": "1cb25536fbf31581",
-      "bytes": 91289,
-      "seconds": 21.7,
+      "bytes": 105195,
+      "seconds": 24.35,
       "audio": "/audio/chemistry/covalent-bonding/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1092,8 +1092,8 @@
     },
     "chemistry/covalent-bonding/example-1-2": {
       "hash": "97315a1a8b95a588",
-      "bytes": 36016,
-      "seconds": 7.26,
+      "bytes": 36968,
+      "seconds": 8.17,
       "audio": "/audio/chemistry/covalent-bonding/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1101,8 +1101,8 @@
     },
     "chemistry/covalent-bonding/example-1-3": {
       "hash": "ea597dccf9dfe2d6",
-      "bytes": 26559,
-      "seconds": 5.98,
+      "bytes": 30451,
+      "seconds": 6.79,
       "audio": "/audio/chemistry/covalent-bonding/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1110,8 +1110,8 @@
     },
     "chemistry/covalent-bonding/example-2-2": {
       "hash": "3d894c1066b819bf",
-      "bytes": 54664,
-      "seconds": 12.39,
+      "bytes": 59642,
+      "seconds": 14.03,
       "audio": "/audio/chemistry/covalent-bonding/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1119,8 +1119,8 @@
     },
     "chemistry/covalent-bonding/example-2-1": {
       "hash": "f71e5365801b4edb",
-      "bytes": 65039,
-      "seconds": 14.7,
+      "bytes": 72879,
+      "seconds": 16.62,
       "audio": "/audio/chemistry/covalent-bonding/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1128,8 +1128,8 @@
     },
     "chemistry/covalent-bonding/trap-belief": {
       "hash": "26f74e4ad4b6e266",
-      "bytes": 37194,
-      "seconds": 8.53,
+      "bytes": 41585,
+      "seconds": 9.68,
       "audio": "/audio/chemistry/covalent-bonding/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1137,8 +1137,8 @@
     },
     "chemistry/covalent-bonding/example-2-3": {
       "hash": "95cfdaeb786196fc",
-      "bytes": 57885,
-      "seconds": 13.07,
+      "bytes": 64194,
+      "seconds": 14.79,
       "audio": "/audio/chemistry/covalent-bonding/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1146,8 +1146,8 @@
     },
     "chemistry/covalent-bonding/trap-why": {
       "hash": "0659db00e29f8373",
-      "bytes": 48649,
-      "seconds": 11.32,
+      "bytes": 56196,
+      "seconds": 12.79,
       "audio": "/audio/chemistry/covalent-bonding/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
@@ -1155,48 +1155,48 @@
     },
     "chemistry/covalent-bonding/trap-fix": {
       "hash": "095d0ab6c7dcd8d9",
-      "bytes": 37260,
-      "seconds": 8.64,
+      "bytes": 42130,
+      "seconds": 9.83,
       "audio": "/audio/chemistry/covalent-bonding/trap-fix.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
       "words": 22
     },
     "chemistry/covalent-bonding/recap-1": {
-      "hash": "1e1e72d18087ea5e",
-      "bytes": 35896,
-      "seconds": 8,
+      "hash": "5fa8c6c1f4fabb79",
+      "bytes": 12689,
+      "seconds": 2.64,
       "audio": "/audio/chemistry/covalent-bonding/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
-      "words": 19
+      "words": 8
     },
     "chemistry/covalent-bonding/recap-2": {
-      "hash": "5373354389f91435",
-      "bytes": 65199,
-      "seconds": 14.86,
+      "hash": "9f61e64b0c64a894",
+      "bytes": 22951,
+      "seconds": 5.02,
       "audio": "/audio/chemistry/covalent-bonding/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
-      "words": 30
+      "words": 12
     },
     "chemistry/covalent-bonding/recap-3": {
-      "hash": "973c7b0602d062b4",
-      "bytes": 58055,
-      "seconds": 13.67,
+      "hash": "a9a0791ab14f53d9",
+      "bytes": 22020,
+      "seconds": 4.82,
       "audio": "/audio/chemistry/covalent-bonding/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
-      "words": 24
+      "words": 15
     },
     "chemistry/covalent-bonding/recap-4": {
-      "hash": "571b273f23eea315",
-      "bytes": 83443,
-      "seconds": 19.59,
+      "hash": "e0f30b9bcd14a30f",
+      "bytes": 22549,
+      "seconds": 4.93,
       "audio": "/audio/chemistry/covalent-bonding/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "covalent-bonding",
-      "words": 29
+      "words": 11
     },
     "chemistry/metallic-bonding/start": {
       "hash": "cc54408f5fda31e0",
@@ -1614,26 +1614,26 @@
     },
     "chemistry/equations-stoich/start": {
       "hash": "5de1fc1bc03dcb83",
-      "bytes": 35758,
-      "seconds": 8,
+      "bytes": 39663,
+      "seconds": 8.92,
       "audio": "/audio/chemistry/equations-stoich/start.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
       "words": 21
     },
     "chemistry/equations-stoich/why": {
-      "hash": "e29783c1c8c28978",
-      "bytes": 27352,
-      "seconds": 5.89,
+      "hash": "adbaacbc1ce7d0d9",
+      "bytes": 32058,
+      "seconds": 6.62,
       "audio": "/audio/chemistry/equations-stoich/why.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 12
+      "words": 16
     },
     "chemistry/equations-stoich/idea-1": {
       "hash": "f9f7749da2c5194c",
-      "bytes": 40217,
-      "seconds": 9.09,
+      "bytes": 47231,
+      "seconds": 10.22,
       "audio": "/audio/chemistry/equations-stoich/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1641,8 +1641,8 @@
     },
     "chemistry/equations-stoich/idea-2": {
       "hash": "6a973877bcd7369e",
-      "bytes": 29695,
-      "seconds": 6.2,
+      "bytes": 32690,
+      "seconds": 6.9,
       "audio": "/audio/chemistry/equations-stoich/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1650,8 +1650,8 @@
     },
     "chemistry/equations-stoich/idea-3": {
       "hash": "ee1fa0898c523092",
-      "bytes": 35833,
-      "seconds": 8.02,
+      "bytes": 40953,
+      "seconds": 9,
       "audio": "/audio/chemistry/equations-stoich/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1659,8 +1659,8 @@
     },
     "chemistry/equations-stoich/idea-4": {
       "hash": "53f6a855d987cef5",
-      "bytes": 33291,
-      "seconds": 6.96,
+      "bytes": 33970,
+      "seconds": 7.77,
       "audio": "/audio/chemistry/equations-stoich/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1668,8 +1668,8 @@
     },
     "chemistry/equations-stoich/see-1": {
       "hash": "66da1f0ab4ed163f",
-      "bytes": 75274,
-      "seconds": 17.2,
+      "bytes": 84019,
+      "seconds": 18.9,
       "audio": "/audio/chemistry/equations-stoich/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1677,8 +1677,8 @@
     },
     "chemistry/equations-stoich/see-2": {
       "hash": "509da99656ace2e4",
-      "bytes": 75474,
-      "seconds": 17.9,
+      "bytes": 88264,
+      "seconds": 19.72,
       "audio": "/audio/chemistry/equations-stoich/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1686,8 +1686,8 @@
     },
     "chemistry/equations-stoich/example-1-1": {
       "hash": "cdfc783ccfa676ee",
-      "bytes": 28286,
-      "seconds": 6.36,
+      "bytes": 32080,
+      "seconds": 7.05,
       "audio": "/audio/chemistry/equations-stoich/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1695,8 +1695,8 @@
     },
     "chemistry/equations-stoich/see-3": {
       "hash": "a7938a9a2c789d58",
-      "bytes": 91894,
-      "seconds": 21.7,
+      "bytes": 103923,
+      "seconds": 24.04,
       "audio": "/audio/chemistry/equations-stoich/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1704,8 +1704,8 @@
     },
     "chemistry/equations-stoich/example-1-2": {
       "hash": "4a00f3f7614a2b7c",
-      "bytes": 28986,
-      "seconds": 6.07,
+      "bytes": 31634,
+      "seconds": 6.72,
       "audio": "/audio/chemistry/equations-stoich/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1713,8 +1713,8 @@
     },
     "chemistry/equations-stoich/example-1-3": {
       "hash": "ecb2319ed445ee6c",
-      "bytes": 25170,
-      "seconds": 4.83,
+      "bytes": 24552,
+      "seconds": 5.35,
       "audio": "/audio/chemistry/equations-stoich/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1722,8 +1722,8 @@
     },
     "chemistry/equations-stoich/example-2-1": {
       "hash": "96443d006dae59b4",
-      "bytes": 33322,
-      "seconds": 7.68,
+      "bytes": 37966,
+      "seconds": 8.58,
       "audio": "/audio/chemistry/equations-stoich/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1731,8 +1731,8 @@
     },
     "chemistry/equations-stoich/example-2-2": {
       "hash": "bbb5f951991fc2c4",
-      "bytes": 23389,
-      "seconds": 5.21,
+      "bytes": 26308,
+      "seconds": 5.82,
       "audio": "/audio/chemistry/equations-stoich/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1740,8 +1740,8 @@
     },
     "chemistry/equations-stoich/example-2-3": {
       "hash": "aec03d3cc5ab1ed8",
-      "bytes": 30050,
-      "seconds": 6.32,
+      "bytes": 33839,
+      "seconds": 7.02,
       "audio": "/audio/chemistry/equations-stoich/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1749,8 +1749,8 @@
     },
     "chemistry/equations-stoich/trap-belief": {
       "hash": "90c02e93109f4cef",
-      "bytes": 27265,
-      "seconds": 6.12,
+      "bytes": 30172,
+      "seconds": 6.95,
       "audio": "/audio/chemistry/equations-stoich/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1758,8 +1758,8 @@
     },
     "chemistry/equations-stoich/trap-fix": {
       "hash": "16763aa411d967e5",
-      "bytes": 33146,
-      "seconds": 7.63,
+      "bytes": 38224,
+      "seconds": 8.64,
       "audio": "/audio/chemistry/equations-stoich/trap-fix.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
@@ -1767,48 +1767,48 @@
     },
     "chemistry/equations-stoich/trap-why": {
       "hash": "ca4dc160e408d960",
-      "bytes": 37367,
-      "seconds": 8.18,
+      "bytes": 42030,
+      "seconds": 9.16,
       "audio": "/audio/chemistry/equations-stoich/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
       "words": 20
     },
     "chemistry/equations-stoich/recap-1": {
-      "hash": "effa2c62fcd8887d",
-      "bytes": 25857,
-      "seconds": 5.68,
+      "hash": "36ac13c3ad07562f",
+      "bytes": 23334,
+      "seconds": 5.23,
       "audio": "/audio/chemistry/equations-stoich/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 9
+      "words": 14
     },
     "chemistry/equations-stoich/recap-2": {
-      "hash": "6a361bdc23a98a17",
-      "bytes": 26849,
-      "seconds": 5.47,
+      "hash": "3e4f4f0049479b9c",
+      "bytes": 11883,
+      "seconds": 2.32,
       "audio": "/audio/chemistry/equations-stoich/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 10
+      "words": 8
     },
     "chemistry/equations-stoich/recap-3": {
-      "hash": "ee5e0b67da98bb0f",
-      "bytes": 27618,
-      "seconds": 6.12,
+      "hash": "3a239992c1d2afcf",
+      "bytes": 19757,
+      "seconds": 4.21,
       "audio": "/audio/chemistry/equations-stoich/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 13
+      "words": 14
     },
     "chemistry/equations-stoich/recap-4": {
-      "hash": "8cc665268e08864a",
-      "bytes": 28088,
-      "seconds": 6.38,
+      "hash": "9e260de68fcb80b3",
+      "bytes": 22783,
+      "seconds": 5.1,
       "audio": "/audio/chemistry/equations-stoich/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 12
+      "words": 14
     },
     "chemistry/rates-reaction/start": {
       "hash": "5468cde8a17dc324",
@@ -2217,8 +2217,8 @@
     },
     "chemistry/acids-bases/start": {
       "hash": "86e46b52fcd4a1ef",
-      "bytes": 44496,
-      "seconds": 10.39,
+      "bytes": 48352,
+      "seconds": 11.3,
       "audio": "/audio/chemistry/acids-bases/start.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2226,8 +2226,8 @@
     },
     "chemistry/acids-bases/why": {
       "hash": "30148be9df44ccfc",
-      "bytes": 46884,
-      "seconds": 10.9,
+      "bytes": 50707,
+      "seconds": 11.86,
       "audio": "/audio/chemistry/acids-bases/why.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2235,8 +2235,8 @@
     },
     "chemistry/acids-bases/idea-1": {
       "hash": "ae29e5d4d921c7c5",
-      "bytes": 61927,
-      "seconds": 14.11,
+      "bytes": 65693,
+      "seconds": 15.26,
       "audio": "/audio/chemistry/acids-bases/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2244,8 +2244,8 @@
     },
     "chemistry/acids-bases/idea-2": {
       "hash": "6667680cffae407c",
-      "bytes": 50107,
-      "seconds": 11.26,
+      "bytes": 54916,
+      "seconds": 12.21,
       "audio": "/audio/chemistry/acids-bases/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2253,8 +2253,8 @@
     },
     "chemistry/acids-bases/idea-3": {
       "hash": "574a706a1aca00c0",
-      "bytes": 31708,
-      "seconds": 7.22,
+      "bytes": 34034,
+      "seconds": 7.86,
       "audio": "/audio/chemistry/acids-bases/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2262,8 +2262,8 @@
     },
     "chemistry/acids-bases/idea-4": {
       "hash": "b28580f09740ca42",
-      "bytes": 47935,
-      "seconds": 11.1,
+      "bytes": 52329,
+      "seconds": 12.03,
       "audio": "/audio/chemistry/acids-bases/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2271,8 +2271,8 @@
     },
     "chemistry/acids-bases/see-1": {
       "hash": "52de896b5daafd21",
-      "bytes": 122250,
-      "seconds": 29,
+      "bytes": 131446,
+      "seconds": 30.92,
       "audio": "/audio/chemistry/acids-bases/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2280,8 +2280,8 @@
     },
     "chemistry/acids-bases/example-1-1": {
       "hash": "f41c8f7b8e7cf12a",
-      "bytes": 70618,
-      "seconds": 16.69,
+      "bytes": 76397,
+      "seconds": 18.14,
       "audio": "/audio/chemistry/acids-bases/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2289,8 +2289,8 @@
     },
     "chemistry/acids-bases/see-2": {
       "hash": "7cc0d3de3b4b3c5c",
-      "bytes": 131565,
-      "seconds": 31.8,
+      "bytes": 144366,
+      "seconds": 33.74,
       "audio": "/audio/chemistry/acids-bases/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2298,8 +2298,8 @@
     },
     "chemistry/acids-bases/see-3": {
       "hash": "3f289cfc1800dfe9",
-      "bytes": 104106,
-      "seconds": 25.1,
+      "bytes": 117542,
+      "seconds": 26.93,
       "audio": "/audio/chemistry/acids-bases/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2307,8 +2307,8 @@
     },
     "chemistry/acids-bases/example-1-2": {
       "hash": "8145a26779e225db",
-      "bytes": 54571,
-      "seconds": 12.67,
+      "bytes": 58542,
+      "seconds": 13.76,
       "audio": "/audio/chemistry/acids-bases/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2316,8 +2316,8 @@
     },
     "chemistry/acids-bases/example-1-3": {
       "hash": "793dc4390ff31582",
-      "bytes": 50989,
-      "seconds": 11.42,
+      "bytes": 54228,
+      "seconds": 12.39,
       "audio": "/audio/chemistry/acids-bases/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2325,8 +2325,8 @@
     },
     "chemistry/acids-bases/example-2-1": {
       "hash": "b7dd68afcfb476dd",
-      "bytes": 57082,
-      "seconds": 13.38,
+      "bytes": 62576,
+      "seconds": 14.53,
       "audio": "/audio/chemistry/acids-bases/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2334,8 +2334,8 @@
     },
     "chemistry/acids-bases/example-2-2": {
       "hash": "2ef8b364896a7c91",
-      "bytes": 85803,
-      "seconds": 19.07,
+      "bytes": 90121,
+      "seconds": 20.71,
       "audio": "/audio/chemistry/acids-bases/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2343,8 +2343,8 @@
     },
     "chemistry/acids-bases/trap-belief": {
       "hash": "5b429091bc3dcac7",
-      "bytes": 24422,
-      "seconds": 5.22,
+      "bytes": 26071,
+      "seconds": 5.63,
       "audio": "/audio/chemistry/acids-bases/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2352,8 +2352,8 @@
     },
     "chemistry/acids-bases/example-2-3": {
       "hash": "04b69411b8d45f7d",
-      "bytes": 58527,
-      "seconds": 13.51,
+      "bytes": 63890,
+      "seconds": 14.62,
       "audio": "/audio/chemistry/acids-bases/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2361,8 +2361,8 @@
     },
     "chemistry/acids-bases/trap-why": {
       "hash": "f3df7a0516de0b6d",
-      "bytes": 34403,
-      "seconds": 7.89,
+      "bytes": 37039,
+      "seconds": 8.6,
       "audio": "/audio/chemistry/acids-bases/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
@@ -2370,53 +2370,53 @@
     },
     "chemistry/acids-bases/trap-fix": {
       "hash": "f8dcf1a219d3ccc8",
-      "bytes": 27013,
-      "seconds": 5.81,
+      "bytes": 28880,
+      "seconds": 6.28,
       "audio": "/audio/chemistry/acids-bases/trap-fix.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
       "words": 16
     },
     "chemistry/acids-bases/recap-1": {
-      "hash": "21e15f9117842a5c",
-      "bytes": 47025,
-      "seconds": 10.49,
+      "hash": "924cbe39f32b36aa",
+      "bytes": 20647,
+      "seconds": 4.56,
       "audio": "/audio/chemistry/acids-bases/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
-      "words": 24
+      "words": 17
     },
     "chemistry/acids-bases/recap-2": {
-      "hash": "c4715339f701e803",
-      "bytes": 42659,
-      "seconds": 9.83,
+      "hash": "557117d94b379011",
+      "bytes": 21191,
+      "seconds": 4.77,
       "audio": "/audio/chemistry/acids-bases/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
-      "words": 22
+      "words": 12
     },
     "chemistry/acids-bases/recap-3": {
-      "hash": "4d8260c2248e5fea",
-      "bytes": 41153,
-      "seconds": 9.56,
+      "hash": "8ddc422c8bf6365f",
+      "bytes": 17069,
+      "seconds": 3.72,
       "audio": "/audio/chemistry/acids-bases/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
-      "words": 21
+      "words": 13
     },
     "chemistry/acids-bases/recap-4": {
-      "hash": "708bcef8e83769ef",
-      "bytes": 44848,
-      "seconds": 10.09,
+      "hash": "9c65b53088548fbe",
+      "bytes": 17504,
+      "seconds": 3.75,
       "audio": "/audio/chemistry/acids-bases/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "acids-bases",
-      "words": 19
+      "words": 9
     },
     "chemistry/electrolysis/start": {
       "hash": "bf0e95deef40216d",
-      "bytes": 22913,
-      "seconds": 4.88,
+      "bytes": 24866,
+      "seconds": 5.08,
       "audio": "/audio/chemistry/electrolysis/start.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2424,8 +2424,8 @@
     },
     "chemistry/electrolysis/why": {
       "hash": "b8129def802a73b7",
-      "bytes": 47899,
-      "seconds": 11.1,
+      "bytes": 51508,
+      "seconds": 11.64,
       "audio": "/audio/chemistry/electrolysis/why.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2433,8 +2433,8 @@
     },
     "chemistry/electrolysis/idea-1": {
       "hash": "eadcc36a3ba78ecc",
-      "bytes": 43665,
-      "seconds": 9.85,
+      "bytes": 46437,
+      "seconds": 10.29,
       "audio": "/audio/chemistry/electrolysis/idea-1.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2442,8 +2442,8 @@
     },
     "chemistry/electrolysis/idea-2": {
       "hash": "2db4dd3fa969ecfe",
-      "bytes": 36411,
-      "seconds": 8.22,
+      "bytes": 37826,
+      "seconds": 8.59,
       "audio": "/audio/chemistry/electrolysis/idea-2.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2451,8 +2451,8 @@
     },
     "chemistry/electrolysis/idea-3": {
       "hash": "846181349c96b363",
-      "bytes": 35888,
-      "seconds": 8.11,
+      "bytes": 37623,
+      "seconds": 8.45,
       "audio": "/audio/chemistry/electrolysis/idea-3.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2460,8 +2460,8 @@
     },
     "chemistry/electrolysis/idea-4": {
       "hash": "94e2c0ce92cc9091",
-      "bytes": 41404,
-      "seconds": 9.6,
+      "bytes": 42960,
+      "seconds": 10.06,
       "audio": "/audio/chemistry/electrolysis/idea-4.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2469,8 +2469,8 @@
     },
     "chemistry/electrolysis/idea-5": {
       "hash": "dfb782afbaea57ec",
-      "bytes": 26580,
-      "seconds": 5.5,
+      "bytes": 26226,
+      "seconds": 5.76,
       "audio": "/audio/chemistry/electrolysis/idea-5.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2478,8 +2478,8 @@
     },
     "chemistry/electrolysis/see-1": {
       "hash": "043e2a6db3a4634b",
-      "bytes": 123981,
-      "seconds": 29,
+      "bytes": 131168,
+      "seconds": 30.19,
       "audio": "/audio/chemistry/electrolysis/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2487,8 +2487,8 @@
     },
     "chemistry/electrolysis/example-1-1": {
       "hash": "2d3f8781ddc2b9d8",
-      "bytes": 65110,
-      "seconds": 15.11,
+      "bytes": 67167,
+      "seconds": 15.87,
       "audio": "/audio/chemistry/electrolysis/example-1-1.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2496,8 +2496,8 @@
     },
     "chemistry/electrolysis/example-1-2": {
       "hash": "9c6bcf24fcd18114",
-      "bytes": 31142,
-      "seconds": 6.85,
+      "bytes": 33444,
+      "seconds": 7.2,
       "audio": "/audio/chemistry/electrolysis/example-1-2.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2505,8 +2505,8 @@
     },
     "chemistry/electrolysis/see-3": {
       "hash": "45292fded5ec5148",
-      "bytes": 168536,
-      "seconds": 40.3,
+      "bytes": 182516,
+      "seconds": 41.88,
       "audio": "/audio/chemistry/electrolysis/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2514,8 +2514,8 @@
     },
     "chemistry/electrolysis/see-2": {
       "hash": "ab573602a4b6b8d2",
-      "bytes": 215393,
-      "seconds": 50.8,
+      "bytes": 219735,
+      "seconds": 52.62,
       "audio": "/audio/chemistry/electrolysis/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2523,8 +2523,8 @@
     },
     "chemistry/electrolysis/example-1-3": {
       "hash": "a310184c861a0bc4",
-      "bytes": 54690,
-      "seconds": 12.15,
+      "bytes": 57586,
+      "seconds": 12.68,
       "audio": "/audio/chemistry/electrolysis/example-1-3.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2532,8 +2532,8 @@
     },
     "chemistry/electrolysis/example-2-1": {
       "hash": "192980dc39dae3b2",
-      "bytes": 65114,
-      "seconds": 15.05,
+      "bytes": 67515,
+      "seconds": 15.78,
       "audio": "/audio/chemistry/electrolysis/example-2-1.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2541,8 +2541,8 @@
     },
     "chemistry/electrolysis/example-2-2": {
       "hash": "085d5e875cbff0c8",
-      "bytes": 53496,
-      "seconds": 11.78,
+      "bytes": 54530,
+      "seconds": 12.34,
       "audio": "/audio/chemistry/electrolysis/example-2-2.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2550,8 +2550,8 @@
     },
     "chemistry/electrolysis/example-2-3": {
       "hash": "c7ec176312ac1480",
-      "bytes": 48070,
-      "seconds": 10.99,
+      "bytes": 51636,
+      "seconds": 11.48,
       "audio": "/audio/chemistry/electrolysis/example-2-3.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2559,8 +2559,8 @@
     },
     "chemistry/electrolysis/trap-belief": {
       "hash": "86f827ef55cb65cb",
-      "bytes": 27402,
-      "seconds": 5.77,
+      "bytes": 27651,
+      "seconds": 6,
       "audio": "/audio/chemistry/electrolysis/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2568,8 +2568,8 @@
     },
     "chemistry/electrolysis/trap-why": {
       "hash": "a09906d4ec9aeddb",
-      "bytes": 55147,
-      "seconds": 12.89,
+      "bytes": 58128,
+      "seconds": 13.52,
       "audio": "/audio/chemistry/electrolysis/trap-why.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
@@ -2577,39 +2577,39 @@
     },
     "chemistry/electrolysis/trap-fix": {
       "hash": "44534988adb21670",
-      "bytes": 35843,
-      "seconds": 7.74,
+      "bytes": 36638,
+      "seconds": 8.14,
       "audio": "/audio/chemistry/electrolysis/trap-fix.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
       "words": 18
     },
     "chemistry/electrolysis/recap-1": {
-      "hash": "5e6b6f644727772e",
-      "bytes": 44428,
-      "seconds": 10.28,
+      "hash": "ccddc93c7b802b4e",
+      "bytes": 17605,
+      "seconds": 3.83,
       "audio": "/audio/chemistry/electrolysis/recap-1.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
-      "words": 23
+      "words": 8
     },
     "chemistry/electrolysis/recap-2": {
-      "hash": "ae39b68d6fcf35f8",
-      "bytes": 68283,
-      "seconds": 14.62,
+      "hash": "444430bc3b4d2231",
+      "bytes": 19397,
+      "seconds": 4.25,
       "audio": "/audio/chemistry/electrolysis/recap-2.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
-      "words": 30
+      "words": 14
     },
     "chemistry/electrolysis/recap-3": {
-      "hash": "0693461159fc1dd6",
-      "bytes": 27672,
-      "seconds": 6.18,
+      "hash": "1fcb96a17081a41a",
+      "bytes": 18457,
+      "seconds": 4.01,
       "audio": "/audio/chemistry/electrolysis/recap-3.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
-      "words": 15
+      "words": 10
     },
     "chemistry/organic-intro/start": {
       "hash": "1262c5b2b390754a",
@@ -2621,13 +2621,13 @@
       "words": 14
     },
     "chemistry/electrolysis/recap-4": {
-      "hash": "af7c65bd4dd5f474",
-      "bytes": 55045,
-      "seconds": 12.37,
+      "hash": "00993aa440e1c742",
+      "bytes": 19825,
+      "seconds": 4.21,
       "audio": "/audio/chemistry/electrolysis/recap-4.m4a",
       "subject": "chemistry",
       "conceptId": "electrolysis",
-      "words": 31
+      "words": 11
     },
     "chemistry/organic-intro/why": {
       "hash": "f01d90d5cf98c353",
@@ -6672,8 +6672,8 @@
     },
     "biology/cells/start": {
       "hash": "8b1ce2e06a2bdf7e",
-      "bytes": 24494,
-      "seconds": 4.54,
+      "bytes": 23392,
+      "seconds": 4.91,
       "audio": "/audio/biology/cells/start.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6681,8 +6681,8 @@
     },
     "biology/cells/why": {
       "hash": "8e2649361e940591",
-      "bytes": 31557,
-      "seconds": 6.77,
+      "bytes": 34929,
+      "seconds": 7.34,
       "audio": "/audio/biology/cells/why.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6690,8 +6690,8 @@
     },
     "biology/cells/idea-1": {
       "hash": "216e28361d35f26e",
-      "bytes": 26087,
-      "seconds": 5.38,
+      "bytes": 26944,
+      "seconds": 5.75,
       "audio": "/audio/biology/cells/idea-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6699,8 +6699,8 @@
     },
     "biology/cells/idea-3": {
       "hash": "51fe4897f8a4ba7a",
-      "bytes": 33298,
-      "seconds": 7.23,
+      "bytes": 33460,
+      "seconds": 7.73,
       "audio": "/audio/biology/cells/idea-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6708,8 +6708,8 @@
     },
     "biology/cells/idea-2": {
       "hash": "44673cba23707937",
-      "bytes": 32034,
-      "seconds": 7.01,
+      "bytes": 33087,
+      "seconds": 7.51,
       "audio": "/audio/biology/cells/idea-2.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6717,8 +6717,8 @@
     },
     "biology/cells/idea-4": {
       "hash": "76009c1a3688a997",
-      "bytes": 40233,
-      "seconds": 9,
+      "bytes": 45451,
+      "seconds": 9.65,
       "audio": "/audio/biology/cells/idea-4.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6726,8 +6726,8 @@
     },
     "biology/cells/see-3": {
       "hash": "098aec037e863bb1",
-      "bytes": 78641,
-      "seconds": 18.8,
+      "bytes": 85066,
+      "seconds": 19.8,
       "audio": "/audio/biology/cells/see-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6735,8 +6735,8 @@
     },
     "biology/cells/see-2": {
       "hash": "ddcc9219022ceabf",
-      "bytes": 97193,
-      "seconds": 23.4,
+      "bytes": 109177,
+      "seconds": 24.99,
       "audio": "/audio/biology/cells/see-2.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6744,8 +6744,8 @@
     },
     "biology/cells/example-1-1": {
       "hash": "2871338641381ac5",
-      "bytes": 27223,
-      "seconds": 5.89,
+      "bytes": 31366,
+      "seconds": 6.31,
       "audio": "/audio/biology/cells/example-1-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6753,8 +6753,8 @@
     },
     "biology/cells/see-1": {
       "hash": "3b11bddb683c1e42",
-      "bytes": 85812,
-      "seconds": 20.4,
+      "bytes": 97035,
+      "seconds": 21.76,
       "audio": "/audio/biology/cells/see-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6762,8 +6762,8 @@
     },
     "biology/cells/example-1-2": {
       "hash": "a802c3dd138abe89",
-      "bytes": 39848,
-      "seconds": 8.96,
+      "bytes": 42170,
+      "seconds": 9.61,
       "audio": "/audio/biology/cells/example-1-2.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6771,8 +6771,8 @@
     },
     "biology/cells/example-2-1": {
       "hash": "3dc4fc5d27bd05bc",
-      "bytes": 34604,
-      "seconds": 7.25,
+      "bytes": 36913,
+      "seconds": 7.8,
       "audio": "/audio/biology/cells/example-2-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6780,8 +6780,8 @@
     },
     "biology/cells/example-2-2": {
       "hash": "4f8594c17333d2a3",
-      "bytes": 35628,
-      "seconds": 7.88,
+      "bytes": 40628,
+      "seconds": 8.48,
       "audio": "/audio/biology/cells/example-2-2.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6789,8 +6789,8 @@
     },
     "biology/cells/example-1-3": {
       "hash": "ae0f16ce029b931a",
-      "bytes": 31147,
-      "seconds": 6.94,
+      "bytes": 33093,
+      "seconds": 7.48,
       "audio": "/audio/biology/cells/example-1-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6798,8 +6798,8 @@
     },
     "biology/cells/example-2-3": {
       "hash": "87e84f2a2659ce93",
-      "bytes": 47735,
-      "seconds": 10.52,
+      "bytes": 50745,
+      "seconds": 11.35,
       "audio": "/audio/biology/cells/example-2-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6807,8 +6807,8 @@
     },
     "biology/cells/trap-belief": {
       "hash": "9c081a88c8e6c519",
-      "bytes": 22621,
-      "seconds": 4.75,
+      "bytes": 22954,
+      "seconds": 5.1,
       "audio": "/audio/biology/cells/trap-belief.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6816,8 +6816,8 @@
     },
     "biology/cells/trap-why": {
       "hash": "dcf51faac34e9dfa",
-      "bytes": 21476,
-      "seconds": 4.54,
+      "bytes": 23328,
+      "seconds": 4.88,
       "audio": "/audio/biology/cells/trap-why.m4a",
       "subject": "biology",
       "conceptId": "cells",
@@ -6825,48 +6825,48 @@
     },
     "biology/cells/trap-fix": {
       "hash": "2ff7525531a7aaf1",
-      "bytes": 30003,
-      "seconds": 6.7,
+      "bytes": 32509,
+      "seconds": 7.22,
       "audio": "/audio/biology/cells/trap-fix.m4a",
       "subject": "biology",
       "conceptId": "cells",
       "words": 12
     },
     "biology/cells/recap-1": {
-      "hash": "b25329c215e71f4a",
-      "bytes": 29247,
-      "seconds": 5.98,
+      "hash": "570c1d4e4c969053",
+      "bytes": 17150,
+      "seconds": 3.48,
       "audio": "/audio/biology/cells/recap-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 16
+      "words": 12
     },
     "biology/cells/recap-3": {
-      "hash": "532222e663bd1af6",
-      "bytes": 25065,
-      "seconds": 5.49,
+      "hash": "143448be8e8eff96",
+      "bytes": 16952,
+      "seconds": 3.63,
       "audio": "/audio/biology/cells/recap-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 15
+      "words": 11
     },
     "biology/cells/recap-4": {
-      "hash": "91f9cb96bf526ae2",
-      "bytes": 40858,
-      "seconds": 7.62,
+      "hash": "b199f4f5df0a30c3",
+      "bytes": 11771,
+      "seconds": 2.38,
       "audio": "/audio/biology/cells/recap-4.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 14
+      "words": 7
     },
     "biology/cells/recap-2": {
-      "hash": "777b84ce69d3ccbd",
-      "bytes": 39316,
-      "seconds": 8.82,
+      "hash": "262534590c2fd2d7",
+      "bytes": 14192,
+      "seconds": 3,
       "audio": "/audio/biology/cells/recap-2.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 19
+      "words": 10
     },
     "biology/microscopy/start": {
       "hash": "d64d0916515351d8",
@@ -7068,8 +7068,8 @@
     },
     "biology/enzymes/why": {
       "hash": "e2a72c5c42133b93",
-      "bytes": 29456,
-      "seconds": 6.6,
+      "bytes": 30923,
+      "seconds": 7.08,
       "audio": "/audio/biology/enzymes/why.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7077,8 +7077,8 @@
     },
     "biology/enzymes/start": {
       "hash": "edd042284c7cfd7f",
-      "bytes": 48215,
-      "seconds": 10.83,
+      "bytes": 50914,
+      "seconds": 11.62,
       "audio": "/audio/biology/enzymes/start.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7086,8 +7086,8 @@
     },
     "biology/enzymes/idea-1": {
       "hash": "db662685842709fd",
-      "bytes": 32626,
-      "seconds": 7.43,
+      "bytes": 35290,
+      "seconds": 7.94,
       "audio": "/audio/biology/enzymes/idea-1.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7095,8 +7095,8 @@
     },
     "biology/enzymes/idea-3": {
       "hash": "52e12ebd5e083d85",
-      "bytes": 39140,
-      "seconds": 8.63,
+      "bytes": 41263,
+      "seconds": 9.2,
       "audio": "/audio/biology/enzymes/idea-3.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7104,8 +7104,8 @@
     },
     "biology/enzymes/idea-2": {
       "hash": "d3dd50f74f22a670",
-      "bytes": 43759,
-      "seconds": 9.94,
+      "bytes": 46949,
+      "seconds": 10.65,
       "audio": "/audio/biology/enzymes/idea-2.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7113,8 +7113,8 @@
     },
     "biology/enzymes/idea-4": {
       "hash": "cc016eac9a23c553",
-      "bytes": 43328,
-      "seconds": 8.93,
+      "bytes": 41831,
+      "seconds": 9.53,
       "audio": "/audio/biology/enzymes/idea-4.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7122,8 +7122,8 @@
     },
     "biology/enzymes/see-1": {
       "hash": "7dc0cd20a002c723",
-      "bytes": 80069,
-      "seconds": 19.1,
+      "bytes": 88988,
+      "seconds": 19.91,
       "audio": "/audio/biology/enzymes/see-1.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7131,8 +7131,8 @@
     },
     "biology/enzymes/example-1-1": {
       "hash": "015889ea34f76727",
-      "bytes": 51541,
-      "seconds": 11.84,
+      "bytes": 58016,
+      "seconds": 12.69,
       "audio": "/audio/biology/enzymes/example-1-1.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7140,8 +7140,8 @@
     },
     "biology/enzymes/see-2": {
       "hash": "d8e10e2f349a7445",
-      "bytes": 82855,
-      "seconds": 19.6,
+      "bytes": 91055,
+      "seconds": 20.69,
       "audio": "/audio/biology/enzymes/see-2.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7149,8 +7149,8 @@
     },
     "biology/enzymes/see-3": {
       "hash": "65987187efa80781",
-      "bytes": 97524,
-      "seconds": 22.6,
+      "bytes": 101058,
+      "seconds": 23.75,
       "audio": "/audio/biology/enzymes/see-3.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7158,8 +7158,8 @@
     },
     "biology/enzymes/example-1-2": {
       "hash": "a4e1bba444cae602",
-      "bytes": 33979,
-      "seconds": 7.18,
+      "bytes": 33920,
+      "seconds": 7.65,
       "audio": "/audio/biology/enzymes/example-1-2.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7167,8 +7167,8 @@
     },
     "biology/enzymes/example-2-1": {
       "hash": "ac54dc3a3bc30171",
-      "bytes": 35377,
-      "seconds": 7.78,
+      "bytes": 37815,
+      "seconds": 8.26,
       "audio": "/audio/biology/enzymes/example-2-1.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7176,8 +7176,8 @@
     },
     "biology/enzymes/example-1-3": {
       "hash": "f8a5ea4d5c66e69e",
-      "bytes": 61800,
-      "seconds": 13.69,
+      "bytes": 64495,
+      "seconds": 14.63,
       "audio": "/audio/biology/enzymes/example-1-3.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7185,8 +7185,8 @@
     },
     "biology/enzymes/example-2-2": {
       "hash": "b7a648a2863f3015",
-      "bytes": 49318,
-      "seconds": 11.04,
+      "bytes": 51373,
+      "seconds": 11.86,
       "audio": "/audio/biology/enzymes/example-2-2.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7194,8 +7194,8 @@
     },
     "biology/enzymes/example-2-3": {
       "hash": "1e15aa1186a9ca3c",
-      "bytes": 14869,
-      "seconds": 3.11,
+      "bytes": 15302,
+      "seconds": 3.32,
       "audio": "/audio/biology/enzymes/example-2-3.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7203,8 +7203,8 @@
     },
     "biology/enzymes/trap-belief": {
       "hash": "3e96af1f88c6d57e",
-      "bytes": 22235,
-      "seconds": 4.8,
+      "bytes": 24522,
+      "seconds": 5.11,
       "audio": "/audio/biology/enzymes/trap-belief.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7212,8 +7212,8 @@
     },
     "biology/enzymes/trap-fix": {
       "hash": "7513abe1ad6e59b2",
-      "bytes": 19070,
-      "seconds": 4.2,
+      "bytes": 20152,
+      "seconds": 4.5,
       "audio": "/audio/biology/enzymes/trap-fix.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
@@ -7221,48 +7221,48 @@
     },
     "biology/enzymes/trap-why": {
       "hash": "bbcb8b62d60893e3",
-      "bytes": 54608,
-      "seconds": 11.91,
+      "bytes": 56180,
+      "seconds": 12.69,
       "audio": "/audio/biology/enzymes/trap-why.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
       "words": 26
     },
     "biology/enzymes/recap-1": {
-      "hash": "6d68db68c26e742e",
-      "bytes": 43886,
-      "seconds": 10,
+      "hash": "531e6a2dceb11be7",
+      "bytes": 15911,
+      "seconds": 3.2,
       "audio": "/audio/biology/enzymes/recap-1.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
-      "words": 22
+      "words": 10
     },
     "biology/enzymes/recap-2": {
-      "hash": "bc678ed4d998855f",
-      "bytes": 40795,
-      "seconds": 9.24,
+      "hash": "3584f1f2ef5cccbf",
+      "bytes": 15189,
+      "seconds": 3.24,
       "audio": "/audio/biology/enzymes/recap-2.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
-      "words": 19
+      "words": 7
     },
     "biology/enzymes/recap-3": {
-      "hash": "7a66cb6d6c4ca5a1",
-      "bytes": 35728,
-      "seconds": 8.23,
+      "hash": "efc7a38d1bde5770",
+      "bytes": 17312,
+      "seconds": 3.74,
       "audio": "/audio/biology/enzymes/recap-3.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
-      "words": 20
+      "words": 10
     },
     "biology/enzymes/recap-4": {
-      "hash": "893269d4d2ff3a4a",
-      "bytes": 39768,
-      "seconds": 9.04,
+      "hash": "c3f580afe94b4aca",
+      "bytes": 18140,
+      "seconds": 3.97,
       "audio": "/audio/biology/enzymes/recap-4.m4a",
       "subject": "biology",
       "conceptId": "enzymes",
-      "words": 18
+      "words": 10
     },
     "biology/digestion/start": {
       "hash": "28e56a85b4087022",
@@ -7878,8 +7878,8 @@
     },
     "biology/diffusion/start": {
       "hash": "b243b0ab481018b7",
-      "bytes": 24357,
-      "seconds": 5.3,
+      "bytes": 26184,
+      "seconds": 5.75,
       "audio": "/audio/biology/diffusion/start.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7887,8 +7887,8 @@
     },
     "biology/diffusion/idea-1": {
       "hash": "8a6211deb659c4a7",
-      "bytes": 33184,
-      "seconds": 7.51,
+      "bytes": 36172,
+      "seconds": 8.17,
       "audio": "/audio/biology/diffusion/idea-1.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7896,8 +7896,8 @@
     },
     "biology/diffusion/why": {
       "hash": "d367b7e8faeecb31",
-      "bytes": 42610,
-      "seconds": 9.88,
+      "bytes": 47042,
+      "seconds": 10.77,
       "audio": "/audio/biology/diffusion/why.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7905,8 +7905,8 @@
     },
     "biology/diffusion/idea-2": {
       "hash": "d6e3fd251382cbee",
-      "bytes": 35070,
-      "seconds": 7.37,
+      "bytes": 36267,
+      "seconds": 8.04,
       "audio": "/audio/biology/diffusion/idea-2.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7914,8 +7914,8 @@
     },
     "biology/diffusion/idea-3": {
       "hash": "524130e445fa4dbb",
-      "bytes": 31088,
-      "seconds": 6.61,
+      "bytes": 33363,
+      "seconds": 7.13,
       "audio": "/audio/biology/diffusion/idea-3.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7923,8 +7923,8 @@
     },
     "biology/diffusion/idea-4": {
       "hash": "48fc280a5dfcedf1",
-      "bytes": 39212,
-      "seconds": 8.89,
+      "bytes": 42799,
+      "seconds": 9.64,
       "audio": "/audio/biology/diffusion/idea-4.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7932,8 +7932,8 @@
     },
     "biology/diffusion/see-1": {
       "hash": "665136a344b71536",
-      "bytes": 99879,
-      "seconds": 23.8,
+      "bytes": 111408,
+      "seconds": 25.64,
       "audio": "/audio/biology/diffusion/see-1.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7941,8 +7941,8 @@
     },
     "biology/diffusion/see-2": {
       "hash": "7114fd97cb9e0cec",
-      "bytes": 77978,
-      "seconds": 18.8,
+      "bytes": 88437,
+      "seconds": 19.94,
       "audio": "/audio/biology/diffusion/see-2.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7950,8 +7950,8 @@
     },
     "biology/diffusion/example-1-1": {
       "hash": "463698a7bfc28f16",
-      "bytes": 17420,
-      "seconds": 3.79,
+      "bytes": 23202,
+      "seconds": 4.12,
       "audio": "/audio/biology/diffusion/example-1-1.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7959,8 +7959,8 @@
     },
     "biology/diffusion/see-3": {
       "hash": "4f15a79a327f7e58",
-      "bytes": 78089,
-      "seconds": 18.3,
+      "bytes": 84762,
+      "seconds": 19.43,
       "audio": "/audio/biology/diffusion/see-3.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7968,8 +7968,8 @@
     },
     "biology/diffusion/example-1-2": {
       "hash": "5dabe60909c0767d",
-      "bytes": 46736,
-      "seconds": 10.5,
+      "bytes": 51424,
+      "seconds": 11.45,
       "audio": "/audio/biology/diffusion/example-1-2.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7977,8 +7977,8 @@
     },
     "biology/diffusion/example-1-3": {
       "hash": "f1470b4805b5cdbf",
-      "bytes": 61217,
-      "seconds": 13.27,
+      "bytes": 62005,
+      "seconds": 14.46,
       "audio": "/audio/biology/diffusion/example-1-3.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7986,8 +7986,8 @@
     },
     "biology/diffusion/example-2-1": {
       "hash": "73964246605f5234",
-      "bytes": 42228,
-      "seconds": 9.74,
+      "bytes": 45680,
+      "seconds": 10.65,
       "audio": "/audio/biology/diffusion/example-2-1.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -7995,8 +7995,8 @@
     },
     "biology/diffusion/example-2-2": {
       "hash": "f9dd1beac89bed79",
-      "bytes": 48478,
-      "seconds": 11.05,
+      "bytes": 53265,
+      "seconds": 12.06,
       "audio": "/audio/biology/diffusion/example-2-2.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -8004,8 +8004,8 @@
     },
     "biology/diffusion/example-2-3": {
       "hash": "6b5f06cc6616a5a0",
-      "bytes": 45012,
-      "seconds": 9.95,
+      "bytes": 50429,
+      "seconds": 10.87,
       "audio": "/audio/biology/diffusion/example-2-3.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -8013,8 +8013,8 @@
     },
     "biology/diffusion/trap-belief": {
       "hash": "6057a09dffa1f3e2",
-      "bytes": 20436,
-      "seconds": 4.55,
+      "bytes": 21775,
+      "seconds": 4.91,
       "audio": "/audio/biology/diffusion/trap-belief.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -8022,8 +8022,8 @@
     },
     "biology/diffusion/trap-fix": {
       "hash": "52c080360cf56a40",
-      "bytes": 18830,
-      "seconds": 4.1,
+      "bytes": 20144,
+      "seconds": 4.47,
       "audio": "/audio/biology/diffusion/trap-fix.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
@@ -8031,53 +8031,53 @@
     },
     "biology/diffusion/trap-why": {
       "hash": "95bb2c4bcb1fe48b",
-      "bytes": 45112,
-      "seconds": 10.4,
+      "bytes": 48350,
+      "seconds": 11.32,
       "audio": "/audio/biology/diffusion/trap-why.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
       "words": 26
     },
     "biology/diffusion/recap-1": {
-      "hash": "a403d6daee41a29e",
-      "bytes": 50232,
-      "seconds": 11.74,
+      "hash": "0632816d7c7f7a73",
+      "bytes": 17737,
+      "seconds": 3.9,
       "audio": "/audio/biology/diffusion/recap-1.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
-      "words": 22
+      "words": 11
     },
     "biology/diffusion/recap-2": {
-      "hash": "cefc49c7ba00784a",
-      "bytes": 33037,
-      "seconds": 7.44,
+      "hash": "0b6f20ed012bdcab",
+      "bytes": 15936,
+      "seconds": 3.27,
       "audio": "/audio/biology/diffusion/recap-2.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
-      "words": 17
+      "words": 11
     },
     "biology/diffusion/recap-3": {
-      "hash": "579a536aa3ec219d",
-      "bytes": 33753,
-      "seconds": 7.71,
+      "hash": "4edf76143804a361",
+      "bytes": 17162,
+      "seconds": 3.79,
       "audio": "/audio/biology/diffusion/recap-3.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
-      "words": 18
+      "words": 9
     },
     "biology/diffusion/recap-4": {
-      "hash": "5370d8bc11073e1f",
-      "bytes": 36930,
-      "seconds": 8.04,
+      "hash": "52df2bd362bf78a5",
+      "bytes": 16902,
+      "seconds": 3.65,
       "audio": "/audio/biology/diffusion/recap-4.m4a",
       "subject": "biology",
       "conceptId": "diffusion",
-      "words": 14
+      "words": 9
     },
     "biology/photosynthesis/start": {
       "hash": "2574d8dd2f48bea1",
-      "bytes": 24320,
-      "seconds": 5.14,
+      "bytes": 26796,
+      "seconds": 5.49,
       "audio": "/audio/biology/photosynthesis/start.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8085,8 +8085,8 @@
     },
     "biology/photosynthesis/why": {
       "hash": "fa531f526f4dd1c5",
-      "bytes": 33533,
-      "seconds": 7.54,
+      "bytes": 36642,
+      "seconds": 8.09,
       "audio": "/audio/biology/photosynthesis/why.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8094,8 +8094,8 @@
     },
     "biology/photosynthesis/idea-1": {
       "hash": "214acfc5e008a366",
-      "bytes": 28524,
-      "seconds": 6.21,
+      "bytes": 32293,
+      "seconds": 6.63,
       "audio": "/audio/biology/photosynthesis/idea-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8103,8 +8103,8 @@
     },
     "biology/photosynthesis/idea-2": {
       "hash": "2eebcbb79c439c89",
-      "bytes": 27125,
-      "seconds": 5.83,
+      "bytes": 27533,
+      "seconds": 6.21,
       "audio": "/audio/biology/photosynthesis/idea-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8112,8 +8112,8 @@
     },
     "biology/photosynthesis/idea-3": {
       "hash": "f78c58b96ba18ed5",
-      "bytes": 24098,
-      "seconds": 5.27,
+      "bytes": 26948,
+      "seconds": 5.65,
       "audio": "/audio/biology/photosynthesis/idea-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8121,8 +8121,8 @@
     },
     "biology/photosynthesis/idea-4": {
       "hash": "c926d622e47578d6",
-      "bytes": 27364,
-      "seconds": 5.87,
+      "bytes": 28089,
+      "seconds": 6.26,
       "audio": "/audio/biology/photosynthesis/idea-4.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8130,8 +8130,8 @@
     },
     "biology/photosynthesis/see-2": {
       "hash": "313a68276f2c3556",
-      "bytes": 62003,
-      "seconds": 14.4,
+      "bytes": 69202,
+      "seconds": 14.98,
       "audio": "/audio/biology/photosynthesis/see-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8139,8 +8139,8 @@
     },
     "biology/photosynthesis/see-1": {
       "hash": "a403e78c70ecec5a",
-      "bytes": 90519,
-      "seconds": 21.5,
+      "bytes": 96326,
+      "seconds": 22.45,
       "audio": "/audio/biology/photosynthesis/see-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8148,8 +8148,8 @@
     },
     "biology/photosynthesis/example-1-1": {
       "hash": "6211ed03f5aba5ea",
-      "bytes": 24822,
-      "seconds": 5.37,
+      "bytes": 26256,
+      "seconds": 5.72,
       "audio": "/audio/biology/photosynthesis/example-1-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8157,8 +8157,8 @@
     },
     "biology/photosynthesis/see-3": {
       "hash": "49c4ed7b72bea498",
-      "bytes": 74594,
-      "seconds": 17.7,
+      "bytes": 79349,
+      "seconds": 18.29,
       "audio": "/audio/biology/photosynthesis/see-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8166,8 +8166,8 @@
     },
     "biology/photosynthesis/example-1-2": {
       "hash": "638528992d0349a0",
-      "bytes": 28201,
-      "seconds": 5.45,
+      "bytes": 28840,
+      "seconds": 5.81,
       "audio": "/audio/biology/photosynthesis/example-1-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8175,8 +8175,8 @@
     },
     "biology/photosynthesis/example-1-3": {
       "hash": "6af4655384d7d5d7",
-      "bytes": 21185,
-      "seconds": 4.42,
+      "bytes": 21984,
+      "seconds": 4.71,
       "audio": "/audio/biology/photosynthesis/example-1-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8184,8 +8184,8 @@
     },
     "biology/photosynthesis/example-2-2": {
       "hash": "8172b67206b2648e",
-      "bytes": 35479,
-      "seconds": 7.78,
+      "bytes": 38264,
+      "seconds": 8.3,
       "audio": "/audio/biology/photosynthesis/example-2-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8193,8 +8193,8 @@
     },
     "biology/photosynthesis/example-2-1": {
       "hash": "d98bc4f071f5fb70",
-      "bytes": 29028,
-      "seconds": 5.27,
+      "bytes": 25647,
+      "seconds": 5.64,
       "audio": "/audio/biology/photosynthesis/example-2-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8202,8 +8202,8 @@
     },
     "biology/photosynthesis/trap-belief": {
       "hash": "2cac6cd218944bc0",
-      "bytes": 27018,
-      "seconds": 6.03,
+      "bytes": 28897,
+      "seconds": 6.45,
       "audio": "/audio/biology/photosynthesis/trap-belief.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8211,8 +8211,8 @@
     },
     "biology/photosynthesis/example-2-3": {
       "hash": "36da61c556b5a973",
-      "bytes": 25187,
-      "seconds": 4.87,
+      "bytes": 27953,
+      "seconds": 5.17,
       "audio": "/audio/biology/photosynthesis/example-2-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8220,8 +8220,8 @@
     },
     "biology/photosynthesis/trap-fix": {
       "hash": "c1c1a8d6e9795795",
-      "bytes": 31799,
-      "seconds": 7.21,
+      "bytes": 33547,
+      "seconds": 7.68,
       "audio": "/audio/biology/photosynthesis/trap-fix.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
@@ -8229,48 +8229,48 @@
     },
     "biology/photosynthesis/trap-why": {
       "hash": "33a23accb52ceff2",
-      "bytes": 34328,
-      "seconds": 7.45,
+      "bytes": 36038,
+      "seconds": 7.93,
       "audio": "/audio/biology/photosynthesis/trap-why.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
       "words": 16
     },
     "biology/photosynthesis/recap-1": {
-      "hash": "c4f02b8ed57e12e1",
-      "bytes": 34372,
-      "seconds": 7.44,
+      "hash": "d7504287cd9c3a3f",
+      "bytes": 18526,
+      "seconds": 3.85,
       "audio": "/audio/biology/photosynthesis/recap-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 15
+      "words": 10
     },
     "biology/photosynthesis/recap-2": {
-      "hash": "b3770e913643fc37",
-      "bytes": 26093,
-      "seconds": 5.41,
+      "hash": "c9e04d2e4240ef61",
+      "bytes": 12459,
+      "seconds": 2.64,
       "audio": "/audio/biology/photosynthesis/recap-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 14
+      "words": 8
     },
     "biology/photosynthesis/recap-3": {
-      "hash": "2778211057214b75",
-      "bytes": 24654,
-      "seconds": 4.72,
+      "hash": "506a31741a13143f",
+      "bytes": 13647,
+      "seconds": 2.87,
       "audio": "/audio/biology/photosynthesis/recap-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 13
+      "words": 9
     },
     "biology/photosynthesis/recap-4": {
-      "hash": "fce916dc83126e4a",
-      "bytes": 29685,
-      "seconds": 6.4,
+      "hash": "e44520fdd7e4d001",
+      "bytes": 16009,
+      "seconds": 3.38,
       "audio": "/audio/biology/photosynthesis/recap-4.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 12
+      "words": 11
     },
     "biology/respiration/start": {
       "hash": "ddf92d4e53fa415b",
@@ -26816,6 +26816,90 @@
     "lessonTempoTargetWpm": 134
   },
   "lessons": {
+    "chemistry/compounds-mixtures": {
+      "subject": "chemistry",
+      "conceptId": "compounds-mixtures",
+      "frames": 22,
+      "bytes": 936380,
+      "seconds": 210.83
+    },
+    "chemistry/equations-stoich": {
+      "subject": "chemistry",
+      "conceptId": "equations-stoich",
+      "frames": 22,
+      "bytes": 877333,
+      "seconds": 194.23999999999998
+    },
+    "biology/diffusion": {
+      "subject": "biology",
+      "conceptId": "diffusion",
+      "frames": 22,
+      "bytes": 950445,
+      "seconds": 213.43
+    },
+    "biology/enzymes": {
+      "subject": "biology",
+      "conceptId": "enzymes",
+      "frames": 22,
+      "bytes": 956598,
+      "seconds": 215.23
+    },
+    "biology/cells": {
+      "subject": "biology",
+      "conceptId": "cells",
+      "frames": 22,
+      "bytes": 862312,
+      "seconds": 190.15999999999994
+    },
+    "biology/photosynthesis": {
+      "subject": "biology",
+      "conceptId": "photosynthesis",
+      "frames": 22,
+      "bytes": 751245,
+      "seconds": 164.2
+    },
+    "chemistry/electrolysis": {
+      "subject": "chemistry",
+      "conceptId": "electrolysis",
+      "frames": 23,
+      "bytes": 1330444,
+      "seconds": 303.86999999999995
+    },
+    "chemistry/covalent-bonding": {
+      "subject": "chemistry",
+      "conceptId": "covalent-bonding",
+      "frames": 23,
+      "bytes": 1249924,
+      "seconds": 287.71999999999997
+    },
+    "chemistry/acids-bases": {
+      "subject": "chemistry",
+      "conceptId": "acids-bases",
+      "frames": 22,
+      "bytes": 1273540,
+      "seconds": 293.57
+    },
+    "chemistry/electron-shells": {
+      "subject": "chemistry",
+      "conceptId": "electron-shells",
+      "frames": 22,
+      "bytes": 1107311,
+      "seconds": 245.69
+    },
+    "chemistry/atoms-elements": {
+      "subject": "chemistry",
+      "conceptId": "atoms-elements",
+      "frames": 22,
+      "bytes": 962828,
+      "seconds": 215.26000000000002
+    },
+    "chemistry/periodic-table": {
+      "subject": "chemistry",
+      "conceptId": "periodic-table",
+      "frames": 22,
+      "bytes": 1025397,
+      "seconds": 232.69999999999993
+    },
     "physics/gravity-fields": {
       "subject": "physics",
       "conceptId": "gravity-fields",
@@ -27418,47 +27502,12 @@
       "bytes": 820638,
       "seconds": 184.08
     },
-    "chemistry/atoms-elements": {
-      "subject": "chemistry",
-      "conceptId": "atoms-elements",
-      "frames": 22,
-      "bytes": 990525,
-      "seconds": 228.47
-    },
-    "chemistry/compounds-mixtures": {
-      "subject": "chemistry",
-      "conceptId": "compounds-mixtures",
-      "frames": 22,
-      "bytes": 1017452,
-      "seconds": 233.39
-    },
-    "chemistry/periodic-table": {
-      "subject": "chemistry",
-      "conceptId": "periodic-table",
-      "frames": 22,
-      "bytes": 1036633,
-      "seconds": 237.16
-    },
-    "chemistry/electron-shells": {
-      "subject": "chemistry",
-      "conceptId": "electron-shells",
-      "frames": 22,
-      "bytes": 1171768,
-      "seconds": 269.32
-    },
     "chemistry/ionic-bonding": {
       "subject": "chemistry",
       "conceptId": "ionic-bonding",
       "frames": 22,
       "bytes": 1329275,
       "seconds": 306.22999999999996
-    },
-    "chemistry/covalent-bonding": {
-      "subject": "chemistry",
-      "conceptId": "covalent-bonding",
-      "frames": 23,
-      "bytes": 1289339,
-      "seconds": 295.4
     },
     "chemistry/metallic-bonding": {
       "subject": "chemistry",
@@ -27474,13 +27523,6 @@
       "bytes": 965495,
       "seconds": 215.85
     },
-    "chemistry/equations-stoich": {
-      "subject": "chemistry",
-      "conceptId": "equations-stoich",
-      "frames": 22,
-      "bytes": 820181,
-      "seconds": 183.01
-    },
     "chemistry/rates-reaction": {
       "subject": "chemistry",
       "conceptId": "rates-reaction",
@@ -27494,20 +27536,6 @@
       "frames": 22,
       "bytes": 942723,
       "seconds": 207.66000000000003
-    },
-    "chemistry/acids-bases": {
-      "subject": "chemistry",
-      "conceptId": "acids-bases",
-      "frames": 22,
-      "bytes": 1280091,
-      "seconds": 296.5099999999999
-    },
-    "chemistry/electrolysis": {
-      "subject": "chemistry",
-      "conceptId": "electrolysis",
-      "frames": 23,
-      "bytes": 1394112,
-      "seconds": 319.14000000000004
     },
     "chemistry/organic-intro": {
       "subject": "chemistry",
@@ -27530,26 +27558,12 @@
       "bytes": 1365741,
       "seconds": 314.15
     },
-    "biology/cells": {
-      "subject": "biology",
-      "conceptId": "cells",
-      "frames": 22,
-      "bytes": 874120,
-      "seconds": 193.86999999999998
-    },
     "biology/microscopy": {
       "subject": "biology",
       "conceptId": "microscopy",
       "frames": 22,
       "bytes": 1155021,
       "seconds": 264.02
-    },
-    "biology/enzymes": {
-      "subject": "biology",
-      "conceptId": "enzymes",
-      "frames": 22,
-      "bytes": 999946,
-      "seconds": 225.72
     },
     "biology/digestion": {
       "subject": "biology",
@@ -27571,20 +27585,6 @@
       "frames": 22,
       "bytes": 1130632,
       "seconds": 259.19
-    },
-    "biology/diffusion": {
-      "subject": "biology",
-      "conceptId": "diffusion",
-      "frames": 22,
-      "bytes": 960888,
-      "seconds": 218.74000000000004
-    },
-    "biology/photosynthesis": {
-      "subject": "biology",
-      "conceptId": "photosynthesis",
-      "frames": 22,
-      "bytes": 763931,
-      "seconds": 167.28
     },
     "biology/respiration": {
       "subject": "biology",
@@ -27811,6 +27811,6 @@
       "seconds": 21.45
     }
   },
-  "renderedAt": "2026-12-17T03:26:08.934Z",
+  "renderedAt": "2026-12-17T04:02:21.502Z",
   "engine": "piper"
 }

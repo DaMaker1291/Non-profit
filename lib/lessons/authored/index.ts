@@ -1,5 +1,7 @@
 import type { AuthoredLesson } from "../../lesson-contract";
 import { PHYSICS_TAUGHT } from "./physics-taught";
+import { CHEMISTRY_TAUGHT } from "./chemistry-taught";
+import { BIOLOGY_TAUGHT } from "./biology-taught";
 import { MATHS_FRACTIONS } from "./maths-fractions";
 import { PHYSICS_CIRCUITS } from "./physics-circuits";
 import { PHYSICS_ENERGY } from "./physics-energy";
@@ -512,14 +514,22 @@ export const AUTHORED_LESSONS: readonly AuthoredLesson[] = [
   MATHS_LOGIC_MATHS,
 ].map(applyTaughtPath);
 
-/** Overlay the question-first taught path on the physics lessons that have one.
+/** Overlay the question-first taught path on the science lessons that have one.
  *  The original lesson files keep their representations, worked examples,
  *  misconceptions, guided practice and assessment. The original explanation
  *  paragraphs stay in place so the translation structure and lesson contract
  *  keep matching; the taught frame reads its own `taught.paragraphs` instead. */
 function applyTaughtPath(lesson: AuthoredLesson): AuthoredLesson {
-  const taught = PHYSICS_TAUGHT[lesson.conceptId];
-  if (!taught || lesson.subject !== "physics") return lesson;
+  const taughtBySubject =
+    lesson.subject === "physics"
+      ? PHYSICS_TAUGHT
+      : lesson.subject === "chemistry"
+        ? CHEMISTRY_TAUGHT
+        : lesson.subject === "biology"
+          ? BIOLOGY_TAUGHT
+          : null;
+  const taught = taughtBySubject?.[lesson.conceptId];
+  if (!taught) return lesson;
   return {
     ...lesson,
     introduction: { hook: taught.hook, why: taught.why },
