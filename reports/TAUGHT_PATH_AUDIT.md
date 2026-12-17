@@ -5,10 +5,10 @@ Date: 17 December 2026
 ## Summary
 
 - Total authored lessons: **136**
-- Rewritten as a question-first taught path: **50** (18 Physics, 16 Chemistry, 16 Biology)
-- Still using the tell-only pattern: **86** (68 Maths, 18 Computing)
+- Rewritten as a question-first taught path: **68** (18 Physics, 16 Chemistry, 16 Biology, 18 Computing)
+- Still using the tell-only pattern: **68** (Maths only)
 
-The 50 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 86 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
+The 68 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 68 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
 
 ## Physics lessons rewritten (18)
 
@@ -75,14 +75,37 @@ The 50 taught lessons now open each idea with a question or prediction, then giv
 | 15 | Health, disease & immunity | `immune-health` | 4 |
 | 16 | Nervous system | `nervous-system` | 4 |
 
-## Remaining lessons still tell-only (86)
+## Computing lessons rewritten (18)
+
+| # | Lesson | Concept id | Sections |
+|---:|---|---|---:|
+| 1 | What is code? | `what-is-code` | 4 |
+| 2 | Searching algorithms | `algorithms-search` | 4 |
+| 3 | Variables & types | `variables` | 4 |
+| 4 | Loops | `loops` | 4 |
+| 5 | Conditionals | `conditionals` | 4 |
+| 6 | Binary & data representation | `binary-data` | 4 |
+| 7 | Lists & arrays | `lists-arrays` | 4 |
+| 8 | Functions & decomposition | `functions-code` | 4 |
+| 9 | Dictionaries & hashing | `dictionaries` | 4 |
+| 10 | AI & machine learning | `ai-basics` | 3 |
+| 11 | Sorting algorithms | `algorithms-sort` | 3 |
+| 12 | Computational thinking & Big-O | `complexity` | 4 |
+| 13 | Cybersecurity | `cybersecurity` | 3 |
+| 14 | Databases | `databases-sql` | 3 |
+| 15 | Networks & the internet | `networks` | 3 |
+| 16 | Recursion | `recursion` | 3 |
+| 17 | Data analysis & statistics | `statistics-data` | 3 |
+| 18 | How the web works | `web-stack` | 3 |
+
+## Remaining lessons still tell-only (68)
 
 | Subject | Lessons | Still tell-only |
 |---|---:|---:|
 | Maths | 68 | 68 |
 | Chemistry | 16 | 0 |
 | Biology | 16 | 0 |
-| Computing | 18 | 18 |
+| Computing | 18 | 0 |
 
 ### Maths (68)
 
@@ -155,29 +178,8 @@ The 50 taught lessons now open each idea with a question or prediction, then giv
 - Number bases & binary — `number-bases`
 - Logic & truth tables — `logic-maths`
 
-### Computing (18)
-
-- What is code? — `what-is-code`
-- Searching algorithms — `algorithms-search`
-- Variables & types — `variables`
-- Loops — `loops`
-- Conditionals — `conditionals`
-- Binary & data representation — `binary-data`
-- Lists & arrays — `lists-arrays`
-- Functions & decomposition — `functions-code`
-- Dictionaries & hashing — `dictionaries`
-- AI & machine learning — `ai-basics`
-- Sorting algorithms — `algorithms-sort`
-- Computational thinking & Big-O — `complexity`
-- Cybersecurity — `cybersecurity`
-- Databases — `databases-sql`
-- Networks & the internet — `networks`
-- Recursion — `recursion`
-- Data analysis & statistics — `statistics-data`
-- How the web works — `web-stack`
-
 ## What is not claimed
 
-- The 86 remaining lessons are not fixed. They still use the tell-only pattern.
+- The 68 remaining Maths lessons are not fixed. They still use the tell-only pattern.
 - This audit counts the authored lesson data. It is not a visual review of every page.
 - Translated versions of the taught lessons keep their existing translation status; the taught path is authored in English.

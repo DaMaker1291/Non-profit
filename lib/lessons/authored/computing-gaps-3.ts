@@ -849,7 +849,7 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
       whyItFails:
         "The three have separate work. HTML gives structure and meaning, CSS gives appearance and JavaScript gives behaviour. A page can be forced across those lines. That makes the page harder to keep. It also makes it harder to read with a screen reader and to secure. A div with a click handler replaces a button and loses keyboard behaviour.",
       correction:
-        "Treat every request as untrusted. Check and authorise on the server. Use the browser check only to give honest users a faster answer.",
+        "Keep the three jobs separate: HTML gives structure and meaning, CSS gives presentation, and JavaScript attaches behaviour to the DOM. Use a real button element for a clickable control so it stays focusable and is announced as a button.",
       contrast: {
         wrong: "A clickable div with an onclick handler looks like a button, but it is not focusable and is not announced as a button.",
         right: "A real button element with a click handler is focusable and is announced as a button.",

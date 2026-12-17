@@ -2,6 +2,8 @@ import type { AuthoredLesson } from "../../lesson-contract";
 import { PHYSICS_TAUGHT } from "./physics-taught";
 import { CHEMISTRY_TAUGHT } from "./chemistry-taught";
 import { BIOLOGY_TAUGHT } from "./biology-taught";
+import { COMPUTING_TAUGHT } from "./computing-taught";
+import type { TaughtLesson } from "./taught";
 import { MATHS_FRACTIONS } from "./maths-fractions";
 import { PHYSICS_CIRCUITS } from "./physics-circuits";
 import { PHYSICS_ENERGY } from "./physics-energy";
@@ -163,6 +165,13 @@ import { LESSON_TRANSLATIONS, TRANSLATED_LANGUAGES } from "./translations";
 // Adding a lesson here is not enough to raise its status. The catalogue derives
 // the earned rung from the lesson's own review and learner-testing records, and
 // the gate refuses a declared status above the evidence.
+const TAUGHT_BY_SUBJECT: Readonly<Record<string, Readonly<Record<string, TaughtLesson>>>> = {
+  physics: PHYSICS_TAUGHT,
+  chemistry: CHEMISTRY_TAUGHT,
+  biology: BIOLOGY_TAUGHT,
+  computing: COMPUTING_TAUGHT,
+};
+
 export const AUTHORED_LESSONS: readonly AuthoredLesson[] = [
   MATHS_FRACTIONS,
   PHYSICS_CIRCUITS,
@@ -520,15 +529,7 @@ export const AUTHORED_LESSONS: readonly AuthoredLesson[] = [
  *  paragraphs stay in place so the translation structure and lesson contract
  *  keep matching; the taught frame reads its own `taught.paragraphs` instead. */
 function applyTaughtPath(lesson: AuthoredLesson): AuthoredLesson {
-  const taughtBySubject =
-    lesson.subject === "physics"
-      ? PHYSICS_TAUGHT
-      : lesson.subject === "chemistry"
-        ? CHEMISTRY_TAUGHT
-        : lesson.subject === "biology"
-          ? BIOLOGY_TAUGHT
-          : null;
-  const taught = taughtBySubject?.[lesson.conceptId];
+  const taught = TAUGHT_BY_SUBJECT[lesson.subject]?.[lesson.conceptId];
   if (!taught) return lesson;
   if (taught.sections.length > lesson.explanation.length) {
     throw new Error(

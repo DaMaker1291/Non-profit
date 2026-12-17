@@ -82,7 +82,7 @@ export const COMPUTING_FUNCTIONS: AuthoredLesson = {
       heading: "Arguments bind to parameters in the order written",
       paragraphs: [
         "Parameters are the names in the definition. Arguments are the values in the call. In def area(width, height), width and height are parameters. In area(3, 4), 3 goes to width and 4 goes to height. The order matters when the values mean different things. Swapping them may raise no error and still give a wrong answer.",
-        "A function returns a value with return. The expression is worked out, the call stops, and that value becomes the result. Code after a return in the same branch does not run. A function with no return gives None. None is a real value and can travel into later arithmetic. The caller must know what it receives.",
+        "A function returns a value with return. The expression is worked out, the call stops, and that value becomes the result. Code after a return in the same branch does not run. A function with no return gives None. None is a real value, but using it in arithmetic raises a TypeError. The caller must know what it receives.",
       ],
     },
     {
