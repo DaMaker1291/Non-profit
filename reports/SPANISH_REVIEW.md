@@ -39,7 +39,10 @@ All 24 Spanish draft lessons now use the question-first taught path, matching th
 - The overlay lives in `lib/lessons/authored/es/taught-01.ts` … `taught-12.ts`, merged in `taught.ts` and applied in `es/index.ts`.
 - `translationProblems` reports 0 problems for all 24; every taught `keyTerm` appears in its Spanish explanation; the taught-path checks in `auditLesson` report 0 problems.
 - Spanish taught UI labels are localized in `lib/lesson-studio-i18n.ts` and used by the React studio, the plain HTML page and `public/lesson-client.js`.
-- Spanish audio: 525 lesson frames and 5 marked-check instruction clips were rendered with piper `es_ES-sharvard-medium` and processed with the same frame rules as English (trim/pad 0.05/0.10 s, gap cap 0.28 s, per-lesson atempo to ~134 WPM inside 120–145, EBU R128 -16 LUFS ±1, true peak below -1.5 dBFS, no clipping, ≤2.5 MB per lesson). `audit/spanish-audio.json` records every frame. No sound was played; no human has listened.
+- Spanish audio: 525 lesson frames and 5 marked-check instruction clips were rendered with piper `es_ES-sharvard-medium` and processed with the same frame rules as English (trim/pad 0.05/0.10 s, gap cap 0.28 s, per-lesson atempo to ~134 WPM inside 120–145, EBU R128 -16 LUFS ±1, true peak below -1.5 dBFS, no clipping, ≤2.5 MB per lesson). `audit/spanish-audio.json` records every frame. The refreshed `audit/spanish-audio.json` has 530/530 frames `pass: true` and 0 failures. Per-frame WPM is recorded in the audit; the gate applies WPM per lesson, as in English, and the lesson rollups are 120–145 WPM. No sound was played; no human has listened.
+- Spanish spoken form: `H₂O₂` is read as **peróxido de hidrógeno** (not « agua 2 »), `<` and `>` are read as **menor que** and **mayor que**, counted formulae are read as molecules (« dos moléculas de oxígeno »), a named formula is not repeated, and units agree in number (« un mol », « un decímetro cúbico », « un amperio »). The audio was re-rendered after these fixes.
+- The Spanish base misconception for `equations-stoich` now says that changing H₂O to H₂O₂ changes the **oxygen**, not the hydrogen. The English base misconception still says « hydrogen »; the English taught paragraph already says « may balance the atoms ».
+- The Spanish lesson page lede and metadata now use the Spanish dictionary blurb and title, so `/concepts/<id>?lang=es` does not open with an English genome blurb.
 - **Still not checked:** native fluency, local school usage, currency, curriculum level, or whether a Spanish teacher would teach the idea this way. The taught-path wording and the new terms in `reports/SPANISH_SOURCES.md` need the same native-teacher review as the base lessons.
 
 ### Taught-path wording to review
@@ -123,5 +126,5 @@ See `reports/SPANISH_SOURCES.md` for Spain's LOMLOE Real Decreto 217/2022, Mexic
 4. Confirm the level: some lessons mix lower- and upper-secondary vocabulary, and Mexico introduces mole calculations later than Spain.
 5. Check that every figure, number, symbol and accepted answer still matches the English lesson.
 6. Decide whether Peninsular Spanish is right for the target class, or whether the Mexican/Latin American wording in brackets should become the main term.
-7. Review the taught-path questions, choices, rules, formula panels and Quick go feedback, and listen to the Spanish audio transcript.
+7. Review the taught-path questions, choices, rules, formula panels and Quick go feedback, and listen to the recorded Spanish audio frames in the player on each lesson.
 8. Only after that should anyone change `declaredStatus` or add a review record. This draft does not do so.

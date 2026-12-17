@@ -186,7 +186,7 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
       id: "m1",
       belief: "You balance an equation by changing the small numbers inside the formulas.",
       whyItFails:
-        "A subscript is part of the substance's identity. H₂O turned into H₂O₂ balances the hydrogen. It also stops describing water. Hydrogen peroxide is a different compound with different properties. The equation would be balanced and false.",
+        "A subscript is part of the substance's identity. H₂O turned into H₂O₂ balances the oxygen. It also stops describing water. Hydrogen peroxide is a different compound with different properties. The equation would be balanced and false.",
       correction:
         "Balance with coefficients in front of whole formulas. The substance fixes its formula. You choose only how many of it you have.",
       contrast: {

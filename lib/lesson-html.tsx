@@ -29,6 +29,8 @@ import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { vietnameseTitleFor } from "@/lib/lessons/authored/vi";
+import { spanishNextLesson, spanishTitleFor } from "@/lib/lessons/authored/es";
+import { ctitle } from "@/lib/content-i18n";
 import { assessmentItemMarks, isGradable, orderedAssessmentItems } from "@/lib/lesson-assessment";
 import { assessmentIntro, assessmentResultTemplates, nextLessonLabel } from "@/lib/lesson-assessment-i18n";
 import { publicLessonPath } from "@/lib/public-lessons";
@@ -441,8 +443,15 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   const writtenCount = orderedAssessment.length - markedCount;
   const totalMarks = markedItems.reduce((sum, item) => sum + assessmentItemMarks(item), 0);
   const navigation = publicLessonPath(conceptId);
-  const nextHref = navigation?.next ? `/concepts/${navigation.next.id}` : null;
-  const nextTitle = navigation?.next?.title ?? "";
+  const nextLessonId = language === "es"
+    ? spanishNextLesson(conceptId)?.conceptId ?? null
+    : navigation?.next?.id ?? null;
+  const nextHref = nextLessonId ? `/concepts/${nextLessonId}${language === "es" ? "?lang=es" : ""}` : null;
+  const nextTitle = nextLessonId
+    ? language === "es"
+      ? spanishTitleFor(nextLessonId) ?? ctitle("es", nextLessonId)
+      : navigation?.next?.title ?? ""
+    : "";
   const passPercent = Math.round(PUBLIC_REVIEW_THRESHOLD * 100);
   const resultTemplates = assessmentResultTemplates(language);
   const assessmentSummary = {
@@ -458,7 +467,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     nextLabel: nextLessonLabel(language),
   };
 
-  const audioFigure = audioFigureFor(lesson, language === "en" ? planFor(conceptId)?.figure ?? null : null);
+  const audioFigure = audioFigureFor(lesson, language === "en" || language === "es" ? planFor(conceptId)?.figure ?? null : null);
   const audioFrames = isAudioSubject(lesson.subject) && hasRecordedAudio(language) && audioFigure
     ? audioFramesFor(lesson, audioFigure, language)
     : [];

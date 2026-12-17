@@ -61,10 +61,62 @@ export function gradeStructuredAssessment(
   item: AssessmentItem,
   answers: readonly string[],
   working: readonly string[] = [],
+  language = "en",
 ): StructuredGrade | null {
   if (item.scored === false) return null;
   if (!item.structured || item.structured.parts.length === 0) return null;
-  return gradeStructuredParts([...item.structured.parts], [...answers], [...working]);
+  const grade = gradeStructuredParts([...item.structured.parts], [...answers], [...working]);
+  return language === "es" ? localizeStructuredSpanish(grade) : grade;
+}
+
+/** The structured marker writes its generic criterion text in English. A
+ *  Spanish lesson keeps its own model answer and marking criteria, so the
+ *  verdict around them must be Spanish too. Authored labels, such as a method
+ *  name or a short-answer label, are already in the lesson language and pass
+ *  through unchanged. */
+function localizeStructuredSpanish(grade: StructuredGrade): StructuredGrade {
+  const exact: Record<string, string> = {
+    "correct answer": "respuesta correcta",
+    "No answer was given.": "No se dio ninguna respuesta.",
+    "The answer is correct.": "La respuesta es correcta.",
+    "The answer is not correct.": "La respuesta no es correcta.",
+    "No working was shown, so the method mark could not be awarded.":
+      "No se mostró el desarrollo, así que no se pudo otorgar el punto de método.",
+    "This cell was left blank.": "Esta celda quedó en blanco.",
+    "The value in this cell is correct.": "El valor de esta celda es correcto.",
+    "The value in this cell is not correct.": "El valor de esta celda no es correcto.",
+    "This cell is not correct.": "Esta celda no es correcta.",
+  };
+  const whyEs = (why: string): string => {
+    if (exact[why]) return exact[why];
+    const missingUnit = /^The answer is missing its unit \((.+)\)\.$/.exec(why);
+    if (missingUnit) return `A la respuesta le falta la unidad (${missingUnit[1]}).`;
+    const workingShows = /^The working shows (.+)\.$/.exec(why);
+    if (workingShows) return `El desarrollo muestra ${workingShows[1]}.`;
+    const workingMismatch = /^The working does not match a form of (.+) this question can check\.$/.exec(why);
+    if (workingMismatch) return `El desarrollo no coincide con ninguna forma de ${workingMismatch[1]} que esta pregunta pueda comprobar.`;
+    const includes = /^The response includes (.+)\.$/.exec(why);
+    if (includes) return `La respuesta incluye ${includes[1]}.`;
+    const notIncludes = /^The response does not include (.+)\.$/.exec(why);
+    if (notIncludes) return `La respuesta no incluye ${notIncludes[1]}.`;
+    return why;
+  };
+  const labelEs = (label: string): string => {
+    if (exact[label]) return exact[label];
+    const cell = /^cell (\d+)$/.exec(label);
+    return cell ? `celda ${cell[1]}` : label;
+  };
+  return {
+    ...grade,
+    parts: grade.parts.map((part) => ({
+      ...part,
+      criteria: part.criteria.map((criterion) => ({
+        ...criterion,
+        label: labelEs(criterion.label),
+        why: whyEs(criterion.why),
+      })),
+    })),
+  };
 }
 
 /** Whether this assessment can be graded by the server at all. The page uses it

@@ -3,7 +3,7 @@ import { AssessmentBlock } from "./authored-assessment";
 import AttemptFirst from "./attempt-first";
 import { clientAssessmentView } from "@/lib/lesson-assessment";
 import { lessonStatusLabel, lessonUi } from "@/lib/lesson-ui-i18n";
-import { taughtChrome } from "@/lib/lesson-studio-i18n";
+import { studioChrome, taughtChrome } from "@/lib/lesson-studio-i18n";
 
 /** The practice half of a taught-path lesson. The teaching itself is the
  *  walkthrough studio above; this adds the guided practice, the marked check,
@@ -21,6 +21,7 @@ export function TaughtLessonReading({
 }) {
   const ui = lessonUi(language);
   const taught = taughtChrome(language);
+  const chrome = studioChrome(language);
   return (
     <div className="taught-lesson" lang={language}>
       {lesson.guidedPractice.length > 0 && (
@@ -38,8 +39,14 @@ export function TaughtLessonReading({
                 answer={item.answer}
                 correct={item.feedback.correct}
                 incorrect={item.feedback.incorrect}
+                hintLabel={chrome.hintTitle}
                 checkLabel={ui.checkMyAnswer}
                 answerLabel={ui.theAnswer}
+                yourAnswerLabel={chrome.yourAnswerLabel}
+                incorrectLabel={chrome.incorrectLabel}
+                compareLabel={chrome.compareLabel}
+                ifRightLabel={language === "es" ? "Si tu respuesta coincide" : undefined}
+                ifNotLabel={language === "es" ? "Si no coincide" : undefined}
               />
             </div>
           ))}

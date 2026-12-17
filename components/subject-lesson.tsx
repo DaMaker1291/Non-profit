@@ -12,7 +12,7 @@
 //
 // The same component serves maths, chemistry, physics, biology and computing. It takes
 // the SUBJECT from the lesson itself, so a new subject cannot be half-wired.
-// English only, because the authored lessons are English only. A translated
+// The component serves the authored lessons in their own language. A translated
 // heading over English teaching is the silent mixture the project forbids.
 // ─────────────────────────────────────────────────────────────────────────────
 

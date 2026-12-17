@@ -314,6 +314,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       ],
       check: {
         accepted: [
+          "mitocondria", "mitocondrias", "la mitocondria", "las mitocondrias",
           "mitochondrion", "mitochondria", "the mitochondrion", "the mitochondria",
         ],
       },

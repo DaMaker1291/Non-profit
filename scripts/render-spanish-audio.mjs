@@ -144,6 +144,7 @@ function mixedWords(whole, num, den) {
 
 function normalizeForPiper(text) {
   let s = text;
+  s = s.replace(/</g, " menor que ").replace(/>/g, " mayor que ");
   s = s.replace(/\b(\d+)\s+(\d+)\s*\/\s*(\d+)\b/g, (_m, a, b, c) => mixedWords(a, b, c));
   s = s.replace(/\b(\d+)\s*\/\s*(\d+)\b/g, (_m, a, b) => fractionWords(a, b));
   s = s.replace(/(\d+(?:[.,]\d+)?)\s*%/g, (_m, v) => `${numberWords(v)} por ciento`);
@@ -154,6 +155,9 @@ function normalizeForPiper(text) {
   // A coefficient next to a letter, such as 5x or 4ac, is spoken as a number
   // followed by the letter, not dropped by the character cleanup.
   s = s.replace(/(\d+)([a-zA-Z])/g, (_m, n, letter) => `${numberWords(n)} ${letter}`);
+  // "1 mol" is "un mol", not "uno mol"; "1 molécula" is "una molécula".
+  s = s.replace(/\b1\s+(molécula|libra|parte|vez|unidad|fórmula|sustancia)\b/g, "una $1");
+  s = s.replace(/\b1\s+(mol|gramo|kilogramo|litro|metro|centímetro|milímetro|decímetro|kilojulio|julio|voltio|amperio|ohmio|grado|euro|dólar|átomo|carbono|hidrógeno|oxígeno|sodio|electrón|protón|neutrón|ion|número)\b/g, "un $1");
   s = s.replace(/\b\d+(?:[.,]\d+)?\b/g, (v) => numberWords(v));
   s = s.replace(/\)\s*\(/g, ") por (");
   s = s.replace(/([a-zA-Z0-9])\(/g, "$1 por (");
@@ -230,6 +234,19 @@ const bad = jobs.filter(
 if (bad.length > 0) {
   console.error(`Normalisation left unsupported characters in ${bad.length} frame(s):`);
   for (const job of bad.slice(0, 10)) console.error(`  ${job.id}: ${JSON.stringify(job.ttsText)}`);
+  process.exit(1);
+}
+
+const badGrammar = jobs.filter(
+  (job) =>
+    /\b(propano|metano|glucosa|agua|oxígeno|dióxido de carbono)\s+\1\b/i.test(job.ttsText) ||
+    /\buno (moles|gramos|litros|decímetros|centímetros|metros|kilojulios|julios|voltios|amperios|ohmios|moléculas)\b/i.test(job.ttsText) ||
+    /\b(dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\d+) (agua|oxígeno|dióxido de carbono|hidrógeno|metano|propano|glucosa)\b/i.test(job.ttsText) ||
+    /\b(agua|oxígeno|dióxido de carbono)\s+2\b/i.test(job.ttsText),
+);
+if (badGrammar.length > 0) {
+  console.error(`Spanish spoken form left ${badGrammar.length} ungrammatical frame(s):`);
+  for (const job of badGrammar.slice(0, 10)) console.error(`  ${job.id}: ${JSON.stringify(job.ttsText)}`);
   process.exit(1);
 }
 

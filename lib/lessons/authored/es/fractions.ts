@@ -388,7 +388,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "Afirma que el valor no cambia porque las dos partes se escalaron por el mismo número.",
       ],
       check: {
-        accepted: ["8/12", "eight twelfths", "eight-twelfths"],
+        accepted: ["8/12", "ocho doceavos", "eight twelfths", "eight-twelfths"],
       },
     },
     {

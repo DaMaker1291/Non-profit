@@ -322,7 +322,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "Iguala cada factor a cero y da las dos raíces.",
       ],
       check: {
-        accepted: ["x = 2 or x = 5", "x=2 or x=5", "2 or 5", "2, 5"],
+        accepted: ["x = 2 o x = 5", "x=2 o x=5", "2 o 5", "2 y 5", "x = 2 or x = 5", "x=2 or x=5", "2 or 5", "2, 5"],
       },
     },
     {
@@ -336,7 +336,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "Interpreta el discriminante negativo como ninguna raíz real.",
       ],
       check: {
-        accepted: ["no real roots", "0 real roots", "zero real roots"],
+        accepted: ["ninguna raíz real", "ninguna raiz real", "sin raíces reales", "sin raices reales", "cero raíces reales", "0 raíces reales", "no real roots", "0 real roots", "zero real roots"],
       },
     },
     {

@@ -36,8 +36,13 @@ export function DraftNoticeDetails({ lessonLang = "en" }: { lessonLang?: string 
   if (single) {
     return (
       <p className="small muted swahili-draft-note" style={{ margin: "0 0 10px" }}>
-        <span lang={single.code}>{single.text}</span>{" "}
-        <span lang="en">{single.english}</span>
+        <span lang={single.code}>{single.text}</span>
+        {single.code === "es" ? null : (
+          <>
+            {" "}
+            <span lang="en">{single.english}</span>
+          </>
+        )}
       </p>
     );
   }

@@ -218,6 +218,46 @@ function replaceFormulaTokensEs(text: string): string {
   });
 }
 
+const FORMULA_NAMES_ES: Readonly<Record<string, string>> = {
+  "H₂O₂": "peróxido de hidrógeno",
+  "H₂O": "agua",
+  "CO₂": "dióxido de carbono",
+  "O₂": "oxígeno",
+  "H₂": "hidrógeno",
+  "N₂": "nitrógeno",
+  "CH₄": "metano",
+  "C₃H₈": "propano",
+  "C₆H₁₂O₆": "glucosa",
+  "HCl": "cloruro de hidrógeno",
+  "NH₃": "amoníaco",
+  "Cl₂": "cloro",
+  "NaOH": "hidróxido de sodio",
+};
+
+const FORMULA_PATTERN_ES = "H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH";
+
+/** A counted formula is a count of molecules: "2 O₂" is "dos moléculas de
+ *  oxígeno", not "dos oxígeno". The count may be a digit or a Spanish word. */
+function countedFormulaEs(text: string): string {
+  const pattern = new RegExp(
+    `(^|[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9])((?:un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\\d+)\\s*)(${FORMULA_PATTERN_ES})(?![₀-₉A-Za-z])`,
+    "gi",
+  );
+  return text.replace(pattern, (match, lead: string, countRaw: string, formula: string) => {
+    const name = FORMULA_NAMES_ES[formula];
+    if (!name) return match;
+    const count = countRaw.trim();
+    const isOne = count === "1" || count === "un" || count === "una" || count === "uno";
+    return `${lead}${isOne ? "una" : count} ${isOne ? "molécula" : "moléculas"} de ${name}`;
+  });
+}
+
+const unitEs = (count: string, singular: string, plural: string): string =>
+  Number(count) === 1 ? `un ${singular}` : `${count} ${plural}`;
+
+const currencyEs = (count: string, singular: string, plural: string, feminine: boolean): string =>
+  Number(count.replace(",", ".")) === 1 ? `${feminine ? "una" : "un"} ${singular}` : `${count} ${plural}`;
+
 /** Spanish spoken form for the Spanish audio renderer and the device voice.
  *  It reads symbols, charges, formulae and units as Spanish words, while
  *  leaving digits and fractions for the renderer's number-to-words pass. */
@@ -232,6 +272,13 @@ export function spokenTextEs(text: string): string {
     .replace(/C₃H₈\s*\+\s*5O₂\s*→\s*3CO₂\s*\+\s*4H₂O/g, " propano más cinco moléculas de oxígeno dan tres moléculas de dióxido de carbono más cuatro moléculas de agua ")
     .replace(/6CO₂\s*\+\s*6H₂O\s*→\s*C₆H₁₂O₆\s*\+\s*6O₂/g, " seis moléculas de dióxido de carbono más seis moléculas de agua dan una molécula de glucosa más seis moléculas de oxígeno ")
     .replace(/H₂\s*\+\s*Cl₂\s*→\s*2HCl/g, " hidrógeno más cloro dan dos moléculas de cloruro de hidrógeno ");
+  // A formula already named in words is not read twice, and a counted formula
+  // is a count of molecules rather than a bare number and a name.
+  out = out.replace(
+    /\b(propano|metano|glucosa|agua|oxígeno|hidrógeno|nitrógeno|dióxido de carbono|peróxido de hidrógeno)\s+(H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH)(?![A-Za-z0-9₀-₉])/gi,
+    "$1",
+  );
+  out = countedFormulaEs(out);
   // Common formulae next, so a listener hears the substance, not its letters.
   out = out
     .replace(/n\s*=\s*m\s*÷\s*M/g, " moles igual a masa entre masa molar ")
@@ -259,6 +306,7 @@ export function spokenTextEs(text: string): string {
     .replace(/2HCl/g, " dos moléculas de cloruro de hidrógeno ")
     .replace(/dos\s+HCl/g, " dos moléculas de cloruro de hidrógeno ")
     .replace(/Cl₂/g, " cloro ")
+    .replace(/H₂O₂/g, " peróxido de hidrógeno ")
     .replace(/H₂O/g, " agua ")
     .replace(/CO₂/g, " dióxido de carbono ")
     .replace(/O₂/g, " oxígeno ")
@@ -289,26 +337,33 @@ export function spokenTextEs(text: string): string {
     .replace(/mol\s*\/\s*L/g, " moles por litro ")
     .replace(/J\s*\/\s*\(\s*g\s*°C\s*\)/g, " julios por gramo y grado Celsius ")
     .replace(/J\s*\/\s*g\s*°C/g, " julios por gramo y grado Celsius ")
+    .replace(/(\d+)\s*°C/g, (_m, n: string) => ` ${unitEs(n, "grado Celsius", "grados Celsius")} `)
+    .replace(/(\d+)\s*°F/g, (_m, n: string) => ` ${unitEs(n, "grado Fahrenheit", "grados Fahrenheit")} `)
     .replace(/°C/g, " grados Celsius ")
     .replace(/°F/g, " grados Fahrenheit ")
-    .replace(/(\d)\s*cm³/g, "$1 centímetros cúbicos")
-    .replace(/(\d)\s*dm³/g, "$1 decímetros cúbicos")
-    .replace(/(\d)\s*m³/g, "$1 metros cúbicos")
-    .replace(/(\d)\s*cm²/g, "$1 centímetros cuadrados")
-    .replace(/(\d)\s*m²/g, "$1 metros cuadrados")
-    .replace(/(\d)\s*kJ\b/g, "$1 kilojulios")
-    .replace(/(\d)\s*J\b/g, "$1 julios")
-    .replace(/(\d)\s*kg\b/g, "$1 kilogramos")
-    .replace(/(\d)\s*g\b/g, "$1 gramos")
-    .replace(/(\d)\s*mol\b/g, "$1 moles")
-    .replace(/(\d)\s*cm\b/g, "$1 centímetros")
-    .replace(/(\d)\s*mm\b/g, "$1 milímetros")
-    .replace(/(\d)\s*m\b/g, "$1 metros")
-    .replace(/(\d)\s*L\b/g, "$1 litros")
-    .replace(/(\d)\s*Ω/g, "$1 ohmios")
-    .replace(/(\d)\s*V\b/g, "$1 voltios")
-    .replace(/(\d)\s*A\b/g, "$1 amperios")
-    .replace(/(\d)\s*M\b/g, "$1 molar");
+    .replace(/(\d+)\s*cm³/g, (_m, n: string) => ` ${unitEs(n, "centímetro cúbico", "centímetros cúbicos")} `)
+    .replace(/(\d+)\s*dm³/g, (_m, n: string) => ` ${unitEs(n, "decímetro cúbico", "decímetros cúbicos")} `)
+    .replace(/(\d+)\s*m³/g, (_m, n: string) => ` ${unitEs(n, "metro cúbico", "metros cúbicos")} `)
+    .replace(/(\d+)\s*cm²/g, (_m, n: string) => ` ${unitEs(n, "centímetro cuadrado", "centímetros cuadrados")} `)
+    .replace(/(\d+)\s*m²/g, (_m, n: string) => ` ${unitEs(n, "metro cuadrado", "metros cuadrados")} `)
+    .replace(/(\d+)\s*kJ(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "kilojulio", "kilojulios")} `)
+    .replace(/(\d+)\s*J(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "julio", "julios")} `)
+    .replace(/(\d+)\s*kg(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "kilogramo", "kilogramos")} `)
+    .replace(/(\d+)\s*g(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "gramo", "gramos")} `)
+    .replace(/(\d+)\s*mol(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "mol", "moles")} `)
+    .replace(/(\d+)\s*cm(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "centímetro", "centímetros")} `)
+    .replace(/(\d+)\s*mm(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "milímetro", "milímetros")} `)
+    .replace(/(\d+)\s*m(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "metro", "metros")} `)
+    .replace(/(\d+)\s*L(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "litro", "litros")} `)
+    .replace(/(\d+)\s*Ω/g, (_m, n: string) => ` ${unitEs(n, "ohmio", "ohmios")} `)
+    .replace(/(\d+)\s*V(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "voltio", "voltios")} `)
+    .replace(/(\d+)\s*A(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "amperio", "amperios")} `)
+    .replace(/(\d+)\s*M(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/g, (_m, n: string) => ` ${unitEs(n, "molar", "molares")} `)
+    .replace(/\bdm³(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9])/g, " decímetros cúbicos ")
+    .replace(/\bcm³(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9])/g, " centímetros cúbicos ")
+    .replace(/\bm³(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9])/g, " metros cúbicos ")
+    .replace(/\bcm²(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9])/g, " centímetros cuadrados ")
+    .replace(/\bm²(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9])/g, " metros cuadrados ");
   // Charges, subscripts and superscripts.
   out = out.replace(/([a-zA-Z0-9)\]])\s*⁻\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_match, base: string, run: string) => `${base} elevado a menos ${[...run].map((d) => SUPERSCRIPTS[d] ?? "").join("")}`);
   out = out.replace(/(^|[^A-Za-z])(\d+)\s*e\s*[⁻−]/g, (_match, lead: string, count: string) => `${lead}${count} electrones`);
@@ -334,6 +389,8 @@ export function spokenTextEs(text: string): string {
     .replace(/·/g, " por ")
     .replace(/÷/g, " entre ")
     .replace(/≈/g, " aproximadamente ")
+    .replace(/</g, " menor que ")
+    .replace(/>/g, " mayor que ")
     .replace(/≤/g, " menor o igual que ")
     .replace(/≥/g, " mayor o igual que ")
     .replace(/≠/g, " distinto de ")
@@ -345,9 +402,9 @@ export function spokenTextEs(text: string): string {
     .replace(/%/g, " por ciento ")
     .replace(/&/g, " y ")
     .replace(/•/g, " ")
-    .replace(/£\s*(\d+(?:[.,]\d+)?)/g, " $1 libras ")
-    .replace(/€\s*(\d+(?:[.,]\d+)?)/g, " $1 euros ")
-    .replace(/\$\s*(\d+(?:[.,]\d+)?)/g, " $1 dólares ")
+    .replace(/£\s*(\d+(?:[.,]\d+)?)/g, (_m, n: string) => ` ${currencyEs(n, "libra", "libras", true)} `)
+    .replace(/€\s*(\d+(?:[.,]\d+)?)/g, (_m, n: string) => ` ${currencyEs(n, "euro", "euros", false)} `)
+    .replace(/\$\s*(\d+(?:[.,]\d+)?)/g, (_m, n: string) => ` ${currencyEs(n, "dólar", "dólares", false)} `)
     .replace(/£/g, " libras ")
     .replace(/€/g, " euros ")
     .replace(/\$/g, " dólares ")

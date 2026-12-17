@@ -181,7 +181,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "m1",
       belief: "Se ajusta una ecuación cambiando los números pequeños dentro de las fórmulas.",
       whyItFails:
-        "Un subíndice forma parte de la identidad de la sustancia. Convertir H₂O en H₂O₂ ajusta el hidrógeno. También deja de describir el agua. El peróxido de hidrógeno es otro compuesto con otras propiedades. La ecuación estaría ajustada y sería falsa.",
+        "Un subíndice forma parte de la identidad de la sustancia. Convertir H₂O en H₂O₂ ajusta el oxígeno. También deja de describir el agua. El peróxido de hidrógeno es otro compuesto con otras propiedades. La ecuación estaría ajustada y sería falsa.",
       correction:
         "Ajusta con coeficientes delante de fórmulas enteras. La sustancia fija su fórmula. Solo eliges cuántas de ella tienes.",
       contrast: {

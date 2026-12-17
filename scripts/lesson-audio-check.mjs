@@ -85,7 +85,16 @@ ok(N.spokenText("H₀").includes("H zero") && N.spokenText("4x¹⁰").includes("
 ok(!/```|`/.test(N.spokenText("`const x = 1` and ```py\nprint(1)\n```")), "speech: code is never read");
 ok(!/⁻|₂|→/.test(N.spokenTextEs("2e⁻ H₂O CO₂ →")), "Spanish speech: no symbol survives into the voice");
 ok(N.spokenTextEs("H₂O").includes("agua"), "Spanish speech: H₂O is agua");
+ok(N.spokenTextEs("H₂O₂").includes("peróxido de hidrógeno") && !/agua 2/.test(N.spokenTextEs("H₂O₂")), "Spanish speech: H₂O₂ is hydrogen peroxide, not water 2");
 ok(N.spokenTextEs("6.02 × 10²³").includes("elevado a 23"), "Spanish speech: 10²³ is elevado a 23");
+ok(N.spokenTextEs("menos 9 < menos 4").includes("menor que"), "Spanish speech: < is menor que");
+ok(N.spokenTextEs("menos 2 > menos 7").includes("mayor que"), "Spanish speech: > is mayor que");
+ok(N.spokenTextEs("2H₂ + O₂ → 2H₂O").includes("dos moléculas de hidrógeno") && N.spokenTextEs("2H₂ + O₂ → 2H₂O").includes("dos moléculas de agua"), "Spanish speech: coefficients count molecules");
+ok(N.spokenTextEs("el propano C₃H₈ necesita cinco O₂").includes("el propano necesita cinco moléculas de oxígeno"), "Spanish speech: a named formula is not repeated");
+ok(N.spokenTextEs("forman glucosa C₆H₁₂O₆").includes("forman glucosa") && !/glucosa glucosa/.test(N.spokenTextEs("forman glucosa C₆H₁₂O₆")), "Spanish speech: glucose is not repeated");
+ok(N.spokenTextEs("1 mol de C₃H₈").includes("un mol de propano"), "Spanish speech: one mole is un mol");
+ok(N.spokenTextEs("1 dm³ = 1000 cm³").includes("un decímetro cúbico") && N.spokenTextEs("1 dm³ = 1000 cm³").includes("1000 centímetros cúbicos"), "Spanish speech: cubic units agree in number");
+ok(N.spokenTextEs("I = 1 A").includes("un amperio"), "Spanish speech: one ampere is un amperio");
 ok(CFG.hasRecordedAudio("es"), "Spanish audio: es is a recorded-audio language");
 ok(CFG.lessonAudioPath("maths", "place-value", "start", "es") === "/audio/es/maths/place-value/start.m4a", "Spanish audio: path is under /audio/es");
 ok(N.sentenceCount("One. Two.") === 2 && N.sentenceCount("2.6. The answer") === 1, "speech: a decimal does not end a sentence");
@@ -189,6 +198,7 @@ for (const lesson of ES.SPANISH_LESSONS) {
       ok(row.rules?.gap === true, `${where}: gap is at most 0.5 s`);
       ok(row.rules?.padding === true, `${where}: padding is at most 0.2 s`);
       ok(row.rules?.clipping === true, `${where}: no clipping`);
+      ok(row.pass === true, `${where}: the audit row passes the frame rules`);
     }
   }
   const lessonRow = spanishReport?.lessons?.[`${lesson.subject}/${lesson.conceptId}`];

@@ -162,14 +162,24 @@ for the native teacher:
   punto de giro, vértice, eje de simetría, ecuación de primer grado,
   factorización en primos, notación de potencia, máximo común divisor, mínimo
   común múltiplo, fracción equivalente, fracción propia, decimal finito,
-  decimal periódico, radicales semejantes, conjugado.
+  decimal periódico, radicales semejantes, conjugado, cero al final, cifras
+  decimales, cuadrado completado, de izquierda a derecha, desplazamiento,
+  dirección, dividendo, ecuaciones simultáneas, ejes, equilibrio, estimación,
+  evaluar, factor común, factor primo, factorizaciones en primos, fracciones
+  propias, índice negativo, inversa, irracional, ley de los índices, llevada,
+  misma base, múltiplo común, no está definido, número negativo, número primo,
+  operación inversa, orden inverso, perpendicular, producto parcial, recta
+  horizontal, recta vertical, regla del producto, restar, reunir, sustitución,
+  sustituir, tabla de valores, tasa, variaciones sucesivas.
 - **Chemistry:** número de Avogadro, masa molar relativa, proporción en moles,
   ecuación ajustada, cociente, exceso, entalpías de enlace, capacidad
-  calorífica específica, energía de activación, catalizador.
+  calorífica específica, energía de activación, catalizador, carga, compuesto,
+  conservación, ecuación química ajustada, glucosa, ΔH.
 - **Biology and physics:** desnaturalización, prueba justa, punto de
   compensación, intercambio neto, bicóncava, hemoglobina, pared celular,
   vacuola, respiración, amperímetro, voltímetro, termistor, diodo, resistencia
-  total.
+  total, control, especializada, factor limitante, mitocondrias, núcleo,
+  óptimo, superficie.
 
 These are standard Spanish school terms. The DLE entries for **coeficiente**,
 **subíndice**, **vértice**, **hemoglobina**, **vacuola**, **respiración** and

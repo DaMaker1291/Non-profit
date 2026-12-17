@@ -107,3 +107,16 @@ export function spanishLessonFor(conceptId: string): AuthoredLesson | null {
 export function spanishTitleFor(conceptId: string): string | null {
   return SPANISH_TITLES[conceptId] ?? null;
 }
+
+/** The next and previous lesson in the Spanish draft sequence. A Spanish page
+ *  must never send a learner to an English fallback merely because the English
+ *  genome has a neighbouring concept with no Spanish lesson yet. */
+export function spanishNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = SPANISH_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? SPANISH_LESSONS[index + 1] ?? null : null;
+}
+
+export function spanishPreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = SPANISH_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? SPANISH_LESSONS[index - 1] ?? null : null;
+}

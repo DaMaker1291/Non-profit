@@ -1601,7 +1601,7 @@
       });
       container.addEventListener("change", refreshControls);
       if (kind === "gaps") {
-        $('div[aria-label="Word bank"] button, div[aria-label="Ajiyar kalmomi"] button, div[aria-label="بنك الكلمات"] button, div[aria-label="शब्द बैंक"] button', container).forEach(function (wordBtn) {
+        $$('div[aria-label="Word bank"] button, div[aria-label="Banco de palabras"] button, div[aria-label="Banco de palavras"] button, div[aria-label="Banque de mots"] button, div[aria-label="بنك الكلمات"] button, div[aria-label="शब्द भंडार"] button, div[aria-label="শব্দের ভান্ডার"] button, div[aria-label="Bank kata"] button, div[aria-label="Ngân hàng từ"] button, div[aria-label="የቃላት ባንክ"] button, div[aria-label="Ajiyar kalmomi"] button', container).forEach(function (wordBtn) {
           wordBtn.disabled = false;
           wordBtn.removeAttribute("disabled");
           wordBtn.addEventListener("click", function () {
@@ -1660,7 +1660,6 @@
         settle(saved.verdict, saved.answers, learnerAtLoad, { write: false });
       }
     }
-  }
 
     function initStructured(meta, stepEl, learnerAtLoad) {
       var container = $('[data-structured-item="' + meta.id + '"]', stepEl);
@@ -2015,6 +2014,7 @@
         });
       }
     }
+  }
 
   // ── Language chooser with the cached per-language dictionary chunk ─────────
   var RTL = { ar: true, ur: true, fa: true };

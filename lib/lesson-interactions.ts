@@ -28,12 +28,20 @@ function criterion(
   why: string,
   given?: string,
   expected?: string,
+  language = "en",
 ): StructuredCriterionMark {
+  const es = language === "es";
   const detail = given && given.trim()
     ? expected
-      ? `${why} You gave “${given.trim()}”; the authored answer is “${expected}”.`
-      : `${why} You gave “${given.trim()}”.`
-    : `${why} Nothing was entered.`;
+      ? es
+        ? `${why} Diste “${given.trim()}”; la respuesta modelo es “${expected}”.`
+        : `${why} You gave “${given.trim()}”; the authored answer is “${expected}”.`
+      : es
+        ? `${why} Diste “${given.trim()}”.`
+        : `${why} You gave “${given.trim()}”.`
+    : es
+      ? `${why} No se introdujo nada.`
+      : `${why} Nothing was entered.`;
   return {
     id,
     kind: "evidence",
@@ -75,10 +83,11 @@ function validIds(payload: InteractionPayload, ids: readonly string[]): boolean 
 }
 
 /** Mark a gap-fill item. One answer per gap, in the authored gap order. */
-export function gradeGapFill(item: AssessmentItem, answers: InteractionPayload): StructuredGrade | null {
+export function gradeGapFill(item: AssessmentItem, answers: InteractionPayload, language = "en"): StructuredGrade | null {
   const spec = item.gaps;
   if (!spec || !spec.gaps.length || answers.length !== spec.gaps.length) return null;
   if (answers.some((answer) => typeof answer !== "string")) return null;
+  const es = language === "es";
   const criteria = spec.gaps.map((gap, index) => {
     const given = normaliseAnswer(answers[index] ?? "");
     const accepted = gap.accepted.map(normaliseAnswer);
@@ -87,20 +96,24 @@ export function gradeGapFill(item: AssessmentItem, answers: InteractionPayload):
       `gap-${gap.id}`,
       gap.label,
       correct,
-      gap.feedback ?? "This gap is marked as a whole answer, not by whether it contains a keyword.",
+      gap.feedback ?? (es
+        ? "Este hueco se califica como una respuesta completa, no por si contiene una palabra clave."
+        : "This gap is marked as a whole answer, not by whether it contains a keyword."),
       answers[index],
       gap.accepted[0],
+      language,
     );
   });
   return gradeOf(criteria, answers.filter((answer) => answer.trim()).length);
 }
 
 /** Mark a matching item. One right-hand id per left-hand id, in left order. */
-export function gradeMatching(item: AssessmentItem, answers: InteractionPayload): StructuredGrade | null {
+export function gradeMatching(item: AssessmentItem, answers: InteractionPayload, language = "en"): StructuredGrade | null {
   const spec = item.matching;
   if (!spec || spec.left.length < 2) return null;
   const rightIds = spec.right.map((right) => right.id);
   if (answers.length !== spec.left.length || answers.some((answer) => answer && !rightIds.includes(answer))) return null;
+  const es = language === "es";
   let answered = 0;
   const criteria = spec.left.map((left, index) => {
     const given = answers[index] ?? "";
@@ -112,42 +125,48 @@ export function gradeMatching(item: AssessmentItem, answers: InteractionPayload)
       `match-${left.id}`,
       `${left.text} → ${wanted?.text ?? expected}`,
       given === expected,
-      "Each pairing earns its own mark.",
+      es ? "Cada pareja gana su propia marca." : "Each pairing earns its own mark.",
       chosen?.text,
       wanted?.text,
+      language,
     );
   });
   return gradeOf(criteria, answered);
 }
 
 /** Mark an ordering item. Each item earns its mark only in the correct position. */
-export function gradeOrdering(item: AssessmentItem, answers: InteractionPayload): StructuredGrade | null {
+export function gradeOrdering(item: AssessmentItem, answers: InteractionPayload, language = "en"): StructuredGrade | null {
   const spec = item.ordering;
   if (!spec || spec.items.length < 3) return null;
   const itemIds = spec.items.map((entry) => entry.id);
   if (!validIds(answers, itemIds)) return null;
+  const es = language === "es";
   const criteria = spec.correctOrder.map((id, position) => {
     const entry = spec.items.find((candidate) => candidate.id === id);
     const givenId = answers[position] ?? "";
     const given = spec.items.find((candidate) => candidate.id === givenId);
     return criterion(
       `order-${id}`,
-      `Position ${position + 1}: ${entry?.text ?? id}`,
+      es ? `Posición ${position + 1}: ${entry?.text ?? id}` : `Position ${position + 1}: ${entry?.text ?? id}`,
       givenId === id,
-      "One mark is awarded for each item placed in its correct position.",
+      es
+        ? "Se otorga un punto por cada elemento colocado en su posición correcta."
+        : "One mark is awarded for each item placed in its correct position.",
       given ? `${position + 1}. ${given.text}` : undefined,
       `${position + 1}. ${entry?.text ?? id}`,
+      language,
     );
   });
   return gradeOf(criteria, answers.length);
 }
 
 /** Mark a diagram-labelling item. One target id per label, in label order. */
-export function gradeDiagram(item: AssessmentItem, answers: InteractionPayload): StructuredGrade | null {
+export function gradeDiagram(item: AssessmentItem, answers: InteractionPayload, language = "en"): StructuredGrade | null {
   const spec = item.diagram;
   if (!spec || spec.labels.length < 2) return null;
   const targetIds = spec.targets.map((target) => target.id);
   if (answers.length !== spec.labels.length || answers.some((answer) => answer && !targetIds.includes(answer))) return null;
+  const es = language === "es";
   let answered = 0;
   const criteria = spec.labels.map((label, index) => {
     const given = answers[index] ?? "";
@@ -156,15 +175,16 @@ export function gradeDiagram(item: AssessmentItem, answers: InteractionPayload):
     const wanted = spec.targets.find((target) => target.id === label.targetId);
     const describe = (id?: string) => {
       const position = spec.targets.findIndex((target) => target.id === id);
-      return position >= 0 ? `position ${position + 1}` : id ?? "";
+      return position >= 0 ? `${es ? "posición" : "position"} ${position + 1}` : id ?? "";
     };
     return criterion(
       `diagram-${label.id}`,
       `${label.text} → ${describe(label.targetId)}`,
       given === label.targetId,
-      "Each label earns its own mark.",
+      es ? "Cada etiqueta gana su propia marca." : "Each label earns its own mark.",
       describe(given),
       describe(label.targetId),
+      language,
     );
   });
   return gradeOf(criteria, answered);
@@ -174,10 +194,11 @@ export function gradeDiagram(item: AssessmentItem, answers: InteractionPayload):
 export function gradeLessonInteraction(
   item: AssessmentItem,
   answers: InteractionPayload,
+  language = "en",
 ): StructuredGrade | null {
-  if (item.gaps) return gradeGapFill(item, answers);
-  if (item.matching) return gradeMatching(item, answers);
-  if (item.ordering) return gradeOrdering(item, answers);
-  if (item.diagram) return gradeDiagram(item, answers);
+  if (item.gaps) return gradeGapFill(item, answers, language);
+  if (item.matching) return gradeMatching(item, answers, language);
+  if (item.ordering) return gradeOrdering(item, answers, language);
+  if (item.diagram) return gradeDiagram(item, answers, language);
   return null;
 }

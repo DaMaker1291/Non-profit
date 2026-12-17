@@ -976,7 +976,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         ) {
           return NextResponse.json({ error: "bad request" }, { status: 400 });
         }
-        structuredGrade = gradeLessonInteraction(item, body.answers);
+        structuredGrade = gradeLessonInteraction(item, body.answers, typeof body.language === "string" ? body.language : "en");
         if (!structuredGrade || structuredGrade.answered === 0) {
           return NextResponse.json({ error: "not gradable" }, { status: 400 });
         }
@@ -994,7 +994,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         const working = Array.isArray(body.working)
           ? body.working.slice(0, item.structured.parts.length).map((w) => typeof w === "string" ? w : "")
           : [];
-        structuredGrade = gradeStructuredAssessment(item, body.answers, working);
+        structuredGrade = gradeStructuredAssessment(item, body.answers, working, typeof body.language === "string" ? body.language : "en");
         // An item with no parts or an unscored reflection is not gradable. An
         // all-blank submission is a client bug, not a zero-mark answer: it is
         // refused rather than recorded as a failed attempt.

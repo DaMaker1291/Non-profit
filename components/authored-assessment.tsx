@@ -940,7 +940,9 @@ function AssessmentRow({
             </p>
           )}
             <p className="reading small muted" style={{ marginTop: 6 }}>
-              {language === "ar"
+              {language === "es"
+                ? "Esta respuesta no se puede calificar automáticamente — escríbela primero y luego compárala con los criterios."
+                : language === "ar"
                 ? "لا تُصحَّح هذه الإجابة آليًا — اكتبها أولًا ثم قيّمها وفق المعايير."
                 : language === "hi"
                   ? "इसे स्वतः अंकित नहीं किया जा सकता — पहले इसे लिखिए, फिर मानदंडों से परखिए।"
@@ -1187,7 +1189,7 @@ function InteractionAssessment({
                 disabled={busy || !!verdict || waitingForAccount}
                 style={{ flex: "1 1 180px", minWidth: 0 }}
               >
-                <option value="">{ar ? "اختر…" : hi ? "चुनिए…" : bn ? "বেছে নিন…" : id ? "Pilih…" : vi ? "Chọn…" : am ? "ይምረጡ…" : ha ? "Zaɓi…" : "Choose…"}</option>
+                <option value="">{es ? "Elige…" : ar ? "اختر…" : hi ? "चुनिए…" : bn ? "বেছে নিন…" : id ? "Pilih…" : vi ? "Chọn…" : am ? "ይምረጡ…" : ha ? "Zaɓi…" : "Choose…"}</option>
                 {matching.right.map((right) => (
                   <option key={right.id} value={right.id}>{right.text}</option>
                 ))}
@@ -1207,7 +1209,7 @@ function InteractionAssessment({
                 <button
                   type="button"
                   className="btn ghost small"
-                  aria-label={ar ? `قدّم ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को पहले लाइजिए` : bn ? `${entry?.text ?? id}-কে আগে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke atas` : vi ? `Đưa ${entry?.text ?? id} lên trên` : am ? `ወደ ላይ ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} sama` : `Move ${entry?.text ?? id} earlier`}
+                  aria-label={es ? `Sube ${entry?.text ?? id}` : ar ? `قدّم ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को पहले लाइजिए` : bn ? `${entry?.text ?? id}-কে আগে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke atas` : vi ? `Đưa ${entry?.text ?? id} lên trên` : am ? `ወደ ላይ ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} sama` : `Move ${entry?.text ?? id} earlier`}
                   disabled={busy || !!verdict || waitingForAccount || position === 0}
                   onClick={() => setOrder((prev) => {
                     const next = [...prev];
@@ -1215,12 +1217,12 @@ function InteractionAssessment({
                     return next;
                   })}
                 >
-                  {ar ? "تقديم" : hi ? "ऊपर" : bn ? "উপরে" : id ? "Naik" : vi ? "Lên" : am ? "ወደ ላይ" : ha ? "Sama" : "Up"}
+                  {es ? "Subir" : ar ? "تقديم" : hi ? "ऊपर" : bn ? "উপরে" : id ? "Naik" : vi ? "Lên" : am ? "ወደ ላይ" : ha ? "Sama" : "Up"}
                 </button>{" "}
                 <button
                   type="button"
                   className="btn ghost small"
-                  aria-label={ar ? `أخّر ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को बाद में लाइजिए` : bn ? `${entry?.text ?? id}-কে পরে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke bawah` : vi ? `Đưa ${entry?.text ?? id} xuống dưới` : am ? `ወደ ታች ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} ƙasa` : `Move ${entry?.text ?? id} later`}
+                  aria-label={es ? `Baja ${entry?.text ?? id}` : ar ? `أخّر ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को बाद में लाइजिए` : bn ? `${entry?.text ?? id}-কে পরে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke bawah` : vi ? `Đưa ${entry?.text ?? id} xuống dưới` : am ? `ወደ ታች ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} ƙasa` : `Move ${entry?.text ?? id} later`}
                   disabled={busy || !!verdict || waitingForAccount || position === order.length - 1}
                   onClick={() => setOrder((prev) => {
                     const next = [...prev];
@@ -1228,7 +1230,7 @@ function InteractionAssessment({
                     return next;
                   })}
                 >
-                  {ar ? "تأخير" : hi ? "नीचे" : bn ? "নিচে" : id ? "Turun" : vi ? "Xuống" : am ? "ወደ ታች" : ha ? "Ƙasa" : "Down"}
+                  {es ? "Bajar" : ar ? "تأخير" : hi ? "नीचे" : bn ? "নিচে" : id ? "Turun" : vi ? "Xuống" : am ? "ወደ ታች" : ha ? "Ƙasa" : "Down"}
                 </button>
               </li>
             );
@@ -1335,6 +1337,7 @@ function DiagramLabels({
   disabled: boolean;
   language?: string;
 }) {
+  const es = language === "es";
   const ar = language === "ar";
   const hi = language === "hi";
   const bn = language === "bn";
@@ -1390,9 +1393,9 @@ function DiagramLabels({
             disabled={disabled}
             style={{ flex: "1 1 180px", minWidth: 0 }}
           >
-            <option value="">{ar ? "اختر موضعًا…" : hi ? "स्थान चुनिए…" : bn ? "স্থান বেছে নিন…" : id ? "Pilih posisi…" : vi ? "Chọn vị trí…" : am ? "ቦታ ይምረጡ…" : ha ? "Zaɓi wuri…" : "Choose a position…"}</option>
+            <option value="">{es ? "Elige una posición…" : ar ? "اختر موضعًا…" : hi ? "स्थान चुनिए…" : bn ? "स्थान বেছে নিন…" : id ? "Pilih posisi…" : vi ? "Chọn vị trí…" : am ? "ቦታ ይምረጡ…" : ha ? "Zaɓi wuri…" : "Choose a position…"}</option>
             {diagram.targets.map((target) => (
-              <option key={target.id} value={target.id}>{ar ? `الموضع ${position(target.id)}` : hi ? `स्थान ${position(target.id)}` : bn ? `স্থান ${position(target.id)}` : id ? `Posisi ${position(target.id)}` : vi ? `Vị trí ${position(target.id)}` : am ? `ቦታ ${position(target.id)}` : ha ? `Wuri ${position(target.id)}` : `Position ${position(target.id)}`}</option>
+              <option key={target.id} value={target.id}>{es ? `Posición ${position(target.id)}` : ar ? `الموضع ${position(target.id)}` : hi ? `स्थान ${position(target.id)}` : bn ? `স্থান ${position(target.id)}` : id ? `Posisi ${position(target.id)}` : vi ? `Vị trí ${position(target.id)}` : am ? `ቦታ ${position(target.id)}` : ha ? `Wuri ${position(target.id)}` : `Position ${position(target.id)}`}</option>
             ))}
           </select>
         </label>

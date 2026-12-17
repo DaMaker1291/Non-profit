@@ -399,7 +399,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "No incluye ningún número que no divida 9 o 12; las dos condiciones son necesarias para el único punto.",
       ],
       check: {
-        accepted: ["1 and 3", "1, 3", "1,3", "3 and 1", "1 and 3 only"],
+        accepted: ["1 y 3", "1 y 3 solamente", "3 y 1", "1 and 3", "1, 3", "1,3", "3 and 1", "1 and 3 only"],
       },
     },
     {

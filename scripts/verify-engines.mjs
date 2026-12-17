@@ -19590,6 +19590,19 @@ console.log("▸ Spanish draft lessons");
     esTaughtProblems.length === 0,
     `every Spanish draft has the full question-first taught path${esTaughtProblems.length ? `: ${esTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
   );
+  const esTermDocs = `${fs.readFileSync("reports/SPANISH_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/SPANISH_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const esMissingTerms = new Set();
+  for (const lesson of es.SPANISH_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!esTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) esMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    esMissingTerms.size === 0,
+    `every Spanish taught key term is recorded in reports/SPANISH_SOURCES.md or reports/SPANISH_REVIEW.md${esMissingTerms.size ? `: ${[...esMissingTerms].slice(0, 12).join(", ")}` : ""}`,
+  );
 }
 
 console.log("▸ Arabic draft lessons");
