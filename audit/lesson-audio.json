@@ -18659,13 +18659,13 @@
       "words": 16
     },
     "maths/functions/start": {
-      "hash": "375620e51899fff7",
-      "bytes": 34096,
-      "seconds": 7.36,
+      "hash": "1f08723da1bf396a",
+      "bytes": 29247,
+      "seconds": 6.44,
       "audio": "/audio/maths/functions/start.m4a",
       "subject": "maths",
       "conceptId": "functions",
-      "words": 21
+      "words": 20
     },
     "maths/sequences/recap-4": {
       "hash": "cdc957c73d388f22",
@@ -18677,18 +18677,18 @@
       "words": 15
     },
     "maths/functions/why": {
-      "hash": "3aadcbdb04986e6a",
-      "bytes": 37113,
-      "seconds": 8.05,
+      "hash": "f7b3af48a9e2e077",
+      "bytes": 49788,
+      "seconds": 11.59,
       "audio": "/audio/maths/functions/why.m4a",
       "subject": "maths",
       "conceptId": "functions",
-      "words": 16
+      "words": 24
     },
     "maths/functions/idea-1": {
       "hash": "bd19a4f2f3b4e3b1",
-      "bytes": 39959,
-      "seconds": 8.6,
+      "bytes": 45727,
+      "seconds": 9.39,
       "audio": "/audio/maths/functions/idea-1.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18696,8 +18696,8 @@
     },
     "maths/functions/idea-2": {
       "hash": "c3f9034a388b5a15",
-      "bytes": 47830,
-      "seconds": 10.5,
+      "bytes": 52333,
+      "seconds": 11.51,
       "audio": "/audio/maths/functions/idea-2.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18705,8 +18705,8 @@
     },
     "maths/functions/idea-3": {
       "hash": "484ad58d4ac5b29b",
-      "bytes": 38886,
-      "seconds": 8.77,
+      "bytes": 43546,
+      "seconds": 9.58,
       "audio": "/audio/maths/functions/idea-3.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18714,8 +18714,8 @@
     },
     "maths/functions/idea-4": {
       "hash": "ec47ce47ef549cc0",
-      "bytes": 30758,
-      "seconds": 6.85,
+      "bytes": 33198,
+      "seconds": 7.46,
       "audio": "/audio/maths/functions/idea-4.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18723,8 +18723,8 @@
     },
     "maths/functions/idea-5": {
       "hash": "dd957727a47def04",
-      "bytes": 34253,
-      "seconds": 7.58,
+      "bytes": 38502,
+      "seconds": 8.21,
       "audio": "/audio/maths/functions/idea-5.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18732,8 +18732,8 @@
     },
     "maths/functions/see-1": {
       "hash": "35e73cfadc1df7e0",
-      "bytes": 87487,
-      "seconds": 21,
+      "bytes": 100280,
+      "seconds": 22.58,
       "audio": "/audio/maths/functions/see-1.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18741,8 +18741,8 @@
     },
     "maths/functions/see-3": {
       "hash": "46110ee7dad83d5e",
-      "bytes": 120431,
-      "seconds": 28.4,
+      "bytes": 134285,
+      "seconds": 30.75,
       "audio": "/audio/maths/functions/see-3.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18750,8 +18750,8 @@
     },
     "maths/functions/example-1-1": {
       "hash": "54c6ccc73e6955ab",
-      "bytes": 38630,
-      "seconds": 8.68,
+      "bytes": 42045,
+      "seconds": 9.47,
       "audio": "/audio/maths/functions/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18759,8 +18759,8 @@
     },
     "maths/functions/see-2": {
       "hash": "f7c68cea55462c89",
-      "bytes": 114155,
-      "seconds": 27.4,
+      "bytes": 125870,
+      "seconds": 29.17,
       "audio": "/audio/maths/functions/see-2.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18768,8 +18768,8 @@
     },
     "maths/functions/example-1-2": {
       "hash": "03d443a9afcf46d1",
-      "bytes": 44808,
-      "seconds": 9.84,
+      "bytes": 48241,
+      "seconds": 10.74,
       "audio": "/audio/maths/functions/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18777,8 +18777,8 @@
     },
     "maths/functions/example-1-3": {
       "hash": "17d5f2f9ce7735be",
-      "bytes": 37559,
-      "seconds": 7.65,
+      "bytes": 38254,
+      "seconds": 8.3,
       "audio": "/audio/maths/functions/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18786,8 +18786,8 @@
     },
     "maths/functions/example-2-2": {
       "hash": "0b0c20dceac9e305",
-      "bytes": 49234,
-      "seconds": 10.95,
+      "bytes": 53499,
+      "seconds": 12.02,
       "audio": "/audio/maths/functions/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18795,8 +18795,8 @@
     },
     "maths/functions/example-2-1": {
       "hash": "c8f2e487f537d4d2",
-      "bytes": 42138,
-      "seconds": 9.4,
+      "bytes": 44820,
+      "seconds": 10.26,
       "audio": "/audio/maths/functions/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18804,8 +18804,8 @@
     },
     "maths/functions/trap-belief": {
       "hash": "f1430d940d9a564d",
-      "bytes": 20060,
-      "seconds": 4.4,
+      "bytes": 21420,
+      "seconds": 4.8,
       "audio": "/audio/maths/functions/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18813,8 +18813,8 @@
     },
     "maths/functions/trap-why": {
       "hash": "714e54d4eeceac68",
-      "bytes": 56436,
-      "seconds": 12.86,
+      "bytes": 61314,
+      "seconds": 14.12,
       "audio": "/audio/maths/functions/trap-why.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18822,8 +18822,8 @@
     },
     "maths/functions/example-2-3": {
       "hash": "742eed3cac94696a",
-      "bytes": 34395,
-      "seconds": 7.72,
+      "bytes": 37194,
+      "seconds": 8.43,
       "audio": "/audio/maths/functions/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "functions",
@@ -18831,80 +18831,80 @@
     },
     "maths/functions/trap-fix": {
       "hash": "55d89a35dcba4dfe",
-      "bytes": 26978,
-      "seconds": 5.83,
+      "bytes": 28441,
+      "seconds": 6.39,
       "audio": "/audio/maths/functions/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "functions",
       "words": 13
     },
     "maths/functions/recap-1": {
-      "hash": "29de07537aef3126",
-      "bytes": 33183,
-      "seconds": 7.56,
+      "hash": "b7fb96f69c447963",
+      "bytes": 22483,
+      "seconds": 5,
       "audio": "/audio/maths/functions/recap-1.m4a",
       "subject": "maths",
       "conceptId": "functions",
-      "words": 20
+      "words": 13
     },
     "maths/functions/recap-3": {
-      "hash": "9f00ff6a39b29fdd",
-      "bytes": 35996,
-      "seconds": 8.1,
+      "hash": "d82c6383928727b2",
+      "bytes": 26743,
+      "seconds": 5.95,
       "audio": "/audio/maths/functions/recap-3.m4a",
-      "subject": "maths",
-      "conceptId": "functions",
-      "words": 17
-    },
-    "maths/functions/recap-4": {
-      "hash": "12ffe28f4c5ab522",
-      "bytes": 37700,
-      "seconds": 8.39,
-      "audio": "/audio/maths/functions/recap-4.m4a",
       "subject": "maths",
       "conceptId": "functions",
       "words": 16
     },
+    "maths/functions/recap-4": {
+      "hash": "a4f554a0bb830926",
+      "bytes": 24886,
+      "seconds": 5.6,
+      "audio": "/audio/maths/functions/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "functions",
+      "words": 13
+    },
     "maths/functions/recap-2": {
-      "hash": "681e7a87f08c4817",
-      "bytes": 32629,
-      "seconds": 7.3,
+      "hash": "4462fbc9d6ef64ea",
+      "bytes": 25278,
+      "seconds": 5.48,
       "audio": "/audio/maths/functions/recap-2.m4a",
       "subject": "maths",
       "conceptId": "functions",
-      "words": 14
+      "words": 15
     },
     "maths/trig-ratios/start": {
-      "hash": "a2ebf51d93739bdf",
-      "bytes": 19036,
-      "seconds": 3.79,
+      "hash": "7c8c494e37c74d2f",
+      "bytes": 24282,
+      "seconds": 5.36,
       "audio": "/audio/maths/trig-ratios/start.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
-      "words": 14
+      "words": 21
     },
     "maths/trig-ratios/idea-1": {
       "hash": "bdcb203cf83cb566",
-      "bytes": 27831,
-      "seconds": 5.75,
+      "bytes": 27291,
+      "seconds": 5.68,
       "audio": "/audio/maths/trig-ratios/idea-1.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
       "words": 17
     },
     "maths/trig-ratios/why": {
-      "hash": "d56f4bc343b9002e",
-      "bytes": 40032,
-      "seconds": 8.95,
+      "hash": "f207f6bb17632aff",
+      "bytes": 51755,
+      "seconds": 11.48,
       "audio": "/audio/maths/trig-ratios/why.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
-      "words": 21
+      "words": 31
     },
     "maths/trig-ratios/idea-2": {
       "hash": "23d690228ed452fa",
-      "bytes": 43489,
-      "seconds": 9.9,
+      "bytes": 42717,
+      "seconds": 9.81,
       "audio": "/audio/maths/trig-ratios/idea-2.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18912,8 +18912,8 @@
     },
     "maths/trig-ratios/idea-3": {
       "hash": "d2fe082c1a67a8bf",
-      "bytes": 29683,
-      "seconds": 6.1,
+      "bytes": 32080,
+      "seconds": 6.04,
       "audio": "/audio/maths/trig-ratios/idea-3.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18921,8 +18921,8 @@
     },
     "maths/trig-ratios/idea-4": {
       "hash": "798dabd36586041c",
-      "bytes": 22985,
-      "seconds": 4.66,
+      "bytes": 21173,
+      "seconds": 4.59,
       "audio": "/audio/maths/trig-ratios/idea-4.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18930,8 +18930,8 @@
     },
     "maths/trig-ratios/idea-6": {
       "hash": "6072d920893272fc",
-      "bytes": 35171,
-      "seconds": 7.38,
+      "bytes": 32056,
+      "seconds": 7.33,
       "audio": "/audio/maths/trig-ratios/idea-6.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18939,8 +18939,8 @@
     },
     "maths/trig-ratios/idea-5": {
       "hash": "cc6497e2d36331f0",
-      "bytes": 38420,
-      "seconds": 8.73,
+      "bytes": 39924,
+      "seconds": 8.67,
       "audio": "/audio/maths/trig-ratios/idea-5.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18948,8 +18948,8 @@
     },
     "maths/trig-ratios/see-1": {
       "hash": "17108be5646c02a0",
-      "bytes": 133597,
-      "seconds": 31,
+      "bytes": 130520,
+      "seconds": 30.41,
       "audio": "/audio/maths/trig-ratios/see-1.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18957,8 +18957,8 @@
     },
     "maths/trig-ratios/example-1-1": {
       "hash": "78b661c397797ba5",
-      "bytes": 23830,
-      "seconds": 4.86,
+      "bytes": 24172,
+      "seconds": 4.81,
       "audio": "/audio/maths/trig-ratios/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18966,8 +18966,8 @@
     },
     "maths/trig-ratios/see-2": {
       "hash": "b1e648a627a62198",
-      "bytes": 168434,
-      "seconds": 40,
+      "bytes": 167482,
+      "seconds": 39.23,
       "audio": "/audio/maths/trig-ratios/see-2.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18975,8 +18975,8 @@
     },
     "maths/trig-ratios/see-3": {
       "hash": "85deb8a6aeeca2e7",
-      "bytes": 158260,
-      "seconds": 38,
+      "bytes": 158305,
+      "seconds": 37.21,
       "audio": "/audio/maths/trig-ratios/see-3.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18984,8 +18984,8 @@
     },
     "maths/trig-ratios/example-1-2": {
       "hash": "fbb77046870a4af2",
-      "bytes": 34142,
-      "seconds": 7.51,
+      "bytes": 34434,
+      "seconds": 7.46,
       "audio": "/audio/maths/trig-ratios/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -18993,8 +18993,8 @@
     },
     "maths/trig-ratios/example-1-3": {
       "hash": "dc16027208bd33d4",
-      "bytes": 61013,
-      "seconds": 13.62,
+      "bytes": 61341,
+      "seconds": 13.5,
       "audio": "/audio/maths/trig-ratios/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -19002,8 +19002,8 @@
     },
     "maths/trig-ratios/example-2-1": {
       "hash": "482dc9c65aaf2d20",
-      "bytes": 34089,
-      "seconds": 7.59,
+      "bytes": 33238,
+      "seconds": 7.51,
       "audio": "/audio/maths/trig-ratios/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -19011,8 +19011,8 @@
     },
     "maths/trig-ratios/example-2-2": {
       "hash": "acf8d621315f89e1",
-      "bytes": 36270,
-      "seconds": 7.93,
+      "bytes": 35661,
+      "seconds": 7.86,
       "audio": "/audio/maths/trig-ratios/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -19020,8 +19020,8 @@
     },
     "maths/trig-ratios/trap-belief": {
       "hash": "ae3dfddfe657fbb7",
-      "bytes": 36304,
-      "seconds": 8.2,
+      "bytes": 36929,
+      "seconds": 8.14,
       "audio": "/audio/maths/trig-ratios/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -19029,8 +19029,8 @@
     },
     "maths/trig-ratios/example-2-3": {
       "hash": "1ac8842705927129",
-      "bytes": 53386,
-      "seconds": 11.86,
+      "bytes": 50667,
+      "seconds": 11.75,
       "audio": "/audio/maths/trig-ratios/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -19038,8 +19038,8 @@
     },
     "maths/trig-ratios/trap-why": {
       "hash": "3dfdf878199c5293",
-      "bytes": 31205,
-      "seconds": 6.76,
+      "bytes": 31044,
+      "seconds": 6.68,
       "audio": "/audio/maths/trig-ratios/trap-why.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
@@ -19047,71 +19047,71 @@
     },
     "maths/trig-ratios/trap-fix": {
       "hash": "c4a62c626304dfc2",
-      "bytes": 31471,
-      "seconds": 7.06,
+      "bytes": 30328,
+      "seconds": 6.99,
       "audio": "/audio/maths/trig-ratios/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
       "words": 15
     },
     "maths/trig-ratios/recap-1": {
-      "hash": "531184c46dd1d3f2",
-      "bytes": 31163,
-      "seconds": 6.77,
+      "hash": "be3cbc6535e163f2",
+      "bytes": 23920,
+      "seconds": 5.4,
       "audio": "/audio/maths/trig-ratios/recap-1.m4a",
-      "subject": "maths",
-      "conceptId": "trig-ratios",
-      "words": 22
-    },
-    "maths/trig-ratios/recap-2": {
-      "hash": "e33f94e1d56b5af2",
-      "bytes": 46459,
-      "seconds": 10.74,
-      "audio": "/audio/maths/trig-ratios/recap-2.m4a",
-      "subject": "maths",
-      "conceptId": "trig-ratios",
-      "words": 29
-    },
-    "maths/trig-ratios/recap-3": {
-      "hash": "6403177d5238f1d0",
-      "bytes": 60978,
-      "seconds": 13.54,
-      "audio": "/audio/maths/trig-ratios/recap-3.m4a",
-      "subject": "maths",
-      "conceptId": "trig-ratios",
-      "words": 27
-    },
-    "maths/trig-ratios/recap-4": {
-      "hash": "28bf8489501c9983",
-      "bytes": 36826,
-      "seconds": 8.39,
-      "audio": "/audio/maths/trig-ratios/recap-4.m4a",
       "subject": "maths",
       "conceptId": "trig-ratios",
       "words": 20
     },
+    "maths/trig-ratios/recap-2": {
+      "hash": "c624101ff73bc9af",
+      "bytes": 28634,
+      "seconds": 6.5,
+      "audio": "/audio/maths/trig-ratios/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "trig-ratios",
+      "words": 17
+    },
+    "maths/trig-ratios/recap-3": {
+      "hash": "1432b8cc5e020968",
+      "bytes": 25398,
+      "seconds": 5.66,
+      "audio": "/audio/maths/trig-ratios/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "trig-ratios",
+      "words": 16
+    },
+    "maths/trig-ratios/recap-4": {
+      "hash": "7626e3180ea6a2f7",
+      "bytes": 34354,
+      "seconds": 7.79,
+      "audio": "/audio/maths/trig-ratios/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "trig-ratios",
+      "words": 22
+    },
     "maths/trig-identity/start": {
       "hash": "5a02b129641497c1",
-      "bytes": 35460,
-      "seconds": 7.72,
+      "bytes": 37262,
+      "seconds": 8,
       "audio": "/audio/maths/trig-identity/start.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
       "words": 17
     },
     "maths/trig-identity/why": {
-      "hash": "88cee46859797816",
-      "bytes": 31596,
-      "seconds": 6.65,
+      "hash": "bc4978dee776bf06",
+      "bytes": 22311,
+      "seconds": 4.92,
       "audio": "/audio/maths/trig-identity/why.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
-      "words": 19
+      "words": 13
     },
     "maths/trig-identity/idea-2": {
       "hash": "29156490974e2af0",
-      "bytes": 32631,
-      "seconds": 7.16,
+      "bytes": 33036,
+      "seconds": 7.38,
       "audio": "/audio/maths/trig-identity/idea-2.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19119,8 +19119,8 @@
     },
     "maths/trig-identity/idea-1": {
       "hash": "b834cbed19f09e26",
-      "bytes": 43461,
-      "seconds": 9.51,
+      "bytes": 42762,
+      "seconds": 9.87,
       "audio": "/audio/maths/trig-identity/idea-1.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19128,8 +19128,8 @@
     },
     "maths/trig-identity/idea-3": {
       "hash": "b49edc7d27bc31f5",
-      "bytes": 55164,
-      "seconds": 12.1,
+      "bytes": 57033,
+      "seconds": 12.54,
       "audio": "/audio/maths/trig-identity/idea-3.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19137,8 +19137,8 @@
     },
     "maths/trig-identity/idea-6": {
       "hash": "62df83438b6705ac",
-      "bytes": 39016,
-      "seconds": 8.55,
+      "bytes": 41389,
+      "seconds": 8.83,
       "audio": "/audio/maths/trig-identity/idea-6.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19146,8 +19146,8 @@
     },
     "maths/trig-identity/idea-4": {
       "hash": "835d5e43f7150b7c",
-      "bytes": 28728,
-      "seconds": 6.12,
+      "bytes": 29798,
+      "seconds": 6.34,
       "audio": "/audio/maths/trig-identity/idea-4.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19155,8 +19155,8 @@
     },
     "maths/trig-identity/idea-5": {
       "hash": "b27b9371db4518ac",
-      "bytes": 38288,
-      "seconds": 8.44,
+      "bytes": 38605,
+      "seconds": 8.74,
       "audio": "/audio/maths/trig-identity/idea-5.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19164,8 +19164,8 @@
     },
     "maths/trig-identity/see-1": {
       "hash": "986c6d228e41c93e",
-      "bytes": 109955,
-      "seconds": 25.9,
+      "bytes": 119563,
+      "seconds": 26.51,
       "audio": "/audio/maths/trig-identity/see-1.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19173,8 +19173,8 @@
     },
     "maths/trig-identity/example-1-1": {
       "hash": "e135374005a0e545",
-      "bytes": 64112,
-      "seconds": 14.1,
+      "bytes": 62466,
+      "seconds": 14.6,
       "audio": "/audio/maths/trig-identity/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19182,8 +19182,8 @@
     },
     "maths/trig-identity/see-2": {
       "hash": "7cc42dfc99332d68",
-      "bytes": 116091,
-      "seconds": 27.4,
+      "bytes": 122884,
+      "seconds": 28.09,
       "audio": "/audio/maths/trig-identity/see-2.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19191,8 +19191,8 @@
     },
     "maths/trig-identity/see-3": {
       "hash": "868a8247e79c5da1",
-      "bytes": 188620,
-      "seconds": 45.3,
+      "bytes": 199181,
+      "seconds": 46.56,
       "audio": "/audio/maths/trig-identity/see-3.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19200,8 +19200,8 @@
     },
     "maths/trig-identity/example-1-2": {
       "hash": "4151f6a442d9267c",
-      "bytes": 48116,
-      "seconds": 11.07,
+      "bytes": 49142,
+      "seconds": 11.44,
       "audio": "/audio/maths/trig-identity/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19209,8 +19209,8 @@
     },
     "maths/trig-identity/example-2-1": {
       "hash": "18bc61c86881ef54",
-      "bytes": 39086,
-      "seconds": 8.75,
+      "bytes": 38977,
+      "seconds": 9.03,
       "audio": "/audio/maths/trig-identity/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19218,8 +19218,8 @@
     },
     "maths/trig-identity/example-1-3": {
       "hash": "47dac647dc5306a9",
-      "bytes": 38345,
-      "seconds": 8.68,
+      "bytes": 41348,
+      "seconds": 9.01,
       "audio": "/audio/maths/trig-identity/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19227,8 +19227,8 @@
     },
     "maths/trig-identity/example-2-2": {
       "hash": "9de6dd75ec317e08",
-      "bytes": 50794,
-      "seconds": 10.87,
+      "bytes": 50579,
+      "seconds": 11.26,
       "audio": "/audio/maths/trig-identity/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19236,8 +19236,8 @@
     },
     "maths/trig-identity/trap-why": {
       "hash": "ae5b7eeb654d2a86",
-      "bytes": 68249,
-      "seconds": 15.87,
+      "bytes": 70220,
+      "seconds": 16.43,
       "audio": "/audio/maths/trig-identity/trap-why.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19245,8 +19245,8 @@
     },
     "maths/trig-identity/trap-belief": {
       "hash": "ac01e84487627234",
-      "bytes": 37387,
-      "seconds": 7.97,
+      "bytes": 37578,
+      "seconds": 8.27,
       "audio": "/audio/maths/trig-identity/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19254,8 +19254,8 @@
     },
     "maths/trig-identity/example-2-3": {
       "hash": "9f138375c70ec5be",
-      "bytes": 55260,
-      "seconds": 12.24,
+      "bytes": 56644,
+      "seconds": 12.61,
       "audio": "/audio/maths/trig-identity/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
@@ -19263,71 +19263,71 @@
     },
     "maths/trig-identity/trap-fix": {
       "hash": "54d185e855c85b9e",
-      "bytes": 17886,
-      "seconds": 3.78,
+      "bytes": 17871,
+      "seconds": 3.91,
       "audio": "/audio/maths/trig-identity/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
       "words": 9
     },
     "maths/trig-identity/recap-2": {
-      "hash": "2a11c24048a654b7",
-      "bytes": 26395,
-      "seconds": 5.65,
+      "hash": "4c4c22268a39ea06",
+      "bytes": 26169,
+      "seconds": 5.77,
       "audio": "/audio/maths/trig-identity/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "trig-identity",
+      "words": 20
+    },
+    "maths/trig-identity/recap-1": {
+      "hash": "0c5b82002def25ab",
+      "bytes": 24282,
+      "seconds": 5.41,
+      "audio": "/audio/maths/trig-identity/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "trig-identity",
+      "words": 18
+    },
+    "maths/trig-identity/recap-3": {
+      "hash": "7bc692db472592b8",
+      "bytes": 24082,
+      "seconds": 5.38,
+      "audio": "/audio/maths/trig-identity/recap-3.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
       "words": 15
     },
-    "maths/trig-identity/recap-1": {
-      "hash": "b4668ff01f7903a3",
-      "bytes": 38106,
-      "seconds": 8.67,
-      "audio": "/audio/maths/trig-identity/recap-1.m4a",
-      "subject": "maths",
-      "conceptId": "trig-identity",
-      "words": 25
-    },
-    "maths/trig-identity/recap-3": {
-      "hash": "8f1c953a1909c88b",
-      "bytes": 38125,
-      "seconds": 8.4,
-      "audio": "/audio/maths/trig-identity/recap-3.m4a",
-      "subject": "maths",
-      "conceptId": "trig-identity",
-      "words": 21
-    },
     "maths/trig-identity/recap-4": {
-      "hash": "5656f4f30dd76ea4",
-      "bytes": 32886,
-      "seconds": 7.52,
+      "hash": "99dfd6f061b1e2e2",
+      "bytes": 47544,
+      "seconds": 10.89,
       "audio": "/audio/maths/trig-identity/recap-4.m4a",
       "subject": "maths",
       "conceptId": "trig-identity",
-      "words": 16
+      "words": 22
     },
     "maths/circle-theorems/start": {
       "hash": "587d585536302598",
-      "bytes": 30370,
-      "seconds": 6.74,
+      "bytes": 33997,
+      "seconds": 7.26,
       "audio": "/audio/maths/circle-theorems/start.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
       "words": 21
     },
     "maths/circle-theorems/why": {
-      "hash": "2690e120d699d2c4",
-      "bytes": 43322,
-      "seconds": 9.82,
+      "hash": "cf401dddcbc9bb40",
+      "bytes": 22282,
+      "seconds": 4.93,
       "audio": "/audio/maths/circle-theorems/why.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
-      "words": 24
+      "words": 12
     },
     "maths/circle-theorems/idea-1": {
       "hash": "05cb2549d1ed9658",
-      "bytes": 27920,
-      "seconds": 6.05,
+      "bytes": 30101,
+      "seconds": 6.52,
       "audio": "/audio/maths/circle-theorems/idea-1.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19335,8 +19335,8 @@
     },
     "maths/circle-theorems/idea-2": {
       "hash": "2ef1c8e354a196fc",
-      "bytes": 43609,
-      "seconds": 9.77,
+      "bytes": 50465,
+      "seconds": 10.6,
       "audio": "/audio/maths/circle-theorems/idea-2.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19344,8 +19344,8 @@
     },
     "maths/circle-theorems/idea-3": {
       "hash": "558ad8e4475b145f",
-      "bytes": 60352,
-      "seconds": 13.42,
+      "bytes": 62694,
+      "seconds": 14.57,
       "audio": "/audio/maths/circle-theorems/idea-3.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19353,8 +19353,8 @@
     },
     "maths/circle-theorems/idea-5": {
       "hash": "189e6fd1ac6d0c14",
-      "bytes": 32720,
-      "seconds": 6.52,
+      "bytes": 31350,
+      "seconds": 6.98,
       "audio": "/audio/maths/circle-theorems/idea-5.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19362,8 +19362,8 @@
     },
     "maths/circle-theorems/idea-4": {
       "hash": "ea2d88f56e444e0b",
-      "bytes": 43004,
-      "seconds": 9.83,
+      "bytes": 45897,
+      "seconds": 10.65,
       "audio": "/audio/maths/circle-theorems/idea-4.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19371,8 +19371,8 @@
     },
     "maths/circle-theorems/idea-6": {
       "hash": "0242a1633232027c",
-      "bytes": 30975,
-      "seconds": 6.93,
+      "bytes": 32627,
+      "seconds": 7.51,
       "audio": "/audio/maths/circle-theorems/idea-6.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19380,8 +19380,8 @@
     },
     "maths/circle-theorems/see-1": {
       "hash": "3d0b8521047bd4f4",
-      "bytes": 87626,
-      "seconds": 21,
+      "bytes": 98630,
+      "seconds": 22.16,
       "audio": "/audio/maths/circle-theorems/see-1.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19389,8 +19389,8 @@
     },
     "maths/circle-theorems/see-2": {
       "hash": "b19dfb03b4c28eb3",
-      "bytes": 91242,
-      "seconds": 20.8,
+      "bytes": 97888,
+      "seconds": 22.04,
       "audio": "/audio/maths/circle-theorems/see-2.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19398,8 +19398,8 @@
     },
     "maths/circle-theorems/example-1-1": {
       "hash": "faa83fffcfa1bb8c",
-      "bytes": 46483,
-      "seconds": 10.47,
+      "bytes": 49201,
+      "seconds": 11.3,
       "audio": "/audio/maths/circle-theorems/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19407,8 +19407,8 @@
     },
     "maths/circle-theorems/see-3": {
       "hash": "458028400a4e85c3",
-      "bytes": 123595,
-      "seconds": 29.4,
+      "bytes": 134885,
+      "seconds": 31.6,
       "audio": "/audio/maths/circle-theorems/see-3.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19416,8 +19416,8 @@
     },
     "maths/circle-theorems/example-1-2": {
       "hash": "a0f1bd572ce1d3cb",
-      "bytes": 33023,
-      "seconds": 7.49,
+      "bytes": 35747,
+      "seconds": 8.09,
       "audio": "/audio/maths/circle-theorems/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19425,8 +19425,8 @@
     },
     "maths/circle-theorems/example-1-3": {
       "hash": "665408195a103357",
-      "bytes": 46184,
-      "seconds": 9.88,
+      "bytes": 47269,
+      "seconds": 10.67,
       "audio": "/audio/maths/circle-theorems/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19434,8 +19434,8 @@
     },
     "maths/circle-theorems/example-2-1": {
       "hash": "7e5492b4853d87f3",
-      "bytes": 42525,
-      "seconds": 9.61,
+      "bytes": 45539,
+      "seconds": 10.48,
       "audio": "/audio/maths/circle-theorems/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19443,8 +19443,8 @@
     },
     "maths/circle-theorems/example-2-2": {
       "hash": "9f73f1dcffed2bb3",
-      "bytes": 55946,
-      "seconds": 12.89,
+      "bytes": 60535,
+      "seconds": 14,
       "audio": "/audio/maths/circle-theorems/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19452,8 +19452,8 @@
     },
     "maths/circle-theorems/example-2-3": {
       "hash": "a2ab89ef2aa69d4a",
-      "bytes": 50151,
-      "seconds": 11.11,
+      "bytes": 56507,
+      "seconds": 12.09,
       "audio": "/audio/maths/circle-theorems/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19461,8 +19461,8 @@
     },
     "maths/circle-theorems/trap-belief": {
       "hash": "0d3da2b2591aabd1",
-      "bytes": 22441,
-      "seconds": 5,
+      "bytes": 24709,
+      "seconds": 5.44,
       "audio": "/audio/maths/circle-theorems/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19470,8 +19470,8 @@
     },
     "maths/circle-theorems/trap-why": {
       "hash": "a32f9e73a4addf91",
-      "bytes": 28475,
-      "seconds": 6.1,
+      "bytes": 29694,
+      "seconds": 6.57,
       "audio": "/audio/maths/circle-theorems/trap-why.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
@@ -19479,71 +19479,71 @@
     },
     "maths/circle-theorems/trap-fix": {
       "hash": "4ad86a2bb838a0b7",
-      "bytes": 18692,
-      "seconds": 4.08,
+      "bytes": 19820,
+      "seconds": 4.43,
       "audio": "/audio/maths/circle-theorems/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
       "words": 12
     },
     "maths/circle-theorems/recap-1": {
-      "hash": "63f32fe377967235",
-      "bytes": 22941,
-      "seconds": 5.05,
+      "hash": "024f6eb3aa345149",
+      "bytes": 24359,
+      "seconds": 5.29,
       "audio": "/audio/maths/circle-theorems/recap-1.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
-      "words": 12
+      "words": 15
     },
     "maths/circle-theorems/recap-2": {
-      "hash": "41b54a5f4f5eef11",
-      "bytes": 22834,
-      "seconds": 5.1,
+      "hash": "1ed68e3ac1322b88",
+      "bytes": 18570,
+      "seconds": 4.01,
       "audio": "/audio/maths/circle-theorems/recap-2.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
-      "words": 16
+      "words": 14
     },
     "maths/circle-theorems/recap-3": {
-      "hash": "2af4d8356853f67b",
-      "bytes": 34184,
-      "seconds": 7.63,
+      "hash": "961be55d1e32715f",
+      "bytes": 20767,
+      "seconds": 4.6,
       "audio": "/audio/maths/circle-theorems/recap-3.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
-      "words": 18
+      "words": 11
     },
     "maths/circle-theorems/recap-4": {
-      "hash": "020cb99a28a254cd",
-      "bytes": 28891,
-      "seconds": 6.4,
+      "hash": "042d96c3051393a9",
+      "bytes": 26895,
+      "seconds": 6.08,
       "audio": "/audio/maths/circle-theorems/recap-4.m4a",
       "subject": "maths",
       "conceptId": "circle-theorems",
-      "words": 13
+      "words": 15
     },
     "maths/pythagoras/start": {
       "hash": "c6e745f0933eb353",
-      "bytes": 32049,
-      "seconds": 7.31,
+      "bytes": 37037,
+      "seconds": 8.01,
       "audio": "/audio/maths/pythagoras/start.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
       "words": 20
     },
     "maths/pythagoras/why": {
-      "hash": "de27dc9ab3a5e8a8",
-      "bytes": 50649,
-      "seconds": 10.9,
+      "hash": "86c53fb876ded149",
+      "bytes": 37420,
+      "seconds": 8.1,
       "audio": "/audio/maths/pythagoras/why.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
-      "words": 23
+      "words": 21
     },
     "maths/pythagoras/idea-1": {
       "hash": "ddd828d503d8d37f",
-      "bytes": 38300,
-      "seconds": 7.93,
+      "bytes": 38835,
+      "seconds": 8.67,
       "audio": "/audio/maths/pythagoras/idea-1.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19551,8 +19551,8 @@
     },
     "maths/pythagoras/idea-2": {
       "hash": "953c4e1e49deacce",
-      "bytes": 25130,
-      "seconds": 5.45,
+      "bytes": 26284,
+      "seconds": 5.96,
       "audio": "/audio/maths/pythagoras/idea-2.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19560,8 +19560,8 @@
     },
     "maths/pythagoras/idea-3": {
       "hash": "22af19191aa7a9ce",
-      "bytes": 45902,
-      "seconds": 10.46,
+      "bytes": 50732,
+      "seconds": 11.51,
       "audio": "/audio/maths/pythagoras/idea-3.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19569,8 +19569,8 @@
     },
     "maths/pythagoras/idea-5": {
       "hash": "6f19d482951975f2",
-      "bytes": 17010,
-      "seconds": 3.71,
+      "bytes": 18374,
+      "seconds": 4.08,
       "audio": "/audio/maths/pythagoras/idea-5.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19578,8 +19578,8 @@
     },
     "maths/pythagoras/idea-4": {
       "hash": "40139e834cd2953a",
-      "bytes": 33202,
-      "seconds": 7.65,
+      "bytes": 36383,
+      "seconds": 8.44,
       "audio": "/audio/maths/pythagoras/idea-4.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19587,8 +19587,8 @@
     },
     "maths/pythagoras/idea-6": {
       "hash": "57b0e465fa5de457",
-      "bytes": 56875,
-      "seconds": 12.86,
+      "bytes": 60557,
+      "seconds": 14.16,
       "audio": "/audio/maths/pythagoras/idea-6.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19596,8 +19596,8 @@
     },
     "maths/pythagoras/see-1": {
       "hash": "181d9b39713cdbf8",
-      "bytes": 107197,
-      "seconds": 25.2,
+      "bytes": 109207,
+      "seconds": 25.96,
       "audio": "/audio/maths/pythagoras/see-1.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19605,8 +19605,8 @@
     },
     "maths/pythagoras/see-2": {
       "hash": "a05612abbbe9da4b",
-      "bytes": 109986,
-      "seconds": 26.7,
+      "bytes": 123691,
+      "seconds": 29.18,
       "audio": "/audio/maths/pythagoras/see-2.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19614,8 +19614,8 @@
     },
     "maths/pythagoras/example-1-1": {
       "hash": "f30afee1d78e7725",
-      "bytes": 35042,
-      "seconds": 7.07,
+      "bytes": 35947,
+      "seconds": 7.75,
       "audio": "/audio/maths/pythagoras/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19623,8 +19623,8 @@
     },
     "maths/pythagoras/see-3": {
       "hash": "a0d2a05decf054d1",
-      "bytes": 119761,
-      "seconds": 28.4,
+      "bytes": 133610,
+      "seconds": 31.02,
       "audio": "/audio/maths/pythagoras/see-3.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19632,8 +19632,8 @@
     },
     "maths/pythagoras/example-1-2": {
       "hash": "f3552c41ef5ebb47",
-      "bytes": 34362,
-      "seconds": 7.53,
+      "bytes": 37942,
+      "seconds": 8.26,
       "audio": "/audio/maths/pythagoras/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19641,8 +19641,8 @@
     },
     "maths/pythagoras/example-1-3": {
       "hash": "9ba55ac5078bab60",
-      "bytes": 36943,
-      "seconds": 8.28,
+      "bytes": 41061,
+      "seconds": 9.08,
       "audio": "/audio/maths/pythagoras/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19650,8 +19650,8 @@
     },
     "maths/pythagoras/example-2-1": {
       "hash": "6c5420cf712842c6",
-      "bytes": 38948,
-      "seconds": 8.58,
+      "bytes": 41365,
+      "seconds": 9.43,
       "audio": "/audio/maths/pythagoras/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19659,8 +19659,8 @@
     },
     "maths/pythagoras/example-2-2": {
       "hash": "cece11d422e7d3df",
-      "bytes": 45495,
-      "seconds": 9.89,
+      "bytes": 48018,
+      "seconds": 10.92,
       "audio": "/audio/maths/pythagoras/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19668,8 +19668,8 @@
     },
     "maths/pythagoras/trap-belief": {
       "hash": "1f65247d1e353146",
-      "bytes": 39902,
-      "seconds": 9.12,
+      "bytes": 44553,
+      "seconds": 10,
       "audio": "/audio/maths/pythagoras/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19677,8 +19677,8 @@
     },
     "maths/pythagoras/example-2-3": {
       "hash": "006e1fed1d17e073",
-      "bytes": 55519,
-      "seconds": 12.83,
+      "bytes": 62950,
+      "seconds": 14.1,
       "audio": "/audio/maths/pythagoras/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19686,8 +19686,8 @@
     },
     "maths/pythagoras/trap-why": {
       "hash": "58368fd7eb0ff32b",
-      "bytes": 36108,
-      "seconds": 7.26,
+      "bytes": 34566,
+      "seconds": 7.98,
       "audio": "/audio/maths/pythagoras/trap-why.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
@@ -19695,48 +19695,48 @@
     },
     "maths/pythagoras/trap-fix": {
       "hash": "85ec4f87a6596615",
-      "bytes": 34831,
-      "seconds": 7.94,
+      "bytes": 38933,
+      "seconds": 8.74,
       "audio": "/audio/maths/pythagoras/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
       "words": 17
     },
     "maths/pythagoras/recap-1": {
-      "hash": "82d1836f3e3b3f87",
-      "bytes": 42121,
-      "seconds": 9.55,
+      "hash": "20895e45888b3747",
+      "bytes": 29093,
+      "seconds": 6.45,
       "audio": "/audio/maths/pythagoras/recap-1.m4a",
-      "subject": "maths",
-      "conceptId": "pythagoras",
-      "words": 23
-    },
-    "maths/pythagoras/recap-2": {
-      "hash": "d1376393224a891d",
-      "bytes": 25896,
-      "seconds": 5.9,
-      "audio": "/audio/maths/pythagoras/recap-2.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
       "words": 16
     },
-    "maths/pythagoras/recap-3": {
-      "hash": "220658371a02658d",
-      "bytes": 29696,
-      "seconds": 6.52,
-      "audio": "/audio/maths/pythagoras/recap-3.m4a",
-      "subject": "maths",
-      "conceptId": "pythagoras",
-      "words": 17
-    },
-    "maths/pythagoras/recap-4": {
-      "hash": "f3dda4a37c8be37a",
-      "bytes": 36550,
-      "seconds": 8.28,
-      "audio": "/audio/maths/pythagoras/recap-4.m4a",
+    "maths/pythagoras/recap-2": {
+      "hash": "242258da34dc6f08",
+      "bytes": 23150,
+      "seconds": 5.12,
+      "audio": "/audio/maths/pythagoras/recap-2.m4a",
       "subject": "maths",
       "conceptId": "pythagoras",
       "words": 18
+    },
+    "maths/pythagoras/recap-3": {
+      "hash": "ed4730a97ba29f65",
+      "bytes": 20889,
+      "seconds": 4.58,
+      "audio": "/audio/maths/pythagoras/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "pythagoras",
+      "words": 15
+    },
+    "maths/pythagoras/recap-4": {
+      "hash": "897d2ae1d75d67e5",
+      "bytes": 19210,
+      "seconds": 4.22,
+      "audio": "/audio/maths/pythagoras/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "pythagoras",
+      "words": 14
     },
     "maths/angles-lines/why": {
       "hash": "064893e1c7512f6f",
@@ -20126,13 +20126,13 @@
       "words": 11
     },
     "maths/volume/start": {
-      "hash": "b6271e87b76562bb",
-      "bytes": 45857,
-      "seconds": 10.06,
+      "hash": "52369f068896da44",
+      "bytes": 49241,
+      "seconds": 11.01,
       "audio": "/audio/maths/volume/start.m4a",
       "subject": "maths",
       "conceptId": "volume",
-      "words": 21
+      "words": 29
     },
     "maths/area-perimeter/recap-4": {
       "hash": "301da00ffbce2f22",
@@ -20144,9 +20144,9 @@
       "words": 14
     },
     "maths/volume/why": {
-      "hash": "52cbf6ea43d23215",
-      "bytes": 37547,
-      "seconds": 8.14,
+      "hash": "d75c6adb9d9de162",
+      "bytes": 29569,
+      "seconds": 6.72,
       "audio": "/audio/maths/volume/why.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20154,8 +20154,8 @@
     },
     "maths/volume/idea-1": {
       "hash": "6f7c32247de8a574",
-      "bytes": 42187,
-      "seconds": 9.2,
+      "bytes": 45370,
+      "seconds": 9.86,
       "audio": "/audio/maths/volume/idea-1.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20163,8 +20163,8 @@
     },
     "maths/volume/idea-3": {
       "hash": "e94d438e5f39e00f",
-      "bytes": 36072,
-      "seconds": 7.72,
+      "bytes": 36316,
+      "seconds": 8.3,
       "audio": "/audio/maths/volume/idea-3.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20172,8 +20172,8 @@
     },
     "maths/volume/idea-2": {
       "hash": "8b7b79426b65ee56",
-      "bytes": 36283,
-      "seconds": 7.87,
+      "bytes": 37673,
+      "seconds": 8.46,
       "audio": "/audio/maths/volume/idea-2.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20181,8 +20181,8 @@
     },
     "maths/volume/idea-4": {
       "hash": "fb5828b8a38db517",
-      "bytes": 32627,
-      "seconds": 7.5,
+      "bytes": 35904,
+      "seconds": 8.07,
       "audio": "/audio/maths/volume/idea-4.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20190,8 +20190,8 @@
     },
     "maths/volume/idea-5": {
       "hash": "951fb61c656b3437",
-      "bytes": 51577,
-      "seconds": 11.53,
+      "bytes": 54833,
+      "seconds": 12.42,
       "audio": "/audio/maths/volume/idea-5.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20199,8 +20199,8 @@
     },
     "maths/volume/idea-6": {
       "hash": "406ccf7e573e4c8b",
-      "bytes": 31949,
-      "seconds": 7.03,
+      "bytes": 34350,
+      "seconds": 7.58,
       "audio": "/audio/maths/volume/idea-6.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20208,8 +20208,8 @@
     },
     "maths/volume/see-1": {
       "hash": "0d9648a3552e8549",
-      "bytes": 113148,
-      "seconds": 26.7,
+      "bytes": 109574,
+      "seconds": 25.93,
       "audio": "/audio/maths/volume/see-1.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20217,8 +20217,8 @@
     },
     "maths/volume/see-2": {
       "hash": "f9827aba3e8b9dc5",
-      "bytes": 124352,
-      "seconds": 30.1,
+      "bytes": 139840,
+      "seconds": 32.24,
       "audio": "/audio/maths/volume/see-2.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20226,8 +20226,8 @@
     },
     "maths/volume/example-1-1": {
       "hash": "9238e8b208a422f8",
-      "bytes": 27556,
-      "seconds": 6.2,
+      "bytes": 29481,
+      "seconds": 6.64,
       "audio": "/audio/maths/volume/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20235,8 +20235,8 @@
     },
     "maths/volume/example-1-2": {
       "hash": "0a9a0acd87e3570c",
-      "bytes": 47256,
-      "seconds": 10.76,
+      "bytes": 53061,
+      "seconds": 11.62,
       "audio": "/audio/maths/volume/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20244,8 +20244,8 @@
     },
     "maths/volume/see-3": {
       "hash": "4f05b7780ff5de44",
-      "bytes": 120792,
-      "seconds": 28.5,
+      "bytes": 131499,
+      "seconds": 30.32,
       "audio": "/audio/maths/volume/see-3.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20253,8 +20253,8 @@
     },
     "maths/volume/example-1-3": {
       "hash": "bcd6983b4d1cfca5",
-      "bytes": 62892,
-      "seconds": 14.47,
+      "bytes": 66246,
+      "seconds": 15.64,
       "audio": "/audio/maths/volume/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20262,8 +20262,8 @@
     },
     "maths/volume/example-2-2": {
       "hash": "caa6b030164d24ee",
-      "bytes": 73484,
-      "seconds": 16.32,
+      "bytes": 78497,
+      "seconds": 17.67,
       "audio": "/audio/maths/volume/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20271,8 +20271,8 @@
     },
     "maths/volume/example-2-1": {
       "hash": "badd0aeee7ba8af1",
-      "bytes": 48082,
-      "seconds": 10.67,
+      "bytes": 50865,
+      "seconds": 11.53,
       "audio": "/audio/maths/volume/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20280,8 +20280,8 @@
     },
     "maths/volume/example-2-3": {
       "hash": "3f0fb6ed73085169",
-      "bytes": 57906,
-      "seconds": 13.56,
+      "bytes": 62898,
+      "seconds": 14.64,
       "audio": "/audio/maths/volume/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20289,8 +20289,8 @@
     },
     "maths/volume/trap-belief": {
       "hash": "75c0b912f344ee18",
-      "bytes": 29452,
-      "seconds": 6.72,
+      "bytes": 31421,
+      "seconds": 7.27,
       "audio": "/audio/maths/volume/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20298,8 +20298,8 @@
     },
     "maths/volume/trap-why": {
       "hash": "c4f71761fdfde64b",
-      "bytes": 31882,
-      "seconds": 7.11,
+      "bytes": 34149,
+      "seconds": 7.66,
       "audio": "/audio/maths/volume/trap-why.m4a",
       "subject": "maths",
       "conceptId": "volume",
@@ -20307,71 +20307,71 @@
     },
     "maths/volume/trap-fix": {
       "hash": "45fa28cf5c00168b",
-      "bytes": 39171,
-      "seconds": 9.03,
+      "bytes": 42001,
+      "seconds": 9.77,
       "audio": "/audio/maths/volume/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "volume",
       "words": 18
     },
     "maths/volume/recap-1": {
-      "hash": "fba4f2c8cf0f646b",
-      "bytes": 37160,
-      "seconds": 8.61,
+      "hash": "f50b403be28511ca",
+      "bytes": 18333,
+      "seconds": 3.99,
       "audio": "/audio/maths/volume/recap-1.m4a",
       "subject": "maths",
       "conceptId": "volume",
-      "words": 21
+      "words": 15
     },
     "maths/volume/recap-2": {
-      "hash": "20b9bc33700a7ea3",
-      "bytes": 42972,
-      "seconds": 9.85,
+      "hash": "ec19babc3f7f8452",
+      "bytes": 27471,
+      "seconds": 6.24,
       "audio": "/audio/maths/volume/recap-2.m4a",
       "subject": "maths",
       "conceptId": "volume",
       "words": 21
     },
     "maths/volume/recap-3": {
-      "hash": "241a7dcf162c4a63",
-      "bytes": 42883,
-      "seconds": 9.63,
+      "hash": "d012c2529289a925",
+      "bytes": 19737,
+      "seconds": 4.36,
       "audio": "/audio/maths/volume/recap-3.m4a",
       "subject": "maths",
       "conceptId": "volume",
-      "words": 26
+      "words": 13
     },
     "maths/volume/recap-4": {
-      "hash": "c53f27b9f72f6716",
-      "bytes": 45798,
-      "seconds": 10.62,
+      "hash": "0751c091aa12c4b3",
+      "bytes": 27419,
+      "seconds": 6.21,
       "audio": "/audio/maths/volume/recap-4.m4a",
       "subject": "maths",
       "conceptId": "volume",
-      "words": 26
+      "words": 16
     },
     "maths/transformations/start": {
       "hash": "b83f5b204fa30776",
-      "bytes": 53397,
-      "seconds": 12.16,
+      "bytes": 63066,
+      "seconds": 12.77,
       "audio": "/audio/maths/transformations/start.m4a",
       "subject": "maths",
       "conceptId": "transformations",
       "words": 26
     },
     "maths/transformations/why": {
-      "hash": "79a0422b1fbc12ca",
-      "bytes": 36439,
-      "seconds": 8.12,
+      "hash": "764b5a158db15920",
+      "bytes": 49583,
+      "seconds": 10.96,
       "audio": "/audio/maths/transformations/why.m4a",
       "subject": "maths",
       "conceptId": "transformations",
-      "words": 15
+      "words": 28
     },
     "maths/transformations/idea-3": {
       "hash": "2cc0b11d6ec614f4",
-      "bytes": 34076,
-      "seconds": 7.59,
+      "bytes": 35226,
+      "seconds": 7.92,
       "audio": "/audio/maths/transformations/idea-3.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20379,8 +20379,8 @@
     },
     "maths/transformations/idea-1": {
       "hash": "d2567dbf32617a5b",
-      "bytes": 35616,
-      "seconds": 7.98,
+      "bytes": 36674,
+      "seconds": 8.39,
       "audio": "/audio/maths/transformations/idea-1.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20388,8 +20388,8 @@
     },
     "maths/transformations/idea-2": {
       "hash": "6ae8f32231f84687",
-      "bytes": 23922,
-      "seconds": 5.05,
+      "bytes": 25802,
+      "seconds": 5.25,
       "audio": "/audio/maths/transformations/idea-2.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20397,8 +20397,8 @@
     },
     "maths/transformations/idea-4": {
       "hash": "936c8e2b372ac032",
-      "bytes": 41081,
-      "seconds": 9.34,
+      "bytes": 43244,
+      "seconds": 9.8,
       "audio": "/audio/maths/transformations/idea-4.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20406,8 +20406,8 @@
     },
     "maths/transformations/idea-6": {
       "hash": "0c2934563f492d18",
-      "bytes": 36030,
-      "seconds": 8.18,
+      "bytes": 38227,
+      "seconds": 8.53,
       "audio": "/audio/maths/transformations/idea-6.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20415,8 +20415,8 @@
     },
     "maths/transformations/idea-5": {
       "hash": "5d5fa9883c05156f",
-      "bytes": 37372,
-      "seconds": 8.16,
+      "bytes": 39694,
+      "seconds": 8.56,
       "audio": "/audio/maths/transformations/idea-5.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20424,8 +20424,8 @@
     },
     "maths/transformations/idea-7": {
       "hash": "0bc8430c78b44066",
-      "bytes": 53598,
-      "seconds": 12.22,
+      "bytes": 59605,
+      "seconds": 12.88,
       "audio": "/audio/maths/transformations/idea-7.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20433,8 +20433,8 @@
     },
     "maths/transformations/example-1-1": {
       "hash": "7c42965b01a9387d",
-      "bytes": 31355,
-      "seconds": 6.91,
+      "bytes": 33849,
+      "seconds": 7.23,
       "audio": "/audio/maths/transformations/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20442,8 +20442,8 @@
     },
     "maths/transformations/see-2": {
       "hash": "d859e65695324f48",
-      "bytes": 103586,
-      "seconds": 24.9,
+      "bytes": 113098,
+      "seconds": 25.81,
       "audio": "/audio/maths/transformations/see-2.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20451,8 +20451,8 @@
     },
     "maths/transformations/see-1": {
       "hash": "6ef3d08e4820db29",
-      "bytes": 106399,
-      "seconds": 25.4,
+      "bytes": 114191,
+      "seconds": 26.3,
       "audio": "/audio/maths/transformations/see-1.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20460,8 +20460,8 @@
     },
     "maths/transformations/see-3": {
       "hash": "d3a26d194dbb2867",
-      "bytes": 119708,
-      "seconds": 28.8,
+      "bytes": 127914,
+      "seconds": 30.11,
       "audio": "/audio/maths/transformations/see-3.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20469,8 +20469,8 @@
     },
     "maths/transformations/example-1-2": {
       "hash": "fdf2c88cb45de223",
-      "bytes": 46851,
-      "seconds": 10.3,
+      "bytes": 49987,
+      "seconds": 10.81,
       "audio": "/audio/maths/transformations/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20478,8 +20478,8 @@
     },
     "maths/transformations/example-1-3": {
       "hash": "6bfc22d4863dc178",
-      "bytes": 34153,
-      "seconds": 7.64,
+      "bytes": 35133,
+      "seconds": 8.05,
       "audio": "/audio/maths/transformations/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20487,8 +20487,8 @@
     },
     "maths/transformations/example-2-1": {
       "hash": "923fa69bb9f594b1",
-      "bytes": 63197,
-      "seconds": 14.06,
+      "bytes": 65288,
+      "seconds": 14.84,
       "audio": "/audio/maths/transformations/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20496,8 +20496,8 @@
     },
     "maths/transformations/example-2-2": {
       "hash": "977bc5c955eae544",
-      "bytes": 48457,
-      "seconds": 10.82,
+      "bytes": 49472,
+      "seconds": 11.35,
       "audio": "/audio/maths/transformations/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20505,8 +20505,8 @@
     },
     "maths/transformations/example-2-3": {
       "hash": "9d2c93a1d1f241cf",
-      "bytes": 23575,
-      "seconds": 5.1,
+      "bytes": 26097,
+      "seconds": 5.37,
       "audio": "/audio/maths/transformations/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20514,8 +20514,8 @@
     },
     "maths/transformations/trap-belief": {
       "hash": "34dc8614c8d3a1eb",
-      "bytes": 36175,
-      "seconds": 8.4,
+      "bytes": 38623,
+      "seconds": 8.85,
       "audio": "/audio/maths/transformations/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20523,8 +20523,8 @@
     },
     "maths/transformations/trap-fix": {
       "hash": "bac40e7a4f224e09",
-      "bytes": 25353,
-      "seconds": 5.69,
+      "bytes": 26310,
+      "seconds": 5.97,
       "audio": "/audio/maths/transformations/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "transformations",
@@ -20532,62 +20532,62 @@
     },
     "maths/transformations/trap-why": {
       "hash": "25ea74bd10bd7949",
-      "bytes": 58989,
-      "seconds": 13.31,
+      "bytes": 63080,
+      "seconds": 14.02,
       "audio": "/audio/maths/transformations/trap-why.m4a",
       "subject": "maths",
       "conceptId": "transformations",
       "words": 29
     },
     "maths/transformations/recap-1": {
-      "hash": "9eeabffb110759a9",
-      "bytes": 29436,
-      "seconds": 6.62,
+      "hash": "395324bd641038f2",
+      "bytes": 19106,
+      "seconds": 4.18,
       "audio": "/audio/maths/transformations/recap-1.m4a",
       "subject": "maths",
       "conceptId": "transformations",
-      "words": 18
+      "words": 13
     },
     "maths/transformations/recap-2": {
-      "hash": "e942ba712436e2f3",
-      "bytes": 36360,
-      "seconds": 7.98,
+      "hash": "c7e51b814eae313e",
+      "bytes": 21789,
+      "seconds": 4.85,
       "audio": "/audio/maths/transformations/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "transformations",
+      "words": 14
+    },
+    "maths/transformations/recap-3": {
+      "hash": "03c8465a16644d02",
+      "bytes": 23296,
+      "seconds": 5.23,
+      "audio": "/audio/maths/transformations/recap-3.m4a",
       "subject": "maths",
       "conceptId": "transformations",
       "words": 15
     },
-    "maths/transformations/recap-3": {
-      "hash": "97f1146ba65864ab",
-      "bytes": 40226,
-      "seconds": 9.26,
-      "audio": "/audio/maths/transformations/recap-3.m4a",
-      "subject": "maths",
-      "conceptId": "transformations",
-      "words": 22
-    },
     "maths/vectors/start": {
       "hash": "f877bbf424c71f88",
-      "bytes": 46196,
-      "seconds": 10.22,
+      "bytes": 50129,
+      "seconds": 11.24,
       "audio": "/audio/maths/vectors/start.m4a",
       "subject": "maths",
       "conceptId": "vectors",
       "words": 23
     },
     "maths/vectors/why": {
-      "hash": "917e67fada1d7bd8",
-      "bytes": 36982,
-      "seconds": 8.44,
+      "hash": "fae71c566f40fac2",
+      "bytes": 36124,
+      "seconds": 8.23,
       "audio": "/audio/maths/vectors/why.m4a",
       "subject": "maths",
       "conceptId": "vectors",
-      "words": 12
+      "words": 16
     },
     "maths/vectors/idea-1": {
       "hash": "48a6d2dc6038da89",
-      "bytes": 29295,
-      "seconds": 6.1,
+      "bytes": 31495,
+      "seconds": 6.66,
       "audio": "/audio/maths/vectors/idea-1.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20595,8 +20595,8 @@
     },
     "maths/vectors/idea-2": {
       "hash": "05b06aa67d83f641",
-      "bytes": 27953,
-      "seconds": 5.12,
+      "bytes": 27482,
+      "seconds": 5.58,
       "audio": "/audio/maths/vectors/idea-2.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20604,8 +20604,8 @@
     },
     "maths/vectors/idea-3": {
       "hash": "2d1b40dd94709407",
-      "bytes": 43089,
-      "seconds": 9.81,
+      "bytes": 51984,
+      "seconds": 10.72,
       "audio": "/audio/maths/vectors/idea-3.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20613,8 +20613,8 @@
     },
     "maths/vectors/idea-4": {
       "hash": "0771fc5696aa5c73",
-      "bytes": 42526,
-      "seconds": 9.35,
+      "bytes": 52117,
+      "seconds": 10.23,
       "audio": "/audio/maths/vectors/idea-4.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20622,8 +20622,8 @@
     },
     "maths/vectors/idea-5": {
       "hash": "10ac87eddb4c9dac",
-      "bytes": 22693,
-      "seconds": 4.9,
+      "bytes": 24739,
+      "seconds": 5.39,
       "audio": "/audio/maths/vectors/idea-5.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20631,8 +20631,8 @@
     },
     "maths/vectors/idea-6": {
       "hash": "0b12c5577148cabf",
-      "bytes": 39934,
-      "seconds": 8.74,
+      "bytes": 42485,
+      "seconds": 9.61,
       "audio": "/audio/maths/vectors/idea-6.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20640,8 +20640,8 @@
     },
     "maths/vectors/idea-7": {
       "hash": "a27e44c4b2a9d1d6",
-      "bytes": 33474,
-      "seconds": 7.5,
+      "bytes": 37683,
+      "seconds": 8.23,
       "audio": "/audio/maths/vectors/idea-7.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20649,8 +20649,8 @@
     },
     "maths/vectors/see-1": {
       "hash": "f17ba5a6f8175504",
-      "bytes": 84447,
-      "seconds": 19.5,
+      "bytes": 89572,
+      "seconds": 20.99,
       "audio": "/audio/maths/vectors/see-1.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20658,8 +20658,8 @@
     },
     "maths/vectors/see-2": {
       "hash": "d1f25b801578db45",
-      "bytes": 98062,
-      "seconds": 23.8,
+      "bytes": 109305,
+      "seconds": 25.9,
       "audio": "/audio/maths/vectors/see-2.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20667,8 +20667,8 @@
     },
     "maths/vectors/example-1-1": {
       "hash": "4d8050099eeb024c",
-      "bytes": 31814,
-      "seconds": 6.8,
+      "bytes": 34129,
+      "seconds": 7.46,
       "audio": "/audio/maths/vectors/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20676,8 +20676,8 @@
     },
     "maths/vectors/see-3": {
       "hash": "0ba6238980e0e65b",
-      "bytes": 99883,
-      "seconds": 23.9,
+      "bytes": 109474,
+      "seconds": 25.78,
       "audio": "/audio/maths/vectors/see-3.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20685,8 +20685,8 @@
     },
     "maths/vectors/example-1-3": {
       "hash": "657f238397697e76",
-      "bytes": 23641,
-      "seconds": 5.18,
+      "bytes": 25575,
+      "seconds": 5.69,
       "audio": "/audio/maths/vectors/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20694,8 +20694,8 @@
     },
     "maths/vectors/example-1-2": {
       "hash": "187a7fdb98599336",
-      "bytes": 29658,
-      "seconds": 6.68,
+      "bytes": 34610,
+      "seconds": 7.3,
       "audio": "/audio/maths/vectors/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20703,8 +20703,8 @@
     },
     "maths/vectors/example-2-1": {
       "hash": "8cdd535926eb8ff9",
-      "bytes": 42825,
-      "seconds": 9.29,
+      "bytes": 46969,
+      "seconds": 10.21,
       "audio": "/audio/maths/vectors/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20712,8 +20712,8 @@
     },
     "maths/vectors/example-2-2": {
       "hash": "3092adf0cccd3a6c",
-      "bytes": 50635,
-      "seconds": 11.86,
+      "bytes": 56293,
+      "seconds": 13.06,
       "audio": "/audio/maths/vectors/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20721,8 +20721,8 @@
     },
     "maths/vectors/trap-belief": {
       "hash": "9519b9324dd5e175",
-      "bytes": 25019,
-      "seconds": 5.47,
+      "bytes": 28138,
+      "seconds": 5.99,
       "audio": "/audio/maths/vectors/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20730,8 +20730,8 @@
     },
     "maths/vectors/example-2-3": {
       "hash": "fcc6f34a432de11f",
-      "bytes": 62240,
-      "seconds": 13.66,
+      "bytes": 63547,
+      "seconds": 15.06,
       "audio": "/audio/maths/vectors/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20739,8 +20739,8 @@
     },
     "maths/vectors/trap-why": {
       "hash": "571a62f75ed176ab",
-      "bytes": 28487,
-      "seconds": 6.43,
+      "bytes": 31935,
+      "seconds": 7.07,
       "audio": "/audio/maths/vectors/trap-why.m4a",
       "subject": "maths",
       "conceptId": "vectors",
@@ -20748,39 +20748,39 @@
     },
     "maths/vectors/trap-fix": {
       "hash": "5cc22b445456aa22",
-      "bytes": 44189,
-      "seconds": 10.31,
+      "bytes": 48448,
+      "seconds": 11.34,
       "audio": "/audio/maths/vectors/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "vectors",
       "words": 15
     },
     "maths/vectors/recap-1": {
-      "hash": "65cac6ccff186358",
-      "bytes": 36723,
-      "seconds": 8.44,
+      "hash": "befce49a1722cf3a",
+      "bytes": 28149,
+      "seconds": 6.45,
       "audio": "/audio/maths/vectors/recap-1.m4a",
       "subject": "maths",
       "conceptId": "vectors",
-      "words": 22
+      "words": 18
     },
     "maths/vectors/recap-2": {
-      "hash": "95ca8e190adf13c6",
-      "bytes": 34328,
-      "seconds": 7.86,
+      "hash": "d6fc6ae078c92783",
+      "bytes": 20125,
+      "seconds": 4.27,
       "audio": "/audio/maths/vectors/recap-2.m4a",
       "subject": "maths",
       "conceptId": "vectors",
-      "words": 20
+      "words": 14
     },
     "maths/vectors/recap-3": {
-      "hash": "a4c9d9dba3d5ee84",
-      "bytes": 35889,
-      "seconds": 8.23,
+      "hash": "fcc0f11f0b56c08b",
+      "bytes": 20467,
+      "seconds": 4.49,
       "audio": "/audio/maths/vectors/recap-3.m4a",
       "subject": "maths",
       "conceptId": "vectors",
-      "words": 23
+      "words": 15
     },
     "maths/probability-basics/start": {
       "hash": "7d79499d06aa7fb3",
@@ -20991,26 +20991,26 @@
     },
     "maths/tree-diagrams/start": {
       "hash": "764d44a0a4fba734",
-      "bytes": 33042,
-      "seconds": 7,
+      "bytes": 35317,
+      "seconds": 7.05,
       "audio": "/audio/maths/tree-diagrams/start.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
       "words": 16
     },
     "maths/tree-diagrams/why": {
-      "hash": "9528c5f6c5ed0c01",
-      "bytes": 41769,
-      "seconds": 9.12,
+      "hash": "e4090fb91fb82766",
+      "bytes": 25275,
+      "seconds": 5.25,
       "audio": "/audio/maths/tree-diagrams/why.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
-      "words": 25
+      "words": 18
     },
     "maths/tree-diagrams/idea-1": {
       "hash": "4bd28e2f6cd91fc9",
-      "bytes": 29767,
-      "seconds": 6.3,
+      "bytes": 28905,
+      "seconds": 6.33,
       "audio": "/audio/maths/tree-diagrams/idea-1.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21018,8 +21018,8 @@
     },
     "maths/tree-diagrams/idea-2": {
       "hash": "e42a84ef3f5a3463",
-      "bytes": 35897,
-      "seconds": 7.73,
+      "bytes": 34499,
+      "seconds": 7.79,
       "audio": "/audio/maths/tree-diagrams/idea-2.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21027,8 +21027,8 @@
     },
     "maths/tree-diagrams/idea-3": {
       "hash": "0c7f6edc6bdabc23",
-      "bytes": 34807,
-      "seconds": 7.11,
+      "bytes": 33477,
+      "seconds": 7.16,
       "audio": "/audio/maths/tree-diagrams/idea-3.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21036,8 +21036,8 @@
     },
     "maths/tree-diagrams/idea-4": {
       "hash": "a5e174639bb48ff5",
-      "bytes": 37807,
-      "seconds": 8.6,
+      "bytes": 37837,
+      "seconds": 8.66,
       "audio": "/audio/maths/tree-diagrams/idea-4.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21045,8 +21045,8 @@
     },
     "maths/tree-diagrams/idea-5": {
       "hash": "302a4f0243d774ab",
-      "bytes": 42353,
-      "seconds": 8.79,
+      "bytes": 40599,
+      "seconds": 8.9,
       "audio": "/audio/maths/tree-diagrams/idea-5.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21054,8 +21054,8 @@
     },
     "maths/tree-diagrams/idea-6": {
       "hash": "b6587ed80b2b8436",
-      "bytes": 43169,
-      "seconds": 9.45,
+      "bytes": 43518,
+      "seconds": 9.52,
       "audio": "/audio/maths/tree-diagrams/idea-6.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21063,8 +21063,8 @@
     },
     "maths/tree-diagrams/idea-7": {
       "hash": "aefbcbba0ae503aa",
-      "bytes": 25578,
-      "seconds": 5.49,
+      "bytes": 27456,
+      "seconds": 5.53,
       "audio": "/audio/maths/tree-diagrams/idea-7.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21072,8 +21072,8 @@
     },
     "maths/tree-diagrams/see-1": {
       "hash": "6202dc4a26702743",
-      "bytes": 104402,
-      "seconds": 24.8,
+      "bytes": 106174,
+      "seconds": 24.68,
       "audio": "/audio/maths/tree-diagrams/see-1.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21081,8 +21081,8 @@
     },
     "maths/tree-diagrams/example-1-1": {
       "hash": "bbcf37593c80b779",
-      "bytes": 27874,
-      "seconds": 6.26,
+      "bytes": 27753,
+      "seconds": 6.29,
       "audio": "/audio/maths/tree-diagrams/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21090,8 +21090,8 @@
     },
     "maths/tree-diagrams/see-2": {
       "hash": "aae2e717ee351b5b",
-      "bytes": 117895,
-      "seconds": 27.9,
+      "bytes": 116293,
+      "seconds": 27.21,
       "audio": "/audio/maths/tree-diagrams/see-2.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21099,8 +21099,8 @@
     },
     "maths/tree-diagrams/see-3": {
       "hash": "afc6a0e6e33138c8",
-      "bytes": 108311,
-      "seconds": 25.8,
+      "bytes": 109839,
+      "seconds": 25.61,
       "audio": "/audio/maths/tree-diagrams/see-3.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21108,8 +21108,8 @@
     },
     "maths/tree-diagrams/example-1-2": {
       "hash": "4f72b5d86d55f7a8",
-      "bytes": 55779,
-      "seconds": 11.93,
+      "bytes": 52634,
+      "seconds": 12.06,
       "audio": "/audio/maths/tree-diagrams/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21117,8 +21117,8 @@
     },
     "maths/tree-diagrams/example-2-1": {
       "hash": "fa8359915a93e71e",
-      "bytes": 26632,
-      "seconds": 5.89,
+      "bytes": 28518,
+      "seconds": 5.93,
       "audio": "/audio/maths/tree-diagrams/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21126,8 +21126,8 @@
     },
     "maths/tree-diagrams/example-2-2": {
       "hash": "f930bf205dfe77b8",
-      "bytes": 48321,
-      "seconds": 11.05,
+      "bytes": 49360,
+      "seconds": 11.14,
       "audio": "/audio/maths/tree-diagrams/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21135,8 +21135,8 @@
     },
     "maths/tree-diagrams/example-1-3": {
       "hash": "1187c26f16dd728a",
-      "bytes": 30690,
-      "seconds": 6.94,
+      "bytes": 30934,
+      "seconds": 6.98,
       "audio": "/audio/maths/tree-diagrams/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21144,8 +21144,8 @@
     },
     "maths/tree-diagrams/example-2-3": {
       "hash": "81acb0ee16096f31",
-      "bytes": 52059,
-      "seconds": 11.93,
+      "bytes": 52318,
+      "seconds": 12.01,
       "audio": "/audio/maths/tree-diagrams/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21153,8 +21153,8 @@
     },
     "maths/tree-diagrams/trap-belief": {
       "hash": "3f89a6cd8a345439",
-      "bytes": 25780,
-      "seconds": 5.69,
+      "bytes": 25290,
+      "seconds": 5.76,
       "audio": "/audio/maths/tree-diagrams/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21162,8 +21162,8 @@
     },
     "maths/tree-diagrams/trap-why": {
       "hash": "3b1970b5b8c9d895",
-      "bytes": 44347,
-      "seconds": 8.9,
+      "bytes": 40158,
+      "seconds": 8.98,
       "audio": "/audio/maths/tree-diagrams/trap-why.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
@@ -21171,39 +21171,39 @@
     },
     "maths/tree-diagrams/trap-fix": {
       "hash": "01fabe017e17837b",
-      "bytes": 40579,
-      "seconds": 9.2,
+      "bytes": 41795,
+      "seconds": 9.3,
       "audio": "/audio/maths/tree-diagrams/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
       "words": 11
     },
     "maths/tree-diagrams/recap-1": {
-      "hash": "7165761ca9cdfa1d",
-      "bytes": 20991,
-      "seconds": 4.56,
+      "hash": "a62ceb6a652a40d7",
+      "bytes": 15410,
+      "seconds": 3.24,
       "audio": "/audio/maths/tree-diagrams/recap-1.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
-      "words": 13
+      "words": 11
     },
     "maths/tree-diagrams/recap-2": {
-      "hash": "2aa6e5e4ef895803",
-      "bytes": 19910,
-      "seconds": 4.34,
+      "hash": "175d69e8e83a70b3",
+      "bytes": 18219,
+      "seconds": 3.9,
       "audio": "/audio/maths/tree-diagrams/recap-2.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
-      "words": 12
+      "words": 14
     },
     "maths/tree-diagrams/recap-3": {
-      "hash": "98caf101449b73c3",
-      "bytes": 27492,
-      "seconds": 5.48,
+      "hash": "63c82c6bfcb72f0b",
+      "bytes": 16510,
+      "seconds": 3.44,
       "audio": "/audio/maths/tree-diagrams/recap-3.m4a",
       "subject": "maths",
       "conceptId": "tree-diagrams",
-      "words": 16
+      "words": 12
     },
     "maths/averages/start": {
       "hash": "9fc0fefc2e46e347",
@@ -21603,8 +21603,8 @@
     },
     "maths/scatter-correlation/idea-1": {
       "hash": "42c775948278c4e0",
-      "bytes": 32162,
-      "seconds": 7.16,
+      "bytes": 33246,
+      "seconds": 7.35,
       "audio": "/audio/maths/scatter-correlation/idea-1.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21612,17 +21612,17 @@
     },
     "maths/scatter-correlation/why": {
       "hash": "581e54c9825410b2",
-      "bytes": 44945,
-      "seconds": 9.9,
+      "bytes": 46275,
+      "seconds": 10.16,
       "audio": "/audio/maths/scatter-correlation/why.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
       "words": 24
     },
     "maths/scatter-correlation/start": {
-      "hash": "38aed9c8a44b9334",
-      "bytes": 36542,
-      "seconds": 8.1,
+      "hash": "0a91ccf5261c0389",
+      "bytes": 41904,
+      "seconds": 9.34,
       "audio": "/audio/maths/scatter-correlation/start.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21630,8 +21630,8 @@
     },
     "maths/scatter-correlation/idea-2": {
       "hash": "8f991da771e811d4",
-      "bytes": 35129,
-      "seconds": 7.86,
+      "bytes": 37178,
+      "seconds": 8.01,
       "audio": "/audio/maths/scatter-correlation/idea-2.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21639,8 +21639,8 @@
     },
     "maths/scatter-correlation/idea-3": {
       "hash": "262337433ce29191",
-      "bytes": 36939,
-      "seconds": 7.93,
+      "bytes": 42042,
+      "seconds": 8.11,
       "audio": "/audio/maths/scatter-correlation/idea-3.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21648,8 +21648,8 @@
     },
     "maths/scatter-correlation/idea-5": {
       "hash": "e8054af9bcc80007",
-      "bytes": 42433,
-      "seconds": 9.34,
+      "bytes": 42185,
+      "seconds": 9.53,
       "audio": "/audio/maths/scatter-correlation/idea-5.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21657,8 +21657,8 @@
     },
     "maths/scatter-correlation/idea-4": {
       "hash": "0f2c23ff48215ba1",
-      "bytes": 58206,
-      "seconds": 13.18,
+      "bytes": 59152,
+      "seconds": 13.52,
       "audio": "/audio/maths/scatter-correlation/idea-4.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21666,8 +21666,8 @@
     },
     "maths/scatter-correlation/idea-6": {
       "hash": "be4828e27245b24c",
-      "bytes": 28301,
-      "seconds": 5.96,
+      "bytes": 27092,
+      "seconds": 6.05,
       "audio": "/audio/maths/scatter-correlation/idea-6.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21675,8 +21675,8 @@
     },
     "maths/scatter-correlation/idea-7": {
       "hash": "fcf62e60a3acfbd8",
-      "bytes": 35954,
-      "seconds": 7.88,
+      "bytes": 40032,
+      "seconds": 8.07,
       "audio": "/audio/maths/scatter-correlation/idea-7.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21684,8 +21684,8 @@
     },
     "maths/scatter-correlation/see-1": {
       "hash": "7e4ae56817b41648",
-      "bytes": 94640,
-      "seconds": 22.4,
+      "bytes": 94337,
+      "seconds": 22.27,
       "audio": "/audio/maths/scatter-correlation/see-1.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21693,8 +21693,8 @@
     },
     "maths/scatter-correlation/see-2": {
       "hash": "9a9d324c04122eee",
-      "bytes": 118637,
-      "seconds": 28.3,
+      "bytes": 123217,
+      "seconds": 28.67,
       "audio": "/audio/maths/scatter-correlation/see-2.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21702,8 +21702,8 @@
     },
     "maths/scatter-correlation/see-3": {
       "hash": "3e7388509f8c263b",
-      "bytes": 99213,
-      "seconds": 23.1,
+      "bytes": 99018,
+      "seconds": 22.68,
       "audio": "/audio/maths/scatter-correlation/see-3.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21711,8 +21711,8 @@
     },
     "maths/scatter-correlation/example-1-1": {
       "hash": "033f0b9aabc8c062",
-      "bytes": 40739,
-      "seconds": 9.11,
+      "bytes": 40405,
+      "seconds": 9.31,
       "audio": "/audio/maths/scatter-correlation/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21720,8 +21720,8 @@
     },
     "maths/scatter-correlation/example-1-2": {
       "hash": "341d84ab25624594",
-      "bytes": 25114,
-      "seconds": 5.49,
+      "bytes": 27179,
+      "seconds": 5.61,
       "audio": "/audio/maths/scatter-correlation/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21729,8 +21729,8 @@
     },
     "maths/scatter-correlation/example-1-3": {
       "hash": "846608b5ee7a2104",
-      "bytes": 23409,
-      "seconds": 4.86,
+      "bytes": 26471,
+      "seconds": 4.96,
       "audio": "/audio/maths/scatter-correlation/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21738,8 +21738,8 @@
     },
     "maths/scatter-correlation/example-2-1": {
       "hash": "c4ef6ef17a7e424a",
-      "bytes": 57044,
-      "seconds": 12.75,
+      "bytes": 56445,
+      "seconds": 13.08,
       "audio": "/audio/maths/scatter-correlation/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21747,8 +21747,8 @@
     },
     "maths/scatter-correlation/example-2-2": {
       "hash": "0933309d36040833",
-      "bytes": 42267,
-      "seconds": 9.82,
+      "bytes": 43349,
+      "seconds": 10.04,
       "audio": "/audio/maths/scatter-correlation/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21756,8 +21756,8 @@
     },
     "maths/scatter-correlation/trap-belief": {
       "hash": "4ae1ba9a80b7db9d",
-      "bytes": 25159,
-      "seconds": 5.24,
+      "bytes": 24956,
+      "seconds": 5.34,
       "audio": "/audio/maths/scatter-correlation/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21765,8 +21765,8 @@
     },
     "maths/scatter-correlation/example-2-3": {
       "hash": "dc843964fd7cd536",
-      "bytes": 57360,
-      "seconds": 13.08,
+      "bytes": 57426,
+      "seconds": 13.39,
       "audio": "/audio/maths/scatter-correlation/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21774,8 +21774,8 @@
     },
     "maths/scatter-correlation/trap-why": {
       "hash": "78ecec6f9b9c9ca6",
-      "bytes": 32494,
-      "seconds": 7.09,
+      "bytes": 36255,
+      "seconds": 7.21,
       "audio": "/audio/maths/scatter-correlation/trap-why.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
@@ -21783,39 +21783,39 @@
     },
     "maths/scatter-correlation/trap-fix": {
       "hash": "a4556d53e7ce3060",
-      "bytes": 37133,
-      "seconds": 7.91,
+      "bytes": 36767,
+      "seconds": 8.07,
       "audio": "/audio/maths/scatter-correlation/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
       "words": 18
     },
     "maths/scatter-correlation/recap-1": {
-      "hash": "327f3df0181dbcaf",
-      "bytes": 27041,
-      "seconds": 5.93,
+      "hash": "6a509422ad1004d7",
+      "bytes": 21523,
+      "seconds": 4.69,
       "audio": "/audio/maths/scatter-correlation/recap-1.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
-      "words": 15
+      "words": 13
     },
     "maths/scatter-correlation/recap-2": {
-      "hash": "3f4c7c484eec2028",
-      "bytes": 32615,
-      "seconds": 7.02,
+      "hash": "62918f2a29b53da1",
+      "bytes": 16652,
+      "seconds": 3.6,
       "audio": "/audio/maths/scatter-correlation/recap-2.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
-      "words": 17
+      "words": 10
     },
     "maths/scatter-correlation/recap-3": {
-      "hash": "744759cbbf3eb2d4",
-      "bytes": 25971,
-      "seconds": 5.38,
+      "hash": "a042500395c0923c",
+      "bytes": 18074,
+      "seconds": 3.93,
       "audio": "/audio/maths/scatter-correlation/recap-3.m4a",
       "subject": "maths",
       "conceptId": "scatter-correlation",
-      "words": 14
+      "words": 16
     },
     "maths/surds/start": {
       "hash": "239a91cf40a69087",
@@ -22215,8 +22215,8 @@
     },
     "maths/polynomials/start": {
       "hash": "5eb1a138a667cb3d",
-      "bytes": 39990,
-      "seconds": 8.91,
+      "bytes": 40467,
+      "seconds": 9.16,
       "audio": "/audio/maths/polynomials/start.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22224,8 +22224,8 @@
     },
     "maths/polynomials/why": {
       "hash": "b1def28346561767",
-      "bytes": 35180,
-      "seconds": 8.18,
+      "bytes": 36302,
+      "seconds": 8.4,
       "audio": "/audio/maths/polynomials/why.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22233,8 +22233,8 @@
     },
     "maths/polynomials/idea-2": {
       "hash": "b166d4ff68a3b6c6",
-      "bytes": 36553,
-      "seconds": 8.25,
+      "bytes": 37845,
+      "seconds": 8.47,
       "audio": "/audio/maths/polynomials/idea-2.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22242,8 +22242,8 @@
     },
     "maths/polynomials/idea-1": {
       "hash": "c3a9a10009cdd956",
-      "bytes": 38661,
-      "seconds": 8.61,
+      "bytes": 39230,
+      "seconds": 8.8,
       "audio": "/audio/maths/polynomials/idea-1.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22251,8 +22251,8 @@
     },
     "maths/polynomials/idea-3": {
       "hash": "9219980b4660d13d",
-      "bytes": 29541,
-      "seconds": 6.5,
+      "bytes": 29747,
+      "seconds": 6.64,
       "audio": "/audio/maths/polynomials/idea-3.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22260,8 +22260,8 @@
     },
     "maths/polynomials/see-1": {
       "hash": "c362e242e6eae905",
-      "bytes": 74820,
-      "seconds": 17.7,
+      "bytes": 77835,
+      "seconds": 17.78,
       "audio": "/audio/maths/polynomials/see-1.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22269,8 +22269,8 @@
     },
     "maths/polynomials/see-3": {
       "hash": "2d538bc4c334815f",
-      "bytes": 94292,
-      "seconds": 22.8,
+      "bytes": 97643,
+      "seconds": 21.9,
       "audio": "/audio/maths/polynomials/see-3.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22278,8 +22278,8 @@
     },
     "maths/polynomials/example-1-1": {
       "hash": "429b0eaa782b33f9",
-      "bytes": 62115,
-      "seconds": 14.55,
+      "bytes": 66441,
+      "seconds": 14.99,
       "audio": "/audio/maths/polynomials/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22287,8 +22287,8 @@
     },
     "maths/polynomials/see-2": {
       "hash": "a49507d028d85f1c",
-      "bytes": 146293,
-      "seconds": 34.7,
+      "bytes": 151687,
+      "seconds": 35.29,
       "audio": "/audio/maths/polynomials/see-2.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22296,8 +22296,8 @@
     },
     "maths/polynomials/example-1-2": {
       "hash": "b6841815f51f700c",
-      "bytes": 69684,
-      "seconds": 15.98,
+      "bytes": 70871,
+      "seconds": 16.54,
       "audio": "/audio/maths/polynomials/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22305,8 +22305,8 @@
     },
     "maths/polynomials/example-2-1": {
       "hash": "ce49e443b204ea56",
-      "bytes": 54008,
-      "seconds": 12.29,
+      "bytes": 54834,
+      "seconds": 12.65,
       "audio": "/audio/maths/polynomials/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22314,8 +22314,8 @@
     },
     "maths/polynomials/example-1-3": {
       "hash": "e352ddcba28284f1",
-      "bytes": 55814,
-      "seconds": 12.79,
+      "bytes": 56087,
+      "seconds": 13.17,
       "audio": "/audio/maths/polynomials/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22323,8 +22323,8 @@
     },
     "maths/polynomials/example-2-2": {
       "hash": "66660e84edd5cd65",
-      "bytes": 48842,
-      "seconds": 11.09,
+      "bytes": 51335,
+      "seconds": 11.41,
       "audio": "/audio/maths/polynomials/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22332,8 +22332,8 @@
     },
     "maths/polynomials/trap-belief": {
       "hash": "4c7e92935c652fc0",
-      "bytes": 22493,
-      "seconds": 4.89,
+      "bytes": 22418,
+      "seconds": 5.02,
       "audio": "/audio/maths/polynomials/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22341,8 +22341,8 @@
     },
     "maths/polynomials/example-2-3": {
       "hash": "0e4075f9c0384efe",
-      "bytes": 66450,
-      "seconds": 15.37,
+      "bytes": 68918,
+      "seconds": 15.84,
       "audio": "/audio/maths/polynomials/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22350,8 +22350,8 @@
     },
     "maths/polynomials/trap-why": {
       "hash": "572db1a1fee37947",
-      "bytes": 45224,
-      "seconds": 9.28,
+      "bytes": 45136,
+      "seconds": 9.58,
       "audio": "/audio/maths/polynomials/trap-why.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
@@ -22359,71 +22359,71 @@
     },
     "maths/polynomials/trap-fix": {
       "hash": "1fc1286ae0a380b3",
-      "bytes": 21262,
-      "seconds": 4.71,
+      "bytes": 21525,
+      "seconds": 4.84,
       "audio": "/audio/maths/polynomials/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
       "words": 10
     },
     "maths/polynomials/recap-1": {
-      "hash": "4b37a21cc35ea8c3",
-      "bytes": 32088,
-      "seconds": 7.26,
+      "hash": "4879e63f9bc02cd5",
+      "bytes": 26404,
+      "seconds": 5.98,
       "audio": "/audio/maths/polynomials/recap-1.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
-      "words": 19
+      "words": 20
     },
     "maths/polynomials/recap-3": {
-      "hash": "8ca555010a28a4ef",
-      "bytes": 29407,
-      "seconds": 6.34,
+      "hash": "6f2934a6b851fcc4",
+      "bytes": 16736,
+      "seconds": 3.58,
       "audio": "/audio/maths/polynomials/recap-3.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
-      "words": 17
+      "words": 13
     },
     "maths/polynomials/recap-4": {
-      "hash": "a31e715ce22a9eed",
-      "bytes": 23968,
-      "seconds": 5.36,
+      "hash": "be3129cc6b03dda3",
+      "bytes": 20041,
+      "seconds": 4.1,
       "audio": "/audio/maths/polynomials/recap-4.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
-      "words": 17
+      "words": 11
     },
     "maths/polynomials/recap-2": {
-      "hash": "a25164d94a2ae85d",
-      "bytes": 34384,
-      "seconds": 7.69,
+      "hash": "7f819d3cbe90fea4",
+      "bytes": 24310,
+      "seconds": 5.32,
       "audio": "/audio/maths/polynomials/recap-2.m4a",
       "subject": "maths",
       "conceptId": "polynomials",
-      "words": 21
+      "words": 17
     },
     "maths/binomial/start": {
-      "hash": "b872d93afc83a2a2",
-      "bytes": 48530,
-      "seconds": 11.15,
+      "hash": "ae226166495e6bf1",
+      "bytes": 26228,
+      "seconds": 5.81,
       "audio": "/audio/maths/binomial/start.m4a",
       "subject": "maths",
       "conceptId": "binomial",
-      "words": 25
+      "words": 14
     },
     "maths/binomial/why": {
-      "hash": "d274a75aa5ce6ae4",
-      "bytes": 28345,
-      "seconds": 6.37,
+      "hash": "d8a9f7355950c20a",
+      "bytes": 36591,
+      "seconds": 8.02,
       "audio": "/audio/maths/binomial/why.m4a",
       "subject": "maths",
       "conceptId": "binomial",
-      "words": 16
+      "words": 20
     },
     "maths/binomial/idea-2": {
       "hash": "1f259f534225e5e8",
-      "bytes": 34034,
-      "seconds": 7.78,
+      "bytes": 37776,
+      "seconds": 8.42,
       "audio": "/audio/maths/binomial/idea-2.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22431,8 +22431,8 @@
     },
     "maths/binomial/idea-1": {
       "hash": "812630c2e8561901",
-      "bytes": 46421,
-      "seconds": 10.09,
+      "bytes": 47193,
+      "seconds": 10.93,
       "audio": "/audio/maths/binomial/idea-1.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22440,8 +22440,8 @@
     },
     "maths/binomial/idea-3": {
       "hash": "9129dd5e1866c2b7",
-      "bytes": 37991,
-      "seconds": 7.84,
+      "bytes": 40011,
+      "seconds": 8.46,
       "audio": "/audio/maths/binomial/idea-3.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22449,8 +22449,8 @@
     },
     "maths/binomial/see-3": {
       "hash": "71eb20740ac09d30",
-      "bytes": 95318,
-      "seconds": 22.6,
+      "bytes": 96609,
+      "seconds": 22.3,
       "audio": "/audio/maths/binomial/see-3.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22458,8 +22458,8 @@
     },
     "maths/binomial/see-1": {
       "hash": "a70195b8de85790f",
-      "bytes": 98736,
-      "seconds": 23.4,
+      "bytes": 110235,
+      "seconds": 24.94,
       "audio": "/audio/maths/binomial/see-1.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22467,8 +22467,8 @@
     },
     "maths/binomial/see-2": {
       "hash": "d421d18618bc6e4f",
-      "bytes": 88750,
-      "seconds": 20.9,
+      "bytes": 94442,
+      "seconds": 22.19,
       "audio": "/audio/maths/binomial/see-2.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22476,8 +22476,8 @@
     },
     "maths/binomial/example-1-1": {
       "hash": "9f0c131d59df4295",
-      "bytes": 42197,
-      "seconds": 8.86,
+      "bytes": 44153,
+      "seconds": 9.62,
       "audio": "/audio/maths/binomial/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22485,8 +22485,8 @@
     },
     "maths/binomial/example-1-2": {
       "hash": "35e4f24d9a050ba7",
-      "bytes": 39183,
-      "seconds": 8.99,
+      "bytes": 41996,
+      "seconds": 9.79,
       "audio": "/audio/maths/binomial/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22494,8 +22494,8 @@
     },
     "maths/binomial/example-1-3": {
       "hash": "e96c6237293a6d52",
-      "bytes": 62426,
-      "seconds": 14.68,
+      "bytes": 69511,
+      "seconds": 16.01,
       "audio": "/audio/maths/binomial/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22503,26 +22503,26 @@
     },
     "maths/binomial/example-2-1": {
       "hash": "4e81649be9f581d2",
-      "bytes": 71659,
-      "seconds": 16.34,
+      "bytes": 75222,
+      "seconds": 17.77,
       "audio": "/audio/maths/binomial/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "binomial",
       "words": 33
     },
     "maths/binomial/example-2-2": {
-      "hash": "085547272ad46e82",
-      "bytes": 49540,
-      "seconds": 10.95,
+      "hash": "fa861734cec9e92f",
+      "bytes": 51883,
+      "seconds": 11.82,
       "audio": "/audio/maths/binomial/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "binomial",
-      "words": 20
+      "words": 24
     },
     "maths/binomial/example-2-3": {
       "hash": "a3d83c37dd1e1dd6",
-      "bytes": 45380,
-      "seconds": 10.39,
+      "bytes": 48872,
+      "seconds": 11.32,
       "audio": "/audio/maths/binomial/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22530,8 +22530,8 @@
     },
     "maths/binomial/trap-belief": {
       "hash": "10e14cdb28471623",
-      "bytes": 25603,
-      "seconds": 5.76,
+      "bytes": 30471,
+      "seconds": 6.27,
       "audio": "/audio/maths/binomial/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22539,8 +22539,8 @@
     },
     "maths/binomial/trap-fix": {
       "hash": "461139d8141c3661",
-      "bytes": 30904,
-      "seconds": 7.01,
+      "bytes": 33510,
+      "seconds": 7.61,
       "audio": "/audio/maths/binomial/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "binomial",
@@ -22548,53 +22548,53 @@
     },
     "maths/binomial/trap-why": {
       "hash": "8d8f4266cee41ca5",
-      "bytes": 33051,
-      "seconds": 6.63,
+      "bytes": 34597,
+      "seconds": 7.17,
       "audio": "/audio/maths/binomial/trap-why.m4a",
       "subject": "maths",
       "conceptId": "binomial",
       "words": 15
     },
     "maths/binomial/recap-1": {
-      "hash": "4de650cacd246da3",
-      "bytes": 27920,
-      "seconds": 6.17,
+      "hash": "e27a595778cd46e7",
+      "bytes": 20985,
+      "seconds": 4.63,
       "audio": "/audio/maths/binomial/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "binomial",
+      "words": 15
+    },
+    "maths/binomial/recap-2": {
+      "hash": "8800f8ff0cda4f4b",
+      "bytes": 23021,
+      "seconds": 4.96,
+      "audio": "/audio/maths/binomial/recap-2.m4a",
+      "subject": "maths",
+      "conceptId": "binomial",
+      "words": 14
+    },
+    "maths/binomial/recap-3": {
+      "hash": "92dddb7fa98d3d0d",
+      "bytes": 16561,
+      "seconds": 3.64,
+      "audio": "/audio/maths/binomial/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "binomial",
+      "words": 10
+    },
+    "maths/binomial/recap-4": {
+      "hash": "f89bee8348dcd632",
+      "bytes": 27253,
+      "seconds": 6.15,
+      "audio": "/audio/maths/binomial/recap-4.m4a",
       "subject": "maths",
       "conceptId": "binomial",
       "words": 17
     },
-    "maths/binomial/recap-2": {
-      "hash": "e070fd4f939736b2",
-      "bytes": 28377,
-      "seconds": 6.2,
-      "audio": "/audio/maths/binomial/recap-2.m4a",
-      "subject": "maths",
-      "conceptId": "binomial",
-      "words": 19
-    },
-    "maths/binomial/recap-3": {
-      "hash": "6bf4b9d49961abd5",
-      "bytes": 33695,
-      "seconds": 7.72,
-      "audio": "/audio/maths/binomial/recap-3.m4a",
-      "subject": "maths",
-      "conceptId": "binomial",
-      "words": 13
-    },
-    "maths/binomial/recap-4": {
-      "hash": "a8069ec799ef8c08",
-      "bytes": 33334,
-      "seconds": 7.68,
-      "audio": "/audio/maths/binomial/recap-4.m4a",
-      "subject": "maths",
-      "conceptId": "binomial",
-      "words": 16
-    },
     "maths/trig-rule/start": {
       "hash": "80ee81aa9d04051a",
-      "bytes": 41044,
-      "seconds": 9.3,
+      "bytes": 46026,
+      "seconds": 10.12,
       "audio": "/audio/maths/trig-rule/start.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22602,8 +22602,8 @@
     },
     "maths/trig-rule/why": {
       "hash": "e86ea0d340fa3481",
-      "bytes": 34639,
-      "seconds": 7.47,
+      "bytes": 37424,
+      "seconds": 8.16,
       "audio": "/audio/maths/trig-rule/why.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22611,8 +22611,8 @@
     },
     "maths/trig-rule/idea-1": {
       "hash": "276be2a52268dd18",
-      "bytes": 47148,
-      "seconds": 11.04,
+      "bytes": 55157,
+      "seconds": 12.03,
       "audio": "/audio/maths/trig-rule/idea-1.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22620,8 +22620,8 @@
     },
     "maths/trig-rule/idea-2": {
       "hash": "c084acc39634f0b6",
-      "bytes": 35534,
-      "seconds": 8.7,
+      "bytes": 43549,
+      "seconds": 9.35,
       "audio": "/audio/maths/trig-rule/idea-2.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22629,8 +22629,8 @@
     },
     "maths/trig-rule/idea-3": {
       "hash": "1baf5c76123289de",
-      "bytes": 42477,
-      "seconds": 9.67,
+      "bytes": 45474,
+      "seconds": 10.58,
       "audio": "/audio/maths/trig-rule/idea-3.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22638,8 +22638,8 @@
     },
     "maths/trig-rule/see-1": {
       "hash": "922de95858774f98",
-      "bytes": 90132,
-      "seconds": 21.9,
+      "bytes": 105108,
+      "seconds": 23.41,
       "audio": "/audio/maths/trig-rule/see-1.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22647,8 +22647,8 @@
     },
     "maths/trig-rule/see-3": {
       "hash": "bf562a2bd693cf9e",
-      "bytes": 70692,
-      "seconds": 16.6,
+      "bytes": 77553,
+      "seconds": 17.98,
       "audio": "/audio/maths/trig-rule/see-3.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22656,8 +22656,8 @@
     },
     "maths/trig-rule/see-2": {
       "hash": "bdb9dbea1fa42699",
-      "bytes": 93691,
-      "seconds": 22.5,
+      "bytes": 102767,
+      "seconds": 24.35,
       "audio": "/audio/maths/trig-rule/see-2.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22665,8 +22665,8 @@
     },
     "maths/trig-rule/example-1-1": {
       "hash": "7ebea4b7295867a2",
-      "bytes": 31628,
-      "seconds": 6.29,
+      "bytes": 30613,
+      "seconds": 6.83,
       "audio": "/audio/maths/trig-rule/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22674,8 +22674,8 @@
     },
     "maths/trig-rule/example-1-2": {
       "hash": "0211ca729dbdbc7c",
-      "bytes": 56726,
-      "seconds": 13.24,
+      "bytes": 61934,
+      "seconds": 14.47,
       "audio": "/audio/maths/trig-rule/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22683,8 +22683,8 @@
     },
     "maths/trig-rule/example-2-1": {
       "hash": "285ae160a025d8f8",
-      "bytes": 35404,
-      "seconds": 8.18,
+      "bytes": 38724,
+      "seconds": 8.99,
       "audio": "/audio/maths/trig-rule/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22692,8 +22692,8 @@
     },
     "maths/trig-rule/example-1-3": {
       "hash": "f01943ed35f10837",
-      "bytes": 42568,
-      "seconds": 9.94,
+      "bytes": 47441,
+      "seconds": 10.87,
       "audio": "/audio/maths/trig-rule/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22701,8 +22701,8 @@
     },
     "maths/trig-rule/example-2-3": {
       "hash": "d7244183798de36f",
-      "bytes": 45193,
-      "seconds": 10.3,
+      "bytes": 49555,
+      "seconds": 11.26,
       "audio": "/audio/maths/trig-rule/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22710,8 +22710,8 @@
     },
     "maths/trig-rule/example-2-2": {
       "hash": "7b36acd38d67b6b3",
-      "bytes": 79514,
-      "seconds": 18.78,
+      "bytes": 86690,
+      "seconds": 20.62,
       "audio": "/audio/maths/trig-rule/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22719,8 +22719,8 @@
     },
     "maths/trig-rule/trap-belief": {
       "hash": "c9415dba987c4a2e",
-      "bytes": 29424,
-      "seconds": 6.56,
+      "bytes": 31786,
+      "seconds": 7.22,
       "audio": "/audio/maths/trig-rule/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22728,8 +22728,8 @@
     },
     "maths/trig-rule/trap-why": {
       "hash": "5e1f758054bc6907",
-      "bytes": 36332,
-      "seconds": 8.3,
+      "bytes": 40417,
+      "seconds": 9.09,
       "audio": "/audio/maths/trig-rule/trap-why.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
@@ -22737,71 +22737,71 @@
     },
     "maths/trig-rule/trap-fix": {
       "hash": "4b5fd1aa86135e6d",
-      "bytes": 20224,
-      "seconds": 4.47,
+      "bytes": 21598,
+      "seconds": 4.88,
       "audio": "/audio/maths/trig-rule/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
       "words": 12
     },
     "maths/trig-rule/recap-1": {
-      "hash": "0076b1356b13e538",
-      "bytes": 29606,
-      "seconds": 6.5,
+      "hash": "30e24767fe941f46",
+      "bytes": 23501,
+      "seconds": 5.16,
       "audio": "/audio/maths/trig-rule/recap-1.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
-      "words": 15
+      "words": 16
     },
     "maths/trig-rule/recap-2": {
-      "hash": "9911925fcd12e851",
-      "bytes": 20995,
-      "seconds": 4.62,
+      "hash": "f9a6fd83d1835831",
+      "bytes": 21264,
+      "seconds": 4.71,
       "audio": "/audio/maths/trig-rule/recap-2.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
-      "words": 8
+      "words": 19
     },
     "maths/trig-rule/recap-3": {
-      "hash": "ca7107e7b01d0b9d",
-      "bytes": 28919,
-      "seconds": 6.06,
+      "hash": "288274344cc53d35",
+      "bytes": 23571,
+      "seconds": 5.27,
       "audio": "/audio/maths/trig-rule/recap-3.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
-      "words": 13
+      "words": 17
     },
     "maths/trig-rule/recap-4": {
-      "hash": "142cf8ac941fe5f2",
-      "bytes": 28210,
-      "seconds": 6.39,
+      "hash": "c0ba31614ac951ff",
+      "bytes": 32174,
+      "seconds": 7.37,
       "audio": "/audio/maths/trig-rule/recap-4.m4a",
       "subject": "maths",
       "conceptId": "trig-rule",
-      "words": 14
+      "words": 20
     },
     "maths/circle-area-arc/start": {
-      "hash": "6f128bd131d12b80",
-      "bytes": 25044,
-      "seconds": 5.33,
+      "hash": "c461e80fb69228a8",
+      "bytes": 45756,
+      "seconds": 9.77,
       "audio": "/audio/maths/circle-area-arc/start.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 16
+      "words": 30
     },
     "maths/circle-area-arc/why": {
-      "hash": "365a1bb33567a3ee",
-      "bytes": 31803,
-      "seconds": 5.88,
+      "hash": "108876c8cc0e3c24",
+      "bytes": 38637,
+      "seconds": 8.25,
       "audio": "/audio/maths/circle-area-arc/why.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 15
+      "words": 21
     },
     "maths/circle-area-arc/idea-1": {
       "hash": "2db758a0a8d955a1",
-      "bytes": 29136,
-      "seconds": 5.9,
+      "bytes": 33251,
+      "seconds": 6.54,
       "audio": "/audio/maths/circle-area-arc/idea-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22809,8 +22809,8 @@
     },
     "maths/circle-area-arc/idea-2": {
       "hash": "ffc1fad79f04139b",
-      "bytes": 20061,
-      "seconds": 3.67,
+      "bytes": 21439,
+      "seconds": 4.07,
       "audio": "/audio/maths/circle-area-arc/idea-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22818,8 +22818,8 @@
     },
     "maths/circle-area-arc/idea-3": {
       "hash": "3f6dcae9ab248f19",
-      "bytes": 27949,
-      "seconds": 6.22,
+      "bytes": 30721,
+      "seconds": 6.89,
       "audio": "/audio/maths/circle-area-arc/idea-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22827,8 +22827,8 @@
     },
     "maths/circle-area-arc/see-2": {
       "hash": "80c689f5eefad912",
-      "bytes": 92032,
-      "seconds": 22.1,
+      "bytes": 103652,
+      "seconds": 24.28,
       "audio": "/audio/maths/circle-area-arc/see-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22836,8 +22836,8 @@
     },
     "maths/circle-area-arc/see-1": {
       "hash": "5eed3097043ed661",
-      "bytes": 103524,
-      "seconds": 24.9,
+      "bytes": 117156,
+      "seconds": 27.25,
       "audio": "/audio/maths/circle-area-arc/see-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22845,8 +22845,8 @@
     },
     "maths/circle-area-arc/see-3": {
       "hash": "8fb1f2ad9626e720",
-      "bytes": 100653,
-      "seconds": 24,
+      "bytes": 110305,
+      "seconds": 25.51,
       "audio": "/audio/maths/circle-area-arc/see-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22854,8 +22854,8 @@
     },
     "maths/circle-area-arc/example-1-1": {
       "hash": "539e322e809ed19b",
-      "bytes": 37491,
-      "seconds": 8.21,
+      "bytes": 40176,
+      "seconds": 9.12,
       "audio": "/audio/maths/circle-area-arc/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22863,8 +22863,8 @@
     },
     "maths/circle-area-arc/example-1-2": {
       "hash": "f5e2f6e21a9a224b",
-      "bytes": 37109,
-      "seconds": 8.23,
+      "bytes": 40634,
+      "seconds": 9.14,
       "audio": "/audio/maths/circle-area-arc/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22872,8 +22872,8 @@
     },
     "maths/circle-area-arc/example-1-3": {
       "hash": "fc3d5eb025864949",
-      "bytes": 45665,
-      "seconds": 10.27,
+      "bytes": 49062,
+      "seconds": 11.42,
       "audio": "/audio/maths/circle-area-arc/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22881,8 +22881,8 @@
     },
     "maths/circle-area-arc/example-2-1": {
       "hash": "06bb80224d8e156e",
-      "bytes": 40244,
-      "seconds": 9.26,
+      "bytes": 45521,
+      "seconds": 10.34,
       "audio": "/audio/maths/circle-area-arc/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22890,8 +22890,8 @@
     },
     "maths/circle-area-arc/example-2-2": {
       "hash": "7c786646896c77d6",
-      "bytes": 31613,
-      "seconds": 6.36,
+      "bytes": 33686,
+      "seconds": 7.04,
       "audio": "/audio/maths/circle-area-arc/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22899,8 +22899,8 @@
     },
     "maths/circle-area-arc/trap-belief": {
       "hash": "aa2f6bd6a6942205",
-      "bytes": 26316,
-      "seconds": 5.78,
+      "bytes": 30237,
+      "seconds": 6.44,
       "audio": "/audio/maths/circle-area-arc/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22908,8 +22908,8 @@
     },
     "maths/circle-area-arc/example-2-3": {
       "hash": "718836f52a57a7eb",
-      "bytes": 25448,
-      "seconds": 5.36,
+      "bytes": 27420,
+      "seconds": 5.92,
       "audio": "/audio/maths/circle-area-arc/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22917,8 +22917,8 @@
     },
     "maths/circle-area-arc/trap-why": {
       "hash": "776d51256effaab3",
-      "bytes": 19454,
-      "seconds": 4.11,
+      "bytes": 22784,
+      "seconds": 4.59,
       "audio": "/audio/maths/circle-area-arc/trap-why.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
@@ -22926,62 +22926,62 @@
     },
     "maths/circle-area-arc/trap-fix": {
       "hash": "409a0eb9dd790087",
-      "bytes": 34496,
-      "seconds": 7.84,
+      "bytes": 40013,
+      "seconds": 8.71,
       "audio": "/audio/maths/circle-area-arc/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
       "words": 14
     },
     "maths/circle-area-arc/recap-1": {
-      "hash": "0edc297161276f86",
-      "bytes": 36575,
-      "seconds": 7.54,
+      "hash": "2a53dfba1a406d62",
+      "bytes": 25248,
+      "seconds": 5.68,
       "audio": "/audio/maths/circle-area-arc/recap-1.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 19
+      "words": 15
     },
     "maths/circle-area-arc/recap-2": {
-      "hash": "58c61ee3f085cac3",
-      "bytes": 42802,
-      "seconds": 9.39,
+      "hash": "1c5e09666b46ee9a",
+      "bytes": 43295,
+      "seconds": 9.87,
       "audio": "/audio/maths/circle-area-arc/recap-2.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 16
+      "words": 20
     },
     "maths/circle-area-arc/recap-3": {
-      "hash": "ff11ee2b1fe34d0b",
-      "bytes": 25795,
-      "seconds": 5.4,
+      "hash": "283241ebea8bcd97",
+      "bytes": 18544,
+      "seconds": 3.9,
       "audio": "/audio/maths/circle-area-arc/recap-3.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 18
+      "words": 14
     },
     "maths/circle-area-arc/recap-4": {
-      "hash": "0eaa3ee4acf7d8b4",
-      "bytes": 28911,
-      "seconds": 6.31,
+      "hash": "102262c365b274cd",
+      "bytes": 21724,
+      "seconds": 4.68,
       "audio": "/audio/maths/circle-area-arc/recap-4.m4a",
       "subject": "maths",
       "conceptId": "circle-area-arc",
-      "words": 19
+      "words": 15
     },
     "maths/mixture-problems/start": {
-      "hash": "e8b3f2847fc82e97",
-      "bytes": 28557,
-      "seconds": 5.83,
+      "hash": "a5c10a8e163bc9a3",
+      "bytes": 44845,
+      "seconds": 9.68,
       "audio": "/audio/maths/mixture-problems/start.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 14
+      "words": 28
     },
     "maths/mixture-problems/why": {
-      "hash": "47886c26da53600d",
-      "bytes": 27756,
-      "seconds": 5.97,
+      "hash": "404076d11ba1c5a5",
+      "bytes": 23766,
+      "seconds": 5.27,
       "audio": "/audio/maths/mixture-problems/why.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -22989,8 +22989,8 @@
     },
     "maths/mixture-problems/idea-1": {
       "hash": "cb931d17d47d41bb",
-      "bytes": 28429,
-      "seconds": 6.12,
+      "bytes": 29609,
+      "seconds": 6.82,
       "audio": "/audio/maths/mixture-problems/idea-1.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -22998,8 +22998,8 @@
     },
     "maths/mixture-problems/idea-2": {
       "hash": "aed59ea946dc56be",
-      "bytes": 38436,
-      "seconds": 8.24,
+      "bytes": 39454,
+      "seconds": 9.16,
       "audio": "/audio/maths/mixture-problems/idea-2.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23007,8 +23007,8 @@
     },
     "maths/mixture-problems/idea-3": {
       "hash": "9312b58262dc70b0",
-      "bytes": 40009,
-      "seconds": 8.74,
+      "bytes": 44346,
+      "seconds": 9.76,
       "audio": "/audio/maths/mixture-problems/idea-3.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23016,8 +23016,8 @@
     },
     "maths/mixture-problems/see-1": {
       "hash": "d3d9ea142560cc21",
-      "bytes": 72793,
-      "seconds": 17.1,
+      "bytes": 75667,
+      "seconds": 17.55,
       "audio": "/audio/maths/mixture-problems/see-1.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23025,8 +23025,8 @@
     },
     "maths/mixture-problems/see-2": {
       "hash": "8b27e7534807f20d",
-      "bytes": 71958,
-      "seconds": 15.9,
+      "bytes": 76488,
+      "seconds": 17.43,
       "audio": "/audio/maths/mixture-problems/see-2.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23034,8 +23034,8 @@
     },
     "maths/mixture-problems/see-3": {
       "hash": "c98cc24845a41308",
-      "bytes": 93867,
-      "seconds": 22.2,
+      "bytes": 101794,
+      "seconds": 24.12,
       "audio": "/audio/maths/mixture-problems/see-3.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23043,8 +23043,8 @@
     },
     "maths/mixture-problems/example-1-1": {
       "hash": "49bfeb1e43fb734c",
-      "bytes": 19979,
-      "seconds": 4.07,
+      "bytes": 21060,
+      "seconds": 4.5,
       "audio": "/audio/maths/mixture-problems/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23052,8 +23052,8 @@
     },
     "maths/mixture-problems/example-1-2": {
       "hash": "6fb838e91cd1faff",
-      "bytes": 32961,
-      "seconds": 7.17,
+      "bytes": 39704,
+      "seconds": 8,
       "audio": "/audio/maths/mixture-problems/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23061,8 +23061,8 @@
     },
     "maths/mixture-problems/example-1-3": {
       "hash": "992838ba4ab6fe82",
-      "bytes": 27771,
-      "seconds": 6.03,
+      "bytes": 34004,
+      "seconds": 6.75,
       "audio": "/audio/maths/mixture-problems/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23070,8 +23070,8 @@
     },
     "maths/mixture-problems/example-2-1": {
       "hash": "7648f05814fe0d77",
-      "bytes": 32436,
-      "seconds": 6.89,
+      "bytes": 37401,
+      "seconds": 7.66,
       "audio": "/audio/maths/mixture-problems/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23079,8 +23079,8 @@
     },
     "maths/mixture-problems/example-2-2": {
       "hash": "c381f91b4202b560",
-      "bytes": 50191,
-      "seconds": 10.52,
+      "bytes": 52256,
+      "seconds": 11.75,
       "audio": "/audio/maths/mixture-problems/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23088,8 +23088,8 @@
     },
     "maths/mixture-problems/trap-belief": {
       "hash": "4e417d12cfef4c52",
-      "bytes": 21253,
-      "seconds": 4.73,
+      "bytes": 24887,
+      "seconds": 5.29,
       "audio": "/audio/maths/mixture-problems/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23097,8 +23097,8 @@
     },
     "maths/mixture-problems/example-2-3": {
       "hash": "2464d04665c647e8",
-      "bytes": 60119,
-      "seconds": 14.03,
+      "bytes": 66713,
+      "seconds": 15.71,
       "audio": "/audio/maths/mixture-problems/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23106,8 +23106,8 @@
     },
     "maths/mixture-problems/trap-why": {
       "hash": "72bf0e667bda0a22",
-      "bytes": 41910,
-      "seconds": 8.92,
+      "bytes": 44619,
+      "seconds": 9.95,
       "audio": "/audio/maths/mixture-problems/trap-why.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
@@ -23115,62 +23115,62 @@
     },
     "maths/mixture-problems/trap-fix": {
       "hash": "91e4d2907b60cd1d",
-      "bytes": 19246,
-      "seconds": 4.05,
+      "bytes": 21698,
+      "seconds": 4.53,
       "audio": "/audio/maths/mixture-problems/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
       "words": 5
     },
     "maths/mixture-problems/recap-1": {
-      "hash": "b2e1effbbd6d14c8",
-      "bytes": 33693,
-      "seconds": 7.52,
+      "hash": "58f878524c369788",
+      "bytes": 24089,
+      "seconds": 5.16,
       "audio": "/audio/maths/mixture-problems/recap-1.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
-      "words": 18
+      "words": 15
     },
     "maths/mixture-problems/recap-2": {
-      "hash": "c4bf06becc6377c7",
-      "bytes": 31389,
-      "seconds": 6.88,
+      "hash": "8a936b1895de420f",
+      "bytes": 22065,
+      "seconds": 4.95,
       "audio": "/audio/maths/mixture-problems/recap-2.m4a",
-      "subject": "maths",
-      "conceptId": "mixture-problems",
-      "words": 16
-    },
-    "maths/mixture-problems/recap-3": {
-      "hash": "61d38d802e68f9d9",
-      "bytes": 30165,
-      "seconds": 6.06,
-      "audio": "/audio/maths/mixture-problems/recap-3.m4a",
-      "subject": "maths",
-      "conceptId": "mixture-problems",
-      "words": 17
-    },
-    "maths/mixture-problems/recap-4": {
-      "hash": "64f62d46e7fe9481",
-      "bytes": 27727,
-      "seconds": 6.25,
-      "audio": "/audio/maths/mixture-problems/recap-4.m4a",
       "subject": "maths",
       "conceptId": "mixture-problems",
       "words": 14
     },
+    "maths/mixture-problems/recap-3": {
+      "hash": "ed3100dfb5002f36",
+      "bytes": 22097,
+      "seconds": 4.86,
+      "audio": "/audio/maths/mixture-problems/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "mixture-problems",
+      "words": 13
+    },
+    "maths/mixture-problems/recap-4": {
+      "hash": "6e845b817c979df5",
+      "bytes": 24152,
+      "seconds": 5.29,
+      "audio": "/audio/maths/mixture-problems/recap-4.m4a",
+      "subject": "maths",
+      "conceptId": "mixture-problems",
+      "words": 17
+    },
     "maths/growth-decay/why": {
-      "hash": "30c7c304447d031c",
-      "bytes": 28220,
-      "seconds": 5.68,
+      "hash": "2addf6192a9c5e38",
+      "bytes": 40420,
+      "seconds": 8.83,
       "audio": "/audio/maths/growth-decay/why.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
-      "words": 15
+      "words": 23
     },
     "maths/growth-decay/start": {
       "hash": "8902fc1ab240d0c2",
-      "bytes": 34176,
-      "seconds": 7.47,
+      "bytes": 34897,
+      "seconds": 7.83,
       "audio": "/audio/maths/growth-decay/start.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23178,8 +23178,8 @@
     },
     "maths/growth-decay/idea-1": {
       "hash": "5d73b8fa783f525e",
-      "bytes": 53638,
-      "seconds": 11.98,
+      "bytes": 56725,
+      "seconds": 12.53,
       "audio": "/audio/maths/growth-decay/idea-1.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23187,8 +23187,8 @@
     },
     "maths/growth-decay/idea-2": {
       "hash": "c7afd0535a3a180f",
-      "bytes": 29055,
-      "seconds": 6.27,
+      "bytes": 29950,
+      "seconds": 6.57,
       "audio": "/audio/maths/growth-decay/idea-2.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23196,8 +23196,8 @@
     },
     "maths/growth-decay/idea-3": {
       "hash": "f6d1d23a45952b8d",
-      "bytes": 36743,
-      "seconds": 7.62,
+      "bytes": 42389,
+      "seconds": 7.97,
       "audio": "/audio/maths/growth-decay/idea-3.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23205,8 +23205,8 @@
     },
     "maths/growth-decay/see-1": {
       "hash": "eac18fd858e6c3ab",
-      "bytes": 89933,
-      "seconds": 21.5,
+      "bytes": 94832,
+      "seconds": 22.04,
       "audio": "/audio/maths/growth-decay/see-1.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23214,8 +23214,8 @@
     },
     "maths/growth-decay/see-2": {
       "hash": "48606550d1b73af9",
-      "bytes": 82055,
-      "seconds": 19.2,
+      "bytes": 86353,
+      "seconds": 19.64,
       "audio": "/audio/maths/growth-decay/see-2.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23223,8 +23223,8 @@
     },
     "maths/growth-decay/see-3": {
       "hash": "2b72ffd9041a9e6f",
-      "bytes": 115905,
-      "seconds": 28,
+      "bytes": 122485,
+      "seconds": 28.58,
       "audio": "/audio/maths/growth-decay/see-3.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23232,8 +23232,8 @@
     },
     "maths/growth-decay/example-1-1": {
       "hash": "462054a02d5b2544",
-      "bytes": 32598,
-      "seconds": 7.35,
+      "bytes": 34294,
+      "seconds": 7.68,
       "audio": "/audio/maths/growth-decay/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23241,8 +23241,8 @@
     },
     "maths/growth-decay/example-1-2": {
       "hash": "8230e2913e06e773",
-      "bytes": 33117,
-      "seconds": 7.31,
+      "bytes": 34623,
+      "seconds": 7.63,
       "audio": "/audio/maths/growth-decay/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23250,8 +23250,8 @@
     },
     "maths/growth-decay/example-2-2": {
       "hash": "78bb9ec224ad26e3",
-      "bytes": 32594,
-      "seconds": 7.31,
+      "bytes": 34131,
+      "seconds": 7.65,
       "audio": "/audio/maths/growth-decay/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23259,8 +23259,8 @@
     },
     "maths/growth-decay/example-2-1": {
       "hash": "1a3145dc9ca58362",
-      "bytes": 37018,
-      "seconds": 8.16,
+      "bytes": 42369,
+      "seconds": 8.55,
       "audio": "/audio/maths/growth-decay/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23268,8 +23268,8 @@
     },
     "maths/growth-decay/example-1-3": {
       "hash": "f0c0f1a715576876",
-      "bytes": 78083,
-      "seconds": 18.17,
+      "bytes": 81175,
+      "seconds": 19.02,
       "audio": "/audio/maths/growth-decay/example-1-3.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23277,8 +23277,8 @@
     },
     "maths/growth-decay/example-2-3": {
       "hash": "7eb1810ed52f3d60",
-      "bytes": 43861,
-      "seconds": 10.04,
+      "bytes": 44888,
+      "seconds": 10.48,
       "audio": "/audio/maths/growth-decay/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23286,8 +23286,8 @@
     },
     "maths/growth-decay/trap-belief": {
       "hash": "37293bd6fc3b6ba1",
-      "bytes": 23460,
-      "seconds": 4.69,
+      "bytes": 22573,
+      "seconds": 4.9,
       "audio": "/audio/maths/growth-decay/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23295,8 +23295,8 @@
     },
     "maths/growth-decay/trap-fix": {
       "hash": "49c83a456113cc79",
-      "bytes": 24722,
-      "seconds": 5.41,
+      "bytes": 25388,
+      "seconds": 5.65,
       "audio": "/audio/maths/growth-decay/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23304,44 +23304,44 @@
     },
     "maths/growth-decay/trap-why": {
       "hash": "ac2cedd5e77f2854",
-      "bytes": 58158,
-      "seconds": 12.97,
+      "bytes": 58384,
+      "seconds": 13.6,
       "audio": "/audio/maths/growth-decay/trap-why.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
       "words": 30
     },
     "maths/growth-decay/recap-1": {
-      "hash": "8aa5fb23fdbe1d39",
-      "bytes": 29479,
-      "seconds": 6.34,
+      "hash": "eabfb71ca8e851e1",
+      "bytes": 20573,
+      "seconds": 4.52,
       "audio": "/audio/maths/growth-decay/recap-1.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
-      "words": 17
+      "words": 16
     },
     "maths/growth-decay/recap-2": {
-      "hash": "a4cbda77cccfbd29",
-      "bytes": 34025,
-      "seconds": 7.65,
+      "hash": "61412164f6752935",
+      "bytes": 27183,
+      "seconds": 6.08,
       "audio": "/audio/maths/growth-decay/recap-2.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
       "words": 19
     },
     "maths/growth-decay/recap-3": {
-      "hash": "336007eea77cbeab",
-      "bytes": 26791,
-      "seconds": 5.87,
+      "hash": "c0cdb668daa19f0a",
+      "bytes": 24817,
+      "seconds": 5.52,
       "audio": "/audio/maths/growth-decay/recap-3.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
       "words": 15
     },
     "maths/growth-decay/recap-4": {
-      "hash": "169a20a9c60e601b",
-      "bytes": 29848,
-      "seconds": 6.68,
+      "hash": "d4c57565aa53bfca",
+      "bytes": 25815,
+      "seconds": 5.84,
       "audio": "/audio/maths/growth-decay/recap-4.m4a",
       "subject": "maths",
       "conceptId": "growth-decay",
@@ -23349,8 +23349,8 @@
     },
     "maths/logs/start": {
       "hash": "77333e54b9d61035",
-      "bytes": 29125,
-      "seconds": 6.34,
+      "bytes": 30959,
+      "seconds": 6.95,
       "audio": "/audio/maths/logs/start.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23358,8 +23358,8 @@
     },
     "maths/logs/why": {
       "hash": "8ac6f8edccba4ea9",
-      "bytes": 26696,
-      "seconds": 5.65,
+      "bytes": 28625,
+      "seconds": 6.13,
       "audio": "/audio/maths/logs/why.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23367,8 +23367,8 @@
     },
     "maths/logs/idea-1": {
       "hash": "1b8c2525bfb87af6",
-      "bytes": 36179,
-      "seconds": 7.72,
+      "bytes": 38302,
+      "seconds": 8.47,
       "audio": "/audio/maths/logs/idea-1.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23376,8 +23376,8 @@
     },
     "maths/logs/idea-2": {
       "hash": "41a261fe853cfbf1",
-      "bytes": 36526,
-      "seconds": 7.83,
+      "bytes": 37448,
+      "seconds": 8.57,
       "audio": "/audio/maths/logs/idea-2.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23385,8 +23385,8 @@
     },
     "maths/logs/idea-3": {
       "hash": "939a4ff8a9feea4c",
-      "bytes": 37480,
-      "seconds": 7.74,
+      "bytes": 36979,
+      "seconds": 8.46,
       "audio": "/audio/maths/logs/idea-3.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23394,8 +23394,8 @@
     },
     "maths/logs/see-1": {
       "hash": "2d8df051fa1d1b8b",
-      "bytes": 90116,
-      "seconds": 21.6,
+      "bytes": 98337,
+      "seconds": 23.12,
       "audio": "/audio/maths/logs/see-1.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23403,8 +23403,8 @@
     },
     "maths/logs/see-2": {
       "hash": "4aac205e38c95f7c",
-      "bytes": 74810,
-      "seconds": 17.8,
+      "bytes": 83741,
+      "seconds": 19.11,
       "audio": "/audio/maths/logs/see-2.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23412,8 +23412,8 @@
     },
     "maths/logs/see-3": {
       "hash": "779bff0005e7d823",
-      "bytes": 87854,
-      "seconds": 20.7,
+      "bytes": 95579,
+      "seconds": 22.05,
       "audio": "/audio/maths/logs/see-3.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23421,8 +23421,8 @@
     },
     "maths/logs/example-1-1": {
       "hash": "15e74da5f20cfcd0",
-      "bytes": 58272,
-      "seconds": 12.93,
+      "bytes": 61284,
+      "seconds": 14.17,
       "audio": "/audio/maths/logs/example-1-1.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23430,8 +23430,8 @@
     },
     "maths/logs/example-1-2": {
       "hash": "aaf467085303b0ac",
-      "bytes": 50983,
-      "seconds": 11.82,
+      "bytes": 56090,
+      "seconds": 12.97,
       "audio": "/audio/maths/logs/example-1-2.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23439,8 +23439,8 @@
     },
     "maths/logs/example-2-1": {
       "hash": "7c776b216cf9ccd3",
-      "bytes": 44788,
-      "seconds": 9.65,
+      "bytes": 48050,
+      "seconds": 10.6,
       "audio": "/audio/maths/logs/example-2-1.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23448,8 +23448,8 @@
     },
     "maths/logs/example-2-2": {
       "hash": "85680ec07fa083bc",
-      "bytes": 30439,
-      "seconds": 6.73,
+      "bytes": 34107,
+      "seconds": 7.39,
       "audio": "/audio/maths/logs/example-2-2.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23457,8 +23457,8 @@
     },
     "maths/logs/example-2-3": {
       "hash": "100d59369ee37263",
-      "bytes": 59065,
-      "seconds": 12.92,
+      "bytes": 61898,
+      "seconds": 14.15,
       "audio": "/audio/maths/logs/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23466,8 +23466,8 @@
     },
     "maths/logs/trap-belief": {
       "hash": "95ad3b815616c38f",
-      "bytes": 19437,
-      "seconds": 4.25,
+      "bytes": 20821,
+      "seconds": 4.64,
       "audio": "/audio/maths/logs/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23475,8 +23475,8 @@
     },
     "maths/logs/trap-fix": {
       "hash": "6dff1e367502efc6",
-      "bytes": 20515,
-      "seconds": 4.47,
+      "bytes": 21852,
+      "seconds": 4.87,
       "audio": "/audio/maths/logs/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "logs",
@@ -23484,48 +23484,48 @@
     },
     "maths/logs/trap-why": {
       "hash": "4d96d98ba064b8da",
-      "bytes": 35189,
-      "seconds": 7.8,
+      "bytes": 40110,
+      "seconds": 8.51,
       "audio": "/audio/maths/logs/trap-why.m4a",
       "subject": "maths",
       "conceptId": "logs",
       "words": 18
     },
     "maths/logs/recap-2": {
-      "hash": "c2355a403b62b918",
-      "bytes": 23522,
-      "seconds": 5.15,
+      "hash": "42da8a9cd6d7752f",
+      "bytes": 31433,
+      "seconds": 7,
       "audio": "/audio/maths/logs/recap-2.m4a",
-      "subject": "maths",
-      "conceptId": "logs",
-      "words": 13
-    },
-    "maths/logs/recap-1": {
-      "hash": "5b59102b8975ecf1",
-      "bytes": 24688,
-      "seconds": 5.3,
-      "audio": "/audio/maths/logs/recap-1.m4a",
-      "subject": "maths",
-      "conceptId": "logs",
-      "words": 14
-    },
-    "maths/logs/recap-3": {
-      "hash": "ed1eeffc3b2dd0b3",
-      "bytes": 29009,
-      "seconds": 6.16,
-      "audio": "/audio/maths/logs/recap-3.m4a",
       "subject": "maths",
       "conceptId": "logs",
       "words": 15
     },
+    "maths/logs/recap-1": {
+      "hash": "f7f3dbbbae09b9ad",
+      "bytes": 39186,
+      "seconds": 8.95,
+      "audio": "/audio/maths/logs/recap-1.m4a",
+      "subject": "maths",
+      "conceptId": "logs",
+      "words": 19
+    },
+    "maths/logs/recap-3": {
+      "hash": "6c1e3c1c72ac2fac",
+      "bytes": 23004,
+      "seconds": 5.09,
+      "audio": "/audio/maths/logs/recap-3.m4a",
+      "subject": "maths",
+      "conceptId": "logs",
+      "words": 14
+    },
     "maths/logs/recap-4": {
-      "hash": "fc979f57844e417b",
-      "bytes": 30430,
-      "seconds": 6.6,
+      "hash": "40a74dbce88f494c",
+      "bytes": 23165,
+      "seconds": 5.12,
       "audio": "/audio/maths/logs/recap-4.m4a",
       "subject": "maths",
       "conceptId": "logs",
-      "words": 16
+      "words": 14
     },
     "maths/calculus-diff/why": {
       "hash": "557c06cba49e80be",
@@ -26816,6 +26816,125 @@
     "lessonTempoTargetWpm": 134
   },
   "lessons": {
+    "maths/logs": {
+      "subject": "maths",
+      "conceptId": "logs",
+      "frames": 20,
+      "bytes": 910970,
+      "seconds": 206.31999999999996
+    },
+    "maths/growth-decay": {
+      "subject": "maths",
+      "conceptId": "growth-decay",
+      "frames": 21,
+      "bytes": 984264,
+      "seconds": 221.11000000000004
+    },
+    "maths/mixture-problems": {
+      "subject": "maths",
+      "conceptId": "mixture-problems",
+      "frames": 21,
+      "bytes": 870714,
+      "seconds": 194.18999999999997
+    },
+    "maths/circle-area-arc": {
+      "subject": "maths",
+      "conceptId": "circle-area-arc",
+      "frames": 21,
+      "bytes": 939261,
+      "seconds": 209.41
+    },
+    "maths/trig-rule": {
+      "subject": "maths",
+      "conceptId": "trig-rule",
+      "frames": 21,
+      "bytes": 1022326,
+      "seconds": 232.72000000000003
+    },
+    "maths/binomial": {
+      "subject": "maths",
+      "conceptId": "binomial",
+      "frames": 21,
+      "bytes": 1007120,
+      "seconds": 227.82999999999998
+    },
+    "maths/polynomials": {
+      "subject": "maths",
+      "conceptId": "polynomials",
+      "frames": 21,
+      "bytes": 1055812,
+      "seconds": 239.46
+    },
+    "maths/scatter-correlation": {
+      "subject": "maths",
+      "conceptId": "scatter-correlation",
+      "frames": 24,
+      "bytes": 1091180,
+      "seconds": 242.99000000000004
+    },
+    "maths/tree-diagrams": {
+      "subject": "maths",
+      "conceptId": "tree-diagrams",
+      "frames": 24,
+      "bytes": 1038088,
+      "seconds": 232.71999999999997
+    },
+    "maths/vectors": {
+      "subject": "maths",
+      "conceptId": "vectors",
+      "frames": 24,
+      "bytes": 1100974,
+      "seconds": 246.95000000000005
+    },
+    "maths/transformations": {
+      "subject": "maths",
+      "conceptId": "transformations",
+      "frames": 24,
+      "bytes": 1198354,
+      "seconds": 268.03000000000003
+    },
+    "maths/volume": {
+      "subject": "maths",
+      "conceptId": "volume",
+      "frames": 24,
+      "bytes": 1245748,
+      "seconds": 284.15
+    },
+    "maths/pythagoras": {
+      "subject": "maths",
+      "conceptId": "pythagoras",
+      "frames": 24,
+      "bytes": 1149807,
+      "seconds": 261.72
+    },
+    "maths/circle-theorems": {
+      "subject": "maths",
+      "conceptId": "circle-theorems",
+      "frames": 24,
+      "bytes": 1100428,
+      "seconds": 247.86999999999998
+    },
+    "maths/trig-identity": {
+      "subject": "maths",
+      "conceptId": "trig-identity",
+      "frames": 24,
+      "bytes": 1290726,
+      "seconds": 291.79
+    },
+    "maths/trig-ratios": {
+      "subject": "maths",
+      "conceptId": "trig-ratios",
+      "frames": 24,
+      "bytes": 1177705,
+      "seconds": 265.86000000000007
+    },
+    "maths/functions": {
+      "subject": "maths",
+      "conceptId": "functions",
+      "frames": 23,
+      "bytes": 1127394,
+      "seconds": 253.24
+    },
     "maths/sim-equations-quad": {
       "subject": "maths",
       "conceptId": "sim-equations-quad",
@@ -27530,125 +27649,6 @@
       "bytes": 941630,
       "seconds": 215.77000000000007
     },
-    "maths/functions": {
-      "subject": "maths",
-      "conceptId": "functions",
-      "frames": 23,
-      "bytes": 1074714,
-      "seconds": 243.19000000000005
-    },
-    "maths/trig-ratios": {
-      "subject": "maths",
-      "conceptId": "trig-ratios",
-      "frames": 24,
-      "bytes": 1234074,
-      "seconds": 279.09000000000003
-    },
-    "maths/trig-identity": {
-      "subject": "maths",
-      "conceptId": "trig-identity",
-      "frames": 24,
-      "bytes": 1273757,
-      "seconds": 288.41999999999996
-    },
-    "maths/circle-theorems": {
-      "subject": "maths",
-      "conceptId": "circle-theorems",
-      "frames": 24,
-      "bytes": 1067505,
-      "seconds": 241.09000000000003
-    },
-    "maths/pythagoras": {
-      "subject": "maths",
-      "conceptId": "pythagoras",
-      "frames": 24,
-      "bytes": 1127474,
-      "seconds": 255.32000000000005
-    },
-    "maths/volume": {
-      "subject": "maths",
-      "conceptId": "volume",
-      "frames": 24,
-      "bytes": 1258885,
-      "seconds": 287.9
-    },
-    "maths/transformations": {
-      "subject": "maths",
-      "conceptId": "transformations",
-      "frames": 24,
-      "bytes": 1155351,
-      "seconds": 263.99
-    },
-    "maths/vectors": {
-      "subject": "maths",
-      "conceptId": "vectors",
-      "frames": 24,
-      "bytes": 1049982,
-      "seconds": 237.59
-    },
-    "maths/tree-diagrams": {
-      "subject": "maths",
-      "conceptId": "tree-diagrams",
-      "frames": 24,
-      "bytes": 1075251,
-      "seconds": 240.26
-    },
-    "maths/scatter-correlation": {
-      "subject": "maths",
-      "conceptId": "scatter-correlation",
-      "frames": 24,
-      "bytes": 1089447,
-      "seconds": 244.79000000000002
-    },
-    "maths/polynomials": {
-      "subject": "maths",
-      "conceptId": "polynomials",
-      "frames": 21,
-      "bytes": 1061069,
-      "seconds": 243.25
-    },
-    "maths/binomial": {
-      "subject": "maths",
-      "conceptId": "binomial",
-      "frames": 21,
-      "bytes": 1001394,
-      "seconds": 227.50999999999993
-    },
-    "maths/trig-rule": {
-      "subject": "maths",
-      "conceptId": "trig-rule",
-      "frames": 21,
-      "bytes": 940100,
-      "seconds": 216.81000000000003
-    },
-    "maths/circle-area-arc": {
-      "subject": "maths",
-      "conceptId": "circle-area-arc",
-      "frames": 21,
-      "bytes": 862121,
-      "seconds": 192.06000000000003
-    },
-    "maths/mixture-problems": {
-      "subject": "maths",
-      "conceptId": "mixture-problems",
-      "frames": 21,
-      "bytes": 830645,
-      "seconds": 183.22
-    },
-    "maths/growth-decay": {
-      "subject": "maths",
-      "conceptId": "growth-decay",
-      "frames": 21,
-      "bytes": 953479,
-      "seconds": 215.67000000000002
-    },
-    "maths/logs": {
-      "subject": "maths",
-      "conceptId": "logs",
-      "frames": 20,
-      "bytes": 845123,
-      "seconds": 189.16
-    },
     "maths/calculus-diff": {
       "subject": "maths",
       "conceptId": "calculus-diff",
@@ -27811,6 +27811,6 @@
       "seconds": 21.45
     }
   },
-  "renderedAt": "2026-12-17T07:48:24.878Z",
+  "renderedAt": "2026-12-17T09:02:28.899Z",
   "engine": "piper"
 }

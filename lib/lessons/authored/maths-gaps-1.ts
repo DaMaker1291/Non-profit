@@ -53,7 +53,7 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
   },
   introduction: {
     hook:
-      "A cubic can cross the x-axis once, twice or three times. Drawing a table to find every crossing is slow. A graph may also hide a root between two plotted points. The factor theorem gives a faster route. Test a value, and a zero result proves a linear factor. Divide it out, and the cubic becomes a quadratic you can factorise.",
+      "A cubic can meet the x-axis at one, two or three points. Drawing a table to find every crossing is slow. A graph may also hide a root between two plotted points. The factor theorem gives a faster route. Test a value, and a zero result proves a linear factor. Divide it out, and the cubic becomes a quadratic you can factorise.",
     why:
       "Most learners memorise “substitute, and a zero means a factor” without the reason. The reason is the remainder theorem. Dividing by x − a leaves a remainder equal to P(a). A zero remainder means the division is exact. That is what “is a factor” means. This lesson keeps that link visible, then uses division to shrink the problem.",
   },
@@ -493,7 +493,7 @@ export const MATHS_BINOMIAL = defineGapLesson({
             "The second term is −1, so its odd powers are negative. The coefficients from the triangle stay positive.",
         },
         {
-          move: "Evaluate the powers to get 8x³, 4x², 2x and −1. The odd powers carry the minus signs.",
+          move: "Evaluate each term to get 8x³, −4x², 2x and −1. The odd powers of −1 carry the minus signs.",
           why:
             "The sign belongs to the term and not to the coefficient. Keep them apart, and a double negative cannot happen.",
         },

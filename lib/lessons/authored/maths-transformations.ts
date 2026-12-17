@@ -105,7 +105,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       paragraphs: [
         "A transformation maps each point of a shape to an image point. The original is the object and the result is the image. A prime mark tells them apart: A maps to A′. Apply the rule to every vertex, not just the easy ones. Once the vertices sit in place, the sides follow.",
         "A translation, a reflection and a rotation are rigid moves. They keep every length and every angle, so the image is congruent. An enlargement keeps every angle and multiplies every length by the same factor. So its image is similar, not congruent, unless the factor is 1 or −1. A different size rules out a rigid move.",
-        "Orientation is the second check. A translation keeps the shape facing the same way. A reflection reverses the vertex order, so a clockwise triangle becomes anticlockwise. That is why a reflected word reads backwards. A rotation keeps the order and turns the shape. A negative factor reverses it and turns the shape through 180°.",
+        "Orientation is the second check. A translation keeps the shape facing the same way. A reflection reverses the vertex order, so a clockwise triangle becomes anticlockwise. That is why a reflected word reads backwards. A rotation keeps the order and turns the shape. A negative scale factor places the image on the opposite side of the centre and turns the shape through 180°, but it keeps the vertex order.",
       ],
     },
     {
@@ -144,7 +144,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       heading: "Describe fully, then check the invariants",
       paragraphs: [
         "Each transformation has its own full description. Give the vector for a translation, and the mirror line for a reflection. Give the angle, the direction and the centre for a rotation. Give the centre and the factor for an enlargement. “It turned” is not a description. The marks need the values that fix the image.",
-        "Check size and order first. Equal lengths and angles with the same order mean a translation or a rotation. Equal lengths and angles with a reversed order mean a reflection. Lengths changed by a common factor, with angles unchanged, mean an enlargement. A size change with a reversal means a negative factor or a sequence.",
+        "Check size and order first. Equal lengths and angles with the same order mean a translation or a rotation. Equal lengths and angles with a reversed order mean a reflection. Lengths changed by a common factor, with angles unchanged, mean an enlargement. A size change with reversed order means a reflection combined with an enlargement.",
         "Then test one point. Apply the rule to a vertex and see where it lands. For a rotation, the distance from the centre must not change. For a reflection, the mirror line halves the segment between the point and its image. For an enlargement, the centre, the point and the image lie on one line. These checks catch a wrong centre, a sign slip or a swap.",
       ],
     },

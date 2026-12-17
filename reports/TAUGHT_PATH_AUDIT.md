@@ -5,10 +5,10 @@ Date: 17 December 2026
 ## Summary
 
 - Total authored lessons: **136**
-- Rewritten as a question-first taught path: **102** (18 Physics, 16 Chemistry, 16 Biology, 18 Computing, 34 Maths)
-- Still using the tell-only pattern: **34** (Maths only)
+- Rewritten as a question-first taught path: **119** (18 Physics, 16 Chemistry, 16 Biology, 18 Computing, 51 Maths)
+- Still using the tell-only pattern: **17** (Maths only)
 
-The 102 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 34 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
+The 119 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 17 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
 
 ## Physics lessons rewritten (18)
 
@@ -98,7 +98,7 @@ The 102 taught lessons now open each idea with a question or prediction, then gi
 | 17 | Data analysis & statistics | `statistics-data` | 3 |
 | 18 | How the web works | `web-stack` | 3 |
 
-## Maths lessons rewritten (34)
+## Maths lessons rewritten (51)
 
 | # | Lesson | Concept id | Sections |
 |---:|---|---|---:|
@@ -136,35 +136,35 @@ The 102 taught lessons now open each idea with a question or prediction, then gi
 | 32 | Surds | `surds` | 4 |
 | 33 | Simultaneous equations | `simultaneous` | 4 |
 | 34 | Simultaneous with quadratics | `sim-equations-quad` | 5 |
+| 35 | Functions & notation | `functions` | 5 |
+| 36 | Trigonometry | `trig-ratios` | 6 |
+| 37 | Trig identities & graphs | `trig-identity` | 6 |
+| 38 | Circle theorems | `circle-theorems` | 6 |
+| 39 | Pythagoras' theorem | `pythagoras` | 6 |
+| 40 | Volume & surface area | `volume` | 6 |
+| 41 | Transformations | `transformations` | 7 |
+| 42 | Vectors | `vectors` | 7 |
+| 43 | Tree diagrams & combined events | `tree-diagrams` | 7 |
+| 44 | Correlation & regression basics | `scatter-correlation` | 7 |
+| 45 | Polynomials & factor theorem | `polynomials` | 3 |
+| 46 | Binomial expansion | `binomial` | 3 |
+| 47 | Sine & cosine rules | `trig-rule` | 3 |
+| 48 | Arcs, sectors & circles | `circle-area-arc` | 3 |
+| 49 | Word problems & modelling | `mixture-problems` | 3 |
+| 50 | Exponential growth & decay | `growth-decay` | 3 |
+| 51 | Logarithms | `logs` | 3 |
 
-## Remaining lessons still tell-only (34)
+## Remaining lessons still tell-only (17)
 
 | Subject | Lessons | Still tell-only |
 |---|---:|---:|
-| Maths | 68 | 34 |
+| Maths | 68 | 17 |
 | Chemistry | 16 | 0 |
 | Biology | 16 | 0 |
 | Computing | 18 | 0 |
 
-### Maths (34)
+### Maths (17)
 
-- Functions & notation — `functions`
-- Trigonometry — `trig-ratios`
-- Trig identities & graphs — `trig-identity`
-- Circle theorems — `circle-theorems`
-- Pythagoras' theorem — `pythagoras`
-- Volume & surface area — `volume`
-- Transformations — `transformations`
-- Vectors — `vectors`
-- Tree diagrams & combined events — `tree-diagrams`
-- Correlation & regression basics — `scatter-correlation`
-- Polynomials & factor theorem — `polynomials`
-- Binomial expansion — `binomial`
-- Sine & cosine rules — `trig-rule`
-- Arcs, sectors & circles — `circle-area-arc`
-- Word problems & modelling — `mixture-problems`
-- Exponential growth & decay — `growth-decay`
-- Logarithms — `logs`
 - Differentiation — `calculus-diff`
 - Integration — `calculus-int`
 - Kinematics — `kinematics`
@@ -185,6 +185,6 @@ The 102 taught lessons now open each idea with a question or prediction, then gi
 
 ## What is not claimed
 
-- The 34 remaining Maths lessons are not fixed. They still use the tell-only pattern.
+- The 17 remaining Maths lessons are not fixed. They still use the tell-only pattern.
 - This audit counts the authored lesson data. It is not a visual review of every page.
 - Translated versions of the taught lessons keep their existing translation status; the taught path is authored in English.

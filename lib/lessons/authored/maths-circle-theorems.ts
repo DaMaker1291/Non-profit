@@ -146,7 +146,7 @@ export const MATHS_CIRCLE_THEOREMS: AuthoredLesson = {
       notation:
         "∠AOB = 2 × ∠ACB   ·   centre 130° → edge 65°   ·   edge 41° → centre 82°",
       caption:
-        "The point C must sit on the arc opposite AB. That is the arc used for the centre angle. Mark the arc before you apply the factor of two.",
+        "The point C must sit on the other arc, so both angles stand on the same arc AB. Mark that arc before you apply the factor of two.",
     },
     {
       id: "r2",

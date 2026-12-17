@@ -723,7 +723,7 @@ export const MATHS_LOGS = defineGapLesson({
         "x is the positive input (no unit); y is its base-10 logarithm (no unit). The graph shows log₁₀ x is the power of 10 giving x, so y = 0 when x = 1 and x must be above 0.",
       notation: "y = log₁₀ x; domain x > 0; y = 0 at x = 1",
       caption:
-        "The curve crosses the horizontal axis at x = 1 and never touches the vertical axis, because x must be above 0. Only positive inputs have a logarithm, so the curve never reaches zero.",
+        "The curve crosses the horizontal axis at x = 1 and never touches the vertical axis, because x must be above 0. Only positive inputs have a logarithm, so the curve never meets the vertical axis at x = 0.",
     },
   ],
   workedExamples: [
