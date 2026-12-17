@@ -5,10 +5,10 @@ Date: 17 December 2026
 ## Summary
 
 - Total authored lessons: **136**
-- Rewritten as a question-first taught path: **68** (18 Physics, 16 Chemistry, 16 Biology, 18 Computing)
-- Still using the tell-only pattern: **68** (Maths only)
+- Rewritten as a question-first taught path: **85** (18 Physics, 16 Chemistry, 16 Biology, 18 Computing, 17 Maths)
+- Still using the tell-only pattern: **51** (Maths only)
 
-The 68 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 68 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
+The 85 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 51 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
 
 ## Physics lessons rewritten (18)
 
@@ -98,34 +98,39 @@ The 68 taught lessons now open each idea with a question or prediction, then giv
 | 17 | Data analysis & statistics | `statistics-data` | 3 |
 | 18 | How the web works | `web-stack` | 3 |
 
-## Remaining lessons still tell-only (68)
+## Maths lessons rewritten (17)
+
+| # | Lesson | Concept id | Sections |
+|---:|---|---|---:|
+| 1 | Fractions | `fractions` | 4 |
+| 2 | Place value | `place-value` | 3 |
+| 3 | Decimals | `decimals` | 5 |
+| 4 | Addition | `addition` | 3 |
+| 5 | Subtraction | `subtraction` | 3 |
+| 6 | Rounding & estimation | `rounding` | 3 |
+| 7 | Multiplication | `multiplication` | 4 |
+| 8 | Division | `division` | 3 |
+| 9 | Negative numbers | `negatives` | 4 |
+| 10 | Order of operations | `order-ops` | 3 |
+| 11 | Fraction arithmetic | `fraction-ops` | 4 |
+| 12 | Factors, multiples & primes | `factors-primes` | 4 |
+| 13 | Percentages | `percentages` | 3 |
+| 14 | Quadratic equations | `quadratics` | 3 |
+| 15 | Completing the square | `completing-square` | 4 |
+| 16 | Algebraic expressions | `algebra-expressions` | 4 |
+| 17 | Linear equations | `linear-equations` | 4 |
+
+## Remaining lessons still tell-only (51)
 
 | Subject | Lessons | Still tell-only |
 |---|---:|---:|
-| Maths | 68 | 68 |
+| Maths | 68 | 51 |
 | Chemistry | 16 | 0 |
 | Biology | 16 | 0 |
 | Computing | 18 | 0 |
 
-### Maths (68)
+### Maths (51)
 
-- Fractions — `fractions`
-- Place value — `place-value`
-- Decimals — `decimals`
-- Addition — `addition`
-- Subtraction — `subtraction`
-- Rounding & estimation — `rounding`
-- Multiplication — `multiplication`
-- Division — `division`
-- Negative numbers — `negatives`
-- Order of operations — `order-ops`
-- Fraction arithmetic — `fraction-ops`
-- Factors, multiples & primes — `factors-primes`
-- Percentages — `percentages`
-- Quadratic equations — `quadratics`
-- Completing the square — `completing-square`
-- Algebraic expressions — `algebra-expressions`
-- Linear equations — `linear-equations`
 - Angles & polygons — `angles-lines`
 - Area & perimeter — `area-perimeter`
 - Averages & spread — `averages`
@@ -180,6 +185,6 @@ The 68 taught lessons now open each idea with a question or prediction, then giv
 
 ## What is not claimed
 
-- The 68 remaining Maths lessons are not fixed. They still use the tell-only pattern.
+- The 51 remaining Maths lessons are not fixed. They still use the tell-only pattern.
 - This audit counts the authored lesson data. It is not a visual review of every page.
 - Translated versions of the taught lessons keep their existing translation status; the taught path is authored in English.

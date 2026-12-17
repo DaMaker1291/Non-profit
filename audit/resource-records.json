@@ -19,7 +19,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -666,7 +666,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -922,7 +922,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -1050,7 +1050,7 @@
     "concepts": [
       "place-value"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -2011,7 +2011,7 @@
     "concepts": [
       "addition"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -2529,7 +2529,7 @@
     "concepts": [
       "addition"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -2785,7 +2785,7 @@
     "concepts": [
       "addition"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -2913,7 +2913,7 @@
     "concepts": [
       "addition"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -5920,7 +5920,7 @@
     "concepts": [
       "division"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -6438,7 +6438,7 @@
     "concepts": [
       "division"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -6694,7 +6694,7 @@
     "concepts": [
       "division"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -6822,7 +6822,7 @@
     "concepts": [
       "division"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -22474,7 +22474,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -22992,7 +22992,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -23248,7 +23248,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -23376,7 +23376,7 @@
     "concepts": [
       "rounding"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -27954,7 +27954,7 @@
     "concepts": [
       "algebra-expressions"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -28472,7 +28472,7 @@
     "concepts": [
       "algebra-expressions"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -28728,7 +28728,7 @@
     "concepts": [
       "algebra-expressions"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -28856,7 +28856,7 @@
     "concepts": [
       "algebra-expressions"
     ],
-    "durationMinutes": 30,
+    "durationMinutes": 25,
     "access": {
       "internetRequired": true,
       "accountRequired": true,

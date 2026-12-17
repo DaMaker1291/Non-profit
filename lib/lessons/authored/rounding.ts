@@ -59,7 +59,7 @@ export const MATHS_ROUNDING: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A stadium announces forty-seven thousand people. The turnstiles counted 47,832. Nobody is lying and nobody lost 832 people. The number was replaced by a nearby round one. The exact figure is not what the announcement is for.",
+      "A stadium announces about forty-eight thousand people. The turnstiles counted 47,832. Nobody is lying and nobody gained 168 people. The number was replaced by a nearby round one. The exact figure is not what the announcement is for.",
     why:
       "Rounding replaces a number with a nearer number of a chosen size. That size is the accuracy. You choose it for the question, not for the number. Then the rule about which digit to read follows from the choice. It is not a fact to memorise. The halfway case is also visible as a convention.",
   },

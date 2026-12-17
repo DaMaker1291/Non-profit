@@ -96,7 +96,7 @@ export const MATHS_DIVISION: AuthoredLesson = {
     {
       heading: "Division does not always make smaller",
       paragraphs: [
-        "Dividing by a number greater than one shrinks the amount. Dividing by a number below one makes it larger. Ask how many halves fit into 47. Every whole holds two halves, so 47 wholes hold 94 halves. The quotient 94 is bigger than the 47 you began with, and that is correct. Subtraction, by contrast, always reduces a positive number. Division depends on the size of the divisor. Compare the divisor with one before you decide what size to expect. That habit turns a guess into a prediction you can test.",
+        "Dividing by a number greater than one shrinks the amount. Dividing by a number below one makes it larger. Ask how many halves fit into 47. Every whole holds two halves, so 47 wholes hold 94 halves. The quotient 94 is bigger than the 47 you began with, and that is correct. Subtracting a positive number, by contrast, always reduces a positive number. Division depends on the size of the divisor. Compare the divisor with one before you decide what size to expect. That habit turns a guess into a prediction you can test.",
         "Money shows how the carry continues into decimals. Share three pounds between four people. Each person gets seventy-five pence, not three pounds. The pounds become hundredths, and the written method carries on past the decimal point. Remember that dividing by 0.5 is not the same as halving. Halving 47 gives 23.5, while 47 ÷ 0.5 gives 94. A quotient with a remainder is not a decimal yet. To check any division, multiply the quotient by the divisor. Add a remainder if there is one. The result should restore the number you started with.",
       ],
     },
@@ -123,10 +123,10 @@ export const MATHS_DIVISION: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "The number line shows four equal jumps of 39 from 0 to 156; the quotient, or division answer, is 4 and each jump is 39.",
+      body: "The number line shows four equal jumps of 39 from 0 to 156; the divisor is 4 and each jump is 39, so the quotient is 39.",
       notation: "0 → 39 → 78 → 117 → 156",
       caption:
-        "Each jump is one group of thirty-nine. Four equal jumps reach 156. The number of jumps is the quotient. The size of each jump pairs with the divisor, as in the check 4 × 39 = 156.",
+        "Each jump is one group of thirty-nine, and four equal jumps reach 156. The number of jumps is the divisor 4, and the size of each jump is the quotient 39. The check 4 × 39 = 156 uses them both.",
     },
   ],
 

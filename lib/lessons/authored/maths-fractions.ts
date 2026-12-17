@@ -81,7 +81,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
     {
       heading: "A fraction counts pieces of one size",
       paragraphs: [
-        "Write a fraction as two whole numbers stacked with a line between them. In five eighths, the lower number is called the denominator. It records how many equal pieces the whole was cut into. The upper number is called the numerator. It counts how many of those pieces you take. Each piece is a fifth here, so five of them make five eighths. The line means out of, not subtraction. Read the fraction as five pieces, each of one eighth.",
+        "Write a fraction as two whole numbers stacked with a line between them. In five eighths, the lower number is called the denominator. It records how many equal pieces the whole was cut into. The upper number is called the numerator. It counts how many of those pieces you take. Each piece is an eighth here, so five of them make five eighths. The line means out of, not subtraction. Read the fraction as five pieces, each of one eighth.",
         "A unit fraction has a numerator of one. A fifth is a unit fraction, and an eighth is another. A larger denominator means a smaller piece. Cut one cake into five equal parts and each part is a fifth. Cut the same cake into eight parts instead and each piece is smaller. Every part must shrink when the whole is shared more ways. The cake itself did not grow. So one eighth is less than one fifth, even though eight is more than five. The bottom number tells you the size of a piece. It never tells you how many pieces you have.",
       ],
     },

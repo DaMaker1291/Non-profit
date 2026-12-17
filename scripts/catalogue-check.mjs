@@ -139,7 +139,7 @@ console.log("\n▸ Piper audio: every counted clip exists in public/");
   }
   ok(lessonsWithoutFrames === 0, "every lesson has at least one spoken frame");
   ok(missing === 0 && empty === 0, `all ${clips} frame audio files exist and are non-empty (missing ${missing}, empty ${empty})`);
-  ok(clips === T.audioClips && T.audioClips === 2966,
+  ok(clips === T.audioClips && T.audioClips === 2962,
     `the catalogue counts the real piper clips (${T.audioClips}, measured ${clips})`);
 }
 

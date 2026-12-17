@@ -3,6 +3,7 @@ import { PHYSICS_TAUGHT } from "./physics-taught";
 import { CHEMISTRY_TAUGHT } from "./chemistry-taught";
 import { BIOLOGY_TAUGHT } from "./biology-taught";
 import { COMPUTING_TAUGHT } from "./computing-taught";
+import { MATHS_TAUGHT } from "./maths-taught";
 import type { TaughtLesson } from "./taught";
 import { MATHS_FRACTIONS } from "./maths-fractions";
 import { PHYSICS_CIRCUITS } from "./physics-circuits";
@@ -170,6 +171,7 @@ const TAUGHT_BY_SUBJECT: Readonly<Record<string, Readonly<Record<string, TaughtL
   chemistry: CHEMISTRY_TAUGHT,
   biology: BIOLOGY_TAUGHT,
   computing: COMPUTING_TAUGHT,
+  maths: MATHS_TAUGHT,
 };
 
 export const AUTHORED_LESSONS: readonly AuthoredLesson[] = [

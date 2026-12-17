@@ -202,7 +202,7 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
       correction:
         "Name the inverse operation. Apply it to both sides. 'Subtract 5 from both sides' is a reason. 'Move the 5 across' only describes the result.",
       contrast: {
-        wrong: "move the 2x across and change its sign, so 5x + 2x = 18 + 3",
+        wrong: "move the 2x across without changing its sign, so 5x + 2x + 3 = 18",
         right: "subtract 2x from both sides, so 3x + 3 = 18",
       },
     },
