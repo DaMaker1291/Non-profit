@@ -3,6 +3,7 @@ import { AssessmentBlock } from "./authored-assessment";
 import AttemptFirst from "./attempt-first";
 import { clientAssessmentView } from "@/lib/lesson-assessment";
 import { lessonStatusLabel, lessonUi } from "@/lib/lesson-ui-i18n";
+import { taughtChrome } from "@/lib/lesson-studio-i18n";
 
 /** The practice half of a taught-path lesson. The teaching itself is the
  *  walkthrough studio above; this adds the guided practice, the marked check,
@@ -19,13 +20,14 @@ export function TaughtLessonReading({
   nextTitle?: string;
 }) {
   const ui = lessonUi(language);
+  const taught = taughtChrome(language);
   return (
     <div className="taught-lesson" lang={language}>
       {lesson.guidedPractice.length > 0 && (
         <section id="lesson-guided" className="card" style={{ marginBottom: 18 }} aria-label={ui.guided}>
           <h2 className="eyebrow">{ui.guided}</h2>
           <p className="reading small muted" style={{ marginTop: 0 }}>
-            Try each one. A hint is there if you need it, and the answer waits until you have had a go.
+            {taught.tryEach}
           </p>
           {lesson.guidedPractice.map((item, index) => (
             <div key={item.id} style={{ marginTop: 14 }}>
@@ -56,8 +58,8 @@ export function TaughtLessonReading({
       </div>
 
       {(lesson.transfer.length > 0 || lesson.retrieval.length > 0) && (
-        <section className="card soft" style={{ marginBottom: 18 }} aria-label="More practice">
-          <h2 className="eyebrow">More practice</h2>
+        <section className="card soft" style={{ marginBottom: 18 }} aria-label={taught.morePractice}>
+          <h2 className="eyebrow">{taught.morePractice}</h2>
           {lesson.transfer.length > 0 && (
             <details className="taught-more">
               <summary className="reading small disclosure-row">{ui.transfer(lesson.transfer.length)}</summary>

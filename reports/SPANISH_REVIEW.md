@@ -29,6 +29,35 @@ Expect the other variant to differ most in:
 - No lesson claims a human review. Every record says `status: "machine"` and `declaredStatus: "draft"`.
 - **Not checked:** native fluency, local school usage, currency, curriculum level, or whether a Spanish teacher would teach the idea this way. Those are the rows below.
 
+## Taught-path rewrite (17 December 2026)
+
+All 24 Spanish draft lessons now use the question-first taught path, matching the 136 English taught lessons:
+
+- see-it representation frames, then one **Tu turno** question before any explanation, with 4 choices and feedback on every choice;
+- explanation paragraphs, a one-sentence rule, a formula panel where the English lesson has one, a **Prueba rápida** with feedback, and a **Cuidado** block;
+- the same section, paragraph, choice, formula and summary counts as English, with the same correct answers and the same numbers, units and symbols.
+- The overlay lives in `lib/lessons/authored/es/taught-01.ts` … `taught-12.ts`, merged in `taught.ts` and applied in `es/index.ts`.
+- `translationProblems` reports 0 problems for all 24; every taught `keyTerm` appears in its Spanish explanation; the taught-path checks in `auditLesson` report 0 problems.
+- Spanish taught UI labels are localized in `lib/lesson-studio-i18n.ts` and used by the React studio, the plain HTML page and `public/lesson-client.js`.
+- Spanish audio: 525 lesson frames and 5 marked-check instruction clips were rendered with piper `es_ES-sharvard-medium` and processed with the same frame rules as English (trim/pad 0.05/0.10 s, gap cap 0.28 s, per-lesson atempo to ~134 WPM inside 120–145, EBU R128 -16 LUFS ±1, true peak below -1.5 dBFS, no clipping, ≤2.5 MB per lesson). `audit/spanish-audio.json` records every frame. No sound was played; no human has listened.
+- **Still not checked:** native fluency, local school usage, currency, curriculum level, or whether a Spanish teacher would teach the idea this way. The taught-path wording and the new terms in `reports/SPANISH_SOURCES.md` need the same native-teacher review as the base lessons.
+
+### Taught-path wording to review
+
+| Item | Spanish used | What to check |
+|---|---|---|
+| Your turn | Tu turno | Natural for the class? |
+| Try this first | Prueba esto primero | Natural for the class? |
+| Quick go | Prueba rápida | Does the local book say « prueba rápida », « ahora tú » or another phrase? |
+| Watch out | Cuidado | Natural heading for a misconception block? |
+| The wrong idea / Why it fails / The fix | La idea equivocada / Por qué falla / La corrección | Natural labels for the three trap rows? |
+| Check yourself | Compruébalo | Natural recap heading? |
+| Yes. / Not quite. | Sí. / No exactamente. | Natural feedback for a wrong choice? |
+| The answer is … | La respuesta es … | Natural typed-answer feedback? |
+| Idea 1 of 4 | Idea 1 de 4 | Natural progress label? |
+| More practice | Más práctica | Natural heading for transfer and retrieval? |
+| Spanish audio voice | piper `es_ES-sharvard-medium` | A native teacher should listen to at least one lesson and confirm pronunciation, pace and the spoken formulae. |
+
 ## Sources
 
 See `reports/SPANISH_SOURCES.md` for Spain's LOMLOE Real Decreto 217/2022, Mexico's SEP Fase 6 and DGB material, the RAE dictionary and the Spain versus Latin America notes.
@@ -94,4 +123,5 @@ See `reports/SPANISH_SOURCES.md` for Spain's LOMLOE Real Decreto 217/2022, Mexic
 4. Confirm the level: some lessons mix lower- and upper-secondary vocabulary, and Mexico introduces mole calculations later than Spain.
 5. Check that every figure, number, symbol and accepted answer still matches the English lesson.
 6. Decide whether Peninsular Spanish is right for the target class, or whether the Mexican/Latin American wording in brackets should become the main term.
-7. Only after that should anyone change `declaredStatus` or add a review record. This draft does not do so.
+7. Review the taught-path questions, choices, rules, formula panels and Quick go feedback, and listen to the Spanish audio transcript.
+8. Only after that should anyone change `declaredStatus` or add a review record. This draft does not do so.

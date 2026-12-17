@@ -19514,6 +19514,7 @@ console.log("▸ Spanish draft lessons");
   const es = require("../.verify/lessons/authored/es/index.js");
   const authored = require("../.verify/lessons/authored/index.js");
   const translate = require("../.verify/lesson-translate.js");
+  const verify = require("../.verify/lesson-verify.js");
   const expected = [
     "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
     "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
@@ -19559,6 +19560,35 @@ console.log("▸ Spanish draft lessons");
   ok(
     es.SPANISH_LESSONS.every((lesson) => es.spanishLessonFor(lesson.conceptId) === lesson),
     "the Spanish lookup returns the same lesson object",
+  );
+  const esTaughtProblems = [];
+  for (const lesson of es.SPANISH_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      esTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) esTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) esTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) esTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) esTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) esTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) esTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    esTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    esTaughtProblems.length === 0,
+    `every Spanish draft has the full question-first taught path${esTaughtProblems.length ? `: ${esTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
   );
 }
 

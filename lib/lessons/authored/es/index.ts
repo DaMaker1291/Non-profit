@@ -23,6 +23,7 @@ import { SPANISH_LESSON as EQUATIONS_STOICH } from "./equations-stoich";
 import { SPANISH_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { SPANISH_LESSON as CELLS } from "./cells";
 import { SPANISH_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
+import { applySpanishTaughtPath } from "./taught";
 
 // THE SPANISH DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -35,7 +36,7 @@ import { SPANISH_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
 // page prints a bilingual draft notice, and `reports/SPANISH_REVIEW.md` names
 // what a native Spanish-speaking teacher must check. Nothing in this file is
 // a claim of review.
-export const SPANISH_LESSONS: readonly AuthoredLesson[] = [
+const BASE_SPANISH_LESSONS: readonly AuthoredLesson[] = [
   PLACE_VALUE,
   MULTIPLICATION,
   NEGATIVES,
@@ -61,6 +62,8 @@ export const SPANISH_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
 ];
+
+export const SPANISH_LESSONS: readonly AuthoredLesson[] = BASE_SPANISH_LESSONS.map(applySpanishTaughtPath);
 
 export const SPANISH_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   SPANISH_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),

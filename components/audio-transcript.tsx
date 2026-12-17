@@ -29,8 +29,9 @@ export default function AudioTranscript({
   const id = code === "id";
   const vi = code === "vi";
   const am = code === "am";
+  const es = code === "es";
   return (
-    <section className="audio-transcript" aria-label={vi ? "Bài học nói bằng chữ" : id ? "Pelajaran lisan dalam teks" : am ? "የተነገረው ትምህርት በጽሑፍ" : ha ? "Darasin da aka yi magana a rubuce" : bn ? "বলা পাঠটি লেখায়" : hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : "The spoken lesson in words"} lang={lang}>
+    <section className="audio-transcript" aria-label={vi ? "Bài học nói bằng chữ" : id ? "Pelajaran lisan dalam teks" : am ? "የተነገረው ትምህርት በጽሑፍ" : ha ? "Darasin da aka yi magana a rubuce" : bn ? "বলা পাঠটি লেখায়" : hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : es ? "La lección hablada en palabras" : "The spoken lesson in words"} lang={lang}>
       <h2 className="audio-transcript-title">{heading}</h2>
       <p className="small muted" style={{ margin: "2px 0 8px" }}>
         {vi
@@ -49,6 +50,8 @@ export default function AudioTranscript({
           ? "كل خطوة مكتوبة هنا بالترتيب الذي ينطق به الصوت. يمكنك قراءة الدرس كاملًا دون تشغيل أي صوت ودون الضغط على التالي."
           : sw
           ? "Kila hatua imeandikwa hapa kwa mpangilio. Unaweza kusoma somo lote bila kucheza sauti na bila kubonyeza Endelea."
+          : es
+          ? "Cada paso está escrito aquí en el orden en que lo dice la voz. Puedes leer toda la lección sin reproducir sonido y sin pulsar Siguiente."
           : "Every frame is written out here in the order the voice speaks it. You can read the whole lesson without playing any sound and without pressing Next."}
       </p>
       <ol className="audio-transcript-list">

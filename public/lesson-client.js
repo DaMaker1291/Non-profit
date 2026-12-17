@@ -473,13 +473,13 @@
       return accepted.some(function (item) { return normalizeTaught(item) === got; });
     }
     function taughtFeedbackHtml(correct, why) {
-      return "<strong>" + (correct ? "Yes." : "Not quite.") + "</strong> " + esc(why || "");
+      return "<strong>" + (correct ? (C.taughtYes || "Yes.") : (C.taughtNo || "Not quite.")) + "</strong> " + esc(why || "");
     }
     function addQuickSpeech(frameEl, correct, why) {
       var audio = $(".lesson-frame-audio", frameEl);
       var btn = audio && $(".speak-btn", audio);
       if (!btn) return;
-      var spoken = (correct ? "Yes. " : "Not quite. ") + (why || "");
+      var spoken = (correct ? ((C.taughtYes || "Yes.") + " ") : ((C.taughtNo || "Not quite.") + " ")) + (why || "");
       btn.setAttribute("data-speak", ((btn.getAttribute("data-speak") || "") + " " + spoken).trim());
     }
     function revealTaught(frameEl, frameIndex, feedback) {
@@ -562,7 +562,7 @@
       var why = input.getAttribute("data-why") || "";
       if (!correct) {
         var answer = input.getAttribute("data-answer");
-        if (answer) why = "The answer is " + answer + ". " + why;
+        if (answer) why = (C.taughtAnswerPrefix || "The answer is ") + answer + ". " + why;
       }
       input.disabled = true;
       btn.disabled = true;
@@ -604,7 +604,7 @@
       var why = input.getAttribute("data-why") || "";
       if (!correct) {
         var answer = input.getAttribute("data-answer");
-        if (answer) why = "The answer is " + answer + ". " + why;
+        if (answer) why = (C.taughtAnswerPrefix || "The answer is ") + answer + ". " + why;
       }
       input.disabled = true;
       btn.disabled = true;

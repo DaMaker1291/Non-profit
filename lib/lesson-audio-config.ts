@@ -105,13 +105,14 @@ function localizedAudioRoot(subject: AudioSubject | string, language = "en"): st
   if (language === "id") return `/audio/id/${subject}`;
   if (language === "am") return `/audio/am/${subject}`;
   if (language === "ha") return `/audio/ha/${subject}`;
+  if (language === "es") return `/audio/es/${subject}`;
   return language === "bn" ? `/audio/bn/${subject}` : audioRoot(subject);
 }
 
 /** Languages with checked-in recorded frames. Other translated lessons only
  *  have the English audio root, so a public page must not play that as if it
  *  were the lesson's own language. */
-export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn"];
+export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn", "es"];
 
 export function hasRecordedAudio(language = "en"): boolean {
   return RECORDED_AUDIO_LANGS.includes(language);
@@ -172,6 +173,14 @@ export function markedCheckInstructions(subject: AudioSubject | string, language
     return `এটি নম্বরসহ ${names[subject] ?? subject} যাচাই। প্রশ্নটি শুনুন, তারপর একটি উত্তর বেছে নিন। ` +
       "পাশের শব্দ বোতাম দিয়ে প্রশ্ন ও উত্তরগুলো আবার শুনতে পারেন। আপনার উত্তর বেছে নেওয়া মাত্র যাচাই হয়। " +
       "এরপর পাতা বলে দেয় আপনার উত্তরটির মানে কী।";
+  }
+  if (language === "es") {
+    const names: Record<string, string> = {
+      maths: "matemáticas", chemistry: "química", physics: "física", biology: "biología", computing: "informática",
+    };
+    return `Esta es la comprobación calificada de ${names[subject] ?? subject}. Escucha la pregunta y elige una respuesta. ` +
+      "Puedes volver a oír la pregunta y las respuestas con el botón de sonido que está al lado. " +
+      "Tu respuesta se califica en cuanto la eliges. Después la página te dice qué significa tu respuesta.";
   }
   return `This is the marked ${subject} check. Listen to the question, then choose one answer. ` +
     "You can hear the question and the answers again with the sound button beside it. " +

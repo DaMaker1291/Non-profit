@@ -1412,3 +1412,86 @@ export function studioChrome(language: string | undefined): StudioChrome {
   if (code === "vi") return VI;
   return EN;
 }
+
+/** The question-first taught path's own labels. English is the original
+ *  wording; Spanish is the first translated taught path. Other languages fall
+ *  back to English until their taught path is authored. */
+export interface TaughtChrome {
+  readonly yourTurn: string;
+  readonly tryThisFirst: string;
+  readonly chooseAnswer: string;
+  readonly yourAnswer: string;
+  readonly rule: string;
+  readonly quickGo: string;
+  readonly formula: string;
+  readonly yes: string;
+  readonly notQuite: string;
+  readonly answerIs: (answer: string) => string;
+  readonly chooseQuick: string;
+  readonly checkYourself: string;
+  readonly ideaOf: (n: number, total: number) => string;
+  readonly watchOut: string;
+  readonly wrongIdea: string;
+  readonly whyItFails: string;
+  readonly theFix: string;
+  readonly step: (n: number) => string;
+  readonly why: string;
+  readonly answer: string;
+  readonly morePractice: string;
+  readonly tryEach: string;
+}
+
+const EN_TAUGHT: TaughtChrome = {
+  yourTurn: "Your turn",
+  tryThisFirst: "Try this first",
+  chooseAnswer: "Choose an answer",
+  yourAnswer: "Your answer",
+  rule: "Rule",
+  quickGo: "Quick go",
+  formula: "Formula",
+  yes: "Yes.",
+  notQuite: "Not quite.",
+  answerIs: (answer) => `The answer is ${answer}.`,
+  chooseQuick: "Choose an answer for the quick go",
+  checkYourself: "Check yourself",
+  ideaOf: (n, total) => `Idea ${n} of ${total}`,
+  watchOut: "Watch out",
+  wrongIdea: "The wrong idea",
+  whyItFails: "Why it fails",
+  theFix: "The fix",
+  step: (n) => `Step ${n}`,
+  why: "Why:",
+  answer: "Answer",
+  morePractice: "More practice",
+  tryEach: "Try each one. A hint is there if you need it, and the answer waits until you have had a go.",
+};
+
+const ES_TAUGHT: TaughtChrome = {
+  yourTurn: "Tu turno",
+  tryThisFirst: "Prueba esto primero",
+  chooseAnswer: "Elige una respuesta",
+  yourAnswer: "Tu respuesta",
+  rule: "Regla",
+  quickGo: "Prueba rápida",
+  formula: "Fórmula",
+  yes: "Sí.",
+  notQuite: "No exactamente.",
+  answerIs: (answer) => `La respuesta es ${answer}.`,
+  chooseQuick: "Elige una respuesta para la prueba rápida",
+  checkYourself: "Compruébalo",
+  ideaOf: (n, total) => `Idea ${n} de ${total}`,
+  watchOut: "Cuidado",
+  wrongIdea: "La idea equivocada",
+  whyItFails: "Por qué falla",
+  theFix: "La corrección",
+  step: (n) => `Paso ${n}`,
+  why: "Por qué:",
+  answer: "Respuesta",
+  morePractice: "Más práctica",
+  tryEach: "Prueba cada una. Tienes una pista si la necesitas y la respuesta aparece cuando lo hayas intentado.",
+};
+
+export function taughtChrome(language: string | undefined): TaughtChrome {
+  const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
+  return code === "es" ? ES_TAUGHT : EN_TAUGHT;
+}

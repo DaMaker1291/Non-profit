@@ -7,14 +7,16 @@ export function FormulaPanel({
   notation,
   meaning,
   example,
+  label = "Formula",
 }: {
   notation: string;
   meaning?: string;
   example?: string;
+  label?: string;
 }) {
   return (
     <div className="taught-formula">
-      <p className="taught-formula-label">Formula</p>
+      <p className="taught-formula-label">{label}</p>
       <div className="taught-formula-math">
         <MathText text={notation} />
       </div>

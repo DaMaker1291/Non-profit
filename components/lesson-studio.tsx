@@ -18,7 +18,7 @@
 
 import { useEffect, useState } from "react";
 import type { LessonStudioData } from "@/lib/lesson-storyboard";
-import { studioChrome } from "@/lib/lesson-studio-i18n";
+import { studioChrome, taughtChrome } from "@/lib/lesson-studio-i18n";
 import { LessonFigure } from "@/components/lesson-figure";
 import { FrameFigureView } from "@/components/frame-figure";
 import MathText from "@/components/math-text";
@@ -47,6 +47,7 @@ function isDrawnNotation(kind: string | undefined): boolean {
 export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
   const { frames, cards, quickItems, conceptId, language } = studio;
   const chrome = studioChrome(language);
+  const taught = taughtChrome(language);
 
   const [tab, setTab] = useState<StudioTab>("walk");
   const [frame, setFrame] = useState(0);
@@ -157,7 +158,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
             {current.taught ? (
               <>
                 <h2 className="lesson-frame-title" lang={language}>
-                  {taughtAnswers.has(frame) ? current.title : "Your turn"}
+                  {taughtAnswers.has(frame) ? current.title : taught.yourTurn}
                 </h2>
                 <TaughtFrame
                   key={current.id}
@@ -177,18 +178,18 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
               </>
             ) : current.trap ? (
               <>
-                <h2 className="lesson-frame-title" lang={language}>Watch out</h2>
+                <h2 className="lesson-frame-title" lang={language}>{taught.watchOut}</h2>
                 <div className="taught-trap">
                   <div className="taught-trap-row">
-                    <p className="taught-trap-label">The wrong idea</p>
+                    <p className="taught-trap-label">{taught.wrongIdea}</p>
                     <p className="taught-trap-belief"><MathText text={current.trap.belief} /></p>
                   </div>
                   <div className="taught-trap-row">
-                    <p className="taught-trap-label">Why it fails</p>
+                    <p className="taught-trap-label">{taught.whyItFails}</p>
                     <p className="reading taught-trap-text"><MathText text={current.trap.why} /></p>
                   </div>
                   <div className="taught-trap-row">
-                    <p className="taught-trap-label">The fix</p>
+                    <p className="taught-trap-label">{taught.theFix}</p>
                     <p className="reading taught-trap-text"><MathText text={current.trap.fix} /></p>
                   </div>
                 </div>
@@ -204,14 +205,14 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
                     <li key={index} className="lesson-flow-step">
                       <span className="lesson-flow-number" aria-hidden>{index + 1}</span>
                       <div>
-                        <span className="visually-hidden">Step {index + 1} </span>
+                        <span className="visually-hidden">{taught.step(index + 1)} </span>
                         <p className="lesson-flow-move"><MathText text={step.move} /></p>
-                        <p className="small muted taught-example-why">Why: <MathText text={step.why} /></p>
+                        <p className="small muted taught-example-why">{taught.why} <MathText text={step.why} /></p>
                       </div>
                     </li>
                   ))}
                 </ol>
-                <p className="lesson-flow-answer"><span>Answer</span><MathText text={current.example.answer} /></p>
+                <p className="lesson-flow-answer"><span>{taught.answer}</span><MathText text={current.example.answer} /></p>
                 <div className="lesson-frame-audio" onClick={() => setPlaying(false)}>
                   <SpeakButton text={[current.example.prompt, ...current.example.steps.flatMap((step) => [step.move, step.why]), current.example.answer].join(" ")} lang={language} label={chrome.readFrame} />
                 </div>
@@ -219,7 +220,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
             ) : current.notation && isDrawnNotation(current.notationKind) ? (
               <>
                 <h2 className="lesson-frame-title" lang={language}>{current.title}</h2>
-                <FormulaPanel notation={current.notation} meaning={current.body} example={current.caption} />
+                <FormulaPanel notation={current.notation} meaning={current.body} example={current.caption} label={taught.formula} />
                 {current.figure && (
                   <div lang={language}>
                     <LessonFigure spec={current.figure.spec} caption={current.figure.caption} />

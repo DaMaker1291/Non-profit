@@ -15,7 +15,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { AuthoredLesson, GuidedPractice, LessonBlock, TaughtIdea } from "./lesson-contract";
-import { studioChrome } from "./lesson-studio-i18n";
+import { studioChrome, taughtChrome } from "./lesson-studio-i18n";
 import type { FrameFigure } from "./lesson-frame-figures";
 
 export type StoryboardKind = "hook" | "idea" | "representation" | "example" | "trap" | "recap";
@@ -149,6 +149,7 @@ export function storyboardFor(
   frameFigure?: FrameFigure,
 ): StoryboardFrame[] {
   const chrome = studioChrome(language);
+  const taught = taughtChrome(language);
   const frames: StoryboardFrame[] = [];
 
   const hook = line(lesson.introduction.hook);
@@ -192,8 +193,8 @@ export function storyboardFor(
     frames.push({
       id: `idea-${index + 1}`,
       kind: "idea",
-      eyebrow: section.taught && language === "en"
-        ? `Idea ${index + 1} of ${lesson.explanation.length}`
+      eyebrow: section.taught
+        ? taught.ideaOf(index + 1, lesson.explanation.length)
         : index === 0 ? chrome.ideaEyebrow : chrome.ideaNumbered(index + 1),
       title: line(section.heading) || chrome.fallbackIdeaTitle,
       body,
@@ -206,7 +207,7 @@ export function storyboardFor(
     frames.push({
       id: `representation-${index + 1}`,
       kind: "representation",
-      eyebrow: block.notation && language === "en" ? "Formula" : chrome.seeEyebrow,
+      eyebrow: block.notation && (language === "en" || language === "es") ? taught.formula : chrome.seeEyebrow,
       // THE DRAWING'S OWN NAME, not the authored block's kind. A part-whole bar
       // can sit in a `maths.area-model` block, and a Venn in a `maths.graph`
       // block; titling the frame from the block would label the picture wrong.
@@ -265,11 +266,11 @@ export function storyboardFor(
   }
 
   if (lesson.summary.length > 0) {
-    const taughtPath = language === "en" && lesson.explanation.some((section) => Boolean(section.taught));
+    const taughtPath = lesson.explanation.some((section) => Boolean(section.taught));
     frames.push({
       id: "recap",
       kind: "recap",
-      eyebrow: taughtPath ? "Check yourself" : chrome.keepEyebrow,
+      eyebrow: taughtPath ? taught.checkYourself : chrome.keepEyebrow,
       title: chrome.recapTitle(lesson.summary.length),
       body: lesson.summary.map((entry) => `• ${line(entry)}`).join("\n"),
       speech: "",

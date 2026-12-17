@@ -5,6 +5,7 @@ import type { TaughtChoice, TaughtIdea } from "@/lib/lesson-contract";
 import MathText from "@/components/math-text";
 import SpeakButton from "@/components/speak-button";
 import { FormulaPanel } from "@/components/formula-panel";
+import { taughtChrome } from "@/lib/lesson-studio-i18n";
 
 function normalize(value: string): string {
   return value
@@ -121,6 +122,7 @@ export default function TaughtFrame({
   initialAnswer?: TaughtAnswerState;
   onAnswer?: (answer: TaughtAnswerState) => void;
 }) {
+  const labels = taughtChrome(language);
   const inputId = useId();
   const quickInputId = useId();
   const [selected, setSelected] = useState<number | null>(initialAnswer?.selected ?? null);
@@ -152,7 +154,7 @@ export default function TaughtFrame({
   const submitQuestion = () => {
     if (answered || !typed.trim()) return;
     const ok = matchesAnswer(typed, taught.accepted, taught.answer);
-    const why = ok ? taught.why : `${taught.answer ? `The answer is ${taught.answer}. ` : ""}${taught.why}`;
+    const why = ok ? taught.why : `${taught.answer ? `${labels.answerIs(taught.answer)} ` : ""}${taught.why}`;
     setAnswered(true);
     setQuestionCorrect(ok);
     setQuestionWhy(why);
@@ -176,7 +178,7 @@ export default function TaughtFrame({
     setQuickWhy(
       ok
         ? taught.quickGo.why
-        : `${taught.quickGo.answer ? `The answer is ${taught.quickGo.answer}. ` : ""}${taught.quickGo.why}`,
+        : `${taught.quickGo.answer ? `${labels.answerIs(taught.quickGo.answer)} ` : ""}${taught.quickGo.why}`,
     );
   };
 
@@ -199,7 +201,7 @@ export default function TaughtFrame({
   return (
     <div className="taught-frame">
       <div className="taught-question">
-        <p className="taught-question-label">Try this first</p>
+        <p className="taught-question-label">{labels.tryThisFirst}</p>
         <p className="taught-question-text">
           <MathText text={taught.question} />
         </p>
@@ -209,12 +211,12 @@ export default function TaughtFrame({
             selected={selected}
             answered={answered}
             onChoose={chooseQuestion}
-            label="Choose an answer"
+            label={labels.chooseAnswer}
           />
         ) : (
           <div className="taught-typed">
             <label className="reading small" htmlFor={inputId}>
-              Your answer
+              {labels.yourAnswer}
             </label>
             <div className="taught-typed-row">
               <input
@@ -238,7 +240,7 @@ export default function TaughtFrame({
         )}
         {answered && questionCorrect !== null && (
           <p className={`taught-feedback ${questionCorrect ? "correct" : "wrong"}`} role="status">
-            <strong>{questionCorrect ? "Yes." : "Not quite."}</strong> <MathText text={questionWhy} />
+            <strong>{questionCorrect ? labels.yes : labels.notQuite}</strong> <MathText text={questionWhy} />
           </p>
         )}
       </div>
@@ -262,7 +264,7 @@ export default function TaughtFrame({
           </div>
 
           <div className="taught-rule">
-            <p className="taught-rule-label">Rule</p>
+            <p className="taught-rule-label">{labels.rule}</p>
             <p className="taught-rule-text">
               <MathText text={taught.rule} />
             </p>
@@ -273,11 +275,12 @@ export default function TaughtFrame({
               notation={taught.formula.notation}
               meaning={taught.formula.meaning}
               example={taught.formula.example}
+              label={labels.formula}
             />
           ) : null}
 
           <div className="taught-quickgo">
-            <p className="taught-quickgo-label">Quick go</p>
+            <p className="taught-quickgo-label">{labels.quickGo}</p>
             <p className="taught-quickgo-prompt">
               <MathText text={taught.quickGo.prompt} />
             </p>
@@ -287,12 +290,12 @@ export default function TaughtFrame({
                 selected={quickSelected}
                 answered={quickAnswered}
                 onChoose={chooseQuick}
-                label="Choose an answer for the quick go"
+                label={labels.chooseQuick}
               />
             ) : (
               <div className="taught-typed">
                 <label className="reading small" htmlFor={quickInputId}>
-                  Your answer
+                  {labels.yourAnswer}
                 </label>
                 <div className="taught-typed-row">
                   <input
@@ -321,7 +324,7 @@ export default function TaughtFrame({
             )}
             {quickAnswered && quickCorrect !== null && (
               <p className={`taught-feedback ${quickCorrect ? "correct" : "wrong"}`} role="status">
-                <strong>{quickCorrect ? "Yes." : "Not quite."}</strong> <MathText text={quickWhy} />
+                <strong>{quickCorrect ? labels.yes : labels.notQuite}</strong> <MathText text={quickWhy} />
               </p>
             )}
           </div>

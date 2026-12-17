@@ -24,7 +24,7 @@ import MathText from "@/components/math-text";
 import { FrameFigureView } from "@/components/frame-figure";
 import { LessonFigure } from "@/components/lesson-figure";
 import { FormulaPanel } from "@/components/formula-panel";
-import { studioChrome } from "@/lib/lesson-studio-i18n";
+import { studioChrome, taughtChrome } from "@/lib/lesson-studio-i18n";
 import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
@@ -111,6 +111,7 @@ function paragraphsWithTermsMarkup(paragraphs: readonly string[], terms?: readon
  *  had one attempt. The plain client reveals the block and marks the answer. */
 function taughtFrameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnType<typeof studioChrome>) {
   const taught = frame.taught!;
+  const labels = taughtChrome(language);
   const hasChoices = Boolean(taught.choices && taught.choices.length > 0);
   const quickHasChoices = Boolean(taught.quickGo.choices && taught.quickGo.choices.length > 0);
   const paragraphs = paragraphsWithTermsMarkup(taught.paragraphs, taught.keyTerms);
@@ -131,13 +132,13 @@ function taughtFrameMarkup(frame: StoryboardFrame, language: string, chrome: Ret
         <span className="lesson-frame-step" data-frame-step="1" />
         <span className="lesson-frame-kind">{frame.eyebrow}</span>
       </div>
-      <h2 className="lesson-frame-title" lang={language} data-taught-title="1" data-title-after={frame.title}>Your turn</h2>
+      <h2 className="lesson-frame-title" lang={language} data-taught-title="1" data-title-after={frame.title}>{labels.yourTurn}</h2>
       <div className="taught-frame">
         <div className="taught-question">
-          <p className="taught-question-label">Try this first</p>
+          <p className="taught-question-label">{labels.tryThisFirst}</p>
           <p className="taught-question-text"><MathText text={taught.question} /></p>
           {hasChoices ? (
-            <div className="taught-choices" role="group" aria-label="Choose an answer">
+            <div className="taught-choices" role="group" aria-label={labels.chooseAnswer}>
               {taught.choices!.map((choice, index) => (
                 <button
                   key={index}
@@ -153,7 +154,7 @@ function taughtFrameMarkup(frame: StoryboardFrame, language: string, chrome: Ret
             </div>
           ) : (
             <div className="taught-typed">
-              <label className="reading small" htmlFor={`taught-answer-${frame.id}`}>Your answer</label>
+              <label className="reading small" htmlFor={`taught-answer-${frame.id}`}>{labels.yourAnswer}</label>
               <div className="taught-typed-row">
                 <input
                   id={`taught-answer-${frame.id}`}
@@ -186,17 +187,17 @@ function taughtFrameMarkup(frame: StoryboardFrame, language: string, chrome: Ret
             ))}
           </div>
           <div className="taught-rule">
-            <p className="taught-rule-label">Rule</p>
+            <p className="taught-rule-label">{labels.rule}</p>
             <p className="taught-rule-text"><MathText text={taught.rule} /></p>
           </div>
           {taught.formula && (
-            <FormulaPanel notation={taught.formula.notation} meaning={taught.formula.meaning} example={taught.formula.example} />
+            <FormulaPanel notation={taught.formula.notation} meaning={taught.formula.meaning} example={taught.formula.example} label={labels.formula} />
           )}
           <div className="taught-quickgo">
-            <p className="taught-quickgo-label">Quick go</p>
+            <p className="taught-quickgo-label">{labels.quickGo}</p>
             <p className="taught-quickgo-prompt"><MathText text={taught.quickGo.prompt} /></p>
             {quickHasChoices ? (
-              <div className="taught-choices" role="group" aria-label="Quick go">
+              <div className="taught-choices" role="group" aria-label={labels.quickGo}>
                 {taught.quickGo.choices!.map((choice, index) => (
                   <button
                     key={index}
@@ -212,7 +213,7 @@ function taughtFrameMarkup(frame: StoryboardFrame, language: string, chrome: Ret
               </div>
             ) : (
               <div className="taught-typed">
-                <label className="reading small" htmlFor={`taught-quick-${frame.id}`}>Your answer</label>
+                <label className="reading small" htmlFor={`taught-quick-${frame.id}`}>{labels.yourAnswer}</label>
                 <div className="taught-typed-row">
                   <input
                     id={`taught-quick-${frame.id}`}
@@ -242,6 +243,7 @@ function taughtFrameMarkup(frame: StoryboardFrame, language: string, chrome: Ret
 /** The inner markup of one walkthrough frame, rendered by the SAME components
  *  as the React studio so maths, figures and accessible names cannot drift. */
 function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnType<typeof studioChrome>): string {
+  const labels = taughtChrome(language);
   if (frame.taught) return renderToStaticMarkup(taughtFrameMarkup(frame, language, chrome));
   if (frame.trap) {
     return renderToStaticMarkup(
@@ -250,18 +252,18 @@ function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnTyp
           <span className="lesson-frame-step" data-frame-step="1" />
           <span className="lesson-frame-kind">{frame.eyebrow}</span>
         </div>
-        <h2 className="lesson-frame-title" lang={language}>Watch out</h2>
+        <h2 className="lesson-frame-title" lang={language}>{labels.watchOut}</h2>
         <div className="taught-trap">
           <div className="taught-trap-row">
-            <p className="taught-trap-label">The wrong idea</p>
+            <p className="taught-trap-label">{labels.wrongIdea}</p>
             <p className="taught-trap-belief"><MathText text={frame.trap.belief} /></p>
           </div>
           <div className="taught-trap-row">
-            <p className="taught-trap-label">Why it fails</p>
+            <p className="taught-trap-label">{labels.whyItFails}</p>
             <p className="reading taught-trap-text"><MathText text={frame.trap.why} /></p>
           </div>
           <div className="taught-trap-row">
-            <p className="taught-trap-label">The fix</p>
+            <p className="taught-trap-label">{labels.theFix}</p>
             <p className="reading taught-trap-text"><MathText text={frame.trap.fix} /></p>
           </div>
         </div>
@@ -284,14 +286,14 @@ function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnTyp
             <li key={index} className="lesson-flow-step">
               <span className="lesson-flow-number" aria-hidden>{index + 1}</span>
               <div>
-                <span className="visually-hidden">Step {index + 1} </span>
+                <span className="visually-hidden">{labels.step(index + 1)} </span>
                 <p className="lesson-flow-move"><MathText text={step.move} /></p>
-                <p className="small muted taught-example-why">Why: <MathText text={step.why} /></p>
+                <p className="small muted taught-example-why">{labels.why} <MathText text={step.why} /></p>
               </div>
             </li>
           ))}
         </ol>
-        <p className="lesson-flow-answer"><span>Answer</span><MathText text={frame.example.answer} /></p>
+        <p className="lesson-flow-answer"><span>{labels.answer}</span><MathText text={frame.example.answer} /></p>
         <div className="lesson-frame-audio">
           <SpeakMarkup label={chrome.readFrame} text={[frame.example.prompt, ...frame.example.steps.flatMap((step) => [step.move, step.why]), frame.example.answer].join(" ")} lang={language} />
         </div>
@@ -306,7 +308,7 @@ function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnTyp
           <span className="lesson-frame-kind">{frame.eyebrow}</span>
         </div>
         <h2 className="lesson-frame-title" lang={language}>{frame.title}</h2>
-        <FormulaPanel notation={frame.notation} meaning={frame.body} example={frame.caption} />
+        <FormulaPanel notation={frame.notation} meaning={frame.body} example={frame.caption} label={labels.formula} />
         {frame.figure && (
           <div lang={language}>
             <LessonFigure spec={frame.figure.spec} caption={frame.figure.caption} />
@@ -475,7 +477,11 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     .join(" ")
     .trim();
 
+  const taughtLabels = taughtChrome(language);
   const chromeData = {
+    taughtYes: taughtLabels.yes,
+    taughtNo: taughtLabels.notQuite,
+    taughtAnswerPrefix: language === "es" ? "La respuesta es " : "The answer is ",
     title: chrome.title,
     lead: chrome.lead,
     listenRecap: chrome.listenRecap,
@@ -602,6 +608,11 @@ export function buildLessonHtml(
     // Bengali is left to right. The language attribute keeps Bengali shaping
     // and read-aloud voices correct, while formula blocks stay isolated LTR.
     html = html.replace(/<html\b[^>]*>/i, '<html lang="bn" dir="ltr">');
+  } else if (language === "es") {
+    // Spanish uses Latin script and reads left to right. The language attribute
+    // keeps Spanish shaping and read-aloud voices correct, while formula blocks
+    // stay isolated LTR.
+    html = html.replace(/<html\b[^>]*>/i, '<html lang="es" dir="ltr">');
   }
 
   // Framework preloads/modulepreloads would still make the browser fetch JS.

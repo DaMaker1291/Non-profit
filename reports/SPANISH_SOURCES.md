@@ -149,3 +149,40 @@ The main regional differences are:
 | energy-changes | cambio de entalpía; entalpía; energía de enlace; energía de activación; capacidad calorífica específica | entalpía; energía de enlace; calor específico |
 | cells | célula; membrana plasmática; citoplasma; orgánulos; cloroplasto; mitocondria | organelos; célula procariota; célula eucariota |
 | photosynthesis | fotosíntesis; clorofila; cloroplasto; factores limitantes; estomas; xilema; floema | fotosíntesis; clorofila; cloroplasto; factores limitantes |
+
+## Taught-path terms added on 17 December 2026
+
+The 24 Spanish taught overlays use the same subject terms as the base Spanish
+lessons. The following terms were already present in the base Spanish lessons
+but were not in the glossary table above; they are recorded here and flagged
+for the native teacher:
+
+- **Maths:** marcador de posición, subíndice, coeficiente, términos semejantes,
+  términos cruzados, diferencia de dos cuadrados, propiedad del producto nulo,
+  punto de giro, vértice, eje de simetría, ecuación de primer grado,
+  factorización en primos, notación de potencia, máximo común divisor, mínimo
+  común múltiplo, fracción equivalente, fracción propia, decimal finito,
+  decimal periódico, radicales semejantes, conjugado.
+- **Chemistry:** número de Avogadro, masa molar relativa, proporción en moles,
+  ecuación ajustada, cociente, exceso, entalpías de enlace, capacidad
+  calorífica específica, energía de activación, catalizador.
+- **Biology and physics:** desnaturalización, prueba justa, punto de
+  compensación, intercambio neto, bicóncava, hemoglobina, pared celular,
+  vacuola, respiración, amperímetro, voltímetro, termistor, diodo, resistencia
+  total.
+
+These are standard Spanish school terms. The DLE entries for **coeficiente**,
+**subíndice**, **vértice**, **hemoglobina**, **vacuola**, **respiración** and
+**desnaturalización** are at <https://dle.rae.es/>. The curriculum sources above
+use **masa molar**, **entalpía**, **orgánulos**, **fotosíntesis** and **reactivo
+limitante**. The teacher should confirm local usage.
+
+The taught-path interface uses **Tu turno** (Your turn), **Prueba esto
+primero** (Try this first), **Regla** (Rule), **Prueba rápida** (Quick go),
+**Fórmula** (Formula), **Cuidado** (Watch out), **La idea equivocada** (The
+wrong idea), **Por qué falla** (Why it fails), **La corrección** (The fix),
+**Compruébalo** (Check yourself), **Idea 1 de 4** (Idea 1 of 4), **Sí.** /
+**No exactamente.** (Yes. / Not quite.), **La respuesta es …** (The answer is
+…) and **Más práctica** (More practice). These are interface wording, not
+curriculum terms; they are flagged for the native teacher in
+`reports/SPANISH_REVIEW.md`.

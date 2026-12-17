@@ -83,6 +83,11 @@ ok(!/electron/i.test(N.spokenText("because −7 is further left")), "speech: a w
 ok(N.spokenText("opposite/hypotenuse").includes("opposite/hypotenuse") && N.spokenText("d/dx").includes("d/dx"), "speech: mathematical slashes are kept, not stripped as paths");
 ok(N.spokenText("H₀").includes("H zero") && N.spokenText("4x¹⁰").includes("10"), "speech: subscript and superscript numbers are not dropped or split");
 ok(!/```|`/.test(N.spokenText("`const x = 1` and ```py\nprint(1)\n```")), "speech: code is never read");
+ok(!/⁻|₂|→/.test(N.spokenTextEs("2e⁻ H₂O CO₂ →")), "Spanish speech: no symbol survives into the voice");
+ok(N.spokenTextEs("H₂O").includes("agua"), "Spanish speech: H₂O is agua");
+ok(N.spokenTextEs("6.02 × 10²³").includes("elevado a 23"), "Spanish speech: 10²³ is elevado a 23");
+ok(CFG.hasRecordedAudio("es"), "Spanish audio: es is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "es") === "/audio/es/maths/place-value/start.m4a", "Spanish audio: path is under /audio/es");
 ok(N.sentenceCount("One. Two.") === 2 && N.sentenceCount("2.6. The answer") === 1, "speech: a decimal does not end a sentence");
 ok(F.shortCaption("One short sentence. Two short sentences. Three sentences are too many.", 30).split(".").length <= 3, "speech: a frame caption is trimmed to two sentences");
 
@@ -139,6 +144,71 @@ for (const subject of SUBJECTS) {
 }
 ok(totalLessons === 136, `the five audio subjects have their full authored set (${totalLessons} lessons)`);
 ok(totalFrames >= totalLessons * 12, `the audio-first route is complete (${totalFrames} frames)`);
+
+// ── 2b. Spanish taught lessons: the same frame rules, Spanish audio ─────────
+const ES = require("../.verify/lessons/authored/es/index.js");
+let spanishReport = null;
+try {
+  spanishReport = JSON.parse(readFileSync(join(ROOT, "audit", "spanish-audio.json"), "utf8"));
+} catch {
+  spanishReport = null;
+}
+ok(Boolean(spanishReport), "Spanish audio: audit/spanish-audio.json exists");
+let spanishLessons = 0;
+let spanishFrames = 0;
+for (const lesson of ES.SPANISH_LESSONS) {
+  spanishLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `es/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "es");
+  spanishFrames += frames.length;
+  ok(frames.length >= 12, `es/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `es/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `es/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(N.wordCount(frame.caption) <= CONFIG.maxWords + 8, `${where}: the caption is short (${N.wordCount(frame.caption)} words)`);
+    ok(Boolean(frame.figure?.spec?.kind), `${where}: has a picture or diagram`);
+    ok(frame.audio.startsWith(`/audio/es/${lesson.subject}/`), `${where}: audio is a checked-in Spanish public file`);
+    const file = publicFile(frame.audio);
+    ok(existsSync(file), `${where}: audio exists in the build (${frame.audio})`);
+    if (existsSync(file)) {
+      const size = statSync(file).size;
+      bytes += size;
+      ok(size > 0, `${where}: audio is not empty`);
+    }
+    ok(frame.speech.length > 0, `${where}: has spoken text`);
+    ok(!/⁻|₂|→/.test(frame.speech), `${where}: the voice reads meaning, not symbols`);
+    const row = spanishReport?.frames?.[where];
+    ok(Boolean(row), `${where}: measured in audit/spanish-audio.json`);
+    if (row) {
+      ok(row.rules?.loudness === true, `${where}: loudness is -16 LUFS +/- 1`);
+      ok(row.rules?.truePeak === true, `${where}: true peak is below -1.5 dBFS`);
+      ok(row.rules?.gap === true, `${where}: gap is at most 0.5 s`);
+      ok(row.rules?.padding === true, `${where}: padding is at most 0.2 s`);
+      ok(row.rules?.clipping === true, `${where}: no clipping`);
+    }
+  }
+  const lessonRow = spanishReport?.lessons?.[`${lesson.subject}/${lesson.conceptId}`];
+  ok(Boolean(lessonRow), `es/${lesson.subject}/${lesson.conceptId}: lesson rollup exists`);
+  ok(
+    lessonRow?.wpm >= 120 && lessonRow?.wpm <= 145,
+    `es/${lesson.subject}/${lesson.conceptId}: lesson WPM is 120-145 (${lessonRow?.wpm})`,
+  );
+  ok(bytes > 0, `es/${lesson.subject}/${lesson.conceptId}: audio bytes measured`);
+  ok(bytes <= CONFIG.maxLessonBytes, `es/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
+}
+ok(spanishLessons === 24, `Spanish audio: all 24 draft lessons are checked (${spanishLessons})`);
+ok(spanishFrames >= spanishLessons * 12, `Spanish audio: the sequence is complete (${spanishFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "es"));
+  ok(existsSync(audioFile), `es/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "es")})`);
+  const row = spanishReport?.frames?.[`es/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.pass), `es/${subject}: the instruction clip passes the frame rules`);
+  ok(row?.rules?.wpm === true, `es/${subject}: the instruction clip WPM is 120-145`);
+}
 
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);
