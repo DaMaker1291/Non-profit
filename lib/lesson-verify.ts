@@ -507,6 +507,36 @@ export function auditLesson(lesson: AuthoredLesson): LessonProblem[] {
     }
   }
 
+  // ── 7. The taught path, when present ───────────────────────────────────────
+  for (const [index, section] of lesson.explanation.entries()) {
+    const taught = section.taught;
+    if (!taught) continue;
+    const where = `taught idea ${index + 1}`;
+    if (taught.paragraphs.length === 0) add(`${where}: no explanation paragraphs`);
+    for (const paragraph of taught.paragraphs) {
+      if (wordCount(paragraph) < 8) add(`${where}: an explanation paragraph is under 8 words`);
+    }
+    if (!taught.question.trim()) add(`${where}: no opening question`);
+    if (!taught.why.trim()) add(`${where}: no feedback reason`);
+    if (!taught.rule.trim()) add(`${where}: no one-sentence rule`);
+    if (!taught.quickGo.prompt.trim()) add(`${where}: quick go has no prompt`);
+    const hasChoices = Boolean(taught.choices && taught.choices.length > 0);
+    const hasTyped = Boolean((taught.accepted && taught.accepted.length > 0) || taught.answer);
+    if (!hasChoices && !hasTyped) add(`${where}: opening question has no way to answer`);
+    if (hasChoices && !taught.choices!.some((choice) => choice.correct)) add(`${where}: opening question has no correct choice`);
+    if (hasChoices && taught.choices!.some((choice) => !choice.why.trim())) add(`${where}: a choice has no feedback reason`);
+    const quickHasChoices = Boolean(taught.quickGo.choices && taught.quickGo.choices.length > 0);
+    const quickHasTyped = Boolean((taught.quickGo.accepted && taught.quickGo.accepted.length > 0) || taught.quickGo.answer);
+    if (!quickHasChoices && !quickHasTyped) add(`${where}: quick go has no way to answer`);
+    if (!quickHasChoices && !taught.quickGo.why.trim()) add(`${where}: quick go has no feedback reason`);
+    if (quickHasChoices && !taught.quickGo.choices!.some((choice) => choice.correct)) add(`${where}: quick go has no correct choice`);
+    if (quickHasChoices && taught.quickGo.choices!.some((choice) => !choice.why.trim())) add(`${where}: a quick go choice has no feedback reason`);
+    const haystack = taught.paragraphs.join(" ").toLowerCase();
+    for (const term of taught.keyTerms ?? []) {
+      if (!haystack.includes(term.toLowerCase())) add(`${where}: key term "${term}" is not in the explanation`);
+    }
+  }
+
   return out;
 }
 

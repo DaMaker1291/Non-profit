@@ -1,4 +1,5 @@
 import type { AuthoredLesson } from "../../lesson-contract";
+import { PHYSICS_TAUGHT } from "./physics-taught";
 import { MATHS_FRACTIONS } from "./maths-fractions";
 import { PHYSICS_CIRCUITS } from "./physics-circuits";
 import { PHYSICS_ENERGY } from "./physics-energy";
@@ -509,7 +510,42 @@ export const AUTHORED_LESSONS: readonly AuthoredLesson[] = [
   MATHS_CIRCLE_GEOMETRY_ADV,
   MATHS_NUMBER_BASES,
   MATHS_LOGIC_MATHS,
-];
+].map(applyTaughtPath);
+
+/** Overlay the question-first taught path on the physics lessons that have one.
+ *  The original lesson files keep their representations, worked examples,
+ *  misconceptions, guided practice and assessment. The original explanation
+ *  paragraphs stay in place so the translation structure and lesson contract
+ *  keep matching; the taught frame reads its own `taught.paragraphs` instead. */
+function applyTaughtPath(lesson: AuthoredLesson): AuthoredLesson {
+  const taught = PHYSICS_TAUGHT[lesson.conceptId];
+  if (!taught || lesson.subject !== "physics") return lesson;
+  return {
+    ...lesson,
+    introduction: { hook: taught.hook, why: taught.why },
+    explanation: lesson.explanation.map((original, index) => {
+      const section = taught.sections[index];
+      if (!section) return original;
+      return {
+        ...original,
+        heading: section.heading,
+        taught: {
+          paragraphs: section.paragraphs,
+          question: section.question,
+          ...(section.choices ? { choices: section.choices } : {}),
+          ...(section.accepted ? { accepted: section.accepted } : {}),
+          ...(section.answer ? { answer: section.answer } : {}),
+          why: section.why,
+          rule: section.rule,
+          quickGo: section.quickGo,
+          ...(section.keyTerms ? { keyTerms: section.keyTerms } : {}),
+          ...(section.formula ? { formula: section.formula } : {}),
+        },
+      };
+    }),
+    summary: taught.summary ?? lesson.summary,
+  };
+}
 
 export const AUTHORED_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   AUTHORED_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),

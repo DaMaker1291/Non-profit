@@ -23,6 +23,7 @@ import { renderToStaticMarkup } from "react-dom/server.edge";
 import MathText from "@/components/math-text";
 import { FrameFigureView } from "@/components/frame-figure";
 import { LessonFigure } from "@/components/lesson-figure";
+import { FormulaPanel } from "@/components/formula-panel";
 import { studioChrome } from "@/lib/lesson-studio-i18n";
 import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
@@ -71,9 +72,252 @@ function isDrawnNotation(kind: string | undefined): boolean {
   return Boolean(kind && /^(maths|physics|chemistry)\./.test(kind));
 }
 
+interface TextPart {
+  readonly text: string;
+  readonly bold: boolean;
+}
+
+/** Bold the first use of each key term across the idea's paragraphs. */
+function paragraphsWithTermsMarkup(paragraphs: readonly string[], terms?: readonly string[]): TextPart[][] {
+  const seen = new Set<string>();
+  return paragraphs.map((paragraph) => {
+    if (!terms || terms.length === 0) return [{ text: paragraph, bold: false }];
+    const lower = paragraph.toLowerCase();
+    const ranges: { start: number; end: number }[] = [];
+    for (const term of terms) {
+      const key = term.trim().toLowerCase();
+      if (!key || seen.has(key)) continue;
+      const at = lower.indexOf(key);
+      if (at < 0) continue;
+      if (ranges.some((range) => at < range.end && at + key.length > range.start)) continue;
+      ranges.push({ start: at, end: at + key.length });
+      seen.add(key);
+    }
+    ranges.sort((a, b) => a.start - b.start);
+    const parts: TextPart[] = [];
+    let cursor = 0;
+    for (const range of ranges) {
+      if (range.start > cursor) parts.push({ text: paragraph.slice(cursor, range.start), bold: false });
+      parts.push({ text: paragraph.slice(range.start, range.end), bold: true });
+      cursor = range.end;
+    }
+    if (cursor < paragraph.length) parts.push({ text: paragraph.slice(cursor), bold: false });
+    return parts;
+  });
+}
+
+/** The question-first frame. The question is visible immediately; the
+ *  explanation, rule, formula and quick go stay hidden until the learner has
+ *  had one attempt. The plain client reveals the block and marks the answer. */
+function taughtFrameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnType<typeof studioChrome>) {
+  const taught = frame.taught!;
+  const hasChoices = Boolean(taught.choices && taught.choices.length > 0);
+  const quickHasChoices = Boolean(taught.quickGo.choices && taught.quickGo.choices.length > 0);
+  const paragraphs = paragraphsWithTermsMarkup(taught.paragraphs, taught.keyTerms);
+  const speechBefore = [taught.question, ...(taught.choices?.map((choice) => choice.text) ?? [])].filter(Boolean).join(" ");
+  const speechAfter = [
+    taught.question,
+    ...taught.paragraphs,
+    taught.rule,
+    taught.formula?.notation,
+    taught.formula?.meaning,
+    taught.formula?.example,
+    taught.quickGo.prompt,
+    ...(taught.quickGo.choices?.map((choice) => choice.text) ?? []),
+  ].filter(Boolean).join(" ");
+  return (
+    <>
+      <div className="lesson-frame-top">
+        <span className="lesson-frame-step" data-frame-step="1" />
+        <span className="lesson-frame-kind">{frame.eyebrow}</span>
+      </div>
+      <h2 className="lesson-frame-title" lang={language} data-taught-title="1" data-title-after={frame.title}>Your turn</h2>
+      <div className="taught-frame">
+        <div className="taught-question">
+          <p className="taught-question-label">Try this first</p>
+          <p className="taught-question-text"><MathText text={taught.question} /></p>
+          {hasChoices ? (
+            <div className="taught-choices" role="group" aria-label="Choose an answer">
+              {taught.choices!.map((choice, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  className="taught-choice"
+                  data-taught-choice="1"
+                  data-correct={choice.correct ? "true" : "false"}
+                  data-why={choice.why}
+                >
+                  <MathText text={choice.text} />
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="taught-typed">
+              <label className="reading small" htmlFor={`taught-answer-${frame.id}`}>Your answer</label>
+              <div className="taught-typed-row">
+                <input
+                  id={`taught-answer-${frame.id}`}
+                  className="input"
+                  data-taught-input="1"
+                  data-accepted={JSON.stringify([...(taught.accepted ?? []), ...(taught.answer ? [taught.answer] : [])])}
+                  data-answer={taught.answer ?? ""}
+                  data-why={taught.why}
+                />
+                <button type="button" className="btn small taught-check" data-taught-check="1" disabled>
+                  {chrome.checkLabel}
+                </button>
+              </div>
+            </div>
+          )}
+          <p className="taught-feedback" data-taught-feedback="1" role="status" hidden />
+        </div>
+        <div className="taught-reveal" data-taught-reveal="1" hidden>
+          <div className="taught-explanation">
+            {paragraphs.map((parts, index) => (
+              <p key={index} className="reading lesson-text taught-paragraph">
+                {parts.map((part, partIndex) =>
+                  part.bold ? (
+                    <strong key={partIndex}><MathText text={part.text} /></strong>
+                  ) : (
+                    <MathText key={partIndex} text={part.text} />
+                  ),
+                )}
+              </p>
+            ))}
+          </div>
+          <div className="taught-rule">
+            <p className="taught-rule-label">Rule</p>
+            <p className="taught-rule-text"><MathText text={taught.rule} /></p>
+          </div>
+          {taught.formula && (
+            <FormulaPanel notation={taught.formula.notation} meaning={taught.formula.meaning} example={taught.formula.example} />
+          )}
+          <div className="taught-quickgo">
+            <p className="taught-quickgo-label">Quick go</p>
+            <p className="taught-quickgo-prompt"><MathText text={taught.quickGo.prompt} /></p>
+            {quickHasChoices ? (
+              <div className="taught-choices" role="group" aria-label="Quick go">
+                {taught.quickGo.choices!.map((choice, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    className="taught-choice"
+                    data-taught-quick-choice="1"
+                    data-correct={choice.correct ? "true" : "false"}
+                    data-why={choice.why}
+                  >
+                    <MathText text={choice.text} />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="taught-typed">
+                <label className="reading small" htmlFor={`taught-quick-${frame.id}`}>Your answer</label>
+                <div className="taught-typed-row">
+                  <input
+                    id={`taught-quick-${frame.id}`}
+                    className="input"
+                    data-taught-quick-input="1"
+                    data-accepted={JSON.stringify([...(taught.quickGo.accepted ?? []), ...(taught.quickGo.answer ? [taught.quickGo.answer] : [])])}
+                    data-answer={taught.quickGo.answer ?? ""}
+                    data-why={taught.quickGo.why ?? ""}
+                  />
+                  <button type="button" className="btn small taught-check" data-taught-quick-check="1" disabled>
+                    {chrome.checkLabel}
+                  </button>
+                </div>
+              </div>
+            )}
+            <p className="taught-feedback" data-taught-quick-feedback="1" role="status" hidden />
+          </div>
+        </div>
+      </div>
+      <div className="lesson-frame-audio" data-speak-after={speechAfter}>
+        <SpeakMarkup label={chrome.readFrame} text={speechBefore} lang={language} />
+      </div>
+    </>
+  );
+}
+
 /** The inner markup of one walkthrough frame, rendered by the SAME components
  *  as the React studio so maths, figures and accessible names cannot drift. */
 function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnType<typeof studioChrome>): string {
+  if (frame.taught) return renderToStaticMarkup(taughtFrameMarkup(frame, language, chrome));
+  if (frame.trap) {
+    return renderToStaticMarkup(
+      <>
+        <div className="lesson-frame-top">
+          <span className="lesson-frame-step" data-frame-step="1" />
+          <span className="lesson-frame-kind">{frame.eyebrow}</span>
+        </div>
+        <h2 className="lesson-frame-title" lang={language}>Watch out</h2>
+        <div className="taught-trap">
+          <div className="taught-trap-row">
+            <p className="taught-trap-label">The wrong idea</p>
+            <p className="taught-trap-belief"><MathText text={frame.trap.belief} /></p>
+          </div>
+          <div className="taught-trap-row">
+            <p className="taught-trap-label">Why it fails</p>
+            <p className="reading taught-trap-text"><MathText text={frame.trap.why} /></p>
+          </div>
+          <div className="taught-trap-row">
+            <p className="taught-trap-label">The fix</p>
+            <p className="reading taught-trap-text"><MathText text={frame.trap.fix} /></p>
+          </div>
+        </div>
+        <div className="lesson-frame-audio">
+          <SpeakMarkup label={chrome.readFrame} text={[frame.trap.belief, frame.trap.why, frame.trap.fix].join(" ")} lang={language} />
+        </div>
+      </>,
+    );
+  }
+  if (frame.example) {
+    return renderToStaticMarkup(
+      <>
+        <div className="lesson-frame-top">
+          <span className="lesson-frame-step" data-frame-step="1" />
+          <span className="lesson-frame-kind">{frame.eyebrow}</span>
+        </div>
+        <h2 className="lesson-frame-title" lang={language}>{frame.example.prompt}</h2>
+        <ol className="lesson-flow-steps taught-example-steps">
+          {frame.example.steps.map((step, index) => (
+            <li key={index} className="lesson-flow-step">
+              <span className="lesson-flow-number" aria-hidden>{index + 1}</span>
+              <div>
+                <span className="visually-hidden">Step {index + 1} </span>
+                <p className="lesson-flow-move"><MathText text={step.move} /></p>
+                <p className="small muted taught-example-why">Why: <MathText text={step.why} /></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="lesson-flow-answer"><span>Answer</span><MathText text={frame.example.answer} /></p>
+        <div className="lesson-frame-audio">
+          <SpeakMarkup label={chrome.readFrame} text={[frame.example.prompt, ...frame.example.steps.flatMap((step) => [step.move, step.why]), frame.example.answer].join(" ")} lang={language} />
+        </div>
+      </>,
+    );
+  }
+  if (frame.notation && isDrawnNotation(frame.notationKind)) {
+    return renderToStaticMarkup(
+      <>
+        <div className="lesson-frame-top">
+          <span className="lesson-frame-step" data-frame-step="1" />
+          <span className="lesson-frame-kind">{frame.eyebrow}</span>
+        </div>
+        <h2 className="lesson-frame-title" lang={language}>{frame.title}</h2>
+        <FormulaPanel notation={frame.notation} meaning={frame.body} example={frame.caption} />
+        {frame.figure && (
+          <div lang={language}>
+            <LessonFigure spec={frame.figure.spec} caption={frame.figure.caption} />
+          </div>
+        )}
+        <div className="lesson-frame-audio">
+          <SpeakMarkup label={chrome.readFrame} text={frame.speech} lang={language} />
+        </div>
+      </>,
+    );
+  }
   return renderToStaticMarkup(
     <>
       <div className="lesson-frame-top">
@@ -86,16 +330,11 @@ function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnTyp
       <p className="lesson-frame-body" lang={language}>
         <MathText text={frame.body} />
       </p>
-      {frame.notation &&
-        (isDrawnNotation(frame.notationKind) ? (
-          <div className="lesson-frame-notation math-notation" lang={language} style={{ whiteSpace: "pre-wrap" }}>
-            <MathText text={frame.notation} />
-          </div>
-        ) : (
-          <pre className="code-block small lesson-frame-notation" lang={language} style={{ whiteSpace: "pre-wrap" }}>
-            {frame.notation}
-          </pre>
-        ))}
+      {frame.notation && (
+        <pre className="code-block small lesson-frame-notation" lang={language} style={{ whiteSpace: "pre-wrap" }}>
+          {frame.notation}
+        </pre>
+      )}
       {frame.caption && !frame.figure && (
         <p className="lesson-frame-caption" lang={language}>
           <MathText text={frame.caption} />
@@ -129,6 +368,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     const words = frame.speech.trim().split(/\s+/).filter(Boolean).length;
     return {
       kind: frame.kind,
+      taught: Boolean(frame.taught),
       speech: frame.speech,
       delay: Math.min(120000, Math.max(7000, words * 350)),
     };

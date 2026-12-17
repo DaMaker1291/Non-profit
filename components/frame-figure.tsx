@@ -253,6 +253,51 @@ function CircleSector({ spec }: { spec: Extract<FrameFigureSpec, { kind: "frame-
   );
 }
 
+/** A ray crossing a boundary. Both angles are drawn from the dashed normal,
+ *  because measuring from the surface is the commonest ray-diagram error. */
+function OpticsRay({ spec }: { spec: Extract<FrameFigureSpec, { kind: "optics-ray" }> }) {
+  const W = 300;
+  const H = 190;
+  const cx = 150;
+  const cy = 95;
+  const reach = 84;
+  const rad = (deg: number) => (deg * Math.PI) / 180;
+  const incident = Math.max(1, Math.min(80, spec.incidentDegrees));
+  const refracted = Math.max(1, Math.min(80, spec.refractedDegrees));
+  const inX = cx - reach * Math.sin(rad(incident));
+  const inY = cy - reach * Math.cos(rad(incident));
+  const outX = cx + reach * Math.sin(rad(refracted));
+  const outY = cy + reach * Math.cos(rad(refracted));
+  const arcR = 34;
+  const inArcX = cx - arcR * Math.sin(rad(incident));
+  const inArcY = cy - arcR * Math.cos(rad(incident));
+  const outArcX = cx + arcR * Math.sin(rad(refracted));
+  const outArcY = cy + arcR * Math.cos(rad(refracted));
+  const inLabelX = cx - (arcR + 14) * Math.sin(rad(incident));
+  const inLabelY = cy - (arcR + 14) * Math.cos(rad(incident));
+  const outLabelX = cx + (arcR + 14) * Math.sin(rad(refracted));
+  const outLabelY = cy + (arcR + 14) * Math.cos(rad(refracted));
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} role="presentation" aria-hidden="true">
+      <text x={18} y={28} fontSize={18} fontWeight={650} fill="var(--text-muted)">{spec.topLabel}</text>
+      <text x={18} y={174} fontSize={18} fontWeight={650} fill="var(--text-muted)">{spec.bottomLabel}</text>
+      <line x1={18} y1={cy} x2={W - 18} y2={cy} stroke="var(--line)" strokeWidth={2} />
+      <line x1={cx} y1={10} x2={cx} y2={H - 10} stroke="var(--text-muted)" strokeWidth={1.5} strokeDasharray="5 5" />
+      <line x1={inX} y1={inY} x2={cx} y2={cy} stroke="var(--accent)" strokeWidth={2.6} strokeLinecap="round" />
+      <line x1={cx} y1={cy} x2={outX} y2={outY} stroke="var(--accent)" strokeWidth={2.6} strokeLinecap="round" />
+      <circle cx={cx} cy={cy} r={4} fill="var(--accent)" />
+      <path d={`M ${cx} ${cy - arcR} A ${arcR} ${arcR} 0 0 0 ${inArcX} ${inArcY}`} fill="none" stroke="var(--accent-ink)" strokeWidth={2} />
+      <path d={`M ${cx} ${cy + arcR} A ${arcR} ${arcR} 0 0 0 ${outArcX} ${outArcY}`} fill="none" stroke="var(--accent-ink)" strokeWidth={2} />
+      <text x={inLabelX} y={inLabelY + 5} textAnchor="middle" fontSize={20} fontWeight={700} fill="var(--accent-ink)">
+        {`${Math.round(incident)}°`}
+      </text>
+      <text x={outLabelX} y={outLabelY + 5} textAnchor="middle" fontSize={20} fontWeight={700} fill="var(--accent-ink)">
+        {`${Math.round(refracted)}°`}
+      </text>
+    </svg>
+  );
+}
+
 export function FrameFigureView({ figure }: { figure: FrameFigure }) {
   return (
     <div
@@ -270,6 +315,8 @@ export function FrameFigureView({ figure }: { figure: FrameFigure }) {
         <Bars spec={figure.spec} />
       ) : figure.spec.kind === "frame-circle" ? (
         <CircleSector spec={figure.spec} />
+      ) : figure.spec.kind === "optics-ray" ? (
+        <OpticsRay spec={figure.spec} />
       ) : (
         <FrameWave spec={figure.spec} />
       )}

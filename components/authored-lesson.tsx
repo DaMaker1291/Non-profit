@@ -4,6 +4,7 @@ import type { AuthoredLesson } from "@/lib/lesson-contract";
 import { AssessmentBlock } from "./authored-assessment";
 import { AuthoredLessonTeaching } from "./authored-lesson-teaching";
 import { LessonFigure } from "./lesson-figure";
+import { FormulaPanel } from "./formula-panel";
 import { lessonScope, lessonSections } from "@/lib/lesson-timing";
 import { clientAssessmentView } from "@/lib/lesson-assessment";
 import AttemptFirst from "./attempt-first";
@@ -428,20 +429,29 @@ export function AuthoredLessonReading({
           label={ui.representations(lesson.representations.length)}
           heading={ui.representations(lesson.representations.length)}
         >
-          {lesson.representations.map((block) => (
-            <figure key={block.id} className="authored-block" data-block={block.kind}>
-              <p className="reading" style={{ marginBottom: 8 }}>{block.body}</p>
-              {block.notation && (
-                <pre className="code-block small" style={{ whiteSpace: "pre-wrap", margin: 0 }}>{block.notation}</pre>
-              )}
-              {block.figure && (
-                <LessonFigure spec={block.figure.spec} caption={block.figure.caption} />
-              )}
-              {block.caption && (
-                <figcaption className="small muted reading" style={{ marginTop: 8 }}>{block.caption}</figcaption>
-              )}
-            </figure>
-          ))}
+          {lesson.representations.map((block) => {
+            const drawn = Boolean(block.notation && /^(maths|physics|chemistry)\./.test(block.kind));
+            return (
+              <figure key={block.id} className="authored-block" data-block={block.kind}>
+                {drawn ? (
+                  <FormulaPanel notation={block.notation ?? ""} meaning={block.body} example={block.caption} />
+                ) : (
+                  <>
+                    <p className="reading" style={{ marginBottom: 8 }}>{block.body}</p>
+                    {block.notation && (
+                      <pre className="code-block small" style={{ whiteSpace: "pre-wrap", margin: 0 }}>{block.notation}</pre>
+                    )}
+                  </>
+                )}
+                {block.figure && (
+                  <LessonFigure spec={block.figure.spec} caption={block.figure.caption} />
+                )}
+                {!drawn && block.caption && (
+                  <figcaption className="small muted reading" style={{ marginTop: 8 }}>{block.caption}</figcaption>
+                )}
+              </figure>
+            );
+          })}
         </Section>
       )}
 

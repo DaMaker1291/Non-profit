@@ -5825,3 +5825,215 @@ h1 { overflow-wrap: break-word; }
   }
   .hero p.small a { min-width: 44px; justify-content: center; }
 }
+
+/* ── THE TAUGHT PATH ───────────────────────────────────────────────────────
+   A lesson that asks before it tells. The question is the first thing in the
+   frame; the explanation, rule and quick go are revealed only after the
+   learner has had one attempt. The formula panel is a tinted study panel, not
+   an empty input field, and the trap is one clean three-part block. */
+.taught-frame { margin-top: 4px; }
+.taught-question {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent-line);
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+.taught-question-label,
+.taught-rule-label,
+.taught-quickgo-label,
+.taught-formula-label,
+.taught-trap-label {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: var(--t11);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.taught-question-text {
+  margin: 0 0 10px;
+  font-family: var(--font-read);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.taught-note {
+  margin: 8px 0 0;
+  font-size: var(--t14);
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.taught-choices {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.taught-choice {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--t15, 15px);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.taught-choice:hover:not(:disabled) { border-color: var(--accent); }
+.taught-choice:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.taught-choice:disabled { cursor: default; opacity: 1; }
+.taught-choice.selected { border-color: var(--accent); }
+.taught-choice.correct {
+  border-color: var(--mark-correct, var(--accent));
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.taught-choice.wrong {
+  border-color: var(--mark-caution, var(--line));
+  background: var(--surface-sunken);
+  color: var(--text);
+}
+.taught-typed { margin-top: 10px; }
+.taught-typed-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.taught-typed-row .input { flex: 1 1 180px; min-height: 44px; }
+.taught-check { min-height: 44px; }
+.taught-feedback {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  font-size: var(--t15, 15px);
+  line-height: 1.55;
+  color: var(--text);
+}
+.taught-feedback.wrong { border-left-color: var(--mark-caution, var(--text-muted)); }
+.taught-explanation { margin-top: 16px; }
+.taught-paragraph { margin: 0 0 12px; }
+.taught-paragraph:last-child { margin-bottom: 0; }
+.taught-rule {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface-sunken);
+}
+.taught-rule-text {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--text);
+}
+.taught-formula {
+  margin: 14px 0 0;
+  padding: 16px 18px;
+  border: 1px solid var(--accent-line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.taught-formula-math {
+  font-family: var(--font-read);
+  font-size: clamp(1.35rem, 2.6vw, 1.75rem);
+  line-height: 1.5;
+  overflow-x: auto;
+  padding: 2px 0;
+  color: var(--text);
+}
+.taught-formula-meaning {
+  margin: 8px 0 0;
+  font-size: var(--t14);
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+.taught-formula-example {
+  margin: 6px 0 0;
+  font-size: var(--t14);
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+.taught-quickgo {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.taught-quickgo-prompt {
+  margin: 0 0 8px;
+  font-family: var(--font-read);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.taught-trap { margin-top: 12px; display: grid; gap: 14px; }
+.taught-trap-row { min-width: 0; }
+.taught-trap-belief {
+  margin: 0;
+  font-family: var(--font-read);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--text);
+}
+.taught-trap-text {
+  margin: 0;
+  font-size: var(--t15, 15px);
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.taught-example-steps { margin-top: 10px; }
+.taught-example-why { margin-top: 3px; line-height: 1.5; }
+.taught-more { margin-top: 10px; }
+.taught-more + .taught-more { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.taught-section-title { margin: 0 0 10px; }
+
+/* A labelled speaker control gets room for one or two lines, never three. */
+.speak-btn.with-label {
+  width: auto;
+  max-width: 100%;
+  min-width: min(100%, 11rem);
+  min-height: 44px;
+  padding: 8px 14px;
+  gap: 8px;
+  white-space: normal;
+  text-align: left;
+}
+.speak-btn.with-label svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+.speak-btn.with-label span {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+@media (max-width: 560px) {
+  .taught-question, .taught-quickgo, .taught-rule, .taught-formula { padding: 12px 14px; }
+  .taught-question-text { font-size: 1.0625rem; }
+  .taught-formula-math { font-size: 1.35rem; }
+  .taught-typed-row .input { flex: 1 1 100%; }
+  .taught-typed-row .taught-check { flex: 1 1 auto; }
+}
+@media (max-width: 200px) {
+  .taught-choice { padding: 8px 10px; }
+  .taught-question, .taught-quickgo, .taught-rule, .taught-formula { padding: 10px; }
+  .taught-formula-math { font-size: 1.15rem; }
+}

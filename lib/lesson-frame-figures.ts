@@ -61,7 +61,20 @@ export interface CircleSectorSpec {
   readonly noteLabel: string;
 }
 
-export type FrameFigureSpec = PriceCardsSpec | BarPartsSpec | CircleSectorSpec | BarsSpec | FrameWaveSpec;
+/** A ray crossing a boundary, with both angles marked from the normal. The
+ *  normal is the dashed vertical line; the angles are arcs between that line
+ *  and each ray, not between the ray and the surface. */
+export interface OpticsRaySpec {
+  readonly kind: "optics-ray";
+  /** The angle in the first medium, measured from the normal. */
+  readonly incidentDegrees: number;
+  /** The angle in the second medium, measured from the normal. */
+  readonly refractedDegrees: number;
+  readonly topLabel: string;
+  readonly bottomLabel: string;
+}
+
+export type FrameFigureSpec = PriceCardsSpec | BarPartsSpec | CircleSectorSpec | BarsSpec | FrameWaveSpec | OpticsRaySpec;
 
 export interface FrameFigure {
   readonly spec: FrameFigureSpec;
@@ -303,14 +316,14 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
   },
   "light-optics": {
     spec: {
-      kind: "bars",
-      bars: [
-        { label: "in water", value: "22°", weight: 0.73 },
-        { label: "in air", value: "30°", weight: 1 },
-      ],
+      kind: "optics-ray",
+      incidentDegrees: 30,
+      refractedDegrees: 22,
+      topLabel: "air",
+      bottomLabel: "water",
     },
     description:
-      "A ray in air meets water at 30 degrees to the normal. It bends towards the normal, to about 22 degrees, because water is denser than air.",
+      "A ray in air meets the water surface at 30 degrees to the normal. It bends towards the normal in the water, to about 22 degrees, because light travels slower in water than in air.",
   },
 
   "newton-laws": {

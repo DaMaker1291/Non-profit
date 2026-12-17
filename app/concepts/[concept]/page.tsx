@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
+import { TaughtLessonReading } from "@/components/taught-lesson";
 import { DraftNoticeDetails } from "@/components/draft-notice-details";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
 import AudioTranscript from "@/components/audio-transcript";
@@ -188,6 +189,7 @@ export default async function PublicLessonPage(
   const audioFrames = audioFigure ? audioFramesFor(lesson, audioFigure, lessonLang) : [];
 
   const base = siteOrigin();
+  const taught = lesson.explanation.some((section) => Boolean(section.taught));
   const subjectName = subjectLabel(c.subject);
   const assessmentItems = gradableAssessmentRefs(lesson);
   const resourceSet = lessonResourceSet(c.id);
@@ -663,17 +665,21 @@ export default async function PublicLessonPage(
           concept's subject has recorded frames and the lesson language has its
           own recorded set; other translated languages keep the text and device
           read-aloud rather than playing English audio under translated words. */}
-      {isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && (
+      {!taught && isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && (
         <SubjectLesson lesson={lesson} figure={audioFigure} lang={lessonLang} showTranscript={false} />
       )}
 
       {/* THE SPOKEN LESSON IN WORDS, FIRST AND ALWAYS VISIBLE. Reading is the
-          primary path: no speaker, no earphone and no Next press are needed. */}
-      <AudioTranscript
-        frames={audioFrames}
-        lang={lessonLang}
-        heading={lessonLang === "bn" ? "বলা পাঠ পড়ুন" : lessonLang === "ha" ? "Karanta darasin magana" : lessonLang === "hi" ? "बोला गया पाठ पढ़िए" : lessonLang === "vi" ? "Đọc bài học bằng lời" : lessonLang === "ar" ? "اقرأ الدرس المنطوق" : lessonLang === "es" ? "Leer la lección hablada" : lessonLang === "pt" ? "Ler a lição falada" : lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
-      />
+          primary path: no speaker, no earphone and no Next press are needed.
+          Taught-path lessons carry the same words inside the walkthrough, so
+          the separate transcript would be a second copy of the lesson. */}
+      {!taught && (
+        <AudioTranscript
+          frames={audioFrames}
+          lang={lessonLang}
+          heading={lessonLang === "bn" ? "বলা পাঠ পড়ুন" : lessonLang === "ha" ? "Karanta darasin magana" : lessonLang === "hi" ? "बोला गया पाठ पढ़िए" : lessonLang === "vi" ? "Đọc bài học bằng lời" : lessonLang === "ar" ? "اقرأ الدرس المنطوق" : lessonLang === "es" ? "Leer la lección hablada" : lessonLang === "pt" ? "Ler a lição falada" : lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
+        />
+      )}
 
       {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a
           flashcard deck and a quick check built from this lesson, before the
@@ -690,21 +696,30 @@ export default async function PublicLessonPage(
           An authored figure wins only when it draws the SAME kind, because two
           drawings of one relationship are duplication; a different kind is a
           second thing to see, not a replacement. */}
-      {lessonLang === "en" && plan?.figure && !lesson.representations.some((block) =>
+      {!taught && lessonLang === "en" && plan?.figure && !lesson.representations.some((block) =>
         block.figure?.spec.kind === plan.figure?.spec.kind
       ) && (
         <LessonPlanFigure spec={plan.figure.spec} caption={plan.figure.caption} />
       )}
 
-      <AuthoredLessonReading
-        lesson={lesson}
-        learnerId={null}
-        anonymous
-        complete
-        language={lessonLang}
-        nextHref={path.next ? `/concepts/${path.next.id}` : undefined}
-        nextTitle={path.next?.title}
-      />
+      {taught ? (
+        <TaughtLessonReading
+          lesson={lesson}
+          language={lessonLang}
+          nextHref={path.next ? `/concepts/${path.next.id}` : undefined}
+          nextTitle={path.next?.title}
+        />
+      ) : (
+        <AuthoredLessonReading
+          lesson={lesson}
+          learnerId={null}
+          anonymous
+          complete
+          language={lessonLang}
+          nextHref={path.next ? `/concepts/${path.next.id}` : undefined}
+          nextTitle={path.next?.title}
+        />
+      )}
 
       <LessonResourceSet conceptId={c.id} />
 

@@ -1,0 +1,115 @@
+import type { AuthoredLesson } from "@/lib/lesson-contract";
+import { AssessmentBlock } from "./authored-assessment";
+import AttemptFirst from "./attempt-first";
+import { clientAssessmentView } from "@/lib/lesson-assessment";
+import { lessonStatusLabel, lessonUi } from "@/lib/lesson-ui-i18n";
+
+/** The practice half of a taught-path lesson. The teaching itself is the
+ *  walkthrough studio above; this adds the guided practice, the marked check,
+ *  the transfer and retrieval prompts, and the honest provenance footer. */
+export function TaughtLessonReading({
+  lesson,
+  language = "en",
+  nextHref,
+  nextTitle,
+}: {
+  lesson: AuthoredLesson;
+  language?: string;
+  nextHref?: string;
+  nextTitle?: string;
+}) {
+  const ui = lessonUi(language);
+  return (
+    <div className="taught-lesson" lang={language}>
+      {lesson.guidedPractice.length > 0 && (
+        <section id="lesson-guided" className="card" style={{ marginBottom: 18 }} aria-label={ui.guided}>
+          <h2 className="eyebrow">{ui.guided}</h2>
+          <p className="reading small muted" style={{ marginTop: 0 }}>
+            Try each one. A hint is there if you need it, and the answer waits until you have had a go.
+          </p>
+          {lesson.guidedPractice.map((item, index) => (
+            <div key={item.id} style={{ marginTop: 14 }}>
+              <AttemptFirst
+                id={item.id}
+                prompt={`${index + 1}. ${item.prompt}`}
+                hint={item.hint}
+                answer={item.answer}
+                correct={item.feedback.correct}
+                incorrect={item.feedback.incorrect}
+                checkLabel={ui.checkMyAnswer}
+                answerLabel={ui.theAnswer}
+              />
+            </div>
+          ))}
+        </section>
+      )}
+
+      <div id="lesson-assessment">
+        <AssessmentBlock
+          lesson={clientAssessmentView(lesson)}
+          learnerId={null}
+          anonymous
+          language={language}
+          nextHref={nextHref}
+          nextTitle={nextTitle}
+        />
+      </div>
+
+      {(lesson.transfer.length > 0 || lesson.retrieval.length > 0) && (
+        <section className="card soft" style={{ marginBottom: 18 }} aria-label="More practice">
+          <h2 className="eyebrow">More practice</h2>
+          {lesson.transfer.length > 0 && (
+            <details className="taught-more">
+              <summary className="reading small disclosure-row">{ui.transfer(lesson.transfer.length)}</summary>
+              {lesson.transfer.map((item) => (
+                <div key={item.id} style={{ marginTop: 10 }}>
+                  <p className="reading" style={{ margin: 0 }}>{item.prompt}</p>
+                  <p className="reading small muted" style={{ marginTop: 6 }}>{ui.why}: {item.whyItTransfers}</p>
+                  <details className="authored-answer" style={{ marginTop: 6 }}>
+                    <summary className="reading small disclosure-row">{ui.modelAnswer}</summary>
+                    <p className="reading lesson-text small" style={{ marginTop: 6 }}>{item.answer}</p>
+                    <ul className="reading small muted" style={{ marginTop: 6 }}>
+                      {item.marking.map((criterion) => <li key={criterion}>{criterion}</li>)}
+                    </ul>
+                  </details>
+                </div>
+              ))}
+            </details>
+          )}
+          {lesson.retrieval.length > 0 && (
+            <details className="taught-more">
+              <summary className="reading small disclosure-row">{ui.retrieval(lesson.retrieval.length)}</summary>
+              <p className="reading small muted" style={{ marginTop: 8 }}>{ui.retrievalNote}</p>
+              <ul className="reading" style={{ marginTop: 8 }}>
+                {lesson.retrieval.map((item) => (
+                  <li key={item.id} style={{ marginTop: 6 }}>
+                    {item.prompt} <span className="tag">{item.when.replace("-", " ")}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+      )}
+
+      <section className="card soft" style={{ marginBottom: 18 }} aria-label={ui.about}>
+        <h2 className="eyebrow">{ui.about}</h2>
+        <p className="reading small muted" style={{ marginTop: 8 }}>
+          {ui.version} {lesson.version} · {lessonStatusLabel(lesson.declaredStatus, language)} ·{" "}
+          {lesson.reviews.length === 0 ? ui.noReviewVersion : ui.reviewCount(lesson.reviews.length)}{" "}
+          · {lesson.learnerTesting.length === 0 ? ui.notTested : ui.learnerTesting(lesson.learnerTesting.length)}
+        </p>
+        <details style={{ marginTop: 6 }}>
+          <summary className="reading small disclosure-row">{ui.provenance}</summary>
+          <p className="reading small muted" style={{ marginTop: 6 }}>
+            {ui.writtenBy} {lesson.authors.map((a) => `${a.author} (${a.method.replace(/-/g, " ")})`).join(", ")}.{" "}
+            {lesson.provenance
+              .filter((entry) => entry.basis !== "openmind-authored")
+              .map((entry) => `${entry.attribution} ${ui.noText}`)
+              .join(" ")}
+          </p>
+        </details>
+      </section>
+    </div>
+  );
+}

@@ -24,6 +24,8 @@ import { FrameFigureView } from "@/components/frame-figure";
 import MathText from "@/components/math-text";
 import SpeakButton from "@/components/speak-button";
 import AttemptFirst from "@/components/attempt-first";
+import TaughtFrame, { type TaughtAnswerState } from "@/components/taught-frame";
+import { FormulaPanel } from "@/components/formula-panel";
 
 type StudioTab = "walk" | "cards" | "check";
 
@@ -55,6 +57,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
   const [again, setAgain] = useState(0);
   const [checkAttempt, setCheckAttempt] = useState(0);
   const [quickIndex, setQuickIndex] = useState(0);
+  const [taughtAnswers, setTaughtAnswers] = useState<Map<number, TaughtAnswerState>>(new Map());
 
   const current = frames[Math.min(frame, frames.length - 1)] ?? null;
   const currentCard = cards[Math.min(cardIndex, cards.length - 1)] ?? null;
@@ -70,6 +73,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
     setAgain(0);
     setCheckAttempt(0);
     setQuickIndex(0);
+    setTaughtAnswers(new Map());
   }, [conceptId, language]);
 
   useEffect(() => {
@@ -78,9 +82,13 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
       setPlaying(false);
       return;
     }
+    // A taught frame waits for the learner's first attempt. Play still sets
+    // aria-live to off, but the timer does not carry the learner past the
+    // question before they have tried it.
+    if (current?.taught && !taughtAnswers.has(frame)) return;
     const timer = setTimeout(() => setFrame((currentFrame) => Math.min(currentFrame + 1, frames.length - 1)), delay);
     return () => clearTimeout(timer);
-  }, [playing, frame, frames.length, tab, delay]);
+  }, [playing, frame, frames.length, tab, delay, current, taughtAnswers]);
 
   const choose = (next: StudioTab) => {
     setTab(next);
@@ -146,42 +154,115 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
               <span className="lesson-frame-step">{frame + 1} / {frames.length}</span>
               <span className="lesson-frame-kind">{current.eyebrow}</span>
             </div>
-            <h2 className="lesson-frame-title" lang={language}>{current.title}</h2>
-            <p className="lesson-frame-body" lang={language}>
-              <MathText text={current.body} />
-            </p>
-            {current.notation && (
-              isDrawnNotation(current.notationKind) ? (
-                <div className="lesson-frame-notation math-notation" lang={language} style={{ whiteSpace: "pre-wrap" }}>
-                  <MathText text={current.notation} />
+            {current.taught ? (
+              <>
+                <h2 className="lesson-frame-title" lang={language}>
+                  {taughtAnswers.has(frame) ? current.title : "Your turn"}
+                </h2>
+                <TaughtFrame
+                  key={current.id}
+                  taught={current.taught}
+                  language={language}
+                  readFrameLabel={chrome.readFrame}
+                  checkLabel={chrome.checkLabel}
+                  initialAnswer={taughtAnswers.get(frame)}
+                  onAnswer={(answer) =>
+                    setTaughtAnswers((prev) => {
+                      const next = new Map(prev);
+                      next.set(frame, answer);
+                      return next;
+                    })
+                  }
+                />
+              </>
+            ) : current.trap ? (
+              <>
+                <h2 className="lesson-frame-title" lang={language}>Watch out</h2>
+                <div className="taught-trap">
+                  <div className="taught-trap-row">
+                    <p className="taught-trap-label">The wrong idea</p>
+                    <p className="taught-trap-belief"><MathText text={current.trap.belief} /></p>
+                  </div>
+                  <div className="taught-trap-row">
+                    <p className="taught-trap-label">Why it fails</p>
+                    <p className="reading taught-trap-text"><MathText text={current.trap.why} /></p>
+                  </div>
+                  <div className="taught-trap-row">
+                    <p className="taught-trap-label">The fix</p>
+                    <p className="reading taught-trap-text"><MathText text={current.trap.fix} /></p>
+                  </div>
                 </div>
-              ) : (
-                <pre className="code-block small lesson-frame-notation" lang={language} style={{ whiteSpace: "pre-wrap" }}>
-                  {current.notation}
-                </pre>
-              )
+                <div className="lesson-frame-audio" onClick={() => setPlaying(false)}>
+                  <SpeakButton text={[current.trap.belief, current.trap.why, current.trap.fix].join(" ")} lang={language} label={chrome.readFrame} />
+                </div>
+              </>
+            ) : current.example ? (
+              <>
+                <h2 className="lesson-frame-title" lang={language}>{current.example.prompt}</h2>
+                <ol className="lesson-flow-steps taught-example-steps">
+                  {current.example.steps.map((step, index) => (
+                    <li key={index} className="lesson-flow-step">
+                      <span className="lesson-flow-number" aria-hidden>{index + 1}</span>
+                      <div>
+                        <span className="visually-hidden">Step {index + 1} </span>
+                        <p className="lesson-flow-move"><MathText text={step.move} /></p>
+                        <p className="small muted taught-example-why">Why: <MathText text={step.why} /></p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <p className="lesson-flow-answer"><span>Answer</span><MathText text={current.example.answer} /></p>
+                <div className="lesson-frame-audio" onClick={() => setPlaying(false)}>
+                  <SpeakButton text={[current.example.prompt, ...current.example.steps.flatMap((step) => [step.move, step.why]), current.example.answer].join(" ")} lang={language} label={chrome.readFrame} />
+                </div>
+              </>
+            ) : current.notation && isDrawnNotation(current.notationKind) ? (
+              <>
+                <h2 className="lesson-frame-title" lang={language}>{current.title}</h2>
+                <FormulaPanel notation={current.notation} meaning={current.body} example={current.caption} />
+                {current.figure && (
+                  <div lang={language}>
+                    <LessonFigure spec={current.figure.spec} caption={current.figure.caption} />
+                  </div>
+                )}
+                <div className="lesson-frame-audio" onClick={() => setPlaying(false)}>
+                  <SpeakButton text={current.speech} lang={language} label={chrome.readFrame} />
+                </div>
+              </>
+            ) : (
+              <>
+                <h2 className="lesson-frame-title" lang={language}>{current.title}</h2>
+                <p className="lesson-frame-body" lang={language}>
+                  <MathText text={current.body} />
+                </p>
+                {current.notation && (
+                  <pre className="code-block small lesson-frame-notation" lang={language} style={{ whiteSpace: "pre-wrap" }}>
+                    {current.notation}
+                  </pre>
+                )}
+                {current.caption && !current.figure && (
+                  <p className="lesson-frame-caption" lang={language}>
+                    <MathText text={current.caption} />
+                  </p>
+                )}
+                {current.note && (
+                  <p className="lesson-frame-note" lang={language}>
+                    <MathText text={current.note} />
+                  </p>
+                )}
+                {current.frameFigure && (
+                  <FrameFigureView figure={current.frameFigure} />
+                )}
+                {current.figure && (
+                  <div lang={language}>
+                    <LessonFigure spec={current.figure.spec} caption={current.figure.caption} />
+                  </div>
+                )}
+                <div className="lesson-frame-audio" onClick={() => setPlaying(false)}>
+                  <SpeakButton text={current.speech} lang={language} label={chrome.readFrame} />
+                </div>
+              </>
             )}
-            {current.caption && !current.figure && (
-              <p className="lesson-frame-caption" lang={language}>
-                <MathText text={current.caption} />
-              </p>
-            )}
-            {current.note && (
-              <p className="lesson-frame-note" lang={language}>
-                <MathText text={current.note} />
-              </p>
-            )}
-            {current.frameFigure && (
-              <FrameFigureView figure={current.frameFigure} />
-            )}
-            {current.figure && (
-              <div lang={language}>
-                <LessonFigure spec={current.figure.spec} caption={current.figure.caption} />
-              </div>
-            )}
-            <div className="lesson-frame-audio" onClick={() => setPlaying(false)}>
-              <SpeakButton text={current.speech} lang={language} label={chrome.readFrame} />
-            </div>
           </div>
 
           <div className="lesson-frame-dots" aria-hidden="true">
@@ -207,7 +288,11 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
                 setPlaying((value) => !value);
               }}
             >
-              {playing ? chrome.pause : frame >= frames.length - 1 ? chrome.playAgain : chrome.play}
+              {playing && !(current?.taught && !taughtAnswers.has(frame))
+                ? chrome.pause
+                : frame >= frames.length - 1
+                  ? chrome.playAgain
+                  : chrome.play}
             </button>
             <button
               type="button"

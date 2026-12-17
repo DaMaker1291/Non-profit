@@ -188,6 +188,45 @@ export interface GuidedPractice {
   readonly feedback: { readonly correct: string; readonly incorrect: string };
 }
 
+/** One option in a taught-path question. `why` is shown as soon as the learner
+ *  chooses it, so a wrong choice teaches the repair instead of only marking it
+ *  wrong. */
+export interface TaughtChoice {
+  readonly text: string;
+  readonly correct: boolean;
+  readonly why: string;
+}
+
+/** A short second attempt after the explanation and rule. It uses the same
+ *  choice/typed shapes as the opening question. */
+export interface TaughtQuickGo {
+  readonly prompt: string;
+  readonly choices?: readonly TaughtChoice[];
+  readonly accepted?: readonly string[];
+  readonly answer?: string;
+  readonly why: string;
+}
+
+/** The taught-path fields attached to one explanation section. The section's
+ *  paragraphs are the explanation shown only after the learner has had one go
+ *  at `question`. */
+export interface TaughtIdea {
+  readonly paragraphs: readonly string[];
+  readonly question: string;
+  readonly choices?: readonly TaughtChoice[];
+  readonly accepted?: readonly string[];
+  readonly answer?: string;
+  readonly why: string;
+  readonly rule: string;
+  readonly quickGo: TaughtQuickGo;
+  readonly keyTerms?: readonly string[];
+  readonly formula?: {
+    readonly notation: string;
+    readonly meaning: string;
+    readonly example?: string;
+  };
+}
+
 export type AssessmentKind =
   | "short-answer"
   | "constructed-response"
@@ -447,6 +486,7 @@ export interface AuthoredLesson {
   readonly explanation: readonly {
     readonly heading: string;
     readonly paragraphs: readonly string[];
+    readonly taught?: TaughtIdea;
   }[];
   readonly representations: readonly LessonBlock[];
   readonly workedExamples: readonly WorkedExample[];

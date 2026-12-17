@@ -398,6 +398,7 @@
       tab: "walk", frame: 0, playing: false, timer: null,
       cardIndex: 0, flipped: false, known: 0, again: 0,
       quickIndex: 0, checkAttempt: 0,
+      answered: {}, taughtFeedback: {},
     };
     var last = Math.max(0, framesHtml.length - 1);
 
@@ -414,6 +415,8 @@
       "</div>";
 
     function playLabel() {
+      var meta = framesMeta[state.frame] || {};
+      if (meta.taught && !state.answered[state.frame]) return C.play;
       if (state.playing) return C.pause;
       return state.frame >= last ? C.playAgain : C.play;
     }
@@ -426,9 +429,9 @@
     function applyWalkState() {
       var walk = $(".lesson-walk", host);
       if (!walk) return;
+      var meta = framesMeta[state.frame] || {};
       var frameEl = $(".lesson-frame", walk);
       if (frameEl) {
-        var meta = framesMeta[state.frame] || {};
         frameEl.className = "lesson-frame kind-" + (meta.kind || "hook");
         frameEl.setAttribute("aria-live", state.playing ? "off" : "polite");
         var step = $(".lesson-frame-step", frameEl);
@@ -453,6 +456,165 @@
       frameEl.className = "lesson-frame kind-" + (meta.kind || "hook");
       frameEl.innerHTML = framesHtml[state.frame] || "";
       applyWalkState();
+      restoreTaught(frameEl, state.frame);
+    }
+    function normalizeTaught(value) {
+      return String(value || "").trim().toLowerCase()
+        .replace(/[−–—]/g, "-")
+        .replace(/×/g, "x")
+        .replace(/\s+/g, " ")
+        .replace(/\.$/, "");
+    }
+    function taughtMatches(input, acceptedJson, answer) {
+      var accepted = [];
+      try { accepted = JSON.parse(acceptedJson || "[]"); } catch (e) { accepted = []; }
+      if (answer) accepted.push(answer);
+      var got = normalizeTaught(input);
+      return accepted.some(function (item) { return normalizeTaught(item) === got; });
+    }
+    function taughtFeedbackHtml(correct, why) {
+      return "<strong>" + (correct ? "Yes." : "Not quite.") + "</strong> " + esc(why || "");
+    }
+    function addQuickSpeech(frameEl, correct, why) {
+      var audio = $(".lesson-frame-audio", frameEl);
+      var btn = audio && $(".speak-btn", audio);
+      if (!btn) return;
+      var spoken = (correct ? "Yes. " : "Not quite. ") + (why || "");
+      btn.setAttribute("data-speak", ((btn.getAttribute("data-speak") || "") + " " + spoken).trim());
+    }
+    function revealTaught(frameEl, frameIndex, feedback) {
+      var reveal = $("[data-taught-reveal]", frameEl);
+      if (reveal) reveal.hidden = false;
+      var title = $("[data-taught-title]", frameEl);
+      if (title) title.textContent = title.getAttribute("data-title-after") || title.textContent;
+      var audio = $(".lesson-frame-audio", frameEl);
+      if (audio) {
+        var after = audio.getAttribute("data-speak-after");
+        var btn = $(".speak-btn", audio);
+        if (after && btn) btn.setAttribute("data-speak", after);
+      }
+      state.answered[frameIndex] = true;
+      if (feedback) state.taughtFeedback[frameIndex] = feedback;
+      if (state.playing) schedule();
+      applyWalkState();
+    }
+    function restoreTaught(frameEl, frameIndex) {
+      if (!state.answered[frameIndex]) return;
+      var reveal = $("[data-taught-reveal]", frameEl);
+      if (reveal) reveal.hidden = false;
+      var title = $("[data-taught-title]", frameEl);
+      if (title) title.textContent = title.getAttribute("data-title-after") || title.textContent;
+      var saved = state.taughtFeedback[frameIndex];
+      var chosen = saved && typeof saved === "object" ? saved.selected : null;
+      $$("[data-taught-choice]", frameEl).forEach(function (btn, index) {
+        btn.disabled = true;
+        if (btn.getAttribute("data-correct") === "true") btn.classList.add("correct");
+        if (chosen !== null && index === chosen && btn.getAttribute("data-correct") !== "true") btn.classList.add("wrong");
+      });
+      var check = $("[data-taught-check]", frameEl);
+      if (check) check.disabled = true;
+      var input = $("[data-taught-input]", frameEl);
+      if (input) input.disabled = true;
+      var feedback = $("[data-taught-feedback]", frameEl);
+      if (feedback && saved) {
+        feedback.hidden = false;
+        feedback.className = (saved && typeof saved === "object" && saved.cls)
+          ? saved.cls
+          : "taught-feedback " + (((saved && typeof saved === "object" ? saved.correct : false)) ? "correct" : "wrong");
+        feedback.innerHTML = (saved && typeof saved === "object" && saved.html) ? saved.html : String(saved);
+      }
+      var audio = $(".lesson-frame-audio", frameEl);
+      if (audio) {
+        var after = audio.getAttribute("data-speak-after");
+        var btn = $(".speak-btn", audio);
+        if (after && btn) btn.setAttribute("data-speak", after);
+      }
+    }
+    function answerTaughtChoice(btn, frameEl, frameIndex) {
+      if (state.answered[frameIndex]) return;
+      var group = btn.closest(".taught-choices");
+      var correct = btn.getAttribute("data-correct") === "true";
+      var why = btn.getAttribute("data-why") || "";
+      $$(".taught-choice", group || frameEl).forEach(function (choice) {
+        choice.disabled = true;
+        if (choice === btn) choice.classList.add(correct ? "correct" : "wrong");
+        else if (choice.getAttribute("data-correct") === "true") choice.classList.add("correct");
+      });
+      var feedbackHtml = taughtFeedbackHtml(correct, why);
+      var feedback = $("[data-taught-feedback]", frameEl);
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.className = "taught-feedback " + (correct ? "correct" : "wrong");
+        feedback.innerHTML = feedbackHtml;
+      }
+      revealTaught(frameEl, frameIndex, {
+        html: feedbackHtml,
+        cls: "taught-feedback " + (correct ? "correct" : "wrong"),
+        selected: Array.prototype.indexOf.call(group ? group.children : [], btn),
+        correct: correct,
+      });
+    }
+    function answerTaughtTyped(btn, frameEl, frameIndex) {
+      if (state.answered[frameIndex]) return;
+      var input = $("[data-taught-input]", frameEl);
+      if (!input || !input.value.trim()) return;
+      var correct = taughtMatches(input.value, input.getAttribute("data-accepted"), input.getAttribute("data-answer"));
+      var why = input.getAttribute("data-why") || "";
+      if (!correct) {
+        var answer = input.getAttribute("data-answer");
+        if (answer) why = "The answer is " + answer + ". " + why;
+      }
+      input.disabled = true;
+      btn.disabled = true;
+      var feedbackHtml = taughtFeedbackHtml(correct, why);
+      var feedback = $("[data-taught-feedback]", frameEl);
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.className = "taught-feedback " + (correct ? "correct" : "wrong");
+        feedback.innerHTML = feedbackHtml;
+      }
+      revealTaught(frameEl, frameIndex, {
+        html: feedbackHtml,
+        cls: "taught-feedback " + (correct ? "correct" : "wrong"),
+        selected: null,
+        correct: correct,
+      });
+    }
+    function answerQuickChoice(btn, frameEl) {
+      var group = btn.closest(".taught-choices");
+      var correct = btn.getAttribute("data-correct") === "true";
+      var why = btn.getAttribute("data-why") || "";
+      $$(".taught-choice", group || frameEl).forEach(function (choice) {
+        choice.disabled = true;
+        if (choice === btn) choice.classList.add(correct ? "correct" : "wrong");
+        else if (choice.getAttribute("data-correct") === "true") choice.classList.add("correct");
+      });
+      var feedback = $("[data-taught-quick-feedback]", frameEl);
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.className = "taught-feedback " + (correct ? "correct" : "wrong");
+        feedback.innerHTML = taughtFeedbackHtml(correct, why);
+      }
+      addQuickSpeech(frameEl, correct, why);
+    }
+    function answerQuickTyped(btn, frameEl) {
+      var input = $("[data-taught-quick-input]", frameEl);
+      if (!input || !input.value.trim()) return;
+      var correct = taughtMatches(input.value, input.getAttribute("data-accepted"), input.getAttribute("data-answer"));
+      var why = input.getAttribute("data-why") || "";
+      if (!correct) {
+        var answer = input.getAttribute("data-answer");
+        if (answer) why = "The answer is " + answer + ". " + why;
+      }
+      input.disabled = true;
+      btn.disabled = true;
+      var feedback = $("[data-taught-quick-feedback]", frameEl);
+      if (feedback) {
+        feedback.hidden = false;
+        feedback.className = "taught-feedback " + (correct ? "correct" : "wrong");
+        feedback.innerHTML = taughtFeedbackHtml(correct, why);
+      }
+      addQuickSpeech(frameEl, correct, why);
     }
     function schedule() {
       clearTimer();
@@ -463,6 +625,7 @@
         return;
       }
       var meta = framesMeta[state.frame] || {};
+      if (meta.taught && !state.answered[state.frame]) return;
       var delay = meta.delay || 7000;
       state.timer = setTimeout(function () {
         state.timer = null;
@@ -601,7 +764,11 @@
       var node = fromHtml(html);
       if (!node) return;
       host.appendChild(node);
-      if (state.tab === "walk") applyWalkState();
+      if (state.tab === "walk") {
+        applyWalkState();
+        var frameEl = $(".lesson-frame", host);
+        if (frameEl) restoreTaught(frameEl, state.frame);
+      }
       if (focusSelector) {
         var target = $(focusSelector, host);
         if (target && target.focus) target.focus();
@@ -639,6 +806,17 @@
       if (tabBtn) {
         chooseTab(tabBtn.getAttribute("data-tab"));
         return;
+      }
+      var frameEl = target.closest(".lesson-frame");
+      if (frameEl) {
+        var taughtChoice = target.closest("[data-taught-choice]");
+        if (taughtChoice) { answerTaughtChoice(taughtChoice, frameEl, state.frame); return; }
+        var taughtCheck = target.closest("[data-taught-check]");
+        if (taughtCheck) { answerTaughtTyped(taughtCheck, frameEl, state.frame); return; }
+        var quickChoice = target.closest("[data-taught-quick-choice]");
+        if (quickChoice) { answerQuickChoice(quickChoice, frameEl); return; }
+        var quickCheck = target.closest("[data-taught-quick-check]");
+        if (quickCheck) { answerQuickTyped(quickCheck, frameEl); return; }
       }
       var walkBtn = target.closest("[data-walk]");
       if (walkBtn) {
@@ -692,6 +870,36 @@
         state.checkAttempt += 1;
         renderStage("[data-quick-next]");
         return;
+      }
+    });
+
+    host.addEventListener("input", function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      if (target.matches("[data-taught-input]")) {
+        var check = $("[data-taught-check]", target.closest(".lesson-frame") || host);
+        if (check) check.disabled = !target.value.trim();
+      }
+      if (target.matches("[data-taught-quick-input]")) {
+        var quickCheck = $("[data-taught-quick-check]", target.closest(".lesson-frame") || host);
+        if (quickCheck) quickCheck.disabled = !target.value.trim();
+      }
+    });
+    host.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return;
+      var target = e.target;
+      if (!target || !target.closest) return;
+      var frameEl = target.closest(".lesson-frame");
+      if (!frameEl) return;
+      if (target.matches("[data-taught-input]")) {
+        e.preventDefault();
+        var check = $("[data-taught-check]", frameEl);
+        if (check && !check.disabled) answerTaughtTyped(check, frameEl, state.frame);
+      }
+      if (target.matches("[data-taught-quick-input]")) {
+        e.preventDefault();
+        var quickCheck = $("[data-taught-quick-check]", frameEl);
+        if (quickCheck && !quickCheck.disabled) answerQuickTyped(quickCheck, frameEl);
       }
     });
 

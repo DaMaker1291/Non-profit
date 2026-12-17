@@ -14,7 +14,7 @@
 // authored lesson produces a usable sequence rather than trusting a renderer.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import type { AuthoredLesson, GuidedPractice, LessonBlock } from "./lesson-contract";
+import type { AuthoredLesson, GuidedPractice, LessonBlock, TaughtIdea } from "./lesson-contract";
 import { studioChrome } from "./lesson-studio-i18n";
 import type { FrameFigure } from "./lesson-frame-figures";
 
@@ -44,6 +44,20 @@ export interface StoryboardFrame {
    *  is a different type from `figure` because it is a different constraint — see
    *  `lib/lesson-frame-figures.ts`. */
   readonly frameFigure?: FrameFigure;
+  /** The taught-path fields for an idea frame. Present only on lessons that
+   *  have been rewritten as a question-first path; the generic fields above
+   *  stay populated so the existing storyboard checks keep working. */
+  readonly taught?: TaughtIdea;
+  /** The structured trap, so the renderer can show the wrong idea, why it
+   *  fails and the fix in that order without parsing the prose fields. */
+  readonly trap?: { readonly belief: string; readonly why: string; readonly fix: string };
+  /** The structured worked example, so the renderer can draw the numbered
+   *  flow without re-parsing the joined body string. */
+  readonly example?: {
+    readonly prompt: string;
+    readonly steps: readonly { readonly move: string; readonly why: string }[];
+    readonly answer: string;
+  };
   readonly speech: string;
 }
 
@@ -173,14 +187,17 @@ export function storyboardFor(
   // EVERY authored idea. The walkthrough is not an abridged lesson: dropping a
   // section is how a learner who trusts it misses an idea the author wrote.
   lesson.explanation.forEach((section, index) => {
-    const body = firstSentences(section.paragraphs[0] ?? "", 2);
+    const body = firstSentences(section.taught?.paragraphs[0] ?? section.paragraphs[0] ?? "", 2);
     if (!section.heading && !body) return;
     frames.push({
       id: `idea-${index + 1}`,
       kind: "idea",
-      eyebrow: index === 0 ? chrome.ideaEyebrow : chrome.ideaNumbered(index + 1),
+      eyebrow: section.taught && language === "en"
+        ? `Idea ${index + 1} of ${lesson.explanation.length}`
+        : index === 0 ? chrome.ideaEyebrow : chrome.ideaNumbered(index + 1),
       title: line(section.heading) || chrome.fallbackIdeaTitle,
       body,
+      taught: section.taught,
       speech: "",
     });
   });
@@ -189,7 +206,7 @@ export function storyboardFor(
     frames.push({
       id: `representation-${index + 1}`,
       kind: "representation",
-      eyebrow: chrome.seeEyebrow,
+      eyebrow: block.notation && language === "en" ? "Formula" : chrome.seeEyebrow,
       // THE DRAWING'S OWN NAME, not the authored block's kind. A part-whole bar
       // can sit in a `maths.area-model` block, and a Venn in a `maths.graph`
       // block; titling the frame from the block would label the picture wrong.
@@ -214,10 +231,15 @@ export function storyboardFor(
     frames.push({
       id: `example-${exampleIndex + 1}`,
       kind: "example",
-      eyebrow: exampleIndex === 0 ? chrome.watchOne : chrome.watchAnotherNumbered(exampleIndex + 1),
+      eyebrow: language === "en" ? `Worked example ${exampleIndex + 1}` : exampleIndex === 0 ? chrome.watchOne : chrome.watchAnotherNumbered(exampleIndex + 1),
       title: firstSentences(example.prompt, 1) || chrome.fallbackExampleTitle,
       body: moves.join("\n"),
       note: `${chrome.answerPrefix} ${line(example.answer)}`,
+      example: {
+        prompt: line(example.prompt),
+        steps: example.steps.map((step) => ({ move: line(step.move), why: line(step.why) })),
+        answer: line(example.answer),
+      },
       speech: "",
     });
   });
@@ -233,15 +255,21 @@ export function storyboardFor(
       title: `“${line(trap.belief)}”`,
       body: firstSentences(trap.correction, 2),
       note: firstSentences(trap.whyItFails, 2),
+      trap: {
+        belief: line(trap.belief),
+        why: line(trap.whyItFails),
+        fix: line(trap.correction),
+      },
       speech: "",
     });
   }
 
   if (lesson.summary.length > 0) {
+    const taughtPath = language === "en" && lesson.explanation.some((section) => Boolean(section.taught));
     frames.push({
       id: "recap",
       kind: "recap",
-      eyebrow: chrome.keepEyebrow,
+      eyebrow: taughtPath ? "Check yourself" : chrome.keepEyebrow,
       title: chrome.recapTitle(lesson.summary.length),
       body: lesson.summary.map((entry) => `• ${line(entry)}`).join("\n"),
       speech: "",
