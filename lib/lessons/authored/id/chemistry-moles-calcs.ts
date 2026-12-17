@@ -120,9 +120,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "chemistry.formula",
-      "body": "Hubungan ini mengubah massa yang diukur menjadi jumlah. massa molar adalah massa satu mol. mengubah gram menjadi mol. Jumlahnya sama dengan massa rumus relatif, yang tidak memiliki satuan.",
+      "body": "n adalah jumlah zat dalam mol; m adalah massa dalam gram (g); M adalah massa molar dalam g/mol; Mᵣ adalah massa rumus relatif, tanpa satuan. Persamaan menunjukkan n = m ÷ M, sehingga massa dibagi massa molar memberi jumlah zat.",
       "notation": "n = m ÷ M m = n × M M in g/mol Mᵣ is dimensionless",
-      "caption": "Untuk natrium hidroksida, Mr = 23 + 16 + 1 = 40. Jadi M = 40 g/mol. Kemudian 8,0 g ÷ 40 g/mol = 0,20 mol. Kembali: 0,20 mol × 40 g/mol= 8,0 g.",
+      "caption": "Untuk natrium hidroksida, Mᵣ = 23 + 16 + 1 = 40, jadi M = 40 g/mol. Massa 8.0 g dibagi 40 g/mol memberi n = 0.20 mol.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -145,30 +145,30 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "chemistry.formula",
-      "body": "Konsentrasi adalah jumlah per volume larutan. ubah volume menjadi desimeter kubik sebelum Anda mengganti. 1 dm³ adalah 1000 cm³.",
+      "body": "c adalah konsentrasi dalam mol/dm³; n adalah jumlah zat dalam mol; V adalah volume dalam dm³ (desimeter kubik). Persamaan c = n ÷ V menunjukkan konsentrasi sama dengan jumlah zat dibagi volume, dan 1 dm³ = 1000 cm³ (sentimeter kubik).",
       "notation": "c = n ÷ V n = c × V V in dm³ cm³ ÷ 1000 = dm³",
-      "caption": "25.0 cm³ = 0.0250 dm³. Jadi 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol. Menggunakan 25 dm³ akan seribu kali lebih besar."
+      "caption": "25.0 cm³ = 0.0250 dm³. Konsentrasi 0.100 mol/dm³ dikali volume 0.0250 dm³ menghasilkan n = 0.00250 mol."
     },
     {
       "id": "r3",
       "kind": "chemistry.equation",
-      "body": "Koefisien adalah rasio mol. Mereka bukan rasio massa. Ubah setiap massa menjadi mol sebelum Anda menggunakannya.",
+      "body": "C adalah karbon, H adalah hidrogen, dan O adalah oksigen, semuanya tanpa satuan. Persamaan menunjukkan C₃H₈ + 5O₂ → 3CO₂ + 4H₂O dengan koefisien 1 : 5 : 3 : 4 yang merupakan perbandingan mol.",
       "notation": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O 1 mol : 5 mol : 3 mol : 4 mol",
-      "caption": "4.4 g propana adalah 0.10 mol, karena Mr(C₃H₈) = 44. Jadi massa molarnya M = 44 g/mol. Rasio 1:4 kemudian memberi 0.40 mol air. Massa itu 7.2 g."
+      "caption": "Koefisien 1 : 5 : 3 : 4 adalah perbandingan mol, bukan perbandingan massa. Ubah setiap massa menjadi mol sebelum memakai perbandingan ini."
     },
     {
       "id": "r4",
       "kind": "chemistry.particle-model",
-      "body": "Satu mol zat apa pun memuat jumlah partikel yang sama. Partikelnya sendiri berbeda massanya. Satu mol air memuat 6.02 × 10²³ satuan rumus. Begitu juga satu mol karbon dioksida. Massanya berbeda karena H₂O dan CO₂ memiliki massa rumus relatif yang berbeda.",
+      "body": "C adalah karbon, H adalah hidrogen, dan O adalah oksigen, semuanya tanpa satuan. Persamaan menunjukkan 1 mol H₂O dan 1 mol CO₂ sama-sama memuat 6.02 × 10²³ satuan rumus (sepuluh pangkat dua puluh tiga), tetapi massanya berbeda karena massa rumus relatifnya berbeda.",
       "notation": "1 mol H₂O = 6.02 × 10²³ formula units ≈ 18 g · 1 mol CO₂ = 6.02 × 10²³ formula units ≈ 44 g",
-      "caption": "Jadi, mole menghubungkan jumlah partikel ke massa yang dapat ditimbang."
+      "caption": "Satu mol zat apa pun memuat jumlah partikel yang sama. Massa 1 mol H₂O sekitar 18 g dan 1 mol CO₂ sekitar 44 g karena massa rumus relatifnya berbeda."
     },
     {
       "id": "r5",
       "kind": "chemistry.calculation",
-      "body": "Reaktan seringkali tidak dalam rasio yang tepat. Pembagi setiap jumlah dengan koefisiennya. Kuisien terkecil milik reaktan membatasi. Reaktan itu mengendalikan produk.",
+      "body": "H adalah hidrogen dan O adalah oksigen, keduanya tanpa satuan. Persamaan menunjukkan 2H₂ + O₂ → 2H₂O; jika 4.0 mol H₂ bereaksi dengan 1.0 mol O₂, O₂ habis lebih dulu dan 2.0 mol H₂O terbentuk.",
       "notation": "2H₂ + O₂ → 2H₂O · 4.0 mol H₂ ÷ 2 = 2.0 · 1.0 mol O₂ ÷ 1 = 1.0 · O₂ is limiting · 2.0 mol H₂O forms",
-      "caption": "Oksigen habis pertama. Jadi produk berhenti pada 2,0 mol, meskipun hidrogen masih ada. 2,0 mol hidrogen yang tersisa adalah kelebihan."
+      "caption": "Oksigen habis lebih dulu, jadi reaksi berhenti setelah 2.0 mol H₂O terbentuk. Masih ada 2.0 mol H₂ yang tersisa sebagai reaktan berlebih."
     }
   ],
   "workedExamples": [

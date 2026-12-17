@@ -104,39 +104,39 @@ export const COMPUTING_DICTIONARIES: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This program counts three words, but it crashes first. The first unseen word raises KeyError. Run it, then make an unseen word mean a count of zero.",
+        "counts is the dictionary of word counts; word is each word in the list. The program crashes on the first unseen word because counts[word] is missing; starting each new word's count at 0 fixes it.",
       notation: `counts = {}
 for word in ["pen", "book", "pen"]:
     counts[word] = counts[word] + 1
 print(counts["pen"])`,
       caption:
-        "The first word has no stored count, so counts[word] cannot be read. The repair must define the starting count. Catching the error and carrying on would leave every count one short.",
+        "The first word has no stored count, so counts[word] cannot be read. The repair must start each count at zero; catching the error and carrying on would leave counts one short.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "This trace follows a count with get. The second column is the value read before the update. The third column is what is stored back.",
+        "word is each word read from the list; get returns the stored number for a word or 0 when absent. The trace shows pen becoming 1, book becoming 1, and pen then becoming 2.",
       notation:
         "word = pen: get(pen, 0) → 0; pen becomes 1 · word = book: get(book, 0) → 0; book becomes 1 · word = pen: get(pen, 0) → 1; pen becomes 2",
       caption:
-        "The default 0 is used only for the first two words. On the third word the key exists. get returns the stored count of 1, not the default.",
+        "The default 0 is used only for the first two words. On the third word the key exists, so get returns the stored count 1, not the default.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "These checks separate three cases. One is an existing key. One is an absent key with a default. One is an absent key without a default. The last case should raise, and that is part of the contract.",
+        "scores is the dictionary storing Ada's number 8; get returns a stored number or default; in checks whether a key exists. The tests check a present key, a missing key returning 0, a KeyError, and membership.",
       notation:
         "scores = {\"Ada\": 8} · scores.get(\"Ada\", 0) = 8 · scores.get(\"Kai\", 0) = 0 · \"Kai\" in scores = False · scores[\"Kai\"] raises KeyError",
       caption:
-        "A test for absence is not the same as a test for the value zero. get returns 0 in both cases shown here, while membership tells the two apart clearly.",
+        "A test for absence is not the same as a test for zero. get returns 0 for both cases here, while membership tells them apart.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "The key already exists, so the assignment replaces the old value. To add to the stock, read the old value first. Then assign the new total.",
+        "stock is the dictionary storing a number for each item; stock[\"pens\"] = 5 replaces the old 3, not add to it. Reading the current value first, stock[\"pens\"] + 5, stores 10 on the next line.",
       notation: `stock = {"pens": 3}
 stock["pens"] = 5
 print(stock["pens"])  # 5, not 8
@@ -144,7 +144,7 @@ print(stock["pens"])  # 5, not 8
 stock["pens"] = stock["pens"] + 5
 print(stock["pens"])  # 10`,
       caption:
-        "A dictionary assignment is not an append. It sets the value for that key. The old value survives only when the new expression reads it. Without that read, the previous count is lost.",
+        "Assigning to a dictionary key replaces the old value; it does not add to it. The old number is used only if the new value reads it first, as stock[\"pens\"] + 5 does.",
     },
   ],
 

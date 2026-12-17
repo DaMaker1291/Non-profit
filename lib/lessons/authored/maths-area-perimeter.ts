@@ -111,7 +111,7 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "A 7.5 m by 4 m rectangle holds rows of unit squares. Area counts the squares inside. Perimeter walks around the four sides.",
+        "A is area in square metres (m²); P is perimeter in metres (m); squared means multiplied by itself. The formulas give A = 7.5 × 4 = 30 m² and P = 2(7.5 + 4) = 23 m.",
       notation:
         "A = 7.5 × 4 = 30 m²   ·   P = 2(7.5 + 4) = 2 × 11.5 = 23 m",
       caption:
@@ -134,7 +134,7 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A triangle is half a parallelogram. A parallelogram is a rectangle with its top pushed sideways. A trapezium uses the average of its two parallel sides.",
+        "The formulas give triangle area 54 cm², parallelogram area 108 cm² and trapezium area 40 cm². Squared units mean square centimetres; a triangle is half a parallelogram with the same base and height.",
       notation:
         "triangle: ½ × 12 × 9 = 54 cm²   ·   parallelogram: 12 × 9 = 108 cm²   ·   trapezium: ½(6 + 10) × 5 = 40 cm²",
       caption:
@@ -144,7 +144,7 @@ export const MATHS_AREA_PERIMETER: AuthoredLesson = {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "An L-shape is a 10 m by 6 m rectangle. A 3 m by 2 m corner is cut out. Area subtracts the corner. Perimeter follows the new outside edge.",
+        "A is area in square metres (m²); P is perimeter in metres; squared means times itself. The rule gives A = 10 × 6 − 3 × 2 = 54 m² and P = 2(10 + 6) = 32 m.",
       notation:
         "A = 10 × 6 − 3 × 2 = 60 − 6 = 54 m²   ·   P = 2(10 + 6) = 32 m",
       caption:

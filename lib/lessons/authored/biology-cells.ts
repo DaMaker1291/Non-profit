@@ -102,37 +102,37 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "An animal cell has a membrane that controls what enters and leaves. The cytoplasm is where reactions happen. The nucleus holds the genetic instructions. Mitochondria release energy from glucose. Ribosomes assemble proteins. Each part has a job rather than a name, so that the list means something.",
+        "The cell membrane controls what enters and leaves; cytoplasm is where reactions happen; the nucleus holds genetic instructions; mitochondria release energy from glucose; ribosomes build proteins. The diagram shows how each part's job allows the cell to work.",
       notation: "membrane · cytoplasm · nucleus · mitochondria · ribosomes",
       caption:
-        "The membrane is the boundary. It is not the wall of a room, because it chooses what crosses. A cell that lost that control would fill with whatever surrounds it. It would also lose the substances it needs.",
+        "The membrane is a selective boundary, not a solid wall. A cell that lost that control would take in harmful substances and lose what it needs.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "Oxygen moves into a cell because its concentration outside is higher than inside. So it diffuses down that gradient. Carbon dioxide moves out for the same reason in reverse. Respiration makes it faster than it is used.",
+        "Oxygen moves into a cell from higher concentration outside to lower inside; carbon dioxide moves out from higher inside to lower outside. The diagram shows both gases spreading down their concentration gradients, and respiration keeps making carbon dioxide.",
       notation: "oxygen: high outside → low inside · carbon dioxide: high inside → low outside",
       caption:
-        "Diffusion needs a difference in concentration. It also needs a short path. A flattened cell keeps both. That is why the shape of a red blood cell is part of its function. It is not an accident of the drawing.",
+        "The difference in concentration drives the movement. A flat, thin cell keeps the distance short, so gas reaches the middle quickly.",
     },
     {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "A root hair cell is long and thin. This shape gives a large surface area in contact with the soil. That large area allows water and mineral ions to cross faster. A short, round cell of the same volume could not manage this.",
+        "A root hair cell has a long, thin extension with a large surface area touching the soil. The diagram shows how that large surface allows water and mineral ions to cross the membrane faster than a short, round cell could.",
       notation: "long extension → large surface area → faster absorption",
       caption:
-        "The extension adds little to the cell's volume. So almost all of the gain is in surface. A radiator makes the same trade. It is built with fins for the same reason.",
+        "The extension adds much more surface than volume, so almost all the gain is in area for absorption. A radiator uses fins for the same reason.",
     },
     {
       id: "r4",
       kind: "biology.structure-function",
       body:
-        "A plant cell has a cellulose wall outside its membrane. The wall is strong in tension. That strength allows the cell to hold its shape. It also allows the plant to stand upright without a skeleton. The vacuole presses the membrane against the wall, so the tissue stays firm.",
+        "A plant cell has a strong cellulose wall outside its membrane, and a large vacuole stores water and presses the membrane against the wall, keeping the cell firm. The diagram shows how this support allows the plant to stand upright without a skeleton.",
       notation: "cell wall: cellulose · vacuole: water storage and turgor",
       caption:
-        "A plant that has lost water wilts. Its vacuoles have shrunk. The membrane is no longer pressed against the wall. The wall is still there. That is why the plant does not collapse completely.",
+        "When a plant loses water, its vacuoles shrink and the membrane stops pressing on the wall, so the plant wilts. The wall remains, which is why it does not collapse completely.",
     },
   ],
 

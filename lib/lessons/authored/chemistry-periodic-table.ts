@@ -108,37 +108,37 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.particle-model",
       body:
-        "A sodium atom has one outer electron beyond a full second shell, so it loses that electron to form a positive ion with the stable configuration 2,8. A chlorine atom has seven outer electrons, so it gains one to reach 2,8,8 and form a negative ion, because both ions are more stable with a full outer shell.",
+        "Na and Cl are sodium and chlorine. The diagram shows sodium losing one outer electron to reach 2,8, and chlorine gaining one to reach 2,8,8, giving stable ions with full outer shells.",
       notation: "Na 2,8,1 → Na⁺ 2,8 · Cl 2,8,7 → Cl⁻ 2,8,8",
       caption:
-        "The arrow is an electron transfer, not a change of element. The proton number is unchanged in each ion, which is why the element stays the same.",
+        "The arrow is an electron transfer, not a change of element; the proton number stays the same, so each element keeps its identity.",
     },
     {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "Sodium and chlorine react to form sodium chloride. Two sodium atoms are needed for each chlorine molecule because chlorine is diatomic and each chlorine atom accepts one electron.",
+        "Na and Cl are sodium and chlorine. The equation shows two sodium atoms reacting with one chlorine molecule, Cl₂, to form two formula units of sodium chloride; each chlorine atom needs one electron.",
       notation: "2Na + Cl₂ → 2NaCl",
       caption:
-        "The equation balances because every sodium atom lost exactly one electron and every chlorine atom gained one. The 2 in front of NaCl counts formula units, not atoms of sodium.",
+        "The equation balances because each sodium atom loses one electron and each chlorine atom gains one. The 2 in front of NaCl counts two formula units.",
     },
     {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "Potassium reacts with water to form potassium hydroxide and hydrogen. The reaction is more vigorous than sodium's because potassium's outer electron is further from the nucleus and easier to remove.",
+        "K, H and O are potassium, hydrogen and oxygen. The equation shows two potassium atoms displacing hydrogen from two water molecules to form potassium hydroxide and hydrogen gas; potassium reacts more vigorously than sodium.",
       notation: "2K + 2H₂O → 2KOH + H₂",
       caption:
-        "Hydrogen is produced as a gas and potassium hydroxide stays in solution. The balanced equation shows two potassium atoms displacing one hydrogen molecule from two water molecules.",
+        "Hydrogen is produced as a gas and potassium hydroxide stays in solution. The balanced equation shows two potassium atoms releasing one hydrogen molecule from two water molecules.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "Down group 1 the outer electron sits in a higher shell that is further from the nucleus and shielded by more inner electrons, so the attraction holding it is weaker and less energy is needed to remove it; that is why reactivity increases down the group.",
+        "Li, Na and K are lithium, sodium and potassium. The diagram shows their outer electrons in shells further from the nucleus down group 1, so the outer electron is easier to lose and reactivity increases.",
       notation: "Li 2,1 · Na 2,8,1 · K 2,8,8,1",
       caption:
-        "The pattern is not that the atoms are bigger, but that the outer electron is further away and screened. Both facts point the same way: the electron is easier to lose.",
+        "The atoms get larger down the group, but the key reason is that the outer electron is further from the nucleus and shielded by more inner electrons, so it is easier to lose.",
     },
   ],
 

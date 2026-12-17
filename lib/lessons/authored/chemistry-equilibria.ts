@@ -115,37 +115,37 @@ export const CHEMISTRY_EQUILIBRIA: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "The Haber equation is reversible. Four gas molecules on the left become two on the right, and the forward reaction releases energy. Those two facts decide the pressure and temperature predictions.",
+        "N is nitrogen; H is hydrogen; g is the gas-state label, with no unit; ΔH is enthalpy change in kJ/mol. The equation shows nitrogen and hydrogen forming ammonia and releasing energy, because ΔH is below 0.",
       notation: "N₂(g) + 3H₂(g) ⇌ 2NH₃(g)   forward →   ΔH < 0",
       caption:
-        "High pressure favours the two-molecule side. High temperature favours the endothermic reverse direction, so it lowers the ammonia yield.",
+        "High pressure favours the two-molecule ammonia side. High temperature favours the reverse reaction, which absorbs energy, so it lowers the ammonia yield.",
     },
     {
       id: "r2",
       kind: "chemistry.formula",
       body:
-        "The equilibrium constant is a ratio of product concentrations to reactant concentrations, each raised to its balanced-equation coefficient.",
+        "K is the equilibrium constant, with no unit; c is the concentration subscript, with no unit; N is nitrogen; H is hydrogen. The formula says Kc equals ammonia concentration squared divided by nitrogen times hydrogen concentration cubed.",
       notation: "Kc = [NH₃]² / ([N₂][H₂]³)",
       caption:
-        "Only temperature changes Kc. Adding nitrogen or removing ammonia changes the position, but at the same temperature the value of Kc is unchanged.",
+        "Only temperature changes Kc. Adding nitrogen or removing ammonia shifts the position, but at the same temperature Kc stays the same.",
     },
     {
       id: "r3",
       kind: "chemistry.calculation",
       body:
-        "For H₂ + I₂ ⇌ 2HI, the equilibrium concentrations are substituted directly. The numerator is squared because the equation produces two HI molecules.",
+        "K is the equilibrium constant with no unit; c is the concentration subscript, with no unit. The calculation says Kc is 1.60 squared divided by 0.20 × 0.20, which gives 64.",
       notation: "Kc = (1.60)² / (0.20 × 0.20) = 64",
       caption:
-        "Kc has no units here because there are two gas molecules on each side of the equation; the units cancel.",
+        "Kc has no unit here because the concentration units on the top and bottom cancel. The numerator is squared because the balanced equation produces two product molecules.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "At equilibrium both arrows are still active. The forward and reverse collisions occur at equal rates, so the number of each kind of molecule stays constant even though individual molecules are changing.",
+        "N and H are nitrogen and hydrogen. The double arrow shows both forward and reverse reactions are active, so the amounts of nitrogen, hydrogen and ammonia stay constant at equilibrium.",
       notation: "N₂ + 3H₂ ⇌ 2NH₃ (both directions active)",
       caption:
-        "A still colour is not a stopped reaction. The balance is between rates, and it can be disturbed by changing concentration, pressure or temperature.",
+        "A steady colour is not a stopped reaction. The balance is between equal forward and reverse rates, and changing concentration, pressure or temperature can disturb it.",
     },
   ],
 

@@ -85,7 +85,7 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Factorising gives the roots directly. Each x-intercept is a value that makes one bracket zero.",
+        "x and y are the graph's coordinates, with no unit; squared means times itself. The equation y = x² − 4x + 3 = (x − 1)(x − 3) shows the curve crosses the x-axis at 1 and 3.",
       notation: "y = x² − 4x + 3 = (x − 1)(x − 3)",
       caption:
         "The roots are 1 and 3. The y-intercept is 3, because x = 0 leaves the constant. The plotted points (0, 3), (1, 0), (2, −1), (3, 0) and (4, 3) show the U shape. They also show the symmetry about the line x = 2.",
@@ -114,7 +114,7 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "Completing the square shows the vertex. The x-coordinate comes from the bracket, with its sign flipped. The y-coordinate is the constant outside.",
+        "x and y are the graph's coordinates, with no unit; squared means times itself. The completed square y = (x − 2)² − 1 shows the vertex at (2, −1) and the axis of symmetry x = 2.",
       notation: "y = (x − 2)² − 1; vertex (2, −1); axis x = 2",
       caption:
         "The bracket is zero at x = 2, so the smallest value of y is −1. The axis of symmetry is the vertical line through the vertex, at x = 2.",
@@ -123,7 +123,7 @@ export const MATHS_QUADRATIC_GRAPHS = defineGapLesson({
       id: "r3",
       kind: "maths.graph",
       body:
-        "The discriminant counts the x-intercepts. Positive gives two, zero gives one repeated root, and negative gives none.",
+        "x, a, b and c are the variable and quadratic coefficients, no unit. Squared means times itself; for x² − 4x + 3, b² − 4ac = 16 − 12 = 4 is positive, so the graph shows two x-intercepts.",
       notation: "b² − 4ac for x² − 4x + 3: 16 − 12 = 4 > 0",
       caption:
         "A positive discriminant confirms two distinct roots, and the graph crosses at 1 and 3. The sign of a decides whether the curve opens up or down.",
@@ -422,7 +422,7 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Factorising the difference of squares reveals the common factor. The restriction records the value that made the bottom zero.",
+        "x is the variable, with no unit; squared means times itself. The simplification shows (x² − 9)/(x + 3) = (x − 3)(x + 3)/(x + 3) = x − 3, but x ≠ −3.",
       notation: "(x² − 9)/(x + 3) = (x − 3)(x + 3)/(x + 3) = x − 3, x ≠ −3",
       caption:
         "The simplified expression is x − 3, but the original fraction has a hole at x = −3. The value is undefined there, so the restriction travels with the answer.",
@@ -431,7 +431,7 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "Adding fractions needs a common denominator, built from the product of the distinct factors.",
+        "x is the variable, with no unit. The rule shows 1/x + 1/(x + 1) = (x + 1 + x)/(x(x + 1)) = (2x + 1)/(x(x + 1)), using the common bottom x(x + 1).",
       notation: "1/x + 1/(x + 1) = (x + 1 + x)/(x(x + 1)) = (2x + 1)/(x(x + 1))",
       caption:
         "Each numerator is multiplied by the factor its own bottom lacks. Then the numerators add over one bottom. The answer is one fraction, and not a sum of two fractions.",
@@ -440,7 +440,7 @@ export const MATHS_ALGEBRAIC_FRACTIONS = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "Multiplying through by the bottom clears the fraction. The candidate still has to be checked against the original domain.",
+        "x is the unknown number, with no unit. The equation gives 3/(x − 1) = 2, then 3 = 2(x − 1), so x = 2.5, provided x ≠ 1 because the bottom cannot be zero.",
       notation: "3/(x − 1) = 2 ⇒ 3 = 2(x − 1) ⇒ x = 2.5, x ≠ 1",
       caption:
         "The solution 2.5 does not make the bottom zero, so it is valid. A candidate equal to 1 would leave the bottom at zero and would be rejected.",
@@ -749,16 +749,16 @@ export const MATHS_ITERATION = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Each output becomes the next input. The fixed point is the value that does not change.",
+        "g, x and xₙ are the rule (x + 5)/2, input and current term, all numbers with no unit. The rule says the next term is g(xₙ), and at the fixed point x = g(x).",
       notation: "xₙ₊₁ = g(xₙ); at the limit, x = g(x)",
       caption:
-        "For g(x) = (x + 5)/2 and x₀ = 1, the sequence is 1, 3, 4, 4.5, 4.75 and on toward 5. Each value is the previous one plus five, halved, and the gaps shrink every time.",
+        "For g(x) = (x + 5)/2, starting at x = 1 gives 1, 3, 4, 4.5, 4.75 and on toward 5. Each value is the previous one plus five, halved, and the gaps shrink every time.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "The equation x³ + x = 20 rearranges to x = the cube root of 20 − x. The iteration applies that rule again and again.",
+        "xₙ is the current guess, a number with no unit. The iteration xₙ₊₁ = ∛(20 − xₙ) gives the next guess from the cube root of 20 minus xₙ; it settles near 2.59.",
       notation: "xₙ₊₁ = ∛(20 − xₙ)",
       caption:
         "Start at 2 and the values are about 2.621, then 2.590, then 2.592. They settle near 2.59, and the exact value is not a simple surd. The last two values agree to two decimal places. That is the accuracy this run aimed at.",
@@ -767,10 +767,10 @@ export const MATHS_ITERATION = defineGapLesson({
       id: "r3",
       kind: "maths.graph",
       body:
-        "A fixed point is where the graph of y = g(x) meets the line y = x. A staircase diagram shows the steps closing in.",
+        "g and x are the rule (x + 5)/2 and input, both numbers with no unit. The graph shows the fixed point where g(x) = x, at x = 5.",
       notation: "g(x) = (x + 5)/2; fixed point at x = 5",
       caption:
-        "The line y = x and the line y = (x + 5)/2 cross at 5. Starting at 1, every step moves closer to that crossing. The crossing is the fixed point, because input and output agree there.",
+        "The graph of g and the line through (0, 0) and (5, 5) cross at x = 5. Starting at 1, every step moves closer to that crossing. The crossing is the fixed point, because input and output agree there.",
     },
   ],
   workedExamples: [

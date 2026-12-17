@@ -101,7 +101,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "Patio ni mraba wenye upande x, pamoja na vipande viwili vya 3 kwa x. Kona ni 3 kwa 3, kwa hiyo eneo lake ni 9. Kona iliyowekwa alama ni kipande kinachogeuza umbo lenye pengo kuwa mraba.",
+        "x ni namba isiyojulikana, bila kipimo; x² ni mraba wa x, na kuongeza kona 9 hutengeneza mraba kamili. Inasema kwamba x² + 6x + 9 = (x + 3)², ambao ni mraba wa x + 3.",
       notation: "x² + 6x + 9 = (x + 3)²",
       caption:
         "Mraba wa x² na vipande viwili vya 3x vinatengeneza x² + 6x. 9 iliyowekwa alama hufunga kona. Mraba uliokamilishwa una upande x + 3 na eneo (x + 3)².",
@@ -126,7 +126,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Wakati msemo tayari una kigezo kisichobadilika, ongeza kona inayokosekana na uiondoe tena. Mabadiliko mawili yanaghairi. Thamani inabaki ile ile, na mabano yanakuwa mraba kamili.",
+        "x ni namba isiyojulikana, bila kipimo; kuongeza na kutoa 9 huweka mraba kamili bila kubadilisha thamani. Inasema kwamba x² + 6x + 5 = (x + 3)² − 4.",
       notation: "x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4",
       caption:
         "9 inaingia ndani ya mraba na inatoka mara moja. Kwenye x = 0 maumbo yote mawili yanatoa 5. Huo ni ukaguzi kwamba thamani haikubadilika.",
@@ -135,7 +135,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Mraba uliokamilishwa ni nakala iliyohamishwa ya y = x². Mabano huhamisha mkunjo kando. Kigezo kisichobadilika huhamisha juu au chini. Kwa hiyo unaweza kusoma kigeuko kutoka kwenye namba.",
+        "x ni mwendo wa mlalo, bila kipimo; y ni urefu, bila kipimo; mkunjo y = (x + 3)² − 4 ni mraba uliohamishwa. Inaonyesha kwamba kigeuko cha chini ni (−3, −4), na (x + 3)² ni mraba.",
       notation: "y = (x + 3)² − 4   ·   kigeuko (−3, −4)",
       caption:
         "Mraba ni sifuri kwenye x = −3, kwa hiyo khatua ya chini iko hapo. −4 baada ya mabano huhamisha mkunjo wote chini kwa 4. Kwa hiyo −4 ni thamani ya chini.",

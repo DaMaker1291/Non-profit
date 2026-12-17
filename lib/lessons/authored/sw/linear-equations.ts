@@ -99,7 +99,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Anza na mifuko mitatu na vitu vitano vya uzani kwenye kisahani kimoja. Vitu ishirini vya uzani vipo kwenye kisahani kingine. Ondoa vitu vitano vya uzani kutoka kila kisahani. Gawanya kumi na tano zilizobaki kati ya mifuko mitatu.",
+        "x ni idadi ya vitu katika mfuko, bila kipimo; mlinganyo 3x + 5 = 20 unaonyesha mifuko mitatu na vitu vitano. Inasema kwamba kutoa 5 pande zote kunatoa 3x = 15, kisha kugawanya kwa 3 kunatoa x = 5.",
       notation: "3x + 5 = 20  →  3x = 15  →  x = 5",
       caption:
         "Kila mshale ni utendaji mmoja pande zote mbili. Mizani inashikilia kwa kila hatua. Kwa hiyo mlinganyo wa mwisho unaelezea x ile ile kama wa kwanza.",
@@ -108,7 +108,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "x ikiwa pande zote mbili, toa muhula mdogo wa x kwanza. Mihula ya x kisha inakaa upande mmoja. Namba zinakaa upande mwingine.",
+        "x ni idadi isiyojulikana, bila kipimo; x ipo pande zote mbili za mlinganyo 5x + 3 = 2x + 18. Inasema kwamba kutoa 2x pande zote na 3 kunatoa 3x = 15, kisha kugawanya kwa 3 kunatoa x = 5.",
       notation: "5x + 3 = 2x + 18  →  3x + 3 = 18  →  3x = 15  →  x = 5",
       caption:
         "Toa 2x pande zote mbili. Muhula wa x unaondoka upande wa kulia, na usawa bado unashikilia. Kilichobaki ni mlinganyo wenye hatua mbili.",
@@ -117,7 +117,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Mabano yanaweza kuzidishwa au kugawanywa. Njia zote mbili hufikia thamani ile ile. Zote hufanya utendaji halali kwenye mlinganyo wote.",
+        "x ni idadi isiyojulikana, bila kipimo; mlinganyo 3(x + 2) = 15 unaweza kutatuliwa kwa kugawanya kwa 3 kwanza. Inasema kwamba x + 2 = 5, kwa hiyo x = 3, na njia ya kupanua mabano hutoa jibu lile lile.",
       notation: "3(x + 2) = 15  →  3x + 6 = 15  →  x = 3   ·   au   x + 2 = 5  →  x = 3",
       caption:
         "Njia mbili zinaonekana tofauti, lakini zote hutumia mizani. Njia fupi ni chaguo kuhusu namba. Si kanuni tofauti.",

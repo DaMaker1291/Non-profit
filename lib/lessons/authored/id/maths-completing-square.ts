@@ -90,9 +90,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.area-model",
-      "body": "Patio adalah persegi sisi x, dengan dua jalur 3 x. Sudutnya 3 x 3, jadi luasnya 9. Sudut yang ditandai adalah bagian yang mengubah bentuk yang diukir menjadi persegi.",
+      "body": "x adalah panjang sisi dalam cm. Model luas menunjukkan x² + 6x + 9 = (x + 3)², yaitu (x + 3) kuadrat, karena dua jalur 3x dan sudut 3 × 3 = 9 melengkapi persegi bersisi x + 3.",
       "notation": "x² + 6x + 9 = (x + 3)²",
-      "caption": "kuadrat x² dan dua jalur 3x membuat x² + 6x. 9 ditandai menutup sudut. kuadrat sempurna memiliki sisi x + 3 dan luas (x + 3)².",
+      "caption": "Persegi bersisi x ditambah dua jalur 3x dan sudut 9 membentuk kuadrat sempurna (x + 3)². Luas totalnya sama dengan x² + 6x + 9.",
       "figure": {
         "spec": {
           "kind": "rectangle",
@@ -126,16 +126,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Jika ekspresi sudah memiliki konstan, tambahkan sudut yang hilang dan kurangi lagi. Kedua perubahan tersebut batal. Nilai tetap sama, dan kurung menjadi persegi sempurna.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Persamaan menunjukkan x² + 6x + 5 diubah menjadi (x + 3)² − 4 dengan menambah lalu mengurangi 9, yaitu x kuadrat, agar nilainya tetap sama.",
       "notation": "x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4",
-      "caption": "9 masuk ke dalam kuadrat dan keluar langsung. pada x = 0 kedua bentuk memberikan 5. Itu adalah pemeriksaan bahwa nilai tidak berubah."
+      "caption": "Menambah dan mengurangi 9 tidak mengubah nilai total. Coba x = 0: x² + 6x + 5 = 5 dan (x + 3)² − 4 = 9 − 4 = 5."
     },
     {
       "id": "r3",
       "kind": "maths.graph",
-      "body": "Perempat yang selesai adalah salinan yang bergeser dari y = x². kurung bergerak kurva sisi. Konstan bergerak ke atas atau ke bawah. Jadi Anda dapat membaca titik balik dari angka.",
+      "body": "x adalah bilangan mendatar, tanpa satuan; y adalah bilangan tegak, tanpa satuan. Grafik menunjukkan y = (x + 3)² − 4, x kuadrat yang digeser 3 satuan ke kiri dan 4 satuan ke bawah, dengan titik balik di (−3, −4).",
       "notation": "y = (x + 3)² − 4 · turning point (−3, −4)",
-      "caption": "kuadrat adalah nol di x = −3, jadi titik terendah ada. −4 setelah kurung bergerak seluruh kurva ke bawah dengan 4. Jadi −4 adalah nilai minimum."
+      "caption": "Bentuk (x + 3)² bernilai nol pada x = −3, sehingga titik terendah ada di x = −3. Angka −4 menggeser seluruh grafik turun 4 satuan, jadi nilai minimumnya −4."
     }
   ],
   "workedExamples": [

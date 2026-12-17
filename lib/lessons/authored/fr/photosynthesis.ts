@@ -97,7 +97,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "biology.process",
       body:
-        "La chlorophylle du chloroplaste absorbe la lumière. L'énergie lumineuse permet deux tâches. Elle sépare l'eau et fixe le dioxyde de carbone dans le glucose. Le dioxygène quitte la feuille par diffusion. Sa concentration à l'intérieur de la feuille est plus élevée qu'à l'extérieur.",
+        "C est le carbone, H l'hydrogène et O l'oxygène. La notation montre que 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ transforme six molécules de dioxyde de carbone et six d'eau en glucose et six de dioxygène avec la lumière.",
       notation: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
       caption:
         "L'énergie lumineuse entraîne la flèche. Retire la lumière et le processus s'arrête. Tous les réactifs sont toujours là.",
@@ -106,7 +106,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "biology.structure-function",
       body:
-        "Les cellules du parenchyme palissadique se trouvent près du haut de la feuille. Elles sont remplies de chloroplastes. Elles sont placées en hauteur pour capter le plus de lumière en premier.",
+        "Les cellules du parenchyme palissadique sont près du haut de la feuille et remplies de chloroplastes. La notation montre que cette couche supérieure capte le plus de lumière en premier.",
       notation: "parenchyme palissadique : riche en chloroplastes, couche supérieure",
       caption:
         "La structure sert la fonction. Des chloroplastes au fond capteraient beaucoup moins de lumière. Construire la feuille coûterait pourtant le même prix.",
@@ -115,7 +115,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Les stomates se trouvent sur la face inférieure de la feuille. Des espaces d'air se trouvent entre les cellules spongieuses, pour que le gaz ait un trajet court et humide.",
+        "Les stomates sont sur la face inférieure et les espaces d'air entre les cellules spongieuses donnent un trajet court et humide. La notation montre que cette structure offre un court trajet de diffusion et une grande surface.",
       notation: "stomate + espace d'air : trajet de diffusion court, grande surface",
       caption:
         "La diffusion a besoin d'un gradient et d'un trajet court. La structure de la feuille donne les deux. Une feuille épaisse et sèche ferait mal la photosynthèse, même en plein soleil.",
@@ -124,10 +124,10 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "Une élodée est placée à 10, 20, 30 et 40 cm d'une lampe. On compte les bulles de dioxygène pendant une minute à chaque distance. La température et le dioxyde de carbone sont maintenus constants. La plante se repose avant chaque comptage.",
+        "L'élodée est placée à 10, 20, 30 et 40 cm d'une lampe. La notation montre qu'on compte les bulles de dioxygène par minute pendant que la température et le dioxyde de carbone restent constants.",
       notation: "distance 10, 20, 30, 40 cm · bulles par minute notées · autres facteurs contrôlés",
       caption:
-        "Le nombre de bulles représente le débit. Les variables contrôlées permettent d'attribuer la différence à la distance. Sans elles, la chaleur ou le dioxyde de carbone pourrait être la cause.",
+        "Le nombre de bulles indique le débit de dioxygène. Contrôler la température et le dioxyde de carbone permet d'attribuer la différence à la distance.",
     },
   ],
 

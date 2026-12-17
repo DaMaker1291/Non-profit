@@ -97,7 +97,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "As duas frações são reescritas em doze avos. As contagens agora se referem ao mesmo tamanho de parte.",
+        "As duas frações são reescritas em doze avos para terem partes do mesmo tamanho. A conta mostra que 4/12 + 3/12 dá 7/12, sem mudar o valor das frações.",
       notation: "1/3 + 1/4 = 4/12 + 3/12 = 7/12",
       caption:
         "O numerador e o denominador foram multiplicados pelo mesmo número. Os valores não mudaram. Só o tamanho das partes mudou.",
@@ -106,7 +106,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Um retângulo cortado em cinco colunas e três linhas. Três das cinco colunas estão sombreadas. Duas das três linhas estão sombreadas. A sobreposição é seis quinze avos do inteiro.",
+        "Uma malha de 3 linhas por 5 colunas mostra 2/3 das linhas dentro de 3/5 das colunas. A figura mostra que a sobreposição tem 6 células de 15, e 6/15 é igual a 2/5.",
       notation: "2/3 × 3/5 = 6/15 = 2/5",
       caption:
         "A sobreposição é a parte de uma parte. A malha mostra por que as contagens se multiplicam. São duas das três linhas, dentro de três das cinco colunas.",
@@ -114,7 +114,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Dois terços marcados em sextos. Cada terço são dois sextos. Então dois terços são quatro sextos.",
+      body: "Dois terços marcados em sextos dão quatro sextos, porque cada terço tem dois sextos. A reta mostra que há quatro sextos em 2/3, então 2/3 ÷ 1/6 = 4.",
       notation: "2/3 ÷ 1/6 = 4",
       caption:
         "Conte os sextos até dois terços. São quatro. Essa é a divisão respondida como pergunta de encaixe. Você não precisa inverter nada.",

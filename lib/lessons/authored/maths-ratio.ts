@@ -117,7 +117,7 @@ export const MATHS_RATIO: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A ratio compares parts of the same whole. The colon is a comparison sign. It is not a division sign. Add the parts before you write a fraction of the whole.",
+        "The ratio 3 : 2 compares three parts to two parts, making five equal parts in total. The shares are 3/5 and 2/5 of the whole, not 3/2 or 2/3.",
       notation: "3 : 2   →   3 parts to 2 parts   →   3 + 2 = 5 parts in total   →   3/5 and 2/5 of the whole",
       caption:
         "The ratio 3 : 2 has five parts altogether. The first share is three of those five parts. The second share is two parts. The fractions of the whole are 3/5 and 2/5. They are not 3/2 and 2/3.",
@@ -126,7 +126,7 @@ export const MATHS_RATIO: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "The bar is split into five equal boxes. Three boxes are shaded for the first share. Two boxes are plain for the second. The bar shows the parts and the whole.",
+        "The bar is split into five equal boxes: three shaded boxes for 3 and two plain boxes for 2. The diagram shows the ratio 3 : 2 as three parts and two parts of one whole.",
       notation: "3 : 2   →   [ ][ ][ ] | [ ][ ]   →   five equal parts",
       caption:
         "The bar has five boxes because 3 + 2 = 5. Three shaded boxes are three fifths of the bar. The two plain boxes are two fifths. Three boxes alone would be wrong, because the second share needs two.",
@@ -147,7 +147,7 @@ export const MATHS_RATIO: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A ratio with different units is not simplified yet. Measure both quantities in the same unit first.",
+        "The calculation shows 1.5 m : 50 cm changed to the same unit: 150 cm : 50 cm, then 150 : 50, which simplifies to 3 : 1.",
       notation: "1.5 m : 50 cm   →   150 cm : 50 cm   →   150 : 50   →   3 : 1",
       caption:
         "One and a half metres is 150 centimetres. The comparison is 150 to 50. That simplifies to 3 : 1. Writing 1.5 : 50 compares metres with centimetres. It gives a ratio with no meaning.",

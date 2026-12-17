@@ -99,19 +99,19 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Un coeficiente cuenta copias de una incógnita. Tres cajas y cuatro fichas sueltas son tres copias de x más cuatro. No son los dígitos tres y cuatro escritos uno al lado del otro.",
+        "x es lo que hay en una caja, un número sin unidad; el 3 cuenta tres cajas y el 4 cuenta cuatro fichas sueltas. La expresión dice que hay 3 copias de x más 4.",
       notation: "3x + 4",
       caption:
-        "El 3 dice que hay tres cajas. La x nombra lo que hay en una caja. El 4 cuenta fichas sueltas, así que es otra familia. No se puede juntar con las cajas.",
+        "El 3 dice que hay tres cajas y la x nombra el contenido de una caja. El 4 son fichas sueltas y no se puede juntar con las cajas.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Un rectángulo de tres unidades de alto tiene anchos x y 4. Se divide en dos celdas. Las áreas de las celdas son 3x y 12. El área entera es su suma.",
+        "x es un número sin unidad. El modelo de área muestra un rectángulo de alto 3 y anchos x y 4, así que la ecuación dice que 3(x + 4) = 3x + 12.",
       notation: "3(x + 4) = 3 × x + 3 × 4 = 3x + 12",
       caption:
-        "El modelo de área muestra por qué se multiplica cada término del paréntesis. El 12 no es un extra. Es el área de la segunda celda.",
+        "Las dos celdas tienen áreas 3x y 12. El modelo muestra por qué el 3 multiplica a x y a 4; el 12 no es un extra.",
       figure: {
         spec: {
           kind: "rectangle",
@@ -129,10 +129,10 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Agrupar términos semejantes agrupa primero por la parte literal. Los términos con x y las constantes se cuentan en familias separadas. Después se escriben juntos.",
+        "x es un número sin unidad. La ecuación agrupa los términos con x y las constantes: dice que los términos con x dan 4x y los números dan 13.",
       notation: "7x + 4 − 3x + 9 = (7x − 3x) + (4 + 9) = 4x + 13",
       caption:
-        "Los términos con x se combinan en cuatro copias de x. Las constantes se combinan en trece. Los dos resultados siguen separados, porque describen clases distintas de cantidad.",
+        "Siete x menos tres x dan cuatro x. Cuatro más nueve dan trece. Las x y los números siguen separados porque son clases distintas de cantidad.",
     },
   ],
 

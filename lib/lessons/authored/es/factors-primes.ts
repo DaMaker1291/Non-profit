@@ -99,37 +99,37 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Los pares de factores de 36, escritos como hechos de multiplicación. Cada par divide 36 sin resto.",
+        "La tabla muestra los pares de factores de 36, desde 1 × 36 hasta 6 × 6. Cada par multiplica para dar 36 sin resto.",
       notation: "1 × 36 = 36\n2 × 18 = 36\n3 × 12 = 36\n4 × 9 = 36\n6 × 6 = 36",
       caption:
-        "Los pares paran en 6 × 6. El siguiente factor después de 6 repetiría un par. 6 es la raíz cuadrada de 36. Por eso el par cuadrado aparece una vez.",
+        "Los pares terminan en 6 × 6 porque el siguiente factor repetiría un par. 6 es la raíz cuadrada de 36, por eso el par cuadrado aparece una vez.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Un rectángulo con 4 baldosas de ancho y 9 de alto usa 36 baldosas. Dale la vuelta y queda con 9 de ancho y 4 de alto. Es el mismo par de factores en el orden inverso.",
+        "El modelo de área muestra un rectángulo de 4 por 9 baldosas, o de 9 por 4 si se gira. La ecuación dice que 4 × 9 = 36.",
       notation: "4 × 9 = 36",
       caption:
-        "El área es el producto de los dos lados. Cada par de factores de 36 es un rectángulo con esos lados. Así que 'par de factores' tiene que ver con la forma y con la aritmética.",
+        "El área es el producto de los dos lados. Cada par de factores de 36 corresponde a un rectángulo con esos lados.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Un árbol de factores para 36. Separa 36 en 4 × 9. Separa 4 en 2 × 2. Separa 9 en 3 × 3. Las hojas primas se rodean con un círculo en el método escrito.",
+        "El árbol de factores separa 36 en 4 × 9, 4 en 2 × 2 y 9 en 3 × 3. La ecuación final dice que 2² × 3² es 2 al cuadrado por 3 al cuadrado.",
       notation: "36 = 4 × 9\n4 = 2 × 2\n9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²",
       caption:
-        "El árbol de factores termina cuando toda hoja es prima. Empieza con 6 × 6 en vez de eso. Las cuatro hojas primas son las mismas. 6 = 2 × 3.",
+        "El árbol termina cuando todas las hojas son primas. Si empiezas por 6 × 6, las hojas primas son las mismas: 2, 2, 3 y 3.",
     },
     {
       id: "r4",
       kind: "maths.number-line",
       body:
-        "Múltiplos de 6 y múltiplos de 8, marcados desde cero. El primer número en las dos listas es 24. Así que 24 es el mínimo común múltiplo.",
+        "La recta numérica muestra los múltiplos de 6 y de 8 desde cero. El primer número en ambas listas es 24, así que mcm(6, 8) = 24 es el mínimo común múltiplo.",
       notation: "6: 6, 12, 18, 24, 30, ...\n8: 8, 16, 24, 32, ...\nmcm(6, 8) = 24",
       caption:
-        "Un múltiplo común es un número que las dos listas alcanzan. El menor es el primer punto de encuentro. El producto 48 también es común, pero no es el menor.",
+        "Un múltiplo común aparece en las dos listas. El menor es el primer encuentro; 48 también es común, pero no es el menor.",
     },
   ],
   workedExamples: [

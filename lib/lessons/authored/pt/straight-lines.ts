@@ -115,7 +115,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A equação nomeia o valor inicial e a taxa. O número à frente de x é o coeficiente angular. A constante é o valor quando x = 0.",
+        "x e y são números, sem unidade. A equação mostra que y = 2x + 1 tem coeficiente angular 2 e cruza o eixo vertical em 1.",
       notation: "y = 2x + 1   ·   coeficiente angular 2   ·   interseção y 1   ·   passa por (0, 1)",
       caption:
         "A reta sobe duas unidades para cada uma unidade à direita. Cruza o eixo vertical em 1. Encontre o outro cruzamento separadamente. Resolva 2x + 1 = 0 e x = −1/2.",
@@ -124,7 +124,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.graph",
       body:
-        "O triângulo de subida/avanço é o coeficiente angular, desenhado na reta. O cateto vertical é a variação de y. O cateto horizontal é a variação de x.",
+        "O triângulo mostra que o coeficiente angular é a subida 6 dividida pelo avanço 3, que dá 2.",
       notation: "pontos (1, 3) e (4, 9)   ·   subida 6   ·   avanço 3   ·   coeficiente angular 6 ÷ 3 = 2",
       caption:
         "O triângulo não muda a reta. Torna a divisão fácil de ver. Seis sobre três é o mesmo coeficiente angular que dois sobre um.",
@@ -133,16 +133,16 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Um coeficiente angular perpendicular é o recíproco negativo. Multiplique os dois coeficientes e você obtém −1. Esse produto é o sinal de um ângulo reto.",
+        "x e y são números, sem unidade. A regra mostra que o coeficiente angular perpendicular é um dividido pelo coeficiente original com sinal trocado: 2 × (−1/2) = −1.",
       notation: "y = 2x + 1   ·   coeficiente perpendicular = −1/2   ·   2 × (−1/2) = −1",
       caption:
-        "A reta perpendicular cai meia unidade para cada unidade à direita. Você precisa do sinal de menos e do recíproco. Mude só um e o ângulo não é reto.",
+        "A reta perpendicular desce meia unidade para cada unidade à direita. Use o sinal de menos e um dividido pelo coeficiente original; mudar só um deles estraga o ângulo reto.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Duas retas se encontram onde seus valores de y são iguais. Resolva essa equação e você obtém o x do cruzamento. Qualquer uma das equações originais dá o y.",
+        "d representa a distância em km, sem outra unidade. A equação mostra que as duas tarifas se igualam quando d = 10, pois 5 + 0,2d = 2 + 0,5d leva a 3 = 0,3d.",
       notation: "5 + 0,2d = 2 + 0,5d   →   3 = 0,3d   →   d = 10",
       caption:
         "Em 10 km as duas tarifas cobram o mesmo. Cada equação é uma afirmação sobre o custo. O cruzamento é a distância em que as duas afirmações concordam.",

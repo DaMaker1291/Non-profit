@@ -99,7 +99,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Os pares de fatores de 36, escritos como fatos de multiplicação. Cada par divide 36 sem resto.",
+        "Os pares de fatores de 36 vão de 1 × 36 até 6 × 6, e todos dividem 36 sem resto. A lista mostra que os pares param em 6 × 6, porque o próximo repetiria um par.",
       notation: "1 × 36 = 36\n2 × 18 = 36\n3 × 12 = 36\n4 × 9 = 36\n6 × 6 = 36",
       caption:
         "Os pares param em 6 × 6. O próximo fator depois de 6 repetiria um par. 6 é a raiz quadrada de 36. É por isso que o par quadrado aparece uma vez.",
@@ -108,7 +108,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Um retângulo com 4 azulejos de largura e 9 de altura usa 36 azulejos. Vire-o e fica com 9 de largura e 4 de altura. É o mesmo par de fatores na ordem inversa.",
+        "Um retângulo de 4 por 9 azulejos tem 36 azulejos; virado, fica 9 por 4. A figura mostra que cada par de fatores de 36 é um retângulo com esses lados.",
       notation: "4 × 9 = 36",
       caption:
         "A área é o produto dos dois lados. Cada par de fatores de 36 é um retângulo com esses lados. Então 'par de fatores' tem a ver com forma e com aritmética.",
@@ -117,7 +117,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Uma árvore de fatores para 36. Separe 36 em 4 × 9. Separe 4 em 2 × 2. Separe 9 em 3 × 3. As folhas primas são circuladas no método escrito.",
+        "Separe 36 em 4 × 9, depois 4 em 2 × 2 e 9 em 3 × 3. A árvore mostra 36 = 2² × 3², com 2 e 3 ao quadrado, e as folhas primas 2, 2, 3, 3.",
       notation: "36 = 4 × 9\n4 = 2 × 2\n9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²",
       caption:
         "A árvore de fatores termina quando toda folha é prima. Comece com 6 × 6 em vez disso. As quatro folhas primas são as mesmas. 6 = 2 × 3.",
@@ -126,7 +126,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.number-line",
       body:
-        "Múltiplos de 6 e múltiplos de 8, marcados a partir de zero. O primeiro número nas duas listas é 24. Então 24 é o mínimo múltiplo comum.",
+        "MMC significa mínimo múltiplo comum, sem unidade. O esquema mostra que os múltiplos de 6 e de 8 se encontram primeiro em 24, o menor múltiplo comum.",
       notation: "6: 6, 12, 18, 24, 30, ...\n8: 8, 16, 24, 32, ...\nMMC(6, 8) = 24",
       caption:
         "Um múltiplo comum é um número que as duas listas alcançam. O menor é o primeiro ponto de encontro. O produto 48 também é comum, mas não é o menor.",

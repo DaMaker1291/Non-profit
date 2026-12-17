@@ -90,7 +90,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Um coeficiente conta cópias de uma incógnita. Três caixas e quatro fichas soltas são três cópias de x mais quatro. Não são os algarismos três e quatro escritos lado a lado.",
+        "x representa o número de fichas dentro de cada caixa, sem unidade. A expressão mostra que 3x é três cópias de x e o 4 são quatro fichas soltas, que não se juntam com x.",
       notation: "3x + 4",
       caption:
         "O 3 diz que há três caixas. O x nomeia o que há numa caixa. O 4 conta fichas soltas, então é uma família separada. Não pode ser juntado com as caixas.",
@@ -99,7 +99,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Um retângulo com três unidades de altura tem larguras x e 4. Ele se divide em dois retângulos. As áreas são 3x e 12. A área inteira é a soma delas.",
+        "x representa a largura desconhecida, sem unidade. A figura mostra que 3(x + 4) é a soma das áreas 3x e 12 dos dois retângulos.",
       notation: "3(x + 4) = 3 × x + 3 × 4 = 3x + 12",
       caption:
         "O modelo de área mostra por que cada termo do parêntese é multiplicado. O 12 não é um extra. É a área do segundo retângulo.",
@@ -120,7 +120,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Reunir termos semelhantes agrupa primeiro pela parte literal. Os termos com x e as constantes são contados em famílias separadas. Depois são escritos juntos.",
+        "x representa um número, sem unidade. A regra mostra que 7x − 3x dá 4x e 4 + 9 dá 13, então os termos semelhantes se reúnem em 4x + 13.",
       notation: "7x + 4 − 3x + 9 = (7x − 3x) + (4 + 9) = 4x + 13",
       caption:
         "Os termos com x se combinam em quatro cópias de x. As constantes se combinam em treze. Os dois resultados ficam separados, porque descrevem tipos diferentes de quantidade.",

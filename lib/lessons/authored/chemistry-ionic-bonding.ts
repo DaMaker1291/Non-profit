@@ -124,41 +124,41 @@ export const CHEMISTRY_IONIC_BONDING: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "Sodium loses the one electron in its outer shell and chlorine gains it. The two ions produced have full outer shells and opposite charges, so they attract. The electron is not destroyed; it is transferred.",
+        "Na and Cl are sodium and chlorine; e is an electron, all with no unit. The equations show Na losing an electron to Cl, forming Na⁺ and Cl⁻ ions that attract in a 1:1 lattice.",
       notation:
         "Na → Na⁺ + e⁻   ·   Cl + e⁻ → Cl⁻   ·   Na⁺ and Cl⁻ attract in a 1:1 lattice",
       caption:
-        "The charge on each ion comes from the difference between its protons and its electrons. Sodium has 11 protons and 10 electrons in Na⁺; chloride has 17 protons and 18 electrons.",
+        "Sodium has 11 protons and 10 electrons in Na⁺; chlorine has 17 protons and 18 electrons in Cl⁻. The charge is the proton–electron difference.",
     },
     {
       id: "r2",
       kind: "chemistry.formula",
       body:
-        "An ionic formula is the simplest ratio of ions that gives zero total charge. It is a formula unit for the lattice, not a molecule. The subscript belongs to the ion before it, and a bracket protects a polyatomic ion.",
+        "Na, Cl, Mg, Al, O, Ca and N are sodium, chlorine, magnesium, aluminium, oxygen, calcium and nitrogen. The equations show ions combining in the simplest ratio that gives zero total charge; superscript numbers show each ion's charge, not powers.",
       notation:
         "Na⁺ + Cl⁻ → NaCl   ·   Mg²⁺ + 2Cl⁻ → MgCl₂   ·   2Al³⁺ + 3O²⁻ → Al₂O₃   ·   Ca²⁺ + 2NO₃⁻ → Ca(NO₃)₂",
       caption:
-        "In Al₂O₃ the total positive charge is 2 × 3+ = 6+ and the total negative charge is 3 × 2− = 6−. The formula is neutral, and the ratio is two Al³⁺ ions for every three O²⁻ ions.",
+        "In Al₂O₃, two Al³⁺ ions give 2 × +3 = +6 and three O²⁻ ions give 3 × −2 = −6, so the total charge is zero. The formula gives the simplest ion ratio, not a molecule.",
     },
     {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "A giant ionic lattice has oppositely charged ions packed in a repeating three-dimensional pattern. Every ion is surrounded by ions of the opposite charge. The attractions act in all directions, which is why the solid has a high melting point and why there is no separate NaCl molecule to point to.",
+        "Na and Cl are sodium and chlorine, both with no unit. The diagram shows Na⁺ and Cl⁻ ions fixed in a cubic lattice as a solid, then mobile when molten or dissolved in water.",
       notation:
         "solid NaCl: Na⁺ and Cl⁻ fixed in a cubic lattice, six nearest neighbours of the opposite charge   ·   molten or aqueous: the same ions become mobile",
       caption:
-        "The lattice is the structure; the formula is its ratio. A crystal can contain countless Na⁺ and Cl⁻ ions, but the simplest ratio is still one to one.",
+        "The lattice is the structure; the formula gives its simplest ratio. A crystal contains countless Na⁺ and Cl⁻ ions, but the ratio is still one to one.",
     },
     {
       id: "r4",
       kind: "chemistry.calculation",
       body:
-        "Charge balance is an arithmetic check, not a memory test. Multiply each ion's charge by the number of that ion in the proposed formula, add the positive and negative totals, and require zero.",
+        "Al, O, Mg, Cl and Ca are aluminium, oxygen, magnesium, chlorine and calcium. The calculations show charge balance: Al₂O₃ gives (2 × +3) + (3 × −2) = 0, MgCl₂ gives +2 + (2 × −1) = 0, and CaO gives +2 + (−2) = 0.",
       notation:
         "Al₂O₃: (2 × +3) + (3 × −2) = +6 − 6 = 0   ·   MgCl₂: (+2) + (2 × −1) = 0   ·   CaO: (+2) + (−2) = 0",
       caption:
-        "If the total is not zero, the formula is not neutral. One Al³⁺ and one O²⁻ would give +1, so AlO is not the formula of aluminium oxide.",
+        "If the total is not zero, the formula is not neutral. One Al³⁺ and one O²⁻ give +1, so AlO is not aluminium oxide.",
     },
   ],
 

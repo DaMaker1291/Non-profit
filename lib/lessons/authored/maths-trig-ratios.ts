@@ -142,11 +142,11 @@ export const MATHS_TRIG_RATIOS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The three ratios pair the sides in different ways. Pick the ratio whose two sides are the ones the question links.",
+        "θ is the angle in degrees; sine is opposite ÷ hypotenuse, cosine is adjacent ÷ hypotenuse, and tangent is opposite ÷ adjacent. The ratios say sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent.",
       notation:
         "sin θ = opposite/hypotenuse   ·   cos θ = adjacent/hypotenuse   ·   tan θ = opposite/adjacent",
       caption:
-        "SOH-CAH-TOA is a decision aid. Sine uses the opposite side and the hypotenuse. Cosine uses the adjacent side and the hypotenuse. Tangent uses the opposite side and the adjacent side.",
+        "SOH-CAH-TOA is a memory aid: Sine uses Opposite over Hypotenuse, Cosine uses Adjacent over Hypotenuse, Tangent uses Opposite over Adjacent.",
       figure: {
         spec: { kind: "right-triangle" },
         caption:
@@ -157,7 +157,7 @@ export const MATHS_TRIG_RATIOS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Rearrange the ratio before you substitute. Then the unknown stands alone on one side.",
+        "x is the unknown side length in cm; sine is opposite ÷ hypotenuse for an angle, cosine is adjacent ÷ hypotenuse. The formulas say x = 12 sin 35° ≈ 6.88 and x = 15/cos 62° ≈ 31.95.",
       notation:
         "sin 35° = x/12  →  x = 12 sin 35° ≈ 6.88   ·   cos 62° = 15/x  →  x = 15/cos 62° ≈ 31.95",
       caption:
@@ -167,17 +167,17 @@ export const MATHS_TRIG_RATIOS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "An inverse trig function turns a ratio back into an angle. It is not a reciprocal.",
+        "θ is the angle in degrees; tangent is opposite ÷ adjacent for an angle; sine is opposite ÷ hypotenuse. The inverse rule says tan θ = 0.7 gives θ = tan⁻¹(0.7) ≈ 35.0°, and sin⁻¹(0.5) = 30°.",
       notation:
         "tan θ = 7/10 = 0.7  →  θ = tan⁻¹(0.7) ≈ 35.0°   ·   sin⁻¹(0.5) = 30°",
       caption:
-        "tan⁻¹(0.7) asks which angle has tangent 0.7. The reciprocal 1/tan(0.7) is a different number. The inverse gives an angle. The reciprocal gives a ratio. Check it with a known value: sin⁻¹(0.5) = 30°.",
+        "tan⁻¹(0.7) asks which angle has tangent 0.7; it is the inverse tangent, which returns an angle. One divided by tan(0.7) is a different number, a ratio. Check with sin⁻¹(0.5) = 30°.",
     },
     {
       id: "r4",
       kind: "maths.graph",
       body:
-        "The tangent of the angle a line makes with the horizontal is its gradient. Both compare rise with run.",
+        "θ is the angle a line makes with the horizontal, in degrees. The tangent of θ is the gradient: rise ÷ run equals opposite ÷ adjacent, so tan θ = 1 gives θ = 45°.",
       notation:
         "gradient = rise/run = opposite/adjacent = tan θ   ·   a line of gradient 1 makes a 45° angle with the horizontal",
       caption:

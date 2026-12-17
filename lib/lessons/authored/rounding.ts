@@ -95,7 +95,7 @@ export const MATHS_ROUNDING: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "One number rounded at three accuracies, each time to the place named.",
+      body: "The list shows 47 rounded to 50, 396 rounded to 400, and 0.649 rounded to 0.65 to two decimal places, each to the nearest named place.",
       notation: "47 → 50 (nearest 10) · 396 → 400 (nearest 100) · 0.649 → 0.65 (2 d.p.)",
       caption:
         "The accuracy is chosen first. It decides which digit measures the distance to the two nearest values. Round 47 to the nearest ten and the ones digit decides. Round 0.649 to two decimal places and the third place decides.",
@@ -103,7 +103,7 @@ export const MATHS_ROUNDING: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Forty-seven sitting between the two multiples of ten that could replace it.",
+      body: "The number line shows 47 between 40 and 50. It is nearer 50, so rounding to the nearest ten gives 50.",
       notation: "40 — 45 — 47 — 50",
       caption:
         "Forty-seven is three from fifty and seven from forty. The nearer ten is fifty, so it rounds up. The halfway tick at forty-five is the boundary the 5 rule names. A number left of that tick rounds down instead.",
@@ -127,7 +127,7 @@ export const MATHS_ROUNDING: AuthoredLesson = {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "Forty-seven counters sit in rows of ten, and the last row is short. Rounding to the nearest ten asks whether the loose counters nearly fill a row.",
+        "The picture shows 4 tens and 7 loose counters. Seven is nearer a full row of ten, so rounding to the nearest ten gives 5 tens.",
       notation: "4 tens + 7 loose → 5 tens",
       caption:
         "Seven loose counters sit closer to a full row of ten. They are further from an empty row. That is the distance test drawn as a picture. Loose counters of 5 or more complete the next row, and 4 or fewer stay behind.",

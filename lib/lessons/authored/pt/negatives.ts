@@ -115,7 +115,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "Comece em cinco. Menos três é um movimento de três para a esquerda. Subtrair isso remove esse movimento. Então você vai três para a direita. Você termina em oito.",
+        "Comece em 5 na reta e subtraia −3, que é um movimento de 3 para a esquerda. Tirar esse movimento vira a flecha para a direita e termina em 8; a figura mostra que a resposta cresce.",
       notation: "5 − (−3) = 8",
       caption:
         "A flecha vira. Não fica mais curta. Remova um movimento para a esquerda e a posição vai para a direita. É por isso que a resposta cresce.",
@@ -145,7 +145,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.number-line",
       body:
-        "Quatro valores em uma reta: menos nove, menos quatro, zero e dois. Leia-os da esquerda para a direita.",
+        "Quatro valores aparecem na reta: menos nove, menos quatro, zero e dois. A reta mostra a ordem do menor ao maior, da esquerda para a direita.",
       notation: "−9 < −4 < 0 < 2",
       caption:
         "Da esquerda para a direita é do menor para o maior. Menos nove está mais à esquerda, então é o menor. Mesmo assim nove é o maior algarismo da reta.",
@@ -154,7 +154,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Decida o sinal de um produto antes de multiplicar. Cada fator negativo vira o sinal uma vez. O tamanho é o produto dos dois tamanhos.",
+        "O sinal de cada fator negativo vira o sinal do produto uma vez. A conta mostra que duas viradas deixam o sinal positivo e que 2 × 3 = 6; os sinais não mudam o tamanho.",
       notation: "(−2) × (−3) = 6",
       caption:
         "Duas viradas trazem o sinal positivo de volta. O tamanho é seis. Vem de multiplicar os dois tamanhos. Os sinais não mudam o tamanho.",
@@ -162,7 +162,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Um denominador comum transforma uma comparação de frações em uma comparação de posições.",
+      body: "Reescrever as duas frações em doze avos mostra que −8/12 e −9/12 estão à esquerda de zero. A reta mostra que −9/12 fica mais à esquerda, então −3/4 é o número menor.",
       notation: "−2/3 = −8/12   −3/4 = −9/12   so −3/4 < −2/3",
       caption:
         "Os dois valores estão à esquerda de zero. Menos nove doze avos está mais à esquerda que menos oito doze avos. Então é o número menor.",
@@ -170,7 +170,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "Decida o sinal primeiro. Multiplique ou divida os tamanhos depois.",
+      body: "O sinal negativo do primeiro valor torna o quociente negativo. A conta mostra que dividir por 2/5 é multiplicar por 5/2, então 3/4 × 5/2 dá 15/8.",
       notation: "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
       caption:
         "Um valor negativo torna o quociente negativo. Dividir por dois quintos é o mesmo que multiplicar por cinco meios. Então o tamanho é quinze oitavos.",

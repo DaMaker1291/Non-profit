@@ -88,9 +88,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Pasangan adalah perjalanan dari asal. angka pertama bergerak horisontal. angka kedua bergerak vertikal. Tanda-tanda mengatakan ke mana.",
+      "body": "Pasangan bilangan menunjukkan perjalanan dari titik asal: angka pertama mengatur gerak mendatar, angka kedua mengatur gerak tegak. Tanda angka menunjukkan arahnya.",
       "notation": "(3, -2) = 3 right, 2 down · (-3, 2) = 3 left, 2 up · (0, -4) = no horizontal move, 4 down",
-      "caption": "Berganti angka mengubah perjalanan. (3, -2) adalah kanan bawah dan (-3, 2) adalah kiri atas. Sifar berarti tidak ada gerakan di sepanjang sumbu itu. Itulah mengapa (0, -4) terletak di sumbu vertikal, bukan di kuadran.",
+      "caption": "Pada (3, -2), 3 berarti ke kanan dan -2 berarti ke bawah. Pada (0, -4), tidak ada gerak mendatar dan 4 langkah ke bawah.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -121,16 +121,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Sebuah persamaan memberikan satu y untuk setiap x. Sebuah tabel mengubah aturan menjadi titik. Sebuah titik hanya termasuk ketika pasangnya memenuhi aturan.",
+      "body": "x adalah bilangan mendatar, tanpa satuan; y adalah bilangan tegak, tanpa satuan. Persamaan y = 2x + 1 menunjukkan setiap x memberi satu y, dan (2, 4) tidak memenuhi karena 2(2) + 1 = 5.",
       "notation": "y = 2x + 1 · x = -1, 0, 1, 2 · y = -1, 1, 3, 5 · test (2, 4): 2(2) + 1 = 5, not 4",
-      "caption": "Titik (2, 5) berada di garis. Aturan menghasilkan 5 dari x = 2. (2, 4) adalah satu unit di bawahnya dan gagal dalam tes yang sama. Intercept (0, 1) adalah baris tabel di mana x = 0."
+      "caption": "x = 2 memberi y = 2(2) + 1 = 5, jadi titik (2, 5) ada di garis. Titik (2, 4) gagal karena nilai y-nya 5."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Sebuah garis yang persamaan hanya berisi y tetap tinggi. jadi itu horizontal. Sebuah garis yang persamaan berisi hanya x tetap posisi horizontal. jadi itu vertikal.",
+      "body": "x adalah nilai mendatar, tanpa satuan; y adalah nilai tegak, tanpa satuan. Persamaan y = 3 menunjukkan garis mendatar, x = −2 menunjukkan garis tegak, dan keduanya berpotongan di (−2, 3).",
       "notation": "y = 3: (0, 3), (2, 3), (-1, 3) · x = -2: (-2, 0), (-2, 3), (-2, -1) · intersection (-2, 3)",
-      "caption": "Setiap titik di y = 3 memiliki ketinggian 3, apapun xnya. Itu membuat garis horizontal. Setiap titik di x = -2 memiliki x = -2, apapun ketinggian. Mereka bertemu sekali, pada (-2, 3). Itu adalah satu pasangan yang memuaskan keduanya."
+      "caption": "Setiap titik pada y = 3 memiliki tinggi 3, berapa pun x-nya. Setiap titik pada x = −2 memiliki posisi mendatar −2; garis itu bertemu di (−2, 3)."
     }
   ],
   "workedExamples": [

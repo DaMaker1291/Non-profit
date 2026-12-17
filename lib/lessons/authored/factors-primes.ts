@@ -120,7 +120,7 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The factor pairs of 36, written as multiplication facts. Each pair divides 36 with no remainder.",
+        "The list shows factor pairs of 36: numbers that multiply to give 36. Each pair divides 36 with no remainder.",
       notation:
         "1 × 36 = 36\n2 × 18 = 36\n3 × 12 = 36\n4 × 9 = 36\n6 × 6 = 36",
       caption:
@@ -130,7 +130,7 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "A rectangle 4 tiles wide and 9 tiles tall uses 36 tiles. Turn it round and it is 9 wide and 4 tall. That is the same factor pair in the other order.",
+        "The rectangle is 4 tiles wide and 9 tiles tall, using 36 tiles. Turning it round gives 9 wide and 4 tall, the same factor pair in the other order.",
       notation: "4 × 9 = 36",
       caption:
         "The area is the product of the two side lengths. Every factor pair of 36 is a rectangle with those sides. So 'factor pair' is about shape as well as arithmetic.",
@@ -139,7 +139,7 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A factor tree for 36. Split 36 into 4 × 9. Split 4 into 2 × 2. Split 9 into 3 × 3. The prime leaves are circled in the written method.",
+        "The factor tree shows 36 split into 4 × 9, then into 2 × 2 and 3 × 3. Squaring means times itself: 36 = 2² × 3².",
       notation:
         "36 = 4 × 9\n4 = 2 × 2\n9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²",
       caption:
@@ -149,7 +149,7 @@ export const MATHS_FACTORS_PRIMES: AuthoredLesson = {
       id: "r4",
       kind: "maths.number-line",
       body:
-        "Multiples of 6 and multiples of 8, marked from zero. The first number on both lists is 24. So 24 is the lowest common multiple.",
+        "LCM is the lowest common multiple: the smallest number that is a multiple of both lists. The lists show multiples of 6 and 8; the first number on both is 24, so LCM is 24.",
       notation:
         "6: 6, 12, 18, 24, 30, ...\n8: 8, 16, 24, 32, ...\nLCM(6, 8) = 24",
       caption:

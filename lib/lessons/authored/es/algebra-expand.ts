@@ -117,19 +117,19 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Un paréntesis simple multiplica cada término de dentro. El número de fuera multiplica toda la cantidad. No es una etiqueta del primer término.",
+        "x es un número sin unidad. La ecuación dice que el factor de fuera multiplica cada término de dentro: 4(2x − 5) = 8x − 20 y 3(x + 4) = 3x + 12.",
       notation: "4(2x − 5) = 8x − 20   ·   3(x + 4) = 3x + 12",
       caption:
-        "El 4 multiplica tanto 2x como −5. Comprueba en x = 3. El paréntesis da 4 × 1 = 4. El desarrollo da 24 − 20 = 4. Así que las dos formas coinciden en ese valor, que es para lo que sirve la comprobación.",
+        "El 4 multiplica a 2x y a −5, no solo al primer término. Comprobando en x = 3, 4(2 × 3 − 5) = 4 y 8 × 3 − 20 = 4.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Un producto de dos paréntesis es un rectángulo. Se divide en cuatro rectángulos más pequeños. Cada término del primer paréntesis se encuentra con cada término del segundo. Los dos rectángulos cruzados se juntan en el término central.",
+        "x es un número sin unidad. El modelo de área muestra un rectángulo (x + 3)(x + 2); la ecuación dice que x² (x al cuadrado) + 5x + 6 es su área.",
       notation: "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
-        "Las cuatro áreas son x², 2x, 3x y 6. El coeficiente central 5 es la suma de los dos coeficientes cruzados. No es un número elegido para que la respuesta quede ordenada.",
+        "Las cuatro áreas son x², 2x, 3x y 6. Los dos términos con x se suman: 2x + 3x = 5x, por eso el término central es 5x.",
       figure: {
         spec: {
           kind: "rectangle",
@@ -150,19 +150,19 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Factorizar recorre el modelo de área al revés. La constante da el producto de los dos números. El coeficiente central da su suma. Las dos pistas deben cumplirse a la vez.",
+        "x es un número sin unidad. La ecuación dice que x² + 7x + 12 (x al cuadrado) es (x + 3)(x + 4).",
       notation: "x² + 7x + 12 = (x + 3)(x + 4)   porque 3 × 4 = 12 y 3 + 4 = 7",
       caption:
-        "La pareja 2 y 6 también multiplica a 12. Suma 8, así que (x + 2)(x + 6) se rechaza. Desarrollar el candidato otra vez es la comprobación de que se cumplieron las dos condiciones.",
+        "La constante 12 es el producto de los dos números y el 7 es su suma. La pareja 2 y 6 multiplica a 12 pero suma 8, así que se rechaza.",
     },
     {
       id: "r4",
       kind: "maths.proof",
       body:
-        "La diferencia de dos cuadrados es el caso en que los productos cruzados son iguales. También son opuestos. Su cancelación viene de desarrollar. No es una regla separada.",
+        "x es un número sin unidad. La ecuación dice que (x + 5)(x − 5) = x² − 25 (x al cuadrado) porque los términos +5x y −5x se cancelan.",
       notation: "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25",
       caption:
-        "El +5x y el −5x se cancelan. Tienen el mismo tamaño con signos opuestos. Lo que sobrevive es el cuadrado del primer término, menos el cuadrado del segundo.",
+        "La diferencia de dos cuadrados aparece al desarrollar. Los productos cruzados son iguales y opuestos, así que se cancelan y queda x² − 25.",
     },
   ],
 

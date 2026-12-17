@@ -81,10 +81,10 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "Una cuadrícula de cien cuadrados. Quince cuadrados están sombreados. La cuadrícula es el todo. Cada cuadrado es un por ciento. La parte sombreada es la parte del todo.",
+        "El cuadrado de cien cuadrados sombrea 15, así que cada cuadrado es un por ciento y el todo es 100%. La ecuación dice que 15% de 40 es 6.",
       notation: "15% de 40 = 6",
       caption:
-        "Quince cuadrados en cien son quince centésimas. Aplicados a cuarenta, cada cuadrado vale 0.4. Quince de ellos hacen 6.",
+        "Quince cuadrados de cien son quince centésimas. Aplicadas a 40, cada centésima vale 0.4 y quince valen 6.",
       figure: {
         spec: {
           kind: "number-line",
@@ -106,18 +106,18 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Separar un porcentaje en partes fáciles de encontrar. No necesita calculadora.",
+      body: "La ecuación separa 15% en 10% y 5% para calcular sin calculadora. Dice que 10% de 40 es 4, 5% es 2 y el total es 6.",
       notation: "15% de 40 = 10% + 5% = 4 + 2 = 6",
       caption:
-        "Diez por ciento es una décima de la cantidad. Cinco por ciento es la mitad de eso. El camino de la separación y el multiplicador 0.15 concuerdan.",
+        "El 10% es una décima de 40 y el 5% es la mitad de eso. Sumar 4 + 2 da 6, igual que multiplicar por 0.15.",
     },
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Una subida y una bajada iguales son dos multiplicadores. Multiplicarlos muestra por qué no se cancelan.",
+      body: "La ecuación aplica una subida del 20% y luego una bajada del 20% a 40. Dice que 40 × 1.2 × 0.8 = 38.40, no 40.",
       notation: "40 × 1.2 × 0.8 = 38.40",
       caption:
-        "El segundo multiplicador actúa sobre el precio aumentado, no sobre el inicio. Juntos dan 0.96 del inicio, no 1.",
+        "El segundo multiplicador actúa sobre el precio ya aumentado, no sobre el inicio. Juntos dan 0.96 del precio inicial, no 1.",
     },
   ],
   workedExamples: [

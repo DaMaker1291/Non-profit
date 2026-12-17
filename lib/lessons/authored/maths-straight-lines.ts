@@ -130,7 +130,7 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The equation names the starting value and the rate. The number in front of x is the gradient. The constant is the value when x = 0.",
+        "x and y are coordinates, with no unit; the line y = 2x + 1 has gradient 2 and y-intercept 1. The equation says the line rises 2 for each 1 across and crosses the y-axis at 1.",
       notation: "y = 2x + 1   ·   gradient 2   ·   y-intercept 1   ·   through (0, 1)",
       caption:
         "The line rises two units for every one unit across. It crosses the upright axis at 1. Find the other crossing separately. Solve 2x + 1 = 0 and x = −1/2.",
@@ -139,7 +139,7 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "r2",
       kind: "maths.graph",
       body:
-        "The rise/run triangle is the gradient, drawn on the line. The upright leg is the change in y. The flat leg is the change in x.",
+        "The triangle on the line has a rise of 6 and a run of 3 between (1, 3) and (4, 9). Dividing 6 by 3 gives a gradient of 2.",
       notation: "points (1, 3) and (4, 9)   ·   rise 6   ·   run 3   ·   gradient 6 ÷ 3 = 2",
       caption:
         "The triangle does not change the line. It makes the division easy to see. Six over three is the same gradient as two over one.",
@@ -148,7 +148,7 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A perpendicular gradient is the negative reciprocal. Multiply the two gradients and you get −1. That product is the sign of a right angle.",
+        "x and y are coordinates, with no unit; the line y = 2x + 1 has gradient 2. The equation says a perpendicular line has gradient −1/2, because one divided by the gradient with sign flipped gives the negative reciprocal.",
       notation: "y = 2x + 1   ·   perpendicular gradient = −1/2   ·   2 × (−1/2) = −1",
       caption:
         "The perpendicular line falls half a unit for every unit across. You need the minus sign and the reciprocal. Change only one and the angle is not a right angle.",
@@ -157,7 +157,7 @@ export const MATHS_STRAIGHT_LINES: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Two lines meet where their y-values are equal. Solve that equation and you get the x of the crossing. Either original equation then gives the y.",
+        "d is the distance in km. The equation solves where the two charges are equal: 5 + 0.2d = 2 + 0.5d gives d = 10 km.",
       notation: "5 + 0.2d = 2 + 0.5d   →   3 = 0.3d   →   d = 10",
       caption:
         "At 10 km both tariffs charge the same. Each equation is a claim about cost. The crossing is the distance where the two claims agree.",

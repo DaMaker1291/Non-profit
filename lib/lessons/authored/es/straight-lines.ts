@@ -117,37 +117,37 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "La ecuación nombra el valor inicial y la tasa. El número delante de x es la pendiente. La constante es el valor cuando x = 0.",
+        "x es la coordenada horizontal, sin unidad; y es la altura, sin unidad. La recta y = 2x + 1 dice que la pendiente es 2 y el inicio es 1.",
       notation: "y = 2x + 1   ·   pendiente 2   ·   intersección y 1   ·   pasa por (0, 1)",
       caption:
-        "La recta sube dos unidades por cada unidad a la derecha. Cruza el eje vertical en 1. Encuentra el otro cruce por separado. Resuelve 2x + 1 = 0 y x = −1/2.",
+        "La recta sube 2 unidades por cada unidad a la derecha y cruza el eje vertical en 1. La ecuación y = 2x + 1 permite hallar el otro cruce: 2x + 1 = 0 da x = −1/2.",
     },
     {
       id: "r2",
       kind: "maths.graph",
       body:
-        "El triángulo de subida/avance es la pendiente, dibujada sobre la recta. El cateto vertical es el cambio de y. El cateto horizontal es el cambio de x.",
+        "y es la altura en el gráfico, sin unidad. El triángulo muestra una subida de 6 y un avance de 3, así que la pendiente es 6 ÷ 3 = 2.",
       notation: "puntos (1, 3) y (4, 9)   ·   subida 6   ·   avance 3   ·   pendiente 6 ÷ 3 = 2",
       caption:
-        "El triángulo no cambia la recta. Hace fácil ver la división. Seis sobre tres es la misma pendiente que dos sobre uno.",
+        "El cateto vertical mide el cambio de y y el horizontal el cambio de x. El triángulo no cambia la recta: 6 sobre 3 es la misma pendiente que 2 sobre 1.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Una pendiente perpendicular es el recíproco negativo. Multiplica las dos pendientes y obtienes −1. Ese producto es la señal de un ángulo recto.",
+        "x es la coordenada horizontal, sin unidad; y es la coordenada vertical, sin unidad. La regla dice que una recta perpendicular tiene pendiente menos uno dividido por la pendiente original: aquí −1/2, porque 2 × (−1/2) = −1.",
       notation: "y = 2x + 1   ·   pendiente perpendicular = −1/2   ·   2 × (−1/2) = −1",
       caption:
-        "La recta perpendicular baja media unidad por cada unidad a la derecha. Necesitas el signo menos y el recíproco. Cambia solo uno y el ángulo no es recto.",
+        "La recta perpendicular baja media unidad por cada unidad a la derecha. Necesita el signo menos y el recíproco, es decir, uno dividido por la pendiente; cambiar solo uno rompe el ángulo recto.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Dos rectas se encuentran donde sus valores de y son iguales. Resuelve esa ecuación y obtienes la x del cruce. Cualquiera de las ecuaciones originales da la y.",
+        "d es la distancia en km. La ecuación dice que las dos tarifas son iguales cuando 5 + 0,2d = 2 + 0,5d, es decir, d = 10.",
       notation: "5 + 0,2d = 2 + 0,5d   →   3 = 0,3d   →   d = 10",
       caption:
-        "En 10 km las dos tarifas cobran lo mismo. Cada ecuación es una afirmación sobre el coste. El cruce es la distancia en que las dos afirmaciones coinciden.",
+        "En d = 10 km las dos tarifas cobran lo mismo. Resolver la igualdad da 3 = 0,3d y d = 10; cada ecuación representa el coste de una tarifa.",
     },
   ],
 

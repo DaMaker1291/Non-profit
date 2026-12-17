@@ -87,7 +87,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Lamba ɗaya, an rubuta ta a matsayin adadin gidajenta uku.",
+      body: "452 tana nufin ɗari huɗu, goma biyar da ɗaya biyu; kowane gida yana nuna darajarsa. Ka'idar tana cewa 400+50+2=452.",
       notation: "452 = 400 + 50 + 2",
       caption:
         "Huɗun suna da darajar ɗari huɗu. Biyun suna da darajar hamsin. Biyun suna da darajar biyu. Haɗa adadin nan uku za ka dawo da lambar.",
@@ -96,7 +96,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Tushen goma na 452. Akwai faranti huɗu na ɗari, sanduna biyar na goma da kubes biyu na ɗaya. Hoton yana nuna wannan tarawa.",
+        "Zanen gidan goma yana nuna 452 da faranti huɗu na ɗari, sanduna biyar na goma da kubes biyu. Ya nuna goma ɗaya suna yin sanda ɗaya, goma sanduna kuma faranti ɗaya.",
       notation: "4 hundreds + 5 tens + 2 ones",
       caption:
         "Kubes ɗaya goma suna yin sanda ɗaya. Sanduna goma suna yin faranti ɗaya. Don haka kowane gida ya ninki gidan da ke damarsa sau goma. Shi ya sa ɗauka (carry) ke aiki.",
@@ -104,7 +104,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Lambobi ɗaya a wurare biyu, nesa da juna a kan layin.",
+      body: "Layin lamba yana nuna 3,040 da 3,400; gidan ɗari ya bambanta, sifili ɗari ya fi huɗu ɗari ƙanƙanta, don haka 3,040 ta fi ƙanƙanta.",
       notation: "3,040 — 3,400",
       caption:
         "A cikin 3,040 lambar ɗari ita ce 0. A cikin 3,400 ita ce 4. Gidan da ya fi girma da ya bambanta shi ne yake yanke hukunci. A nan shi ne gidan ɗari.",

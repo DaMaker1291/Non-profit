@@ -106,28 +106,28 @@ export const BIOLOGY_ENZYMES: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "The active site is complementary in shape and charge to one substrate, so that substrate binds while a differently shaped molecule cannot. The fit holds the substrate in the orientation the reaction needs, which is why the enzyme is specific rather than a general-purpose grinder.",
+        "An enzyme is a protein whose active site is a specially shaped pocket that fits one substrate, the molecule it acts on. The diagram shows the substrate fitting the active site, which allows products to form.",
       notation: "enzyme + substrate → enzyme-substrate complex → enzyme + products",
       caption:
-        "The enzyme appears on both sides of the arrow because it is reused. Only the substrate is converted.",
+        "The enzyme appears on both sides of the arrow because it is reused. Only the substrate is changed, and the fit explains why each enzyme acts on one substance.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "Substrate molecules collide with the active site because they are moving randomly in solution; binding lowers the activation energy for that reaction, and the products leave because they no longer fit the site as the substrate did. The cycle repeats while substrate remains.",
+        "Substrate collides with the active site, binds, reacts, and leaves as product; this lowers the activation energy needed. The diagram shows the cycle repeating while substrate remains, because the active site is free again.",
       notation: "collision → binding → reaction → release → free active site",
       caption:
-        "Every step depends on shape. A change to the active site stops the cycle at the binding step, before any product is made.",
+        "Every step depends on shape. Changing the active site stops the cycle at binding, before any product is made.",
     },
     {
       id: "r3",
       kind: "biology.experiment",
       body:
-        "A rate-temperature graph rises gradually, reaches a peak at the optimum, and then falls steeply. The rise is caused by more frequent collisions; the fall is caused by denaturation. The two sides of the peak therefore have different explanations, even though both show a change in rate.",
+        "The graph rises as warmth speeds collisions, peaks at the optimum near 37 °C, then falls steeply as heat denatures the enzyme and changes its active site. The shape shows an optimum where the rate is highest.",
       notation: "rate: low at 10 °C · rising to a peak near 37 °C · falling sharply by 60 °C",
       caption:
-        "A graph with a peak is evidence for an optimum. A graph that merely rises would not distinguish enzymes from an ordinary chemical reaction.",
+        "A peak shows an optimum: the enzyme works fastest at one temperature. A graph that only rises would not show heat denaturing the enzyme.",
     },
   ],
 

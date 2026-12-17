@@ -86,9 +86,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "biology.structure-function",
-      "body": "Tế bào động vật có màng kiểm soát những gì đi vào và rời đi. Tế bào chất là nơi xảy ra các phản ứng. Nhân giữ các hướng dẫn di truyền. Ty thể giải phóng năng lượng từ glucose. Ribôxôm tập hợp protein. Mỗi phần có một công việc chứ không phải là một cái tên, do đó danh sách này có ý nghĩa gì đó.",
+      "body": "Hình cho biết tế bào động vật gồm màng kiểm soát chất ra vào, tế bào chất nơi xảy ra phản ứng, nhân giữ vật chất di truyền, ti thể giải phóng năng lượng và ribôxôm lắp ráp prôtêin.",
       "notation": "màng sinh chất · tế bào chất · nhân · ti thể · ribôxôm",
-      "caption": "Màng là ranh giới. Nó không phải là bức tường của một căn phòng, bởi vì nó chọn những gì xuyên qua. Ô bị mất quyền kiểm soát đó sẽ lấp đầy bất cứ thứ gì xung quanh nó. Nó cũng sẽ mất đi những chất cần thiết.",
+      "caption": "Màng chọn chất đi qua chứ không phải tường kín. Nếu mất kiểm soát, tế bào mất chất cần thiết và chất lạ tràn vào.",
       "figure": {
         "spec": {
           "kind": "venn",
@@ -105,23 +105,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "biology.process",
-      "body": "Oxygen di chuyển vào tế bào vì nồng độ của nó bên ngoài cao hơn bên trong. Vì vậy, nó khuếch tán xuống hệ số góc đó. Carbon dioxide di chuyển ngược lại vì lý do tương tự. Hô hấp làm cho nó nhanh hơn mức được sử dụng.",
+      "body": "Khí ôxi khuếch tán vào tế bào vì nồng độ bên ngoài cao hơn bên trong. Hình cho biết khí cacbonic đi ngược ra ngoài vì nồng độ bên trong cao hơn, theo đúng chiều chênh lệch.",
       "notation": "oxygen: bên ngoài cao → bên trong thấp · carbon dioxide: bên trong cao → bên ngoài thấp",
-      "caption": "Khuếch tán cần có sự khác biệt về nồng độ. Nó cũng cần một con đường ngắn. Ô phẳng giữ cả hai. Đó là lý do tại sao hình dạng của hồng cầu là một phần chức năng của nó. Đó không phải là sự ngẫu nhiên của bức vẽ."
+      "caption": "Khuếch tán cần chênh lệch nồng độ và đường đi ngắn. Tế bào phẳng giữ cả hai, nên hình dạng tế bào là một phần chức năng của nó."
     },
     {
       "id": "r3",
       "kind": "biology.structure-function",
-      "body": "Tế bào lông rễ dài và mỏng. Hình dạng này cho diện tích bề mặt lớn tiếp xúc với đất. Diện tích rộng lớn đó cho phép nước và các ion khoáng đi qua nhanh hơn. ô tròn, ngắn có cùng âm lượng không thể quản lý được điều này.",
+      "body": "Tế bào lông rễ dài và mỏng làm tăng diện tích bề mặt tiếp xúc với đất. Hình cho biết diện tích lớn giúp hấp thụ nước và ion khoáng nhanh hơn hẳn tế bào tròn cùng thể tích.",
       "notation": "phần kéo dài → diện tích bề mặt lớn → hấp thụ nhanh hơn",
-      "caption": "Phần mở rộng thêm một chút vào âm lượng của ô. Vì vậy, gần như tất cả lợi ích đều nằm ở bề mặt. Bộ tản nhiệt cũng thực hiện giao dịch tương tự. Nó được chế tạo bằng vây vì lý do tương tự."
+      "caption": "Phần kéo dài chỉ thêm rất ít thể tích nhưng thêm nhiều bề mặt, nên hầu hết lợi ích nằm ở bề mặt. Bộ tản nhiệt cũng dùng vây theo cùng lý do."
     },
     {
       "id": "r4",
       "kind": "biology.structure-function",
-      "body": "Tế bào thực vật có thành cellulose bên ngoài màng. Thành tế bào chịu được lực căng. Độ bền đó cho phép tế bào giữ được hình dạng của nó. Nó cũng cho phép cây đứng thẳng mà không cần bộ xương. Không bào ép màng vào tường, do đó mô vẫn vững chắc.",
+      "body": "Tế bào thực vật có thành cellulose bên ngoài màng và không bào lớn chứa nước. Hình cho biết thành chịu lực căng và không bào ép màng vào thành, giúp tế bào cứng và cây đứng thẳng mà không cần xương.",
       "notation": "thành tế bào: cellulose · không bào: dự trữ nước và trương lực",
-      "caption": "Cây bị héo do mất nước. Không bào của nó đã co lại. Màng không còn bị ép vào thành tế bào nữa. Thành tế bào vẫn còn đó. Đó là lý do tại sao cây không sụp đổ hoàn toàn."
+      "caption": "Khi cây mất nước, không bào co lại và màng không còn ép sát thành. Thành cellulose vẫn còn nên cây không sụp hoàn toàn."
     }
   ],
   "workedExamples": [

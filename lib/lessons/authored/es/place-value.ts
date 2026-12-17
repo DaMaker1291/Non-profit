@@ -87,27 +87,27 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Un número, escrito como las tres cantidades que guardan sus columnas.",
+      body: "El número 452 se separa en sus columnas: 4 centenas, 5 decenas y 2 unidades. La ecuación dice que 400 + 50 + 2 devuelve el mismo número.",
       notation: "452 = 400 + 50 + 2",
       caption:
-        "El cuatro vale cuatro centenas. El cinco vale cincuenta. El dos vale dos. Suma las tres cantidades y recuperas el número.",
+        "El 4 vale cuatrocientos, el 5 vale cincuenta y el 2 vale dos. Sumar las tres partes reconstruye el número.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Bloques de base diez para 452. Hay cuatro placas de cien, cinco barras de diez y dos cubos de unidad. El dibujo muestra la misma suma.",
+        "El diagrama muestra 452 con bloques de base diez: cuatro placas de cien, cinco barras de diez y dos cubos de unidad. La suma es la misma que 400 + 50 + 2.",
       notation: "4 centenas + 5 decenas + 2 unidades",
       caption:
-        "Diez cubos de unidad forman una barra. Diez barras forman una placa. Así que cada columna vale diez de la que está a su derecha. Por eso funciona la llevada.",
+        "Diez cubos forman una barra y diez barras forman una placa. Por eso cada columna vale diez veces la de su derecha y funciona la llevada.",
     },
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Las mismas cifras en dos posiciones, muy separadas en la recta.",
+      body: "La recta numérica muestra dos números con cuatro cifras, 3,040 y 3,400. La columna de las centenas decide: 0 centenas frente a 4 centenas.",
       notation: "3,040 — 3,400",
       caption:
-        "En 3,040 la cifra de las centenas es 0. En 3,400 es 4. Decide la columna más alta que cambia. Aquí es la columna de las centenas.",
+        "3,400 es mayor porque tiene 4 centenas y 3,040 tiene 0 centenas. Contar cifras no decide la comparación.",
       figure: {
         spec: {
           kind: "number-line",

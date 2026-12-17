@@ -98,7 +98,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Um par é um percurso a partir da origem. O primeiro número anda na horizontal. O segundo anda na vertical. Os sinais dizem para que lado.",
+        "Um par ordenado mostra um percurso a partir da origem: o primeiro número anda na horizontal e o segundo na vertical. A notação mostra que (3, −2) fica à direita e abaixo, enquanto (−3, 2) fica à esquerda e acima.",
       notation:
         "(3, -2) = 3 à direita, 2 para baixo   ·   (-3, 2) = 3 à esquerda, 2 para cima   ·   (0, -4) = sem movimento horizontal, 4 para baixo",
       caption:
@@ -108,7 +108,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Uma equação dá um y para cada x. Uma tabela transforma a regra em pontos. Um ponto pertence quando seu par satisfaz a regra.",
+        "x e y são números, sem unidade. A regra mostra que y = 2x + 1 dá y = 5 em x = 2.",
       notation:
         "y = 2x + 1   ·   x = -1, 0, 1, 2   ·   y = -1, 1, 3, 5   ·   teste (2, 4): 2(2) + 1 = 5, não 4",
       caption:
@@ -118,7 +118,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Uma reta cuja equação contém só y fixa a altura. Por isso é horizontal. Uma reta cuja equação contém só x fixa a posição horizontal. Por isso é vertical.",
+        "x e y são números, sem unidade. A regra mostra que y = 3 é horizontal e x = −2 é vertical, com cruzamento em (−2, 3).",
       notation:
         "y = 3: (0, 3), (2, 3), (-1, 3)   ·   x = -2: (-2, 0), (-2, 3), (-2, -1)   ·   interseção (-2, 3)",
       caption:

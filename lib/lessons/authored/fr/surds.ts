@@ -132,7 +132,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Un facteur carré peut sortir d'une racine. La racine d'un produit est le produit des racines. C'est la règle du produit. Le plus grand facteur carré donne le radical le plus simple.",
+        "72 se décompose en 36 × 2, et 36 est un carré parfait. La notation montre que √72 = √(36 × 2) = √36 × √2 = 6√2, en simplifiant par la racine carrée.",
       notation: "√72 = √(36 × 2) = √36 × √2 = 6√2",
       caption:
         "Le facteur 36 est un carré parfait. Sa racine est l'entier 6. Le facteur 2 n'a pas d'autre facteur carré que 1. 6√2 est donc entièrement simplifié.",
@@ -141,7 +141,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Des radicaux semblables s'additionnent en réunissant les coefficients. Des radicaux différents restent séparés. Simplifie d'abord : un radical commun peut apparaître.",
+        "La notation montre la racine carrée. Elle dit que √18+√8=3√2+2√2=5√2, mais √2+√3 ne se réunit pas.",
       notation: "√18 + √8 = 3√2 + 2√2 = 5√2   ·   √2 + √3 ne peut pas être réuni",
       caption:
         "La première somme contient cinq copies d'un même radical. La seconde contient deux radicaux différents. Leur somme n'est pas la racine de la somme.",
@@ -150,7 +150,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.proof",
       body:
-        "Rendre rationnel, c'est multiplier par une forme de 1. Avec deux termes en bas, l'expression conjuguée fait disparaître les termes croisés.",
+        "On multiplie en haut et en bas par 3 − √2, une forme de 1. La notation montre que 1/(3 + √2) devient (3 − √2)/7, car les termes en racine carrée s'annulent.",
       notation: "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
       caption:
         "Le bas devient 7, car les termes en racine s'annulent. Le haut change aussi. La valeur de la fraction ne change pas, car elle a été multipliée par 1.",
@@ -159,7 +159,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Élever au carré permet de comparer deux expressions avec des radicaux. Une expression est une somme ou un produit sans signe égal. Deux expressions positives qui ont des carrés différents sont des nombres différents.",
+        "Élever au carré une somme donne le carré de chaque terme plus le double produit. La notation montre que (√2 + √3)² = 5 + 2√6, différent de (√5)² = 5, avec la racine carrée.",
       notation: "(√2 + √3)² = 5 + 2√6 ≈ 9,899   ·   (√5)² = 5",
       caption:
         "Le carré de √2 + √3 est bien au-dessus de 5. Donc √2 + √3 n'est pas √5. Le terme croisé 2√6 en est la raison.",

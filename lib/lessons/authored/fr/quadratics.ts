@@ -98,7 +98,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "La même expression du second degré sous forme développée et factorisée. Les deux nombres ont pour produit six et pour somme cinq.",
+        "x est le nombre inconnu, sans unité ; le produit des deux nombres vaut 6 et leur somme vaut 5. La notation montre que x² + 5x + 6 = (x + 2)(x + 3), avec x au carré.",
       notation: "x² + 5x + 6 = (x + 2)(x + 3)",
       caption:
         "Développer le membre de droite redonne exactement le membre de gauche. Une racine est une valeur qui rend un facteur nul. Les racines sont donc moins deux et moins trois. Ce ne sont pas deux et trois.",
@@ -107,7 +107,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Développer multiplie chaque terme d'un facteur par chaque terme de l'autre. Les quatre produits sont x², deux x, trois x et six. Les deux termes en x se regroupent pour former le terme du milieu.",
+        "x est le nombre inconnu, sans unité. La notation montre que (x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6, en développant chaque terme, avec x au carré.",
       notation: "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "Chaque terme du premier facteur rencontre chaque terme du second. Les quatre produits sont x², deux x, trois x et six. Les deux termes en x sont des produits différents qui s'additionnent. C'est pourquoi le coefficient du milieu vaut cinq.",
@@ -116,10 +116,10 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Le discriminant est la partie sous la racine carrée dans la formule des racines. Son signe décide combien de fois la parabole rencontre l'axe des abscisses.",
+        "a, b, c et x sont les coefficients et l'inconnue, sans unité ; Δ est le discriminant, sans unité, dont le signe indique un changement du nombre de racines. La formule montre x=(−b±√(b²−4ac))/2a, avec racine carrée et carré.",
       notation: "x = (−b ± √(b² − 4ac)) / 2a   ·   Δ = b² − 4ac",
       caption:
-        "Un discriminant positif donne deux racines réelles. Zéro donne une racine double. Un discriminant négatif ne donne aucune racine réelle. La formule fonctionne encore. Mais la racine carrée d'un nombre négatif n'est pas réelle.",
+        "Un discriminant positif donne deux racines réelles, zéro une racine double, et un négatif aucune racine réelle. La racine carrée d'un nombre négatif n'est pas réelle.",
     },
   ],
 

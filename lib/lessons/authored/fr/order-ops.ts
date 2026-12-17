@@ -88,7 +88,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Deux plus trois fois quatre, sans parenthèses. La multiplication est une quantité de douze.",
+      body: "La multiplication est calculée avant l'addition, sans unité. La notation montre que 2 + 3 × 4 = 2 + 12 = 14.",
       notation: "2 + 3 × 4 = 14",
       caption:
         "Le produit est une seule quantité. Le deux s'ajoute donc une fois à douze. Il ne s'ajoute pas au trois.",
@@ -96,7 +96,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Les mêmes trois nombres, avec l'addition entre parenthèses. Cinq est maintenant la quantité unique.",
+      body: "La parenthèse fait de 2 + 3 une seule quantité, sans unité. La notation montre que (2 + 3) × 4 = 5 × 4 = 20.",
       notation: "(2 + 3) × 4 = 20",
       caption:
         "La parenthèse change la quantité qui forme un groupe. La valeur change avec elle. Aucune des deux formes n'est fausse. Elles répondent à des questions différentes.",
@@ -104,7 +104,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Même rang, lecture de gauche à droite : divise d'abord, puis multiplie ce qui reste.",
+      body: "Même rang, on lit de gauche à droite : division puis multiplication, sans unité. La notation montre que 12 ÷ 3 × 2 = 4 × 2 = 8.",
       notation: "12 ÷ 3 × 2 = 8",
       caption:
         "Quatre vient de la division. Le deux multiplie ce quatre. Lire le deux comme une partie du diviseur donnerait deux.",

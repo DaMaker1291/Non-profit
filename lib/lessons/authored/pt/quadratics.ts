@@ -94,7 +94,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A mesma equação do 2.º grau nas formas desenvolvida e fatorada. Os dois números multiplicam para dar 6 e somam para dar 5.",
+        "x representa um número, sem unidade. A igualdade mostra que x ao quadrado mais 5x mais 6 se fatora em (x + 2)(x + 3), e as raízes são −2 e −3.",
       notation: "x² + 5x + 6 = (x + 2)(x + 3)",
       caption:
         "Desenvolver o lado direito devolve exatamente o lado esquerdo. Uma raiz é um valor que zera um parêntese. Então as raízes são −2 e −3. Não são +2 e +3.",
@@ -103,7 +103,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Desenvolver multiplica cada termo de um parêntese por cada termo do outro. Os quatro produtos são x², 2x, 3x e 6. Os dois termos com x se juntam no termo do meio.",
+        "x representa um número, sem unidade. A regra mostra que (x + 2)(x + 3) dá x ao quadrado mais 5x mais 6, somando os quatro produtos x², 2x, 3x e 6.",
       notation: "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "Cada termo do primeiro parêntese encontra cada termo do segundo. Os quatro produtos são x², 2x, 3x e 6. Os dois termos com x são produtos diferentes que se somam. Por isso o coeficiente do meio é 5.",
@@ -112,7 +112,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "O discriminante é a parte dentro da raiz na fórmula resolutiva. Seu sinal decide quantas vezes a parábola encontra o eixo x.",
+        "a, b e c são os coeficientes, sem unidade; x representa a raiz, sem unidade. A fórmula mostra que x = (−b ± √(b² − 4ac)) / 2a usa a raiz quadrada e o discriminante Δ = b² − 4ac.",
       notation: "x = (−b ± √(b² − 4ac)) / 2a   ·   Δ = b² − 4ac",
       caption:
         "Um discriminante positivo dá duas raízes reais. Zero dá uma raiz repetida. Um discriminante negativo não dá raízes reais. A fórmula ainda funciona. Mas a raiz quadrada de um número negativo não é real.",

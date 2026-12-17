@@ -106,7 +106,7 @@ export const MATHS_DIVISION: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Sharing by column. The remainder moves from the hundreds into the tens.",
+      body: "The calculation shows 156 shared into four equal groups, giving 39 in each group with no remainder; the column method moves the remainder from hundreds to tens.",
       notation: "156 ÷ 4 = 39",
       caption:
         "One hundred becomes ten tens, which gives fifteen tens. Sharing fifteen tens leaves three tens. They become thirty ones and join the six, giving thirty-six ones to share into four.",
@@ -123,7 +123,7 @@ export const MATHS_DIVISION: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Four equal jumps of thirty-nine, from zero to one hundred and fifty-six.",
+      body: "The number line shows four equal jumps of 39 from 0 to 156; the quotient, or division answer, is 4 and each jump is 39.",
       notation: "0 → 39 → 78 → 117 → 156",
       caption:
         "Each jump is one group of thirty-nine. Four equal jumps reach 156. The number of jumps is the quotient. The size of each jump pairs with the divisor, as in the check 4 × 39 = 156.",

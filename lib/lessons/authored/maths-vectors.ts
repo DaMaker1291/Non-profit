@@ -162,7 +162,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A column vector records a horizontal change and a vertical change. The same vector can start at any point.",
+        "A and B are points on the grid (no unit); the pair (3, −2) means three right and two down. The diagram shows the vector from A(1, 2) to B(4, 0) is AB = (3, −2).",
       notation:
         "(3, −2) means 3 right and 2 down   ·   from A(1, 2) to B(4, 0): AB = (3, −2)",
       caption:
@@ -172,7 +172,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Add vectors part by part. Tip to tail, the resultant runs from the first start to the second end.",
+        "a is the vector (3, −2) with no unit; b is the vector (−1, 4) with no unit. The rule says a + b adds matching parts: (3 + (−1), −2 + 4) = (2, 2).",
       notation:
         "a = (3, −2), b = (−1, 4)   ·   a + b = (3 + (−1), −2 + 4) = (2, 2)",
       caption:
@@ -182,7 +182,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Subtract by adding the negative. The vector from A to B is B − A, not A − B.",
+        "A and B are points on the grid (no unit); AB means the vector from A to B. The calculation shows B − A gives (6, −4), and reversing the arrow gives BA = −AB = (−6, 4).",
       notation:
         "A(−2, 5), B(4, 1)   ·   AB = B − A = (6, −4)   ·   BA = −AB = (−6, 4)",
       caption:
@@ -192,7 +192,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "A scalar multiple stretches or reverses a vector. Two vectors are parallel when one is a scalar multiple of the other.",
+        "A scalar multiple stretches or reverses a vector by multiplying both parts. The calculation shows 3(−2, 1) = (−6, 3), −2(4, −3) = (−8, 6), and (6, −9) = 3(2, −3).",
       notation:
         "3(−2, 1) = (−6, 3)   ·   −2(4, −3) = (−8, 6)   ·   (6, −9) = 3(2, −3)",
       caption:
@@ -202,7 +202,7 @@ export const MATHS_VECTORS: AuthoredLesson = {
       id: "r5",
       kind: "maths.expression",
       body:
-        "A resultant replaces a sequence of displacements. The reverse journey is its negative.",
+        "A, B and C are points on the grid (no unit); AC is the direct vector from A to C. The rule says adding the moves A to B and B to C gives (4, −1) + (−2, 3) = (2, 2), so the direct move AC = (2, 2).",
       notation:
         "A(1, 2) → B(5, 1) by (4, −1) → C(3, 4) by (−2, 3)   ·   AC = (4, −1) + (−2, 3) = (2, 2)",
       caption:

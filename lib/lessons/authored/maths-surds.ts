@@ -130,7 +130,7 @@ export const MATHS_SURDS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A square factor can leave a root. The root of a product is the product of the roots. That is the product rule. The largest square factor gives the simplest surd.",
+        "A surd is a square root that is not whole; the root of a product is the product of the roots. The equation shows √72 = √(36 × 2) = √36 × √2 = 6√2, using the largest square factor.",
       notation: "√72 = √(36 × 2) = √36 × √2 = 6√2",
       caption:
         "The factor 36 is a perfect square. Its root is the whole number 6. The factor 2 has no square factor except 1. So 6√2 is fully simplified.",
@@ -139,7 +139,7 @@ export const MATHS_SURDS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Like surds add by collecting the coefficients. Unlike surds stay separate. Simplify first, and a shared surd may appear.",
+        "Like surds add by collecting their coefficients, while unlike surds stay separate. The equation shows √18 + √8 = 3√2 + 2√2 = 5√2 after each square root is simplified.",
       notation: "√18 + √8 = 3√2 + 2√2 = 5√2   ·   √2 + √3 cannot be combined",
       caption:
         "The first sum has five copies of one surd. The second has two different surds. Their sum is not the root of the sum.",
@@ -148,7 +148,7 @@ export const MATHS_SURDS: AuthoredLesson = {
       id: "r3",
       kind: "maths.proof",
       body:
-        "Rationalising multiplies by a form of one. With two terms on the bottom, the conjugate removes the cross terms.",
+        "Rationalising a denominator removes the square root from the bottom. The calculation shows 1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/7, because the surd terms cancel.",
       notation: "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
       caption:
         "The bottom becomes 7, because the surd terms cancel. The top changes too. The value of the fraction does not, because it was multiplied by 1.",
@@ -157,7 +157,7 @@ export const MATHS_SURDS: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Squaring compares two surd expressions. An expression is a sum or product with no equals sign. Two positive expressions with different squares are different numbers.",
+        "Squaring an expression means multiplying it by itself. The calculation shows (√2 + √3)² = 5 + 2√6 ≈ 9.899, which is not 5, so √2 + √3 is not √5; the square root of 5 squared is 5.",
       notation: "(√2 + √3)² = 5 + 2√6 ≈ 9.899   ·   (√5)² = 5",
       caption:
         "The square of √2 + √3 is well above 5. So √2 + √3 is not √5. The cross term 2√6 is the reason.",

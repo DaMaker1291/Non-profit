@@ -90,31 +90,31 @@ export const COMPUTING_AI_BASICS = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "A rule-based classifier is readable line by line. This program does not learn. Every decision is an explicit condition a person can inspect and change.",
+        "classify is the rule function; links is a link count number; subject is the subject text; email is each message; emails is the message list. The program returns spam when links > 2 and subject contains prize, else ham.",
       notation:
         "def classify(links, subject):\n    if links > 2 and \"prize\" in subject.lower():\n        return \"spam\"\n    return \"ham\"\n\nfor email in emails:\n    print(email[\"id\"], classify(email[\"links\"], email[\"subject\"]))",
       caption:
-        "The function is the complete rule. If a genuine newsletter is misclassified, a developer edits the condition. No training data is involved, and no weights are stored. The rule changes only when a person changes it.",
+        "The function is the whole rule. If a good newsletter is marked spam, a person edits the condition; nothing is learned from examples.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "A learned model is followed through one example. The score is a weighted sum. The threshold turns that number into a label. The trace records each step, so a prediction can be checked rather than guessed.",
+        "links, prize and known_sender are input numbers or flags; score is their weighted total number; threshold is the cut-off number; label is the output word. The trace shows score 1.7 above threshold 1.0, so label is spam.",
       notation:
         "links = 3        -> weight 0.4 × 3 = 1.2\nprize = True     -> weight 0.5 × 1 = 0.5\nknown_sender = 0 -> weight -0.3 × 0 = 0.0\nscore = 1.7; threshold = 1.0; label = spam",
       caption:
-        "The score is not a probability unless the model has been calibrated. It is a number compared with a chosen threshold. Moving the threshold changes which mistakes the system makes. That choice belongs to a person.",
+        "score is a number compared with the chosen threshold 1.0. Changing threshold changes which messages become spam, and a person chooses it.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The model is evaluated through its weighted score and threshold. The weights below are fitted values from training data. The test cases are independent of those weights, so they measure new examples.",
+        "links, prize and known_sender are input numbers; score is the weighted total number; threshold is the cut-off number; label is the function returning spam or ham; learned_score is the function returning score. The tests check four new messages.",
       notation:
         "def learned_score(links, prize, known_sender):\n    return 0.4 * links + 0.5 * prize - 0.3 * known_sender\n\ndef label(score, threshold=1.0):\n    return \"spam\" if score >= threshold else \"ham\"\n\nassert label(learned_score(0, False, False)) == \"ham\"\nassert label(learned_score(4, True, False)) == \"spam\"\nassert label(learned_score(1, True, True)) == \"ham\"\nassert label(learned_score(3, False, False)) == \"spam\"\n# The last case is the hard one: three links score above the threshold even without the prize word.",
       caption:
-        "The labels come from a weighted score compared with a threshold. A test that reuses the training examples measures memory. These held-out cases show where the boundary works. One link-heavy genuine message still fails.",
+        "Each label comes from comparing the weighted score with threshold 1.0. The four tests use new messages, not training examples; one genuine message with three links is still marked spam.",
     },
   ],
   workedExamples: [
@@ -439,31 +439,31 @@ export const COMPUTING_ALGORITHMS_SORT = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "This bubble sort copies the list and uses an early-exit flag. The flag records that a pass made no swaps. Without the flag, the loop would keep making passes that cannot change anything.",
+        "bubble_sort is the function returning a sorted list; end is the shrinking last index number; i is each neighbour index number; swapped is a true/false flag. The function repeats passes, swapping neighbours, and stops when swapped stays false.",
       notation:
         "def bubble_sort(values):\n    items = list(values)\n    for end in range(len(items) - 1, 0, -1):\n        swapped = False\n        for i in range(end):\n            if items[i] > items[i + 1]:\n                items[i], items[i + 1] = items[i + 1], items[i]\n                swapped = True\n        if not swapped:\n            break\n    return items\n\nprint(bubble_sort([4, 2, 3, 1]))",
       caption:
-        "The outer loop shrinks the unsorted region from the right after each pass. The inner loop performs one pass across neighbours. The flag turns a clean pass into a stop. A sorted list then costs one pass.",
+        "The outer loop shrinks the unsorted region from the right after each pass, and the inner loop compares neighbours. The swapped flag stops the loop after a clean pass, so a sorted list costs one pass.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace records the list after each pass. A vertical bar marks the sorted tail. The shrinking unsorted region is visible, so you do not have to remember it.",
+        "The trace shows the list after each pass of bubble sort, with a bar marking the sorted end. The list [4, 2, 3, 1] takes three passes and six comparisons to become sorted.",
       notation:
         "start:        [4, 2, 3, 1]\npass 1:       [2, 3, 1 | 4]\npass 2:       [2, 1 | 3, 4]\npass 3:       [1 | 2, 3, 4]\ncomparisons:   3 + 2 + 1 = 6",
       caption:
-        "Each pass places one more item in the sorted tail. This four-item list needs six comparisons in total, which matches n(n − 1)/2 with n = 4. The bar shows where the fixed items begin.",
+        "Each pass places one more item at the sorted end. Four items need six comparisons in total: three on the first pass, then two, then one.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The tests cover the empty list, a reversed list and duplicates. The duplicate case catches an unstable swap, or a merge that loses an equal item.",
+        "bubble_sort is the sorting function; each test gives it a list and checks the returned sorted list. The tests check an empty list, a reversed list, a list with duplicate values, and an already sorted list.",
       notation:
         "assert bubble_sort([]) == []\nassert bubble_sort([3, 2, 1]) == [1, 2, 3]\nassert bubble_sort([2, 2, 1]) == [1, 2, 2]\nassert bubble_sort([1, 2, 3, 4]) == [1, 2, 3, 4]",
       caption:
-        "The already-sorted case checks the early exit, because a clean pass must stop the loop. The duplicate case checks that equal values survive unchanged. That is what stability means for a sort.",
+        "An already sorted list makes one clean pass with no swaps, so the loop stops early. The duplicate case checks that both 2s survive unchanged.",
     },
   ],
   workedExamples: [
@@ -821,7 +821,7 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
       // notation, so it says so with the drawing.
       kind: "maths.graph",
       body:
-        "The dots are the count you did by hand, plotted. The first dot is one item and one step. The last dot is eight items and sixty-four steps. The shape is the growth class, and it is visible before any notation is needed.",
+        "The dots plot steps counted by hand for lists of different sizes: one item needs one step, and eight items need sixty-four. The curve shows how work grows much faster than the list size.",
       figure: {
         spec: {
           kind: "scatter",
@@ -845,36 +845,38 @@ export const COMPUTING_COMPLEXITY = defineGapLesson({
         caption:
           "Each dot is the count for a nested pair. At eight items it takes sixty-four steps. The dots bend upward. Doubling the items multiplies the steps by about four. A single pass over the same eight names takes only eight steps. Its line would stay near the bottom.",
       },
+      caption:
+        "Each dot is the number of steps counted by hand for a nested loop; at eight items it takes sixty-four steps. The curve bends upward, so doubling the items multiplies the steps by about four.",
     },
     {
       id: "r1",
       kind: "computing.code",
       body:
-        "The counter makes the growth visible. The nested loop performs n × n inner steps. The binary search instead halves the remaining interval each time.",
+        "pair_count is the pair-count function; halving_steps is the halving function; n is the input number; i and j are index numbers; operations and steps are count numbers. The code compares pair operations with halving steps for input n.",
       notation:
         "def pair_count(n):\n    operations = 0\n    for i in range(n):\n        for j in range(n):\n            operations += 1\n    return operations\n\ndef halving_steps(n):\n    steps = 0\n    while n > 1:\n        n = n // 2\n        steps += 1\n    return steps\n\nprint(pair_count(4), halving_steps(16))",
       caption:
-        "The first function returns 16 for n = 4, which is n². The second returns 4 for n = 16, which is log₂ 16. Each code shape is a complexity class, and the returned count is the evidence.",
+        "pair_count returns 16 for input 4, because 4 × 4 = 16 (4 squared). halving_steps returns 4 for input 16, because halving 16 four times reaches 1; this is a logarithm: the power of 2 that gives 16.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace records the remaining interval in a binary search. Each comparison removes half the candidates. The number of rows is therefore logarithmic in the list size.",
+        "comparisons is the number of probes made; log2 is the logarithm base 2, the power of 2 that gives a list size. The trace shows a search of eight items taking three comparisons, because log2(8) is 3.",
       notation:
         "search 23 in [2, 5, 8, 12, 16, 23, 38, 56]\nstep 1: mid = 12, 23 > 12 -> keep [16, 23, 38, 56]\nstep 2: mid = 38, 23 < 38 -> keep [16, 23]\nstep 3: mid = 23 -> found\ncomparisons = 3; list size = 8; log2(8) = 3",
       caption:
-        "The interval halves at every step. This target needs three comparisons. The worst case for eight items is four. The last one-item interval needs a probe. Both counts grow logarithmically.",
+        "The remaining list halves at each step. This target needs three comparisons; a search that misses can need four comparisons for eight items, and both grow like a logarithm.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "These assertions pin operation counts rather than a runtime. They would still pass on a slower machine. That is the point of measuring growth instead of seconds.",
+        "pair_count and halving_steps are the two counting functions; the tests check their returned numbers for inputs 4, 10, 16, 1024 and 1. They show pair count growing by squaring while halving count grows by one.",
       notation:
         "assert pair_count(4) == 16\nassert pair_count(10) == 100\nassert halving_steps(16) == 4\nassert halving_steps(1024) == 10\nassert halving_steps(1) == 0",
       caption:
-        "The pair count quadruples when n doubles, while the halving count rises by one. The tests show the two growth curves without timing anything. A slow machine cannot change the result.",
+        "The pair count quadruples when the input doubles, while the halving count rises by one. The tests show the two growth patterns without timing anything, so a slow machine cannot change the result.",
     },
   ],
   workedExamples: [

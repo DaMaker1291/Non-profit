@@ -115,10 +115,10 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "Empieza en cinco. Menos tres es un movimiento de tres a la izquierda. Restarlo elimina ese movimiento. Así que vas tres a la derecha en su lugar. Terminas en ocho.",
+        "Restar −3 quita un movimiento de tres a la izquierda, así que equivale a sumar 3. La ecuación dice que 5 − (−3) = 8.",
       notation: "5 − (−3) = 8",
       caption:
-        "La flecha da la vuelta. No se acorta. Eliminar un movimiento a la izquierda hace que la posición vaya a la derecha. Por eso la respuesta crece.",
+        "La flecha de −3 cambia de sentido al restarla. Por eso 5 − (−3) termina en 8, a la derecha del 5.",
       figure: {
         spec: {
           kind: "number-line",
@@ -145,35 +145,35 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.number-line",
       body:
-        "Cuatro valores en una línea: menos nueve, menos cuatro, cero y dos. Léelos de izquierda a derecha.",
+        "La recta numérica ordena −9, −4, 0 y 2 de menor a mayor. La desigualdad dice que −9 < −4 < 0 < 2.",
       notation: "−9 < −4 < 0 < 2",
       caption:
-        "De izquierda a derecha es de menor a mayor. Menos nueve está más a la izquierda, así que es el menor. Sin embargo, nueve es la cifra mayor de la línea.",
+        "De izquierda a derecha los números crecen. −9 es el menor aunque su cifra 9 sea la mayor.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Decide el signo de un producto antes de multiplicar. Cada factor negativo cambia el signo una vez. El tamaño es el producto de los dos tamaños.",
+        "El producto de dos números negativos tiene signo positivo porque dos cambios de signo se cancelan. La ecuación dice que (−2) × (−3) = 6.",
       notation: "(−2) × (−3) = 6",
       caption:
-        "Dos cambios devuelven el signo positivo. El tamaño es seis. Viene de multiplicar los dos tamaños. Los signos no cambian el tamaño.",
+        "Primero decide el signo: negativo por negativo da positivo. Después multiplica los tamaños: 2 × 3 = 6.",
     },
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Un denominador común convierte una comparación de fracciones en una comparación de posiciones.",
+      body: "La equivalencia convierte −2/3 y −3/4 en doceavos: −8/12 y −9/12. La comparación indica que −3/4 < −2/3 porque −9/12 queda más a la izquierda.",
       notation: "−2/3 = −8/12   −3/4 = −9/12   so −3/4 < −2/3",
       caption:
-        "Los dos valores están a la izquierda de cero. Menos nueve doceavos está más a la izquierda que menos ocho doceavos. Así que es el número menor.",
+        "Un denominador común permite comparar las posiciones en la recta. −9/12 está más a la izquierda que −8/12.",
     },
     {
       id: "r5",
       kind: "maths.expression",
-      body: "Decide primero el signo. Multiplica o divide los tamaños después.",
+      body: "Dividir por 2/5 es lo mismo que multiplicar por 5/2, y el signo negativo se conserva. La ecuación dice que el resultado es −15/8.",
       notation: "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
       caption:
-        "Un valor negativo hace negativo el cociente. Dividir por dos quintos es lo mismo que multiplicar por cinco medios. Así que el tamaño es quince octavos.",
+        "Primero decide el signo: un valor negativo hace negativo el cociente. Después multiplica los tamaños: 3 × 5 = 15 y 4 × 2 = 8.",
     },
   ],
 

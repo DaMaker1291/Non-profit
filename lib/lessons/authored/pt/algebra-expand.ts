@@ -115,7 +115,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Um parêntese simples multiplica cada termo de dentro dele. O número de fora multiplica a quantidade inteira. Ele não é um rótulo do primeiro termo.",
+        "x representa um número, sem unidade. A regra mostra que o 4 de fora multiplica os dois termos de dentro: 4(2x − 5) = 8x − 20 e 3(x + 4) = 3x + 12.",
       notation: "4(2x − 5) = 8x − 20   ·   3(x + 4) = 3x + 12",
       caption:
         "O 4 multiplica tanto 2x quanto −5. Confira em x = 3. O parêntese dá 4 × 1 = 4. O desenvolvimento dá 24 − 20 = 4. As duas formas concordam nesse valor, e é para isso que serve a verificação.",
@@ -124,7 +124,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "O produto de dois parênteses é um retângulo. Ele se divide em quatro retângulos menores. Cada termo do primeiro parêntese encontra cada termo do segundo. Os dois retângulos cruzados se juntam no termo médio.",
+        "x representa um número, sem unidade. A figura mostra que (x + 3)(x + 2) vem de quatro áreas, x² (x ao quadrado), 2x, 3x e 6, que somam x² + 5x + 6.",
       notation: "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "As quatro áreas são x², 2x, 3x e 6. O coeficiente 5 do termo médio é a soma dos dois coeficientes cruzados. Não é um número escolhido para a resposta parecer organizada.",
@@ -148,7 +148,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Fatorar percorre o modelo de área ao contrário. A constante dá o produto dos dois números. O coeficiente do termo médio dá a soma deles. As duas pistas precisam valer ao mesmo tempo.",
+        "x representa um número, sem unidade. A igualdade mostra que x ao quadrado mais 7x mais 12 se fatora em (x + 3)(x + 4).",
       notation: "x² + 7x + 12 = (x + 3)(x + 4)   porque 3 × 4 = 12 e 3 + 4 = 7",
       caption:
         "O par 2 e 6 também tem produto 12. A soma é 8, então (x + 2)(x + 6) é rejeitado. Desenvolver o candidato de volta é a verificação de que as duas condições foram atendidas.",
@@ -157,7 +157,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "A diferença de dois quadrados é o caso em que os produtos cruzados são iguais. Eles também são opostos. O cancelamento vem do desenvolvimento. Não é uma regra separada.",
+        "x representa um número, sem unidade. A regra mostra que (x + 5)(x − 5) dá x ao quadrado menos 25, porque +5x e −5x se cancelam.",
       notation: "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25",
       caption:
         "O +5x e o −5x se cancelam. Têm o mesmo tamanho com sinais opostos. O que sobrevive é o quadrado do primeiro termo, menos o quadrado do segundo.",

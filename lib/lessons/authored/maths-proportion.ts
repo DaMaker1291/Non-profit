@@ -98,7 +98,7 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Direct proportion is a constant quotient. The constant is the amount for one unit. The equation lets that unit rate work for any input.",
+        "x, y and k are amounts and rate with no unit; m is mass in kg; C is cost in £. The formulas say y = kx and C = 2.50m: dividing y by x gives k = 2.50.",
       notation: "y = kx   ·   k = y/x   ·   C = 2.50m   ·   5 kg → £12.50, so k = 2.50",
       caption:
         "The quotient is the test and the constant. Five kilograms at £2.50 a kilogram gives £12.50. Eight kilograms gives £20, because every kilogram adds the same amount.",
@@ -107,7 +107,7 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       id: "r2",
       kind: "maths.graph",
       body:
-        "A table of a direct proportion has a constant quotient. The graph of the same relationship is a straight line through the origin. The two representations agree.",
+        "x and y are the two quantities in the table, with no unit. The table and line show y = 3.5x, because dividing y by x gives 3.5 every time.",
       notation: "x: 2, 4, 6   ·   y: 7, 14, 21   ·   y/x = 3.5 every time   ·   y = 3.5x",
       caption:
         "The quotient is 3.5 for every pair. That is the evidence for direct proportion. The graph rises steadily and passes through the origin. A line with a fixed starting charge rises but misses the origin.",
@@ -135,7 +135,7 @@ export const MATHS_PROPORTION: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Inverse proportion is a constant product. The equation divides the constant by the changing quantity. The product test replaces the quotient test.",
+        "x, y and k are the two changing amounts and their constant product, all with no unit. The equations say xy = k and y = k/x: here 6 × 8 = 48 worker-days.",
       notation: "xy = k   ·   y = k/x   ·   6 workers × 8 days = 48 worker-days   ·   4 workers → 48 ÷ 4 = 12 days",
       caption:
         "Six workers for eight days and four workers for twelve days both give 48 worker-days. The total work is fixed, so multiplying the two quantities is the invariant. The product is not the number of workers alone, nor the number of days alone.",

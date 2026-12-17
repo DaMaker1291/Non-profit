@@ -87,7 +87,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "Jadawalin murabba'i na ɗari. An yi inuwa a murabba'ai goma sha biyar. Jadawalin shi ne gaba ɗaya. Kowane murabba'i kashi ɗaya ne. Ɓangaren da aka yi inuwa shi ne rabon.",
+        "Grid ɗin yana nuna 15% na 40=6. Kashi 15 cikin ɗari na 40 yana nufin ɗaukar 15 cikin 100 na 40, kuma kowane ɗari yana darajar 0.4.",
       notation: "15% na 40 = 6",
       caption:
         "Murabba'ai goma sha biyar cikin ɗari kashi goma sha biyar cikin ɗari ne. Idan aka yi amfani da shi a kan arba'in, kowane murabba'i darajarsa 0.4 ce. Goma sha biyar daga cikinsu suna yin 6.",
@@ -112,7 +112,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Raba kashi zuwa sassan da suke da sauƙin samu. Ba a buƙatar ƙirgawa.",
+      body: "Ka'idar tana nuna 15% na 40=10%+5%=4+2=6. Raba kashi zuwa sassa masu sauƙi yana ba da amsa ba tare da kalkuleta ba.",
       notation: "15% na 40 = 10% + 5% = 4 + 2 = 6",
       caption:
         "Kashi goma kashi ɗaya cikin goma na adadin. Kashi biyar rabin wannan. Hanyar rabawa da mai ninka 0.15 suna daidaitawa.",
@@ -120,7 +120,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Ƙaruwa da raguwa daidai mai ninka biyu ne. Ninka su yana nuna dalilin da ya sa ba sa warwarewa.",
+      body: "Ka'idar tana cewa 40×1.2×0.8=38.40. Ƙaruwa da raguwa daidai gwargwado su ne sau biyu daban; ninka su yana nuna ba sa warwarewa.",
       notation: "40 × 1.2 × 0.8 = 38.40",
       caption:
         "Mai ninka na biyu yana aiki a kan farashin da ya ƙaru, ba a kan farkon ba. Tare suna ba da 0.96 na farkon, ba 1 ba.",

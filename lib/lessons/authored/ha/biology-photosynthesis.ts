@@ -115,7 +115,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "Yayin da ƙarfin haske ya ƙaru, saurin photosynthesis yana ƙaruwa, amma bayan wani iyaka baya ƙaruwa kuma — wani abu dabam mai iyakancewa ya zama shinge.",
       },
       body:
-        "Chlorophyll a cikin chloroplast yana shan haske. Makamashin haske yana tafiyar da ayyuka biyu. Yana karya ruwa kuma yana ɗaure carbon dioxide cikin glucose. Oxygen yana barin ganye ta yaɗuwa. Maida hankalinsa a cikin ganye ya fi na waje. Jadawalin yana nuna inda saurin yake ƙaruwa da haske da inda yake zama ɗaya.",
+        "C shi ne carbon; H shi ne hydrogen; O shi ne oxygen. Ka'idar tana cewa photosynthesis yana amfani da hasken rana: CO₂ shida da H₂O shida suna samar da glucose ɗaya da O₂ shida.",
       notation: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
       caption:
         "Makamashin haske shi ne yake tafiyar da kibiya. Cire haske kuma aikin yana tsayawa. Kowanne abin da ke shiga yana nan har yanzu.",
@@ -124,7 +124,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "biology.structure-function",
       body:
-        "Ƙwayoyin palisade suna kusa da saman ganye. Suna cike da chloroplast. Suna zama a sama don su fara kamo haske mafi yawa.",
+        "Zanen yana nuna palisade mesophyll shi ne saman ganyen, cike da chloroplast (sassan kore da ke shan haske). Wannan shi ne shi farko da ke samun haske.",
       notation: "palisade mesophyll: cike da chloroplast, saman shimfiɗa",
       caption:
         "Tsarin yana yi wa aikin hidima. Chloroplast a ƙasa zai kamo haske kaɗan ƙwarai. Ginin ganye zai ci kuɗi ɗaya.",
@@ -133,7 +133,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Stomata suna a ƙarƙashin ganye. Wuraren iska suna tsakanin ƙwayoyin spongy, don iskar ta sami hanya gajera mai ɗanshi.",
+        "Zanen yana nuna stomata kan ganyen ƙasa da kuma iska a tsakanin sel. Wannan yana ba da hanya gajera da faɗi ga iskar gas don taɓewa.",
       notation: "stoma + wurin iska: gajeriyar hanya ta yaɗuwa, firfiri mai girma",
       caption:
         "Yaɗuwa yana buƙatar bambanci da hanya gajera. Tsarin ganye yana bayar da duka. Ganye mai kauri da bushewa zai yi photosynthesis da wuya, ko a cikin cikakken rana.",
@@ -142,7 +142,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "Tsiron ruwa yana a 10, 20, 30 da 40 cm daga fitila. Wani yana ƙidaya kumfa oxygen na minti ɗaya a kowane nisa. Zafin jiki da carbon dioxide an riƙe su ɗaya. Shuka tana huta kafin kowace ƙidaya.",
+        "Hoton yana nuna nisan 10, 20, 30 da 40 cm daga fitila, yayin da ake ƙididdige kumfa oxygen a minti ɗaya. Ka'idar tana nuna adadin kumfa a kowace nisa domin zafi da carbon dioxide ba sa canzawa.",
       notation: "nisa 10, 20, 30, 40 cm · kumfa a minti ana rubutu · sauran abubuwa an sarrafa su",
       caption:
         "Ƙidaya kumfa tana wakiltar sauri. Abubuwan da aka sarrafa su ne ke ba ka damar ɗora laifin kan nisa. Idan babu su, zafi ko carbon dioxide na iya zama dalilin.",

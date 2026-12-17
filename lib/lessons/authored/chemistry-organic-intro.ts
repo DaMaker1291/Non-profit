@@ -132,41 +132,41 @@ export const CHEMISTRY_ORGANIC_INTRO: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "The general formula is a count, not a name. An alkane with n carbons has 2n + 2 hydrogens; an alkene with one C=C bond has 2n hydrogens. The formulas differ by two hydrogens because the double bond replaces one C–C single bond and removes two C–H bonds.",
+        "C and H are carbon and hydrogen; n is a count of carbon atoms, with no unit. The formula shows alkanes have 2n + 2 hydrogens, alkenes have 2n, and propane C₃H₈ and propene C₃H₆ are examples.",
       notation:
         "alkane: CₙH₂ₙ₊₂   ·   alkene: CₙH₂ₙ (n ≥ 2)   ·   propane: C₃H₈   ·   propene: C₃H₆",
       caption:
-        "Propane and propene both have three carbons. Propane has eight hydrogens and only single bonds; propene has six hydrogens and one C=C bond. The two fewer hydrogens are the structural difference that makes propene unsaturated.",
+        "Propane has three carbons and eight hydrogens; propene has three carbons and six hydrogens. The two fewer hydrogens come from one C=C double bond, which makes propene unsaturated.",
     },
     {
       id: "r2",
       kind: "chemistry.particle-model",
       body:
-        "Crude oil is a mixture of molecules of different lengths. Heating vaporises the shorter molecules first; as the vapour rises and cools, each fraction condenses when the column temperature falls below its boiling range. The molecules themselves are unchanged.",
+        "The diagram shows crude oil heated at the bottom: long chains condense low down, while short chains rise and condense near the cool top. The fractions run from refinery gas, gasoline and kerosene to diesel, fuel oil and bitumen.",
       notation:
         "hot at the bottom → long chains condense low   ·   cool at the top → short chains condense high   ·   refinery gas < gasoline < kerosene < diesel < fuel oil < bitumen",
       caption:
-        "Chain length controls the boiling point. A long-chain fraction condenses lower down, where the column is hotter, because its molecules need more energy to stay apart.",
+        "Chain length controls boiling point. Long-chain molecules need more energy to separate, so they condense lower down where the column is hotter.",
     },
     {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "Cracking conserves every atom. A long alkane becomes a shorter alkane plus an alkene; the alkene is the reactive product and the shorter alkane is useful as a fuel. The equation must balance carbon and hydrogen separately.",
+        "C and H are carbon and hydrogen. The equation shows cracking: decane C₁₀H₂₂ splits into octane C₈H₁₈ and ethene C₂H₄, with 10 carbons and 22 hydrogens on each side; the C=C is where addition happens.",
       notation:
         "C₁₀H₂₂ → C₈H₁₈ + C₂H₄   ·   10 C and 22 H on each side   ·   the C=C in C₂H₄ is the site for addition",
       caption:
-        "Decane is not destroyed; its ten carbons are redistributed. Octane has eight carbons and ethene has two, so the carbon count is conserved and the hydrogen count is conserved.",
+        "Cracking conserves every atom: decane's ten carbons become eight in octane and two in ethene, and its 22 hydrogens are also conserved. The alkene's C=C bond is the reactive site.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "Addition polymerisation opens the C=C bond and links monomers into a chain. The repeat unit is the part between the continuation bonds; the n shows how many times it repeats. Nothing is lost as a small molecule.",
+        "C and H are carbon and hydrogen; n is the number of repeat units, with no unit. The equation shows addition polymerisation: n ethene monomers join into poly(ethene), with the repeat unit –CH₂–CH₂– and no small molecule lost.",
       notation:
         "n CH₂=CH₂ → –(CH₂–CH₂)ₙ–   ·   monomer: ethene   ·   polymer: poly(ethene)   ·   repeat unit: –CH₂–CH₂–",
       caption:
-        "The double bond becomes two single bonds to neighbouring units. The empirical formula is unchanged because every atom of every monomer is incorporated into the chain.",
+        "The C=C double bond opens into single bonds linking neighbouring units, so every atom of every monomer ends up in the chain.",
     },
   ],
 

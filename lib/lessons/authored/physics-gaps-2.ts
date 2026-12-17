@@ -67,13 +67,13 @@ export const PHYSICS_LIGHT_OPTICS = defineGapLesson({
       heading: "Refraction happens because the wave speed changes",
       paragraphs: [
         "Light slows down when it enters a denser medium, such as glass or water. If the ray meets the boundary at an angle, it bends towards the normal. Leaving the denser medium, the light speeds up and bends away from the normal. The frequency stays the same across the boundary. The wavelength must change, because v = fλ and the speed has changed. The refractive index n compares two speeds. It divides the speed in a vacuum by the speed in the material. That is n = c/v. A larger n means a slower speed and a stronger bend. Water has an index of about 1.33 and glass about 1.50. This boundary model assumes two uniform media and one colour. A curved surface, or a mix of colours, bends rays by different amounts.",
-        "Refraction explains the broken straw. Light from the straw leaves the water and bends at the surface. Your eye traces the ray back along a straight line. So the straw seems higher and shifted sideways. That picture assumes you trace the ray backwards in a straight line. Snell's law gives the angle: n = sin i / sin r. Take n = 1.33 for water and i = 30° in air. Then sin r = sin 30° / 1.33 = 0.376, so r is about 22°. The ray inside the water lies closer to the normal, as a slower medium predicts.",
+        "Refraction explains the broken straw. Light from the straw leaves the water and bends at the surface. Your eye traces the ray back along a straight line. So the straw seems higher and shifted sideways. That picture assumes you trace the ray backwards in a straight line. Sine is a number you get from an angle: in a right-angled triangle it is the opposite side divided by the hypotenuse, and you meet it in trigonometry. Snell's law gives the angle: n = sin i / sin r. Take n = 1.33 for water and i = 30° in air. Then sin r = sin 30° / 1.33 = 0.376, so r is about 22°. The ray inside the water lies closer to the normal, as a slower medium predicts.",
       ],
     },
     {
       heading: "Total internal reflection and lenses",
       paragraphs: [
-        "Light inside a denser medium can meet the boundary at a steep angle. The refracted ray then bends so far that it runs along the surface. The incidence angle that does this is the critical angle. Beyond it, no light leaves the denser medium. All of it reflects back inside, and this is total internal reflection. The effect needs two conditions. The light must travel from the denser medium to the less dense one. The incidence angle must also exceed the critical angle. At the critical angle, sin C = 1/n. For water into air, sin C = 1/1.33 = 0.752, so C is about 48.8°. Optical fibres use the effect to keep light inside a bend. The model assumes a smooth boundary, because a rough one scatters light out.",
+        "Light inside a denser medium can meet the boundary at a steep angle. The refracted ray then bends so far that it runs along the surface. The incidence angle that does this is the critical angle. Beyond it, no light leaves the denser medium. All of it reflects back inside, and this is total internal reflection. The effect needs two conditions. The light must travel from the denser medium to the less dense one. The incidence angle must also exceed the critical angle. At the critical angle, sin C = 1/n. Here C is the critical angle in degrees, and n is how many times slower light moves in water than in air, with no unit. For water into air, sin C = 1/1.33 = 0.752, so C is about 48.8°. Optical fibres use the effect to keep light inside a bend. The model assumes a smooth boundary, because a rough one scatters light out.",
         "A converging lens brings parallel rays to a focus. The rays meet at the focal point. Its distance from the lens is the focal length. The lens equation links the focal length, the object distance and the image distance. It is written 1/f = 1/u + 1/v. Take u = 30 cm and f = 10 cm. Then 1/v = 1/10 − 1/30 = 1/15. So v = 15 cm, and the image forms 15 cm beyond the lens. The magnification is v/u, which here is 15/30 = 0.5. The image is half the height of the object. The thin-lens model assumes a thin lens and rays close to the axis. It also assumes a single colour. A real lens blurs colours and bends distant rays differently.",
       ],
     },
@@ -83,16 +83,16 @@ export const PHYSICS_LIGHT_OPTICS = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "At the critical angle, the refracted ray runs along the boundary. The sine of the critical angle is the reciprocal of the refractive index when the second medium is air or vacuum.",
+        "C is the critical angle in degrees; n is how much slower light is in water than air, no unit. Sine is a number from an angle (trigonometry); sin C = 1/n says C's sine is 1 divided by n.",
       notation: "sin C = 1/n",
       caption:
-        "For water with n = 1.33, sin C = 0.752, so C ≈ 48.8°. Beyond that angle, total internal reflection replaces refraction.",
+        "For water, n is 1.33. Then sin C = 1/1.33 = 0.752, so C is about 48.8°. Past this angle, light cannot get out and reflects back inside.",
     },
     {
       id: "r2",
       kind: "physics.equation",
       body:
-        "The thin-lens equation relates focal length, object distance and image distance. The magnification is the ratio of image distance to object distance.",
+        "f, u and v are distances from lens to focus, object and image, all in cm or m. The lens equation says 1/f = 1/u + 1/v; magnification = v/u is image distance ÷ object distance.",
       notation: "1/f = 1/u + 1/v; magnification = v/u",
       caption:
         "For f = 10 cm and u = 30 cm, 1/v = 1/10 − 1/30 = 1/15, so v = 15 cm and the magnification is 0.5.",
@@ -101,7 +101,7 @@ export const PHYSICS_LIGHT_OPTICS = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Angles are measured in degrees and distances in the same length unit throughout a lens calculation. Refractive index and magnification are dimensionless.",
+        "C is the critical angle in degrees (°); f, u and v are lens distances in cm or m; n is the light slow-down factor, no unit. The key shows the units; magnification is a ratio with no unit.",
       notation: "C: ° · f, u, v: cm or m · n: no unit · magnification: no unit",
       caption:
         "The lens equation requires f, u and v in the same unit; the unit cancels. A magnification of 0.5 means the image is half the object's height, not 0.5 cm.",
@@ -399,7 +399,7 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "For an echo, the sound travels to the reflector and back. The one-way distance is half the total distance.",
+        "d is the one-way echo distance in metres; v is sound speed in metres per second; t is the round-trip time in seconds. The formula d = vt/2 says distance equals speed times total time divided by two.",
       notation: "d = vt/2",
       caption:
         "At 340 m/s with a 0.6 s round trip, the total distance is 204 m, so the reflector is 102 m away.",
@@ -408,7 +408,7 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
       id: "r2",
       kind: "physics.equation",
       body:
-        "The wave equation relates speed, frequency and wavelength for any wave, including sound.",
+        "v is wave speed in metres per second; f is frequency in hertz; λ is wavelength in metres. The wave equation says speed equals frequency times wavelength for any wave, including sound.",
       notation: "v = fλ",
       caption:
         "A 170 Hz sound at 340 m/s has wavelength 2 m. Doubling the frequency halves the wavelength if the speed is unchanged.",
@@ -417,10 +417,10 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Speed is in metres per second, frequency in hertz, wavelength in metres and time in seconds.",
+        "v is speed in metres per second; f is frequency in hertz; λ and d are wavelength and distance in metres; t and s are time and seconds; m is metres. The key shows the units for the formulas.",
       notation: "v: m/s · f: Hz · λ: m · t: s · d: m",
       caption:
-        "Hertz means per second. Multiplying hertz by metres gives metres per second, which is why the wave equation is unit-consistent.",
+        "Hertz means per second. Multiplying hertz by metres gives metres per second, so the wave equation's units match.",
     },
   ],
   workedExamples: [
@@ -713,25 +713,25 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "The force on a straight wire perpendicular to a uniform magnetic field is the product of flux density, current and length.",
+        "F is force in newtons; B is magnetic flux density in tesla units; I is current in amperes; L is wire length in metres. The formula F = BIL says force equals flux density times current times length.",
       notation: "F = BIL",
       caption:
-        "For B = 0.5 T, I = 2 A and L = 0.3 m, the force is 0.3 N. The force is perpendicular to both the wire and the field.",
+        "For B = 0.5 tesla, I = 2 amperes and L = 0.3 metres, F = 0.3 newtons when the wire is perpendicular to the field. The force is perpendicular to both the wire and the field.",
     },
     {
       id: "r2",
       kind: "physics.equation",
       body:
-        "The force can be rearranged to find the current needed for a given force in a known field and length.",
+        "F is force in newtons; B is magnetic flux density in tesla units; L is length in metres; I is current in amperes. The formula says current is force divided by the product of flux density and length.",
       notation: "I = F/(BL)",
       caption:
-        "A force of 0.6 N in a 0.4 T field over 0.5 m needs I = 0.6/(0.4 × 0.5) = 3 A.",
+        "A force of 0.6 newtons in a 0.4 tesla field on 0.5 metres of wire needs I = 0.6/(0.4 × 0.5) = 3 amperes.",
     },
     {
       id: "r3",
       kind: "physics.units",
       body:
-        "Flux density is measured in tesla, current in amperes and length in metres. The product gives newtons.",
+        "B is magnetic flux density in tesla units (T); I is current in amperes (A); L is length in metres (m); F is force in newtons (N). The key shows the units used in F = BIL.",
       notation: "B: T · I: A · L: m · F: N",
       caption:
         "One tesla is one newton per ampere metre. A tesla is a large unit; a strong permanent magnet may have a field of about 1 T.",
@@ -743,7 +743,7 @@ export const PHYSICS_MAGNETISM = defineGapLesson({
         "Fleming's left-hand rule gives the direction of the force on a current-carrying wire. Point the first finger in the direction of the magnetic field (north to south), the second finger in the direction of the conventional current, and the thumb gives the direction of the force. The three directions are mutually perpendicular.",
       notation: "first finger: field · second finger: current · thumb: force",
       caption:
-        "For a wire carrying current from left to right in a field pointing away from you, the thumb points upwards. Reversing the current reverses the force; reversing the field also reverses it. The rule gives direction only; F = BIL gives the size.",
+        "For a wire carrying current from left to right in a field pointing away from you, the thumb points upwards. Reversing the current or reversing the field reverses the force. The rule gives direction only; the force formula gives the size.",
     },
   ],
   workedExamples: [

@@ -133,16 +133,16 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "Kiungo hiki hubadilisha uzito uliopimwa kuwa kiasi. Uzito wa moli ni uzito wa moli moja. Hubadilisha gramu kuwa moli. Namba yake ni sawa na uzito wa formula kwa uwiano, ambao hauna kizio.",
+        "n ni kiasi kwa mol; m ni masi kwa g (gramu); M ni masi ya moli kwa g/mol; Mᵣ ni masi ya formula, bila kipimo. Inasema kwamba n = m ÷ M: moli ni masi iliyogawanywa kwa masi ya moli.",
       notation: "n = m ÷ M        m = n × M        M kwa g/mol        Mᵣ haina kizio",
       caption:
-        "Kwa hidroksidi ya sodiamu, Mr = 23 + 16 + 1 = 40. Kwa hiyo M = 40 g/mol. Kisha 8.0 g ÷ 40 g/mol = 0.20 mol. Kurudi: 0.20 mol × 40 g/mol = 8.0 g.",
+        "Kwa hidroksidi ya sodiamu, Mᵣ = 23 + 16 + 1 = 40, kwa hiyo M = 40 g/mol. Kisha 8.0 g ÷ 40 g/mol = 0.20 mol. Kurudi: 0.20 mol × 40 g/mol = 8.0 g.",
     },
     {
       id: "r2",
       kind: "chemistry.formula",
       body:
-        "Mkusanyiko ni kiasi kwa ujazo wa myeyusho. Badilisha ujazo kuwa desimita za ujazo kabla ya kuweka namba. dm³ moja ni 1000 cm³.",
+        "c ni mkusanyiko kwa mol/dm³; n ni kiasi kwa mol; V ni ujazo kwa dm³, yaani desimita mchemraba. Inasema kwamba c = n ÷ V, kwa hiyo mkusanyiko ni moli iliyogawanywa kwa ujazo.",
       notation: "c = n ÷ V        n = c × V        V kwa dm³        cm³ ÷ 1000 = dm³",
       caption:
         "25.0 cm³ = 0.0250 dm³. Kwa hiyo 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol. Kutumia 25 dm³ kungekuwa kubwa mara elfu.",
@@ -151,17 +151,17 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "Vizidishi ndivyo uwiano wa moli. Si uwiano wa uzito. Badilisha kila uzito kuwa moli kabla ya kuvitumia.",
+        "C, H na O ni kaboni, hidrojeni na oksijeni, bila kipimo; C₃H₈ ni propana na O₂ ni oksijeni. Inasema kwamba propana moja huitikia na oksijeni tano, na uwiano wa moli ni 1:5:3:4.",
       notation:
         "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O       moli 1 : moli 5 : moli 3 : moli 4",
       caption:
-        "4.4 g ya propana ni 0.10 mol, kwa sababu Mr(C₃H₈) = 44. Kwa hiyo uzito wake wa moli M = 44 g/mol. Uwiano wa 1:4 kisha hutoa 0.40 mol ya maji. Uzito wake ni 7.2 g.",
+        "4.4 g ya propana ni 0.10 mol, kwa sababu masi ya formula yake ni 44. Kwa hiyo masi ya moli ni 44 g/mol. Uwiano wa 1 : 4 hutoa 0.40 mol ya maji, ambayo ni 7.2 g.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "Moli moja ya dutu yoyote ina idadi sawa ya chembe. Chembe zenyewe zinatofautiana kwa uzito. Moli moja ya maji ina vizio 6.02 × 10²³ vya formula. Moli moja ya kaboni dioksidi pia. Uzito wao unatofautiana kwa sababu H₂O na CO₂ zina uzito wa formula kwa uwiano tofauti.",
+        "C, H na O ni kaboni, hidrojeni na oksijeni, bila kipimo; H₂O ni maji na CO₂ ni kaboni dioksidi. Inaonyesha kwamba moli moja ya dutu yoyote ina vizio 6.02 × 10²³ (kipeo cha 10), na uzito wake hutofautiana kwa sababu ya muundo wake.",
       notation:
         "moli 1 H₂O = vizio 6.02 × 10²³ vya formula ≈ 18 g   ·   moli 1 CO₂ = vizio 6.02 × 10²³ vya formula ≈ 44 g",
       caption:
@@ -171,7 +171,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r5",
       kind: "chemistry.calculation",
       body:
-        "Vitu vinavyoitikia mara nyingi haviko kwa uwiano kamili. Gawanya kiasi cha kila kimoja kwa kizidishi chake. Kiasi kidogo zaidi cha mgawanyo ni cha kitu kinachokosa kwanza. Kitu hicho huamua bidhaa.",
+        "H na O ni hidrojeni na oksijeni, bila kipimo; 2H₂ + O₂ → 2H₂O ni mlinganyo wa kuunda maji. Inaonyesha kwamba 4.0 mol za H₂ huitikia na 1.0 mol ya O₂ kutoa 2.0 mol za H₂O, na O₂ ndiyo inayokosa kwanza.",
       notation:
         "2H₂ + O₂ → 2H₂O   ·   4.0 mol H₂ ÷ 2 = 2.0   ·   1.0 mol O₂ ÷ 1 = 1.0   ·   O₂ inakosa kwanza   ·   moli 2.0 H₂O huundwa",
       caption:

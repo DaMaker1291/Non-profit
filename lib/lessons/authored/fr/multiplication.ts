@@ -109,7 +109,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Un produit à deux chiffres décomposé selon la valeur positionnelle. La retenue est écrite.",
+      body: "La notation montre 23 × 4 décomposé en (20 × 4) + (3 × 4), soit 80 + 12 = 92, sans unité. La retenue passe dans la colonne des dizaines.",
       notation: "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
       caption:
         "Le rectangle se coupe en vingt fois quatre et trois fois quatre. Le douze des unités donne une dizaine. Cette dizaine passe dans la colonne des dizaines.",
@@ -118,7 +118,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Un rectangle de quatorze de large et vingt-trois de haut. Les dizaines et les unités de chaque nombre le coupent en quatre blocs.",
+        "Le rectangle de 14 sur 23 est coupé en quatre blocs, sans unité. La notation montre que (10 + 4) × (20 + 3) donne 200 + 30 + 80 + 12.",
       notation: "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
       caption:
         "Quatre blocs, quatre produits partiels. Le bloc 200 est celui que représente la ligne décalée.",
@@ -127,7 +127,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Quatre sauts de vingt-trois. Regroupe-les en quatre sauts de vingt et quatre sauts de trois.",
+        "La droite montre quatre sauts de 20 et quatre sauts de 3, sans unité. La notation dit que 4 × 20 = 80, 4 × 3 = 12 et 80 + 12 = 92.",
       notation: "4 × 20 = 80 ; 4 × 3 = 12 ; 80 + 12 = 92",
       caption:
         "Les sauts ne sont pas quatre sauts de 23 dessinés à l'échelle. Ce sont les mêmes quatre groupes, séparés selon la valeur positionnelle. Quatre fois vingt atteint quatre-vingts. Quatre fois trois ajoute douze. Les parties se rejoignent à quatre-vingt-douze.",

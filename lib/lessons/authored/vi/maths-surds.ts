@@ -104,9 +104,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Hệ số vuông có thể để lại căn. Căn của một tích là tích của rễ. Đó là quy luật của tích. Hệ số bình phương lớn nhất cho kết quả đơn giản nhất.",
+      "body": "Ta tách 72 thành 36 × 2 vì 36 là số chính phương. Căn bậc hai của tích bằng tích các căn, nên hình cho biết √72 = √(36 × 2) = √36 × √2 = 6√2.",
       "notation": "√72 = √(36 × 2) = √36 × √2 = 6√2",
-      "caption": "Hệ số 36 là một số chính phương. Căn của nó là số nguyên 6. Thừa số 2 không có thừa số bình phương ngoại trừ 1. Vì vậy 6√2 được đơn giản hóa hoàn toàn.",
+      "caption": "36 là số chính phương và căn bậc hai của nó là 6. Thừa số 2 không có thừa số chính phương nào lớn hơn 1, nên 6√2 đã rút gọn hết.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -147,23 +147,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Giống như căn thức thêm bằng cách gom các hệ số. Không giống như căn thức ở riêng biệt. Trước tiên hãy đơn giản hóa và một căn thức được chia sẻ có thể xuất hiện.",
+      "body": "Ta đưa √18 về 3√2 và √8 về 2√2 để có cùng căn bậc hai. Hình cho biết √18 + √8 = 3√2 + 2√2 = 5√2, còn √2 + √3 không gộp được vì khác căn.",
       "notation": "√18 + √8 = 3√2 + 2√2 = 5√2 · √2 + √3 không thể rút gọn thành một căn",
-      "caption": "Tổng đầu tiên có năm bản sao của một căn thức. Thứ hai có hai căn thức khác nhau. Tổng của chúng không phải là nghiệm của tổng."
+      "caption": "Tổng đầu có năm bản sao của √2 nên gộp thành 5√2. Tổng sau có hai căn khác nhau nên không thể gộp thành một căn duy nhất."
     },
     {
       "id": "r3",
       "kind": "maths.proof",
-      "body": "Trục căn thức nhân với một hình thức. Với hai số hạng ở phía dưới, biểu thức liên hợp sẽ loại bỏ các số hạng chéo.",
+      "body": "Nhân cả tử và mẫu với 3 − √2 để khử căn bậc hai ở mẫu. Hình cho biết mẫu thành 9−2=7 nhờ hiệu hai bình phương, nên kết quả là (3−√2)/7.",
       "notation": "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
-      "caption": "Phần dưới trở thành 7, vì các số hạng phụ bị triệt tiêu. Các số hạng đầu cũng vậy. Giá trị của phân số thì không, vì nó được nhân với 1."
+      "caption": "Mẫu thành 7 vì hai tích chéo triệt tiêu. Giá trị phân số không đổi vì ta nhân với một phân số bằng 1."
     },
     {
       "id": "r4",
       "kind": "maths.expression",
-      "body": "Bình phương so sánh hai biểu thức căn thức. Biểu thức là tổng hoặc tích không có dấu bằng. Hai biểu thức dương có số bình phương khác nhau là hai số khác nhau.",
+      "body": "So sánh bình phương của hai biểu thức dương cho biết biểu thức nào lớn hơn. Hình cho biết (√2 + √3)² = 5 + 2√6 ≈ 9,899, còn (√5)² = 5; mỗi dấu √ là căn bậc hai, nên hai biểu thức không bằng nhau.",
       "notation": "(√2 + √3)² = 5 + 2√6 ≈ 9,899 · (√5)² = 5",
-      "caption": "Bình phương của √2 + √3 cao hơn 5 rất nhiều. Vậy √2 + √3 không phải là √5. Hạng tử chéo 2√6 là lý do."
+      "caption": "Bình phương của √2 + √3 lớn hơn 5 nhiều vì có thêm tích chéo 2√6. Vì vậy √2 + √3 không bằng √5."
     }
   ],
   "workedExamples": [

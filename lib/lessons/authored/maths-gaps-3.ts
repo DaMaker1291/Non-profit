@@ -84,7 +84,7 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The reverse power rule raises the exponent by one and divides by the new exponent. The constant C records the vertical shift that differentiation loses.",
+        "x and n are variable and power index, no unit; C is the integration constant, no unit; d in dx means integrate over x, no unit. The rule says the integral of xⁿ is xⁿ⁺¹/(n + 1) plus C.",
       notation: "∫ xⁿ dx = x^(n+1)/(n+1) + C, for n ≠ −1",
       caption:
         "The integral of 3x² is x³ + C because the derivative of x³ is 3x². The constant can be any real number.",
@@ -93,7 +93,7 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "A definite integral is the antiderivative evaluated at the upper limit minus the same antiderivative at the lower limit.",
+        "x is the variable, with no unit; d in dx means integrate over x, with no unit. The rule shows ∫₀² 3x² dx = [x³]₀² = 8: squared means times itself, giving 8.",
       notation: "∫₀² 3x² dx = [x³]₀² = 8 − 0 = 8",
       caption:
         "The square brackets mean evaluate at 2 and at 0, then subtract. The constant cancels, so a definite integral is a single number.",
@@ -102,7 +102,7 @@ export const MATHS_CALCULUS_INT = defineGapLesson({
       id: "r3",
       kind: "maths.graph",
       body:
-        "The definite integral measures signed area between the curve and the x-axis. Area below the axis counts as negative, which is why displacement can be smaller than distance.",
+        "v and t are velocity in m/s and time in s; d in dt means integrate over t, with no unit. The rule shows ∫₀⁴ 3t² dt = 64: t squared means t × t.",
       notation: "velocity v = 3t²; displacement from t = 0 to 4 is ∫₀⁴ 3t² dt = 64",
       caption:
         "The area under the velocity graph is 64 metres. The gradient of the velocity graph at a point would instead give acceleration.",
@@ -415,7 +415,7 @@ export const MATHS_KINEMATICS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Each equation leaves one quantity out. Listing the knowns and the wanted value selects the equation with no trial and error.",
+        "s is distance in m; v and u are final and initial speed in m/s; a is acceleration in m/s²; t is time in s. Squared means times itself; the equations link speed, acceleration, time and distance.",
       notation: "v = u + at; s = ut + ½at²; v² = u² + 2as; s = ½(u + v)t",
       caption:
         "For u = 10, a = 4 and t = 4, v = 10 + 16 = 26 m/s. The distance is 40 + 32 = 72 m. Both answers use the same acceleration. Each is in the units the question asked for.",
@@ -424,7 +424,7 @@ export const MATHS_KINEMATICS = defineGapLesson({
       id: "r2",
       kind: "maths.graph",
       body:
-        "The gradient of a velocity-time graph is acceleration. The area under it is displacement. A straight line means the acceleration is constant.",
+        "u and v are starting and final speed in m/s; t is time in s. The graph shows acceleration as gradient and distance as area, here ½(10 + 26) × 4 = 72 m.",
       notation: "u = 10 m/s, v = 26 m/s, t = 4 s; area = ½(10 + 26) × 4 = 72 m",
       caption:
         "The parallel sides of the trapezium are the initial and final velocities. The area is the distance travelled. It is not the average velocity on its own.",
@@ -453,7 +453,7 @@ export const MATHS_KINEMATICS = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "A braking distance comes from setting the final velocity to zero. The negative acceleration then makes the distance positive.",
+        "s is braking distance in metres. The equation sets final speed to zero; 20 squared is 400, and 400 ÷ 10 gives s = 40 m.",
       notation: "0 = 20² + 2(−5)s ⇒ s = 400/10 = 40 m",
       caption:
         "The car travels 40 m before it stops. Stopping takes 4 s, which fits a uniform deceleration from 20 m/s. A negative distance would mean the sign convention was broken.",
@@ -733,16 +733,16 @@ export const MATHS_PROOF = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The forms encode parity for every integer. The proof works with these forms and ends with the structure the claim needs.",
+        "n is a whole number, with no unit. The forms show an odd number as 2n + 1, an even number as 2n, and consecutive numbers as n and n + 1.",
       notation: "odd: 2n + 1; even: 2n; consecutive: n and n + 1",
       caption:
-        "The sum (2m + 1) + (2n + 1) simplifies to 2(m + n + 1). The bracket is a whole number, so the sum is even. The letters stand for any two odd integers. That is why one line covers every pair.",
+        "Adding two odd numbers gives (2n + 1) + (2n + 1) = 4n + 2 = 2(2n + 1). The bracket is a whole number, so the sum is even; one line covers every pair.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A direct proof about two consecutive squares ends with an odd form. An example would not end it.",
+        "n is a whole number, with no unit; squared means times itself. The expansion shows n² + (n + 1)² = 2(n² + n) + 1, which is odd for every integer n.",
       notation: "n² + (n + 1)² = 2n² + 2n + 1 = 2(n² + n) + 1",
       caption:
         "The expansion ends at 2(n² + n) + 1. That is one more than twice a whole number. So the sum is odd for every integer n. The last line is the proof, because it matches the definition of odd.",
@@ -751,7 +751,7 @@ export const MATHS_PROOF = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "A counterexample is a valid value that makes a universal claim false. It has to meet the conditions of the statement.",
+        "n is an integer, with no unit; squared means times itself. The counterexample n = 2 shows the claim 'n² is odd' is false, because 2 squared is 4, which is even.",
       notation: "Claim: n² is odd for every integer n. Counterexample: n = 2, n² = 4, which is even.",
       caption:
         "The claim says every square is odd. The value n = 2 gives 4, which is even, so the claim is false. The exception does not show that squares are always even.",
@@ -1046,7 +1046,7 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Each entry of a product is a row of the left matrix dotted with a column of the right matrix. The inner dimensions must agree.",
+        "a, b, c, d, e, f, g and h are matrix entries: numbers with no unit, not masses in grams. The rule says multiply rows by columns and add, giving ae + bg for the top left entry.",
       notation:
         "[[a, b], [c, d]] × [[e, f], [g, h]] = [[ae + bg, af + bh], [ce + dg, cf + dh]]",
       caption:
@@ -1056,7 +1056,7 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "The determinant is the difference of the diagonal products. Its absolute value scales area and its sign records orientation.",
+        "a, b, c and d are the entries of a 2 by 2 matrix, with no unit. The determinant det is ad − bc: it says multiply the diagonals and subtract, scaling area by its absolute value.",
       notation: "det [[a, b], [c, d]] = ad − bc",
       caption:
         "For [[2, 3], [1, 4]], det = 8 − 3 = 5, so areas are multiplied by 5 and orientation is preserved.",
@@ -1065,10 +1065,10 @@ export const MATHS_MATRICES_INTRO = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "The inverse swaps the diagonal, negates the off-diagonal and divides by the determinant. It exists only when the determinant is non-zero.",
+        "A, a, b, c and d are a matrix and its four entries, all with no unit. The rule says A⁻¹ is the inverse: swap a and d, negate b and c, and divide by ad − bc.",
       notation: "A⁻¹ = (1/(ad − bc)) [[d, −b], [−c, a]]",
       caption:
-        "For A = [[2, 3], [1, 4]], A⁻¹ = (1/5)[[4, −3], [−1, 2]]. Multiplying A by this gives the identity.",
+        "For A = [[2, 3], [1, 4]], A⁻¹ = (1/5)[[4, −3], [−1, 2]]. Multiplying A by A⁻¹ gives the identity matrix, which leaves any matrix unchanged.",
     },
   ],
   workedExamples: [

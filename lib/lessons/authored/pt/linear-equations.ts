@@ -90,7 +90,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Comece com três sacolas e cinco pesos num prato. Vinte pesos ficam no outro prato. Tire cinco pesos de cada prato. Reparta os quinze que restam entre as três sacolas.",
+        "x representa o número de pesos em cada sacola, sem unidade. A notação mostra que tirar 5 dos dois pratos dá 3x = 15 e repartir por 3 dá x = 5.",
       notation: "3x + 5 = 20  →  3x = 15  →  x = 5",
       caption:
         "Cada seta é uma operação nos dois lados. O equilíbrio vale em cada passo. Então a última equação descreve o mesmo x que a primeira.",
@@ -99,7 +99,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Com x nos dois lados, subtraia primeiro o termo menor com x. Os termos com x ficam num lado. Os números ficam no outro.",
+        "x representa a massa de cada sacola, sem unidade. A regra mostra que subtrair 2x e 3 dos dois lados deixa 3x = 15, então x = 5.",
       notation: "5x + 3 = 2x + 18  →  3x + 3 = 18  →  3x = 15  →  x = 5",
       caption:
         "Subtraia 2x dos dois lados. O termo com x sai do lado direito, e a igualdade continua. O que resta é uma equação de dois passos.",
@@ -108,7 +108,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Um parêntese pode ser desenvolvido ou dividido embora. Os dois caminhos chegam ao mesmo valor. Os dois aplicam uma operação válida à equação inteira.",
+        "x representa a massa de cada sacola, sem unidade. A regra mostra que 3(x + 2) = 15 se resolve dividindo por 3, o que dá x + 2 = 5 e x = 3.",
       notation: "3(x + 2) = 15  →  3x + 6 = 15  →  x = 3   ·   ou   x + 2 = 5  →  x = 3",
       caption:
         "Os dois caminhos parecem diferentes, mas usam o equilíbrio. O caminho mais curto é uma escolha sobre os números. Não é uma regra diferente.",

@@ -104,37 +104,37 @@ export const BIOLOGY_RESPIRATION: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "The inner membrane of a mitochondrion is folded into cristae because the folds increase the surface area for the enzymes and electron carriers that transfer energy during aerobic respiration, so a cell with many mitochondria can release energy at a high rate.",
+        "The inner membrane of a mitochondrion is folded into cristae, giving more surface area for the enzymes and carriers that release energy in respiration that uses oxygen. The diagram shows how having many mitochondria allows fast energy release.",
       notation: "folded inner membrane → large surface area → more energy-transfer proteins",
       caption:
-        "The fold is the function. A smooth inner membrane would still contain the same components, but it would expose far less surface for the reactions that depend on them.",
+        "The fold is the function. A smooth inner membrane would hold the same parts but expose far less surface for the energy-releasing reactions.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "In aerobic respiration, glucose is broken down in the cytoplasm and mitochondria, and oxygen accepts electrons at the end of the chain, forming water. The process releases a large amount of energy because glucose is broken down completely, and the energy is captured in ATP rather than released all at once.",
+        "ATP is the cell's energy-carrying molecule, with no unit. The equation says glucose and oxygen make carbon dioxide and water; this releases energy that drives ATP storage.",
       notation: "glucose + oxygen → carbon dioxide + water · energy released and stored in ATP",
       caption:
-        "Oxygen is a reactant, not a fuel. It allows the complete breakdown of glucose, which is why aerobic respiration releases more energy per glucose molecule than the anaerobic route.",
+        "Oxygen is a reactant, not a fuel. It lets respiration break glucose down completely, so using oxygen releases more energy than breaking glucose down without it.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "During a sprint, the demand for energy rises faster than oxygen can be delivered, so muscle cells convert glucose to lactic acid without oxygen. This releases energy quickly but incompletely, and the lactic acid accumulates because the cell cannot process it further until oxygen arrives.",
+        "Because muscles need energy faster than oxygen arrives during a sprint, they break glucose down into lactic acid without oxygen. The diagram shows this releases a small amount of energy quickly while lactic acid builds up until oxygen arrives.",
       notation: "glucose → lactic acid · small amount of energy released · lactic acid accumulates",
       caption:
-        "The anaerobic route is not a different fuel; it is the same fuel processed part of the way. The lactic acid is the partly broken-down remainder, not a waste product created from nothing.",
+        "The anaerobic route is not a different fuel; it is glucose broken down only part of the way. Lactic acid is the partly broken-down remainder, not a waste product from nothing.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "Yeast in a sealed flask with glucose produces ethanol and carbon dioxide once the oxygen is used up, because the yeast switches from aerobic respiration to fermentation. If air is bubbled through the flask, the yeast respires aerobically and produces much less ethanol for the same amount of glucose.",
+        "Yeast in a sealed flask with glucose makes ethanol and carbon dioxide once oxygen runs out, because it switches from aerobic respiration to fermentation. The comparison shows that bubbling air makes yeast respire with oxygen and produce much less ethanol for the same glucose.",
       notation: "sealed flask: glucose → ethanol + carbon dioxide · aerated flask: glucose + oxygen → carbon dioxide + water",
       caption:
-        "The comparison controls the oxygen supply. The difference in products is the evidence that the pathway depends on oxygen availability, not on the yeast changing species.",
+        "The comparison controls the oxygen supply. The difference in products shows the pathway depends on oxygen, not on yeast changing species.",
     },
   ],
 

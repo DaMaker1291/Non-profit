@@ -105,7 +105,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
         caption: "A lissafin 2H₂ + O₂ → 2H₂O, rabon mol na H₂ da O₂ shi ne 2 : 1.",
       },
       body:
-        "Methane yana konewa gaba ɗaya cikin oxygen. Carbon ɗaya, hydrogen huɗu da oxygen huɗu suna zuwa a kowane ɓangare.",
+        "C shi ne carbon; H shi ne hydrogen; O shi ne oxygen. Ka'idar tana nuna methane yana ƙonewa a oxygen: carbon ɗaya, hydrogen huɗu da oxygen huɗu a kowane gefe.",
       notation: "CH₄ + 2O₂ → CO₂ + 2H₂O",
       caption:
         "Coefficients su ne adadi. Canza biyun da ke gaban O₂ kuma oxygen ba zai daidaita ba. Canza subscript a cikin H₂O kuma ka sami hydrogen peroxide, ba ruwa ba.",
@@ -114,7 +114,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "Propane yana konewa gaba ɗaya. Fara daidaita carbon. Sannan ka daidaita hydrogen. Ƙidaya oxygen a ƙarshe.",
+        "C shi ne carbon; H shi ne hydrogen; O shi ne oxygen. Ka'idar tana nuna propane yana ƙonewa: 3CO₂ da 4H₂O suna daidaita oxygen goma, don haka ana buƙatar 5O₂ a hagu.",
       notation: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
       caption:
         "Carbon yana tilasta CO₂ uku. Hydrogen yana tilasta H₂O huɗu. An bar oxygen don ƙidaya. Uku sau biyu da huɗu sau ɗaya sun zama atom oxygen goma. Wannan kwayoyin O₂ biyar ne.",
@@ -123,7 +123,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "An zana wannan aikin a matsayin barbashi. Methane ɗaya da kwayoyin oxygen biyu suna gefen hagu. Carbon dioxide ɗaya da kwayoyin ruwa biyu suna gefen dama. Kowane atom ana iya bin sa daga hagu zuwa dama.",
+        "C shi ne carbon; H shi ne hydrogen; O shi ne oxygen. Hoton yana nuna methane ɗaya da oxygen biyu suna zama carbon dioxide ɗaya da ruwa biyu, kuma kowane atom yana nan.",
       notation: "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (adadin barbashi)",
       caption:
         "Ba a ƙirƙirar kome. Babu abin da ya ɓace. An sake tsara atom ɗin. Lissafin alama yana taƙaita wannan hoto cikin layi ɗaya.",
@@ -131,7 +131,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "chemistry.calculation",
-      body: "Matakai uku daga nauyin wani abu zuwa nauyin wani abu.",
+      body: "n shi ne adadi a mol; m shi ne nauyi a g; Mᵣ shi ne jimlar adadin, babu raka'a. Ka'idar tana nuna raba m da Mᵣ yana ba da n, sai a yi amfani da rabon lissafin daidaito, sannan a ninka da Mᵣ ɗaya don samun m.",
       notation: "n = m / Mᵣ  →  rabo daga daidaitaccen lissafi  →  m = n × Mᵣ",
       caption:
         "Ka raba da nauyin tsari na dangi don kaiwa mol. Ka yi amfani da rabon lissafin. Ka ninka da wani nauyin tsari na dangi don komawa gram. Barin mataki na farko shi ne kuskuren da wannan bayanin yake hana.",

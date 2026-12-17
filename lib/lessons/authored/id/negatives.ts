@@ -110,9 +110,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.number-line",
-      "body": "Jadi Anda pergi ke kanan dan berakhir pada delapan. Anda akan pergi ke kanan dan Anda akan pergi ke kiri.",
+      "body": "Garis bilangan menunjukkan 5 − (−3) = 8. Mengurangi −3 berarti bergerak 3 langkah ke kanan, sehingga dari 5 kita berakhir di 8.",
       "notation": "5 − (−3) = 8",
-      "caption": "panah berputar. tidak menjadi lebih pendek. Menghilangkan gerakan ke kiri dan posisi akan ke kanan. itulah sebabnya jawaban tumbuh.",
+      "caption": "Mengurangi bilangan negatif sama dengan menambah kebalikannya. Arah geraknya berbalik dari kiri menjadi kanan, jadi hasilnya lebih besar.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -162,30 +162,30 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.number-line",
-      "body": "Empat nilai pada satu baris: -9, -4, nol dan 2. Bacalah dari kiri ke kanan.",
+      "body": "Garis bilangan menunjukkan urutan −9 < −4 < 0 < 2 dari kiri ke kanan. Pada garis bilangan, angka yang lebih kiri selalu lebih kecil.",
       "notation": "−9 < −4 < 0 < 2",
-      "caption": "Kiri ke kanan adalah angka terkecil ke terbesar. Minus sembilan adalah paling jauh ke kiri, jadi itu adalah angka terkecil."
+      "caption": "−9 paling jauh di kiri, jadi paling kecil. Angka yang lebih kanan selalu lebih besar."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Tentukan tanda suatu produk sebelum Anda perkalian. Setiap faktor negatif membalikkan tanda sekali. Ukuran adalah hasil dari dua ukuran.",
+      "body": "Perhitungan menunjukkan (−2) × (−3) = 6. Dua faktor negatif saling membatalkan tanda, sehingga hasilnya positif, yaitu 6.",
       "notation": "(−2) × (−3) = 6",
-      "caption": "Dua kali lipat membawa kembali tanda positif. Ukuran adalah enam. Ini berasal dari perkalian kedua ukuran. Tanda tidak mengubah ukuran."
+      "caption": "Tanda ditentukan lebih dulu: negatif kali negatif menjadi positif. Besarnya hasil adalah 2 × 3 = 6."
     },
     {
       "id": "r4",
       "kind": "maths.expression",
-      "body": "Pengutus umum mengubah perbandingan pecahan menjadi perbandingan posisi.",
+      "body": "Menyamakan penyebut menunjukkan −2/3 = −8/12 dan −3/4 = −9/12. Karena −9/12 lebih kecil dari −8/12, maka −3/4 < −2/3.",
       "notation": "−2/3 = −8/12 −3/4 = −9/12 so −3/4 < −2/3",
-      "caption": "Kedua nilai adalah kiri dari nol. minus sembilan per dua belas lebih kiri dari minus delapan per dua belas. Jadi itu adalah angka yang lebih kecil."
+      "caption": "Kedua pecahan berada di kiri nol. Di antara keduanya, −3/4 lebih jauh ke kiri, jadi −3/4 lebih kecil."
     },
     {
       "id": "r5",
       "kind": "maths.expression",
-      "body": "Perhatikan tanda pertama kali, perkalian atau pembagian ukuran kedua.",
+      "body": "Aturan pembagian pecahan menunjukkan −3/4 ÷ 2/5 = −(3/4 × 5/2). Membagi dengan 2/5 sama dengan mengalikan dengan 5/2, lalu tandanya negatif sehingga hasilnya −15/8.",
       "notation": "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
-      "caption": "Satu nilai negatif membuat kuotenya negatif. membagi dengan dua perlima sama dengan dikalikan dengan lima setengah. Jadi ukuran adalah lima belas per delapan."
+      "caption": "Satu bilangan negatif membuat hasilnya negatif. Kalikan 3/4 dengan 5/2 untuk mendapat 15/8, lalu beri tanda minus."
     }
   ],
   "workedExamples": [

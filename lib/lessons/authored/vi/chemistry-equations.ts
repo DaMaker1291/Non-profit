@@ -87,9 +87,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "chemistry.equation",
-      "body": "Khí metan cháy hoàn toàn trong oxi. Một carbon, bốn hydro và bốn oxygen nằm ở mỗi bên.",
+      "body": "C là cacbon; H là hiđro; O là oxi. Phương trình cho biết metan CH₄ cháy trong 2 phân tử O₂ tạo CO₂ và 2 H₂O, giữ đủ 1 C, 4 H và 4 O.",
       "notation": "CH₄ + 2O₂ → CO₂ + 2H₂O",
-      "caption": "Các hệ số là số lượng. Thay đổi hai cái phía trước O₂ và oxygen không còn cân bằng nữa. Thay đổi chỉ số dưới trong H₂O và bạn có hydro peroxide chứ không phải nước.",
+      "caption": "Hệ số là số phân tử, không phải số nguyên tử. Đổi hệ số trước O₂ hoặc đổi chỉ số dưới trong H₂O sẽ làm mất cân bằng.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -111,23 +111,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "chemistry.equation",
-      "body": "Propane cháy hoàn toàn. Cân bằng carbon đầu tiên. Sau đó cân bằng hydro. Đếm oxygen cuối cùng.",
+      "body": "C là cacbon; H là hiđro; O là oxi. Phương trình cho biết C₃H₈ cháy trong 5 O₂ tạo 3 CO₂ và 4 H₂O, vì 3 C, 8 H và 10 O có ở cả hai bên.",
       "notation": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
-      "caption": "Carbon tạo lực ba CO₂. Hydro tạo ra bốn H₂O. Oxygen còn lại để đếm. Ba nhân hai cộng bốn nhân một là mười nguyên tử oxygen. Đó là năm phân tử O₂."
+      "caption": "Cân bằng cacbon trước nên cần 3 CO₂. Cân bằng hiđro tiếp nên cần 4 H₂O. Đếm oxi: 3 × 2 + 4 × 1 = 10, tức 5 O₂."
     },
     {
       "id": "r3",
       "kind": "chemistry.particle-model",
-      "body": "Phản ứng tương tự được vẽ như các hạt. Một phân tử metan và hai phân tử oxygen nằm ở bên trái. Một carbon dioxide và hai phân tử nước nằm ở bên phải. Mỗi nguyên tử có thể được theo dõi từ trái sang phải.",
+      "body": "C là cacbon; H là hiđro; O là oxi. Hình cho biết 1 phân tử CH₄ phản ứng với 2 phân tử O₂ tạo 1 CO₂ và 2 H₂O, với cùng 1 C, 4 H và 4 O.",
       "notation": "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (số hạt)",
-      "caption": "Không có gì được tạo ra. Không có gì biến mất. Các nguyên tử được sắp xếp lại. Phương trình ký hiệu nén hình ảnh này thành một dòng."
+      "caption": "Không có nguyên tử nào mất đi hay sinh thêm; các nguyên tử chỉ sắp xếp lại. Phương trình hóa học ghi gọn hình ảnh này trên một dòng."
     },
     {
       "id": "r4",
       "kind": "chemistry.calculation",
-      "body": "Ba bước từ khối lượng chất này đến khối lượng chất khác.",
+      "body": "Mᵣ là khối lượng mol tương đối, không đơn vị; m là khối lượng tính bằng gam; n là số mol. Quy trình cho biết ba bước: tính n = m / Mᵣ, dùng tỉ lệ phương trình cân bằng, rồi tính m = n × Mᵣ.",
       "notation": "n = m / Mᵣ → tỉ lệ từ phương trình cân bằng → m = n × Mᵣ",
-      "caption": "Chia cho khối lượng công thức tương đối để đạt được số mol. Áp dụng tỉ số của phương trình. Nhân với khối lượng công thức tương đối khác để trở về gam. Bỏ qua bước đầu tiên là lỗi mà chú thích này ngăn chặn."
+      "caption": "Chia khối lượng cho khối lượng mol tương đối để đổi sang mol. Áp dụng tỉ lệ của phương trình, rồi nhân với khối lượng mol tương đối của chất kia để trở lại gam."
     }
   ],
   "workedExamples": [

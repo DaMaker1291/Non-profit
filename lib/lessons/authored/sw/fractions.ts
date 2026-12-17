@@ -104,7 +104,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Kiasi kile kile, kimeandikwa kwa njia tatu. Kila mstari ni namba moja. Hakuna wowote ni jumla.",
+      body: "Sehemu 3/4, desimali 0.75 na asilimia 75% ni njia tatu za kuandika kiasi kile kile. Inasema kwamba zote ni sawa: 3/4 = 0.75 = 75%.",
       notation: "3/4 = 0.75 = 75%",
       caption:
         "Tatu juu ya nne, sifuri nukta saba tano na asilimia sabini na tano. Zote tatu ziko kwenye nukta moja ya mstari. Alama za sawa ni kweli. Jina tu linabadilika.",
@@ -113,7 +113,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Baa mbili za ukubwa sawa. Baa ya juu ina sehemu nne, na tatu zimetiwa rangi. Baa ya chini ina sehemu nane, na sita zimetiwa rangi. Baa zote zinaonyesha kiasi kile kile cha rangi. Hiyo ndiyo maana ya tatu juu ya nne ni sawa na sita juu ya nane.",
+        "Mistatili miwili sawa imegawanywa katika sehemu nne na nane; tatu kati ya nne na sita kati ya nane zimetiwa rangi. Inaonyesha kwamba 3/4 = 6/8 kwa sababu kuzidisha juu na chini kwa 2 hakubadilishi kiasi.",
       notation: "3/4 = 6/8",
       caption:
         "Kata kila robo kwa nusu. Unapata vipande mara mbili zaidi. Kila kipande ni nusu ya ukubwa. Kiasi cha rangi hakisogei. Ndiyo sababu kuzidisha sehemu zote mbili huweka thamani.",
@@ -153,7 +153,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Mstari kutoka sifuri hadi moja. Unaonyesha nusu, kisha robo, kisha nane. Tatu juu ya nne iko robo tatu ya njia. Tano juu ya nane iko kidogo baada ya katikati.",
+        "Mstari wa namba kutoka 0 hadi 1 unaonyesha nusu, robo na nane. Inaonyesha kwamba 3/4 iko robo tatu ya njia na 5/8 iko kidogo baada ya nusu.",
       caption:
         "Nafasi ni ukubwa. Tano juu ya nane iko baada ya nusu. Tano ni zaidi ya nusu ya nane. Unaweza kuona hilo bila asili ya pamoja.",
       figure: {

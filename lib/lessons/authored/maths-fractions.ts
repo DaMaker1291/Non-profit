@@ -111,7 +111,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The same amount, written three ways. Each line is one number. None of them is a sum.",
+        "The same amount is written three ways: three quarters as a fraction, nought point seven five as a decimal, and seventy-five per cent as a percentage. The equals signs show all three names give the same value.",
       notation: "3/4 = 0.75 = 75%",
       caption:
         "Three quarters, nought point seven five and seventy-five per cent. All three sit at one point on the line. The equals signs are true. Only the name changes.",
@@ -120,7 +120,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Two bars of the same size. The top bar has four parts, and three are shaded. The bottom bar has eight parts, and six are shaded. Both bars show the same shaded amount. That is what three quarters equals six eighths means.",
+        "Two equal bars show the same shaded amount: the top bar has four parts with three shaded, and the bottom bar has eight parts with six shaded. Cutting every quarter in half doubles the pieces without changing the amount.",
       notation: "3/4 = 6/8",
       caption:
         "Cut every quarter in half. You get twice as many pieces. Each piece is half as big. The shaded amount does not move. That is why multiplying both parts keeps the value.",
@@ -163,7 +163,7 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "A line from zero to one. It marks halves, then quarters, then eighths. Three quarters sits three quarters of the way along. Five eighths sits just past the middle.",
+        "The number line shows halves, quarters and eighths from zero to one. Three quarters sits three quarters of the way along, and five eighths sits just past the middle.",
       caption:
         "Position is size. Five eighths is past one half. Five is more than half of eight. You can see that without a common bottom number.",
       figure: {

@@ -96,16 +96,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Jumlah yang sama, ditulis tiga cara. Setiap baris adalah satu angka.",
+      "body": "Diagram menunjukkan tiga cara menulis bilangan yang sama: 3/4 = 0.75 = 75%. Ketiganya menunjuk nilai yang sama pada garis bilangan.",
       "notation": "3/4 = 0.75 = 75%",
-      "caption": "Tiga perempat, nol poin tujuh lima dan tujuh puluh lima persen. ketiga duduk di satu titik di garis. tanda-tanda sama benar. hanya nama berubah."
+      "caption": "Tiga perempat, nol koma tujuh lima, dan tujuh puluh lima persen adalah nilai yang sama. Hanya bentuk tulisannya yang berbeda."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Dua bar berukuran yang sama. Bar atas memiliki empat bagian, dan tiga berbayar. Bar bawah memiliki delapan bagian, dan enam berbayar. Kedua bar menunjukkan jumlah berbayar yang sama. Itu adalah apa yang berarti tiga perempat sama dengan enam per delapan.",
+      "body": "Model batang menunjukkan 3/4 dan 6/8 menutupi panjang yang sama. Memotong setiap bagian menjadi dua mengubah jumlah bagian, tetapi tidak mengubah nilai yang diwakili.",
       "notation": "3/4 = 6/8",
-      "caption": "Potong setiap seperempat menjadi dua, Anda mendapatkan dua kali lebih banyak potongan. Setiap potongan setengah besar. Jumlah yang berbayar tidak bergerak. Itulah mengapa perkalian kedua bagian mempertahankan nilai.",
+      "caption": "Setiap seperempat dipotong menjadi dua, sehingga 4 bagian menjadi 8 bagian dan 3 bagian menjadi 6 bagian. Nilai yang diarsir tetap sama.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -185,8 +185,8 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "garis dari nol ke satu. itu menandakan setengah, kemudian seperempat, kemudian perempat. tiga perempat berada di tiga perempat jalan sepanjang. lima perempat berada di sebelah tengah.",
-      "caption": "Posisi adalah ukuran. Lima per delapan adalah lebih dari setengah. Lima lebih dari setengah dari delapan. Anda dapat melihat itu tanpa angka bawah umum.",
+      "body": "Garis bilangan menunjukkan posisi 0 sampai 1 dengan tanda 1/2, 1/4, dan 3/4. Tanda 5/8 terletak lebih dari setengah, karena 5 lebih dari setengah dari 8.",
+      "caption": "Posisi 3/4 berada tiga perempat jalan dari 0 ke 1. Posisi 5/8 lebih dari setengah jalan, sehingga lebih besar dari 1/2.",
       "figure": {
         "spec": {
           "kind": "number-line",

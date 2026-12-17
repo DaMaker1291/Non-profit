@@ -134,16 +134,16 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "Esta ligação transforma uma massa medida em uma quantidade. A massa molar é a massa de um mol. Ela converte gramas em mols. Seu número é igual à massa molar relativa, que não tem unidade.",
+        "n representa quantidade em mol; m representa massa em g; M representa massa molar em g/mol; Mᵣ representa massa molar relativa, sem unidade; g representa o grama. A fórmula mostra n = m ÷ M.",
       notation: "n = m ÷ M        m = n × M        M em g/mol        Mᵣ é adimensional",
       caption:
-        "Para o hidróxido de sódio, Mr = 23 + 16 + 1 = 40. Então M = 40 g/mol. Depois 8,0 g ÷ 40 g/mol = 0,20 mol. Voltando: 0,20 mol × 40 g/mol = 8,0 g.",
+        "Para o hidróxido de sódio, Mᵣ = 23 + 16 + 1 = 40; então M = 40 g/mol. Depois 8,0 g ÷ 40 g/mol = 0,20 mol e, voltando, 0,20 mol × 40 g/mol = 8,0 g.",
     },
     {
       id: "r2",
       kind: "chemistry.formula",
       body:
-        "Concentração é uma quantidade por volume de solução. Mude o volume para decímetros cúbicos antes de substituir. Um dm³ é 1000 cm³.",
+        "c representa a concentração em mol/dm³; n representa a quantidade em mol; V representa o volume em dm³ (decímetros ao cubo). A fórmula mostra que c = n ÷ V relaciona concentração, quantidade e volume.",
       notation: "c = n ÷ V        n = c × V        V em dm³        cm³ ÷ 1000 = dm³",
       caption:
         "25,0 cm³ = 0,0250 dm³. Então 0,100 mol/dm³ × 0,0250 dm³ = 0,00250 mol. Usar 25 dm³ seria mil vezes maior.",
@@ -152,17 +152,17 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "Os coeficientes são a proporção em mols. Não são uma proporção de massas. Converta cada massa em mols antes de usá-los.",
+        "C representa carbono; H representa hidrogênio; O representa oxigênio, sem unidade. A equação mostra que 1 mol de C₃H₈ reage com 5 mol de O₂ e produz 3 mol de CO₂ e 4 mol de H₂O.",
       notation:
         "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O       1 mol : 5 mol : 3 mol : 4 mol",
       caption:
-        "4,4 g de propano são 0,10 mol, porque Mr(C₃H₈) = 44. Então sua massa molar M = 44 g/mol. A proporção 1:4 dá 0,40 mol de água. Essa massa é 7,2 g.",
+        "4,4 g de propano são 0,10 mol, porque a massa molar do C₃H₈ é 44 g/mol. A proporção 1:4 dá 0,40 mol de água, que é 7,2 g.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "Um mol de qualquer substância contém o mesmo número de partículas. As partículas diferem em massa. Um mol de água contém 6,02 × 10²³ unidades de fórmula. Um mol de dióxido de carbono também. Suas massas diferem porque H₂O e CO₂ têm massas molares relativas diferentes.",
+        "C, H e O representam carbono, hidrogênio e oxigênio, sem unidade. Um mol mostra 6,02 × 10²³ partículas, uma potência de 10, mas cada substância tem massa molar diferente.",
       notation:
         "1 mol H₂O = 6,02 × 10²³ unidades de fórmula ≈ 18 g   ·   1 mol CO₂ = 6,02 × 10²³ unidades de fórmula ≈ 44 g",
       caption:
@@ -172,7 +172,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r5",
       kind: "chemistry.calculation",
       body:
-        "Os reagentes muitas vezes não estão na proporção exata. Divida cada quantidade pelo seu coeficiente. O menor quociente pertence ao reagente limitante. Esse reagente controla o produto.",
+        "H representa hidrogênio; O representa oxigênio, elementos com massa atômica própria, sem unidade. A conta mostra que, dividindo cada quantidade pelo coeficiente, O₂ dá 1,0 e H₂ dá 2,0, então O₂ é o reagente limitante e formam-se 2,0 mol de H₂O.",
       notation:
         "2H₂ + O₂ → 2H₂O   ·   4,0 mol H₂ ÷ 2 = 2,0   ·   1,0 mol O₂ ÷ 1 = 1,0   ·   O₂ é limitante   ·   2,0 mol H₂O formam",
       caption:

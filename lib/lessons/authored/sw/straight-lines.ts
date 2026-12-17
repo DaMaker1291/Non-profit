@@ -117,7 +117,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Mlinganyo hutaja thamani ya kuanzia na kiwango. Namba iliyo mbele ya x ni mteremko. Namba isiyobadilika ni thamani wakati x = 0.",
+        "x ni mwendo wa mlalo, bila kipimo; y ni urefu, bila kipimo; mlinganyo y = 2x + 1 una mteremko 2 na kikato 1. Inasema kwamba mstari hupanda 2 kwa kila 1 na kuvuka y kwenye (0, 1).",
       notation: "y = 2x + 1   ·   mteremko 2   ·   kikato cha y 1   ·   kupitia (0, 1)",
       caption:
         "Mstari hupanda vitengo viwili kwa kila kitengo kimoja kwa mlalo. Huvuka shoka la wima kwenye 1. Tafuta kuvuka lingine tofauti. Tatua 2x + 1 = 0 na x = −1/2.",
@@ -126,7 +126,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.graph",
       body:
-        "Pembetatu ya kupanda/kwenda mbele ni mteremko, iliyochorwa kwenye mstari. Ubavu wa wima ni mabadiliko ya y. Ubavu wa mlalo ni mabadiliko ya x.",
+        "Pembetatu ya kupanda na kwenda mbele inaonyesha mabadiliko ya y juu ya mabadiliko ya x kati ya pointi (1, 3) na (4, 9). Inasema kwamba kupanda 6 na kwenda mbele 3 hutoa mteremko 6 ÷ 3 = 2.",
       notation: "pointi (1, 3) na (4, 9)   ·   kupanda 6   ·   kwenda mbele 3   ·   mteremko 6 ÷ 3 = 2",
       caption:
         "Pembetatu haibadilishi mstari. Hufanya mgawanyo uonekane kwa urahisi. Sita juu ya tatu ni mteremko sawa na mbili juu ya moja.",
@@ -135,16 +135,16 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Mteremko wa mstari wa kona ya mraba (perpendicular) ni kinyume (negative reciprocal). Zidisha mteremko miwili na unapata −1. Zao hilo ni dalili ya pembe ya mraba.",
+        "x ni mwendo wa mlalo, bila kipimo; y ni urefu, bila kipimo. Inaonyesha kwamba mteremko wa kona ya mraba ni −1/2 kwa sababu 2 × (−1/2) = −1.",
       notation: "y = 2x + 1   ·   mteremko wa kona ya mraba = −1/2   ·   2 × (−1/2) = −1",
       caption:
-        "Mstari wa kona ya mraba hushuka nusu ya kitengo kwa kila kitengo kimoja kwa mlalo. Unahitaji ileya hasi na kinyume. Badilisha kimoja tu na pembe si ya mraba.",
+        "Mteremko wa mstari wa kona ya mraba ni kinyume cha mteremko wa kwanza, na ishara yake hubadilika. Kwa mteremko 2, jibu ni −1/2 kwa sababu 2 × (−1/2) = −1.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Mistari miwili hukutana mahali thamani zao za y zinalingana. Tatua mlinganyo huo na unapata x ya makutano. Kisha mlinganyo wowote wa awali hutoa y.",
+        "d ni umbali kwa km. Inasema kwamba 5 + 0.2d = 2 + 0.5d inatoa 3 = 0.3d, kwa hiyo d = 10 km.",
       notation: "5 + 0.2d = 2 + 0.5d   →   3 = 0.3d   →   d = 10",
       caption:
         "Kwa kilomita 10 mipango yote miwili hutoza sawa. Kila mlinganyo ni dai kuhusu gharama. Makutano ni umbali ambapo madai mawili yanakubaliana.",

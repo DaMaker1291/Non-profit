@@ -100,7 +100,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "Alaƙar da ke tsakanin bambancin ƙarfin lantarki, gudanarwar lantarki da tsayin daka. Ka sake sanya ka'idar kafin ka saka lambobin. Sannan adadin da kake so ya kasance shi kaɗai a hagu.",
+        "V shi ne bambancin wutar lantarki a volt; I shi ne karfin wutar lantarki a ampere; R shi ne juriya a ohm. Ka'idar tana cewa V=I×R.",
       notation: "V = I R",
       caption:
         "V shi ne bambancin ƙarfin lantarki a volt. I ita ce gudanarwar lantarki a ampere. R shi ne tsayin daka a ohm. Daidaiton yana aiki ga wani ɓangare a zafin jiki ɗaya.",
@@ -127,7 +127,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "physics.units",
       body:
-        "Kowane alama adadi ne mai raka'a. Raka'a ita ce take sa amsar a iya duba ta.",
+        "V, I, R da P su ne wutar lantarki a volt, karfin wutar a ampere, juriya a ohm, da iko a watt; A, W da Ω su ne ampere, watt da ohm. Key ɗin yana nuna.",
       notation: "V in volts (V) · I in amperes (A) · R in ohms (Ω) · P in watts (W)",
       caption:
         "Amsar huɗu ba amsa ba ce. Ohm huɗu amsa ce. Volt huɗu zai zama wani magana daban game da da'irar.",
@@ -136,7 +136,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.model",
       body:
-        "Da'irori biyu gefe da gefe. A da'irar jeri hanya ɗaya ce take ratsa duka bulbu biyu. Gudanarwar lantarki ɗaya ce take wucewa ta kowane bulb. Ƙarfin lantarkin tushe yana rabawa tsakaninsu. A da'irar rassa kowane bulb yana da reshensa. Kowane reshe yana da cikakken ƙarfin lantarkin tushe. Gudanarwar lantarki tana rabawa tsakanin rassan.",
+        "Hoton yana nuna jerin: hanya ɗaya, wutar lantarki ɗaya tana ratsa duka biyu. A haɗe kowace kwan fitila tana da reshe a kan wutar lantarki ɗaya, don haka ƙarfin wutar yana rabuwa.",
       notation: "series: one path · parallel: two branches across the same supply",
       caption:
         "Kibiyoyin suna da muhimmanci. A jeri gudanarwar lantarki tana da hanya ɗaya. A rassa tana rabuwa a mahaɗa sannan ta sake haɗuwa. Ana rubuta alamar ƙarfin lantarki a kan kowane reshe. Ba a rubuta ta a kan dukan da'irar ba.",
@@ -145,7 +145,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "physics.graph",
       body:
-        "Gudanarwar lantarki a kan bambancin ƙarfin lantarki, ga resistor mai tsayin daka ɗaya da kuma fitilar filament. Resistor yana ba da layi madaidaici da ke ratsa mafari. Bakan fitilar yana tashi idan ta yi zafi. Tsayin dakarta yana ƙaruwa tare da ita.",
+        "Jadawali yana nuna karfin wutar a kan bambancin wutar lantarki ga juriya da kwan fitila. Juriya tana ba da layi madaidaiciya daga asali; kwan fitila tana karkata yayin zafi, don haka juriyarta tana ƙaruwa.",
       notation: "resistor: straight through origin · bulb: curve steepening then flattening",
       caption:
         "Gangarar layin madaidaici ita ce 1 a kan tsayin daka. Gangara tana nufin tsaurin tashi. Bakan ba kuskure ba ne. Zaton zafin jiki ɗaya ya daina aiki.",

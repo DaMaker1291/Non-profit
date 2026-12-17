@@ -131,7 +131,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "L'équation nomme la valeur de départ et le taux. Le nombre devant x est le coefficient directeur. La constante est la valeur pour x = 0.",
+        "x est l'abscisse, y l'ordonnée, sans unité. La notation montre que y = 2x + 1 a pour coefficient directeur 2 et ordonnée 1.",
       notation: "y = 2x + 1   ·   coefficient directeur 2   ·   ordonnée à l'origine 1   ·   passe par (0 ; 1)",
       caption:
         "La droite monte de deux unités pour chaque unité horizontale. Elle coupe l'axe vertical en 1. Trouve l'autre intersection séparément. Résous 2x + 1 = 0 et tu obtiens x = −1/2.",
@@ -140,7 +140,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.graph",
       body:
-        "Le triangle montée/course représente le coefficient directeur, dessiné sur la droite. Le côté vertical est la variation de y. Le côté horizontal est la variation de x.",
+        "Le triangle montre la pente. La notation indique une montée de 6 pour une course de 3, donc un coefficient directeur de 6 ÷ 3 = 2.",
       notation: "points (1 ; 3) et (4 ; 9)   ·   montée 6   ·   course 3   ·   coefficient directeur 6 ÷ 3 = 2",
       caption:
         "Le triangle ne change pas la droite. Il rend la division visible. Six sur trois donne le même coefficient directeur que deux sur un.",
@@ -149,7 +149,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Un coefficient directeur perpendiculaire est l'opposé de l'inverse. Multiplie les deux coefficients directeurs et tu obtiens −1. Ce produit est le signe d'un angle droit.",
+        "x est l'abscisse et y l'ordonnée, sans unité. La notation montre que la droite y = 2x + 1 a pour perpendiculaire un coefficient directeur de −1/2, car 2 × (−1/2) = −1.",
       notation: "y = 2x + 1   ·   coefficient directeur perpendiculaire = −1/2   ·   2 × (−1/2) = −1",
       caption:
         "La droite perpendiculaire descend d'une demi-unité pour chaque unité horizontale. Il faut le signe moins et l'inverse. Change un seul des deux et l'angle n'est pas droit.",
@@ -158,7 +158,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Deux droites se rencontrent là où leurs valeurs de y sont égales. Résous cette équation et tu obtiens le x du croisement. L'une des équations de départ donne ensuite le y.",
+        "d est la distance en km. La notation montre que les deux tarifs sont égaux quand 5 + 0,2d = 2 + 0,5d, soit d = 10.",
       notation: "5 + 0,2d = 2 + 0,5d   →   3 = 0,3d   →   d = 10",
       caption:
         "À 10 km, les deux tarifs facturent la même somme. Chaque équation est une affirmation sur le coût. Le croisement est la distance où les deux affirmations s'accordent.",

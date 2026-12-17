@@ -88,9 +88,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Mọi luật đều có thể nhìn thấy được khi bạn viết ra các bản sao. Luật nhân nối hai nhóm bản sao. Luật phân chia triệt tiêu các bản sao. Luật lũy thừa đếm các nhóm bản sao.",
+      "body": "a là số, không có đơn vị; số mũ đếm số lần nhân. Hình cho biết luật lũy thừa: nhân cộng mũ, chia trừ mũ; dấu √ là căn bậc hai.",
       "notation": "a² × a³ = (a·a)(a·a·a) = a⁵ · a⁵ ÷ a² = a³ · (a²)³ = a⁶ · 3a² × 4a³ = 12a⁵",
-      "caption": "Dòng đầu tiên có hai bản, sau đó là ba bản. Tổng cộng là năm, do đó các số mũ sẽ cộng lại. Dòng thứ hai triệt tiêu hai trong số năm bản sao. Ba còn lại, vì vậy các số mũ trừ đi. Dòng thứ ba là ba nhóm gồm hai bản sao. Tổng cộng là sáu, vì vậy các số mũ sẽ nhân lên. Hệ số 3 × 4 là riêng biệt. Nó tính toàn bộ các hạng tử, không phải bản sao của a.",
+      "caption": "Khi nhân hai nhóm bản sao của a, số mũ cộng lại. Khi chia, số mũ trừ đi; khi lấy lũy thừa của lũy thừa, số mũ nhân lên.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -131,16 +131,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Danh sách lũy thừa giảm dần của hiển thị các số mũ bằng 0 và âm. Họ thực hiện cùng một khuôn mẫu. Chúng không phải là những định nghĩa mới.",
+      "body": "Danh sách lũy thừa của 2 giảm dần cho thấy số mũ 0 và số mũ âm. Hình cho biết mỗi bước chia cho 2, nên 2⁰ = 1, 2⁻¹ = 1/2 và 2⁻² = 1/4.",
       "notation": "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4 · mỗi số hạng bằng số hạng trước chia cho 2",
-      "caption": "Mỗi bước chia cho 2. Đi qua 2¹ buộc 2⁰ = 1. Sau đó là 2⁻¹ = 1/2 và 2⁻² = 1/4. Các giá trị vẫn dương. Chỉ có số mũ trở nên âm. Số mũ âm ghi lại phép chia chứ không phải số âm."
+      "caption": "Mỗi bước chia cho 2. Qua 2¹ ta được 2⁰ = 1; tiếp theo là 2⁻¹ = 1/2 và 2⁻² = 1/4. Số mũ âm ghi phép chia, không phải số âm."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Số mũ phân số được đọc thành hai phần. Mẫu số lấy căn. Sau đó tử số nâng kết quả lên lũy thừa.",
+      "body": "a là số, không có đơn vị; số mũ phân số vừa lấy căn vừa nâng lũy thừa. Hình cho biết 16³⁄⁴ = (⁴√16)³ = 8, với dấu √ chỉ phép lấy căn, như căn bậc hai.",
       "notation": "16³⁄⁴ = (⁴√16)³ = 2³ = 8 · 27²⁄³ = (³√27)² = 3² = 9 · aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
-      "caption": "Trật tự là một sự lựa chọn, không phải là một quy tắc. Bạn có thể lấy căn trước hoặc sau khi cấp nguồn. Lấy căn trước sẽ giữ cho số lượng nhỏ. Căn bậc 4 của 16 là 2, sau đó 2³ là 8. Nâng lên đầu tiên sẽ cho ra căn thứ tư của 4096. Đó là 8 tương tự, nhưng khó nhìn hơn."
+      "caption": "Mẫu số của số mũ là bậc căn, tử số là lũy thừa. Lấy căn trước giữ số nhỏ: căn bậc bốn của 16 là 2, rồi 2³ = 8."
     }
   ],
   "workedExamples": [

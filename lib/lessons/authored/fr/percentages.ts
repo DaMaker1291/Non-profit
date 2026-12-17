@@ -88,7 +88,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "Une grille de cent carrés. Quinze carrés sont coloriés. La grille est le tout. Chaque carré est un pour cent. La partie coloriée est la part.",
+        "La grille de 100 carrés montre 15 carrés coloriés, soit 15 % du tout. La notation dit que 15 % de 40 vaut 6, sans unité.",
       notation: "15 % de 40 = 6",
       caption:
         "Quinze carrés sur cent, c'est quinze centièmes. Appliqué à quarante, chaque carré vaut 0,4. Quinze carrés font 6.",
@@ -113,7 +113,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Découper un pourcentage en parts faciles à calculer. Aucune calculatrice n'est nécessaire.",
+      body: "On découpe 15 % en 10 % et 5 %, sans unité. La notation montre que 10 % de 40 vaut 4, 5 % vaut 2, et le total vaut 6.",
       notation: "15 % de 40 = 10 % + 5 % = 4 + 2 = 6",
       caption:
         "Dix pour cent, c'est un dixième de la quantité. Cinq pour cent en est la moitié. Le découpage et le multiplicateur 0,15 sont d'accord.",
@@ -121,7 +121,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Une hausse et une baisse égales sont deux multiplicateurs. Les multiplier montre pourquoi elles ne s'annulent pas.",
+      body: "Une hausse de 20 % puis une baisse de 20 % sont deux multiplicateurs, sans unité. La notation montre que 40 × 1,2 × 0,8 = 38,40 : le résultat n'est pas 40.",
       notation: "40 × 1,2 × 0,8 = 38,40",
       caption:
         "Le second multiplicateur agit sur le prix augmenté, pas sur le départ. Ensemble, ils donnent 0,96 du départ, pas 1.",

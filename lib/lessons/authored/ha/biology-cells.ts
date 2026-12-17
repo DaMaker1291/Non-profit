@@ -111,7 +111,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "Zanen Venn na ƙwayar dabba da ta shuka: siffofi 4 suna tare a dukan biyu, ƙwayar shuka tana da ƙarin 3 (katanga, chloroplast, babban wurin ajiya).",
       },
       body:
-        "Ƙwayar halittar dabba tana da fatu mai kula da abin da ke shiga da fita. Ruwan ƙwayar halitta shi ne wurin da ayyukan suke faruwa. Nucleus yana riƙe da umarnin gado. Mitochondria yana sakin makamashi daga glucose. Ribosome yana haɗa furotin. Kowane sashe yana da aiki ba suna kawai ba, don jerin sunaye ya sami ma'ana.",
+        "Zanen yana nuna sassan tantanin halitta: membrane tana kula da abun da ke shiga da fita, cytoplasm wurin halayen sinadarai, nucleus yana adana umarnin kwayoyin halitta, mitochondria suna sakin kuzari, ribosomes suna gina sunadaran.",
       notation: "fatu · ruwan ƙwayar halitta · nucleus · mitochondria · ribosome",
       caption:
         "Fatun shi ne iyaka. Ba bangon ɗaki ba ne, domin yana zaɓar abin da ke wucewa. Ƙwayar halitta da ta rasa wannan kulawa za ta cika da duk abin da ke kewaye da ita. Za ta kuma rasa abubuwan da take buƙata.",
@@ -120,7 +120,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "biology.process",
       body:
-        "Oxygen yana shiga cikin ƙwayar halitta domin maida hankalinsa a waje ya fi na ciki. Don haka yana yaɗuwa a kan wannan bambanci. Carbon dioxide yana fita saboda wannan dalili a akasin haka. Numfashi yana sa yawansa ya fi abin da ake amfani da shi sauri.",
+        "Zanen yana nuna oxygen yana shiga tantanin halitta daga wuri mai yawa a waje zuwa wuri mai kaɗan a ciki. Carbon dioxide yana fita daga ciki zuwa waje, duka suna bin bambancin yawa.",
       notation: "oxygen: babba a waje → kaɗan a ciki · carbon dioxide: babba a ciki → kaɗan a waje",
       caption:
         "Yaɗuwa yana buƙatar banbanci a maida hankali. Yana kuma buƙatar hanya mai tsawo kaɗan. Ƙwayar halitta da aka lalata tana riƙe da duka. Shi ne ya sa siffar ƙwayar jini ja ta zama ɓangare na aikinta. Ba haɗari ne na zane ba.",
@@ -129,7 +129,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Ƙwayar gashin saiwa tana da tsawo kuma siriri. Wannan siffa tana ba da firfirin waje mai girma da ke hulɗa da ƙasa. Wannan firfiri mai girma yana barin ruwa da ion na ma'adinai su wuce da sauri. Ƙwayar gajera mai kama da girma ɗaya ba za ta iya yin haka ba.",
+        "Zanen yana nuna tantanin gashi na tushen shuka yana da dogon ɗan firfiri wanda yake ƙara faɗin farfajiya. Wannan faɗin yana bawa ruwa da ions damar shiga cikin sauri.",
       notation: "dogon ɓangare → firfiri mai girma → shan abu da sauri",
       caption:
         "Ɓangaren yana ƙara kaɗan ga girmar ƙwayar halitta. Don haka kusan duk ribar yana a firfirin. Radiator yana yin irin wannan ciniki. An gina shi da fikafikai saboda wannan dalili.",
@@ -138,7 +138,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "biology.structure-function",
       body:
-        "Ƙwayar halittar shuka tana da katangar cellulose a wajen fatunta. Katangar tana da ƙarfi a kan ja. Wannan ƙarfin yana barin ƙwayar halitta ta riƙe siffarta. Yana kuma barin shuka ta tsaya a tsaye ba tare da kwarangwal ba. Wurin ajiya yana matsawa fatun a kan katangar, don haka nama yana zama da ƙarfi.",
+        "Zanen yana nuna tantanin shuka yana da katangar cellulose a wajen membrane, da babban vacuole mai adana ruwa. Matsewar ruwa tana tura membrane kan katangar, yana sa tantanin ya tsaya da ƙarfi.",
       notation: "katangar ƙwayar halitta: cellulose · wurin ajiya: ajiyar ruwa da matsi",
       caption:
         "Shuka da ta rasa ruwa tana lankwashewa. Wurin ajiyarta ya ruɓe. Fatun ba ya matsawa a kan katangar kuma. Katangar tana nan har yanzu. Shi ne ya sa shuka ba ta faɗuwa gaba ɗaya ba.",

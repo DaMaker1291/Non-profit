@@ -88,7 +88,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "Uma malha de cem quadrados. Quinze quadrados estão sombreados. A malha é o todo. Cada quadrado é um por cento. A parte sombreada é a parte do todo.",
+        "Uma malha de cem quadrados tem 15 quadrados sombreados, e cada quadrado é um por cento do todo. A figura mostra que 15% de 40 é 15 centésimos de 40, que dá 6.",
       notation: "15% de 40 = 6",
       caption:
         "Quinze quadrados em cem são quinze centésimos. Aplicados a quarenta, cada quadrado vale 0.4. Quinze deles fazem 6.",
@@ -113,7 +113,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Separar uma porcentagem em partes fáceis de encontrar. Não precisa de calculadora.",
+      body: "Separar 15% em 10% e 5% facilita a conta sem calculadora. A conta mostra que 10% de 40 é 4 e 5% é 2, então 4 + 2 = 6.",
       notation: "15% de 40 = 10% + 5% = 4 + 2 = 6",
       caption:
         "Dez por cento é um décimo da quantidade. Cinco por cento é metade disso. O caminho da separação e o multiplicador 0.15 concordam.",
@@ -121,7 +121,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Um aumento e uma queda iguais são dois multiplicadores. Multiplicá-los mostra por que não se cancelam.",
+      body: "Um aumento de 20% e uma queda de 20% são dois multiplicadores: 1,2 e 0,8. A conta mostra que 40 × 1,2 × 0,8 = 38,40, porque o segundo multiplicador age sobre o preço já aumentado.",
       notation: "40 × 1.2 × 0.8 = 38.40",
       caption:
         "O segundo multiplicador age sobre o preço aumentado, não sobre o início. Juntos dão 0.96 do início, não 1.",

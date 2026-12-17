@@ -107,7 +107,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Jodar maɓallan lamba na 36, an rubuta su a matsayin gaskiyar ninkawa. Kowane jodi yana raba 36 ba tare da saura ba.",
+        "Jerin yana nuna ma'auratan maɓalli na 36: 1×36, 2×18, 3×12, 4×9 da 6×6. Kowane ma'aurata yana ninka zuwa 36 ba tare da saura ba.",
       notation:
         "1 × 36 = 36\n2 × 18 = 36\n3 × 12 = 36\n4 × 9 = 36\n6 × 6 = 36",
       caption:
@@ -132,7 +132,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Murabba'i mai tsayi fadin fale-fale 4 da tsawon fale-fale 9 yana amfani da fale-fale 36. Ka juya shi sai ya zama fadi 9 da tsawon 4. Wannan shi ne jodar maɓallan lamba ɗaya a wani tsari.",
+        "Hoton yanki yana nuna 4×9=36: faɗi 4 da tsayi 9. Juyar da shi yana ba da 9 da 4, ma'aurata ɗaya ne a wani tsari.",
       notation: "4 × 9 = 36",
       caption:
         "Fadin yanki shi ne sakamakon ninkawar tsayin ɓangarorin biyu. Kowane jodar maɓallan lamba na 36 murabba'i mai tsayi ne da waɗannan ɓangarori. Don haka 'jodar maɓallan lamba' magana ce game da siffa da kuma lissafi.",
@@ -141,7 +141,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Bishiyar maɓallan lamba na 36. Ka raba 36 zuwa 4 × 9. Ka raba 4 zuwa 2 × 2. Ka raba 9 zuwa 3 × 3. An kewaye ganyen lambobin farko a rubuce.",
+        "Bishiyar maɓalli tana nuna 36=4×9, sannan 4=2×2 da 9=3×3. 2² da 3² su ne murabba'i (lambar sau kanta), don haka 36=2²×3².",
       notation:
         "36 = 4 × 9\n4 = 2 × 2\n9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²",
       caption:
@@ -151,7 +151,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.number-line",
       body:
-        "Ninkin lamba na 6 da ninkin lamba na 8, an yi musu alama daga sifili. Lambar farko a jerin biyu ita ce 24. Don haka 24 ita ce mafi ƙaramin ninkin lamba na kowa.",
+        "LCM shi ne mafi ƙaramin ninkin lambobi na kowa: lambar farko da ta bayyana a jerin 6 da 8, babu raka'a. Ka'idar tana nuna 24 ita ce amsa, don haka LCM(6,8)=24.",
       notation:
         "6: 6, 12, 18, 24, 30, ...\n8: 8, 16, 24, 32, ...\nLCM(6, 8) = 24",
       caption:

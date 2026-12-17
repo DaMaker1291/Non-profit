@@ -88,26 +88,26 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Dos más tres por cuatro, sin paréntesis. La multiplicación es una sola cantidad de doce.",
+      body: "Sin paréntesis, la multiplicación se hace antes que la suma. La ecuación dice que 3 × 4 = 12 y que 2 + 12 = 14.",
       notation: "2 + 3 × 4 = 14",
       caption:
-        "El producto es una sola cantidad. Así que el dos se suma una vez a doce. No se suma al tres.",
+        "El producto 3 × 4 es una sola cantidad, doce. Por eso el 2 se suma una vez a doce y no al 3.",
     },
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Los mismos tres números, con la suma entre paréntesis. Cinco es ahora la sola cantidad.",
+      body: "El paréntesis agrupa 2 + 3 como una sola cantidad, cinco. La ecuación dice que 5 × 4 = 20.",
       notation: "(2 + 3) × 4 = 20",
       caption:
-        "El paréntesis cambia qué cantidad es un grupo. El valor cambia con él. Ninguna forma está mal. Responden a preguntas distintas.",
+        "El paréntesis cambia qué se agrupa primero. Ambas formas son correctas, pero responden a expresiones distintas.",
     },
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Mismo rango, de izquierda a derecha: divide primero y después multiplica lo que queda.",
+      body: "La división y la multiplicación tienen el mismo rango y se resuelven de izquierda a derecha. La ecuación dice que 12 ÷ 3 = 4 y 4 × 2 = 8.",
       notation: "12 ÷ 3 × 2 = 8",
       caption:
-        "Cuatro sale de la división. El dos multiplica ese cuatro. Leer el dos como parte del divisor daría dos.",
+        "Primero se divide y después se multiplica el resultado. Leer el 2 como parte del divisor daría 2, que es incorrecto.",
     },
   ],
 

@@ -103,7 +103,7 @@ export const COMPUTING_BINARY: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This function turns a whole number from 0 to 255 into eight bits. It checks the range first. It then tests each place from 128 down to 1. A place that fits gives a 1, and its value is subtracted. The result keeps leading zeros, because a byte always has eight positions.",
+        "value is the number converted; bits is the binary text; place is each power-of-two column; to_binary is the function returning eight bits. The code converts 156 into 128 + 16 + 8 + 4 using place values.",
       notation: `def to_binary(value):
     if value < 0 or value > 255:
         raise ValueError("one byte holds 0 to 255")
@@ -118,38 +118,38 @@ export const COMPUTING_BINARY: AuthoredLesson = {
 
 print(to_binary(156))`,
       caption:
-        "Run it with 156, 0 and 255. The guard is part of the job. A function that quietly accepts 256 is not converting to one byte. A byte holds 0 to 255, and nothing more.",
+        "Each place is a power of two (2 multiplied by itself repeatedly): 128, 64, 32, 16, 8, 4, 2, 1. A place that fits gives a 1 and is subtracted; the rest get 0, so 156 becomes 10011100.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Trace the function with the value 156. The places that fit are 128, 16, 8 and 4. Each subtraction leaves a smaller remainder. Every other place gets a zero.",
+        "place is the power-of-two column and remainder is what is left after subtracting; result is the binary text built. The trace shows 156 becoming 10011100 as each place fits or does not fit.",
       notation:
         "place 128: 156 >= 128 -> bit 1, remainder 28 · place 64: 28 < 64 -> 0, remainder 28 · place 32: 28 < 32 -> 0, remainder 28 · place 16: 28 >= 16 -> 1, remainder 12 · place 8: 12 >= 8 -> 1, remainder 4 · place 4: 4 >= 4 -> 1, remainder 0 · place 2: 0 < 2 -> 0 · place 1: 0 < 1 -> 0 · result = 10011100",
       caption:
-        "The trace records the remainder after each decision. You can check the final bits against the arithmetic instead of trusting the string. That is how a bit in the wrong column shows up.",
+        "The trace records the remainder after each choice. Checking the final bits against the arithmetic shows whether a bit is in the wrong column.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "These tests cover both ends of the byte range. They also cover a normal value and the first value that cannot fit. The boundary cases catch an off-by-one error or a missing guard.",
+        "to_binary is the function converting a number to eight-bit binary text. The tests check 0, 156 and 255 as valid bytes, and check that 256 is refused.",
       notation:
         'to_binary(0) = "00000000" · to_binary(156) = "10011100" · to_binary(255) = "11111111" · to_binary(256) raises ValueError',
       caption:
-        "Testing only 156 would still pass if the function lost leading zeros. It would also pass if the function accepted 256. The two boundary tests are what make the check real.",
+        "Testing only 156 would pass if the function lost leading zeros or accepted 256. The boundary tests check both ends of a byte.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "A learner wants to show the byte 9C but prints 0x9c. Python's hex function adds a prefix and uses lower case. Formatting the value as two upper-case digits gives byte notation.",
+        "value is the number 156 stored by the program. The first line prints hex 0x9c; the repair prints the same byte as two uppercase digits, 9C, using format instead of changing value.",
       notation: `value = 156
 print(hex(value))            # 0x9c
 print(format(value, "02X"))  # 9C`,
       caption:
-        "The prefix and the letter case are notation choices, not a different value. The repair is to pick the display format. It is not to change the number itself.",
+        "The prefix and the letter case are display choices, not a different number. The repair changes the display format, not the value.",
     },
   ],
 

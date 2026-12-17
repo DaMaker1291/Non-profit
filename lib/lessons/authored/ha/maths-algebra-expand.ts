@@ -117,7 +117,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Baka ɗaya tana ninka kowane ɓangare da ke cikinta. Lambar da ke waje tana ninka dukan adadin. Ba alama ba ce a kan ɓangaren farko kawai.",
+        "x shi ne lambar da ba a sani ba, babu raka'a. Ka'idar tana cewa lambar da ke wajen baka tana ninka kowane abu a ciki, don haka 4(2x−5)=8x−20 da 3(x+4)=3x+12.",
       notation: "4(2x − 5) = 8x − 20   ·   3(x + 4) = 3x + 12",
       caption:
         "4 na ninka duka 2x da −5. Ka gwada a x = 3. Baka tana ba da 4 × 1 = 4. Faɗaɗawar tana ba da 24 − 20 = 4. Don haka siffofin biyu sun yi daidai a wannan darajar, wanda shi ne abin da gwajin yake nema.",
@@ -126,7 +126,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Ninkin baka biyu murabba'i mai tsawo ne. Yana rabu zuwa kananan murabba'i huɗu. Kowane ɓangare na baka ta farko yana haɗuwa da kowane ɓangare na baka ta biyu. Zarar giciye biyu suna haɗuwa zuwa ɓangaren tsakiya.",
+        "x shi ne tsayin gefe, babu raka'a; x² shi ne x×x, wato murabba'i. Hoton yanki yana nuna (x+3)(x+2)=x²+5x+6 daga ɓangarori huɗu.",
       notation: "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "Fagen huɗu sune x², 2x, 3x da 6. Coefficient na tsakiya 5 jimlar coefficient ɗin giciye biyu ne. Ba lamba ce da aka zaɓa don amsar ta yi kyau ba.",
@@ -150,7 +150,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Saka a cikin baka yana tafiyar da hoton fage a baya. Lamba maras canji tana ba da ninkin lambobin biyu. Coefficient na tsakiya yana ba da jimlar su. Dole alamomin biyu su aiki a lokaci ɗaya.",
+        "x shi ne lambar da ba a sani ba, babu raka'a; x² shi ne murabba'i (x sau kanta). Ka'idar tana cewa x²+7x+12=(x+3)(x+4) domin 3×4=12 da 3+4=7.",
       notation: "x² + 7x + 12 = (x + 3)(x + 4)   domin 3 × 4 = 12 da 3 + 4 = 7",
       caption:
         "Ma'auratan 2 da 6 ma suna ninka zuwa 12. Suna tarawa zuwa 8, don haka an ƙi (x + 2)(x + 6). Faɗaɗa waɗanda ake zato baya shi ne gwajin da ke tabbatar an cika sharuɗɗan biyu.",
@@ -159,7 +159,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "Bambancin murabba'i biyu shi ne halin da ninkin giciye suke daidai. Suna kuma akasin alama. Sokewarsu ta zo daga faɗaɗawa. Ba ka'ida dabam ba ce.",
+        "x shi ne lambar da ba a sani ba, babu raka'a; x² shi ne murabba'i (x sau kanta). Faɗaɗawar tana nuna (x+5)(x−5)=x²−25 domin −5x da +5x suna sokewa.",
       notation: "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25",
       caption:
         "+5x da −5x sun soke. Girma ɗaya suke da akasin alama. Abin da ya tsira shi ne murabba'in ɓangaren farko, a ɗebe murabba'in na biyu.",

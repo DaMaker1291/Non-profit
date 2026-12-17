@@ -145,18 +145,20 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
   });
 
   lesson.representations.slice(0, 3).forEach((block, index) => {
-    // THE AUTHORED CAPTION, NOT THE WHOLE BODY. A representation body often
-    // opens with a 45-word sentence that lists every part of a diagram; read
-    // aloud it is a paragraph, not a frame. The caption is the one sentence the
-    // author wrote to make the picture teach, so it is the frame.
-    // A COMPUTING LISTING IS SHOWN, NOT SPOKEN. The caption says what the code
+    // THE CARD'S OWN EXPLANATION, NOT A SEPARATE EXAMPLE. Every "See it" card
+    // body is now the plain-language key: each symbol is named in words with
+    // its unit before the formula is used, and the body says what the formula
+    // means. The voice must say those same words, not an earlier caption that
+    // used the symbols before naming them. Cards are held to the two-sentence,
+    // 40-word frame budget by scripts/see-it-card-check.mjs.
+    // A COMPUTING LISTING IS SHOWN, NOT SPOKEN. The body says what the code
     // does; reading `for i in range(3):` aloud teaches nothing.
     const readNotation = !/^computing\.(code|trace|test|debug)$/.test(block.kind);
     add({
       id: `see-${index + 1}`,
       kind: "see",
       eyebrow: vi ? "Xem hình này" : id ? "Lihat ini" : am ? "ይመልከቱት" : ha ? "Duba shi" : bn ? "চোখে দেখুন" : "See it",
-      caption: shortCaption(block.caption || block.body),
+      caption: line(block.body || block.caption || ""),
       notation: block.notation ? line(block.notation) : undefined,
       readNotation,
     });

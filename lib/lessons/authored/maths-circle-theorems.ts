@@ -142,7 +142,7 @@ export const MATHS_CIRCLE_THEOREMS: AuthoredLesson = {
       id: "r1",
       kind: "maths.proof",
       body:
-        "For an arc AB, the centre angle is twice the edge angle. Both angles must stand on that arc.",
+        "A, B, C and O are points on the circle and its centre, with no unit. The theorem shows angle AOB at the centre is twice angle ACB at the edge, both on arc AB.",
       notation:
         "∠AOB = 2 × ∠ACB   ·   centre 130° → edge 65°   ·   edge 41° → centre 82°",
       caption:
@@ -152,17 +152,17 @@ export const MATHS_CIRCLE_THEOREMS: AuthoredLesson = {
       id: "r2",
       kind: "maths.proof",
       body:
-        "A diameter makes a straight centre angle. So every angle in the semicircle is a right angle. Angles in the same segment are equal.",
+        "A, B, C and D are points on a circle, with no unit. The theorem shows that if AB is a diameter, angle ACB is 90°, and angles ACB and ADB in the same segment are equal.",
       notation:
         "AB diameter → ∠ACB = 90°   ·   C and D in the same segment → ∠ACB = ∠ADB",
       caption:
-        "The semicircle result is the centre–edge theorem with a centre angle of 180°. The same-segment result applies this theorem to one arc. Two different points on it give equal angles.",
+        "A diameter makes a centre angle of 180°, so the edge angle is 90°; this is the angle-in-a-semicircle theorem. Points C and D on the same arc on the same side of AB give equal angles ACB and ADB.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Opposite angles of a cyclic quadrilateral add to 180°. Form the equation from that pair.",
+        "A, B, C, D and x are cyclic quadrilateral vertices and an unknown angle, all in degrees. The rule says opposite angles add to 180°, so x + (2x + 30) = 180 gives x = 50.",
       notation:
         "∠A + ∠C = 180°   ·   ∠B + ∠D = 180°   ·   x + (2x + 30) = 180 → x = 50",
       caption:
@@ -172,7 +172,7 @@ export const MATHS_CIRCLE_THEOREMS: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "The tangent at A is perpendicular to the radius OA. So triangle OAP has a right angle at A.",
+        "A, O and P are the contact point, circle centre and outside point, with no unit. The theorem shows OA is perpendicular to PA, so angle OAP is 90° and angle AOP is 58°.",
       notation:
         "OA ⟂ PA at A   ·   ∠OAP = 90°   ·   ∠APO = 32° → ∠AOP = 180° − 90° − 32° = 58°",
       caption:

@@ -102,37 +102,37 @@ export const CHEMISTRY_ATOMS_ELEMENTS: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.particle-model",
       body:
-        "An aluminium atom has 13 protons and 14 neutrons in its nucleus, with 13 electrons in shells around it. The proton count makes it aluminium; the 13 electrons make it neutral; the 14 neutrons give this isotope a mass number of 27.",
+        "An aluminium atom has 13 protons and 14 neutrons in its nucleus, with 13 electrons in shells around it. The 13 protons make it aluminium, the 13 electrons make it neutral, and the 14 neutrons give mass number 27.",
       notation: "protons = 13 · neutrons = 14 · electrons = 13 · mass number = 27",
       caption:
-        "The electrons are shown in shells rather than at exact positions, because an electron's position is not a fixed point. What matters for chemistry is the arrangement, especially the outer shell.",
+        "Electrons are drawn in shells rather than at exact points because their position is not fixed. What matters in chemistry is the arrangement, especially the outer shell.",
     },
     {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "Hydrogen burns in oxygen to form water. The equation is balanced because the same atoms appear on both sides: four hydrogen atoms and two oxygen atoms in, and four hydrogen atoms and two oxygen atoms out. The reaction rearranges atoms; it does not create or destroy them.",
+        "H and O are hydrogen and oxygen. The equation shows hydrogen burning in oxygen to form water, with four hydrogen and two oxygen atoms balanced on each side.",
       notation: "2H2 + O2 → 2H2O",
       caption:
-        "A coefficient multiplies the whole species: 2H2 means four hydrogen atoms, not two. Balancing is counting, not adjusting formulae.",
+        "A coefficient multiplies the whole species: 2H2 means four hydrogen atoms, not two. Balancing is counting atoms, not changing formulae.",
     },
     {
       id: "r3",
       kind: "chemistry.formula",
       body:
-        "An element is written as its symbol, a molecule of an element may contain several atoms, and a compound contains atoms of more than one element in a fixed ratio. Al, Cl2 and H2O illustrate the three cases, and the formula is a claim about the particles, not a recipe in grams.",
+        "Al, Cl, H and O are aluminium, chlorine, hydrogen and oxygen. The diagram shows Al as a single element, Cl2 as a molecule of an element, and H2O as a compound of hydrogen and oxygen in a fixed ratio.",
       notation: "Al (element) · Cl2 (molecule of an element) · H2O (compound)",
       caption:
-        "The subscript belongs to the atom immediately before it. H2O has two hydrogen atoms and one oxygen atom, not two of each.",
+        "The small number belongs to the atom just before it. H2O has two hydrogen atoms and one oxygen atom, not two of each.",
     },
     {
       id: "r4",
       kind: "chemistry.calculation",
       body:
-        "The relative atomic mass of chlorine is calculated from the ratio of its isotopes. Three atoms of chlorine-35 for every one atom of chlorine-37 give a weighted mean of 35.5, which lies between the two mass numbers and closer to the more abundant one.",
+        "Ar is relative atomic mass, a weighted mean compared with carbon-12, so it has no unit. The calculation shows chlorine's relative atomic mass is the weighted mean of three chlorine-35 atoms and one chlorine-37 atom: (3 × 35 + 1 × 37) ÷ 4 = 35.5.",
       notation: "Ar = (3 × 35 + 1 × 37) ÷ 4 = 142 ÷ 4 = 35.5",
       caption:
-        "Relative atomic mass has no unit because it is a comparison with one twelfth of a carbon-12 atom. The mass number is a count of particles in one isotope.",
+        "Relative atomic mass has no unit because it compares the mass with one twelfth of a carbon-12 atom. The mass number 35 or 37 counts particles in one isotope.",
     },
   ],
 

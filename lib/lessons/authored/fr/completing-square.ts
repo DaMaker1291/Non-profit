@@ -104,7 +104,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "Le patio est un carré de côté x, avec deux bandes de 3 sur x. Le coin mesure 3 sur 3, donc son aire vaut 9. Le coin marqué est le morceau qui transforme la forme en carré.",
+        "x est le côté inconnu, sans unité ; le coin manquant mesure 3 sur 3, d'aire 9. La notation montre que x² + 6x + 9 = (x + 3)², avec x au carré.",
       notation: "x² + 6x + 9 = (x + 3)²",
       caption:
         "Le carré x² et les deux bandes 3x forment x² + 6x. Le 9 marqué ferme le coin. Le carré complété a pour côté x + 3 et pour aire (x + 3)².",
@@ -129,7 +129,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Quand l'expression a déjà une constante, ajouter le coin manquant puis le retrancher. Les deux changements s'annulent. La valeur reste la même, et le facteur devient un carré parfait.",
+        "x est la longueur inconnue, sans unité ; on ajoute puis retranche 9 pour former un carré parfait. La notation montre que x² + 6x + 5 = (x + 3)² − 4.",
       notation: "x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4",
       caption:
         "Le 9 entre dans le carré et ressort aussitôt. Pour x = 0, les deux formes donnent 5. C'est la vérification que la valeur n'a pas changé.",
@@ -138,7 +138,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "La forme canonique est une copie décalée de y = x². Le facteur déplace la courbe horizontalement. La constante la déplace verticalement. On peut donc lire le sommet dans les nombres.",
+        "x est l'abscisse et y l'ordonnée, sans unité ; le sommet est le point le plus bas. La notation montre que la courbe y = (x + 3)² − 4 a pour sommet (−3, −4), avec x au carré.",
       notation: "y = (x + 3)² − 4   ·   sommet (−3, −4)",
       caption:
         "Le carré vaut zéro pour x = −3, donc le point le plus bas est là. Le −4 après le carré descend toute la courbe de 4. Le minimum vaut donc −4.",

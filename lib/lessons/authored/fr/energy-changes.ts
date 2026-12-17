@@ -109,16 +109,16 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "L'équation équilibrée fixe combien de liaisons se rompent et combien se forment. Une molécule de dihydrogène et une molécule de dichlore rompent trois liaisons en tout. Deux molécules de chlorure d'hydrogène forment ensuite deux nouvelles liaisons.",
+        "Cl est le chlore et H l'hydrogène. La notation montre que H₂ + Cl₂ → 2HCl forme deux molécules de chlorure d'hydrogène en conservant deux atomes de chaque élément.",
       notation: "H₂ + Cl₂ → 2HCl",
       caption:
-        "L'équation est équilibrée. Chaque membre contient deux atomes d'hydrogène et deux atomes de chlore. Utilise H–H 436, Cl–Cl 243 et H–Cl 432 kJ/mol. Alors ΔH = 679 − 864 = −185 kJ/mol.",
+        "L'équation est équilibrée : deux atomes d'hydrogène et deux atomes de chlore de chaque côté. Avec les énergies de liaison H–H 436, Cl–Cl 243 et H–Cl 432 kJ/mol, le bilan vaut 679 − 864 = −185 kJ/mol.",
     },
     {
       id: "r2",
       kind: "chemistry.calculation",
       body:
-        "L'équation de calorimétrie compte la chaleur gagnée par l'eau. La masse doit être en grammes. La capacité thermique massique doit être en joules par gramme et par degré. La variation de température doit être en degrés Celsius. Le résultat est en joules.",
+        "q est la chaleur en J, m la masse en g, c la capacité thermique en J/(g°C), ΔT le changement de température en °C. La formule dit q = m × c × ΔT.",
       notation: "q = m × c × ΔT",
       caption:
         "L'eau a une masse de 100 g et se réchauffe de 6,8 °C. Alors q = 100 × 4,18 × 6,8 = 2842,4 J. C'est la chaleur pour la quantité qui a réagi. Ce n'est pas encore un changement d'enthalpie par mole.",
@@ -127,16 +127,16 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "Au sommet, les particules qui entrent en collision ont assez d'énergie pour commencer à rompre les anciennes liaisons. Le sommet est un état de transition. Ce n'est pas un produit stable. Les particules qui ne l'atteignent pas rebondissent sans changement. C'est pourquoi une réaction favorable peut rester lente.",
+        "Le sommet de la courbe est l'état de transition. La notation montre que les réactifs franchissent cette barrière avant de devenir des produits.",
       notation: "réactifs → état de transition → produits",
       caption:
-        "La barrière est l'énergie d'activation. La différence entre les niveaux des réactifs et des produits est ΔH. Un catalyseur abaisse la barrière. Il ne change pas la différence.",
+        "La barrière est l'énergie d'activation ; la différence entre les niveaux des réactifs et des produits est le changement d'enthalpie. Un catalyseur abaisse la barrière sans changer cette différence.",
     },
     {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "Le bilan des liaisons est une soustraction, et l'ordre compte. Additionne toutes les liaisons rompues dans les réactifs. Additionne toutes les liaisons formées dans les produits. Soustrais ensuite le second total du premier. Un résultat négatif signifie que les liaisons formées ont libéré plus que les liaisons rompues n'ont absorbé.",
+        "ΔH est le changement d'enthalpie en kJ/mol ; Σ est la somme, sans unité. La formule dit que ΔH = Σ(liaisons rompues) − Σ(liaisons formées).",
       notation: "ΔH = Σ(liaisons rompues) − Σ(liaisons formées)",
       caption:
         "Pour H₂ + Cl₂ → 2HCl : 679 − 864 = −185 kJ/mol. Le résultat est une estimation. Les énergies de liaison sont des moyennes, pas les valeurs de cette réaction précise.",

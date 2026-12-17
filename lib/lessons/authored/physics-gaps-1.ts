@@ -86,7 +86,7 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "Newton's second law relates the resultant force to mass and acceleration. The force must be the vector sum of all forces on the object.",
+        "F is the resultant force in newtons; m is mass in kilograms; a is acceleration in metres per second squared. The equation F = ma says force equals mass times acceleration.",
       notation: "F = ma",
       caption:
         "A resultant force of 3,600 N on a 1,200 kg car gives a = 3,600/1,200 = 3 m/s². The acceleration is in the same direction as the resultant force.",
@@ -95,7 +95,7 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
       id: "r2",
       kind: "physics.equation",
       body:
-        "Weight is the gravitational force on a mass. The field strength g is the force per kilogram at that location.",
+        "W is weight in newtons; m is mass in kilograms; g is gravitational field strength in newtons per kilogram. The formula W = mg says weight equals mass times gravitational field strength.",
       notation: "W = mg",
       caption:
         "A 5 kg mass on Earth, where g = 9.8 N/kg, has weight 49 N. The mass remains 5 kg on the Moon, but the weight becomes about 8 N because g is smaller.",
@@ -104,7 +104,7 @@ export const PHYSICS_NEWTON_LAWS = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Force is measured in newtons, mass in kilograms and acceleration in metres per second squared. The units of F = ma must agree on both sides.",
+        "F is force in N; m is mass in kg; a is acceleration in metres per second squared (m/s²); g is field strength in N/kg. The key shows units; F = ma gives newtons on both sides.",
       notation: "F: N · m: kg · a: m/s² · g: N/kg",
       caption:
         "One newton is one kilogram metre per second squared. Weight in newtons divided by mass in kilograms gives the field strength in newtons per kilogram, which is numerically the same as metres per second squared.",
@@ -404,7 +404,7 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "Momentum is the product of mass and velocity. Its direction is the direction of the velocity.",
+        "p is momentum in kilogram metres per second; m is mass in kilograms; v is velocity in metres per second. The equation p = mv says momentum equals mass times velocity.",
       notation: "p = mv",
       caption:
         "A 2 kg trolley at 3 m/s has momentum 6 kg m/s. Reversing the direction makes the momentum −6 kg m/s.",
@@ -413,7 +413,7 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
       id: "r2",
       kind: "physics.equation",
       body:
-        "In a closed system, total momentum is conserved. For two objects that join, the combined mass moves with one final velocity.",
+        "m₁ and m₂ are masses in kilograms; u₁ and u₂ are starting velocities in metres per second; v is the joined final velocity in metres per second. The equation says total momentum before equals total momentum after.",
       notation: "m₁u₁ + m₂u₂ = (m₁ + m₂)v",
       caption:
         "For a 2 kg trolley at 3 m/s hitting a stationary 1 kg trolley and joining, 6 = 3v, so v = 2 m/s.",
@@ -422,7 +422,7 @@ export const PHYSICS_MOMENTUM = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Momentum is measured in kilogram metres per second, force in newtons and time in seconds. Impulse and momentum change share the same unit.",
+        "m and s are metres and seconds; p is momentum in kg m/s; Δp is momentum change in kg m/s; F is force in N; t is time in s. The key shows Δp and momentum share a unit.",
       notation: "p: kg m/s · F: N · t: s · Δp: kg m/s",
       caption:
         "A newton second is the same as a kilogram metre per second, because a newton is a kilogram metre per second squared and multiplying by seconds leaves kilogram metres per second.",
@@ -719,7 +719,7 @@ export const PHYSICS_WORK_POWER = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "Work is the energy transferred when a force moves an object through a displacement in the direction of the force.",
+        "W is work in joules; F is force in newtons; s is distance in metres. The equation W = Fs says work equals force times distance.",
       notation: "W = Fs",
       caption:
         "A 19.6 N weight lifted 1.5 m gives W = 19.6 × 1.5 = 29.4 J. The displacement must be along the force.",
@@ -728,7 +728,7 @@ export const PHYSICS_WORK_POWER = defineGapLesson({
       id: "r2",
       kind: "physics.equation",
       body:
-        "Power is the rate of energy transfer, equal to work done divided by time.",
+        "P is power in watts; W is work in joules; t is time in seconds. The equation P = W/t says power equals work divided by time.",
       notation: "P = W/t",
       caption:
         "29.4 J transferred in 0.5 s gives 58.8 W. The same work in 2 s gives 14.7 W, because the rate is lower.",
@@ -737,7 +737,7 @@ export const PHYSICS_WORK_POWER = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Work and energy are measured in joules, power in watts, force in newtons and time in seconds.",
+        "W is work in J; P is power in W; F is force in N; s is distance in m; t is time in s. The key shows those units in W = Fs and P = W/t.",
       notation: "W: J · P: W · F: N · s: m · t: s",
       caption:
         "One joule is one newton metre, and one watt is one joule per second. Dividing joules by seconds gives watts; multiplying newtons by metres gives joules.",

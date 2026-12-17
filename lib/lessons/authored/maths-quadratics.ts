@@ -96,7 +96,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The same quadratic in expanded and factorised form. The two numbers multiply to six and add to five.",
+        "x is the unknown number, with no unit; squared means multiplied by itself. The equation says x² + 5x + 6 = (x + 2)(x + 3), so the roots are x = −2 and x = −3.",
       notation: "x² + 5x + 6 = (x + 2)(x + 3)",
       caption:
         "Expanding the right-hand side returns the left-hand side exactly. A root is a value that makes a bracket zero. So the roots are negative two and negative three. They are not positive two and positive three.",
@@ -105,7 +105,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Expanding multiplies every term in one bracket by every term in the other. The four products are x², two x, three x and six. The two x terms combine into the middle term.",
+        "x is the unknown number, with no unit; squared means multiplied by itself. The expansion shows (x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6.",
       notation: "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "Every term in the first bracket meets every term in the second. The four products are x², two x, three x and six. The two x terms are different products that happen to add. That is why the middle coefficient is five.",
@@ -114,7 +114,7 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "The discriminant is the part under the square root in the quadratic formula. Its sign decides how many times the parabola meets the x-axis.",
+        "a, b, c are coefficients (no unit); x is the unknown (no unit); Δ is discriminant (no unit). The formula says x = (−b ± √(b² − 4ac))/2a: b² means b times itself, √ means square root; Δ counts roots.",
       notation: "x = (−b ± √(b² − 4ac)) / 2a   ·   Δ = b² − 4ac",
       caption:
         "A positive discriminant gives two real roots. Zero gives one repeated root. A negative discriminant gives no real roots. The formula still works. But the square root of a negative number is not real.",

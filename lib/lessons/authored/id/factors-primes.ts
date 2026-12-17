@@ -96,9 +96,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Pasangan faktor 36 ditulis sebagai fakta perkalian.",
+      "body": "Daftar itu menunjukkan pasangan faktor 36 yang hasil kalinya 36. Pasangan berhenti di 6 × 6 karena faktor yang lebih besar akan mengulang pasangan yang sama.",
       "notation": "1 × 36 = 36\n2 × 18 = 36\n3 × 12 = 36\n4 × 9 = 36\n6 × 6 = 36",
-      "caption": "Pasangan berhenti pada 6 × 6. Faktor berikutnya setelah 6 akan mengulangi pasangan. 6 adalah akar kuadrat 36. Itulah mengapa pasangan kuadrat muncul sekali.",
+      "caption": "1 × 36, 2 × 18, 3 × 12, 4 × 9, dan 6 × 6 semuanya bernilai 36. Pasangan 6 × 6 hanya muncul sekali karena kedua faktornya sama.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -129,23 +129,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Sebuah segi empat lebar 4 jubin dan tinggi 9 jubin menggunakan 36 jubin. putarnya bulat dan lebar 9 dan tinggi 4. Itu adalah pasangan faktor yang sama dalam urutan lain.",
+      "body": "Model luas menunjukkan persegi panjang berukuran 4 kali 9 berisi 36 kotak. Persegi panjang 9 kali 4 adalah pasangan faktor yang sama dengan urutan berbeda.",
       "notation": "4 × 9 = 36",
-      "caption": "Area adalah hasil dari dua panjang sisi. setiap pasangan faktor 36 adalah segi empat dengan sisi-sisi itu. jadi 'pasangan faktor' adalah tentang bentuk serta aritmatika."
+      "caption": "Luas persegi panjang adalah hasil kali kedua sisinya. Setiap pasangan faktor 36 membentuk persegi panjang dengan luas yang sama."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Pisah 36 menjadi 4 × 9. Pisah 4 menjadi 2 × 2. Pisah 9 menjadi 3 × 3. Daun utama berputar dalam metode tertulis.",
+      "body": "Pohon faktor memecah 36 menjadi 4 × 9, lalu 4 = 2² dan 9 = 3². Persamaan menunjukkan 36 = 2 × 2 × 3 × 3 = 2² × 3², yaitu dua kuadrat dikali tiga kuadrat.",
       "notation": "36 = 4 × 9\n4 = 2 × 2\n9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²",
-      "caption": "Pohon faktor selesai ketika setiap daun adalah prime. Mulai dengan 6 × 6 alih-alih. Empat daun prime adalah sama. 6 = 2 × 3."
+      "caption": "Pohon faktor selesai ketika semua daunnya bilangan prima. Jika mulai dari 6 × 6, hasil akhirnya tetap 2 × 2 × 3 × 3."
     },
     {
       "id": "r4",
       "kind": "maths.number-line",
-      "body": "Kali dari 6 dan kali dari 8, ditandai dari nol. angka pertama di kedua daftar adalah 24. jadi 24 adalah kali paling rendah.",
+      "body": "LCM(6, 8) adalah kelipatan persekutuan terkecil dari 6 dan 8, yaitu 24, tanpa satuan. Garis bilangan menunjukkan kelipatan 6 dan kelipatan 8; titik pertama yang sama ada di 24.",
       "notation": "6: 6, 12, 18, 24, 30, ...\n8: 8, 16, 24, 32, ...\nLCM(6, 8) = 24",
-      "caption": "Kompleks adalah bilangan yang kedua daftar mencapai. yang terendah adalah titik pertemuan pertama. produk 48 juga umum, tetapi bukan yang terendah."
+      "caption": "Kelipatan 6 adalah 6, 12, 18, 24, dan seterusnya; kelipatan 8 adalah 8, 16, 24, 32, dan seterusnya. 24 adalah bilangan pertama yang muncul di kedua daftar."
     }
   ],
   "workedExamples": [

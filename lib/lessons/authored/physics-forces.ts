@@ -101,7 +101,7 @@ export const PHYSICS_FORCES: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "Newton's second law links the resultant force on an object, its mass and its acceleration. The force must be the resultant, because two equal and opposite forces produce no acceleration however large each one is.",
+        "F is force in newtons; W is weight in newtons; m is mass in kg; a is acceleration in metres per second squared; g is field strength in newtons per kg. Formulas say F = ma and W = mg.",
       notation: "F = m × a   ·   W = m × g",
       caption:
         "F is in newtons, m in kilograms and a in metres per second squared. A 2 kg object with a 6 N resultant accelerates at 3 m/s², not at 6 m/s².",
@@ -110,7 +110,7 @@ export const PHYSICS_FORCES: AuthoredLesson = {
       id: "r2",
       kind: "physics.units",
       body:
-        "Every quantity in a mechanics answer has a unit, and the unit tells you what kind of quantity it is. Writing the unit at each step also catches a wrong equation before the arithmetic hides it.",
+        "Force and weight are in newtons (N), mass in kilograms (kg), acceleration in metres per second squared (m/s²), and velocity in metres per second (m/s). The unit key shows what kind of quantity each answer is.",
       notation: "force: N · mass: kg · acceleration: m/s² · velocity: m/s · weight: N",
       caption:
         "A weight in kilograms is a mass, not a weight. The unit check is often the fastest way to see that a rearrangement has gone wrong.",
@@ -119,7 +119,7 @@ export const PHYSICS_FORCES: AuthoredLesson = {
       id: "r3",
       kind: "physics.model",
       body:
-        "A trolley is pushed to the right with 6.0 N while friction acts to the left with 2.0 N. Its weight and the normal contact force are equal and opposite, so they cancel; the resultant is 4.0 N to the right.",
+        "The diagram shows a trolley pushed right with 6.0 N while friction acts left with 2.0 N. Weight and normal contact force cancel, so the resultant is 4.0 N to the right.",
       notation: "forwards 6.0 N · friction 2.0 N · weight 20 N down · normal 20 N up",
       caption:
         "The vertical forces cancel because the trolley does not leave the floor. Only the horizontal pair changes the motion, which is why the resultant is found along that line.",
@@ -128,7 +128,7 @@ export const PHYSICS_FORCES: AuthoredLesson = {
       id: "r4",
       kind: "physics.experiment",
       body:
-        "A falling object reaches terminal velocity when air resistance has grown until it equals the weight. The resultant is then zero, so the object stops accelerating and continues at a constant speed rather than stopping.",
+        "The diagram shows that weight stays constant while air resistance increases with speed. Terminal velocity is reached when the two forces are equal: the resultant is zero, so the object stops accelerating and falls at a steady speed rather than stopping.",
       notation: "weight constant · air resistance increases with speed · terminal velocity when the two are equal",
       caption:
         "The object is still moving at terminal velocity, often quickly. Balanced forces mean constant velocity, not rest, which is the same rule as the book on the table.",

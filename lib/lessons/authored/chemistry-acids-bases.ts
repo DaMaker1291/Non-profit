@@ -114,40 +114,40 @@ export const CHEMISTRY_ACIDS_BASES: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "Hydrochloric acid neutralises sodium hydroxide. The sodium and chloride ions are spectators; the proton and hydroxide ion combine to form water.",
+        "H, Cl, Na and O are hydrogen, chlorine, sodium and oxygen. The equations show hydrochloric acid and sodium hydroxide forming sodium chloride and water; the ionic equation shows H⁺ and OH⁻ forming water while Na⁺ and Cl⁻ stay dissolved.",
       notation: "HCl + NaOH → NaCl + H₂O   ·   H⁺ + OH⁻ → H₂O",
       caption:
-        "The full equation accounts for every ion. The ionic equation shows only the species that change. Neither equation says the final solution is neutral: that depends on the amounts mixed.",
+        "The full equation accounts for every ion; the ionic equation shows only the ions that change. Neither equation alone says the final solution is neutral—that depends on the amounts mixed.",
     },
     {
       id: "r2",
       kind: "chemistry.particle-model",
       body:
-        "Two solutions of the same concentration. Hydrochloric acid is fully ionised, so it supplies many H⁺ ions and conducts well. Ethanoic acid is only partly ionised, so most of its molecules remain intact, fewer H⁺ ions are free, and the solution conducts less.",
+        "C, H and O are carbon, hydrogen and oxygen; Cl is chlorine; dm³ is cubic decimetres (cubed); pH is an acidity number, no unit. The diagram shows HCl fully ionised at pH 1 and CH₃COOH partly ionised at pH 3.",
       notation:
         "0.1 mol dm⁻³ HCl: fully ionised, pH ≈ 1   ·   0.1 mol dm⁻³ CH₃COOH: partly ionised, pH ≈ 3",
       caption:
-        "The difference is the fraction ionised, not the amount dissolved. Both solutions are 0.1 mol dm⁻³, so concentration is held constant while strength changes.",
+        "Both solutions are 0.1 mol/dm³, so concentration is held constant while acid strength changes. HCl is fully ionised; ethanoic acid is only partly ionised, so fewer H⁺ ions are free.",
     },
     {
       id: "r3",
       kind: "chemistry.calculation",
       body:
-        "Diluting a strong acid by a known factor lowers the H⁺ concentration by that factor. Because pH is logarithmic, a tenfold dilution raises the pH by one unit; a hundredfold dilution raises it by two.",
+        "pH is acidity, no unit; H is hydrogen; log is the logarithm: the power of 10 that gives a number. The equation says pH is minus log₁₀ of the H⁺ concentration, so a 100-fold dilution raises pH by 2.",
       notation:
         "pH = −log₁₀[H⁺]   ·   10 cm³ of pH 2 diluted to 1000 cm³ is a 100-fold dilution, so pH 2 → pH 4",
       caption:
-        "This calculation assumes the acid is strong and the dilution is well above the point where water's own ionisation matters. Near pH 7, adding water cannot simply be treated as another factor of ten.",
+        "This assumes the acid is strong and the dilution stays well above pH 7. Near pH 7, water's own ionisation matters, so adding water cannot simply be treated as another factor of ten.",
     },
     {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "The acid's anion names the salt family. The base's cation names the first part of the salt. Charges decide how many of each ion are needed, so the formula is built from the ions rather than copied from the acid.",
+        "C, Cl, H, N, O and S are carbon, chlorine, hydrogen, nitrogen, oxygen and sulfur. The equations show acids giving their salt anions: hydrochloric acid gives chloride, sulfuric acid gives sulfate, nitric acid gives nitrate and ethanoic acid gives ethanoate.",
       notation:
         "HCl → chloride   ·   H₂SO₄ → sulfate   ·   HNO₃ → nitrate   ·   CH₃COOH → ethanoate",
       caption:
-        "Sulfuric acid can donate two protons, so a sulfate salt needs two singly charged cations: KOH gives K₂SO₄, while NaOH gives Na₂SO₄.",
+        "Sulfuric acid can donate two protons, so a sulfate salt needs two singly charged cations, such as two potassium ions or two sodium ions.",
     },
   ],
 

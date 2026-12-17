@@ -100,16 +100,16 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "Mlinganyo uliosawazishwa huamua ni vifungo ngapi vinavunjika na ngapi vinaundwa. Molekuli moja ya hidrojeni na molekuli moja ya klorini huvunja vifungo vitatu kwa jumla. Molekuli mbili za hidrojeni kloridi kisha huunda vifungo viwili vipya.",
+        "H ni hidrojeni na Cl ni klorini, bila kipimo. Inaonyesha kwamba H₂ + Cl₂ → 2HCl huunda molekuli mbili za hidrojeni kloridi, na atomi mbili za hidrojeni na mbili za klorini zipo kila upande.",
       notation: "H₂ + Cl₂ → 2HCl",
       caption:
-        "Mlinganyo umesawazishwa. Kila upande una atomi mbili za hidrojeni na atomi mbili za klorini. Tumia H–H 436, Cl–Cl 243 na H–Cl 432 kJ/mol. Kisha ΔH = 679 − 864 = −185 kJ/mol.",
+        "Mlinganyo umesawazishwa: kila upande una atomi mbili za hidrojeni na mbili za klorini. Kwa H–H 436, Cl–Cl 243 na H–Cl 432 kJ/mol, mabadiliko ya enthalpi ni 679 − 864 = −185 kJ/mol.",
     },
     {
       id: "r2",
       kind: "chemistry.calculation",
       body:
-        "Mlinganyo wa upimaji wa joto huhesabu joto lililopatikana na maji. Masi lazima iwe kwa gramu. Uwezo maalum wa joto lazima uwe kwa joule kwa gramu kwa digrii. Mabadiliko ya halijoto lazima yawe kwa digrii Selsiasi. Matokeo ni kwa joule.",
+        "q ni joto kwa J; m ni masi kwa g; c ni uwezo maalum wa joto kwa J/g°C; ΔT ni mabadiliko ya halijoto kwa °C. Inasema kwamba q = m × c × ΔT hupata joto lililotolewa au kufyonzwa.",
       notation: "q = m × c × ΔT",
       caption:
         "Maji yana masi ya gramu 100 na hupata joto kwa 6.8 °C. Kisha q = 100 × 4.18 × 6.8 = 2842.4 J. Hilo ni joto la kiasi kilichoitikia. Bado si mabadiliko ya enthalpi kwa kila moli.",
@@ -118,19 +118,19 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "Kwenye kilele, chembe zinazogongana zina nishati ya kutosha kuanza kuvunja vifungo vya zamani. Kilele ni hali ya mpito (transition state). Si bidhaa thabiti. Chembe zisizofikia kilele hutoroka zikiwa hazijabadilika. Ndiyo sababu mmenyuko unaofaa bado unaweza kuwa wa polepole.",
+        "Kwenye kilele cha mkunjo, chembe zinazogongana zina nishati ya kutosha kuanza kuvunja vifungo vya zamani. Inaonyesha hali ya mpito kati ya vinavyoitikia na bidhaa, ambayo si bidhaa thabiti.",
       notation: "vinavyoitikia → hali ya mpito → bidhaa",
       caption:
-        "Kizuizi ni nishati ya uanzishaji. Tofauti kati ya kiwango cha vinavyoitikia na cha bidhaa ni ΔH. Kichocheo hupunguza kizuizi. Hakibadilishi tofauti.",
+        "Kizuizi ni nishati ya uanzishaji. Tofauti kati ya nishati ya vinavyoitikia na ya bidhaa ni mabadiliko ya enthalpi (ΔH). Kichocheo hupunguza kizuizi na hakibadilishi tofauti hiyo.",
     },
     {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "Daftari la vifungo ni kutoa, na mpangilio ni muhimu. Ongeza kila kifungo kilichovunjika katika vinavyoitikia. Ongeza kila kifungo kilichoundwa katika bidhaa. Kisha toa jumla ya pili kutoka ya kwanza. Matokeo hasi yanamaanisha kwamba vifungo vilivyoundwa vilitoa nishati zaidi kuliko vifungo vilivyovunjika vilivyofyonza.",
+        "ΔH ni mabadiliko ya enthalpi kwa kJ/mol; Σ ni jumla, bila kipimo. Inasema kwamba ΔH = Σ(vifungo vilivyovunjika) − Σ(vifungo vilivyoundwa), kwa hiyo toa nishati ya vifungo vilivyoundwa kutoka nishati ya vifungo vilivyovunjika.",
       notation: "ΔH = Σ(vifungo vilivyovunjika) − Σ(vifungo vilivyoundwa)",
       caption:
-        "Kwa H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. Jibu ni makadirio. Enthalpi za vifungo ni wastani, si thamani za mmenyuko huu mmoja.",
+        "Kwa mmenyuko wa hidrojeni na klorini: 679 − 864 = −185 kJ/mol. Jibu ni makadirio kwa sababu enthalpi za vifungo ni wastani, si thamani za mmenyuko huu mmoja.",
     },
   ],
   workedExamples: [

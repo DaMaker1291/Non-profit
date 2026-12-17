@@ -108,7 +108,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "La relation entre tension, intensité et résistance. Réorganiser avant de remplacer. La grandeur cherchée est alors seule à gauche.",
+        "V est la tension en volts ; I est l'intensité en ampères ; R est la résistance en ohms. La relation dit que V = I R, la loi d'Ohm.",
       notation: "V = I R",
       caption:
         "V est la tension en volts. I est l'intensité en ampères. R est la résistance en ohms. L'équation vaut pour un composant à température constante.",
@@ -117,7 +117,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "physics.units",
       body:
-        "Chaque symbole est une grandeur avec une unité. L'unité rend une réponse vérifiable.",
+        "V est la tension en volts (V) ; I est l'intensité en ampères (A) ; R est la résistance en ohms (Ω) ; P est la puissance en watts (W). La notation indique chaque grandeur avec son unité.",
       notation: "V en volts (V) · I en ampères (A) · R en ohms (Ω) · P en watts (W)",
       caption:
         "Une réponse « quatre » n'est pas une réponse. Quatre ohms est une réponse. Quatre volts serait une autre affirmation sur le circuit.",
@@ -126,7 +126,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.model",
       body:
-        "Deux circuits côte à côte. Dans le circuit en série, un seul chemin traverse les deux lampes. La même intensité traverse chaque lampe. La tension d'alimentation se partage entre elles. Dans le circuit en dérivation, chaque lampe a sa propre branche. Chaque branche reçoit toute la tension d'alimentation. L'intensité se partage entre les branches.",
+        "Deux circuits sont comparés : en série, un seul chemin porte la même intensité ; en dérivation, chaque lampe a sa branche. La notation montre que la tension se partage en série et reste entière en dérivation.",
       notation: "série : un chemin · dérivation : deux branches aux bornes de la même alimentation",
       caption:
         "Les flèches comptent. En série, l'intensité n'a qu'un chemin. En dérivation, elle se sépare au nœud et se rejoint ensuite. La tension est écrite aux bornes de chaque branche. Elle n'est pas écrite aux bornes du circuit entier.",
@@ -135,7 +135,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "physics.graph",
       body:
-        "Intensité en fonction de la tension, pour une résistance fixe et pour une lampe à filament. La résistance donne une droite qui passe par l'origine. La courbe de la lampe monte quand elle chauffe. Sa résistance augmente en même temps.",
+        "L'intensité en fonction de la tension donne une droite pour une résistance fixe et une courbe pour une lampe. La notation montre que la droite passe par l'origine et que la courbe monte puis s'aplatit quand la lampe chauffe.",
       notation: "résistance : droite par l'origine · lampe : courbe qui monte puis s'aplatit",
       caption:
         "La pente de la droite vaut un divisé par la résistance. Pente signifie inclinaison. La courbe n'est pas une erreur. L'hypothèse de température constante n'est plus valable.",

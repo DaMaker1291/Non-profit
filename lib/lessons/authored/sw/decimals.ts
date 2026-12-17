@@ -122,7 +122,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Kiasi kile kile kama desimali na kama sehemu, safu kwa safu.",
+      body: "0.3, 0.07 na 0.25 ni desimali zinazolingana na sehemu 3/10, 7/100 na 25/100. Inaonyesha kwamba idadi ya nafasi baada ya nukta huamua asili: moja ni kumi, mbili ni mia.",
       notation: "0.3 = 3/10   0.07 = 7/100   0.25 = 25/100",
       caption:
         "Nafasi moja ya desimali inamaanisha kumi ya desimali. Mbili zinamaanisha mia ya desimali. Asili huchaguliwa na safu, si na tarakimu.",
@@ -130,7 +130,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Namba mbili zenye tarakimu zinazofanana. Ziko sehemu tofauti kwenye mstari.",
+      body: "0.09 na 0.10 zina tarakimu zinazofanana lakini thamani tofauti kwenye mstari wa namba. Inaonyesha kwamba safu ya kumi ya desimali ndiyo inayoamua: 0.09 ni ndogo kuliko 0.10.",
       notation: "0.09 — 0.10",
       caption:
         "Tisa ya mia iko kushoto ya kumi ya mia. Tarakimu 9 na 1 zinapotosha. Safu ya kumi ya desimali inaamua: 0 dhidi ya 1.",
@@ -156,7 +156,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "Mraba uliogawanywa katika seli mia moja sawa. Tatu ya kumi ya mraba ni ukanda wa seli thelathini. Mbili ya kumi ya ukanda huo ni seli sita.",
+        "Mraba umegawanywa katika seli mia moja; 0.3 ya mraba ni seli thelathini na 0.2 ya sehemu hiyo ni seli sita. Inaonyesha kwamba 0.3 × 0.2 = 0.06.",
       notation: "0.3 × 0.2 = 0.06",
       caption:
         "Seli sita kati ya mia moja ni sita ya mia. Picha inaonyesha kwa nini kumi ya desimali mara kumi ya desimali huishia katika safu ya mia ya desimali.",
@@ -164,7 +164,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Mgawanyo mitatu ambao haufikii baki ya sifuri. Kundi linalojirudia linaonyeshwa.",
+      body: "Desimali 0.333..., 0.1666... na 0.142857142857... zina kundi la tarakimu linalojirudia bila mwisho. Inaonyesha kwamba kila desimali inayojirudia inaweza kuandikwa kama sehemu.",
       notation: "1/3 = 0.333...   1/6 = 0.1666...   1/7 = 0.142857142857...",
       caption:
         "Nukta au alama za mwisho zinaonyesha kundi linalojirudia. Urefu wa kundi huamua cha kuzidisha kwa kiyo. Ndiyo njia ya kurudi kuwa sehemu.",
@@ -172,7 +172,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "Kutoa kunakoondoa mkia unaojirudia, kama mlinganyo.",
+      body: "x ni namba isiyojulikana, bila kipimo. Inaonyesha kwamba kuzidisha x = 0.272727... kwa 100 kunatoa 100x = 27.272727..., kisha kutoa kunatoa 99x = 27 na hivyo x = 27/99 = 3/11.",
       notation: "x = 0.272727...   100x = 27.272727...   99x = 27   x = 27/99 = 3/11",
       caption:
         "Kuzidisha kwa 100 kunapanga nakala mbili za kundi linalojirudia. Kutoa kunaacha mlinganyo wa namba kamili bila mkia wa desimali.",

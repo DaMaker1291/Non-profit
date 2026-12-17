@@ -83,7 +83,7 @@ export const MATHS_SETS_VENN = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The union counts everything in either set. The intersection counts only the shared elements. The addition rule takes the shared part off once.",
+        "A, B and n are two sets and an element count, with no unit. The rule shows n(A ∪ B) = n(A) + n(B) − n(A ∩ B): add both counts and subtract the overlap once.",
       notation: "n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
       caption:
         "For A = {1, 2, 3, 4, 5} and B = {4, 5, 6, 7}, the shared elements are 4 and 5, which is two elements. The sum 5 + 4 − 2 = 7 gives the union, because the two shared elements were counted once each.",
@@ -92,7 +92,7 @@ export const MATHS_SETS_VENN = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "The complement of A is everything outside A. Its probability is one minus the probability of A.",
+        "A is an event, with no unit; P(A) is its probability, a number with no unit. The rule says P(A′) = 1 − P(A): the chance of A not happening is 1 minus the chance of A.",
       notation: "P(A′) = 1 − P(A)",
       caption:
         "If 25 of 30 pupils play at least one of the two sports, then 5 play neither. The probability of neither is 5/30, and that is also 1 − 25/30, so both routes agree.",
@@ -101,7 +101,7 @@ export const MATHS_SETS_VENN = defineGapLesson({
       id: "r3",
       kind: "maths.graph",
       body:
-        "The four regions are only A, only B, both and neither. Fill the overlap first, and the other regions follow by subtraction.",
+        "The Venn diagram shows four regions: football only 13, tennis only 7, both 5 and neither 5. Fill the overlap first; subtract it from each count, then subtract the union from 30 for neither.",
       notation: "football only = 18 − 5 = 13; tennis only = 12 − 5 = 7; both = 5; neither = 30 − 25 = 5",
       caption:
         "The union is 13 + 5 + 7 = 25. Adding 18 and 12 would count the five who play both twice and give 30. The five outside both circles are the pupils a count of the circles would miss.",
@@ -412,7 +412,7 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Simple interest is linear in time, because the same principal is used each period.",
+        "P, r, t, I and A are principal in £, yearly rate, no unit, time in years, interest in £ and amount in £. The formulas give simple interest from principal, rate and time, and total from principal plus interest.",
       notation: "I = P × r × t; A = P + I",
       caption:
         "For P = 500, r = 0.04 and t = 3, each year pays £20. The interest is £60 and the amount is £560. The base stays at £500 in every year, so the interest never grows.",
@@ -421,7 +421,7 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "Compound interest multiplies the current balance by the same factor each period. The exponent counts the periods.",
+        "A, P and r are final amount in £, principal in £ and yearly rate, no unit. The formula says A = P(1 + r)ⁿ: the power means multiply principal by (1 + r) once for each year.",
       notation: "A = P(1 + r)ⁿ",
       caption:
         "For the same £500 at 4% over three years, 500 × 1.04³ = £562.43. The extra £2.43 comes from interest on interest. Each year's percentage acts on a larger balance, so the gap grows with time.",
@@ -430,7 +430,7 @@ export const MATHS_FINANCIAL_MATHS = defineGapLesson({
       id: "r3",
       kind: "maths.graph",
       body:
-        "Depreciation uses a multiplier below one. The value falls fast at first, then more slowly in pounds. The model never reaches zero.",
+        "V is the car's value in £. The formula V = 12000 × 0.85ᵗ shows depreciation: multiply by 0.85 each year, so after 3 years V is about £7,369.50.",
       notation: "V = 12000 × 0.85ᵗ; after 3 years V ≈ 7369.50",
       caption:
         "The car loses 15% of its current value each year, not 15% of the original £12,000. So the first year takes £1,800 and the second only £1,530. The curve flattens as the value falls.",
@@ -754,16 +754,16 @@ export const MATHS_BOUNDS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The error interval is centred on the reported value. It reaches half a unit of the last place in each direction.",
+        "x is the true value before rounding, with no unit. The interval 11.5 ≤ x < 12.5 shows every value that rounds to 12, reaching half a unit either way.",
       notation: "12 rounded to nearest whole: 11.5 ≤ x < 12.5",
       caption:
-        "The lower bound is 11.5 and the upper bound is 12.5. The upper bound is excluded, because 12.5 would round to 13. The interval has a width of one centimetre.",
+        "The lower bound is 11.5 and the upper bound is 12.5. The upper bound is excluded, because 12.5 would round to 13; the interval has width 1 unit.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "For a difference, the maximum turns the pair around. It takes the larger first value minus the smaller second.",
+        "a, b, a_lower, b_lower, a_upper and b_upper are rounded values, their smallest and largest possible values, all with no unit. The rule says max(a − b) uses the largest a minus the smallest b, and min uses the reverse.",
       notation: "max(a − b) = a_upper − b_lower; min(a − b) = a_lower − b_upper",
       caption:
         "If a lies between 7 and 8 and b between 2 and 3, the difference ranges from 4 to 6. It does not stay at 5. The maximum uses the upper a and the lower b.",
@@ -772,7 +772,7 @@ export const MATHS_BOUNDS = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "For a product of positive amounts, the maximum uses both upper bounds. The minimum uses both lower bounds.",
+        "a, b, a_lower, b_lower, a_upper and b_upper are positive amounts, their smallest and largest possible values, all with no unit. The rule says max(ab) = a_upper × b_upper and min(ab) = a_lower × b_lower.",
       notation: "max(ab) = a_upper × b_upper; min(ab) = a_lower × b_lower",
       caption:
         "A 5 cm by 4 cm rectangle is measured to the nearest centimetre. Its area lies between 4.5 × 3.5 = 15.75 and 5.5 × 4.5 = 24.75 cm². The reported 20 cm² is not one of the ends.",

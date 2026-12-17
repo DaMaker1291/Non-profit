@@ -88,7 +88,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Dois mais três vezes quatro, sem parênteses. A multiplicação é uma única quantidade de doze.",
+      body: "Em 2 + 3 × 4, a multiplicação forma primeiro uma única quantidade de doze. A regra mostra que depois se soma o 2: 2 + 12 = 14.",
       notation: "2 + 3 × 4 = 14",
       caption:
         "O produto é uma única quantidade. Então o dois é somado uma vez a doze. Não é somado ao três.",
@@ -96,7 +96,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Os mesmos três números, com a adição entre parênteses. Cinco é agora a única quantidade.",
+      body: "Com parênteses, 2 + 3 vira primeiro uma única quantidade, que é 5. A regra mostra que 5 × 4 = 20, porque o parêntese muda qual quantidade é um grupo.",
       notation: "(2 + 3) × 4 = 20",
       caption:
         "O parêntese muda qual quantidade é um grupo. O valor muda junto. Nenhuma das formas está errada. Elas respondem a perguntas diferentes.",
@@ -104,7 +104,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Mesma prioridade, da esquerda para a direita: divida primeiro, depois multiplique o que sobrou.",
+      body: "Divisão e multiplicação têm a mesma prioridade, então se resolve da esquerda para a direita. A regra mostra que 12 ÷ 3 = 4 e depois 4 × 2 = 8.",
       notation: "12 ÷ 3 × 2 = 8",
       caption:
         "Quatro vem da divisão. O dois multiplica esse quatro. Ler o dois como parte do divisor daria dois.",

@@ -130,7 +130,7 @@ export const MATHS_ALGEBRA_EXPAND: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A single bracket multiplies every term inside it. The number outside multiplies the whole quantity. It is not a label on the first term.",
+        "x is the unknown number, with no unit. The rule says the number outside a bracket multiplies every term inside, so 4(2x − 5) = 8x − 20 and 3(x + 4) = 3x + 12.",
       notation: "4(2x − 5) = 8x − 20   ·   3(x + 4) = 3x + 12",
       caption:
         "The 4 multiplies both 2x and −5. Check at x = 3. The bracket gives 4 × 1 = 4. The expansion gives 24 − 20 = 4. So the two forms agree at that value, which is what the check is for.",
@@ -139,7 +139,7 @@ export const MATHS_ALGEBRA_EXPAND: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "A product of two brackets is a rectangle. It splits into four smaller rectangles. Every term of the first bracket meets every term of the second. The two cross rectangles join into the middle term.",
+        "x is the side length of the rectangle, with no unit; squared means multiplied by itself. The area model shows the four products x², 2x, 3x and 6 combining to x² + 5x + 6.",
       notation: "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "The four areas are x², 2x, 3x and 6. The middle coefficient 5 is the sum of the two cross coefficients. It is not a number chosen to make the answer look tidy.",
@@ -163,7 +163,7 @@ export const MATHS_ALGEBRA_EXPAND: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Factorising runs the area model backwards. The constant gives the product of the two numbers. The middle coefficient gives their sum. Both clues must hold at once.",
+        "x is the unknown number, with no unit; squared means multiplied by itself. The equation says x² + 7x + 12 = (x + 3)(x + 4), because 3 × 4 = 12 and 3 + 4 = 7.",
       notation: "x² + 7x + 12 = (x + 3)(x + 4)   because 3 × 4 = 12 and 3 + 4 = 7",
       caption:
         "The pair 2 and 6 also multiplies to 12. It adds to 8, so (x + 2)(x + 6) is rejected. Expanding the candidate back is the check that both conditions were met.",
@@ -172,7 +172,7 @@ export const MATHS_ALGEBRA_EXPAND: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "The difference of two squares is the case where the cross products are equal. They are also opposite. Their cancellation comes from expanding. It is not a separate rule.",
+        "x is the unknown number, with no unit; squared means multiplied by itself. The expansion shows (x + 5)(x − 5) = x² − 25 because the cross terms −5x and +5x cancel.",
       notation: "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25",
       caption:
         "The +5x and −5x cancel. They are the same size with opposite signs. What survives is the square of the first term, minus the square of the second.",

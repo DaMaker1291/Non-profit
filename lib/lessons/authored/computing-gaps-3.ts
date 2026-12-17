@@ -91,31 +91,31 @@ export const COMPUTING_RECURSION = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The function has one base case and one recursive step. The parameter falls by one on each call. The base case is reachable for every non-negative integer.",
+        "n is the input whole number; factorial is the function returning the product of 1 to n. It calls itself with n − 1 until n is 0 and returns 1; factorial(4) prints 24.",
       notation:
         "def factorial(n):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)\n\nprint(factorial(4))",
       caption:
-        "The guard rejects an input that would never reach the base case. The call uses n − 1, so each level moves toward zero. The base case returns 1 and stops the chain.",
+        "The first check rejects negative numbers, which would never reach 0. Each call uses n − 1, so the chain moves toward 0, and factorial(0) returns 1 to stop it.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace splits the descent from the unwind. The left column holds pending work. The right column holds the value returned as each frame finishes.",
+        "factorial is the recursive function; the trace shows calls down from 4 to 0, then multiplies back up. The result returns 1, then 2, 6 and 24.",
       notation:
         "call factorial(4) -> pending 4 * ?\ncall factorial(3) -> pending 3 * ?\ncall factorial(2) -> pending 2 * ?\ncall factorial(1) -> pending 1 * ?\ncall factorial(0) -> return 1\nunwind: 1 * 1 = 1; 2 * 1 = 2; 3 * 2 = 6; 4 * 6 = 24",
       caption:
-        "The multiplication waits until the smaller call returns. At the deepest point the stack holds four pending multiplications. The unwind applies them from the bottom up, so 4 × 6 gives 24.",
+        "The multiplication waits until the smaller call returns. At the deepest point four multiplications are waiting; they are applied from the bottom up, so 4 × 6 gives 24.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The tests cover the base case, a normal case and a negative input. A missing guard would recurse forever instead of failing clearly. Each test states one boundary.",
+        "factorial is the function being tested; the tests check 0 giving 1, 5 giving 120, 1 giving 1, and a negative input raising ValueError. Without the negative check, the function would recurse forever instead of failing clearly.",
       notation:
         "assert factorial(0) == 1\nassert factorial(5) == 120\nassert factorial(1) == 1\ntry:\n    factorial(-1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"negative input must be refused\")",
       caption:
-        "A base case at zero does not protect negative inputs. The guard is a second boundary, and the test makes it part of the contract. Without it, −1 steps to −2 and never stops.",
+        "A stopping rule at 0 does not protect negative inputs. The negative check is a second boundary: without it, −1 steps to −2 and never stops.",
     },
   ],
   workedExamples: [
@@ -418,31 +418,31 @@ export const COMPUTING_STATISTICS_DATA = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The function returns a summary dictionary and handles the empty list first. The loop counts the values and adds them, so the mean comes from the data and not from a typed number.",
+        "summarise is the function; ordered is the sorted list; middle is the middle index; median is the middle value number returned by summarise. The function returns count, mean and median for a list, or None for an empty list.",
       notation:
         "def summarise(values):\n    if not values:\n        return {\"count\": 0, \"mean\": None, \"median\": None}\n    ordered = sorted(values)\n    middle = len(ordered) // 2\n    median = ordered[middle] if len(ordered) % 2 else (ordered[middle - 1] + ordered[middle]) / 2\n    return {\"count\": len(ordered), \"mean\": sum(ordered) / len(ordered), \"median\": median}\n\nprint(summarise([4, 6, 8, 10]))",
       caption:
-        "Sorting is needed only for the median, because the mean uses the original values. An empty list returns null for each summary. That avoids a division by zero and a crash.",
+        "Sorting is needed only for the median; the mean uses the original values. An empty list returns None for each summary, which avoids dividing by zero and crashing.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace shows one extreme value moving the mean and leaving the median alone. Both summaries come from the same five numbers.",
+        "data is the five-value list; count is the value count; average value (mean) is a number; median is the middle sorted value; outlier is the extreme value 100. The trace shows outlier pulling mean to 29.6 while median stays 12.",
       notation:
         "data = [10, 12, 12, 14, 100]\nsum = 148; count = 5; mean = 29.6\nsorted = [10, 12, 12, 14, 100]; median = 12\nwithout outlier: mean = 12; median = 12\noutlier = 100; range = 90",
       caption:
-        "The mean moves from 12 to 29.6 when the 100 is included. The median stays at 12. One unusual value changes the story the mean tells, and the median does not move at all.",
+        "The mean moves from 12 to 29.6 when the 100 is included, while the median stays at 12. One unusual value changes the mean but does not move the median.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The tests cover an even count, an odd count and the empty list. The even case is where the median needs the mean of two middle values.",
+        "summarise returns count, mean (average) and median (middle value) for a list; tests check empty, median 3 for 3 items, median 2.5 for 4 items, and mean 29.6 with an extreme value. The even case averages the two middle values.",
       notation:
         "assert summarise([]) == {\"count\": 0, \"mean\": None, \"median\": None}\nassert summarise([1, 3, 5])[\"median\"] == 3\nassert summarise([1, 2, 3, 4])[\"median\"] == 2.5\nassert summarise([10, 12, 12, 14, 100])[\"mean\"] == 29.6",
       caption:
-        "The even-length median is 2.5, not 2 or 3. The extreme-value case shows the mean being pulled. The median stays at 12, and that gap is what this lesson is about.",
+        "The even-count median is 2.5, not 2 or 3. The extreme-value case shows the mean being pulled while the median stays at 12.",
     },
   ],
   workedExamples: [
@@ -765,31 +765,31 @@ export const COMPUTING_WEB_STACK = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The page has one heading, one button and one script. The HTML supplies structure. The CSS supplies the look. The JavaScript supplies the click, and none of the three needs a framework.",
+        "count is a number storing the number of topics shown; the script starts it at 0 and adds 1 on each button click. HTML gives the page structure, CSS the look, and JavaScript updates the count text on the page.",
       notation:
         "<main>\n  <h1>Revision planner</h1>\n  <p id=\"count\">0 topics</p>\n  <button id=\"add\">Add topic</button>\n</main>\n<style>\n  button { padding: 0.6rem 1rem; }\n</style>\n<script>\n  let count = 0;\n  document.querySelector(\"#add\").addEventListener(\"click\", () => {\n    count += 1;\n    document.querySelector(\"#count\").textContent = count + \" topics\";\n  });\n</script>",
       caption:
-        "The button's look is CSS. Its label and page position are HTML. The counter and the click response are JavaScript. The script changes the text in the DOM, not the source file.",
+        "HTML sets the page structure, CSS sets the button's look, and JavaScript handles the click. The script changes the displayed text in the page structure, the DOM, not the source file.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace follows a form across the boundary. The browser checks the email first. The server repeats the check because the client cannot be trusted.",
+        "body is the request data; email is the address text; the trace follows a sign-up. The browser checks email, but the server checks again because a changed request can skip the browser check.",
       notation:
         "browser: user submits email=\"ada@example.com\"\nclient: check contains @ -> pass\nPOST /api/signup  body={\"email\":\"ada@example.com\"}\nserver: validate again -> insert row -> 201 Created\nbrowser: receive 201 -> show confirmation\n# A modified request can skip the client check; the server still validates.",
       caption:
-        "The server's check is the one that protects the database. The browser check only saves a round trip for an honest user. A changed request skips it, and the server still validates.",
+        "POST is the request type that sends data, /api/signup is the server address, and 201 Created means a new row was stored. The server check protects the database, because a changed request can skip the browser check.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The test checks the rendered HTML for a small set of rows. It treats the HTML string as the product. The structure and the escaping can be seen without a browser.",
+        "rows is the list of pairs; name and score are the text and number for one row; html is the page text; render_rows is the function returning html. The test checks the escaped HTML contains Ada and Ben.",
       notation:
         "from html import escape\n\ndef render_rows(rows):\n    items = \"\".join(\"<li>\" + escape(name) + \": \" + str(score) + \"</li>\" for name, score in rows)\n    return \"<ul>\" + items + \"</ul>\"\n\nrows = [(\"Ada\", 82), (\"Ben\", 79)]\nhtml = render_rows(rows)\nassert \"<li>Ada: 82</li>\" in html\nassert \"<li>Ben: 79</li>\" in html\nassert html.count(\"<li>\") == 2\n# A name containing < is escaped by escape() before it reaches the page.",
       caption:
-        "The count proves that the loop rendered every row. The escaping note names the injection risk that a renderer has to handle. A name holding a bracket must not become markup.",
+        "The count proves the loop rendered every row. Escaping replaces characters like < with safe text, so a name holding a bracket cannot become page markup.",
     },
   ],
   workedExamples: [

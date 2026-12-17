@@ -163,7 +163,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A translation adds one vector to every vertex. The shape keeps its size and its orientation.",
+        "A, B and C are vertices of the shape, with no unit. The translation adds the vector (4, −1) to every vertex, giving A′(5, 1), B′(7, 1) and C′(6, 3), so size and orientation stay the same.",
       notation:
         "A(1, 2) + (4, −1) = A′(5, 1)   ·   B(3, 2) → B′(7, 1)   ·   C(2, 4) → C′(6, 3)",
       caption:
@@ -173,7 +173,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A reflection puts each point the same distance on the other side. The distance is measured at a right angle. Points on the line do not move.",
+        "x and y are coordinates, with no unit. The rule shows reflection in y = x swaps coordinates as (x, y) → (y, x), and in y = −x as (−y, −x).",
       notation:
         "in y = x: (x, y) → (y, x)   ·   (1, 2) → (2, 1)   ·   in y = −x: (x, y) → (−y, −x)",
       caption:
@@ -183,7 +183,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A rotation about the origin has a coordinate rule. A full description also names the centre and the direction.",
+        "x and y are coordinates, with no unit. The rule shows 90° clockwise as (x, y) → (y, −x), 180° as (−x, −y), and 90° anticlockwise as (−y, x).",
       notation:
         "90° clockwise: (x, y) → (y, −x)   ·   180°: (x, y) → (−x, −y)   ·   90° anticlockwise: (x, y) → (−y, x)",
       caption:
@@ -193,7 +193,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "An enlargement from the origin multiplies each coordinate by the factor. Lengths change by k and area changes by k².",
+        "k is the scale factor, with no unit; x and y are coordinates, with no unit. The rule shows enlargement: (x, y) → (2x, 2y) when k = 2, with lengths × k and area × k squared.",
       notation:
         "k = 2: (x, y) → (2x, 2y)   ·   lengths ×2   ·   area ×4   ·   k = −1: (x, y) → (−x, −y)",
       caption:
@@ -203,7 +203,7 @@ export const MATHS_TRANSFORMATIONS: AuthoredLesson = {
       id: "r5",
       kind: "maths.expression",
       body:
-        "The invariants name the transformation family before you calculate any coordinates.",
+        "k is the scale factor, with no unit. The list shows what each transformation preserves: lengths × k and area × k squared under enlargement, with right angles unchanged; rigid moves keep lengths.",
       notation:
         "translation/rotation: lengths and orientation preserved   ·   reflection: lengths preserved, orientation reversed   ·   enlargement: angles preserved, lengths ×k, area ×k²",
       caption:

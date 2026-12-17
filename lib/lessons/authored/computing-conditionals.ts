@@ -102,41 +102,41 @@ export const COMPUTING_CONDITIONALS: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This program sorts a temperature into one of three labels. The tests run from the highest threshold down. A hot day cannot be caught by the warm branch first.",
+        "temperature is a number holding the temperature reading, 26. The program prints hot when temperature is at least 30, warm when it is at least 20, and cool otherwise.",
       notation:
         "temperature = 26\nif temperature >= 30:\n    print(\"hot\")\nelif temperature >= 20:\n    print(\"warm\")\nelse:\n    print(\"cool\")",
       caption:
-        "Only one branch can run. A true first condition skips the elif and the else completely. The program prints hot once and then moves on.",
+        "Only one branch can run. When the first test is true, the other tests are skipped completely.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Trace the program with temperature = 26. The first comparison is false. The second comparison is true. The else is skipped, because a branch has already run.",
+        "temperature is the input number, 26; output is the word printed. The trace shows 26 >= 30 is false and 26 >= 20 is true, so output is warm.",
       notation:
         "temperature = 26 · 26 >= 30 = False · 26 >= 20 = True · output = \"warm\"",
       caption:
-        "The trace records the value of each test, not just the final print. That is how the branch is justified, and how a wrong prediction becomes visible.",
+        "The trace records each true or false test, not just the final print. That shows how the chosen branch is justified.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "Five tests cover the two boundaries and the three regions. The values 30 and 20 matter most. A wrong operator changes the branch at exactly those values.",
+        "The tests check five temperatures around both boundaries: 35 and 30 give hot, 29 and 20 give warm, and 19 gives cool. Testing only 26 could miss a wrong comparison at 30 or 20.",
       notation:
         "35 → \"hot\" · 30 → \"hot\" · 29 → \"warm\" · 20 → \"warm\" · 19 → \"cool\"",
       caption:
-        "Testing only 26 would pass even if the boundary operators were wrong. The boundary tests separate a correct classifier from one that only looks correct at a glance.",
+        "Testing only 26 would pass even if the boundary tests used the wrong comparison. The boundary cases show whether 30 and 20 go in the right group.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "This program should print one label. A temperature of 35 prints both warm and hot. The two if statements are independent, so the first one does not stop the second.",
+        "temperature is the input number, 35. The faulty program prints warm and then hot because both tests run separately; the repair uses one linked test so temperature 35 prints only hot.",
       notation:
         "temperature = 35\nif temperature >= 20:\n    print(\"warm\")\nif temperature >= 30:\n    print(\"hot\")\n\n# repair: use elif so only one branch runs\nif temperature >= 30:\n    print(\"hot\")\nelif temperature >= 20:\n    print(\"warm\")\nelse:\n    print(\"cool\")",
       caption:
-        "The comparison is not the bug. The bug is that the two branches are independent. The lower threshold is also tested first, so the hotter branch never runs alone.",
+        "The comparisons are correct; the bug is that both if statements run separately. Using one linked if/else-if chain prints only hot for 35.",
     },
   ],
 

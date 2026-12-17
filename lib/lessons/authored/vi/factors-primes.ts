@@ -96,9 +96,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Các cặp thừa số của 36, được viết dưới dạng phép nhân. Mỗi cặp chia 36 không có phần dư.",
+      "body": "Năm cặp thừa số của 36 được viết thành phép nhân. Mỗi tích cho biết hai số nhân lại bằng 36, không có dư.",
       "notation": "1 × 36 = 36\n2 × 18 = 36\n3 × 12 = 36\n4 × 9 = 36\n6 × 6 = 36",
-      "caption": "Các cặp dừng ở 6 × 6. Ước tiếp theo sau 6 sẽ lặp lại một cặp. 6 là căn bậc hai của 36. Đó là lý do vì sao cặp hình vuông xuất hiện một lần.",
+      "caption": "Các cặp dừng ở 6 × 6 vì 6 là căn bậc hai của 36. Ước tiếp theo sau 6 sẽ lặp lại một cặp đã có.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -139,23 +139,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Gạch hình chữ nhật 4 rộng và gạch 9 cao sử dụng gạch 36. Xoay nó tròn và nó rộng 9 và cao 4. Đó là cặp ước tương tự theo thứ tự khác.",
+      "body": "Hình chữ nhật rộng 4 và cao 9 gồm 36 ô vuông. Hình cho biết 4 × 9 = 36; xoay lại thành 9 × 4 vẫn là cùng một cặp ước.",
       "notation": "4 × 9 = 36",
-      "caption": "Diện tích bằng tích của độ dài hai cạnh. Mỗi cặp thừa số của 36 là một hình chữ nhật có các cạnh đó. Vì vậy, 'cặp thừa số' là về hình dạng cũng như số học."
+      "caption": "Diện tích bằng tích hai cạnh. Mỗi cặp thừa số của 36 vẽ nên một hình chữ nhật có hai cạnh đó."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Cây ước cho 36. Tách 36 thành 4 × 9. Tách 4 thành 2 × 2. Tách 9 thành 3 × 3. Các lá được khoanh tròn theo cách viết.",
+      "body": "Cây thừa số tách 36 thành 2 × 2 × 3 × 3. Hình cho biết 36 = 2² × 3², đọc là 2 bình phương nhân 3 bình phương.",
       "notation": "36 = 4 × 9\n4 = 2 × 2\n9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²",
-      "caption": "Cây thừa số kết thúc khi mọi lá đều nguyên tố. Thay vào đó hãy bắt đầu với 6 × 6. Bốn lá đều giống nhau. 6 = 2 × 3."
+      "caption": "Cây thừa số dừng khi mọi lá đều là số nguyên tố. Bắt đầu bằng 6 × 6 cũng cho bốn lá 2, 2, 3, 3."
     },
     {
       "id": "r4",
       "kind": "maths.number-line",
-      "body": "Các bội số của 6 và bội số của 8, được đánh dấu từ 0. Số đầu tiên trong cả hai danh sách là 24. Vậy 24 là bội chung nhỏ nhất.",
+      "body": "Bội của 6 là 6, 12, 18, 24, 30... và bội của 8 là 8, 16, 24, 32... Số đầu tiên có trong cả hai danh sách là 24, nên hình cho biết bội chung nhỏ nhất của 6 và 8 là 24.",
       "notation": "6: 6, 12, 18, 24, 30, ...\n8: 8, 16, 24, 32, ...\nBCNN(6, 8) = 24",
-      "caption": "bội số chung là số mà cả hai danh sách đều đạt tới. Nơi thấp nhất là điểm gặp gỡ đầu tiên. Tích 48 cũng phổ biến nhưng không phải là thấp nhất."
+      "caption": "Bội chung là số mà cả hai dãy đều có. Điểm gặp đầu tiên là bội chung nhỏ nhất; 48 cũng là bội chung nhưng lớn hơn."
     }
   ],
   "workedExamples": [

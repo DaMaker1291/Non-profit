@@ -96,37 +96,37 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "biology.process",
       body:
-        "La clorofila del cloroplasto absorbe la luz. La energía luminosa impulsa dos trabajos. Rompe el agua y fija el dióxido de carbono en glucosa. El oxígeno sale de la hoja por difusión. Su concentración dentro de la hoja es mayor que fuera.",
+        "C es carbono, H es hidrógeno y O es oxígeno, sin unidad. La ecuación muestra que con luz y clorofila, 6CO₂ y 6H₂O forman glucosa C₆H₁₂O₆ y 6O₂.",
       notation: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
       caption:
-        "La energía luminosa impulsa la flecha. Quita la luz y el proceso se detiene. Todos los reactivos siguen ahí.",
+        "La energía luminosa impulsa la reacción: quitar la luz la detiene aunque sigan los reactivos. El oxígeno sale de la hoja por difusión, desde mayor concentración dentro hacia fuera.",
     },
     {
       id: "r2",
       kind: "biology.structure-function",
       body:
-        "Las células en empalizada están cerca de la parte de arriba de la hoja. Están llenas de cloroplastos. Están arriba para atrapar primero la mayor cantidad de luz.",
+        "El diagrama muestra el mesófilo en empalizada como una capa superior de células alargadas llena de cloroplastos. Su posición arriba les permite captar primero la mayor cantidad de luz.",
       notation: "mesófilo en empalizada: rico en cloroplastos, capa superior",
       caption:
-        "La estructura sirve a la función. Unos cloroplastos abajo atraparían mucha menos luz. Construir la hoja costaría lo mismo.",
+        "La estructura sirve a la función: unos cloroplastos colocados abajo capturarían mucha menos luz. La hoja está construida para aprovechar la luz disponible.",
     },
     {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Los estomas están en el envés de la hoja. Entre las células esponjosas hay espacios de aire, para que el gas tenga un camino corto y húmedo.",
+        "El diagrama muestra un estoma en el envés de la hoja conectado con espacios de aire entre células esponjosas. Esa estructura da al gas un camino corto y húmedo y una gran superficie de difusión.",
       notation: "estoma + espacio de aire: camino corto de difusión, gran superficie",
       caption:
-        "La difusión necesita un gradiente y un camino corto. La estructura de la hoja da las dos cosas. Una hoja gruesa y seca haría mal la fotosíntesis, incluso a pleno sol.",
+        "La difusión necesita un gradiente y un camino corto. La hoja ofrece ambos; una hoja gruesa y seca haría mal la fotosíntesis incluso a pleno sol.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "La elodea se coloca a 10, 20, 30 y 40 cm de una lámpara. Alguien cuenta las burbujas de oxígeno durante un minuto a cada distancia. La temperatura y el dióxido de carbono se mantienen constantes. La planta descansa antes de cada recuento.",
+        "El montaje muestra la elodea a 10, 20, 30 y 40 cm de una lámpara, con las burbujas de oxígeno contadas por minuto. La temperatura y el dióxido de carbono se mantienen constantes y la planta descansa antes de cada recuento.",
       notation: "distancia 10, 20, 30, 40 cm · burbujas por minuto anotadas · otros factores controlados",
       caption:
-        "El recuento de burbujas representa la velocidad. Las variables controladas son lo que permite culpar a la distancia. Sin ellas, el calor o el dióxido de carbono podrían ser la causa.",
+        "Las burbujas por minuto representan la velocidad de la fotosíntesis. Mantener constantes los otros factores permite atribuir el cambio a la distancia.",
     },
   ],
 

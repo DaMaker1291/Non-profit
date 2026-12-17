@@ -97,28 +97,28 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Les paires de facteurs de 36, écrites sous forme d'opérations de multiplication. Chaque paire divise 36 sans reste.",
+      "body": "La notation montre les paires de facteurs de 36, sans unité. Chaque paire divise 36 sans reste et s'arrête à 6 × 6, la racine carrée.",
       "notation": "1 × 36 = 36\n2 × 18 = 36\n3 × 12 = 36\n4 × 9 = 36\n6 × 6 = 36",
       "caption": "Les paires s'arrêtent à 6 × 6. Le facteur suivant après 6 répéterait une paire. 6 est la racine carrée de 36. C'est pourquoi la paire carrée n'apparaît qu'une seule fois."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Un rectangle de 4 dalles de large et de 9 dalles de haut utilise 36 dalles. Retourne-le et il fait 9 de large et 4 de haut. C'est le même couple de facteurs dans l'ordre inverse.",
+      "body": "Le rectangle de 4 dalles sur 9 dalles montre 36 dalles, sans unité. Retourné, il donne 9 × 4 = 36 : c'est le même couple de facteurs.",
       "notation": "4 × 9 = 36",
       "caption": "L'aire est le produit des longueurs des deux côtés. Chaque paire de facteurs de 36 est un rectangle ayant ces côtés. Ainsi, le « couple de facteurs » concerne aussi bien la géométrie que l'arithmétique."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Un arbre des facteurs pour 36. Décomposez 36 en 4 × 9. Décomposez 4 en 2 × 2. Décomposez 9 en 3 × 3. Les feuilles correspondant aux nombres premiers sont entourées dans la méthode écrite.",
+      "body": "L'arbre montre 36 = 4 × 9, puis 4 = 2 × 2 et 9 = 3 × 3, sans unité. La notation dit que 36 = 2² × 3², un produit de puissances.",
       "notation": "36 = 4 × 9\n4 = 2 × 2\n9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²",
       "caption": "L'arbre des facteurs est terminé lorsque chaque feuille est un nombre premier. Commence plutôt par 6 × 6. Les quatre feuilles premières sont les mêmes. 6 = 2 × 3."
     },
     {
       "id": "r4",
       "kind": "maths.number-line",
-      "body": "Multiples de 6 et multiples de 8, marqués à partir de zéro. Le premier nombre sur les deux listes est 24. Donc, 24 est le plus petit commun multiple.",
+      "body": "La droite montre les multiples de 6 et de 8, sans unité. Le premier point commun est 24, donc PPCM(6, 8) = 24.",
       "notation": "6: 6, 12, 18, 24, 30, ...\n8: 8, 16, 24, 32, ...\nPPCM(6, 8) = 24",
       "caption": "Un multiple commun est un nombre que les deux listes atteignent. Le plus petit est le premier point de rencontre. Le produit 48 est également un multiple commun, mais ce n'est pas le plus petit."
     }

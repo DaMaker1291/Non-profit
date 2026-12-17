@@ -99,7 +99,7 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "The written subtraction, with one ten swapped for ten ones.",
+      body: "The written subtraction swaps one ten for ten ones, so 63 becomes five tens and thirteen ones. The equation shows thirteen ones take away eight leaves five, and five tens take away two leaves three: thirty-five.",
       notation: "63 − 28 = 35",
       caption:
         "Thirteen ones take away eight leaves five. Five tens take away two leaves three. The answer is 35. The swap of one ten for ten ones is the only new move.",
@@ -108,7 +108,7 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Base-ten blocks for 63, with one rod broken into ten cubes. Eight cubes can then be removed.",
+        "The base-ten blocks show 63 as five tens and thirteen ones after one rod is broken into ten cubes. The picture shows eight cubes removed, leaving three tens and five ones, which is thirty-five.",
       notation: "5 tens + 13 ones  −  2 tens + 8 ones  =  3 tens + 5 ones",
       caption:
         "The picture shows the swap. One rod becomes ten cubes. The tens count falls by one and the ones count rises by ten. The total stays 63, and eight cubes can now be taken away.",
@@ -116,7 +116,7 @@ export const MATHS_SUBTRACTION: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Two ways to find the same answer on the line.",
+      body: "The number line counts on from 28 to 63 in two jumps: first to 35, then to 63. The jumps show the gap is 35, so subtraction measures the gap between the two numbers.",
       notation: "28 → 35 → 63",
       caption:
         "Count on from 28 to 63 and the gap is 35. Take 28 from 63 and the answer is also 35. Subtraction measures the gap between the two numbers. Both readings agree, so the check is simple.",

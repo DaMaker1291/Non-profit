@@ -82,9 +82,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.area-model",
-      "body": "Lưới trăm vuông. Mười lăm ô vuông được tô màu. Lưới là toàn bộ. Mỗi ô vuông là một phần trăm. Phần tô đậm là phần chia sẻ.",
+      "body": "Lưới 100 ô vuông tô 15 ô, mỗi ô là 1%. Hình cho biết 15% của 40 bằng 6 vì mỗi ô ứng với 0,4.",
       "notation": "15% của 40 = 6",
-      "caption": "Mười lăm ô vuông trong một trăm là mười lăm phần trăm. Áp dụng cho bốn mươi, mỗi ô vuông có giá trị 0,4. Mười lăm người trong số họ tạo ra 6.",
+      "caption": "Mười lăm ô trên một trăm là mười lăm phần trăm. Với 40, mỗi ô có giá trị 0,4 nên mười lăm ô là 6.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -125,16 +125,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Chia tỉ lệ phần trăm thành các phần dễ tìm. Không cần máy tính.",
+      "body": "Tách 15% thành 10% và 5%. Phép tính cho biết 10% của 40 là 4, 5% của 40 là 2, nên 15% của 40 bằng 6.",
       "notation": "15% của 40 = 10% + 5% = 4 + 2 = 6",
-      "caption": "Mười phần trăm là một phần mười số lượng. Năm phần trăm là một nửa số đó. Lộ trình phân chia và hệ số nhân 0,15 đồng ý."
+      "caption": "Mười phần trăm là một phần mười của 40, tức 4. Năm phần trăm là một nửa của 4, tức 2; cộng lại được 6."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "tăng và giảm bằng nhau là hai số nhân. Nhân chúng cho thấy vì sao chúng không triệt tiêu lẫn nhau.",
+      "body": "Tăng 20% dùng hệ số 1,2; giảm 20% dùng hệ số 0,8. Phép nhân cho biết 40 × 1,2 × 0,8 = 38,40, không phải 40.",
       "notation": "40 × 1,2 × 0,8 = 38,40",
-      "caption": "Hệ số nhân thứ hai tác động lên mức giá tăng lên chứ không phải vào thời điểm bắt đầu. Họ cùng nhau mang lại cho 0,96 sự khởi đầu chứ không phải 1."
+      "caption": "Hệ số 0,8 nhân vào mức đã tăng chứ không nhân vào giá ban đầu. Hai hệ số nhân với nhau bằng 0,96, nên kết quả nhỏ hơn 40."
     }
   ],
   "workedExamples": [

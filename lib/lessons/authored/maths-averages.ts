@@ -109,7 +109,7 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "One small data set, four questions. The mean uses the total. The median uses position after sorting. The mode uses frequency. The range uses the two extremes.",
+        "The list gives four measures: mean = total ÷ count, median = middle after sorting, mode = most frequent value, range = largest − smallest. The labels show what each word means for the data set.",
       notation:
         "4, 7, 7, 9, 13   ·   mean = 40 ÷ 5 = 8   ·   median = 7   ·   mode = 7   ·   range = 13 − 4 = 9",
       caption:
@@ -119,7 +119,7 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A frequency table stores counts. Multiply each value by its frequency to rebuild the total. Use cumulative frequencies to find the median.",
+        "n is the total count of data values, with no unit. The table shows mean = total ÷ n, with total = 0×2 + 1×5 + 2×2 + 3×1 = 12 and n = 10, so the mean is 1.2.",
       notation:
         "value 0, 1, 2, 3   ·   frequency 2, 5, 2, 1   ·   total = 0×2 + 1×5 + 2×2 + 3×1 = 12   ·   n = 10   ·   mean = 12 ÷ 10 = 1.2   ·   median = 1   ·   mode = 1   ·   range = 3",
       caption:
@@ -129,7 +129,7 @@ export const MATHS_AVERAGES: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Two groups of different sizes cannot be combined by averaging their means. Turn each mean back into a total first.",
+        "A is group A with 10 students (no unit); B is group B with 20 students (no unit). The calculation shows the weighted mean is 70, not 67.5, because B has twice as many students.",
       notation:
         "A: 10 × 60 = 600   ·   B: 20 × 75 = 1,500   ·   combined = (600 + 1,500) ÷ 30 = 2,100 ÷ 30 = 70   ·   unweighted = (60 + 75) ÷ 2 = 67.5",
       caption:

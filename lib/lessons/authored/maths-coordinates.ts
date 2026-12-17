@@ -111,7 +111,7 @@ export const MATHS_COORDINATES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A pair is a journey from the origin. The first number moves horizontally. The second moves vertically. The signs say which way.",
+        "Each coordinate pair is a journey: the first number moves horizontally and the second vertically, with signs showing direction. The diagram shows (3, −2) is three right and two down, while (−3, 2) is three left and two up.",
       notation:
         "(3, -2) = 3 right, 2 down   ·   (-3, 2) = 3 left, 2 up   ·   (0, -4) = no horizontal move, 4 down",
       caption:
@@ -121,7 +121,7 @@ export const MATHS_COORDINATES: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "An equation gives one y for each x. A table turns the rule into points. A point belongs only when its pair satisfies the rule.",
+        "x is the horizontal input, with no unit; y is the vertical output, with no unit. The rule says y = 2x + 1, so x = 2 gives y = 5, not 4.",
       notation:
         "y = 2x + 1   ·   x = -1, 0, 1, 2   ·   y = -1, 1, 3, 5   ·   test (2, 4): 2(2) + 1 = 5, not 4",
       caption:
@@ -131,7 +131,7 @@ export const MATHS_COORDINATES: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A line whose equation contains only y fixes the height. So it is horizontal. A line whose equation contains only x fixes the horizontal position. So it is vertical.",
+        "x is the horizontal coordinate (no unit); y is the vertical coordinate (no unit). The equations say y = 3 is a horizontal line and x = −2 is a vertical line, so they meet at (−2, 3).",
       notation:
         "y = 3: (0, 3), (2, 3), (-1, 3)   ·   x = -2: (-2, 0), (-2, 3), (-2, -1)   ·   intersection (-2, 3)",
       caption:

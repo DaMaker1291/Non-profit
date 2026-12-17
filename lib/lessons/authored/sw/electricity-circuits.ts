@@ -98,7 +98,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "Uhusiano kati ya tofauti ya uwezo, mkondo na ukinzani. Panga upya kabla ya kuweka namba. Kisha kiasi unachotaka kinabaki peke yake upande wa kushoto.",
+        "V ni tofauti ya uwezo kwa volti; I ni mkondo kwa ampea; R ni ukinzani kwa ohm. Inasema kwamba V = I R, kwa hiyo tofauti ya uwezo ni mkondo mara ukinzani.",
       notation: "V = I R",
       caption:
         "V ni tofauti ya uwezo kwa volti. I ni mkondo kwa ampea. R ni ukinzani kwa ohm. Mlinganyo unashikilia kwa kijenzi kwenye halijoto isiyobadilika.",
@@ -107,7 +107,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "physics.units",
       body:
-        "Kila alama ni kiasi chenye kizio. Kizio ndicho kinachofanya jibu likaguliwe.",
+        "V ni volti (V); I ni ampea (A); R ni ohm (Ω); P ni wati (W). Inaonyesha kwamba V, I, R na P ni alama za vizio: volti, ampea, ohm na wati.",
       notation: "V kwa volti (V) · I kwa ampea (A) · R kwa ohm (Ω) · P kwa wati (W)",
       caption:
         "Jibu la nne si jibu. Ohm nne ni jibu. Volti nne ingekuwa dai tofauti kuhusu mzunguko.",
@@ -116,7 +116,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.model",
       body:
-        "Mizunguko miwili kando kwa kando. Katika mzunguko wa mfululizo njia moja hupita kwenye balbu zote mbili. Mkondo ule ule hupita kila balbu. Volteji ya umeme hugawanyika kati yao. Katika mzunguko sambamba kila balbu ina tawi lake. Kila tawi lina volteji kamili ya umeme. Mkondo hugawanyika kati ya matawi.",
+        "Katika mfululizo njia moja hupita kwenye balbu zote, kwa hiyo mkondo ni ule ule na volteji hugawanyika. Inaonyesha kwamba katika sambamba kila balbu ina tawi lake, kwa hiyo mkondo hugawanyika na volteji ni ile ile.",
       notation: "mfululizo: njia moja · sambamba: matawi mawili kwenye umeme ule ule",
       caption:
         "Mishale ni muhimu. Katika mfululizo mkondo una njia moja. Katika sambamba hugawanyika kwenye makutano na kuungana tena. Lebo ya volteji imeandikwa kwenye kila tawi. Haikuandikwa kwenye mzunguko wote.",
@@ -125,7 +125,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "physics.graph",
       body:
-        "Mkondo dhidi ya tofauti ya uwezo, kwa kipingamkondo kisichobadilika (fixed resistor) na kwa balbu ya nyuzi. Kipingamkondo hutoa mstari mnyoofu unaopita kwenye asili. Mkunjo wa balbu hupanda inapopata joto. Ukinzani wake hupanda pamoja nayo.",
+        "Kwenye kipingamkondo kisichobadilika, mkondo dhidi ya tofauti ya uwezo ni mstari mnyoofu kupitia asili. Inaonyesha kwamba kwa balbu ya nyuzi mkunjo hupanda na kisha kulainika kwa sababu ukinzani wake huongezeka joto linapopanda.",
       notation: "kipingamkondo: mnyoofu kupitia asili · balbu: mkunjo unaopanda kisha kulainika",
       caption:
         "Mteremko wa mstari mnyoofu ni moja juu ya ukinzani. Mteremko unamaanisha ugumu wa kupanda. Mkunjo si kosa. Dhana ya halijoto isiyobadilika imeacha kushikilia.",

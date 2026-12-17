@@ -104,16 +104,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Sebuah kurung tunggal mengalikan setiap istilah di dalamnya. Jumlah di luar mengalikan jumlah keseluruhan. Ini bukan label pada istilah pertama.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Aturan distributif menunjukkan 4(2x − 5) = 8x − 20 dan 3(x + 4) = 3x + 12 dengan mengalikan setiap suku di dalam kurung.",
       "notation": "4(2x − 5) = 8x − 20 · 3(x + 4) = 3x + 12",
-      "caption": "4 dikalikan kedua 2x dan −5. Periksa pada x = 3. Bantal memberi 4 × 1 = 4. Perpanjangan memberi 24 − 20 = 4. Jadi kedua bentuk setuju pada nilai itu, yang itulah yang diperiksa untuk."
+      "caption": "Faktor 4 dikalikan ke 2x dan −5, sedangkan faktor 3 dikalikan ke x dan 4. Coba x = 3 pada kedua bentuk untuk memeriksa hasilnya."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Produk dari dua kurung adalah persegi panjang. Ini dibagi menjadi empat persegi panjang yang lebih kecil. Setiap istilah dari kurung pertama memenuhi setiap istilah dari kedua. Dua persegi panjang silang bergabung ke dalam istilah tengah.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Model luas menunjukkan (x + 3)(x + 2) membentuk empat bagian, yaitu x² (x kuadrat) + 5x + 6.",
       "notation": "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6",
-      "caption": "Empat bidang adalah x², 2x, 3x dan 6. Koefisien tengah 5 adalah jumlah dua koefisien silang.",
+      "caption": "Empat bagiannya adalah x², 2x, 3x, dan 6. Suku tengah 5x berasal dari penjumlahan 2x + 3x.",
       "figure": {
         "spec": {
           "kind": "rectangle",
@@ -144,16 +144,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Faktorisasi menjalankan model area ke belakang. Konstan memberikan hasil dari dua angka. Koefisien tengah memberikan jumlahnya. Kedua petunjuk harus bertahan sekaligus.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Faktorisasi menunjukkan x² + 7x + 12 = (x + 3)(x + 4) karena 3 × 4 = 12 dan 3 + 4 = 7, dengan x² berarti x kuadrat.",
       "notation": "x² + 7x + 12 = (x + 3)(x + 4) because 3 × 4 = 12 and 3 + 4 = 7",
-      "caption": "Pasangan 2 dan 6 juga dikalikan menjadi 12. Ini menambahkan menjadi 8, jadi (x + 2)(x + 6) ditolak."
+      "caption": "Pasangan 3 dan 4 memberi hasil kali 12 dan jumlah 7. Pasangan 2 dan 6 juga memberi hasil kali 12, tetapi jumlahnya 8, jadi (x + 2)(x + 6) bukan jawabannya."
     },
     {
       "id": "r4",
       "kind": "maths.proof",
-      "body": "Perbedaan dua kuadrat adalah kasus di mana produk silang sama. Mereka juga berlawanan. Pembatalan mereka berasal dari perluasan. Ini bukan aturan terpisah.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Aturan menunjukkan (x + 5)(x − 5) = x² − 25 karena suku −5x dan +5x saling membatalkan, sehingga hasilnya selisih dua kuadrat.",
       "notation": "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25",
-      "caption": "+5x dan -5x membatalkan. Mereka memiliki ukuran yang sama dengan tanda-tanda yang berlawanan. Yang bertahan adalah kuadrat dari istilah pertama, dikurangi kuadrat dari kedua."
+      "caption": "+5x dan −5x memiliki besar sama dan tanda berlawanan, jadi jumlahnya nol. Yang tersisa adalah x² − 25, yaitu x kuadrat dikurangi 25."
     }
   ],
   "workedExamples": [

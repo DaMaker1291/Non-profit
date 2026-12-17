@@ -105,7 +105,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Samfur mai lambobi biyu da aka raba bisa darajar wuri. An rubuta ɗaukar (carry).",
+      body: "Lissafin yana nuna 23×4 an raba shi bisa darajar wuri: 20×4=80 da 3×4=12. Haɗa su yana ba da 92.",
       notation: "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
       caption:
         "Murabba'in ya rabu zuwa ashirin huɗu da uku huɗu. Goma sha biyun da ya fito daga gidan ɗaya yana yin goma ɗaya. Wannan goman yana shiga gidan goma.",
@@ -127,7 +127,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Murabba'i mai faɗin goma sha huɗu da tsayin ashirin da uku. Goma da ɗaya na kowace lamba suna yanka shi zuwa ɓangarori huɗu.",
+        "Hoton faɗin yanki yana nuna 14×23 an raba shi zuwa goma da ɗaya, ya zama ɓangarori huɗu: 200, 30, 80 da 12.",
       notation: "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
       caption:
         "Ɓangarori huɗu, samfuran ɓangare huɗu. Ɓangaren 200 shi ne wanda layin da aka motsa yake wakilta.",
@@ -136,7 +136,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Tsalle huɗu na ashirin da uku. Raba su a matsayin tsalle huɗu na ashirin da tsalle huɗu na uku.",
+        "Layin lamba yana nuna tsalle huɗu na 20 da tsalle huɗu na 3. 80+12=92, don haka 4×23=92.",
       notation: "4 × 20 = 80; 4 × 3 = 12; 80 + 12 = 92",
       caption:
         "Tsallan ba tsalle huɗu na 23 da aka zana daidai gwargwado ba ne. Ƙungiyoyi huɗu ɗaya ne, an raba su bisa darajar wuri. Huɗu ashirin sun kai tamanin. Huɗu uku sun ƙara goma sha biyu. Sassan sun sake haɗuwa a casa'in da biyu.",

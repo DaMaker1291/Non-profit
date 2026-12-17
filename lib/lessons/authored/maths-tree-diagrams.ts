@@ -161,7 +161,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The spinner tree has two stages. The same branches repeat, because the spinner does not change. Each complete path is a product of two branches.",
+        "The tree shows two identical spinner stages: red 1/3 and blue 2/3 each time. Multiplying along paths gives probabilities 1/9, 2/9, 2/9 and 4/9.",
       notation:
         "first: red 1/3, blue 2/3   ·   second: red 1/3, blue 2/3   ·   paths: 1/9, 2/9, 2/9, 4/9",
       caption:
@@ -176,7 +176,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Multiply along a path for 'and'. Add between complete paths for 'or'.",
+        "P is probability, a number with no unit from 0 to 1. The tree rule says multiply along a path for 'and' and add complete paths for 'or': P(red then blue) = 1/3 × 2/3 = 2/9.",
       notation:
         "P(red then blue) = 1/3 × 2/3 = 2/9   ·   P(exactly one red) = 2/9 + 2/9 = 4/9",
       caption:
@@ -186,7 +186,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Without replacement, the second denominator is one smaller. The second branches differ by what was removed.",
+        "P is probability, a number with no unit from 0 to 1. The rule shows P(red then red) = 5/8 × 4/7 = 5/14: without replacement, the second denominator is one smaller.",
       notation:
         "bag 5 red, 3 blue: P(red then red) = 5/8 × 4/7 = 20/56 = 5/14",
       caption:
@@ -196,7 +196,7 @@ export const MATHS_TREE_DIAGRAMS: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "'At least one' is the complement of 'none'. Use whichever side has fewer paths.",
+        "P is probability, a number with no unit. The rule shows P(at least one head) = 1 − (1/2)³ = 7/8: cubed means three halves multiplied together, the chance of no head.",
       notation:
         "P(at least one head in 3 flips) = 1 − (1/2)³ = 1 − 1/8 = 7/8",
       caption:

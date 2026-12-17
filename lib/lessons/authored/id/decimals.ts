@@ -117,16 +117,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Jumlah yang sama dengan desimal dan sebagai pecahan, kolom demi kolom.",
+      "body": "Tabel menunjukkan bilangan yang sama dalam bentuk desimal dan pecahan. Satu angka di belakang koma berarti persepuluhan, dua angka berarti perseratusan.",
       "notation": "0.3 = 3/10 0.07 = 7/100 0.25 = 25/100",
-      "caption": "Satu tempat desimal berarti persepuluh. Dua berarti persepuluh . Penamaan dipilih oleh kolom, bukan oleh digit."
+      "caption": "0.3 sama dengan 3/10, 0.07 sama dengan 7/100, dan 0.25 sama dengan 25/100. Banyak angka di belakang koma menentukan penyebutnya."
     },
     {
       "id": "r2",
       "kind": "maths.number-line",
-      "body": "Dua angka dengan digit yang sama. Mereka duduk di tempat yang berbeda di garis.",
+      "body": "Garis bilangan menunjukkan posisi 0.09 dan 0.10. Karena 0.09 berada di kiri 0.10, maka 0.09 lebih kecil.",
       "notation": "0.09 — 0.10",
-      "caption": "9th adalah sebelah kiri dari 10th. Angka 9 dan 1 menyesatkan. Kolom kesepuluh memutuskan: 0 versus 1.",
+      "caption": "Kedua bilangan memiliki angka 0 dan 9 atau 1 yang mirip, tetapi lihat nilai tempatnya. 9 perseratusan lebih kecil dari 10 perseratusan.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -159,23 +159,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.area-model",
-      "body": "Sebuah kotak yang dipotong menjadi seratus sel yang sama. Tiga persepuluh dari kotak adalah sebuah band dari tiga puluh sel. Dua persepuluh dari band itu adalah enam sel.",
+      "body": "Model luas menunjukkan 0.3 × 0.2 sebagai kotak yang dibagi menjadi 100 sel. Tiga persepuluh dari dua persepuluh menghasilkan 6 sel dari 100, yaitu 0.06.",
       "notation": "0.3 × 0.2 = 0.06",
-      "caption": "Enam sel dari seratus adalah enam peratus. Gambar menunjukkan mengapa persepuluh kali persepuluh mendarat di kolom persepuluh."
+      "caption": "Setiap sel mewakili seperseratus. Enam sel yang diarsir berarti 0.06, jadi persepuluh kali persepuluh menghasilkan perseratus."
     },
     {
       "id": "r4",
       "kind": "maths.expression",
-      "body": "Tiga divisi yang tidak pernah mencapai sisa nol.",
+      "body": "Tabel menunjukkan pembagian yang tidak pernah bersisa nol, jadi desimalnya berulang. Tiga titik menandai bagian yang terus berulang.",
       "notation": "1/3 = 0.333... 1/6 = 0.1666... 1/7 = 0.142857142857...",
-      "caption": "Titik atau ellipsis menandai blok yang mengulangi. Panjang blok menentukan dengan apa yang harus dikalikan. Itulah bagaimana Anda mengubah kembali menjadi pecahan."
+      "caption": "1/3 berulang 3, 1/6 berulang 6, dan 1/7 berulang 142857. Panjang blok yang berulang membantu mengubah desimal kembali menjadi pecahan."
     },
     {
       "id": "r5",
       "kind": "maths.expression",
-      "body": "Pengurangan yang menghilangkan ekor berulang, sebagai persamaan.",
+      "body": "x adalah bilangan desimal berulang, tanpa satuan. Langkah persamaan menunjukkan 100x = 27.272727..., lalu 99x = 27, sehingga x = 27/99 = 3/11.",
       "notation": "x = 0.272727... 100x = 27.272727... 99x = 27 x = 27/99 = 3/11",
-      "caption": "Mengganda dengan 100 baris menjadi dua salinan blok berulang. Mengurangi meninggalkan persamaan bilangan bulat tanpa ekor desimal."
+      "caption": "Mengalikan dengan 100 membuat satu blok berulang muncul di kedua sisi. Mengurangkan menghilangkan ekor berulang dan menyisakan persamaan bilangan bulat."
     }
   ],
   "workedExamples": [

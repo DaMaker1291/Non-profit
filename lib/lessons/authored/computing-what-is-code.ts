@@ -103,37 +103,37 @@ export const COMPUTING_WHAT_IS_CODE: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This program adds the numbers from one to five. Read it as five small instructions plus one loop. Do not read it as a sentence.",
+        "total is the running sum, a number starting at zero; n is the loop number, taking values 1 to 5. The program adds each n to total and prints the final total, 15.",
       notation: "total = 0\nfor n in range(1, 6):\n    total = total + n\nprint(total)",
       caption:
-        "The loop variable n takes the values one, two, three, four and five. The running total is updated once for each value. The print happens after the loop ends.",
+        "The loop runs five times, for n equal to 1, 2, 3, 4 and 5. The stop value 6 is left out, so total reaches 15.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "This is the trace of the program above. Each row is one pass through the loop. The last row shows the state when the loop ends.",
+        "n is the loop number; total is the running sum after each pass, a number. The trace shows n going 1 to 5 while total grows 1, 3, 6, 10, 15.",
       notation: "n = 1  total = 1\nn = 2  total = 3\nn = 3  total = 6\nn = 4  total = 10\nn = 5  total = 15",
       caption:
-        "The total after the last pass is fifteen, so the program prints fifteen. If your prediction differs, the disagreement sits in one of these five rows.",
+        "Each row records the values after one pass. The last row is the value the program prints: 15.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "Three tests for a program that adds the numbers from one to n. One case is normal, one sits on the boundary, and one is invalid. A program that works for five can still fail at zero.",
+        "n is the input number tested, and the value after the arrow is the sum produced. The test checks three cases: 5 gives 15, 1 gives 1, and 0 gives 0.",
       notation: "n = 5 → 15\nn = 1 → 1\nn = 0 → 0",
       caption:
-        "The boundary case catches a loop written as range(1, n) instead of range(1, n + 1). With n equal to one, the faulty loop adds nothing and returns zero.",
+        "Zero is the boundary case. A loop that stops before adding the last number works for 5 but fails for 1 and 0.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "A faulty version of the same program. The loop stops one value early. The last addition never happens.",
+        "n is the loop number; total is the running sum, a number. The faulty program stops at n = 4, so it misses 5 and prints 10 instead of 15.",
       notation: "total = 0\nfor n in range(1, 5):\n    total = total + n\nprint(total)",
       caption:
-        "The output is ten rather than fifteen. The fault sits in the upper bound of the range. The addition is right and the print is right.",
+        "The fault is the loop's upper bound: it stops after 4. Changing it so n includes 5 makes total reach 15.",
     },
   ],
 

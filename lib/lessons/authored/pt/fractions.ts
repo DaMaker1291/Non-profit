@@ -103,7 +103,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A mesma quantidade, escrita de três formas. Cada linha é um número. Nenhuma delas é uma soma.",
+        "A mesma quantidade aparece como fração, decimal e porcentagem: 3/4, 0,75 e 75%. A notação mostra que as três escritas ficam no mesmo ponto da reta; só o nome muda.",
       notation: "3/4 = 0,75 = 75%",
       caption:
         "Três quartos, zero vírgula setenta e cinco e setenta e cinco por cento. As três ficam no mesmo ponto da reta. Os sinais de igual são verdadeiros. Só o nome muda.",
@@ -112,7 +112,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Duas barras do mesmo tamanho. A barra de cima tem quatro partes, e três estão pintadas. A barra de baixo tem oito partes, e seis estão pintadas. As duas barras mostram a mesma quantidade pintada. É isso que significa três quartos igual a seis oitavos.",
+        "A barra de cima tem 4 partes com 3 pintadas; a de baixo tem 8 partes com 6 pintadas, do mesmo tamanho total. A figura mostra que 3/4 e 6/8 pintam a mesma quantidade.",
       notation: "3/4 = 6/8",
       caption:
         "Corte cada quarto ao meio. Você obtém duas vezes mais partes. Cada parte tem metade do tamanho. A quantidade pintada não muda. É por isso que multiplicar as duas partes mantém o valor.",
@@ -152,7 +152,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Uma reta de zero a um. Ela marca meios, depois quartos, depois oitavos. Três quartos fica a três quartos do caminho. Cinco oitavos fica logo depois do meio.",
+        "A reta marca meios, quartos e oitavos entre zero e um. A figura mostra que 3/4 fica a três quartos do caminho e 5/8 fica logo depois do meio.",
       caption:
         "A posição é o tamanho. Cinco oitavos passa de um meio. Cinco é mais que a metade de oito. Você vê isso sem um denominador comum.",
       figure: {

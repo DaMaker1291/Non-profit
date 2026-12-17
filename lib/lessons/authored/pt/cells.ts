@@ -99,7 +99,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "Uma célula animal tem uma membrana que controla o que entra e sai. O citoplasma é onde as reações acontecem. O núcleo guarda as instruções genéticas. As mitocôndrias liberam energia da glicose. Os ribossomos montam proteínas. Cada parte tem um trabalho, não apenas um nome, para que a lista faça sentido.",
+        "O diagrama mostra uma célula animal: a membrana controla o que entra e sai, o citoplasma é onde ocorrem as reações e o núcleo guarda as instruções genéticas.",
       notation: "membrana · citoplasma · núcleo · mitocôndrias · ribossomos",
       caption:
         "A membrana é a fronteira. Não é a parede de um quarto, porque ela escolhe o que atravessa. Uma célula que perdesse esse controle se encheria com o que está ao redor. Também perderia as substâncias de que precisa.",
@@ -108,7 +108,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "biology.process",
       body:
-        "O oxigênio entra na célula porque sua concentração fora é maior que dentro. Então ele se difunde a favor desse gradiente. O dióxido de carbono sai pelo mesmo motivo, ao contrário. A respiração o produz mais rápido do que ele é usado.",
+        "O oxigênio entra porque sua concentração fora é maior que dentro, e o dióxido de carbono sai ao contrário. O diagrama mostra a difusão a favor desses gradientes, sem gasto de energia.",
       notation: "oxigênio: alto fora → baixo dentro · dióxido de carbono: alto dentro → baixo fora",
       caption:
         "A difusão precisa de uma diferença de concentração. Também precisa de um caminho curto. Uma célula achatada mantém os dois. É por isso que a forma de uma hemácia faz parte de sua função. Não é um acidente do desenho.",
@@ -117,7 +117,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Uma célula com pelo absorvente é longa e fina. Essa forma dá uma grande área de superfície em contato com o solo. Essa grande área permite que água e íons minerais atravessem mais rápido. Uma célula curta e redonda do mesmo volume não conseguiria isso.",
+        "O diagrama mostra que uma célula longa e fina ganha grande área de superfície e absorve água e minerais mais rápido.",
       notation: "longa extensão → grande área de superfície → absorção mais rápida",
       caption:
         "A extensão acrescenta pouco ao volume da célula. Então quase todo o ganho está na superfície. Um radiador faz a mesma troca. É construído com aletas pelo mesmo motivo.",
@@ -126,7 +126,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "biology.structure-function",
       body:
-        "Uma célula vegetal tem uma parede de celulose fora de sua membrana. A parede é resistente à tração. Essa resistência permite que a célula mantenha sua forma. Também permite que a planta fique em pé sem esqueleto. O vacúolo pressiona a membrana contra a parede, então o tecido continua firme.",
+        "Uma célula vegetal tem parede de celulose, que resiste à tração, e um vacúolo que pressiona a membrana contra a parede. O diagrama mostra que isso mantém a célula firme e permite que a planta fique em pé sem esqueleto.",
       notation: "parede celular: celulose · vacúolo: armazenamento de água e turgescência",
       caption:
         "Uma planta que perdeu água murcha. Seus vacúolos encolheram. A membrana não está mais pressionada contra a parede. A parede continua ali. É por isso que a planta não desaba por completo.",

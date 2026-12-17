@@ -123,41 +123,41 @@ export const BIOLOGY_EVOLUTION: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "A finch's beak is a feeding structure whose function depends on the food available. A deep, strong beak can crack large hard seeds, while a slender beak is better at picking up small soft seeds. Because the two shapes are suited to different foods, a bird whose beak matches the common food in its habitat can feed more efficiently, which lets it survive and raise more offspring when that food is scarce. The beak is not designed by the bird's need; the population's inherited variation is sorted by which shapes work in that environment.",
+        "Finches with deep, strong beaks crack large hard seeds, while slender beaks eat small soft seeds; matching birds feed better and leave more offspring. The diagram shows how inherited beak shape allows birds to match food supply.",
       notation:
         "small soft seeds → slender beak; large hard seeds → deep, strong beak",
       caption:
-        "The structure is not good or bad in the abstract. Its function is a match between the beak and the food, and that match changes when the food supply changes.",
+        "A beak is not good or bad by itself; its value is how well it matches the available food. That match changes when the food supply changes.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "Natural selection begins with inherited variation that already exists in a population. A selection pressure makes some variants more likely to survive and reproduce, so those individuals leave more offspring and the alleles associated with their traits become more common. The change is repeated across generations because the offspring inherit the alleles and the pressure continues to act. The process has no goal, and it can reverse if the environment changes.",
+        "Natural selection starts with inherited variation; a selection pressure makes some variants more likely to survive and reproduce, so that their alleles become more common over generations. The diagram shows this repeating cycle, which has no goal.",
       notation:
         "inherited variation → selection pressure → differential survival and reproduction → more offspring with favoured alleles → allele frequencies change → repeat",
       caption:
-        "The arrow from variation to selection is not a plan. The variation arises without direction, and the environment only affects which variants leave descendants.",
+        "The arrow from variation to selection is not a plan. Variation arises without direction; the environment only affects which variants leave offspring.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "Speciation can begin when a population is divided by a barrier that stops gene flow. The separated groups experience different selection pressures and different chance events because the barrier prevents alleles from moving between them, so their allele frequencies diverge over many generations. Reproductive isolation evolves when the groups can no longer produce fertile offspring together, and at that point they are separate species. The divergence is a consequence of isolation and accumulated difference, not a single deliberate change.",
+        "A barrier stops gene flow between two groups; different selection pressures and chance events then make their allele frequencies diverge over many generations. The diagram shows reproductive isolation following, so that the groups can no longer produce fertile offspring together.",
       notation:
         "one population → geographic isolation → separate gene pools → different selection, mutation and drift → reproductive isolation → two species",
       caption:
-        "The barrier starts the separation, but it is the accumulated genetic and reproductive difference that completes it. Without reproductive isolation, the groups can still exchange alleles if they meet.",
+        "A barrier starts the split, but accumulated genetic and reproductive difference completes it. Gene flow means alleles moving between groups; without reproductive isolation, the groups can still exchange alleles if they meet.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "A serial-transfer experiment can measure the evolution of antibiotic resistance. A control population is grown without the antibiotic, while a treatment population is exposed to a gradually increasing concentration over many transfers. Samples are taken before and after, the minimum inhibitory concentration is measured, and resistance genes can be sequenced. The control is essential because it shows what would have happened without the antibiotic, and replicate populations are needed because mutation and drift are chance events. The treatment should show a larger increase in resistance if the antibiotic is selecting resistant variants.",
+        "To test antibiotic resistance, grow a control population without antibiotic and a treated population in slowly increasing antibiotic over many transfers; measure resistance before and after and sequence the resistance genes. The comparison shows selection if treated populations become more resistant than controls, and several replicate populations are needed because mutation and drift are chance events.",
       notation:
         "control: no antibiotic · treatment: increasing concentration · measure: minimum inhibitory concentration and resistance alleles · replicate: several populations",
       caption:
-        "A change in one flask is not enough. The comparison between treated and untreated populations, repeated across replicates, is what supports the claim that the antibiotic selected resistance rather than chance producing it.",
+        "A change in one flask is not enough. The comparison between treated and untreated populations, repeated across replicates, supports the claim that the antibiotic selected resistance rather than chance producing it.",
     },
   ],
 

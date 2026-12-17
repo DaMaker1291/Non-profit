@@ -115,18 +115,18 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "La misma cantidad como decimal y como fracción, columna por columna.",
+      body: "Cada igualdad muestra el mismo número como decimal y como fracción. La ecuación dice que 0.3 = 3/10, 0.07 = 7/100 y 0.25 = 25/100.",
       notation: "0.3 = 3/10   0.07 = 7/100   0.25 = 25/100",
       caption:
-        "Una cifra decimal significa décimas. Dos significan centésimas. El denominador se elige por la columna, no por la cifra.",
+        "Una cifra decimal vale décimas y dos cifras valen centésimas. El denominador se elige por la columna, no por la cifra.",
     },
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Dos números con cifras parecidas. Están en lugares distintos de la recta.",
+      body: "La recta numérica coloca 0.09 a la izquierda de 0.10. La comparación muestra que nueve centésimas son menos que diez centésimas.",
       notation: "0.09 — 0.10",
       caption:
-        "Nueve centésimas queda a la izquierda de diez centésimas. Las cifras 9 y 1 engañan. La columna de las décimas decide: 0 frente a 1.",
+        "Las cifras 9 y 1 engañan, pero la columna de las décimas decide: 0 frente a 1. Por eso 0.09 es menor.",
       figure: {
         spec: {
           kind: "number-line",
@@ -149,26 +149,26 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "Un cuadrado cortado en cien celdas iguales. Tres décimas del cuadrado forman una franja de treinta celdas. Dos décimas de esa franja son seis celdas.",
+        "El modelo de área muestra un cuadrado de cien celdas: 0.3 cubre tres columnas y 0.2 toma dos de esas columnas. La ecuación dice que el cruce es 6 celdas de 100, o 0.06.",
       notation: "0.3 × 0.2 = 0.06",
       caption:
-        "Seis celdas en cien son seis centésimas. La imagen muestra por qué décimas por décimas caen en la columna de las centésimas.",
+        "Seis celdas de cien son seis centésimas. La imagen explica por qué décimas por décimas caen en la columna de las centésimas.",
     },
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Tres divisiones que nunca llegan a resto cero. Aparece el bloque que se repite.",
+      body: "Las tres divisiones nunca tienen resto cero y producen un bloque que se repite. La notación muestra 1/3 = 0.333..., 1/6 = 0.1666... y 1/7 = 0.142857142857...",
       notation: "1/3 = 0.333...   1/6 = 0.1666...   1/7 = 0.142857142857...",
       caption:
-        "Los puntos o puntos suspensivos marcan el bloque que se repite. La longitud del bloque decide por cuánto multiplicar. Así se vuelve a la fracción.",
+        "Los puntos suspensivos marcan el bloque que se repite. Su longitud indica por cuánto multiplicar para volver a la fracción.",
     },
     {
       id: "r5",
       kind: "maths.expression",
-      body: "La resta que elimina la parte repetida, escrita como ecuación.",
+      body: "x es el número decimal que se repite, sin unidad. La ecuación dice que al multiplicar por 100 y restar queda 99x = 27, así que x = 27/99 = 3/11.",
       notation: "x = 0.272727...   100x = 27.272727...   99x = 27   x = 27/99 = 3/11",
       caption:
-        "Multiplicar por 100 alinea dos copias del bloque que se repite. La resta deja una ecuación de números enteros, sin parte decimal.",
+        "Multiplicar por 100 alinea dos copias del bloque repetido. La resta elimina la parte decimal y deja una ecuación de enteros.",
     },
   ],
   workedExamples: [

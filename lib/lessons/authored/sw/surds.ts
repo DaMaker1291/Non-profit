@@ -117,7 +117,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Kigawo cha mraba kinaweza kutoka kwenye mzizi. Mzizi wa zao ni zao la mizizi. Hiyo ni kanuni ya zao. Kigawo kikubwa cha mraba hutoa surd rahisi zaidi.",
+        "Kutoa kigawo cha mraba kutoka kwenye mzizi wa pili hurahisisha surd. Inasema kwamba √72 = √(36 × 2) = 6√2 kwa sababu 36 ni mraba kamili na mzizi wa pili wake ni 6.",
       notation: "√72 = √(36 × 2) = √36 × √2 = 6√2",
       caption:
         "Kigawo 36 ni mraba kamili (perfect square). Mzizi wake ni namba nzima 6. Kigawo 2 hakina kigawo cha mraba isipokuwa 1. Kwa hiyo 6√2 imerahisishwa kikamilifu.",
@@ -126,7 +126,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Surd zinazofanana hujumlishwa kwa kukusanya vizidishi. Surd zisizofanana zinabaki tofauti. Rahisisha kwanza, na surd inayoshirikiwa inaweza kuonekana.",
+        "Surd zinazofanana hujumlishwa kwa kukusanya vizidishi vyao, ilhali surd zisizofanana hazijumlishwi. Inaonyesha kwamba √18 + √8 = 3√2 + 2√2 = 5√2, na √2 + √3 haibadiliki kwa sababu mzizi wa pili wa 2 na wa 3 ni tofauti.",
       notation: "√18 + √8 = 3√2 + 2√2 = 5√2   ·   √2 + √3 haiwezi kuunganishwa",
       caption:
         "Jumla ya kwanza ina nakala tano za surd moja. Ya pili ina surd mbili tofauti. Jumla yao si mzizi wa jumla.",
@@ -135,7 +135,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.proof",
       body:
-        "Kuondoa mzizi kwenye asili huzidisha kwa namna ya 1. Asili ikiwa na mihula miwili, conjugate huondoa mihula ya kuvuka.",
+        "Kuzidisha juu na chini kwa (3 − √2) huondoa mzizi wa pili kwenye asili. Inasema kwamba 1/(3 + √2) = (3 − √2)/7 kwa sababu (3 + √2)(3 − √2) = 9 − 2 = 7.",
       notation: "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
       caption:
         "Asili inakuwa 7, kwa sababu mihula ya surd inafutana. Juu pia hubadilika. Thamani ya sehemu haibadiliki, kwa sababu ilizidishwa kwa 1.",
@@ -144,7 +144,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Kupiga mara mbili hulinganisha semi mbili za surd. Semi ni jumla au zao lisilo na alama ya sawa. Semi mbili chanya zenye miraba tofauti ni namba tofauti.",
+        "Kupiga mraba jumla ya surd hutoa muhula wa kuvuka 2√6. Inaonyesha kwamba (√2 + √3)² = 5 + 2√6 ≈ 9.899, ambapo mzizi wa pili wa 2 na wa 3 ni tofauti, kwa hiyo si sawa na √5.",
       notation: "(√2 + √3)² = 5 + 2√6 ≈ 9.899   ·   (√5)² = 5",
       caption:
         "Mraba wa √2 + √3 uko juu zaidi ya 5. Kwa hiyo √2 + √3 si √5. Muhula wa kuvuka 2√6 ndiyo sababu.",

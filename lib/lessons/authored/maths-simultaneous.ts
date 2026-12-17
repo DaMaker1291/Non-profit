@@ -127,7 +127,7 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Elimination combines the equations so one unknown cancels. The new equation holds only the other unknown.",
+        "x and y are the two unknown numbers, with no unit. Adding 2x + 3y = 12 and 4x − 3y = 6 cancels y, gives 6x = 18, so x = 3 and y = 2.",
       notation: "2x + 3y = 12   ·   4x − 3y = 6   ·   add: 6x = 18   ·   x = 3, y = 2",
       caption:
         "The y terms are +3y and −3y, so they cancel. The new equation gives x, and back-substitution gives y.",
@@ -136,7 +136,7 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       id: "r2",
       kind: "maths.graph",
       body:
-        "Each equation is a line. A solution is a point on both lines, so it is where they cross.",
+        "x and y are coordinates, with no unit. The graph shows each equation as a line; x + y = 10 and x − y = 4 cross at (7, 3), where both equations are true.",
       notation: "x + y = 10 and x − y = 4   ·   intersection (7, 3)",
       caption:
         "The point (7, 3) lies on both lines. Check: 7 + 3 = 10 and 7 − 3 = 4. Parallel lines share no point. Identical lines share every point.",
@@ -145,7 +145,7 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Substitution replaces one unknown with an expression from the other equation. The pair becomes one equation.",
+        "x and y are the two unknown numbers, with no unit. Substituting y = 2x + 1 into 3x + 2y = 16 gives 7x + 2 = 16, so x = 2 and y = 5.",
       notation: "y = 2x + 1 into 3x + 2y = 16   →   3x + 2(2x + 1) = 16   →   7x + 2 = 16   →   x = 2, y = 5",
       caption:
         "The bracket keeps 2x + 1 together while it is substituted. Expanding it first gives one equation in x.",
@@ -154,7 +154,7 @@ export const MATHS_SIMULTANEOUS: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "Adding two true equations gives a true equation. That is why elimination is sound, not a trick.",
+        "A, B, C and D are quantities, with no unit. If A = B and C = D, then A + C = B + D: adding equal amounts to equal amounts keeps the equation true.",
       notation: "if A = B and C = D, then A + C = B + D",
       caption:
         "This is the same balance used in one equation. Equal amounts are added to equal amounts, so the result stays true.",

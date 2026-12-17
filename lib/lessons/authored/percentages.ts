@@ -100,7 +100,7 @@ export const MATHS_PERCENTAGES: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "A hundred-square grid. Fifteen squares are shaded. The grid is the whole. Each square is one per cent. The shaded part is the share.",
+        "The grid has 100 squares and 15 are shaded: 15% means 15 out of 100. Taking 15% of 40 gives 6, because each of the 15 hundredths is 0.4.",
       notation: "15% of 40 = 6",
       caption:
         "Fifteen squares out of a hundred is fifteen hundredths. Applied to forty, each square is worth 0.4. Fifteen of them make 6.",

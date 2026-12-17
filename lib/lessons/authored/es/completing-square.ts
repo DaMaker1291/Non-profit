@@ -102,10 +102,10 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "El patio es un cuadrado de lado x, con dos tiras de 3 por x. La esquina es 3 por 3, así que su área es 9. La esquina marcada es la pieza que convierte la forma incompleta en un cuadrado.",
+        "x es una longitud en cm. El área x² + 6x + 9 (x al cuadrado) es (x + 3)², según muestra el modelo de cuadrado y dos tiras.",
       notation: "x² + 6x + 9 = (x + 3)²",
       caption:
-        "El cuadrado x² y las dos tiras 3x forman x² + 6x. El 9 marcado cierra la esquina. El cuadrado completado tiene lado x + 3 y área (x + 3)².",
+        "El cuadrado x² y las dos tiras 3x forman x² + 6x. La esquina de 3 por 3 añade 9 y completa un cuadrado de lado x + 3, con área (x + 3)².",
       figure: {
         spec: {
           kind: "rectangle",
@@ -127,19 +127,19 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Cuando la expresión ya tiene una constante, suma la esquina que falta y réstala otra vez. Los dos cambios se cancelan. El valor no cambia y el paréntesis se vuelve un cuadrado perfecto.",
+        "x es un número sin unidad. La ecuación dice que x² + 6x + 5 (x al cuadrado) se escribe como (x + 3)² − 4 sumando y restando 9 para completar el cuadrado.",
       notation: "x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4",
       caption:
-        "El 9 entra dentro del cuadrado y sale enseguida. En x = 0 las dos formas dan 5. Esa es la comprobación de que el valor no cambió.",
+        "El 9 entra en el paréntesis como (x + 3)² y sale otra vez como −9. En x = 0 las dos formas dan 5, así que el valor no cambia.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "El cuadrado completado es una copia desplazada de y = x². El paréntesis mueve la curva de lado. La constante la mueve hacia arriba o hacia abajo. Así puedes leer el punto de giro en los números.",
+        "x es la coordenada horizontal, sin unidad; y es la coordenada vertical, sin unidad. La ecuación y = (x + 3)² − 4 (x al cuadrado) muestra una parábola con punto de giro en (−3, −4).",
       notation: "y = (x + 3)² − 4   ·   punto de giro (−3, −4)",
       caption:
-        "El cuadrado es cero en x = −3, así que el punto más bajo está allí. El −4 después del paréntesis baja toda la curva 4 unidades. Por eso −4 es el valor mínimo.",
+        "El paréntesis es cero en x = −3, así que el punto más bajo está allí. El −4 después del paréntesis baja la curva 4 unidades y por eso es el valor mínimo.",
     },
   ],
 

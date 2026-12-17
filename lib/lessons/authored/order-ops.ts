@@ -98,7 +98,7 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Two plus three times four, with no brackets. The multiplication is one amount of twelve.",
+      body: "The expression has two plus three times four with no brackets. The rule shows multiplication happens first, so three times four is twelve and two plus twelve is fourteen.",
       notation: "2 + 3 × 4 = 14",
       caption:
         "The product is a single amount. So the two is added once to twelve. It is not added to the three.",
@@ -106,7 +106,7 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "The same three numbers, with the addition in brackets. Five is now the single amount.",
+      body: "The brackets group two plus three into one amount, five. The brackets show that five is then multiplied by four, giving twenty.",
       notation: "(2 + 3) × 4 = 20",
       caption:
         "The bracket changes which quantity is a group. The value changes with it. Neither form is wrong. They answer different questions.",
@@ -114,7 +114,7 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Equal rank, read left to right: divide first, then multiply what is left.",
+      body: "Division and multiplication have equal rank, so the rule reads left to right. The equation shows twelve divided by three is four, then four times two is eight.",
       notation: "12 ÷ 3 × 2 = 8",
       caption:
         "Four comes from the division. The two multiplies that four. Reading the two as part of the divisor would give two.",

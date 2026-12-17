@@ -95,16 +95,16 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "O metano queima completamente em oxigênio. Um carbono, quatro hidrogênios e quatro oxigênios aparecem de cada lado.",
+        "C representa carbono; H representa hidrogênio; O representa oxigênio, sem unidade. A equação mostra que 1 CH₄ reage com 2 O₂ e forma 1 CO₂ e 2 H₂O, com os mesmos átomos dos dois lados.",
       notation: "CH₄ + 2O₂ → CO₂ + 2H₂O",
       caption:
-        "Os coeficientes são as quantidades. Troque o dois na frente de O₂ e o oxigênio deixa de equilibrar. Troque o índice em H₂O e você tem peróxido de hidrogênio, não água.",
+        "Os coeficientes são as quantidades: com 2 O₂ o oxigênio fica equilibrado. Se trocar o coeficiente ou o índice de uma fórmula, a equação deixa de representar a mesma reação.",
     },
     {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "O propano queima completamente. Balanceie o carbono primeiro. Depois o hidrogênio. Conte o oxigênio por último.",
+        "C representa carbono; H representa hidrogênio; O representa oxigênio, sem unidade. A equação mostra que 1 C₃H₈ reage com 5 O₂ e forma 3 CO₂ e 4 H₂O, com 10 átomos de oxigênio dos dois lados.",
       notation: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
       caption:
         "O carbono obriga três CO₂. O hidrogênio obriga quatro H₂O. O oxigênio fica para contar. Três vezes dois mais quatro vezes um dá dez átomos de oxigênio. Isso é cinco moléculas de O₂.",
@@ -113,7 +113,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "A mesma reação desenhada como partículas. Um metano e duas moléculas de oxigênio ficam à esquerda. Um dióxido de carbono e duas moléculas de água ficam à direita. Cada átomo pode ser acompanhado da esquerda para a direita.",
+        "C representa carbono; H representa hidrogênio; O representa oxigênio, sem unidade. A figura mostra 1 CH₄ e 2 O₂ à esquerda e 1 CO₂ e 2 H₂O à direita, com os átomos apenas reorganizados.",
       notation: "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (contagem de partículas)",
       caption:
         "Nada é criado. Nada desaparece. Os átomos são reorganizados. A equação química comprime essa imagem em uma linha.",
@@ -121,7 +121,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "chemistry.calculation",
-      body: "Os três passos de uma massa de uma substância até a massa de outra.",
+      body: "n representa a quantidade em mol; m representa a massa em g; Mᵣ representa a massa molar relativa, sem unidade. A sequência mostra os três passos: dividir a massa pela massa molar, aplicar a razão da equação e multiplicar pela outra massa molar.",
       notation: "n = m / Mᵣ  →  razão da equação balanceada  →  m = n × Mᵣ",
       caption:
         "Divida pela massa molar para chegar aos mols. Aplique a razão da equação. Multiplique pela outra massa molar para voltar aos gramas. Pular o primeiro passo é o erro que esta legenda evita.",

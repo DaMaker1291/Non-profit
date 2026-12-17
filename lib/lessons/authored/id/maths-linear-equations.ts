@@ -88,9 +88,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Mulailah dengan tiga tas dan lima bobot di satu pan, dua puluh bobot duduk di pan yang lain, ambil lima bobot dari setiap pan, dan bagilah lima belas yang tersisa di antara tiga tas.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Langkah persamaan menunjukkan 3x + 5 = 20 menjadi 3x = 15 lalu x = 5 karena kedua sisi dikurangi 5 dan dibagi 3.",
       "notation": "3x + 5 = 20 → 3x = 15 → x = 5",
-      "caption": "Setiap panah adalah satu operasi di kedua sisi. keseimbangan tetap pada setiap langkah. Jadi persamaan terakhir menggambarkan x yang sama dengan yang pertama.",
+      "caption": "Setiap panah adalah operasi yang sama di kedua sisi. Kurangi 5, lalu bagi 3, sehingga keseimbangan tetap dan x = 5.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -116,16 +116,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Dengan x di kedua sisi, mengurangi istilah x yang lebih kecil terlebih dahulu. Istilah x kemudian duduk di satu sisi. Angka duduk di sisi lain.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Persamaan menunjukkan 5x + 3 = 2x + 18 diselesaikan dengan mengurangi 2x dari kedua sisi, lalu mengurangi 3 dan membagi 3, sehingga x = 5.",
       "notation": "5x + 3 = 2x + 18 → 3x + 3 = 18 → 3x = 15 → x = 5",
-      "caption": "Mengurangi 2x dari kedua sisi. Istilah x meninggalkan sisi kanan, dan persamaan masih tetap. Apa yang tersisa adalah persamaan dengan dua langkah."
+      "caption": "Kurangi 2x dari kedua sisi agar suku x hanya ada di kiri. Setelah itu kurangi 3 dan bagi 3 untuk mendapatkan x = 5."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Sebuah kurung dapat dikalikan, atau dibagi. Kedua rute mencapai nilai yang sama. Kedua menerapkan operasi yang valid untuk seluruh persamaan.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Persamaan menunjukkan 3(x + 2) = 15 dapat diselesaikan dengan membagi 3 dulu atau mengalikan kurung; kedua cara memberi x = 3.",
       "notation": "3(x + 2) = 15 → 3x + 6 = 15 → x = 3 · or x + 2 = 5 → x = 3",
-      "caption": "Dua rute terlihat berbeda, tapi keduanya menggunakan keseimbangan rute yang lebih pendek adalah pilihan tentang angka."
+      "caption": "Membagi 3 lebih dulu memberi x + 2 = 5, jadi x = 3. Mengalikan kurung memberi 3x + 6 = 15, yang juga menghasilkan x = 3."
     }
   ],
   "workedExamples": [

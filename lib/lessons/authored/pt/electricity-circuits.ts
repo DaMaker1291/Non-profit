@@ -99,7 +99,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "A relação entre diferença de potencial, corrente e resistência. Reorganize antes de substituir. Assim a grandeza que você quer fica sozinha do lado esquerdo.",
+        "V representa a diferença de potencial em volts; I representa a corrente em ampères; R representa a resistência em ohms. A equação mostra que V = I R e pode ser reorganizada para isolar a grandeza procurada.",
       notation: "V = I R",
       caption:
         "V é a diferença de potencial em volts. I é a corrente em ampères. R é a resistência em ohms. A equação vale para um componente em temperatura constante.",
@@ -108,7 +108,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "physics.units",
       body:
-        "Cada símbolo é uma grandeza com unidade. A unidade é o que torna uma resposta verificável.",
+        "V representa volts; I representa ampères (A); R representa ohms (Ω); P representa watts (W). A lista de unidades mostra o que cada símbolo mede, e Ω é o símbolo de ohm.",
       notation: "V em volts (V) · I em ampères (A) · R em ohms (Ω) · P em watts (W)",
       caption:
         "Uma resposta “4” não é uma resposta. 4 Ω é uma resposta. 4 V seria outra afirmação sobre o circuito.",
@@ -117,7 +117,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.model",
       body:
-        "Dois circuitos lado a lado. No circuito em série, um caminho passa pelas duas lâmpadas. A mesma corrente passa por cada lâmpada. A tensão da fonte se divide entre elas. No circuito em paralelo, cada lâmpada tem seu próprio ramo. Cada ramo recebe a tensão total da fonte. A corrente se divide entre os ramos.",
+        "Em série há um só caminho; em paralelo há dois ramos na mesma fonte. O desenho mostra que, em série, a corrente é igual e a tensão se divide; em paralelo, a tensão é igual e a corrente se divide.",
       notation: "série: um caminho · paralelo: dois ramos na mesma fonte",
       caption:
         "As setas importam. Em série a corrente tem uma rota. Em paralelo ela se divide no nó e volta a se juntar. O rótulo de tensão é escrito em cada ramo. Não é escrito no circuito inteiro.",
@@ -126,7 +126,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "physics.graph",
       body:
-        "Corrente por diferença de potencial, para um resistor fixo e para uma lâmpada de filamento. O resistor dá uma reta que passa pela origem. A curva da lâmpada sobe conforme esquenta. A resistência sobe com ela.",
+        "O gráfico mostra a corrente contra a tensão para um resistor fixo e para uma lâmpada. O resistor dá uma reta pela origem e a lâmpada dá uma curva que achata ao esquentar, porque a resistência sobe.",
       notation: "resistor: reta pela origem · lâmpada: curva que fica mais inclinada e depois achata",
       caption:
         "A inclinação da reta é um dividido pela resistência. Inclinação é o quanto a reta sobe. A curva não é um erro. A suposição de temperatura constante deixou de valer.",

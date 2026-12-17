@@ -99,37 +99,37 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "Una célula animal tiene una membrana que controla lo que entra y sale. El citoplasma es donde ocurren las reacciones. El núcleo contiene las instrucciones genéticas. Las mitocondrias liberan energía de la glucosa. Los ribosomas ensamblan proteínas. Cada parte tiene un trabajo en lugar de un nombre, para que la lista signifique algo.",
+        "El diagrama muestra la célula animal: la membrana controla el paso, el citoplasma alberga las reacciones, el núcleo guarda las instrucciones genéticas, las mitocondrias dan energía y los ribosomas montan proteínas.",
       notation: "membrana · citoplasma · núcleo · mitocondrias · ribosomas",
       caption:
-        "La membrana es la frontera. No es la pared de una habitación, porque elige qué cruza. Una célula que perdiera ese control se llenaría de lo que la rodea. También perdería las sustancias que necesita.",
+        "La membrana es una frontera que elige qué cruza, no una pared rígida. Si una célula perdiera ese control, se llenaría de sustancias de fuera y perdería las que necesita.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "El oxígeno entra en una célula porque su concentración fuera es mayor que dentro. Por eso se difunde a favor de ese gradiente. El dióxido de carbono sale por el mismo motivo al revés. La respiración lo produce más deprisa de lo que se usa.",
+        "El diagrama muestra el intercambio de gases: el oxígeno entra porque su concentración es mayor fuera que dentro, y el dióxido de carbono sale porque dentro es mayor. La difusión ocurre a favor de ese gradiente.",
       notation: "oxígeno: alto fuera → bajo dentro · dióxido de carbono: alto dentro → bajo fuera",
       caption:
-        "La difusión necesita una diferencia de concentración. También necesita un camino corto. Una célula aplanada conserva las dos cosas. Por eso la forma de un glóbulo rojo forma parte de su función. No es un accidente del dibujo.",
+        "La difusión necesita una diferencia de concentración y un camino corto. Una célula aplanada mantiene ambos, por eso la forma de un glóbulo rojo forma parte de su función.",
     },
     {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Una célula de pelo radical es larga y fina. Esta forma le da una gran superficie en contacto con el suelo. Esa gran área permite que el agua y los iones minerales crucen más deprisa. Una célula corta y redonda del mismo volumen no podría lograrlo.",
+        "El diagrama muestra que una prolongación larga da gran superficie y absorción más rápida de agua y iones.",
       notation: "prolongación larga → gran superficie → absorción más rápida",
       caption:
-        "La prolongación añade poco al volumen de la célula. Por eso casi toda la ganancia está en la superficie. Un radiador hace el mismo intercambio. Está construido con aletas por el mismo motivo.",
+        "La prolongación añade poco volumen y mucha superficie, así que casi toda la ganancia está en el intercambio. Un radiador usa aletas por el mismo motivo.",
     },
     {
       id: "r4",
       kind: "biology.structure-function",
       body:
-        "Una célula vegetal tiene una pared de celulosa fuera de su membrana. La pared es resistente a la tensión. Esa resistencia permite a la célula mantener su forma. También permite a la planta mantenerse erguida sin esqueleto. La vacuola empuja la membrana contra la pared, así que el tejido sigue firme.",
+        "El diagrama muestra una célula vegetal: una pared de celulosa resistente rodea la membrana, y una vacuola grande almacena agua y empuja la membrana contra la pared. La pared da forma y turgencia a la célula.",
       notation: "pared celular: celulosa · vacuola: almacén de agua y turgencia",
       caption:
-        "Una planta que ha perdido agua se marchita. Sus vacuolas se han encogido. La membrana ya no está apretada contra la pared. La pared sigue allí. Por eso la planta no se derrumba del todo.",
+        "Cuando la planta pierde agua, la vacuola se encoge y la membrana deja de presionar la pared. La pared sigue allí, por eso la planta se marchita pero no se derrumba del todo.",
     },
   ],
 

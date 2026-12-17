@@ -93,23 +93,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Kedua pecahan ditulis ulang menjadi dua belas.",
+      "body": "Pecahan 1/3 dan 1/4 diubah menjadi 4/12 dan 3/12 agar penyebutnya sama. Penjumlahan menunjukkan 4/12 + 3/12 = 7/12.",
       "notation": "1/3 + 1/4 = 4/12 + 3/12 = 7/12",
-      "caption": "Setiap bagian atas dan bawah dikalikan dengan angka yang sama. Nilai tidak berubah. Hanya ukuran bagian berubah."
+      "caption": "Kalikan pembilang dan penyebut dengan bilangan yang sama agar penyebut menjadi 12. Nilai pecahan tidak berubah, hanya jumlah bagiannya."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Sebuah segi empat dipotong menjadi lima kolom dan tiga baris. Tiga dari lima kolom berbayar. Dua dari tiga baris berbayar. Tumpang tindih adalah enam belas dari keseluruhan.",
+      "body": "Model luas menunjukkan perkalian 2/3 × 3/5 sebagai bagian yang bertumpuk. Bagian itu berukuran 6 dari 15 kotak, yang disederhanakan menjadi 2/5.",
       "notation": "2/3 × 3/5 = 6/15 = 2/5",
-      "caption": "Tumpang tindih adalah bagian dari bagian. grid menunjukkan mengapa jumlah dikalikan. Ini adalah dua dari tiga baris, di dalam tiga dari lima kolom."
+      "caption": "Kotak dibagi menjadi 3 baris dan 5 kolom, sehingga ada 15 bagian. Ambil 2 dari 3 baris dan 3 dari 5 kolom; daerah tumpang tindih berisi 6 bagian."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Dua pertiga ditandai dalam enam. Setiap tiga adalah dua enam. Jadi dua pertiga adalah empat enam.",
+      "body": "Garis bilangan menunjukkan berapa banyak 1/6 yang muat dalam 2/3. Ada 4 potongan 1/6, sehingga 2/3 ÷ 1/6 = 4.",
       "notation": "2/3 ÷ 1/6 = 4",
-      "caption": "Hitung enam hingga dua pertiga. Ada empat. Itu pembagian yang dijawab sebagai pertanyaan tentang fit. Anda tidak perlu membalik apa pun.",
+      "caption": "Setiap 1/3 sama dengan 2/6, jadi 2/3 sama dengan 4/6. Ada empat potongan 1/6 di dalamnya.",
       "figure": {
         "spec": {
           "kind": "number-line",

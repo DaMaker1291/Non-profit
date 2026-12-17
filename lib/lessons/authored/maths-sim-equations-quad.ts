@@ -134,7 +134,7 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Substituting the line into the curve leaves a quadratic in one unknown. Its roots are the x-coordinates of the crossings.",
+        "x, y are coordinates (no unit). Equations say y = x + 3 meets y = x² + 1 where x² − x − 2 = 0, so x = 2 or x = −1; squared means times itself.",
       notation:
         "y = x + 3 and y = x² + 1  →  x + 3 = x² + 1  →  x² − x − 2 = 0  →  (x − 2)(x + 1) = 0  →  x = 2 or x = −1",
       caption:
@@ -144,7 +144,7 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       id: "r2",
       kind: "maths.graph",
       body:
-        "A line can cut a parabola twice, touch it once, or miss it. The discriminant reports which case is real.",
+        "a, b, c are coefficients (no unit); the discriminant is b² − 4ac, where b² means b times itself. The rule says a positive discriminant gives two intersection points, zero gives one tangent point, and negative gives none.",
       notation:
         "b² − 4ac > 0: two points   ·   b² − 4ac = 0: one tangent point   ·   b² − 4ac < 0: no real point",
       caption:
@@ -154,7 +154,7 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A common factor must be factorised, not divided away. The root x = 0 is a real crossing.",
+        "x is the unknown coordinate, with no unit. The equations say y = x and y = x² meet where x² − x = 0, so x = 0 or x = 1; squared means times itself.",
       notation: "x = x²  →  x² − x = 0  →  x(x − 1) = 0  →  x = 0 or x = 1  →  (0, 0) and (1, 1)",
       caption:
         "For y = x and y = x² the substitution gives x² − x = 0. Factorising gives x(x − 1) = 0, so x = 0 or x = 1. The points are (0, 0) and (1, 1), and dividing by x deletes the origin.",
@@ -163,7 +163,7 @@ export const MATHS_SIM_EQUATIONS_QUAD: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "The number of crossings is at most the degree of the substituted equation. Each crossing is a real root of it.",
+        "x is the unknown coordinate, with no unit. The diagram shows that substituting a line into a quadratic gives a quadratic in x with at most two real roots, so a line and a parabola meet at most twice.",
       notation:
         "line into quadratic  →  quadratic in x  →  at most two real roots  →  at most two intersection points",
       caption:

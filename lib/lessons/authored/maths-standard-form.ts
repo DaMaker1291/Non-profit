@@ -132,7 +132,7 @@ export const MATHS_STANDARD_FORM: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The coefficient is at least 1 and less than 10. The exponent records how many places the point moved, and which way.",
+        "Standard form writes a number as a coefficient between 1 and 10 times a power of 10. The equations show 3,600,000 = 3.6 × 10⁶ and 0.00042 = 4.2 × 10⁻⁴.",
       notation: "3,600,000 = 3.6 × 10⁶   ·   0.00042 = 4.2 × 10⁻⁴",
       caption:
         "For 3,600,000 the point moves six places left, so the exponent is positive six. For 0.00042 it moves four places right, so the exponent is negative four. The digits never change. Only the scale is recorded.",
@@ -141,7 +141,7 @@ export const MATHS_STANDARD_FORM: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Multiplication multiplies the coefficients and adds the powers. If the new coefficient leaves the range, move one factor of ten into the exponent.",
+        "To multiply standard form, multiply the coefficients and add the powers of 10. The calculation shows (3 × 10⁵) × (4 × 10⁻²) = 12 × 10³, then 12 = 1.2 × 10¹ gives 1.2 × 10⁴.",
       notation: "(3 × 10⁵) × (4 × 10⁻²) = 12 × 10³ = 1.2 × 10⁴",
       caption:
         "The coefficients give 12 and the powers give 10³. Write 12 as 1.2 × 10¹, which adds one to the exponent. The answer is 1.2 × 10⁴, not 12 × 10³.",
@@ -150,7 +150,7 @@ export const MATHS_STANDARD_FORM: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Division divides the coefficients and subtracts the indices. A coefficient below 1 needs one factor of ten moved back from the power.",
+        "To divide standard form, divide the coefficients and subtract the powers of 10. The calculation shows (6 × 10⁷) ÷ (3 × 10³) = 2 × 10⁴ and (2 × 10³) ÷ (8 × 10⁵) = 2.5 × 10⁻³.",
       notation: "(6 × 10⁷) ÷ (3 × 10³) = 2 × 10⁴   ·   (2 × 10³) ÷ (8 × 10⁵) = 0.25 × 10⁻² = 2.5 × 10⁻³",
       caption:
         "The first division gives a coefficient already in range. The second gives 0.25. Multiply it by ten and drop the exponent by one. The value does not change.",
@@ -159,7 +159,7 @@ export const MATHS_STANDARD_FORM: AuthoredLesson = {
       id: "r4",
       kind: "maths.number-line",
       body:
-        "On a logarithmic scale, each power of ten sits the same distance from the next. Equal distances mean equal factors, not equal gaps.",
+        "On a logarithmic scale, each power of ten sits the same distance from the next, because equal distances mean equal factors. The line shows 10⁰ to 10¹ is a factor of ten, just like 10² to 10³.",
       notation: "10⁰ —— 10¹ —— 10² —— 10³   ·   each step is ×10",
       caption:
         "A jump from 10² to 10³ is a factor of ten. So is a jump from 10⁰ to 10¹. That is why comparing exponents compares orders of magnitude. It also explains why one exponent step dwarfs a small coefficient change.",

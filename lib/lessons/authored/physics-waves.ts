@@ -107,16 +107,16 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "Wave speed is the distance one complete oscillation travels each second. Frequency counts the oscillations. Wavelength measures one of them. Their product is the speed, because hertz is per second and wavelength is metres.",
+        "Wave speed is the distance one oscillation travels in a second; frequency is oscillations per second (hertz); wavelength is the length of one oscillation (metres). The equation says wave speed equals frequency times wavelength.",
       notation: "wave speed = frequency × wavelength",
       caption:
-        "A wave with a frequency of 4.0 Hz and a wavelength of 0.75 m travels 4.0 × 0.75 = 3.0 m/s. The unit is metres per second, because hertz counts per second and wavelength counts metres.",
+        "A wave with frequency 4.0 hertz and wavelength 0.75 metres travels 4.0 × 0.75 = 3.0 metres per second. Hertz counts per second and wavelength counts metres, so the product is metres per second.",
     },
     {
       id: "r2",
       kind: "physics.equation",
       body:
-        "The period is the time for one complete oscillation. It is the reciprocal of the frequency, so a higher frequency gives a shorter period.",
+        "The period is the time for one complete oscillation, in seconds. The equation says period equals 1 divided by frequency, so a higher frequency gives a shorter period.",
       notation: "period = 1 / frequency",
       caption:
         "A frequency of 2 Hz means two oscillations each second, so one oscillation takes 0.5 s. A frequency of 10 Hz means ten each second, which gives a period of 0.1 s. The period is a time, so it is measured in seconds.",
@@ -125,7 +125,7 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "Each quantity has its own unit. The units are how you check that the equation was used correctly. A bare number cannot tell you which one it is. It could be a frequency, a wavelength or a speed.",
+        "Each wave quantity has its own unit: frequency in hertz, period in seconds, wavelength and amplitude in metres, and wave speed in metres per second. The units show that multiplying hertz by metres gives metres per second.",
       notation:
         "frequency: Hz · period: s · wavelength: m · amplitude: m · wave speed: m/s",
       caption:
@@ -135,7 +135,7 @@ export const PHYSICS_WAVES: AuthoredLesson = {
       id: "r4",
       kind: "physics.model",
       body:
-        "One wave has a pattern in space and a pattern in time. Either one can describe it. Wavelength is the repeat in space. Period is the repeat in time. Speed joins the two.",
+        "The diagram shows transverse waves (oscillation perpendicular to travel) and longitudinal waves (oscillation parallel to travel). A wave repeats every wavelength in space and every period in time, so speed = wavelength ÷ period.",
       notation:
         "transverse: oscillation perpendicular to travel\nlongitudinal: oscillation parallel to travel\none wavelength per period → speed = wavelength / period",
       caption:

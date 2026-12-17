@@ -118,7 +118,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
       id: "r2",
       kind: "physics.equation",
       body:
-        "The area under a velocity–time graph is the displacement. A rectangle contributes height times width, and a triangle contributes one half times base times height.",
+        "The area under a velocity–time graph shows the displacement. A rectangle's area is height times width, and a triangle's area is one half times base times height.",
       notation: "displacement = area under velocity–time graph",
       caption:
         "A velocity of 8 m/s held for 6 s gives an area of 48 m. A velocity rising steadily from zero to 8 m/s over 4 s gives a triangle of area 16 m. The area's unit is metres because metres per second multiplied by seconds is metres.",
@@ -127,7 +127,7 @@ export const PHYSICS_MOTION: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "Every reading from a motion graph carries a unit, and the unit is how you check that you have read the right feature. A bare number cannot tell you whether it is a distance, a speed or an acceleration.",
+        "Every motion-graph reading has a unit, and the unit tells you which quantity you read. Acceleration's unit m/s² means metres per second squared; a bare number cannot tell distance from speed.",
       notation:
         "distance: m · time: s · speed: m/s · velocity: m/s · acceleration: m/s²",
       caption:

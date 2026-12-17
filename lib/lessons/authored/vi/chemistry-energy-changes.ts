@@ -93,9 +93,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "chemistry.equation",
-      "body": "Phương trình cân bằng xác định có bao nhiêu liên kết bị phá vỡ và có bao nhiêu hình thức. Một phân tử hydro và một phân tử clo tổng cộng phá vỡ ba liên kết. Hai phân tử hydro clorua sau đó tạo thành hai liên kết mới.",
+      "body": "H là hiđro; Cl là clo. Phương trình cho biết H₂ + Cl₂ → 2HCl: một phân tử H₂ và một Cl₂ phá vỡ 3 liên kết, rồi tạo 2 liên kết H–Cl mới.",
       "notation": "H₂ + Cl₂ → 2HCl",
-      "caption": "Phương trình được cân bằng. Mỗi bên có hai nguyên tử hydro và hai nguyên tử clo. Sử dụng H–H 436, Cl–Cl 243 và H–Cl 432 kJ/mol. Sau đó là ΔH = 679 − 864 = −185 kJ/mol.",
+      "caption": "Mỗi bên có 2 nguyên tử H và 2 nguyên tử Cl nên phương trình cân bằng. Dùng năng lượng liên kết H–H 436, Cl–Cl 243 và H–Cl 432 kJ/mol cho kết quả 679 − 864 = −185 kJ/mol.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -134,23 +134,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "chemistry.calculation",
-      "body": "Phương trình đo nhiệt lượng tính lượng nhiệt mà nước thu được. Khối lượng phải tính bằng gam. Nhiệt dung riêng phải tính bằng joules trên gam trên độ. Sự thay đổi nhiệt độ phải tính bằng độ C. Kết quả là joules.",
+      "body": "q là nhiệt lượng (J); m là khối lượng (g); c là nhiệt dung riêng (J/g°C); ΔT là nhiệt độ thay đổi (°C), cho biết nhiệt lượng bằng khối lượng nhân nhiệt dung riêng nhân nhiệt độ thay đổi.",
       "notation": "q = m × c × ΔT",
-      "caption": "Nước có khối lượng 100 g và ấm lên bởi 6,8 °C. Sau đó q = 100 × 4,18 × 6,8 = 2842,4 J. Đó là nhiệt lượng của lượng phản ứng. Nó chưa phải là một sự thay đổi enthalpy trên mỗi mol."
+      "caption": "Nước 100 g ấm lên 6,8 °C nên q = 100 × 4,18 × 6,8 = 2842,4 J. Đó là nhiệt lượng của phản ứng, chưa phải biến thiên enthalpy trên mỗi mol."
     },
     {
       "id": "r3",
       "kind": "chemistry.particle-model",
-      "body": "Ở cực đại, các hạt va chạm có đủ năng lượng để bắt đầu phá vỡ liên kết cũ. Đỉnh cao là trạng thái chuyển tiếp. Nó không phải là một sản phẩm ổn định. Các hạt không chạm tới nó sẽ bị bật ra không thay đổi. Đó là lý do tại sao một phản ứng thuận lợi vẫn có thể diễn ra chậm.",
+      "body": "Đỉnh đường cong là trạng thái chuyển tiếp, không phải sản phẩm bền. Hình cho biết hạt phải va chạm đủ mạnh để vượt rào, nên phản ứng thuận lợi vẫn có thể chậm.",
       "notation": "chất phản ứng → trạng thái chuyển tiếp → sản phẩm",
-      "caption": "Rào cản là năng lượng hoạt hóa. Hiệu giữa mức chất phản ứng và mức sản phẩm là ΔH. Chất xúc tác làm giảm rào cản. Nó không thay đổi sự khác biệt."
+      "caption": "Rào năng lượng là năng lượng hoạt hóa; hiệu năng lượng giữa chất phản ứng và sản phẩm là enthalpy của phản ứng. Chất xúc tác làm thấp rào nhưng không đổi hiệu năng lượng đó."
     },
     {
       "id": "r4",
       "kind": "chemistry.formula",
-      "body": "Sổ cái liên kết là một phép trừ và thứ tự rất quan trọng. Thêm mọi liên kết bị phá vỡ trong các chất phản ứng. Thêm mọi liên kết được hình thành trong các sản phẩm. Sau đó trừ tổng số thứ hai từ số thứ nhất. Kết quả âm tính có nghĩa là các liên kết hình thành được giải phóng nhiều hơn các liên kết bị phá vỡ được hấp thụ.",
+      "body": "ΔH là sự thay đổi enthalpy, tính bằng kJ/mol; Σ là tổng, không đơn vị. Công thức cho biết ΔH bằng tổng năng lượng liên kết bị phá vỡ trừ tổng năng lượng liên kết được tạo thành.",
       "notation": "ΔH = Σ(năng lượng liên kết bị phá vỡ) − Σ(năng lượng liên kết được tạo thành)",
-      "caption": "Đối với H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. Câu trả lời là một ước tính. Enthalpy liên kết là giá trị trung bình, không phải giá trị cho phản ứng này."
+      "caption": "Với H₂ + Cl₂ → 2HCl, kết quả là 679 − 864 = −185 kJ/mol. Đây là giá trị trung bình từ năng lượng liên kết, không phải giá trị đo riêng cho phản ứng này."
     }
   ],
   "workedExamples": [

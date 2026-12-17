@@ -83,28 +83,28 @@ export const PHYSICS_EM_INDUCTION = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "The voltage ratio across an ideal transformer equals the ratio of turns on the primary and secondary coils.",
+        "V is voltage in volts; N is the turns count, no unit; p and s are primary and secondary coil labels, no unit. The formula says primary voltage over secondary voltage equals primary turns over secondary turns.",
       notation: "Vp/Vs = Np/Ns",
       caption:
-        "With 240 V on 1,200 primary turns and 100 secondary turns, Vs = 240 × 100/1,200 = 20 V.",
+        "With 240 volts across 1,200 primary turns and 100 secondary turns, the secondary voltage is 240 × 100/1,200 = 20 volts.",
     },
     {
       id: "r2",
       kind: "physics.equation",
       body:
-        "Ideal transformer power is conserved: the primary power equals the secondary power.",
+        "V is voltage in volts and I is current in amperes; p and s label primary and secondary coils. The equation says primary V times primary I equals secondary V times secondary I, so ideal power is conserved.",
       notation: "VpIp = VsIs",
       caption:
-        "A 23 V secondary delivering 2 A uses 46 W, so a 230 V primary draws 0.2 A. The voltage falls by ten times and the current rises by ten times.",
+        "A 23 volt secondary delivering 2 amperes uses 46 watts, so a 230 volt primary draws 0.2 amperes. The voltage falls by ten times and the current rises by ten times.",
     },
     {
       id: "r3",
       kind: "physics.units",
       body:
-        "Voltage is measured in volts, current in amperes, power in watts and turns are counted, not measured in a physical unit.",
+        "V is voltage in volts (V); I is current in amperes (A); P is power in watts (W); N is turns count, with no unit. The key shows the units; the turns ratio has no unit.",
       notation: "V: V · I: A · P: W · N: turns",
       caption:
-        "The turns ratio is dimensionless, so the voltage unit is unchanged by the ratio. A transformer changes the size of the voltage, not its unit.",
+        "The turns ratio has no unit, so it does not change the voltage unit. A transformer changes the size of the voltage, not its unit.",
     },
   ],
   workedExamples: [
@@ -388,16 +388,16 @@ export const PHYSICS_THERMAL_PHYSICS = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "The energy transferred to change a substance's temperature depends on its mass, specific heat capacity and temperature change.",
+        "E is energy transferred in joules; m is mass in kilograms; c is specific heat capacity in joules per kilogram per degree Celsius; ΔT is temperature change in degrees Celsius. The formula says energy equals mass times c times ΔT.",
       notation: "E = mcΔT",
       caption:
-        "For 2 kg of water with c = 4,200 J/kg°C and ΔT = 10 °C, E = 84,000 J. The unit of c makes the result a joule.",
+        "For 2 kilograms of water with c = 4,200 joules per kilogram per degree Celsius and ΔT = 10 degrees Celsius, E = 84,000 joules. The unit of c makes the result a joule.",
     },
     {
       id: "r2",
       kind: "physics.equation",
       body:
-        "The energy needed for a state change depends on the mass and the specific latent heat. The temperature does not change during the process.",
+        "E is energy transferred in joules; m is mass in kilograms; L is specific latent heat in joules per kilogram. The formula E = mL says energy equals mass times specific latent heat during a state change.",
       notation: "E = mL",
       caption:
         "For 0.5 kg of ice with L = 334,000 J/kg, E = 167,000 J. The energy breaks the arrangement rather than raising the temperature.",
@@ -406,7 +406,7 @@ export const PHYSICS_THERMAL_PHYSICS = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Energy is measured in joules, mass in kilograms, temperature change in degrees Celsius and specific heat capacity in joules per kilogram per degree Celsius.",
+        "E is energy in J; m is mass in kg; ΔT is temperature change in °C; c is specific heat capacity in J/(kg°C); L is latent heat in J/kg. The key shows the units.",
       notation: "E: J · m: kg · ΔT: °C · c: J/(kg°C) · L: J/kg",
       caption:
         "Multiplying kilograms by joules per kilogram per degree Celsius by degrees Celsius leaves joules. Latent heat omits the temperature factor because temperature is constant.",
@@ -705,25 +705,25 @@ export const PHYSICS_PRESSURE_FLUIDS = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "Pressure is the force perpendicular to a surface divided by the contact area.",
+        "P is pressure in pascals; F is force in newtons; A is contact area in square metres. The formula P = F/A says pressure equals force divided by area.",
       notation: "P = F/A",
       caption:
-        "A 600 N force on 0.02 m² gives 30,000 Pa. The same force on 0.2 m² gives 3,000 Pa, so the larger area lowers the pressure.",
+        "A 600 newton force on 0.02 square metres gives 30,000 pascals; the same force on 0.2 square metres gives 3,000 pascals. A larger area lowers the pressure.",
     },
     {
       id: "r2",
       kind: "physics.equation",
       body:
-        "The pressure due to a fluid column depends on density, gravitational field strength and depth.",
+        "P is fluid pressure in pascals; ρ is density in kilograms per cubic metre; g is gravitational field strength in newtons per kilogram; h is depth in metres. The formula says pressure equals density times g times depth.",
       notation: "P = ρgh",
       caption:
-        "Water of density 1,000 kg/m³ at 5 m gives 49,000 Pa. Doubling the depth doubles this pressure because the column is twice as tall.",
+        "Water of density 1,000 kilograms per cubic metre at 5 metres depth gives 49,000 pascals. Doubling the depth doubles the pressure because the column is twice as tall.",
     },
     {
       id: "r3",
       kind: "physics.units",
       body:
-        "Pressure is measured in pascals, force in newtons, area in square metres, density in kilograms per cubic metre and depth in metres.",
+        "P is pressure in Pa; F is force in N; A is area in metres squared (m²); ρ is density in kilograms per metre cubed (kg/m³); h is depth in metres; m is metres. The key shows the units.",
       notation: "P: Pa · F: N · A: m² · ρ: kg/m³ · h: m",
       caption:
         "One pascal is one newton per square metre. Multiplying kilograms per cubic metre by metres per second squared by metres also gives newtons per square metre.",

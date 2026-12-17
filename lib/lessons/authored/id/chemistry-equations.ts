@@ -87,9 +87,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "chemistry.equation",
-      "body": "Metana terbakar sepenuhnya dalam oksigen. Satu karbon, empat hidrogen dan empat oksigen duduk di setiap sisi.",
+      "body": "C adalah karbon, H adalah hidrogen, dan O adalah oksigen, semuanya tanpa satuan. Persamaan menunjukkan CH₄ + 2O₂ → CO₂ + 2H₂O: satu atom karbon, empat atom hidrogen, dan empat atom oksigen ada di kedua sisi.",
       "notation": "CH₄ + 2O₂ → CO₂ + 2H₂O",
-      "caption": "Koefisien adalah jumlahnya. ubah dua di depan O₂ dan oksigen tidak lagi seimbang. ubah subskrip dalam H₂O dan Anda memiliki hidrogen peroksida, bukan air.",
+      "caption": "Metana terbakar sempurna menjadi karbon dioksida dan air. Jumlah setiap jenis atom sama di kiri dan di kanan, jadi persamaannya sudah seimbang.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -111,23 +111,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "chemistry.equation",
-      "body": "Propane terbakar sepenuhnya, menyeimbangkan karbon dulu, kemudian menyeimbangkan hidrogen, menghitung oksigen terakhir.",
+      "body": "C adalah karbon, H adalah hidrogen, dan O adalah oksigen, semuanya tanpa satuan. Persamaan menunjukkan C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, dengan 3 karbon, 8 hidrogen, dan 10 oksigen di kedua sisi.",
       "notation": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
-      "caption": "karbon memaksa 3 CO₂. hidrogen memaksa 4 H₂O. oksigen tersisa untuk dihitung. tiga kali dua ditambah 4 kali satu adalah 10 atom oksigen. itu adalah 5 molekul O₂."
+      "caption": "Setarakan karbon lebih dulu dengan 3 CO₂, lalu hidrogen dengan 4 H₂O. Oksigen di kanan berjumlah 10 atom, sehingga dibutuhkan 5 molekul O₂."
     },
     {
       "id": "r3",
       "kind": "chemistry.particle-model",
-      "body": "Reaksi yang sama seperti partikel. Satu molekul metana dan dua molekul oksigen duduk di sebelah kiri. Satu molekul karbon dioksida dan dua molekul air duduk di sebelah kanan. Setiap atom dapat dilacak dari kiri ke kanan.",
+      "body": "C adalah karbon, H adalah hidrogen, dan O adalah oksigen, semuanya tanpa satuan. Model partikel menunjukkan 1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O, dengan atom yang sama ditata ulang.",
       "notation": "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (particle counts)",
-      "caption": "Tidak ada yang diciptakan, tidak ada yang hilang, atom-atom disusun ulang, persamaan simbol mengompres gambar ini menjadi satu baris."
+      "caption": "Gambar partikel menunjukkan satu molekul metana dan dua molekul oksigen di kiri. Di kanan ada satu molekul karbon dioksida dan dua molekul air; semua atom hanya berpindah susunan."
     },
     {
       "id": "r4",
       "kind": "chemistry.calculation",
-      "body": "Tiga langkah dari massa satu zat ke massa yang lain.",
+      "body": "Mᵣ adalah massa rumus relatif, tanpa satuan; m adalah massa dalam gram; n adalah jumlah zat dalam mol. Urutan perhitungan menunjukkan n = m ÷ Mᵣ untuk mencari mol, lalu rasio persamaan yang setara, lalu m = n × Mᵣ untuk mencari massa zat lain.",
       "notation": "n = m / Mᵣ → ratio from the balanced equation → m = n × Mᵣ",
-      "caption": "Pembagian dengan massa rumus relatif untuk mencapai mol. Gunakan rasio persamaan. Perkalikan dengan massa rumus relatif lainnya untuk kembali ke gram. Melompat langkah pertama adalah kesalahan yang dihindari caption ini."
+      "caption": "Bagi massa zat pertama dengan Mᵣ untuk mendapat n. Gunakan perbandingan mol dari persamaan, lalu kalikan dengan Mᵣ zat kedua untuk mendapat massa dalam gram."
     }
   ],
   "workedExamples": [

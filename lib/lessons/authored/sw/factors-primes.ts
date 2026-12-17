@@ -108,7 +108,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Jozi za vigawo vya 36, zimeandikwa kama ukweli wa kuzidisha. Kila jozi huigawanya 36 bila baki.",
+        "Orodha inaonyesha jozi zote za vigawo vya 36, kuanzia 1 × 36 hadi 6 × 6. Inasema kwamba kila jozi huzidisha kupata 36 bila baki, na 6 × 6 ni jozi ya mraba inayoonekana mara moja.",
       notation:
         "1 × 36 = 36\n2 × 18 = 36\n3 × 12 = 36\n4 × 9 = 36\n6 × 6 = 36",
       caption:
@@ -118,7 +118,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Mstatili wenye upana wa vigae 4 na urefu wa vigae 9 hutumia vigae 36. Ukaugeuza, una upana wa 9 na urefu wa 4. Hiyo ni jozi ile ile ya vigawo kwa mpangilio mwingine.",
+        "Mstatili wenye vipande 4 kwa 9 vina jumla ya vipande 36. Inaonyesha kwamba jozi ya vigawo 4 na 9 ni zao moja la 36, na kugeuza mstatili hakubadilishi eneo.",
       notation: "4 × 9 = 36",
       caption:
         "Eneo ni zao la urefu wa pande mbili. Kila jozi ya vigawo vya 36 ni mstatili wenye pande hizo. Kwa hiyo 'jozi ya vigawo' inahusu umbo pia na hesabu pia.",
@@ -127,7 +127,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Mti wa vigawo wa 36. Vunja 36 kuwa 4 × 9. Vunja 4 kuwa 2 × 2. Vunja 9 kuwa 3 × 3. Majani ya namba za kwanza yamezungushiwa mviringo katika njia iliyoandikwa.",
+        "Mti wa vigawo unavunja 36 hatua kwa hatua hadi vipengele vyote vya mwisho ni namba za kwanza. Inaonyesha kwamba 36 = 2 × 2 × 3 × 3, ambayo inaweza kuandikwa kwa kipeo kama 2² × 3².",
       notation:
         "36 = 4 × 9\n4 = 2 × 2\n9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²",
       caption:
@@ -137,7 +137,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.number-line",
       body:
-        "Vizidishio vya 6 na vizidishio vya 8, vimewekwa alama kutoka sifuri. Namba ya kwanza katika orodha zote mbili ni 24. Kwa hiyo 24 ni kizidishio kidogo zaidi cha pamoja.",
+        "LCM ni kizidishio kidogo cha pamoja, bila kipimo; 6 na 8 ni namba zinazolinganishwa. Inaonyesha kwamba vizidishio vya kwanza vinavyokutana ni 24, kwa hiyo LCM(6, 8) = 24.",
       notation:
         "6: 6, 12, 18, 24, 30, ...\n8: 8, 16, 24, 32, ...\nLCM(6, 8) = 24",
       caption:

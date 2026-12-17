@@ -100,31 +100,31 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Cada ley se ve cuando escribes las copias. La ley de la multiplicación junta dos grupos de copias. La ley de la división cancela copias. La ley de la potencia de una potencia cuenta grupos de copias.",
+        "a es la base, sin unidad; a² es a × a y a³ es a × a × a. Las leyes de las potencias dicen que a² × a³ = a⁵, a⁵ ÷ a² = a³ y (a²)³ = a⁶.",
       notation:
         "a² × a³ = (a·a)(a·a·a) = a⁵   ·   a⁵ ÷ a² = a³   ·   (a²)³ = a⁶   ·   3a² × 4a³ = 12a⁵",
       caption:
-        "La primera línea tiene dos copias y después tres copias. Son cinco en total, así que los índices se suman. La segunda línea cancela dos de las cinco copias. Quedan tres, así que los índices se restan. La tercera línea son tres grupos de dos copias. Son seis en total, así que los índices se multiplican. El coeficiente 3 × 4 va aparte. Cuenta términos enteros, no copias de a.",
+        "Multiplicar suma copias: a² × a³ tiene cinco copias de a. Dividir cancela copias y (a²)³ cuenta tres grupos de dos copias: seis en total.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Una lista decreciente de potencias muestra los índices cero y negativos. Siguen el mismo patrón. No son definiciones nuevas.",
+        "La lista muestra potencias de 2 desde 2⁵ = 32 hasta 2⁻² = 1/4: cada término es el anterior dividido por 2. La tabla dice que 2⁰ = 1, y un exponente negativo indica una división, como 2⁻¹ = 1/2.",
       notation:
         "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4   ·   cada término es el anterior dividido por 2",
       caption:
-        "Cada paso divide por 2. Pasar de 2¹ obliga a 2⁰ = 1. Después 2⁻¹ = 1/2 y 2⁻² = 1/4. Los valores siguen siendo positivos. Solo el índice se vuelve negativo. Un índice negativo registra una división, no un número negativo.",
+        "Cada paso divide por 2: de 2¹ se pasa a 2⁰ = 1 y luego a 2⁻¹ = 1/2. El exponente negativo registra una división, no un número negativo.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Un índice fraccionario se lee en dos partes. El denominador saca la raíz. Después el numerador eleva el resultado a una potencia.",
+        "a es la base, sin unidad; el denominador saca la raíz (raíz cuadrada si es 2) y el numerador eleva a una potencia. La ecuación dice que aᵐ⁄ⁿ = (ⁿ√a)ᵐ.",
       notation:
         "16³⁄⁴ = (⁴√16)³ = 2³ = 8   ·   27²⁄³ = (³√27)² = 3² = 9   ·   aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
       caption:
-        "El orden es una elección, no una regla. Puedes sacar la raíz antes o después de la potencia. Sacar la raíz primero mantiene los números pequeños. La raíz cuarta de 16 es 2, después 2³ es 8. Elevar primero daría la raíz cuarta de 4096. Es el mismo 8, pero más difícil de ver.",
+        "El orden es una elección: puedes sacar la raíz antes o después de la potencia. Sacar la raíz primero mantiene pequeños los números: la raíz cuarta de 16 es 2 y 2³ = 8.",
     },
   ],
 

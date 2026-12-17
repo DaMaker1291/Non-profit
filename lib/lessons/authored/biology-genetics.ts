@@ -116,41 +116,41 @@ export const BIOLOGY_GENETICS: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "A gene is a section of DNA whose sequence specifies the order of amino acids in a protein, or the structure of a functional RNA. That sequence matters because the protein it encodes can act as an enzyme, a structural component or a signalling molecule, which lets the gene affect a characteristic of the cell or organism. A change in the DNA sequence can change the protein, but the link from gene to phenotype is not a straight line: several genes and the environment can influence the same characteristic.",
+        "DNA is the coded genetic material, with no unit; RNA is a working copy of DNA, with no unit. The diagram shows DNA → RNA → protein: it allows cell activity changes and makes a phenotype (a visible feature).",
       notation:
         "DNA → gene → RNA → protein → cell activity → phenotype",
       caption:
-        "The arrow is a chain of dependence, not a claim that one gene alone determines a complex human trait. The gene specifies a product; the phenotype emerges from the product working in a cell and an environment.",
+        "The arrows show how DNA leads to a working protein. A phenotype is the visible feature that emerges when the protein works in a cell and its environment.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "Meiosis halves the chromosome number because the homologous chromosomes separate in the first division, so each daughter cell receives one chromosome from each pair. Crossing over and independent assortment shuffle the alleles before that separation, which is why the gametes are genetically different from one another. The second division separates the sister chromatids, producing four haploid cells from one diploid cell.",
+        "n is the number of chromosomes in one set, with no unit; 2n is a diploid cell with two sets. The diagram shows meiosis causes homologous chromosomes to separate into two n cells, then chromatids separating into four haploid gametes.",
       notation:
         "diploid cell (2n) → homologous chromosomes separate → two haploid cells (n) → sister chromatids separate → four gametes (n)",
       caption:
-        "The halving is the point: a gamete carries one allele of each gene, so fertilisation can restore the diploid number without doubling the chromosome set.",
+        "Meiosis halves the chromosome number, so each gamete gets one chromosome from each pair. Fertilisation restores two sets, giving a diploid cell again.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "In a cross between two heterozygous parents, each parent produces two kinds of gamete in equal proportion because the two alleles separate during meiosis. Fertilisation combines one gamete from each parent at random, so the four possible combinations are equally likely. The resulting genotypes are one PP, two Pp and one pp, which gives three dominant phenotypes to one recessive phenotype if the alleles show a simple dominant-recessive relationship.",
+        "P is the dominant purple gene version (no unit); p is the recessive white gene version (no unit). The diagram shows how a cross Pp × Pp causes PP, Pp, Pp and pp: three purple plants to one white plant.",
       notation:
         "Pp × Pp → gametes P and p from each parent → PP, Pp, Pp, pp → 1 PP : 2 Pp : 1 pp → 3 purple : 1 white",
       caption:
-        "The square lists possibilities, not results that must occur in a family of four. The ratio is an expectation over many independent fertilisations.",
+        "The square shows possible offspring, not a promise for one family of four. Three purple to one white is the chance for each offspring when both parents are Pp.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "A test cross is used to find whether a dominant-looking organism is homozygous or heterozygous. The unknown organism is crossed with a homozygous recessive partner because that partner can contribute only a recessive allele, so any recessive offspring must have received the other recessive allele from the unknown parent. If recessive offspring appear, the unknown parent was heterozygous. If all the offspring show the dominant phenotype, the unknown parent may be homozygous, but the conclusion depends on the number of offspring: a heterozygous parent can produce an all-dominant run by chance.",
+        "P is the dominant purple gene version (no unit); p is the recessive white gene version (no unit). A test cross crosses the unknown purple plant with a white plant (pp), which can give only p. The diagram shows that white offspring prove the unknown carried p, while all-purple offspring in a large sample suggest PP but do not prove it.",
       notation:
         "unknown purple × white (pp) → white offspring prove the unknown carried p; all purple offspring in a large sample suggest PP, not proof",
       caption:
-        "The test is a comparison between two possible genotypes, and the evidence is the offspring ratio. A small family is weak evidence because chance can hide the recessive allele.",
+        "The test compares two possibilities, and the evidence is the offspring ratio. A small family is weak evidence because chance can hide the recessive gene version.",
     },
   ],
 

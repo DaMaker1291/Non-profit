@@ -104,9 +104,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Faktor kuadrat dapat meninggalkan akar. Akar suatu produk adalah produk akar. Itulah aturan produk. Faktor kuadrat terbesar memberikan surd paling sederhana.",
+      "body": "Aturan akar menunjukkan √72 = √(36 × 2) = √36 × √2 = 6√2. Faktor 36 adalah kuadrat sempurna, sehingga akarnya bilangan bulat 6.",
       "notation": "√72 = √(36 × 2) = √36 × √2 = 6√2",
-      "caption": "Faktor 36 adalah kuadrat sempurna. akarnya adalah bilangan bulat 6. Faktor 2 tidak memiliki faktor kuadrat kecuali 1. Jadi 6√2 sepenuhnya disederhanakan.",
+      "caption": "36 adalah kuadrat sempurna dan akar kuadratnya 6. Faktor 2 tidak punya faktor kuadrat lain selain 1, jadi 6√2 sudah paling sederhana.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -137,23 +137,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Seperti surds menambahkan dengan mengumpulkan koefisien. Tidak seperti surds tinggal terpisah. Sederhanakan terlebih dahulu, dan surd bersama mungkin muncul.",
+      "body": "Aturan akar menunjukkan √18 + √8 = 3√2 + 2√2 = 5√2, karena kedua suku memuat √2 yang sama. Suku √2 dan √3 tidak dapat dijumlahkan karena akarnya berbeda.",
       "notation": "√18 + √8 = 3√2 + 2√2 = 5√2 · √2 + √3 cannot be combined",
-      "caption": "Jumlah pertama memiliki lima salinan satu surd. Yang kedua memiliki dua surd yang berbeda. Jumlah mereka tidak merupakan akar dari jumlah."
+      "caption": "Sederhanakan setiap akar lebih dulu: √18 = 3√2 dan √8 = 2√2. Suku dengan akar sama dijumlahkan, sedangkan √2 dan √3 tetap terpisah."
     },
     {
       "id": "r3",
       "kind": "maths.proof",
-      "body": "Rasionalkan dikalikan dengan bentuk satu. Dengan dua istilah di bagian bawah, konjugat menghilangkan istilah silang.",
+      "body": "Perkalian dengan bentuk sekawan menunjukkan 1/(3 + √2) = (3 − √2)/7. Mengalikan atas dan bawah dengan 3 − √2 menghilangkan akar di penyebut karena (3 + √2)(3 − √2) = 9 − 2 = 7.",
       "notation": "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
-      "caption": "Bagian bawah menjadi 7, karena istilah surd membatalkan. Bagian atas juga berubah. Nilai pecahan tidak, karena dikalikan dengan 1."
+      "caption": "Penyebut 3 + √2 dikalikan dengan sekawannya, 3 − √2, sehingga akar hilang dan penyebut menjadi 7. Pembilang juga dikalikan dengan bentuk yang sama agar nilainya tetap."
     },
     {
       "id": "r4",
       "kind": "maths.expression",
-      "body": "Perbandingan kuadrat adalah dua ekspresi surd. Ekspresi adalah jumlah atau produk tanpa tanda setara. Dua ekspresi positif dengan kuadrat yang berbeda adalah angka yang berbeda.",
+      "body": "Perbandingan menunjukkan (√2 + √3)² = 5 + 2√6, yang kira-kira 9.899, sedangkan (√5)² = 5. Dengan menaikkan jumlah dua akar ke pangkat dua, muncul suku silang 2√6, sehingga akar tidak bisa dijumlahkan biasa.",
       "notation": "(√2 + √3)² = 5 + 2√6 ≈ 9.899 · (√5)² = 5",
-      "caption": "Jadi, √2 + √3 bukan √5. Istilah silang 2√6 adalah alasan."
+      "caption": "Nilai 5 + 2√6 kira-kira 9.899, jauh dari 5. Suku silang 2√6 muncul saat menjabarkan kuadrat, jadi √2 + √3 bukan √5."
     }
   ],
   "workedExamples": [

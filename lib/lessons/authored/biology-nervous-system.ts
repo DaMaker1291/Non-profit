@@ -119,41 +119,41 @@ export const BIOLOGY_NERVOUS_SYSTEM: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "A motor neurone has dendrites that receive signals, a cell body with the nucleus, a long axon that carries the impulse away and terminal branches that form synapses. The axon is wrapped in a myelin sheath that insulates it and restricts ion movement to the nodes of Ranvier, which allows the impulse to be conducted by saltatory conduction rather than continuously along every part of the membrane. The structure therefore serves speed and direction: signals enter at the dendrites, travel along the axon and leave at the terminals.",
+        "Motor neurones send signals one way: dendrites receive, the cell body holds the nucleus, and the axon carries signals to synapses. Its myelin sheath insulates the axon, so that the impulse jumps between nodes of Ranvier (gaps) and travels faster.",
       notation:
         "dendrites → cell body → axon (myelin sheath, nodes of Ranvier) → axon terminals → synapse",
       caption:
-        "The myelin does not carry the signal itself. It reduces the membrane area that must be depolarised, so the impulse effectively jumps between nodes and arrives sooner.",
+        "Myelin does not carry the signal itself. It stops charge leaking across the axon between the gaps, so the impulse jumps from node to node and arrives sooner.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "An impulse arriving at the presynaptic terminal causes calcium ions to enter, which causes vesicles to fuse with the membrane and release neurotransmitter into the synaptic cleft. The transmitter diffuses across the gap and binds to receptors on the postsynaptic membrane, so that a new electrical change can start in the next cell. The junction is one-way because transmitter vesicles are present only on the sending side and receptors are present only on the receiving side.",
+        "Ca is calcium, with no unit; Ca²⁺ is a calcium ion with a 2+ charge (the ² is a charge, not squared). The diagram shows Ca²⁺ entering so that vesicles release neurotransmitter and receptors pass the signal on.",
       notation:
         "impulse → Ca²⁺ entry → vesicle fusion → neurotransmitter release → diffusion across cleft → receptor binding → postsynaptic impulse or inhibition",
       caption:
-        "The chemical step is not a delay that the body forgot to remove. It is what allows the signal to cross a gap, be filtered and be directed one way.",
+        "A neurotransmitter is a chemical messenger that crosses the synapse (the gap between nerve cells). The chemical step lets the signal cross the gap, be filtered, and go only one way.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "In a spinal withdrawal reflex, a sensory neurone carries the impulse from the receptor to the spinal cord, where a relay neurone connects to a motor neurone. The motor neurone carries the impulse to the effector, so the muscle contracts and the body moves away from the harmful stimulus before the brain has produced a conscious decision. The pathway is faster because it has fewer synapses and less processing than a voluntary response, not because the signal travels through a different kind of electricity.",
+        "A reflex arc carries an impulse from receptor to spinal cord through a sensory neurone, then through relay and motor neurones to an effector (muscle). The diagram shows this path is faster because it has fewer synapses and less processing.",
       notation:
         "receptor → sensory neurone → relay neurone (spinal cord) → motor neurone → effector → response",
       caption:
-        "The brain is informed by other sensory branches, but it is not needed to start this protective movement. That is why the hand can move before the person feels the pain.",
+        "A reflex is faster than a conscious response because it uses fewer synapses and less processing; the brain is told afterwards. That is why a hand can pull away before the person feels the pain.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "A reaction-time experiment compares a participant's mean response under two conditions while keeping the task the same. The ruler is held at the same starting point, released without warning, and caught with the same hand; the fall distance is converted to time; several trials are averaged; and the order of conditions is randomised. A control condition and a larger sample reduce the chance that expectation, practice or fatigue explains the difference. The conclusion must be limited to the effect measured in that sample, not promoted to a claim about all people.",
+        "A reaction-time experiment keeps the task and hand the same, releases the ruler without warning, converts fall distance to time, repeats trials, randomises condition order, and includes a control condition and larger sample. The results show the mean difference between conditions; the conclusion must stay limited to that sample, not claim something about all people.",
       notation:
         "same task + same hand + repeated trials + randomised order + control → mean reaction time → compare conditions → qualified conclusion",
       caption:
-        "A reaction-time difference is evidence about the whole pathway, not a direct measurement of synaptic delay. The method is part of the claim.",
+        "A reaction-time difference reflects the whole pathway from eye to hand, not just one synapse (nerve junction). The method is part of the claim.",
     },
   ],
 

@@ -109,7 +109,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Un couple est un trajet depuis l'origine. Le premier nombre déplace horizontalement. Le second déplace verticalement. Les signes indiquent le sens.",
+        "Chaque couple donne un trajet depuis l'origine : (3 ; -2) va 3 à droite et 2 en bas. La notation montre que (3 ; -2) va 3 à droite et 2 en bas.",
       notation:
         "(3 ; -2) = 3 à droite, 2 en bas   ·   (-3 ; 2) = 3 à gauche, 2 en haut   ·   (0 ; -4) = aucun déplacement horizontal, 4 en bas",
       caption:
@@ -119,17 +119,17 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Une équation donne un y pour chaque x. Un tableau transforme la règle en points. Un point appartient seulement si son couple vérifie la règle.",
+        "x est la coordonnée horizontale et y la coordonnée verticale, sans unité. La notation montre que y = 2x + 1 donne y = 5 pour x = 2, donc (2 ; 5) est sur la droite.",
       notation:
         "y = 2x + 1   ·   x = -1, 0, 1, 2   ·   y = -1, 1, 3, 5   ·   test (2 ; 4) : 2(2) + 1 = 5, pas 4",
       caption:
-        "Le point (2 ; 5) est sur la droite. La règle produit 5 à partir de x = 2. (2 ; 4) est une unité en dessous et échoue au même test. L'ordonnée à l'origine (0 ; 1) est la ligne du tableau où x = 0.",
+        "Le point (2 ; 5) est sur la droite, car 2 × 2 + 1 = 5. Le point (2 ; 4) échoue au même test.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Une droite dont l'équation ne contient que y fixe la hauteur. Elle est donc horizontale. Une droite dont l'équation ne contient que x fixe la position horizontale. Elle est donc verticale.",
+        "x est la coordonnée horizontale et y la coordonnée verticale, sans unité. La notation montre que y = 3 est une droite horizontale et x = -2 une droite verticale, qui se coupent en (-2 ; 3).",
       notation:
         "y = 3 : (0 ; 3), (2 ; 3), (-1 ; 3)   ·   x = -2 : (-2 ; 0), (-2 ; 3), (-2 ; -1)   ·   intersection (-2 ; 3)",
       caption:

@@ -120,9 +120,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "chemistry.formula",
-      "body": "Liên kết này biến khối lượng đo được thành một lượng. Khối lượng mol là khối lượng của một mol. Nó chuyển đổi gram thành mol. Số của nó bằng khối lượng công thức tương đối, không có đơn vị.",
+      "body": "n là số mol; m là khối lượng (gam); M là khối lượng mol (g/mol); Mᵣ là khối lượng tương đối, không đơn vị. Công thức n=m÷M cho biết số mol bằng khối lượng chia khối lượng mol.",
       "notation": "n = m ÷ M m = n × M M tính bằng g/mol Mᵣ không có đơn vị",
-      "caption": "Đối với natri hydroxit, Mr = 23 + 16 + 1 = 40. Vậy M = 40 g/mol. Sau đó là 8,0 g ÷ 40 g/mol = 0,20 mol. Quay lại: 0,20 mol × 40 g/mol = 8,0 g.",
+      "caption": "Với natri hiđroxit, khối lượng mol là 23 + 16 + 1 = 40 g/mol. Vậy 8,0 g ÷ 40 g/mol = 0,20 mol; nhân lại 0,20 mol × 40 g/mol = 8,0 g.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -145,30 +145,30 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "chemistry.formula",
-      "body": "Nồng độ là lượng trên một thể tích dung dịch. Thay đổi âm lượng thành decimet khối trước khi thay thế. Một dm³ là 1000 cm³.",
+      "body": "c là nồng độ tính bằng mol/dm³; n là số mol; V là thể tích tính bằng dm³, tức đề-xi-mét lập phương. Công thức c=n÷V cho biết nồng độ bằng số mol chia thể tích.",
       "notation": "c = n ÷ V n = c × V V tính bằng dm³ cm³ ÷ 1000 = dm³",
-      "caption": "25,0 cm³ = 0,0250 dm³. Vậy 0,100 mol/dm³ × 0,0250 dm³ = 0,00250 mol. Sử dụng 25 dm³ sẽ lớn hơn gấp nghìn lần."
+      "caption": "25,0 cm³ bằng 0,0250 dm³, vì chia cho 1000. Vậy 0,100 mol/dm³ × 0,0250 dm³ = 0,00250 mol; dùng nhầm 25 dm³ sẽ lớn hơn nghìn lần."
     },
     {
       "id": "r3",
       "kind": "chemistry.equation",
-      "body": "Các hệ số là tỉ lệ mol. Chúng không phải là một tỉ lệ khối lượng. Chuyển đổi mọi khối lượng thành mol trước khi bạn sử dụng chúng.",
+      "body": "C là cacbon; H là hiđro; O là oxi. Phương trình cho biết propan C₃H₈ cháy trong 5 phân tử O₂ tạo 3 CO₂ và 4 H₂O, theo tỉ lệ 1 : 5 : 3 : 4.",
       "notation": "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O 1 mol : 5 mol : 3 mol : 4 mol",
-      "caption": "4,4 g của propan là 0,10 mol, vì Mr(C₃H₈) = 44. Vậy khối lượng mol của nó là M = 44 g/mol. Tỉ lệ 1:4 sau đó cho ra 0,40 mol nước. Khối lượng đó là 7,2 g."
+      "caption": "4,4 g propan là 0,10 mol vì khối lượng mol là 44 g/mol. Tỉ lệ 1 : 4 cho 0,40 mol nước, nặng 7,2 g; các hệ số là tỉ lệ mol, không phải khối lượng."
     },
     {
       "id": "r4",
       "kind": "chemistry.particle-model",
-      "body": "Một mol của bất kỳ chất nào đều chứa cùng số hạt. Bản thân các hạt có khối lượng khác nhau. mol nước chứa các đơn vị công thức 6,02 × 10²³. Một mol carbon dioxide cũng vậy. Khối lượng của chúng khác nhau vì H₂O và CO₂ có công thức khối lượng tương đối khác nhau.",
+      "body": "C là cacbon; H là hiđro; O là oxi. Hình cho biết một mol H₂O và một mol CO₂ đều chứa 6,02 × 10²³ đơn vị công thức (lũy thừa 23 của 10), nhưng khối lượng mol khác nhau: khoảng 18 g và 44 g.",
       "notation": "1 mol H₂O = 6,02 × 10²³ đơn vị công thức ≈ 18 g · 1 mol CO₂ = 6,02 × 10²³ đơn vị công thức ≈ 44 g",
-      "caption": "Số lượng là như nhau. Khối lượng của mỗi hạt là không. Vì vậy, một mol liên kết số lượng hạt với khối lượng có thể cân được. Bản thân nó không phải là một khối lượng cố định."
+      "caption": "Số hạt bằng nhau nhưng khối lượng mỗi hạt khác nhau. Vì vậy mol liên kết số hạt với khối lượng cân được, còn bản thân mol không phải khối lượng cố định."
     },
     {
       "id": "r5",
       "kind": "chemistry.calculation",
-      "body": "Chất phản ứng thường không có tỉ lệ chính xác. Chia mỗi lượng cho hệ số của nó. Thương số nhỏ nhất thuộc về chất phản ứng giới hạn. Chất phản ứng đó kiểm soát sản phẩm.",
+      "body": "H là hiđro; O là oxi. Phép tính cho biết chia số mol mỗi chất cho hệ số của nó: 4,0 ÷ 2 = 2,0 và 1,0 ÷ 1 = 1,0; trị nhỏ hơn thuộc O₂ nên O₂ hết trước và tạo 2,0 mol H₂O.",
       "notation": "2H₂ + O₂ → 2H₂O · 4,0 mol H₂ ÷ 2 = 2,0 · 1,0 mol O₂ ÷ 1 = 1,0 · O₂ là chất phản ứng hết · tạo thành 2,0 mol H₂O",
-      "caption": "Oxygen hết trước. Vậy sản phẩm dừng ở 2,0 mol, mặc dù hydro vẫn còn đó. 2,0 mol của hydro còn lại là lượng hydro dư thừa."
+      "caption": "Oxi hết trước, nên sản phẩm dừng ở 2,0 mol nước. Hiđro còn dư 2,0 mol; chất phản ứng giới hạn quyết định lượng sản phẩm."
     }
   ],
   "workedExamples": [

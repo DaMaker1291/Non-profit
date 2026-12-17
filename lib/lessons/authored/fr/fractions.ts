@@ -105,7 +105,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "La même quantité, écrite de trois façons. Chaque ligne est un seul nombre. Aucune n'est une somme.",
+        "La notation montre que 3/4, 0,75 et 75 % nomment la même quantité, sans unité. Chaque écriture place le même point sur la droite.",
       notation: "3/4 = 0,75 = 75 %",
       caption:
         "Trois quarts, zéro virgule sept cinq et soixante-quinze pour cent. Les trois se placent au même point de la droite. Les signes égaux sont vrais. Seul le nom change.",
@@ -114,7 +114,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Deux barres de même taille. La barre du haut a quatre parts, dont trois sont colorées. La barre du bas a huit parts, dont six sont colorées. Les deux barres montrent la même quantité colorée. C'est ce que signifie trois quarts égale six huitièmes.",
+        "Les deux barres montrent la même quantité colorée : 3 parts sur 4 et 6 parts sur 8, sans unité. La notation dit que 3/4 = 6/8.",
       notation: "3/4 = 6/8",
       caption:
         "Coupe chaque quart en deux. Tu obtiens deux fois plus de morceaux, chacun deux fois plus petit. La quantité colorée ne bouge pas. C'est pourquoi multiplier les deux nombres garde la valeur.",
@@ -154,7 +154,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Une droite de zéro à un. Elle marque les demis, puis les quarts, puis les huitièmes. Trois quarts se place aux trois quarts du chemin. Cinq huitièmes se place juste après le milieu.",
+        "La droite montre les demis, les quarts et les huitièmes, sans unité. Trois quarts se placent aux trois quarts du chemin et cinq huitièmes juste après le milieu.",
       caption:
         "La position est la taille. Cinq huitièmes dépasse un demi : cinq est plus que la moitié de huit. On le voit sans dénominateur commun.",
       figure: {

@@ -89,14 +89,14 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Un coefficient compte les copies d'une même inconnue. Trois boîtes et quatre jetons isolés, c'est trois copies de x plus quatre. Ce ne sont pas les chiffres trois et quatre écrits côte à côte.",
+      "body": "x est le nombre de jetons dans une boîte, sans unité ; le 3 compte les boîtes et le 4 les jetons isolés. La notation montre que 3x + 4 vaut trois copies de x plus 4.",
       "notation": "3x + 4",
       "caption": "Le 3 dit qu'il y a trois boîtes. Le x nomme ce qu'il y a dans une boîte. Le 4 compte des jetons isolés : c'est une famille séparée. Il ne peut pas être fusionné avec les boîtes."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Un rectangle de hauteur trois unités a pour largeurs x et 4. Il se coupe en deux cellules. Les aires des cellules sont 3x et 12. L'aire totale est leur somme.",
+      "body": "x est la largeur inconnue, sans unité ; le rectangle mesure 3 de haut. La notation montre que 3(x + 4) = 3x + 12, par distributivité.",
       "notation": "3(x + 4) = 3 × x + 3 × 4 = 3x + 12",
       "caption": "Le modèle d'aire montre pourquoi chaque terme de la parenthèse est multiplié. Le 12 n'est pas un supplément. C'est l'aire de la deuxième cellule.",
       "figure": {
@@ -125,7 +125,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Pour réduire, on regroupe d'abord par partie littérale. Les termes en x et les constantes sont comptés dans des familles séparées. Ensuite, on les écrit ensemble.",
+      "body": "x est l'inconnue, sans unité. La notation montre que 7x − 3x = 4x et 4 + 9 = 13, donc l'expression vaut 4x + 13.",
       "notation": "7x + 4 − 3x + 9 = (7x − 3x) + (4 + 9) = 4x + 13",
       "caption": "Les termes en x donnent quatre copies de x. Les constantes donnent treize. Les deux résultats restent séparés, parce qu'ils décrivent des genres de quantités différents."
     }

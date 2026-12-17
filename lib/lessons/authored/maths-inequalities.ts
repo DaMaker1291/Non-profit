@@ -124,7 +124,7 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "A solution set is drawn as a circle at the boundary and an arrow. The arrow points to the values that work. A filled circle includes the boundary. An open circle excludes it.",
+        "x is the unknown number, no unit. A filled circle at 5 with an arrow left shows x ≤ 5; an open circle at 3 with an arrow right shows x > 3.",
       notation: "x ≤ 5: filled circle at 5, arrow left   ·   x > 3: open circle at 3, arrow right",
       caption:
         "The circle and the arrow are two separate claims. A filled circle with the arrow pointing the wrong way describes a different set. Read both from the symbols.",
@@ -133,7 +133,7 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Adding or subtracting keeps the order. Multiplying or dividing by a negative reverses it. The reversal is a reflection of the number line.",
+        "x is the unknown number, no unit. Solving −3x + 2 > 11 gives x < −3: subtracting 2 keeps the sign, and dividing by −3 reverses it.",
       notation: "−3x + 2 > 11   →   −3x > 9   →   x < −3",
       caption:
         "Subtracting 2 keeps the direction. Dividing by −3 flips it, because every point crosses to the other side of zero.",
@@ -142,7 +142,7 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A compound inequality changes all three parts with each step. Its answer is one interval with two ends.",
+        "x is the unknown number, no unit. The compound inequality −2 ≤ 2x + 4 < 10 gives −3 ≤ x < 3: subtract 4 from all three parts, then divide by 2.",
       notation: "−2 ≤ 2x + 4 < 10   →   −6 ≤ 2x < 6   →   −3 ≤ x < 3",
       caption:
         "The integers are −3, −2, −1, 0, 1 and 2. Three is left out because the upper sign is strict. −3 is included because the lower sign allows equality.",
@@ -151,7 +151,7 @@ export const MATHS_INEQUALITIES: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "The flip rule follows from order. Multiplying two numbers by a negative reflects them across zero.",
+        "The number line shows the flip rule: multiplying 1 < 2 by −1 reflects both numbers across zero and gives −1 > −2.",
       notation: "1 < 2   ·   multiply by −1   ·   −1 > −2",
       caption:
         "The smaller number becomes the larger after the reflection. Every pair of values reflects the same way. That is why the sign reverses when you multiply or divide by a negative.",

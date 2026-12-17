@@ -111,7 +111,7 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "A two-digit product split by place value. The carry is written down.",
+      body: "The calculation shows 23 × 4 split by place value: 20 × 4 = 80, 3 × 4 = 12, and adding gives 92.",
       notation: "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
       caption:
         "The rectangle splits into twenty fours and three fours. The twelve from the ones makes one ten. That ten goes into the tens column.",
@@ -120,7 +120,7 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "A rectangle fourteen wide and twenty-three high. The tens and ones of each number cut it into four blocks.",
+        "The area model shows 14 × 23 split into tens and ones, making four blocks: 200, 30, 80 and 12.",
       notation: "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
       caption:
         "Four blocks, four partial products. The 200 block is the one the shifted row stands for.",
@@ -129,7 +129,7 @@ export const MATHS_MULTIPLICATION: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Four jumps of twenty-three. Group them as four jumps of twenty and four jumps of three.",
+        "The number line shows four jumps of 20 and four jumps of 3; 80 + 12 gives 92.",
       notation: "4 × 20 = 80; 4 × 3 = 12; 80 + 12 = 92",
       caption:
         "The jumps are not four jumps of 23 drawn to scale. They are the same four groups, split by place value. Four twenties reach eighty. Four threes add twelve. The parts rejoin at ninety-two.",

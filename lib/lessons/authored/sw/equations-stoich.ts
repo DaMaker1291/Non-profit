@@ -87,7 +87,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "Methani huchoma kabisa katika oksijeni. Kaboni moja, hidrojeni nne na oksijeni nne vipo kila upande.",
+        "C, H na O ni kaboni, hidrojeni na oksijeni, bila kipimo. Inaonyesha kwamba CH₄ + 2O₂ → CO₂ + 2H₂O: atomi moja ya kaboni, nne za hidrojeni na nne za oksijeni zipo kila upande.",
       notation: "CH₄ + 2O₂ → CO₂ + 2H₂O",
       caption:
         "Vizidishi ni kiasi. Badilisha mbili zilizo mbele ya O₂ na oksijeni hailandani tena. Badilisha namba ndogo ya chini katika H₂O na unapata hidrojeni peroksidi, sio maji.",
@@ -96,7 +96,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "Propani huchoma kabisa. Sawazisha kaboni kwanza. Kisha sawazisha hidrojeni. Hesabu oksijeni mwisho.",
+        "C, H na O ni kaboni, hidrojeni na oksijeni, bila kipimo. Inaonyesha kwamba C₃H₈ + 5O₂ → 3CO₂ + 4H₂O imesawazishwa: kaboni 3, hidrojeni 8 na oksijeni 10 kila upande.",
       notation: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
       caption:
         "Kaboni inalazimisha CO₂ tatu. Hidrojeni inalazimisha H₂O nne. Oksijeni inabaki kuhesabiwa. Tatu mara mbili pamoja na nne mara moja ni atomi kumi za oksijeni. Hiyo ni molekuli tano za O₂.",
@@ -105,7 +105,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "Mmenyuko huo huo umechorwa kama chembe. Methani moja na molekuli mbili za oksijeni ziko kushoto. Kaboni dioksidi moja na molekuli mbili za maji ziko kulia. Kila atomi inaweza kufuatiliwa kutoka kushoto hadi kulia.",
+        "C, H na O ni kaboni, hidrojeni na oksijeni, bila kipimo. Inaonyesha chembe: CH₄ moja na O₂ mbili huwa CO₂ moja na H₂O mbili.",
       notation: "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (hesabu za chembe)",
       caption:
         "Hakuna kinachoundwa. Hakuna kinachotoweka. Atomi zinapangwa upya. Mlinganyo wa alama unakandamiza picha hii kwenye mstari mmoja.",
@@ -113,7 +113,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "chemistry.calculation",
-      body: "Hatua tatu kutoka masi ya kemikali moja hadi masi ya nyingine.",
+      body: "Mᵣ ni masi ya formula kwa uwiano, bila kipimo; m ni masi kwa g; n ni kiasi kwa mol. Inasema kwamba kwanza n = m ÷ Mᵣ hubadilisha gramu kuwa moli, kisha uwiano wa mlinganyo hutoa moli za dutu nyingine, na m = n × Mᵣ huzirudisha kuwa gramu.",
       notation: "n = m / Mᵣ  →  uwiano kutoka mlinganyo uliosawazishwa  →  m = n × Mᵣ",
       caption:
         "Gawanya kwa uzito wa formula kwa uwiano kupata moli. Tumia uwiano wa mlinganyo. Zidisha kwa uzito wa formula kwa uwiano wa kemikali nyingine kurudi kwenye gramu. Kuruka hatua ya kwanza ni kosa ambalo maelezo haya yanazuia.",

@@ -86,7 +86,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Mbili jumlisha tatu mara nne, bila mabano. Kuzidisha ni kiasi kimoja cha kumi na mbili.",
+      body: "Bila mabano, kuzidisha hufanywa kabla ya kujumlisha. Inasema kwamba 3 × 4 = 12 kwanza, kisha 2 + 12 = 14.",
       notation: "2 + 3 × 4 = 14",
       caption:
         "Zao ni kiasi kimoja. Kwa hiyo mbili huongezwa mara moja kwa kumi na mbili. Haiongezwi kwa tatu.",
@@ -94,7 +94,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Namba tatu zile zile, huku kujumlisha kukiwa na mabano. Tano sasa ni kiasi kimoja.",
+      body: "Mabano yanaamuru kujumlisha kwanza kabla ya kuzidisha. Inasema kwamba 2 + 3 = 5, kisha 5 × 4 = 20.",
       notation: "(2 + 3) × 4 = 20",
       caption:
         "Mabano hubadilisha ni kiasi gani ni kundi. Thamani hubadilika pamoja nayo. Njia yoyote si makosa. Zinajibu maswali tofauti.",
@@ -102,7 +102,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Kiwango sawa, soma kutoka kushoto kwenda kulia: gawanya kwanza, kisha zidisha kilichobaki.",
+      body: "Kuzidisha na kugawanya zina kiwango kimoja, kwa hiyo hufanywa kutoka kushoto kwenda kulia. Inasema kwamba 12 ÷ 3 = 4 kwanza, kisha 4 × 2 = 8.",
       notation: "12 ÷ 3 × 2 = 8",
       caption:
         "Nne inatoka kwenye kugawanya. Mbili huzidisha nne hiyo. Kusoma mbili kama sehemu ya kigawanyo kungetoa mbili.",

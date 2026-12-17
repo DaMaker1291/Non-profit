@@ -87,7 +87,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Um número, escrito como as três quantidades que suas colunas contêm.",
+      body: "O número 452 mostra o valor de cada coluna: 400 + 50 + 2. Some as três partes e você obtém o número de volta.",
       notation: "452 = 400 + 50 + 2",
       caption:
         "O quatro vale quatro centenas. O cinco vale cinquenta. O dois vale dois. Some as três quantidades e você obtém o número de volta.",
@@ -96,7 +96,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Blocos de base dez para 452. Há quatro placas de cem, cinco barras de dez e dois cubos de unidade. A figura mostra a mesma soma.",
+        "Quatro placas de cem, cinco barras de dez e dois cubos mostram 452 em blocos de base dez. A figura mostra a mesma soma escrita por valor de posição.",
       notation: "4 centenas + 5 dezenas + 2 unidades",
       caption:
         "Dez cubos de unidade formam uma barra. Dez barras formam uma placa. Então cada coluna vale dez da coluna à sua direita. É por isso que o transporte funciona.",
@@ -104,7 +104,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Os mesmos algarismos em duas posições, distantes na reta.",
+      body: "Os números 3.040 e 3.400 têm os mesmos algarismos, mas em posições diferentes. A reta mostra que 3.400 é maior, porque o 4 está na casa das centenas e vale mais.",
       notation: "3.040 — 3.400",
       caption:
         "Em 3.040 o algarismo das centenas é 0. Em 3.400 é 4. A coluna mais alta que difere decide. Aqui é a coluna das centenas.",

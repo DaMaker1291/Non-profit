@@ -122,41 +122,41 @@ export const BIOLOGY_CIRCULATION: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "Follow the path rather than the colours. Deoxygenated blood enters the right atrium through the vena cavae, passes the tricuspid valve into the right ventricle, and is ejected through the pulmonary valve into the pulmonary artery. After gas exchange in the lungs it returns through the pulmonary veins to the left atrium, passes the mitral valve into the left ventricle, and leaves through the aortic valve into the aorta. The septum separates the two sides, and the valves prevent backflow. The route is arranged this way because the lungs must receive blood before the body does, and the valves allow flow in one direction only.",
+        "Blood goes from vena cava (large vein) to right atrium, right ventricle, pulmonary artery, lungs, pulmonary vein, left atrium, left ventricle, aorta (main artery), body. The diagram shows this double circulation, where valves work so that blood flows one way.",
       notation:
         "vena cava -> right atrium -> tricuspid valve -> right ventricle -> pulmonary valve -> pulmonary artery -> lungs -> pulmonary vein -> left atrium -> mitral valve -> left ventricle -> aortic valve -> aorta -> body",
       caption:
-        "The route shows why this is double circulation: the blood enters the heart twice, once before the lungs and once before the body. The pulmonary artery and pulmonary vein are named by direction, not by oxygen content.",
+        "The route shows double circulation: blood passes through the heart twice, once before the lungs and once before the body. The pulmonary artery and pulmonary vein are named by direction, not by oxygen content.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "The cardiac cycle is a pressure sequence. During diastole the ventricles relax, the atrioventricular valves open and blood fills them. Atrial systole adds a final volume. During ventricular systole the atrioventricular valves close, pressure rises, the semilunar valves open when ventricular pressure exceeds arterial pressure, and blood is ejected. When the ventricles relax, the semilunar valves close and the cycle starts again. Each valve opens or closes because the pressure on one side becomes greater than the pressure on the other.",
+        "AV means atrioventricular, the valves between atrium and ventricle, with no unit. The diagram shows diastole (filling), then atrial systole, then ventricular systole ejecting blood past the semilunar (half-moon) valves because the ventricles contract.",
       notation:
         "diastole: AV valves open, semilunar valves closed -> atrial systole: final filling -> ventricular systole: AV valves close, semilunar valves open -> ejection -> relaxation: semilunar valves close",
       caption:
-        "The valves are passive gates. They open and close because the pressure on one side becomes greater than the pressure on the other, which is why the sequence of contraction and relaxation produces one-way flow.",
+        "The valves are passive gates: they open and close when pressure on one side is greater. Diastole fills the ventricles; systole squeezes blood out one way.",
     },
     {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Compare the three vessel types by the job each must do. An artery carries blood away from the heart at high pressure, so it has a thick elastic wall, smooth muscle and a narrow lumen. A vein returns blood at low pressure, so it has a thinner wall, a wider lumen and valves that work with skeletal-muscle compression. A capillary exchanges materials, so its wall is one cell thick and its total cross-sectional area is large, which slows the blood and gives diffusion time. The elastic artery wall allows the vessel to stretch and recoil, the thin capillary wall allows a short diffusion distance, and the wide vein lumen allows a large volume to return at low pressure.",
+        "Arteries: thick elastic wall, narrow lumen (open space), high pressure; veins: thin wall, wide lumen, valves, low pressure; capillaries: one-cell wall, dense network, slow flow for exchange. The diagram shows how structure allows each blood vessel to do its job.",
       notation:
         "artery: thick elastic wall, narrow lumen, high pressure\nvein: thin wall, wide lumen, valves, low pressure\ncapillary: one-cell-thick wall, dense network, slow flow, exchange",
       caption:
-        "The structures are solutions to different transport problems. A vessel is not an artery because it is red or a vein because it is blue; its identity depends on whether it carries blood away from or towards the heart.",
+        "Lumen is the open space inside a vessel. A vessel is not an artery because it is red or a vein because it is blue; its name depends on whether it carries blood away from or towards the heart.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "A learner can estimate cardiac output without measuring it directly. Count the pulse for 30 seconds and multiply by two to obtain beats per minute, then use a stated stroke volume from the data provided. Repeat the measurement after two minutes of step-ups and again after recovery. The calculation is only as good as its assumptions: stroke volume is not measured by the pulse count, and a single reading may be affected by nerves, temperature or recent activity.",
+        "x means multiply, not an unknown, with no unit; bpm means beats per minute and L/min means litres per minute. The calculation shows heart rate as beats in 30 s times 2, then cardiac output as stroke volume times heart rate. At rest, 70 mL × 70 bpm = 4.9 L/min; after exercise, 100 mL × 150 bpm = 15.0 L/min. A pulse count measures heart rate; stroke volume is only assumed.",
       notation:
         "heart rate = beats in 30 s x 2\ncardiac output = stroke volume x heart rate\nrest: 70 mL x 70 bpm = 4.9 L/min\nexercise: 100 mL x 150 bpm = 15.0 L/min",
       caption:
-        "The experiment separates what is measured from what is assumed. A pulse count gives heart rate, not stroke volume, so a cardiac-output estimate must state where the stroke volume came from and treat the result as an estimate.",
+        "The experiment separates what is measured from what is assumed. A pulse count gives heart rate, not stroke volume, so a cardiac output estimate must say where stroke volume came from and treat the result as an estimate.",
     },
   ],
 

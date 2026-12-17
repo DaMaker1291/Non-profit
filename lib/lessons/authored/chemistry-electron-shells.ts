@@ -101,7 +101,7 @@ export const CHEMISTRY_ELECTRON_SHELLS: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.particle-model",
       body:
-        "Sodium has 11 electrons in shells of 2, 8 and 1; chlorine has 17 in shells of 2, 8 and 7; argon has 18 in shells of 2, 8 and 8. Sodium and chlorine each have one electron beyond or short of a full outer shell, which is why they form ions, while argon's full shell makes it unreactive.",
+        "Na, Cl and Ar are sodium, chlorine and argon. The diagram shows sodium 2, 8, 1; chlorine 2, 8, 7; and argon 2, 8, 8, so sodium and chlorine have one electron beyond or short of a full outer shell.",
       notation: "Na: 2, 8, 1 · Cl: 2, 8, 7 · Ar: 2, 8, 8",
       caption:
         "The shell diagram is a model of arrangement, not a picture of orbits. What matters is how many electrons are in each shell, especially the outer one.",
@@ -110,28 +110,28 @@ export const CHEMISTRY_ELECTRON_SHELLS: AuthoredLesson = {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "Sodium reacts with chlorine to form sodium chloride. Sodium loses one electron and chlorine gains it, so the equation balances in atoms as well as in charge: two sodium atoms and two chlorine atoms on each side.",
+        "Na and Cl are sodium and chlorine. The equation shows sodium reacting with chlorine: each sodium atom loses one electron and each chlorine atom gains it, so two sodium atoms and two chlorine atoms balance on each side.",
       notation: "2Na + Cl2 → 2NaCl",
       caption:
-        "The product is an ionic lattice, not a molecule of NaCl. The formula gives the ratio of ions, and the equation gives the ratio in which the elements react.",
+        "The product is an ionic lattice, not a separate NaCl molecule. The formula gives the ratio of ions, and the equation gives the ratio in which the elements react.",
     },
     {
       id: "r3",
       kind: "chemistry.formula",
       body:
-        "Ionic formulae follow from charge balance: sodium chloride needs one +1 and one −1, magnesium chloride needs one +2 and two −1, and aluminium oxide needs two +3 and three −2. Each formula is the smallest ratio that makes the total charge zero.",
+        "Na, Cl, Mg, Al and O are sodium, chlorine, magnesium, aluminium and oxygen. The formulas show charge balance: NaCl is one +1 with one −1, MgCl2 is one +2 with two −1, and Al2O3 is two +3 with three −2.",
       notation: "NaCl · MgCl2 · Al2O3",
       caption:
-        "The subscript applies to the ion before it. MgCl2 means one magnesium ion and two chloride ions, not two magnesium ions.",
+        "The small number applies to the ion before it. MgCl2 means one magnesium ion and two chloride ions, not two magnesium ions.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "When sodium loses its outer electron, the remaining 10 electrons fill the first two shells completely. The nucleus still has 11 protons, so the particle has one more positive charge than negative charge, which is why the ion is Na+.",
+        "Na is sodium; p is a proton, with no unit; e is an electron, with no unit. The diagram shows a sodium atom with 11 protons and 11 electrons becoming a Na+ ion with 11 protons and 10 electrons, so it has one more positive charge.",
       notation: "Na atom: 11p, 11e, 2,8,1 → Na+ ion: 11p, 10e, 2,8",
       caption:
-        "The electron count changes, but the proton count does not. That is why the element is still sodium after it becomes an ion.",
+        "The electron count changes but the proton count stays the same, so the element is still sodium. Losing one electron leaves a 1+ charge.",
     },
   ],
 

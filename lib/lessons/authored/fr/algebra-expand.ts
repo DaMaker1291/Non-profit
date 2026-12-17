@@ -132,7 +132,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Un facteur devant une parenthèse multiplie chaque terme intérieur. Le nombre extérieur multiplie la quantité entière. Ce n'est pas une étiquette posée sur le premier terme.",
+        "x est un nombre sans unité ; le facteur devant la parenthèse multiplie chaque terme. La notation montre que 4(2x − 5) = 8x − 20 et 3(x + 4) = 3x + 12.",
       notation: "4(2x − 5) = 8x − 20   ·   3(x + 4) = 3x + 12",
       caption:
         "Le 4 multiplie à la fois 2x et −5. Vérifie pour x = 3. La parenthèse donne 4 × 1 = 4. Le développement donne 24 − 20 = 4. Les deux formes donnent donc le même résultat pour cette valeur : c'est le but de la vérification.",
@@ -141,7 +141,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Le produit de deux parenthèses est un rectangle. Il se coupe en quatre petits rectangles. Chaque terme de la première parenthèse rencontre chaque terme de la seconde. Les deux rectangles croisés se réunissent dans le terme du milieu.",
+        "x est la longueur inconnue, sans unité ; le produit forme un rectangle divisé en quatre. La notation montre que (x + 3)(x + 2) = x² + 5x + 6, avec le terme x au carré.",
       notation: "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "Les quatre aires sont x², 2x, 3x et 6. Le coefficient 5 est la somme des deux coefficients croisés. Ce n'est pas un nombre choisi pour rendre la réponse plus jolie.",
@@ -165,7 +165,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Factoriser parcourt le modèle d'aire à l'envers. La constante donne le produit des deux nombres. Le coefficient du milieu donne leur somme. Les deux indices doivent être vrais en même temps.",
+        "x est l'inconnue sans unité ; il faut deux nombres de produit 12 et de somme 7. La notation montre que x² + 7x + 12 = (x + 3)(x + 4) : x au carré se factorise.",
       notation: "x² + 7x + 12 = (x + 3)(x + 4)   car 3 × 4 = 12 et 3 + 4 = 7",
       caption:
         "Le couple 2 et 6 a aussi pour produit 12. Sa somme vaut 8, donc (x + 2)(x + 6) est rejeté. Développer le candidat est la vérification que les deux conditions sont remplies.",
@@ -174,7 +174,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "La différence de deux carrés est le cas où les produits croisés sont égaux et opposés. Leur annulation vient du développement. Ce n'est pas une règle séparée.",
+        "x est un nombre sans unité ; les produits croisés +5x et −5x s'annulent. La notation montre que (x + 5)(x − 5) = x² − 25, une différence de deux carrés.",
       notation: "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25",
       caption:
         "Les +5x et −5x s'annulent. Ils ont la même taille et des signes opposés. Il reste le carré du premier terme moins le carré du second.",

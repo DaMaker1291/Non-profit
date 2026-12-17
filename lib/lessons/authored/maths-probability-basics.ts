@@ -119,7 +119,7 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A probability sits on a scale from impossible to certain. The marked values are fractions of the whole sample space.",
+        "P is a probability, a number from 0 to 1 with no unit; A is an event, with no unit. The rule says P(not A) = 1 − P(A): the chance A fails is 1 minus the chance A happens.",
       notation:
         "0 impossible · 1/8 · 1/4 · 1/2 · 3/4 · 7/8 · 1 certain   ·   P(not A) = 1 − P(A)",
       caption:
@@ -129,7 +129,7 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Two fair dice give 36 ordered outcomes. Count the pairs that make each total. The total 7 has six ways and the total 12 has one.",
+        "P is a probability, a number from 0 to 1 with no unit. The table shows 36 outcomes: six make a total of 7, so P(7) = 6/36 = 1/6, and one makes 12, so P(12) = 1/36.",
       notation:
         "sum 7: (1,6) (2,5) (3,4) (4,3) (5,2) (6,1) = 6 ways   ·   sum 12: (6,6) = 1 way   ·   P(7) = 6/36 = 1/6   ·   P(12) = 1/36",
       caption:
@@ -139,7 +139,7 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A Venn diagram turns the addition rule into counts of four regions. The regions are only A, only B, both and neither.",
+        "P is probability, 0 to 1 (no unit); F is the football event (no unit); T is the tennis event (no unit). The rule says P(F ∪ T) = 24/30 = 4/5, adding both groups minus the 6 counted twice.",
       notation:
         "30 students: football 18, tennis 12, both 6   ·   football only 12 · tennis only 6 · both 6 · neither 6   ·   P(F ∪ T) = 24/30 = 4/5   ·   P(neither) = 6/30 = 1/5",
       caption:
@@ -162,7 +162,7 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "A tree records what remains after each draw. Multiply along a path to get that whole sequence. The complete paths add to 1.",
+        "R is drawing a red counter (no unit); B is drawing a blue counter (no unit); P is probability, from 0 to 1 (no unit). The tree shows P(at least one red) = 1 − 2/20 = 9/10.",
       notation:
         "3 red, 2 blue, two draws without replacement   ·   RR 3/5 × 2/4 = 6/20 · RB 3/5 × 2/4 = 6/20 · BR 2/5 × 3/4 = 6/20 · BB 2/5 × 1/4 = 2/20   ·   P(at least one red) = 1 − 2/20 = 9/10",
       caption:
@@ -199,7 +199,7 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "r5",
       kind: "maths.expression",
       body:
-        "Independent trials use the complement here. The chance of at least one success is 1 minus the chance that every trial fails.",
+        "P is a probability, from 0 to 1 with no unit. The rule shows P(at least one six) = 1 − (5/6)⁴ = 671/1296, raising 5/6 to the power 4, while exactly one six has chance 4 × (1/6) × (5/6)³ = 500/1296.",
       notation:
         "four fair dice rolls   ·   P(no six) = (5/6)⁴ = 625/1296   ·   P(at least one six) = 1 − 625/1296 = 671/1296 ≈ 0.5177   ·   P(exactly one six) = 4 × (1/6) × (5/6)³ = 500/1296 ≈ 0.3858",
       caption:

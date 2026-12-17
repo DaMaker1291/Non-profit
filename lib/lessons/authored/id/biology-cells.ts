@@ -86,9 +86,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "biology.structure-function",
-      "body": "Sel hewan memiliki membran yang mengontrol apa yang masuk dan keluar. Sitoplasma adalah tempat reaksi terjadi. Inti memegang instruksi genetik. Mitokondria melepaskan energi dari glukosa. Ribosom mengumpulkan protein. Setiap bagian memiliki pekerjaan bukan nama, sehingga daftar berarti sesuatu.",
+      "body": "Diagram menunjukkan bagian utama sel hewan: membran mengatur keluar-masuk zat, sitoplasma tempat reaksi, inti menyimpan materi genetik, mitokondria melepas energi, dan ribosom menyusun protein.",
       "notation": "membrane · cytoplasm · nucleus · mitochondria · ribosomes",
-      "caption": "Membran adalah batas. Ini bukan dinding ruangan, karena itu memilih apa yang melintasi. Sel yang kehilangan kontrol itu akan mengisi dengan apa pun di sekitarnya.",
+      "caption": "Setiap bagian sel memiliki tugas sendiri. Membran memilih zat yang masuk dan keluar, bukan sekadar dinding ruangan.",
       "figure": {
         "spec": {
           "kind": "venn",
@@ -105,23 +105,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "biology.process",
-      "body": "Oksigen bergerak ke dalam sel karena konsentrasi di luar lebih tinggi daripada di dalam. Jadi menyebar ke bawah gradien itu. Karbon dioksida bergerak keluar untuk alasan yang sama kebalik. Pernafasan membuatnya lebih cepat daripada yang digunakan.",
+      "body": "Diagram menunjukkan oksigen bergerak dari luar yang konsentrasinya tinggi ke dalam sel yang rendah. Karbon dioksida bergerak keluar karena konsentrasinya lebih tinggi di dalam.",
       "notation": "oxygen: high outside → low inside · carbon dioxide: high inside → low outside",
-      "caption": "Diffusi membutuhkan perbedaan konsentrasi. Ia juga membutuhkan jalur pendek. Sel datar mempertahankan keduanya. Itulah sebabnya bentuk sel darah merah adalah bagian dari fungsinya. Ini bukan kebetulan gambar."
+      "caption": "Difusi berjalan menurun sepanjang gradien konsentrasi. Sel yang tipis mempersingkat jalur, sehingga pertukaran gas lebih cepat."
     },
     {
       "id": "r3",
       "kind": "biology.structure-function",
-      "body": "Sel rambut akar panjang dan tipis. Bentuk ini memberikan permukaan yang luas yang berhubungan dengan tanah. luas yang besar memungkinkan air dan ion mineral untuk menyeberangi lebih cepat. Sel pendek, bulat dengan volume yang sama tidak dapat menangani ini.",
+      "body": "Diagram menunjukkan sel rambut akar yang panjang dan tipis memiliki permukaan luas. Luas permukaan yang besar memungkinkan air dan ion mineral diserap lebih cepat dari tanah.",
       "notation": "long extension → large surface area → faster absorption",
-      "caption": "Perpanjangan sedikit menambah volume sel. Jadi hampir semua keuntungan adalah di permukaan. Radiator melakukan perdagangan yang sama."
+      "caption": "Perpanjangan panjang menambah sedikit volume, tetapi banyak menambah luas permukaan. Inilah sebabnya bentuk sel ini cocok untuk menyerap air."
     },
     {
       "id": "r4",
       "kind": "biology.structure-function",
-      "body": "Sel tumbuhan memiliki dinding selulosa di luar membrannya. dindingnya kuat dalam ketegangan. Kekuatan itu memungkinkan sel untuk mempertahankan bentuknya. Hal ini juga memungkinkan tumbuhan berdiri tegak tanpa kerangka. Vakuol menekan membran ke dinding, sehingga jaringan tetap kuat.",
+      "body": "Diagram menunjukkan dinding sel dari selulosa yang kuat dan vakuola yang menyimpan air serta menjaga tekanan turgor (tekanan air yang menahan dinding). Tekanan vakuola menekan membran ke dinding, sehingga sel tumbuhan tetap tegak tanpa kerangka.",
       "notation": "cell wall: cellulose · vacuole: water storage and turgor",
-      "caption": "Tanaman yang kehilangan air berkurang, vakumnya berkurang, membrannya tidak lagi ditekan ke dinding, dindingnya masih ada, itulah sebabnya tanaman tidak runtuh sepenuhnya."
+      "caption": "Saat tumbuhan kehilangan air, vakuola berkurang dan tekanan air pada dinding turun. Dinding selulosa tetap ada, tetapi jaringan menjadi lunak dan tumbuhan layu."
     }
   ],
   "workedExamples": [

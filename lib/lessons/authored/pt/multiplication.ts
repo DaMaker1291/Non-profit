@@ -105,7 +105,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Um produto de dois algarismos separado por valor posicional. O transporte é registrado.",
+      body: "Vinte e três vezes quatro se separa em vinte vezes quatro mais três vezes quatro. A conta mostra que 80 + 12 dá 92, e o 12 das unidades forma uma dezena.",
       notation: "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
       caption:
         "O retângulo se divide em vinte vezes quatro e três vezes quatro. O doze das unidades forma uma dezena. Essa dezena vai para a coluna das dezenas.",
@@ -114,7 +114,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Um retângulo com quatorze de largura e vinte e três de altura. As dezenas e unidades de cada número o cortam em quatro blocos.",
+        "Catorze vezes vinte e três é um retângulo de largura 14 e altura 23, cortado em quatro blocos. A figura mostra os quatro produtos parciais, 200, 30, 80 e 12, que se somam.",
       notation: "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
       caption:
         "Quatro blocos, quatro produtos parciais. O bloco 200 é aquele que a linha deslocada representa.",
@@ -123,7 +123,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Quatro saltos de vinte e três. Agrupe-os como quatro saltos de vinte mais quatro saltos de três.",
+        "Quatro saltos de 23 podem ser separados em quatro saltos de 20 e quatro saltos de 3. O esquema mostra que 80 + 12 = 92, sem mudar o total.",
       notation: "4 × 20 = 80; 4 × 3 = 12; 80 + 12 = 92",
       caption:
         "Os saltos não são quatro saltos de 23 em escala. São os mesmos quatro grupos, separados por valor posicional. Quatro vezes vinte chegam a oitenta. Quatro vezes três acrescentam doze. As partes se juntam em noventa e dois.",

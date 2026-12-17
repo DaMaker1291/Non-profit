@@ -102,7 +102,7 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Start with three bags and five weights on one pan. Twenty weights sit on the other pan. Take five weights off each pan. Share the fifteen that remain among the three bags.",
+        "x is the unknown number, with no unit. The steps show subtracting 5 from both sides gives 3x = 15, then dividing by 3 gives x = 5, so each step keeps the balance.",
       notation: "3x + 5 = 20  →  3x = 15  →  x = 5",
       caption:
         "Each arrow is one operation on both sides. The balance holds at every step. So the last equation describes the same x as the first.",
@@ -111,7 +111,7 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "With x on both sides, subtract the smaller x term first. The x terms then sit on one side. The numbers sit on the other.",
+        "x is the unknown number, with no unit. The steps show subtracting 2x from both sides gives 3x + 3 = 18, then subtracting 3 and dividing by 3 gives x = 5.",
       notation: "5x + 3 = 2x + 18  →  3x + 3 = 18  →  3x = 15  →  x = 5",
       caption:
         "Subtract 2x from both sides. The x term leaves the right side, and the equality still holds. What is left is an equation with two steps.",
@@ -120,7 +120,7 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A bracket can be multiplied out, or divided away. Both routes reach the same value. Both apply a valid operation to the whole equation.",
+        "x is the unknown number, with no unit. The steps show two routes: multiplying the bracket gives 3x + 6 = 15 and x = 3, while dividing by 3 gives x + 2 = 5 and x = 3.",
       notation: "3(x + 2) = 15  →  3x + 6 = 15  →  x = 3   ·   or   x + 2 = 5  →  x = 3",
       caption:
         "The two routes look different, but both use the balance. The shorter route is a choice about the numbers. It is not a different rule.",

@@ -88,7 +88,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Biyu da uku sau huɗu, ba tare da baka ba. Ninkawar adadi ɗaya ne na goma sha biyu.",
+      body: "Ka'idar tana cewa a 2+3×4, ninka yana lissafi kafin haɗawa. 3×4=12, sai 2+12=14.",
       notation: "2 + 3 × 4 = 14",
       caption:
         "Ninkin adadi ɗaya ne. Don haka ana ƙara biyu sau ɗaya a kan goma sha biyu. Ba a ƙara shi a kan uku ba.",
@@ -107,7 +107,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Lambobi uku ɗaya, amma yanzu tarawar tana cikin baka. Biyar shi ne adadi ɗaya yanzu.",
+      body: "Baka yana haɗa 2+3 zuwa 5. Ka'idar tana cewa sai a ninka 5×4=20.",
       notation: "(2 + 3) × 4 = 20",
       caption:
         "Baka na canza wane adadi ne rukuni ɗaya. Darajar ita ma tana canzawa. Babu siffar da ta yi kuskure. Su na amsa tambayoyi dabam.",
@@ -115,7 +115,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Matsayi ɗaya, a karanta daga hagu zuwa dama: fara rabawa, sa'an nan ka ninka abin da ya rage.",
+      body: "Raba da ninka suna da matsayi ɗaya, don haka a karanta daga hagu zuwa dama. Ka'idar tana cewa 12÷3=4, sai 4×2=8.",
       notation: "12 ÷ 3 × 2 = 8",
       caption:
         "Rabawa ta ba da huɗu. Biyu na ninka wancan huɗun. Idan an ɗauki biyun a matsayin ɓangaren mai rabawa, za a sami biyu.",

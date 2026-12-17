@@ -101,19 +101,19 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "La misma cantidad, escrita de tres maneras. Cada línea es un número. Ninguna es una suma.",
+        "Las tres escrituras 3/4, 0.75 y 75% nombran la misma cantidad. La igualdad dice que tres cuartos, setenta y cinco centésimas y setenta y cinco por ciento son lo mismo.",
       notation: "3/4 = 0.75 = 75%",
       caption:
-        "Tres cuartos, cero coma setenta y cinco y setenta y cinco por ciento. Los tres están en un mismo punto de la recta. Los signos igual son verdaderos. Solo cambia el nombre.",
+        "Los tres valores están en el mismo punto de la recta numérica. Cambia el nombre, no la cantidad.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Dos barras del mismo tamaño. La barra de arriba tiene cuatro partes y tres están sombreadas. La barra de abajo tiene ocho partes y seis están sombreadas. Las dos barras muestran la misma cantidad sombreada. Eso significa que tres cuartos es igual a seis octavos.",
+        "El diagrama muestra dos barras iguales: 3 de 4 partes sombreadas arriba y 6 de 8 abajo. La igualdad dice que 3/4 = 6/8 porque la parte sombreada no cambia.",
       notation: "3/4 = 6/8",
       caption:
-        "Corta cada cuarto por la mitad. Obtienes el doble de piezas. Cada pieza mide la mitad. La cantidad sombreada no se mueve. Por eso multiplicar las dos partes conserva el valor.",
+        "Al cortar cada cuarto por la mitad, se duplican las piezas y su número sombreado. La cantidad sombreada sigue igual.",
       figure: {
         spec: {
           kind: "bar",
@@ -150,9 +150,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Una línea de cero a uno. Marca medios, después cuartos, después octavos. Tres cuartos está a tres cuartos del recorrido. Cinco octavos está justo pasada la mitad.",
+        "La recta numérica va de 0 a 1 y marca medios, cuartos y octavos. La posición muestra el tamaño: tres cuartos está a tres cuartos del recorrido y cinco octavos queda justo pasada la mitad.",
       caption:
-        "La posición es el tamaño. Cinco octavos está pasada la mitad. Cinco es más que la mitad de ocho. Puedes verlo sin un denominador común.",
+        "Cinco octavos está pasada la mitad porque cinco es más que la mitad de ocho. La recta permite comparar sin buscar un denominador común.",
       figure: {
         spec: {
           kind: "number-line",

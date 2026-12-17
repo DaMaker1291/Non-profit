@@ -97,7 +97,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "biology.process",
       body:
-        "A clorofila no cloroplasto absorve luz. A energia luminosa realiza dois trabalhos. Quebra a água e fixa o dióxido de carbono em glicose. O oxigênio sai da folha por difusão. Sua concentração dentro da folha é maior que fora.",
+        "C representa carbono; H representa hidrogênio; O representa oxigênio, sem unidade. A equação mostra que 6 CO₂ e 6 H₂O, com luz e clorofila, formam C₆H₁₂O₆ e 6 O₂.",
       notation: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
       caption:
         "A energia luminosa movimenta a seta. Tire a luz e o processo para. Todos os reagentes continuam ali.",
@@ -106,7 +106,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "biology.structure-function",
       body:
-        "As células paliçádicas ficam perto do topo da folha. Estão cheias de cloroplastos. Ficam no alto para captar a maior parte da luz primeiro.",
+        "As células do mesofilo paliçádico ficam no topo da folha e estão cheias de cloroplastos. O diagrama mostra que essa posição capta a maior parte da luz primeiro.",
       notation: "mesofilo paliçádico: rico em cloroplastos, camada superior",
       caption:
         "A estrutura serve à função. Cloroplastos na parte de baixo captariam muito menos luz. Construir a folha custaria o mesmo.",
@@ -115,7 +115,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Os estômatos ficam na face inferior da folha. Entre as células do mesofilo esponjoso há espaços de ar, para que o gás tenha um caminho curto e úmido.",
+        "Os estômatos ficam na face inferior da folha, e os espaços de ar do mesofilo dão aos gases um caminho curto e úmido. O diagrama mostra que essa estrutura mantém o gradiente e a difusão rápida.",
       notation: "estômato + espaço de ar: caminho curto de difusão, grande área de superfície",
       caption:
         "A difusão precisa de um gradiente e de um caminho curto. A estrutura da folha oferece os dois. Uma folha grossa e seca faria fotossíntese mal, mesmo sob sol forte.",
@@ -124,7 +124,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "A elódea fica a 10, 20, 30 e 40 cm de uma lâmpada. Alguém conta as bolhas de oxigênio por um minuto em cada distância. Temperatura e dióxido de carbono são mantidos constantes. A planta descansa antes de cada contagem.",
+        "A elódea fica a 10, 20, 30 e 40 cm de uma lâmpada, e conta-se o oxigênio por minuto em cada distância, controlando temperatura e dióxido de carbono. O esquema mostra que a distância é a variável alterada.",
       notation: "distância 10, 20, 30, 40 cm · bolhas por minuto registradas · outros fatores controlados",
       caption:
         "A contagem de bolhas representa a velocidade. As variáveis controladas são o que permite atribuir a causa à distância. Sem elas, o calor ou o dióxido de carbono poderiam ser a causa.",

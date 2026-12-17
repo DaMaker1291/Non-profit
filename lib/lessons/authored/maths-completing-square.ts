@@ -114,7 +114,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "The patio is a square of side x, with two strips of 3 by x. The corner is 3 by 3, so its area is 9. The marked corner is the piece that turns the notched shape into a square.",
+        "x is the side length of the square, with no unit; squared means times itself. The diagram shows x² + 6x + 9 = (x + 3)²: adding the 9 corner completes the square of side x + 3.",
       notation: "x² + 6x + 9 = (x + 3)²",
       caption:
         "The x² square and the two 3x strips make x² + 6x. The marked 9 closes the corner. The completed square has side x + 3 and area (x + 3)².",
@@ -139,7 +139,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "When the expression already has a constant, add the missing corner and subtract it again. The two changes cancel. The value stays the same, and the bracket becomes a perfect square.",
+        "x is the side length with no unit; squared means times itself. The equation shows x² + 6x + 5 = (x + 3)² − 4: adding and subtracting 9 keeps the value while completing the square.",
       notation: "x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4",
       caption:
         "The 9 goes in inside the square and comes straight back out. At x = 0 both forms give 5. That is the check that the value did not change.",
@@ -148,7 +148,7 @@ export const MATHS_COMPLETING_SQUARE: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "The completed square is a shifted copy of y = x². The bracket moves the curve sideways. The constant moves it up or down. So you can read the turning point from the numbers.",
+        "x and y are the graph's coordinates, with no unit; squared means times itself. The completed square y = (x + 3)² − 4 shows the curve's turning point at (−3, −4).",
       notation: "y = (x + 3)² − 4   ·   turning point (−3, −4)",
       caption:
         "The square is zero at x = −3, so the lowest point is there. The −4 after the bracket moves the whole curve down by 4. So −4 is the minimum value.",

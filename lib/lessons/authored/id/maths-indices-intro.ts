@@ -88,9 +88,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Setiap hukum terlihat ketika Anda menulis salinan keluar hukum perkalian bergabung dua kelompok salinan hukum pembagian membatalkan salinan hukum kekuasaan menghitung kelompok salinan",
+      "body": "a adalah bilangan pokok, tanpa satuan. Hukum indeks menunjukkan a² × a³ = a⁵, a⁵ ÷ a² = a³, dan (a²)³ = a⁶ dengan menjumlahkan atau mengurangi pangkat.",
       "notation": "a² × a³ = (a·a)(a·a·a) = a⁵ · a⁵ ÷ a² = a³ · (a²)³ = a⁶ · 3a² × 4a³ = 12a⁵",
-      "caption": "Garis pertama memiliki dua salinan, kemudian tiga salinan. Itu adalah lima total, jadi indeks menambahkan. Garis kedua membatalkan dua dari lima salinan. Tiga tersisa, jadi indeks mengurangi. Garis ketiga adalah tiga kelompok dua salinan. Itu adalah enam total, jadi indeks berlipat ganda. Koefisien 3 × 4 terpisah. Ini menghitung istilah keseluruhan, bukan salinan a.",
+      "caption": "Saat bilangan pokok sama dikalikan, jumlahkan pangkatnya. Saat dibagi, kurangkan pangkatnya; saat dipangkatkan lagi, kalikan pangkatnya.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -121,16 +121,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Daftar pangkat yang menurun menunjukkan angka nol dan negatif. Mereka terus pola yang sama. Mereka bukan definisi baru.",
+      "body": "Daftar pangkat menunjukkan pola yang sama saat indeks turun satu per satu. Setiap suku adalah suku sebelumnya dibagi 2, sehingga 2⁰ = 1, 2⁻¹ = 1/2, dan 2⁻² = 1/4.",
       "notation": "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4 · each term is the one before divided by 2",
-      "caption": "Setiap langkah dibagi dengan 2. melewati 2¹ memaksa 2⁰ = 1. Kemudian 2⁻¹ = 1/2 dan 2⁻² = 1/4. Nilai tetap positif. Hanya indeks menjadi negatif. A indeks negatif mencatat pembagian, bukan angka negatif."
+      "caption": "Setiap langkah membagi dengan 2. Melewati 2¹ menghasilkan 2⁰ = 1, lalu 2⁻¹ = 1/2 dan 2⁻² = 1/4; indeks negatif menandai pembagian."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Indeks pecahan dibaca dalam dua bagian. Penamaan mengambil akar. Kemudian penghitung meningkatkan hasil menjadi satu pangkat.",
+      "body": "a adalah bilangan pokok, tanpa satuan. Indeks pecahan menunjukkan aᵐ⁄ⁿ = (ⁿ√a)ᵐ, yaitu akar ke-n dari a lalu dipangkatkan m; contohnya 16³⁄⁴ = (⁴√16)³ = 2³ = 8.",
       "notation": "16³⁄⁴ = (⁴√16)³ = 2³ = 8 · 27²⁄³ = (³√27)² = 3² = 9 · aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
-      "caption": "Perintah adalah pilihan, bukan aturan. Anda dapat mengambil akar sebelum atau setelah pangkat. Mengambil akar pertama menjaga angka kecil. akar keempat dari 16 adalah 2, kemudian 2³ adalah 8. Meningkatkan pertama akan memberikan akar keempat dari 4096. Itu adalah 8 yang sama, tetapi lebih sulit untuk melihat."
+      "caption": "Indeks pecahan berarti akar dan pangkat: 27²⁄³ = (³√27)² = 3² = 9. Mengambil akar lebih dulu menjaga angka tetap kecil."
     }
   ],
   "workedExamples": [

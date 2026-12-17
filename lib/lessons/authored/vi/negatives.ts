@@ -110,9 +110,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.number-line",
-      "body": "Bắt đầu lúc năm giờ. Trừ ba là di chuyển ba về bên trái. Trừ nó sẽ loại bỏ động thái đó. Vì vậy, thay vào đó bạn đi ba bên phải. Bạn kết thúc lúc tám giờ.",
+      "body": "Bắt đầu từ 5, trừ đi −3 nghĩa là tiến 3 bước sang phải. Trục số cho biết 5 − (−3) = 8.",
       "notation": "5 − (−3) = 8",
-      "caption": "Mũi tên quay lại. Nó không ngắn hơn. Loại bỏ một bước di chuyển sang trái và vị trí sẽ chuyển sang phải. Đó là lý do tại sao câu trả lời tăng lên.",
+      "caption": "Mũi tên đổi chiều sang phải. Bỏ một bước lùi 3 bước cũng giống như tiến thêm 3 bước, nên kết quả tăng từ 5 lên 8.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -162,30 +162,30 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.number-line",
-      "body": "Bốn giá trị trên một dòng: trừ chín, trừ bốn, không và hai. Đọc chúng từ trái sang phải.",
+      "body": "Trục số xếp bốn số −9, −4, 0 và 2 từ trái sang phải. Điều này cho biết −9 nhỏ nhất và 2 lớn nhất.",
       "notation": "−9 < −4 < 0 < 2",
-      "caption": "Từ trái qua phải là nhỏ nhất đến lớn nhất. Âm 9 ở xa nhất bên trái nên nó nhỏ nhất. Tuy nhiên, chín là chữ số lớn nhất trên dòng."
+      "caption": "Càng sang trái thì số càng nhỏ. −9 nằm xa bên trái nhất nên nó nhỏ nhất, dù chữ số 9 lớn hơn 4."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Quyết định dấu của tích trước khi nhân. Mỗi thừa số âm lật dấu một lần. Kích thước là tích của hai kích thước.",
+      "body": "Tích của hai số âm mang dấu dương. Phép nhân cho biết (−2) × (−3) = 6 vì hai lần đổi dấu kết hợp lại thành dấu cộng.",
       "notation": "(−2) × (−3) = 6",
-      "caption": "Hai lần lật mang lại dấu dương. Kích thước là sáu. Nó xuất phát từ việc nhân hai kích thước. Các dấu hiệu không thay đổi kích thước."
+      "caption": "Mỗi thừa số âm lật dấu một lần, hai lần lật trở lại dấu dương. Độ lớn là 2 × 3 = 6."
     },
     {
       "id": "r4",
       "kind": "maths.expression",
-      "body": "Mẫu số chung biến việc so sánh các phân số thành so sánh vị trí.",
+      "body": "Quy đồng mẫu số cho hai phân số −2/3 và −3/4. Phép so sánh cho biết −3/4 nhỏ hơn −2/3 vì −9/12 nằm bên trái −8/12.",
       "notation": "−2/3 = −8/12 −3/4 = −9/12 nên −3/4 < −2/3",
-      "caption": "Cả hai giá trị đều bằng 0. Âm chín phần mười hai còn xa hơn âm tám phần mười hai. Vậy đó là số nhỏ hơn"
+      "caption": "Trên trục số, −9/12 nằm xa bên trái hơn −8/12. Vì vậy −3/4 nhỏ hơn −2/3."
     },
     {
       "id": "r5",
       "kind": "maths.expression",
-      "body": "Quyết định dấu hiệu đầu tiên. Nhân hoặc chia kích thước thứ hai.",
+      "body": "Chia cho 2/5 là nhân với 5/2, và dấu âm vẫn giữ nguyên. Phép tính cho biết −3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8.",
       "notation": "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
-      "caption": "Một giá trị âm làm cho thương số âm. Chia cho hai phần năm cũng giống như nhân cho năm nửa. Vậy kích thước là mười lăm phần tám."
+      "caption": "Chỉ có một thừa số âm nên kết quả mang dấu âm. Độ lớn là 3/4 × 5/2 = 15/8, nên kết quả là −15/8."
     }
   ],
   "workedExamples": [

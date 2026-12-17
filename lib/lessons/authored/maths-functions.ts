@@ -130,7 +130,7 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The bracket is the input slot. The whole expression inside it replaces every x in the rule.",
+        "f is a function (no unit); x is an input number (no unit). The rule says f(x) = 2x + 3, so the bracket is the input slot and f(4) = 11.",
       notation: "f(x) = 2x + 3  →  f(4) = 2(4) + 3 = 11  ·  f(x + 1) = 2(x + 1) + 3 = 2x + 5",
       caption:
         "f(x + 1) is not f(x) + 1. The + 1 is part of the input, so it doubles along with x. For f(x) = 2x + 3, f(x + 1) = 2x + 5, which is one more than 2x + 4.",
@@ -139,7 +139,7 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A composite function applies the inner one first. Its output becomes the outer function's input.",
+        "x is the input (no unit); f is the rule 2x + 3 (no unit); g is the rule x² (no unit). Squared means x times itself; g(f(2)) applies f first, so the inner output becomes the outer input.",
       notation: "f(x) = 2x + 3, g(x) = x²  →  g(f(2)) = g(7) = 49  ·  f(g(2)) = f(4) = 11",
       caption:
         "The order matters. g(f(x)) and f(g(x)) are usually different functions. Socks then shoes is not the same as shoes then socks. The outputs differ too.",
@@ -148,11 +148,11 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "A function passes the vertical line test. An inverse is a function only when the original passes the horizontal line test.",
+        "x is the input (no unit); f is the x² rule (no unit); squared means times itself; √x is the square root. The graph shows the vertical test passes, the horizontal test fails, so the inverse needs x ≥ 0.",
       notation:
         "f(x) = x² on all real x: vertical test passes, horizontal test fails  ·  on x ≥ 0: both pass, inverse √x",
       caption:
-        "f(2) = 4 and f(−2) = 4. Undoing 4 would not know whether to return 2 or −2. Restricting the domain to x ≥ 0 removes the doubt and makes the inverse √x a function.",
+        "The graph shows f(x) = x² passes the vertical line test but fails the horizontal line test. Restricting the input to x ≥ 0 removes the doubt and makes the inverse √x a function.",
       figure: {
         spec: { kind: "vertical-line", probe: 1 },
         caption:
@@ -163,10 +163,10 @@ export const MATHS_FUNCTIONS: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "An inverse is verified by composing it with the original function in both orders.",
+        "f is the mapping rule (no unit); x is the input number (no unit); f⁻¹ is the inverse rule that undoes f. The equation says f(f⁻¹(x)) = x and f⁻¹(f(x)) = x; the reciprocal 1/f(x) means one divided by f(x), not the inverse.",
       notation: "f(f⁻¹(x)) = x and f⁻¹(f(x)) = x",
       caption:
-        "For f(x) = 2x + 3 the inverse is f⁻¹(x) = (x − 3)/2. Both compositions return x. The reciprocal 1/(2x + 3) fails both tests, so it is not the inverse.",
+        "For f(x) = 2x + 3, the inverse is f⁻¹(x) = (x − 3)/2, and both compositions return x. The reciprocal 1/(2x + 3) means one divided by 2x + 3 and fails both tests, so it is not the inverse.",
     },
   ],
 

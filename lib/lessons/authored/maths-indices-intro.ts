@@ -110,7 +110,7 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Every law is visible when you write the copies out. The multiplication law joins two groups of copies. The division law cancels copies. The power law counts groups of copies.",
+        "a is the base number, no unit; a² is a × a, a³ is a × a × a. Laws say indices add when multiplying and multiply for a power, so a² × a³ = a⁵ and (a²)³ = a⁶.",
       notation:
         "a² × a³ = (a·a)(a·a·a) = a⁵   ·   a⁵ ÷ a² = a³   ·   (a²)³ = a⁶   ·   3a² × 4a³ = 12a⁵",
       caption:
@@ -120,7 +120,7 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A descending list of powers shows zero and negative indices. They carry on the same pattern. They are not new definitions.",
+        "The descending powers of 2 show a pattern: 2⁵ 32, 2⁴ 16, 2³ 8, 2² 4, 2¹ 2, 2⁰ 1. Each step divides by 2, so 2⁻¹ is 1/2 and 2⁻² is 1/4.",
       notation:
         "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4   ·   each term is the one before divided by 2",
       caption:
@@ -130,7 +130,7 @@ export const MATHS_INDICES_INTRO: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A fractional index is read in two parts. The denominator takes the root. Then the numerator raises the result to a power.",
+        "a is the base number, no unit; a fractional index takes a root (a square root for ½) then a power. The rule shows 16³⁄⁴ = (⁴√16)³ = 8, taking the fourth root then cubing.",
       notation:
         "16³⁄⁴ = (⁴√16)³ = 2³ = 8   ·   27²⁄³ = (³√27)² = 3² = 9   ·   aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
       caption:

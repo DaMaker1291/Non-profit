@@ -108,36 +108,36 @@ export const CHEMISTRY_COMPOUNDS_MIXTURES: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.particle-model",
       body:
-        "A mixture contains different particles that are not chemically bonded, so the particles keep their own identities and the proportions can vary. In salt water, water molecules and sodium and chloride ions are mixed together; the ions are not joined to the water molecules, which is why evaporation can recover the salt and distillation can recover the water.",
+        "Na and Cl are sodium and chlorine. The diagram shows water molecules mixed with Na⁺ and Cl⁻ ions, not bonded into one compound, so the proportions can vary and evaporation can recover the salt.",
       notation:
         "water molecules + Na⁺ and Cl⁻ ions → mixed, not bonded · variable proportion",
       caption:
-        "The particles are in the same container, not in the same chemical compound. A particle diagram of a mixture must show more than one kind of particle.",
+        "The particles are in the same container, not in the same chemical compound. A particle diagram of a mixture shows more than one kind of particle.",
     },
     {
       id: "r2",
       kind: "chemistry.particle-model",
       body:
-        "A compound contains two or more elements chemically bonded in a fixed ratio, so every particle has the same composition and the substance has properties that differ from its elements. Water is a compound of hydrogen and oxygen in a 2:1 atom ratio; sodium chloride is a giant ionic lattice of Na⁺ and Cl⁻ ions in a 1:1 ratio.",
+        "H and O are hydrogen and oxygen; Na and Cl are sodium and chlorine. The diagram shows water at a 2 : 1 hydrogen-to-oxygen ratio and sodium chloride at 1 : 1, both chemically bonded in fixed ratios.",
       notation:
         "water: 2 H : 1 O · sodium chloride: 1 Na⁺ : 1 Cl⁻ · fixed ratio, chemically bonded",
       caption:
-        "A compound is not a mixture of its elements. The chemical bonds make a new substance, which is why water does not behave like hydrogen or oxygen.",
+        "A compound is not a mixture of its elements; chemical bonds make a new substance with its own properties. Water does not behave like hydrogen or oxygen.",
     },
     {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "Hydrogen and oxygen react to form water in a fixed ratio. The equation shows that two hydrogen molecules and one oxygen molecule produce two water molecules, so the atoms are conserved and the product is a compound rather than a mixture.",
+        "H and O are hydrogen and oxygen. The equation shows two hydrogen molecules and one oxygen molecule forming two water molecules, so the atoms are conserved and the product is a compound, not a mixture.",
       notation: "2H₂ + O₂ → 2H₂O",
       caption:
-        "The arrow means a chemical reaction has occurred. Simply mixing hydrogen and oxygen would not produce water, even if the gases were in the same container.",
+        "The arrow means a chemical reaction has occurred. Simply mixing hydrogen and oxygen would not make water, even in the same container.",
     },
     {
       id: "r4",
       kind: "chemistry.equation",
       body:
-        "Calcium carbonate can be broken down by heating into calcium oxide and carbon dioxide. This is a chemical change, not a physical separation, because the bonds in the carbonate are broken and new substances are formed.",
+        "C, Ca and O are carbon, calcium and oxygen. The equation shows calcium carbonate breaking down on heating into calcium oxide and carbon dioxide, a chemical change because bonds break and new substances form.",
       notation: "CaCO₃ → CaO + CO₂",
       caption:
         "A compound can be decomposed by a chemical reaction. Filtering or evaporating calcium carbonate would not separate it into calcium oxide and carbon dioxide.",

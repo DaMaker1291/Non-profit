@@ -101,7 +101,7 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The term-to-term rule describes the step. The position-to-term rule describes the term at any position. The second rule reaches a distant term without listing every term before it.",
+        "n is the position number, a count with no unit. The rule shows an arithmetic sequence adds 3 each time, and the position-to-term rule 3n + 1 gives the term at position n, so n = 10 gives 31.",
       notation: "4, 7, 10, 13, ...   ·   term-to-term: add 3   ·   position-to-term: 3n + 1   ·   n = 10 → 31",
       caption:
         "The common difference is 3, so the rule starts with 3n. At n = 1, 3n is 3 but the first term is 4. So the rule is 3n + 1. The tenth term is 31, without listing ten terms.",
@@ -110,7 +110,7 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A table keeps the position and the term as separate quantities. Substituting the position into the rule must give the term in the same column.",
+        "n is the position number, a count with no unit. The table shows each term follows the rule 4n + 1: substituting n=1 gives 5 and n=4 gives 17.",
       notation: "n: 1, 2, 3, 4   ·   term: 5, 9, 13, 17   ·   rule: 4n + 1   ·   4(1) + 1 = 5, 4(4) + 1 = 17",
       caption:
         "The table checks the rule. Every pair must satisfy the same expression. A rule that fits the first term but fails the fourth has only been guessed.",
@@ -119,7 +119,7 @@ export const MATHS_SEQUENCES: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Plotting the terms against their positions shows whether the sequence is linear. An arithmetic sequence gives equally spaced points on a straight line. A geometric sequence curves upward.",
+        "n is the position number, a count with no unit; the power means repeated multiplication. The sequence 3, 6, 12, 24 doubles each time, so its ratio is 2 and the nth term is 3 × 2ⁿ⁻¹.",
       notation: "positions 1, 2, 3, 4 → terms 3, 6, 12, 24   ·   ratio 2   ·   nth term 3 × 2ⁿ⁻¹",
       caption:
         "The points for 3, 6, 12, 24 do not rise by equal steps. They double. The ratio is constant even though the difference is not, so the sequence is geometric.",

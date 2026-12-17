@@ -117,16 +117,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Lượng tương tự như số thập phân và phân số, cột cho cột.",
+      "body": "Ba số thập phân được viết thành phân số theo cột. Đẳng thức cho biết 0,3 = 3/10, 0,07 = 7/100 và 0,25 = 25/100.",
       "notation": "0,3 = 3/10 0,07 = 7/100 0,25 = 25/100",
-      "caption": "Một chữ số thập phân có nghĩa là phần mười. Hai phần trăm có nghĩa là. Mẫu số được chọn theo cột chứ không phải theo chữ số."
+      "caption": "Một chữ số sau dấu phẩy là phần mười; hai chữ số là phần trăm. Mẫu số theo số chữ số thập phân, không theo giá trị chữ số."
     },
     {
       "id": "r2",
       "kind": "maths.number-line",
-      "body": "Hai số có chữ số giống nhau. Họ ngồi ở những nơi khác nhau trên đường dây.",
+      "body": "Hai số 0,09 và 0,10 có chữ số khác nhau ở vị trí khác. Trục số cho biết 0,09 nằm bên trái 0,10 nên 0,09 nhỏ hơn.",
       "notation": "0,09 — 0,10",
-      "caption": "Chín phần trăm ở bên trái của mười phần trăm. Các chữ số 9 và 1 gây hiểu nhầm. Cột thứ mười quyết định: 0 đấu với 1.",
+      "caption": "Chín phần trăm nằm bên trái mười phần trăm. Ở cột phần trăm, 0 nhỏ hơn 1 nên quyết định thứ tự.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -159,23 +159,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.area-model",
-      "body": "Hình vuông được cắt thành một trăm ô bằng nhau. Ba phần mười hình vuông là một dải gồm ba mươi ô. Hai phần mười của dải đó là sáu ô.",
+      "body": "Hình vuông lớn chia thành 100 ô nhỏ. Ba phần mười là 30 ô, hai phần mười của 30 ô là 6 ô, nên hình cho biết 0,3 × 0,2 = 0,06.",
       "notation": "0,3 × 0,2 = 0,06",
-      "caption": "Sáu ô trong một trăm là sáu phần trăm. Hình ảnh cho thấy tại sao phần mười nhân phần mười lại nằm ở cột phần trăm."
+      "caption": "Sáu ô trên 100 là sáu phần trăm. Hình cho thấy phần mười nhân phần mười cho kết quả ở cột phần trăm."
     },
     {
       "id": "r4",
       "kind": "maths.expression",
-      "body": "Ba phép chia không bao giờ có số dư bằng 0. Khối lặp lại được hiển thị.",
+      "body": "Ba phép chia không bao giờ có số dư bằng 0. Đẳng thức cho biết 1/3 = 0,333..., 1/6 = 0,1666... và 1/7 = 0,142857142857..., các chữ số lặp lại.",
       "notation": "1/3 = 0,333... 1/6 = 0,1666... 1/7 = 0,142857142857...",
-      "caption": "Các dấu chấm hoặc dấu ba chấm đánh dấu khối lặp lại. Độ dài của khối quyết định số nào sẽ được nhân lên. Đó là cách bạn chuyển đổi trở lại một phân số."
+      "caption": "Dấu ba chấm đánh dấu nhóm chữ số lặp lại. Độ dài nhóm lặp giúp đổi số thập phân tuần hoàn về phân số."
     },
     {
       "id": "r5",
       "kind": "maths.expression",
-      "body": "Phép trừ loại bỏ phần đuôi lặp lại, dưới dạng một phương trình.",
+      "body": "x là số thập phân lặp lại 0,272727..., không có đơn vị. Phép trừ cho biết 100x − x = 99x = 27, nên x = 27/99 = 3/11.",
       "notation": "x = 0,272727... 100x = 27,272727... 99x = 27 x = 27/99 = 3/11",
-      "caption": "Nhân với 100 sẽ xếp thành hàng hai bản sao của khối lặp lại. Phép trừ để lại một phương trình số nguyên không có đuôi thập phân."
+      "caption": "Nhân x với 100 làm phần lặp dịch sang phải. Trừ đi x để lại 99x = 27, không còn phần thập phân."
     }
   ],
   "workedExamples": [

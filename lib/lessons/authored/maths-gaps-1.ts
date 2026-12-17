@@ -86,16 +86,16 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The factor theorem works both ways. A linear expression is a factor exactly when substituting its root gives zero. That equivalence is why testing one value is enough.",
+        "P, Q, x and a are polynomial, quotient, variable and root, all with no unit. The factor theorem says P(x) = (x − a)Q(x) exactly when P(a) = 0.",
       notation: "P(x) = (x − a)Q(x)  ⇔  P(a) = 0",
       caption:
-        "The quotient Q has degree one less than P. A zero remainder means the division is exact. The factor is genuine, and not approximate. A non-zero remainder shows the tested value is not a root.",
+        "Q is the quotient and has one lower power than P. A zero remainder means the division is exact; a non-zero remainder shows a is not a root.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Dividing a cubic by a known factor leaves a quadratic. The roots of that quotient are the remaining roots of the original polynomial.",
+        "x is the variable, with no unit; cubed and squared mean times itself. The factorisation shows x³ − 2x² − 5x + 6 = (x − 1)(x − 3)(x + 2), giving roots 1, 3 and −2.",
       notation:
         "x³ − 2x² − 5x + 6 = (x − 1)(x² − x − 6) = (x − 1)(x − 3)(x + 2)",
       caption:
@@ -105,7 +105,7 @@ export const MATHS_POLYNOMIALS = defineGapLesson({
       id: "r3",
       kind: "maths.graph",
       body:
-        "A cubic with three distinct real roots crosses the x-axis three times. The sign changes at each simple crossing. So a sketch can confirm how many roots there are.",
+        "x and y are the graph's coordinates, both with no unit. The graph shows the cubic y = (x − 1)(x − 3)(x + 2) crosses the x-axis at −2, 1 and 3, its three real roots.",
       notation: "y = (x − 1)(x − 3)(x + 2)",
       caption:
         "The crossings at −2, 1 and 3 are the roots found algebraically. A fourth crossing would contradict the cubic's degree. So the picture and the algebra agree exactly.",
@@ -435,7 +435,7 @@ export const MATHS_BINOMIAL = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The general term names the power of the second part and the count of choices. Setting r from 0 to n writes every term exactly once.",
+        "a, b, n, r, C(n, r) and Σ are terms, power, b-count, choice count and sum, all no unit. The formula says expand (a + b)ⁿ by summing C(n, r) aⁿ⁻ʳ bʳ for r = 0 to n.",
       notation: "(a + b)ⁿ = Σ C(n, r) a^(n−r) b^r, for r = 0 to n",
       caption:
         "The power of a falls as the power of b rises. The two exponents always add to n. C(n, r) counts the ways to choose the b factors. That count is what the coefficient records.",
@@ -444,20 +444,20 @@ export const MATHS_BINOMIAL = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "Pascal's triangle gives the coefficients for small powers. The row number is the power, and the row reads the same from either end.",
+        "n is the row number and power, with no unit. Pascal's triangle gives the coefficients for (a + b)ⁿ; each row starts and ends with 1 and reads the same both ways.",
       notation:
         "n = 0: 1\nn = 1: 1  1\nn = 2: 1  2  1\nn = 3: 1  3  3  1\nn = 4: 1  4  6  4  1",
       caption:
-        "Row 3 gives 1, 3, 3, 1, so (x + 2)³ carries those coefficients before the powers of 2 arrive. Each inside entry is the sum of the two entries above it. That sum is how the row is built.",
+        "The row for n = 3 gives 1, 3, 3, 1, the coefficients of a cube. Each inside entry is the sum of the two entries above it.",
     },
     {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Substituting x = 1 turns an expansion into arithmetic. The bracket and the expanded polynomial must agree at that value.",
+        "The calculation shows (1 + 2)³ = 27 and 1 + 6 + 12 + 8 = 27. A cubed number is multiplied by itself three times, so the bracket and expansion agree.",
       notation: "(1 + 2)³ = 27 and 1 + 6 + 12 + 8 = 27",
       caption:
-        "A check at one value does not prove the algebra for every x. A mismatch does prove the expansion wrong. It is a cheap guard against a term that went missing.",
+        "A check at one value does not prove the algebra for every pair of numbers. A mismatch does prove the expansion wrong. It is a cheap guard against a missing term.",
     },
   ],
   workedExamples: [
@@ -714,7 +714,7 @@ export const MATHS_TRIG_RULE = defineGapLesson({
     {
       heading: "The sine rule needs a matching pair",
       paragraphs: [
-        "The sine rule says a ÷ sin A = b ÷ sin B = c ÷ sin C. One complete pair is the price of using it. You also need one further side or angle from the other pair. To find a side, rearrange to b = a sin B ÷ sin A. To find an angle, use sin B = b sin A ÷ a. Take a triangle with a = 5 facing 30°, and let angle B be 90°. Then b = 5 × sin 90° ÷ sin 30° = 10. That answer is the longest side, which fits the largest angle. Every equation holds only if the paired values truly face each other.",
+        "Sine turns an angle into a ratio: draw a right-angled triangle, and sine is the side facing that angle divided by the hypotenuse. The sine rule says a ÷ sin A = b ÷ sin B = c ÷ sin C. One complete pair is the price of using it. You also need one further side or angle from the other pair. To find a side, rearrange to b = a sin B ÷ sin A. To find an angle, use sin B = b sin A ÷ a. Take a triangle with a = 5 facing 30°, and let angle B be 90°. Then b = 5 × sin 90° ÷ sin 30° = 10. That answer is the longest side, which fits the largest angle. Every equation holds only if the paired values truly face each other.",
         "Two sides and an angle that is not between them can cause trouble. An angle and its supplement share the same sine. Both 60° and 120° give sin 60° ≈ 0.866, to three decimal places. So a calculated acute angle may hide an obtuse partner. The angle sum or the diagram usually settles which one is meant. If the largest angle is not yet known, both triangles may be valid. Reporting the acute answer alone can therefore lose a real second triangle. The rule itself assumes a genuine triangle, so check the angle sum too.",
       ],
     },
@@ -733,7 +733,7 @@ export const MATHS_TRIG_RULE = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The sine rule pairs each side with the sine of its opposite angle. Each fraction is one complete pair.",
+        "A, B and C are angles in degrees; a, b and c are the sides opposite them, in cm; sine is opposite ÷ hypotenuse for an angle. The sine rule says a/sin A = b/sin B = c/sin C.",
       notation: "a / sin A = b / sin B = c / sin C",
       caption:
         "Use the rule when one fraction is complete and the other holds the unknown. The side and the angle inside a fraction must face each other. That pairing is the whole condition.",
@@ -742,16 +742,16 @@ export const MATHS_TRIG_RULE = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "The cosine rule uses the angle between two sides. The side being found sits opposite that included angle.",
+        "C is an angle in degrees; a, b and c are sides in cm; squared means times itself. Cosine is adjacent ÷ hypotenuse; the rule says c² = a² + b² − 2ab cos C, where c is opposite C.",
       notation: "c² = a² + b² − 2ab cos C",
       caption:
-        "At 90° the cosine term disappears, and the rule becomes Pythagoras again. The included angle sits between the two known sides. It is never one of the other two angles.",
+        "At 90° the cosine of 90° is 0, so the rule becomes Pythagoras' theorem: c² = a² + b². The angle C sits between sides a and b.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "The area formula takes two sides and the sine of the angle between them. The angle is required, because the same sides can enclose many areas.",
+        "C is an angle in degrees; a and b are side lengths in cm around C. Sine is opposite ÷ hypotenuse for an angle; the formula says area = ½ab sin C.",
       notation: "Area = ½ab sin C",
       caption:
         "With sides 6 and 8 around an angle of 30°, the area is ½ × 6 × 8 × 0.5 = 12 square units. Hinging the same two sides changes the area. That is why the angle has to be given.",
@@ -1035,7 +1035,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "A sector is a fraction of the whole circle. The same fraction multiplies the area and the circumference. Only the whole changes.",
+        "r is the radius in cm; θ is the sector angle in degrees; π is pi, the circle ratio with no unit. The formulas give θ/360 of πr² (r squared, r × r) for area and 2πr for arc length.",
       notation: "Area of sector = (θ/360) × πr²\nArc length = (θ/360) × 2πr",
       caption:
         "Here θ = 60° and r = 6. The fraction is one sixth. The area is 6π cm². The arc is 2π cm. Each is one sixth of the full measure.",
@@ -1044,7 +1044,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "The perimeter of a sector adds the two radii to the arc. The arc alone is only the curved part of the edge.",
+        "r is the radius in cm; θ is the sector angle in degrees; π is pi, the circle ratio with no unit. The formula says the perimeter adds the arc (θ/360 × 2πr) to the two radii.",
       notation: "Perimeter of sector = arc length + 2r = (θ/360) × 2πr + 2r",
       caption:
         "The 60° sector with radius 6 has perimeter 2π + 12 cm. The 12 comes from the two straight edges. It does not come from the arc.",

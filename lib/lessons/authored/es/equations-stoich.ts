@@ -95,36 +95,36 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "El metano se quema por completo en oxígeno. Hay un carbono, cuatro hidrógenos y cuatro oxígenos en cada lado.",
+        "C es carbono, H es hidrógeno y O es oxígeno, sin unidad. La ecuación muestra que un CH₄ reacciona con dos O₂ y producen un CO₂ y dos H₂O, con los mismos átomos en cada lado.",
       notation: "CH₄ + 2O₂ → CO₂ + 2H₂O",
       caption:
-        "Los coeficientes son las cantidades. Cambia el dos delante de O₂ y el oxígeno deja de cuadrar. Cambia el subíndice de H₂O y tienes peróxido de hidrógeno, no agua.",
+        "Los coeficientes indican cuántas moléculas hay. Si cambias el 2 delante de O₂ o el subíndice de H₂O, los átomos dejan de cuadrar o cambias la sustancia.",
     },
     {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "El propano se quema por completo. Ajusta primero el carbono. Después ajusta el hidrógeno. Cuenta el oxígeno al final.",
+        "C es carbono, H es hidrógeno y O es oxígeno, sin unidad. La ecuación muestra que el propano C₃H₈ necesita cinco O₂ y produce tres CO₂ y cuatro H₂O.",
       notation: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
       caption:
-        "El carbono obliga a tres CO₂. El hidrógeno obliga a cuatro H₂O. El oxígeno queda por contar. Tres por dos más cuatro por uno son diez átomos de oxígeno. Eso son cinco moléculas de O₂.",
+        "El carbono obliga a tres CO₂ y el hidrógeno a cuatro H₂O. Quedan diez átomos de oxígeno a la derecha, así que hacen falta cinco O₂ a la izquierda.",
     },
     {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "La misma reacción dibujada como partículas. Un metano y dos moléculas de oxígeno están a la izquierda. Un dióxido de carbono y dos moléculas de agua están a la derecha. Cada átomo se puede seguir de izquierda a derecha.",
+        "C es carbono, H es hidrógeno y O es oxígeno, sin unidad. El diagrama muestra un CH₄ y dos O₂ que forman un CO₂ y dos H₂O, con cada átomo reorganizado de izquierda a derecha.",
       notation: "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (recuento de partículas)",
       caption:
-        "Nada se crea. Nada desaparece. Los átomos se reorganizan. La ecuación con símbolos comprime este dibujo en una línea.",
+        "Nada se crea ni desaparece en la reacción. Los átomos solo se reorganizan, y la ecuación con símbolos resume ese dibujo en una línea.",
     },
     {
       id: "r4",
       kind: "chemistry.calculation",
-      body: "Los tres pasos desde la masa de una sustancia hasta la masa de otra.",
+      body: "n es la cantidad en mol; m es la masa en g; Mᵣ es la masa molar relativa, sin unidad. Los tres pasos dicen que se divide m entre Mᵣ para hallar n, se aplica la razón de la ecuación y se multiplica por Mᵣ para volver a gramos.",
       notation: "n = m / Mᵣ  →  razón de la ecuación ajustada  →  m = n × Mᵣ",
       caption:
-        "Divide por la masa molar relativa para llegar a los moles. Aplica la razón de la ecuación. Multiplica por la otra masa molar relativa para volver a gramos. Saltarse el primer paso es el error que evita esta leyenda.",
+        "Dividir la masa entre Mᵣ da moles, la razón ajustada da moles de la otra sustancia y multiplicar por su Mᵣ devuelve gramos. Saltarse el primer paso es el error que evita esta secuencia.",
     },
   ],
 

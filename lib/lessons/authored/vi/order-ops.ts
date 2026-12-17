@@ -83,9 +83,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Hai cộng ba nhân bốn, không có dấu ngoặc. Phép nhân là một lượng của mười hai.",
+      "body": "Hai cộng ba nhân bốn, không có dấu ngoặc. Phép tính cho biết nhân trước nên 3 × 4 = 12, rồi cộng 2 được 14.",
       "notation": "2 + 3 × 4 = 14",
-      "caption": "Tích là một lượng duy nhất. Vì vậy, hai được thêm một lần vào mười hai. Nó không được thêm vào ba.",
+      "caption": "Tích 3 × 4 là một lượng duy nhất là 12. Vì vậy 2 được cộng vào 12, không cộng vào 3.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -107,16 +107,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Ba số giống nhau, có phép cộng trong ngoặc. Năm bây giờ là lượng duy nhất.",
+      "body": "Ba số giống nhau nhưng có dấu ngoặc quanh phép cộng. Phép tính cho biết (2 + 3) = 5 được tính trước, rồi 5 × 4 = 20.",
       "notation": "(2 + 3) × 4 = 20",
-      "caption": "Dấu ngoặc thay đổi số lượng nào là một nhóm. Giá trị thay đổi với nó. Không có hình thức nào là sai. Họ trả lời các câu hỏi khác nhau."
+      "caption": "Dấu ngoặc đổi lượng nào được gom thành một nhóm. Giá trị đổi theo, vì 5 × 4 khác 2 + 12."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Xếp hạng bằng nhau, đọc từ trái sang phải: chia trước, nhân số còn lại.",
+      "body": "Phép chia và phép nhân cùng mức ưu tiên, nên làm từ trái sang phải. Phép tính cho biết 12 ÷ 3 = 4 trước, rồi 4 × 2 = 8.",
       "notation": "12 ÷ 3 × 2 = 8",
-      "caption": "Bốn đến từ sự phân chia. Hai nhân bốn đó. Đọc hai như một phần của số chia sẽ cho hai."
+      "caption": "Bốn là kết quả của 12 ÷ 3. Nhân bốn với 2 được tám; làm nhân trước sẽ cho kết quả khác."
     }
   ],
   "workedExamples": [

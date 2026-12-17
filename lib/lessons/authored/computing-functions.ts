@@ -108,39 +108,39 @@ export const COMPUTING_FUNCTIONS: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This function should return a discounted price. It prints the answer and returns nothing instead. Run it and look for the extra None. The caller receives None, not the number that appeared on screen.",
+        "apply_discount is the function; price is the starting price number; percent is the discount number out of 100. The function prints 60 but returns None, so the caller cannot use the discounted number.",
       notation: `def apply_discount(price, percent):
     print(price - price * percent / 100)
 
 print(apply_discount(80, 25))`,
       caption:
-        "The screen shows 60.0 and then None. Printing is output for a person. Returning is the value the program can use, and this function never returns one.",
+        "The screen shows 60.0 and then None. Printing shows a value to a person, while returning gives the program a value it can use; this function never returns one.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "A nested call runs from the inside out. The inner function returns a value. That value takes the place of the inner call.",
+        "total_area is the outer function; width, height and count are its input numbers; area is the inner function returning width × height. The trace shows area(3, 4) giving 12, then 12 × 5 giving 60.",
       notation:
         "total_area(3, 4, 5) → bind width = 3, height = 4, count = 5 · area(3, 4) → 3 × 4 = 12 · 12 × 5 = 60, because count = 5 · total_area returns 60",
       caption:
-        "The outer function does not need to know how area works. It needs the contract. The contract says area returns a number. So 12 can be multiplied by 5 on the next line.",
+        "The outer function does not need to know how area works; it only needs area to return a number. That returned 12 is multiplied by 5 next.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "Test a contract at its boundaries. These calls check three things. One is a normal value. Another is a zero. The third shows a missing return.",
+        "apply_discount is the function taking price and percent and returning the discounted price number. The tests check 80 with 25 percent giving 60.0, 0 percent giving 80.0, 100 percent giving 0.0, and a printing-only version giving None.",
       notation:
         "apply_discount(80, 25) = 60.0 · apply_discount(80, 0) = 80.0 · apply_discount(80, 100) = 0.0 · a function that prints instead of returning gives None",
       caption:
-        "Testing only the normal case misses the zero boundary. It also hides the difference between a printed value and a returned one. That difference is the bug in this lesson.",
+        "Testing only the normal case misses the zero boundary and the difference between printing and returning. That difference is the bug in this lesson.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "The function makes subtotal inside the call. The caller then tries to read it. The name does not exist outside the call, so Python raises NameError.",
+        "total is the function; subtotal is the running total number inside it; prices is the list of price numbers; price is one price in the loop. The code raises NameError because subtotal exists only inside total, so the caller must store the returned number in its own variable.",
       notation: `def total(prices):
     subtotal = 0
     for price in prices:
@@ -150,7 +150,7 @@ print(apply_discount(80, 25))`,
 print(total([4, 6]))  # 10
 print(subtotal)       # NameError`,
       caption:
-        "Returning subtotal is what makes the value available. The caller should store the return value in a name that it owns. A local name is never a shared name.",
+        "Returning subtotal is what makes the value available. The caller should store the returned value in a variable it owns; a local name is never a shared name.",
     },
   ],
 

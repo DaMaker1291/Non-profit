@@ -88,9 +88,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "physics.equation",
-      "body": "Mối liên hệ giữa hiệu điện thế, dòng điện và điện trở. Sắp xếp lại trước khi bạn thay thế. Sau đó, số lượng bạn muốn chỉ ở bên trái.",
+      "body": "V là hiệu điện thế tính bằng vôn; I là dòng điện tính bằng ampe; R là điện trở tính bằng ohm. Phương trình V = I R cho biết hiệu điện thế bằng dòng điện nhân điện trở.",
       "notation": "V = I R",
-      "caption": "V là hiệu điện thế tính bằng vôn. I là dòng điện tính bằng ampe. R là điện trở tính bằng ohm. Phương trình đúng cho một thành phần ở nhiệt độ không đổi.",
+      "caption": "V là hiệu điện thế tính bằng vôn, I là dòng điện tính bằng ampe, R là điện trở tính bằng ohm. Công thức đúng cho một thành phần khi nhiệt độ không đổi.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -125,23 +125,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "physics.units",
-      "body": "Mỗi ký hiệu là một đại lượng có đơn vị. Đơn vị là yếu tố làm cho câu trả lời có thể kiểm tra được.",
+      "body": "U,V là hiệu điện thế tính bằng vôn; I,A là dòng điện tính bằng ampe; R,Ω là điện trở tính bằng ôm; P,W là công suất tính bằng oát, cho biết đại lượng và đơn vị.",
       "notation": "U tính bằng vôn (V) · I tính bằng ampe (A) · R tính bằng ôm (Ω) · P tính bằng oát (W)",
-      "caption": "Câu trả lời là bốn không phải là câu trả lời. Bốn ohms là một câu trả lời. Bốn volt sẽ là một tuyên bố khác về mạch điện."
+      "caption": "U và V đo hiệu điện thế bằng vôn; I và A đo dòng điện bằng ampe. R và Ω đo điện trở bằng ôm; P và W đo công suất bằng oát, nên không thể chỉ viết số mà thiếu đơn vị."
     },
     {
       "id": "r3",
       "kind": "physics.model",
-      "body": "Hai mạch cạnh nhau. Trong mạch nối tiếp có một đường đi qua cả hai bóng đèn. Cùng một dòng điện chạy qua mỗi bóng đèn. Hiệu điện thế cung cấp phân chia giữa chúng. Trong mạch song song mỗi bóng đèn có một nhánh riêng. Mỗi nhánh có hiệu điện thế cung cấp đầy đủ. Dòng điện phân chia giữa các nhánh.",
+      "body": "Trong mạch nối tiếp chỉ có một đường đi, nên dòng điện qua hai bóng bằng nhau. Hình cho biết mạch song song có hai nhánh riêng, mỗi nhánh nhận đủ hiệu điện thế nhưng dòng điện chia ra.",
       "notation": "nối tiếp: một đường đi · song song: hai nhánh trên cùng nguồn",
-      "caption": "Các mũi tên quan trọng. Dòng điện nối tiếp có một đường đi. Song song đó, nó tách ra ở điểm nối và nối lại. Nhãn hiệu điện thế được ghi trên mỗi nhánh. Nó không được viết trên toàn bộ mạch."
+      "caption": "Trong mạch nối tiếp dòng điện có một đường đi. Trong mạch song song dòng điện tách ở điểm nối rồi gộp lại, và hiệu điện thế ghi trên mỗi nhánh bằng hiệu điện thế nguồn."
     },
     {
       "id": "r4",
       "kind": "physics.graph",
-      "body": "Dòng điện chống lại hiệu điện thế, đối với điện trở cố định và đối với bóng đèn dây tóc. Điện trở cho một đường thẳng đi qua gốc tọa độ. Đường cong bóng đèn tăng lên khi nó nóng lên. Sức đề điện trở của nó tăng lên với nó.",
+      "body": "Hình so sánh dòng điện theo hiệu điện thế cho điện trở và bóng đèn dây tóc. Hình cho biết điện trở là đường thẳng qua gốc, còn bóng đèn cong thoải dần vì điện trở tăng khi dây nóng lên.",
       "notation": "điện trở: đường thẳng qua gốc · bóng đèn: đường cong dốc dần rồi thoải ra",
-      "caption": "Hệ số góc của đường thẳng bằng một trên điện trở. Hệ số góc có nghĩa là hệ số góc. Đường cong không phải là một sai lầm. Giả định nhiệt độ không đổi đã không còn được giữ vững."
+      "caption": "Độ dốc đường thẳng bằng dòng điện chia hiệu điện thế, tức nghịch đảo của điện trở. Đường cong không sai vì nhiệt độ bóng đèn thay đổi, nên điện trở không còn cố định."
     }
   ],
   "workedExamples": [

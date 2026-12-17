@@ -101,7 +101,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "An sake rubuta juzu'in biyu cikin goma sha biyu. Adadin yanzu yana nufin girman ɓangare ɗaya.",
+      body: "Ka'idar tana cewa 1/3+1/4=4/12+3/12=7/12. Bayan an mai da ɓangarorin guda ɗaya na goma sha biyu, 4/12 da 3/12 suna haɗuwa su zama 7/12.",
       notation: "1/3 + 1/4 = 4/12 + 3/12 = 7/12",
       caption:
         "An ninka sama da ƙasa kowanne da lamba ɗaya. Darajar ba ta canza ba. Sai girman ɓangarori ya canza.",
@@ -110,7 +110,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Murabba'i da aka raba zuwa ginshiƙai biyar da layuka uku. An yi inuwa a uku cikin ginshiƙai biyar. An yi inuwa a biyu cikin layuka uku. Haɗuwar kashi shida cikin goma sha biyar na gaba ɗaya ne.",
+        "Hoton yanki yana nuna 2/3×3/5=6/15=2/5. Wurin da aka yi inuwa shi ne kashi shida cikin goma sha biyar, wanda ke sauƙaƙawa zuwa biyu cikin biyar.",
       notation: "2/3 × 3/5 = 6/15 = 2/5",
       caption:
         "Haɗuwar ita ce ɓangare na ɓangare. Jadawalin yana nuna dalilin da ya sa adadi ke ninkawa. Ita ce biyu cikin layuka uku, a cikin uku cikin ginshiƙai biyar.",
@@ -118,7 +118,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "An nuna kashi biyu cikin uku a cikin shida. Kowane uku kashi biyu cikin shida ne. Don haka kashi biyu cikin uku kashi huɗu cikin shida ne.",
+      body: "Layin lamba yana nuna 2/3÷1/6=4. Kowace sulus ɗaya ita ce kashi biyu na shida, don haka 2/3 tana ɗauke da kashi huɗu na shida.",
       notation: "2/3 ÷ 1/6 = 4",
       caption:
         "Ka ƙidaya shida har zuwa kashi biyu cikin uku. Huɗu ne. Wannan shi ne amsar rabawa a matsayin tambayar shiga. Ba za ka buƙaci juya komai ba.",

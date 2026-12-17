@@ -122,7 +122,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "A mesma quantidade como decimal e como fração, coluna por coluna.",
+      body: "A mesma quantidade aparece como decimal e como fração: 0,3 = 3/10, 0,07 = 7/100 e 0,25 = 25/100. A notação mostra que uma casa decimal significa décimos e duas casas significam centésimos.",
       notation: "0.3 = 3/10   0.07 = 7/100   0.25 = 25/100",
       caption:
         "Uma casa decimal significa décimos. Duas significam centésimos. O denominador é escolhido pela coluna, não pelo algarismo.",
@@ -130,7 +130,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Dois números com algarismos parecidos. Eles ficam em lugares diferentes na reta.",
+      body: "Os números 0,09 e 0,10 têm algarismos parecidos, mas ficam em lugares diferentes na reta. A reta mostra que 0,09 está à esquerda de 0,10, porque a coluna dos décimos decide: 0 contra 1.",
       notation: "0.09 — 0.10",
       caption:
         "Nove centésimos fica à esquerda de dez centésimos. Os algarismos 9 e 1 enganam. A coluna dos décimos decide: 0 contra 1.",
@@ -156,7 +156,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "Um quadrado cortado em cem células iguais. Três décimos do quadrado formam uma faixa de trinta células. Dois décimos dessa faixa são seis células.",
+        "Um quadrado de cem células mostra 0,3 como uma faixa de trinta células e 0,2 como vinte centésimos dessa faixa. A figura mostra que 0,3 × 0,2 dá 0,06, ou seis células em cem.",
       notation: "0.3 × 0.2 = 0.06",
       caption:
         "Seis células em cem são seis centésimos. A imagem mostra por que décimos vezes décimos caem na coluna dos centésimos.",
@@ -164,7 +164,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Três divisões que nunca chegam a resto zero. O bloco que repete aparece.",
+      body: "As divisões 1/3, 1/6 e 1/7 nunca chegam a resto zero, e o bloco que repete aparece. A notação mostra que 1/3 = 0,333..., 1/6 = 0,1666... e 1/7 = 0,142857142857..., com reticências no bloco repetido.",
       notation: "1/3 = 0.333...   1/6 = 0.1666...   1/7 = 0.142857142857...",
       caption:
         "Os pontos ou reticências marcam o bloco que repete. O comprimento do bloco decide por quanto multiplicar. É assim que se volta para a fração.",
@@ -172,7 +172,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "A subtração que elimina a parte repetida, escrita como equação.",
+      body: "x representa o número decimal repetido 0,272727..., sem unidade. A conta mostra que 100x − x = 99x deixa 27 inteiros, então x = 27/99 = 3/11.",
       notation: "x = 0.272727...   100x = 27.272727...   99x = 27   x = 27/99 = 3/11",
       caption:
         "Multiplicar por 100 alinha duas cópias do bloco que repete. A subtração deixa uma equação de números inteiros, sem parte decimal.",

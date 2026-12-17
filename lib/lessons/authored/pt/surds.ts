@@ -115,7 +115,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Um fator quadrado pode sair de uma raiz. A raiz de um produto é o produto das raízes. Essa é a regra do produto. O maior fator quadrado dá o radical mais simples.",
+        "Um fator quadrado pode sair de uma raiz quadrada, porque a raiz de um produto é o produto das raízes. A regra mostra que √72 = √(36 × 2) = 6√2, usando o maior fator quadrado 36.",
       notation: "√72 = √(36 × 2) = √36 × √2 = 6√2",
       caption:
         "O fator 36 é um quadrado perfeito. Sua raiz é o inteiro 6. O fator 2 não tem fator quadrado além de 1. Então 6√2 está totalmente simplificado.",
@@ -124,7 +124,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Radicais semelhantes se somam reunindo os coeficientes. Radicais diferentes ficam separados. Simplifique primeiro, e um radical comum pode aparecer.",
+        "A regra mostra que √18 + √8 = 5√2, pois cada raiz quadrada simplifica para 3√2 e 2√2, mas √2 + √3 não se combina.",
       notation: "√18 + √8 = 3√2 + 2√2 = 5√2   ·   √2 + √3 não pode ser combinado",
       caption:
         "A primeira soma tem cinco cópias de um radical. A segunda tem dois radicais diferentes. A soma deles não é a raiz da soma.",
@@ -133,7 +133,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.proof",
       body:
-        "Racionalizar multiplica por uma forma de um. Com dois termos embaixo, o conjugado elimina os termos cruzados.",
+        "Multiplicar por (3 − √2)/(3 − √2), uma forma de 1, racionaliza o denominador com raiz quadrada. A conta mostra que (3 − √2)/(9 − 2) = (3 − √2)/7, porque os termos cruzados se cancelam.",
       notation: "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
       caption:
         "O denominador vira 7, porque os termos com raiz se cancelam. O numerador também muda. O valor da fração não, porque foi multiplicada por 1.",
@@ -142,7 +142,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Elevar ao quadrado compara duas expressões com radicais. Uma expressão é uma soma ou produto sem sinal de igual. Duas expressões positivas com quadrados diferentes são números diferentes.",
+        "Elevar √2 + √3 ao quadrado dá 5 + 2√6, cerca de 9,899; a raiz quadrada de 5 ao quadrado dá 5. A conta mostra que √2 + √3 não é √5, por causa do termo cruzado 2√6.",
       notation: "(√2 + √3)² = 5 + 2√6 ≈ 9,899   ·   (√5)² = 5",
       caption:
         "O quadrado de √2 + √3 é bem maior que 5. Então √2 + √3 não é √5. O termo cruzado 2√6 é a razão.",

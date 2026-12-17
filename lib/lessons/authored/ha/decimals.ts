@@ -121,7 +121,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Adadi ɗaya a matsayin adadi na goma da kuma juzu'i, ginshiƙi bayan ginshiƙi.",
+      body: "Tebur yana nuna adadi ɗaya a matsayin adadi na goma da juzu'i: 0.3=3/10, 0.07=7/100, 0.25=25/100. Lambar ƙasa tana zuwa daga gida: na goma ko na ɗari.",
       notation: "0.3 = 3/10   0.07 = 7/100   0.25 = 25/100",
       caption:
         "Wuri ɗaya na goma yana nufin goma. Biyu yana nufin ɗari. Ginshiƙin yake zaɓar lambar ƙasa, ba lambar ba.",
@@ -129,7 +129,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Lambobi biyu da suke da lambobi kusa da juna. Suna zaune a wurare daban-daban a kan layi.",
+      body: "Layin lamba yana nuna 0.09 da 0.10. Kashi tara cikin ɗari yana hagu na kashi goma cikin ɗari domin gidan goma ya yanke hukunci: 0 ya fi 1 ƙanƙanta.",
       notation: "0.09 — 0.10",
       caption:
         "Kashi tara cikin ɗari yana hagu na kashi goma cikin ɗari. Lambobin 9 da 1 suna yaudara. Ginshiƙin goma yana yanke shawara: 0 a kan 1.",
@@ -155,7 +155,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "Murabba'i da aka raba zuwa ɗari daidai. Kashi uku cikin goma na murabba'in yanki ne na sel talatin. Kashi biyu cikin goma na wannan yanki sel shida ne.",
+        "Hoton murabba'i yana nuna 0.3×0.2=0.06. An raba murabba'in zuwa sel ɗari; kashi uku cikin goma da kashi biyu cikin goma na yankin suna ba da sel shida.",
       notation: "0.3 × 0.2 = 0.06",
       caption:
         "Sel shida cikin ɗari kashi shida cikin ɗari ne. Hoton yana nuna dalilin da ya sa goma sau goma suke sauka a ginshiƙin ɗari.",
@@ -163,7 +163,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Rabawa uku da ba sa taɓa samun saura sifili. An nuna jigon da yake maimaitawa.",
+      body: "Ka'idar tana nuna 1/3=0.333..., 1/6=0.1666..., 1/7=0.142857142857.... Rabo baya zuwa sifili, don haka lambobi suna maimaitawa.",
       notation: "1/3 = 0.333...   1/6 = 0.1666...   1/7 = 0.142857142857...",
       caption:
         "Digon ko alamar ... suna nuna jigon da yake maimaitawa. Tsawon jigon yake yanke shawarar abin da za a ninka da shi. Haka ake mai da shi zuwa juzu'i.",
@@ -171,7 +171,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "Deɓewar da ke cire wutsiyar maimaitawa, a matsayin daidaito.",
+      body: "x shi ne adadi mai maimaita lambobi 0.272727..., babu raka'a. Ka'idar tana cewa 100x−x=99x=27, don haka x=27/99=3/11.",
       notation: "x = 0.272727...   100x = 27.272727...   99x = 27   x = 27/99 = 3/11",
       caption:
         "Ninkawa da 100 yana jera kwafin jigon maimaitawa biyu a layi. Deɓewa yana barin daidaiton cikakkiyar lamba ba tare da wutsiyar goma ba.",

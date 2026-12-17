@@ -86,9 +86,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "biology.process",
-      "body": "Klorofil dalam kloroplast menyerap cahaya. Energi cahaya mendorong dua pekerjaan. Ini membagi air dan memperbaiki karbon dioksida menjadi glukosa. Oksigen meninggalkan daun dengan difusi. Konsentrasi di dalam daun lebih tinggi daripada di luar.",
+      "body": "C adalah karbon, H adalah hidrogen, dan O adalah oksigen, semuanya tanpa satuan. Persamaan menunjukkan 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂, yaitu cahaya mengubah karbon dioksida dan air menjadi glukosa dan oksigen.",
       "notation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
-      "caption": "Energi cahaya menggerakkan panah. Mengambil cahaya dan proses berhenti. Setiap reaktan masih ada.",
+      "caption": "Klorofil menyerap energi cahaya untuk memecah air dan membentuk glukosa dari karbon dioksida. Oksigen lalu keluar dari daun melalui difusi.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -127,23 +127,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "biology.structure-function",
-      "body": "Sel-sel palisade duduk dekat bagian atas daun. Mereka dikemas dengan kloroplas. Mereka duduk tinggi sehingga mereka menangkap cahaya paling pertama.",
+      "body": "Diagram menunjukkan sel palisade di lapisan atas daun yang padat kloroplas. Posisi tinggi ini membuat sel menangkap cahaya paling dulu.",
       "notation": "palisade mesophyll: chloroplast-dense, upper layer",
-      "caption": "Struktur berfungsi, kloroplas di bagian bawah akan menangkap cahaya yang jauh lebih sedikit. Membangun daun akan biaya yang sama."
+      "caption": "Sel palisade tersusun rapat di bagian atas daun, dekat cahaya. Jika kloroplas berada di lapisan bawah, jumlah cahaya yang ditangkap jauh lebih sedikit."
     },
     {
       "id": "r3",
       "kind": "biology.structure-function",
-      "body": "Stomata duduk di bagian bawah daun. Ruang udara terletak di antara sel-sel spons, sehingga gas memiliki jalur lembab pendek.",
+      "body": "Diagram menunjukkan stomata di bagian bawah daun dan ruang udara di antara sel spons. Gas mendapat jalur pendek yang lembap untuk berdifusi masuk dan keluar daun.",
       "notation": "stoma + air space: short diffusion path, large surface area",
-      "caption": "Diffusi membutuhkan gradien dan jalur pendek. struktur daun memberikan keduanya. Daun tebal, kering akan fotosintesis buruk, bahkan di bawah sinar matahari penuh."
+      "caption": "Difusi memerlukan gradien dan jalur pendek. Struktur daun menyediakan keduanya, sehingga daun yang tebal dan kering berfotosintesis lebih buruk."
     },
     {
       "id": "r4",
       "kind": "biology.experiment",
-      "body": "Pondweed duduk 10, 20, 30 dan 40 cm dari lampu. Seseorang menghitung gelembung oksigen selama satu menit di setiap jarak. Suhu dan karbon dioksida tetap tetap. Tanaman beristirahat sebelum setiap hitungan.",
+      "body": "Eksperimen menunjukkan pengaruh jarak lampu: tanaman air diletakkan pada 10, 20, 30, dan 40 cm, lalu gelembung oksigen dihitung per menit. Suhu dan karbon dioksida dijaga tetap, dan tanaman beristirahat sebelum setiap hitungan.",
       "notation": "distance 10, 20, 30, 40 cm · bubbles per minute recorded · other factors controlled",
-      "caption": "Bubble count adalah kecepatan, variabel yang dikontrol adalah yang menyebabkan Anda menyalahkan jarak, tanpa mereka, panas atau karbon dioksida bisa menjadi penyebab."
+      "caption": "Jumlah gelembung per menit menunjukkan laju fotosintesis. Mengubah suhu atau karbon dioksida juga akan mengubah hasil, jadi faktor itu harus dijaga tetap."
     }
   ],
   "workedExamples": [

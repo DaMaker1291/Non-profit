@@ -194,7 +194,7 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A line of best fit through the middle of the cloud has an equation. You can use that equation to predict.",
+        "x and y are hours studied and test score, both with no unit. The line y = 5x + 48 gives y = 70.5 at x = 4.5.",
       notation:
         "through (2, 58) and (6, 78): gradient = (78 − 58)/(6 − 2) = 5   ·   y = 5x + 48   ·   at x = 4.5, y = 70.5",
       caption:
@@ -204,7 +204,7 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Interpolation stays inside the observed x-range. Extrapolation goes beyond it and relies on the pattern holding.",
+        "x is the hours-studied value, with no unit. The graph shows interpolation inside the observed range (x = 4.5) and extrapolation outside it (x = 12), beyond 1 to 7.",
       notation:
         "observed x: 1 to 7   ·   x = 4.5 is interpolation   ·   x = 12 is extrapolation",
       caption:
@@ -214,7 +214,7 @@ export const MATHS_SCATTER_CORRELATION: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "A correlation can rest on a common cause, reverse causation or chance. The graph alone cannot pick between them.",
+        "The diagram shows that correlation can come from a common cause, reverse causation or chance; the graph alone cannot pick between them.",
       notation:
         "ice-cream sales ↑ and drowning deaths ↑   ·   common cause: hot weather   ·   not: ice cream causes drowning",
       caption:

@@ -115,37 +115,37 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Un factor cuadrado puede salir de una raíz. La raíz de un producto es el producto de las raíces. Esa es la regla del producto. El mayor factor cuadrado da el radical más simple.",
+        "La ecuación simplifica √72 separando el factor cuadrado 36: √72 = √36 × √2 = 6√2. La regla del producto dice que la raíz cuadrada de un producto es el producto de las raíces cuadradas.",
       notation: "√72 = √(36 × 2) = √36 × √2 = 6√2",
       caption:
-        "El factor 36 es un cuadrado perfecto. Su raíz es el entero 6. El factor 2 no tiene factor cuadrado aparte de 1. Por eso 6√2 está totalmente simplificado.",
+        "36 es un cuadrado perfecto y su raíz es 6. El factor 2 no tiene otro factor cuadrado, así que 6√2 está totalmente simplificado.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Los radicales semejantes se suman agrupando los coeficientes. Los radicales distintos quedan separados. Simplifica primero y puede aparecer un radical común.",
+        "La ecuación usa la raíz cuadrada para simplificar: √18 = 3√2 y √8 = 2√2. Dice que 3√2 + 2√2 = 5√2, mientras que √2 + √3 no se puede combinar.",
       notation: "√18 + √8 = 3√2 + 2√2 = 5√2   ·   √2 + √3 no se puede combinar",
       caption:
-        "La primera suma tiene cinco copias de un radical. La segunda tiene dos radicales distintos. Su suma no es la raíz de la suma.",
+        "La primera suma tiene cinco copias de √2. La segunda tiene dos radicales distintos y su suma no es la raíz de la suma.",
     },
     {
       id: "r3",
       kind: "maths.proof",
       body:
-        "Racionalizar multiplica por una forma de uno. Con dos términos abajo, el conjugado elimina los términos cruzados.",
+        "La ecuación racionaliza el denominador con una raíz cuadrada, 3 + √2, multiplicando por el conjugado 3 − √2. Dice que el resultado es (3 − √2)/7 porque 9 − 2 = 7.",
       notation: "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
       caption:
-        "El denominador queda en 7, porque los términos con raíz se cancelan. Arriba también cambia. El valor de la fracción no, porque se multiplicó por 1.",
+        "El conjugado elimina los términos con raíz del denominador: (3 + √2)(3 − √2) = 9 − 2 = 7. El valor de la fracción no cambia porque se multiplica por una forma de 1.",
     },
     {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Elevar al cuadrado compara dos expresiones con radicales. Una expresión es una suma o producto sin signo de igual. Dos expresiones positivas con cuadrados distintos son números distintos.",
+        "La ecuación eleva al cuadrado (√2 + √3) y muestra que el resultado es 5 + 2√6, aproximadamente 9.899, no 5. La raíz cuadrada de 5 al cuadrado sí es 5.",
       notation: "(√2 + √3)² = 5 + 2√6 ≈ 9.899   ·   (√5)² = 5",
       caption:
-        "El cuadrado de √2 + √3 es mucho mayor que 5. Por eso √2 + √3 no es √5. El término cruzado 2√6 es la razón.",
+        "El cuadrado de √2 + √3 incluye el término cruzado 2√6, por eso es mucho mayor que 5. Así se ve que √2 + √3 no es √5.",
     },
   ],
 

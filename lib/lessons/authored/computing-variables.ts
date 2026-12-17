@@ -101,39 +101,39 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "The program stores a score and increases it by ten. It then stores a name. The print line builds a sentence from both values. The number is converted to text first, because a string can only join another string.",
+        "score is a number storing the points; name is text storing the person's name. The program adds 10 to score, joins name and score into a sentence, and prints it.",
       notation:
         "score = 0\nscore = score + 10\nname = \"Ada\"\nprint(name + \" scored \" + str(score))",
       caption:
-        "Line 2 is the important one. The name score appears on both sides. The right-hand score is read first. Only then is the left-hand name updated, so the old value is used.",
+        "The right-hand score is read first, then the result is stored back in score. The print joins text with the number converted to text.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "After line 1, score = 0. After line 2, score = 10. The right-hand side read the old value of 0 first. After line 3, name = \"Ada\". The output is the sentence Ada scored 10.",
+        "score is the number stored by the program; line 2 reads the old value 0, adds 10, and stores 10. The trace shows the final printed sentence is Ada scored 10.",
       notation: "line 2: score = 0 + 10 = 10 · line 4: \"Ada\" + \" scored \" + \"10\"",
       caption:
-        "A trace records the value after each line. It does not record the value you expect at the end. A wrong prediction shows in the middle rows. Fill them in one at a time.",
+        "A trace records the value after each line, not the value you expect at the end. A wrong prediction shows in the middle rows.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "A test fixes the expected output, so the program can fail honestly. The normal case expects Ada scored 10. Change line 2 to add the string \"10\", and it should raise a TypeError. The test records that behaviour too.",
+        "score is the number storing the points; the expected output is the sentence Ada scored 10. The test checks that output and checks that adding text \"10\" to score raises a TypeError.",
       notation: "expected: \"Ada scored 10\" · error case: score + \"10\" raises TypeError",
       caption:
-        "A test that only checks the final sentence could miss a wrong intermediate score. The sentence might print the same text by luck. Test the value as well as the printed output.",
+        "Testing only the final sentence could miss a wrong intermediate score. The test checks the value as well as the printed text.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "This program asks for an age and tries to add one. But input returns a string. Adding the integer 1 to a string raises a TypeError. The repair is to convert the input before the arithmetic.",
+        "age is the input text for a person's age; next_age is the number for age + 1. The program shows the fault: adding 1 to text raises TypeError; converting age to an integer number first fixes it.",
       notation:
         "age = input(\"Age: \")\nnext_age = age + 1\nprint(next_age)\n\n# repair\nage = int(input(\"Age: \"))\nnext_age = age + 1",
       caption:
-        "The error names the line and the types involved. Read it as evidence about the value. Do not hide it with a try block. The value arrived as text, so convert it at the input line.",
+        "The error names the line and the types involved. The value arrived as text, so convert age to a number at the input line instead of hiding the error.",
     },
   ],
 

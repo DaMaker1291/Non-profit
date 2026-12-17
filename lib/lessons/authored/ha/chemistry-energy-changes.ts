@@ -120,7 +120,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
         caption: "A aikin da ke fitar da zafi, enthalpy na samfur ya yi ƙasa da na abin da ya shiga da 185 kJ; ΔH = −185 kJ.",
       },
       body:
-        "Daidaitaccen lissafi yana kayyade haɗi nawa suke karyewa da nawa suke samuwa. Kwayar hydrogen ɗaya da kwayar chlorine ɗaya suna karya haɗi uku gaba ɗaya. Sannan kwayoyin hydrogen chloride biyu suna samun sabbin haɗi biyu.",
+        "Cl shi ne chlorine; H shi ne hydrogen, duk babu raka'a. Ka'idar tana cewa H₂+Cl₂→2HCl yana samar da hydrogen chloride, tare da H biyu da Cl biyu a kowane gefe.",
       notation: "H₂ + Cl₂ → 2HCl",
       caption:
         "Lissafin ya daidaita. Kowane ɓangare yana da atom hydrogen biyu da atom chlorine biyu. Yi amfani da H–H 436, Cl–Cl 243 da H–Cl 432 kJ/mol. Sannan ΔH = 679 − 864 = −185 kJ/mol.",
@@ -129,7 +129,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "chemistry.calculation",
       body:
-        "Lissafin calorimetry yana ƙidaya zafin da ruwa ya samu. Nauyi dole ya kasance a gram. Ƙarfin ɗaukar zafi na musamman dole ya kasance a joules ga kowane gram ga kowane digiri. Canjin zafin jiki dole ya kasance a digiri Celsius. Sakamakon yana a joules.",
+        "q shi ne zafi a J; m shi ne nauyi a g; c shi ne ƙarfin zafi a J/g°C; ΔT shi ne canjin zafin jiki a °C. Ka'idar tana cewa q=m×c×ΔT.",
       notation: "q = m × c × ΔT",
       caption:
         "Ruwan yana da nauyin 100 g kuma ya yi zafi da 6.8 °C. Sannan q = 100 × 4.18 × 6.8 = 2842.4 J. Wannan shi ne zafin adadin da ya yi aiki. Har yanzu ba canjin enthalpy ga kowane mol ba ne.",
@@ -138,7 +138,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "A kololuwa, barbashin da suka haɗu suna da isasshen makamashi don fara karya tsoffin haɗi. Kololuwar yanayin miƙa mulki ne. Ba samfur mai tsayawa ba ne. Barbashin da ba su kai ta ba suna tsalle su rabu ba tare da sun canza ba. Shi ne ya sa aikin da yake da kyau zai iya zama sannu.",
+        "Hoton yana nuna masu shiga suna samun ƙarfin kunnawa don su kai ga tsayin tsauni (yanayin miƙa mulki), sannan samfurori suke samuwa. Mai kara kuzari yana rage wannan tsaunin.",
       notation: "masu shiga → yanayin miƙa mulki → samfur",
       caption:
         "Shingen shi ne makamashin kunna aiki. Bambanci tsakanin matakin abin da ya shiga da samfur shi ne ΔH. Catalyst yana rage shingen. Baya canza bambancin.",
@@ -147,7 +147,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "Lissafin haɗi rabe-rabe ne, kuma tsari yana da muhimmanci. Ka ƙara kowane haɗin da ya karye a cikin abin da ya shiga. Ka ƙara kowane haɗin da ya samu a cikin samfur. Sannan ka debe jimillar ta biyu daga ta farko. Sakamako mara kyau yana nufin haɗin da suka samu sun saki fiye da haɗin da suka karye suka sha.",
+        "ΔH shi ne canjin enthalpy a kJ/mol; Σ shi ne jimlar, babu raka'a. Ka'idar tana cewa ΔH=Σ(haɗin da ya karye)−Σ(haɗin da ya samu): jimlar kuzarin da aka karye a cire jimlar da aka samu.",
       notation: "ΔH = Σ(haɗin da ya karye) − Σ(haɗin da ya samu)",
       caption:
         "Ga H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. Amsar kiyasi ce. Enthalpy na haɗi a matsakaici ne, ba ƙimar wannan aiki ɗaya ba.",

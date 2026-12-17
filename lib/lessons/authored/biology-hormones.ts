@@ -116,42 +116,42 @@ export const BIOLOGY_HORMONES: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "A target cell has a receptor protein whose binding site is shaped to one hormone, which allows the hormone to trigger a response only in cells that carry that receptor. The receptor is the reason the hormone is specific even though the blood carries it everywhere. When the hormone binds, the receptor changes shape and starts a signalling chain inside the cell, which alters the cell's activity.",
+        "A target cell has a receptor whose binding site fits one hormone, so that only cells with that receptor respond. The diagram shows the hormone carried in blood, binding its receptor, and starting a response inside the cell.",
       notation:
         "endocrine gland → hormone in blood → target-cell receptor → intracellular response",
       caption:
-        "The blood is the transport route; the receptor is the address. A hormone does not decide where to go, and a cell without the receptor does not respond.",
+        "Blood is the transport route; the receptor is the address. A hormone does not choose where to go, and a cell without the receptor does not respond.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "A negative-feedback loop begins when a receptor detects a deviation from the set point. The coordination centre compares the value with the set point and signals an effector, whose response reduces the deviation. Because the original stimulus becomes weaker, the response is switched down, which is why the loop stabilises rather than running away.",
+        "Negative feedback starts when a receptor detects a deviation from a set point; a coordination centre signals an effector, whose response reduces the deviation. The diagram shows this weakening the original stimulus, so that the loop stabilises.",
       notation:
         "deviation → receptor → coordination centre → effector → correction → deviation reduced",
       caption:
-        "The arrow from correction back to deviation is the feedback. Without it, the effector would keep responding after the condition had returned to normal.",
+        "An effector is a muscle or gland that carries out the response. Without the loop, it would keep responding after the condition returned to normal.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "After a carbohydrate meal, blood glucose rises and the pancreas releases insulin because the beta cells detect the rise. Insulin increases glucose uptake by cells and glycogen storage in the liver, so blood glucose falls. If glucose falls too far, the pancreas releases glucagon because the alpha cells detect the low concentration; glucagon stimulates glycogen breakdown and glucose release from the liver, so blood glucose rises. The two hormones oppose each other and are released according to the direction of the deviation.",
+        "After a meal, blood glucose rises and the pancreas releases insulin, which increases cell glucose uptake and liver glycogen storage, so that glucose falls. The diagram shows low glucose triggering glucagon, which breaks glycogen down and raises glucose.",
       notation:
         "glucose rises → insulin → uptake + glycogen storage → glucose falls\n" +
         "glucose falls → glucagon → glycogen breakdown → glucose rises",
       caption:
-        "Both arrows are negative feedback. Insulin does not raise glucose after a meal; it lowers it, while glucagon raises it when glucose is low.",
+        "The pancreas releases both hormones. Glycogen is stored glucose in the liver; insulin lowers blood glucose after a meal, while glucagon raises it when glucose is low.",
     },
     {
       id: "r4",
       kind: "biology.process",
       body:
-        "When blood water potential falls, osmoreceptors in the hypothalamus stimulate ADH release from the posterior pituitary because the change in water potential is the stimulus. ADH increases water reabsorption in the kidney collecting ducts, so more water returns to the blood and the urine becomes more concentrated. The rise in blood water potential reduces the stimulus for ADH, so secretion falls again.",
+        "ADH is antidiuretic hormone, a chemical messenger with no unit. The diagram shows water loss lowering blood water potential, osmoreceptors (water sensors) in the hypothalamus signalling the pituitary gland to release ADH, and the kidneys reabsorbing more water so that urine is concentrated.",
       notation:
         "water loss → lower blood water potential → osmoreceptors → ADH → kidney water reabsorption → urine concentrated → water balance",
       caption:
-        "ADH is released when the body needs to conserve water. A large drink reverses the loop: ADH falls and the kidneys produce more dilute urine.",
+        "ADH is released when the body needs to keep water. A large drink reverses the loop: ADH falls and the kidneys make more dilute urine.",
     },
   ],
 

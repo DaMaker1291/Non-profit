@@ -75,23 +75,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Một số, được viết bằng ba số mà các cột của nó giữ.",
+      "body": "Số 452 tách thành 400, 50 và 2 theo giá trị từng cột. Đẳng thức cho biết 4 trăm, 5 chục và 2 đơn vị cộng lại bằng 452.",
       "notation": "452 = 400 + 50 + 2",
-      "caption": "Bốn cái có giá trị bốn trăm. Năm cái có giá trị năm mươi. Hai cái đó có giá trị bằng hai. Cộng ba lượng lại và bạn sẽ nhận được số đó."
+      "caption": "Chữ số 4 chỉ 4 trăm, chữ số 5 chỉ 5 chục, chữ số 2 chỉ 2 đơn vị. Cộng ba phần này lại ta được 452."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Khối cơ sở mười cho 452. Có bốn trăm phẳng, năm que mười và hai khối lập phương đơn vị. Hình ảnh cho thấy lượng tương tự.",
+      "body": "Mô hình cơ số mười biểu thị 452 bằng 4 trăm, 5 chục và 2 đơn vị. Hình cho biết mỗi cột có giá trị gấp mười lần cột bên phải.",
       "notation": "4 trăm + 5 chục + 2 đơn vị",
-      "caption": "Mười khối đơn vị tạo thành một thanh. Mười thanh làm một phẳng. Vì vậy, mỗi cột có giá trị bằng mười cột bên phải. Đó là lý do tại sao việc mang vác lại có tác dụng."
+      "caption": "Mười khối đơn vị gộp thành một thanh mười. Mười thanh gộp thành một tấm trăm. Vì vậy mỗi cột có giá trị gấp mười lần cột bên phải."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Các chữ số giống nhau ở hai vị trí cách xa nhau trên dòng.",
+      "body": "Hai số 3.040 và 3.400 có bốn chữ số giống nhau nhưng khác vị trí cột. Trục số cho biết 3.400 nằm xa hơn về bên phải, nên 3.400 lớn hơn.",
       "notation": "3.040 — 3.400",
-      "caption": "Trong 3.040 chữ số hàng trăm là 0. Trong 3.400 nó là 4. Cột cao nhất khác nhau sẽ quyết định. Đây là cột hàng trăm.",
+      "caption": "Trong 3.040, chữ số hàng trăm là 0. Trong 3.400, chữ số hàng trăm là 4. Cột cao nhất khác nhau quyết định số nào lớn hơn.",
       "figure": {
         "spec": {
           "kind": "number-line",

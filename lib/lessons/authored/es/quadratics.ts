@@ -94,28 +94,28 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "La misma ecuación de segundo grado en las formas desarrollada y factorizada. Los dos números multiplican para dar 6 y suman para dar 5.",
+        "x es el número buscado, sin unidad. La ecuación dice que x² + 5x + 6 (x al cuadrado) es igual a (x + 2)(x + 3), porque 2 × 3 = 6 y 2 + 3 = 5.",
       notation: "x² + 5x + 6 = (x + 2)(x + 3)",
       caption:
-        "Desarrollar el lado derecho devuelve exactamente el lado izquierdo. Una raíz es un valor que anula un paréntesis. Entonces las raíces son −2 y −3. No son +2 y +3.",
+        "El lado derecho desarrollado devuelve el lado izquierdo. Una raíz anula un paréntesis, así que las raíces son −2 y −3, no 2 y 3.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Desarrollar multiplica cada término de un paréntesis por cada término del otro. Los cuatro productos son x², 2x, 3x y 6. Los dos términos con x se juntan en el término central.",
+        "x es un número sin unidad. La ecuación dice que multiplicar (x + 2)(x + 3) da x² (x al cuadrado) + 2x + 3x + 6, que se simplifica a x² + 5x + 6.",
       notation: "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
-        "Cada término del primer paréntesis encuentra a cada término del segundo. Los cuatro productos son x², 2x, 3x y 6. Los dos términos con x son productos distintos que se suman. Por eso el coeficiente central es 5.",
+        "Los cuatro productos son x², 2x, 3x y 6. Los dos términos con x son productos distintos que se suman: 2x + 3x = 5x.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "El discriminante es la parte dentro de la raíz en la fórmula general. Su signo decide cuántas veces la parábola encuentra el eje x.",
+        "a, b y c son coeficientes, sin unidad; x es la incógnita, sin unidad; Δ es el discriminante, no un cambio, sin unidad. x = (−b ± √(b² − 4ac)) / 2a indica b al cuadrado y la raíz cuadrada.",
       notation: "x = (−b ± √(b² − 4ac)) / 2a   ·   Δ = b² − 4ac",
       caption:
-        "Un discriminante positivo da dos raíces reales. Cero da una raíz repetida. Un discriminante negativo no da raíces reales. La fórmula todavía funciona. Pero la raíz cuadrada de un número negativo no es real.",
+        "El discriminante Δ = b² − 4ac decide cuántas raíces reales hay. Si es positivo hay dos raíces reales, si es cero hay una raíz repetida y si es negativo no hay raíces reales.",
     },
   ],
 

@@ -116,41 +116,41 @@ export const BIOLOGY_ECOSYSTEMS: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "A food web is a structure of feeding links with several routes into and out of each consumer. That structure matters because a consumer with more than one prey can keep feeding when one prey becomes scarce, which lets the consumer persist through a local shortage. The structure also has a limit: the alternative prey may be too small, too difficult to catch or itself dependent on the same plant, so the presence of an arrow does not guarantee that the consumer can survive on that route alone.",
+        "A food web is feeding links with several routes into and out of each consumer. The diagram shows how a consumer with more than one prey can keep feeding because it switches prey, though alternatives may not be enough.",
       notation:
         "grass → grasshopper → frog → snake; grass → rabbit → fox; grasshopper → bird → fox",
       caption:
-        "The web shows possible energy routes, not a set of equivalent meals. The number of arrows into a consumer is a clue to its flexibility, while the abundance of each prey and the strength of each link decide whether that flexibility is enough.",
+        "A food web shows possible energy routes, not equivalent meals. More arrows into a consumer suggest flexibility, but prey abundance and link strength decide whether that flexibility is enough.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "Energy enters the community when producers capture light and store it in organic compounds. At each feeding transfer, only part of the energy becomes new consumer biomass because respiration releases some energy as heat, movement and growth consume more, and uneaten or undigested material leaves the chain. The energy available to the next level therefore falls at every step, so a pyramid of energy is widest at the producers and narrows towards the top.",
+        "Producers turn light into food; at each feeding step energy is lost as heat, movement and waste, so that less reaches the next level. The diagram shows why an energy pyramid is widest at producers and narrows toward the top.",
       notation:
         "producers 20,000 kJ → primary consumers 2,000 kJ → secondary consumers 200 kJ → tertiary consumers 20 kJ",
       caption:
-        "Each figure is ten per cent of the figure before it, not ten per cent of the producer's original capture. The missing energy has been transformed and lost as heat or removed in waste, so it cannot be used by a later consumer.",
+        "Each figure is ten per cent of the one before it, not ten per cent of the original capture. Missing energy leaves as heat or waste, so a later consumer cannot use it.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "Photosynthesis removes carbon dioxide from the atmosphere and fixes the carbon into glucose, while respiration in producers, consumers and decomposers releases carbon dioxide back into the atmosphere. Combustion of fossil fuels releases carbon that was stored underground, and decomposition releases carbon from dead tissue. The cycle continues because organisms both take carbon from a reservoir and return it to one, so the same atoms can pass through living tissue many times.",
+        "C is carbon; O is oxygen. The diagram shows carbon dioxide taken from the air because photosynthesis uses it, passed through producers and consumers, and returned to the air by respiration, decomposition and burning fossil fuels.",
       notation:
         "atmosphere CO₂ → photosynthesis → producer biomass → consumer biomass → respiration and decomposition → atmosphere CO₂; fossil fuels → combustion → atmosphere CO₂",
       caption:
-        "Carbon is recycled, but the reservoirs are not all the same size or equally fast. A molecule released by combustion can remain in the atmosphere for a long time before photosynthesis removes it, which is why the balance of the cycle matters.",
+        "Carbon is recycled, but stores differ in size and speed. Carbon dioxide from burning fuel can stay in the air for a long time before photosynthesis removes it, which is why the balance matters.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "A decomposition experiment can compare leaf litter kept in moist, well-aerated soil with litter kept in dry soil and litter kept in waterlogged soil. Equal masses of the same litter are sealed in mesh bags so the material can be recovered, and the bags are weighed at intervals. The moist, aerated treatment should lose mass fastest because decomposers have water, oxygen and a suitable temperature; the dry treatment limits microbial activity, and the waterlogged treatment limits oxygen. The initial mass, litter type, bag mesh and exposure time must be kept the same so that the moisture and oxygen conditions are the only intended difference.",
+        "Leaf litter in mesh bags is placed in moist aerated soil, dry soil, and waterlogged soil, with the same litter type, mass, mesh, temperature and time; bags are weighed at intervals. The results should show mass lost fastest in moist aerated soil, slower in dry soil, and slowest in waterlogged soil, because decomposers need water, oxygen and warmth.",
       notation:
         "independent variable: moisture and oxygen conditions; dependent variable: mass of litter remaining; controlled: litter type, initial mass, mesh size, temperature, time",
       caption:
-        "Mass loss is evidence of decomposition, but it is not a direct count of decomposers. A conclusion should compare the treatments and acknowledge that some material may have been fragmented and lost through the mesh.",
+        "Mass loss shows decomposition, but does not count decomposers directly. Compare the treatments and note that some material may fall through the mesh.",
     },
   ],
 

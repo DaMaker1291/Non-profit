@@ -139,16 +139,16 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "Ce lien transforme une masse mesurée en quantité de matière. La masse molaire est la masse d'une mole. Elle convertit les grammes en moles. Son nombre est égal à la masse molaire, qui n'a pas d'unité.",
+        "n est la quantité en mol, m la masse en g, M la masse molaire en g/mol, g le gramme, Mᵣ la masse relative sans unité. La formule dit n = m ÷ M.",
       notation: "n = m ÷ M        m = n × M        M en g/mol        Mᵣ est sans dimension",
       caption:
-        "Pour l'hydroxyde de sodium, Mr = 23 + 16 + 1 = 40. Donc M = 40 g/mol. Alors 8.0 g ÷ 40 g/mol = 0.20 mol. Dans l'autre sens : 0.20 mol × 40 g/mol = 8.0 g.",
+        "Pour l'hydroxyde de sodium, Mᵣ = 23 + 16 + 1 = 40, donc M = 40 g/mol. Alors 8,0 g ÷ 40 g/mol = 0,20 mol ; dans l'autre sens, 0,20 mol × 40 g/mol = 8,0 g.",
     },
     {
       id: "r2",
       kind: "chemistry.formula",
       body:
-        "La concentration est une quantité par volume de solution. Convertir le volume en décimètres cubes avant de remplacer. Un dm³ vaut 1000 cm³.",
+        "c est la concentration en mol/dm³ ; n est la quantité en mol ; V est le volume en dm³, et cm³ est une puissance trois. La formule dit que c = n ÷ V.",
       notation: "c = n ÷ V        n = c × V        V en dm³        cm³ ÷ 1000 = dm³",
       caption:
         "25.0 cm³ = 0.0250 dm³. Donc 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol. Utiliser 25 dm³ serait mille fois trop grand.",
@@ -157,17 +157,17 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "Les coefficients sont le rapport des quantités de matière. Ce ne sont pas un rapport de masses. Convertir chaque masse en moles avant de l'utiliser.",
+        "C est le carbone, H l'hydrogène et O l'oxygène. La notation montre que C₃H₈ + 5O₂ → 3CO₂ + 4H₂O brûle le propane avec le rapport 1 : 5 : 3 : 4.",
       notation:
         "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O       1 mol : 5 mol : 3 mol : 4 mol",
       caption:
-        "4.4 g de propane représentent 0.10 mol, car Mr(C₃H₈) = 44. Sa masse molaire M vaut donc 44 g/mol. Le rapport 1:4 donne ensuite 0.40 mol d'eau. Cette masse vaut 7.2 g.",
+        "4,4 g de propane représentent 0,10 mol, car une mole de propane pèse 44 g. Le rapport 1:4 donne ensuite 0,40 mol d'eau, soit 7,2 g.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "Une mole de n'importe quelle substance contient le même nombre de particules. Les particules elles-mêmes ont des masses différentes. Une mole d'eau contient 6.02 × 10²³ unités de formule. Une mole de dioxyde de carbone aussi. Leurs masses diffèrent car H₂O et CO₂ ont des masses molaires différentes.",
+        "C est le carbone, H l'hydrogène et O l'oxygène, sans unité. La notation montre qu'une mole contient 6.02 × 10²³ particules, une puissance de dix : H₂O pèse 18 g, CO₂ 44 g.",
       notation:
         "1 mol H₂O = 6.02 × 10²³ unités de formule ≈ 18 g   ·   1 mol CO₂ = 6.02 × 10²³ unités de formule ≈ 44 g",
       caption:
@@ -177,7 +177,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r5",
       kind: "chemistry.calculation",
       body:
-        "Les réactifs ne sont souvent pas dans le rapport exact. Diviser chaque quantité par son coefficient. Le plus petit quotient appartient au réactif limitant. Ce réactif contrôle le produit.",
+        "H est l'hydrogène et O l'oxygène. La notation montre que 4.0 mol de H₂ et 1.0 mol de O₂ donnent 2.0 mol de H₂O, car O₂ est le réactif limitant.",
       notation:
         "2H₂ + O₂ → 2H₂O   ·   4.0 mol H₂ ÷ 2 = 2.0   ·   1.0 mol O₂ ÷ 1 = 1.0   ·   O₂ est limitant   ·   2.0 mol H₂O se forment",
       caption:

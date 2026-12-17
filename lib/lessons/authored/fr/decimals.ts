@@ -124,7 +124,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "La même quantité en nombre décimal et en fraction, colonne par colonne.",
+      body: "La notation montre la même quantité en décimal et en fraction : 0,3 = 3/10, 0,07 = 7/100 et 0,25 = 25/100, sans unité. La colonne choisit le dénominateur.",
       notation: "0,3 = 3/10   0,07 = 7/100   0,25 = 25/100",
       caption:
         "Une décimale signifie des dixièmes. Deux signifient des centièmes. Le dénominateur est choisi par la colonne, pas par le chiffre.",
@@ -132,7 +132,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Deux nombres avec des chiffres proches. Ils occupent des places différentes sur la droite.",
+      body: "La droite montre 0,09 à gauche de 0,10, sans unité. La colonne des dixièmes décide : 0 contre 1.",
       notation: "0,09 — 0,10",
       caption:
         "Neuf centièmes est à gauche de dix centièmes. Les chiffres 9 et 1 trompent. La colonne des dixièmes décide : 0 contre 1.",
@@ -158,7 +158,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "Un carré découpé en cent cellules égales. Trois dixièmes du carré forment une bande de trente cellules. Deux dixièmes de cette bande font six cellules.",
+        "Le carré coupé en 100 cellules montre 0,3 × 0,2 : trois dixièmes puis deux dixièmes de cette bande, soit six cellules sur cent. La notation dit que 0,3 × 0,2 = 0,06.",
       notation: "0,3 × 0,2 = 0,06",
       caption:
         "Six cellules sur cent, c'est six centièmes. L'image montre pourquoi des dixièmes fois des dixièmes tombent dans la colonne des centièmes.",
@@ -166,7 +166,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Trois divisions qui n'atteignent jamais un reste nul. Le bloc qui se répète est montré.",
+      body: "Les trois divisions n'atteignent jamais un reste nul, sans unité. La notation montre les blocs répétés de 1/3, 1/6 et 1/7.",
       notation: "1/3 = 0,333...   1/6 = 0,1666...   1/7 = 0,142857142857...",
       caption:
         "Les points ou les points de suspension marquent le bloc qui se répète. La longueur du bloc décide par quoi multiplier. C'est ainsi qu'on revient à une fraction.",
@@ -174,7 +174,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "La soustraction qui enlève la queue répétée, sous forme d'équation.",
+      body: "x est le nombre décimal, sans unité. La notation montre qu'en multipliant x par 100 puis en soustrayant x, 99x = 27, donc x = 27/99 = 3/11.",
       notation: "x = 0,272727...   100x = 27,272727...   99x = 27   x = 27/99 = 3/11",
       caption:
         "Multiplier par 100 aligne deux copies du bloc répété. La soustraction laisse une équation entière sans queue décimale.",

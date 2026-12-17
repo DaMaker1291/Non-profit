@@ -99,7 +99,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Coefficient na ƙidaya kwafin abu ɗaya da ba a sani ba. Akwatuna uku da kananan abubuwa huɗu a kwance sune kwafi uku na x da ƙarin huɗu. Ba lambobin uku da huɗu da aka rubuta kusa da juna ba ne.",
+        "x shi ne lambar da ba a sani ba, babu raka'a; 3 yana ƙidaya kwafi uku na x, 4 kuma ƙari ne. Ka'idar tana cewa 3x+4 tana nufin 3×x+4.",
       notation: "3x + 4",
       caption:
         "3 na faɗin cewa akwai akwatuna uku. x na ba da sunan abin da ke cikin akwati. 4 na ƙidaya kananan abubuwa a kwance, don haka iyali ne dabam. Ba za a haɗa shi da akwatunan ba.",
@@ -108,7 +108,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Murabba'i mai tsawo na raka'a uku yana da fadi x da 4. Ya rabu zuwa ɗakuna biyu. Fagen ɗakunan sune 3x da 12. Dukan fagen jimlar su ne.",
+        "x shi ne tsayin katanga, babu raka'a. Hoton yanki yana nuna 3(x+4)=3×x+3×4=3x+12: kowane abu a cikin baka ana ninka shi da 3.",
       notation: "3(x + 4) = 3 × x + 3 × 4 = 3x + 12",
       caption:
         "Hoton fage na nuna dalilin da yasa ake ninka kowane ɓangare da ke cikin baka. 12 ba ƙari ba ne. Fagen ɗaki na biyu ne.",
@@ -129,7 +129,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Tara ɓangarori masu kama na fara rabewa bisa ɓangaren harafi. Ɓangarorin x da lambobin da ba su canzawa ana ƙidaya su a iyalai dabam. Sa'an nan a rubuta su tare.",
+        "x shi ne lambar da ba a sani ba, babu raka'a; 7x, 4, −3x da 9 su ne kalmomi. Ka'idar tana cewa (7x−3x)+(4+9)=4x+13 bayan an haɗa kalmomi iri ɗaya.",
       notation: "7x + 4 − 3x + 9 = (7x − 3x) + (4 + 9) = 4x + 13",
       caption:
         "Ɓangarorin x sun haɗa zuwa kwafi huɗu na x. Lambobin da ba su canzawa sun haɗa zuwa goma sha uku. Sakamakon biyu sun tsaya dabam, saboda suna bayyana irin adadi dabam.",

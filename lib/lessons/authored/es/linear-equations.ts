@@ -90,28 +90,28 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Empieza con tres bolsas y cinco pesas en un platillo. Veinte pesas están en el otro platillo. Quita cinco pesas de cada platillo. Reparte las quince que quedan entre las tres bolsas.",
+        "x es el número de bolsas, sin unidad. La ecuación muestra que 3x + 5 = 20 se convierte en 3x = 15 y luego en x = 5 al quitar 5 y repartir 15 entre 3.",
       notation: "3x + 5 = 20  →  3x = 15  →  x = 5",
       caption:
-        "Cada flecha es una operación en los dos lados. El equilibrio se mantiene en cada paso. Por eso la última ecuación describe la misma x que la primera.",
+        "Cada flecha aplica la misma operación a los dos lados. El equilibrio se mantiene, por eso la última ecuación describe la misma x.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Con x en los dos lados, resta primero el término menor con x. Los términos con x quedan en un lado. Los números quedan en el otro.",
+        "x es un número sin unidad. La ecuación muestra que restando 2x a los dos lados, 5x + 3 = 2x + 18 pasa por 3x + 3 = 18 y 3x = 15 hasta x = 5.",
       notation: "5x + 3 = 2x + 18  →  3x + 3 = 18  →  3x = 15  →  x = 5",
       caption:
-        "Resta 2x a los dos lados. El término con x sale del lado derecho y la igualdad continúa. Lo que queda es una ecuación de dos pasos.",
+        "Restar 2x a los dos lados quita el término con x del lado derecho. Lo que queda es una ecuación de dos pasos que da x = 5.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Un paréntesis se puede desarrollar o dividir entre el factor. Los dos caminos llegan al mismo valor. Los dos aplican una operación válida a la ecuación entera.",
+        "x es el número buscado, sin unidad. La ecuación dice que 3(x + 2) = 15 lleva a x = 3 si se desarrolla o si se divide entre 3.",
       notation: "3(x + 2) = 15  →  3x + 6 = 15  →  x = 3   ·   o   x + 2 = 5  →  x = 3",
       caption:
-        "Los dos caminos parecen distintos, pero usan el equilibrio. El camino más corto es una elección sobre los números. No es una regla diferente.",
+        "Los dos caminos usan el equilibrio de la ecuación. Desarrollar o dividir entre 3 da el mismo valor, x = 3; solo cambia el número de pasos.",
     },
   ],
   workedExamples: [

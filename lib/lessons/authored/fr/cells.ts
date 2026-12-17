@@ -100,7 +100,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "Une cellule animale possède une membrane qui contrôle les entrées et les sorties. Le cytoplasme est le lieu des réactions. Le noyau contient les instructions génétiques. Les mitochondries libèrent l'énergie du glucose. Les ribosomes assemblent les protéines. Chaque partie a une fonction plutôt qu'un simple nom, pour que la liste ait un sens.",
+        "La cellule animale associe la membrane, le cytoplasme, le noyau, les mitochondries et les ribosomes. La notation montre leur rôle : contrôler les échanges, abriter les réactions, porter les instructions, libérer l'énergie et assembler les protéines.",
       notation: "membrane · cytoplasme · noyau · mitochondries · ribosomes",
       caption:
         "La membrane est la frontière. Ce n'est pas le mur d'une pièce, car elle choisit ce qui la traverse. Une cellule qui perdrait ce contrôle se remplirait de ce qui l'entoure. Elle perdrait aussi les substances dont elle a besoin.",
@@ -109,7 +109,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "biology.process",
       body:
-        "Le dioxygène entre dans une cellule parce que sa concentration est plus élevée à l'extérieur qu'à l'intérieur. Il diffuse donc dans le sens du gradient. Le dioxyde de carbone sort pour la même raison, en sens inverse. La respiration le rend plus abondant qu'il n'est utilisé.",
+        "Le dioxygène entre dans la cellule car sa concentration est plus forte dehors que dedans, et le dioxyde de carbone sort pour la même raison. La notation montre ces deux sens du gradient.",
       notation: "dioxygène : fort dehors → faible dedans · dioxyde de carbone : fort dedans → faible dehors",
       caption:
         "La diffusion a besoin d'une différence de concentration. Elle a aussi besoin d'un trajet court. Une cellule aplatie garde les deux. C'est pourquoi la forme d'un globule rouge fait partie de sa fonction. Ce n'est pas un hasard du dessin.",
@@ -118,16 +118,16 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Une cellule pilifère est longue et fine. Cette forme donne une grande surface en contact avec le sol. Cette grande surface permet à l'eau et aux ions minéraux de traverser plus vite. Une cellule courte et ronde du même volume ne pourrait pas y parvenir.",
+        "Une cellule pilifère est longue et fine, ce qui donne une grande surface au contact du sol. La notation montre que ce prolongement augmente l'absorption de l'eau et des ions.",
       notation: "long prolongement → grande surface → absorption plus rapide",
       caption:
-        "Le prolongement ajoute peu au volume de la cellule. Presque tout le gain est donc en surface. Un radiateur fait le même compromis. Il est construit avec des ailettes pour la même raison.",
+        "Le prolongement ajoute peu de volume mais beaucoup de surface. Un radiateur utilise des ailettes pour la même raison.",
     },
     {
       id: "r4",
       kind: "biology.structure-function",
       body:
-        "Une cellule végétale possède une paroi de cellulose à l'extérieur de sa membrane. La paroi résiste à la tension. Cette solidité permet à la cellule de garder sa forme. Elle permet aussi à la plante de se tenir debout sans squelette. La vacuole presse la membrane contre la paroi, donc le tissu reste ferme.",
+        "La cellule végétale possède une paroi de cellulose qui résiste à la tension et une vacuole qui réserve l'eau. La notation montre que la vacuole presse la membrane contre la paroi et garde le tissu ferme.",
       notation: "paroi cellulaire : cellulose · vacuole : réserve d'eau et turgescence",
       caption:
         "Une plante qui a perdu de l'eau se flétrit. Ses vacuoles ont rétréci. La membrane n'est plus pressée contre la paroi. La paroi est toujours là. C'est pourquoi la plante ne s'effondre pas complètement.",

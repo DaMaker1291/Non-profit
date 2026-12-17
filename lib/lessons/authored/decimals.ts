@@ -127,7 +127,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "The same amount as a decimal and as a fraction, column for column.",
+      body: "The table shows each decimal and fraction names one amount: nought point three is three tenths, nought point zero seven is seven hundredths, and nought point two five is twenty-five hundredths. The denominator comes from the column: tenths or hundredths.",
       notation: "0.3 = 3/10   0.07 = 7/100   0.25 = 25/100",
       caption:
         "One decimal place means tenths. Two mean hundredths. The denominator is chosen by the column, not by the digit.",
@@ -135,7 +135,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Two numbers with similar digits. They sit in different places on the line.",
+      body: "The number line compares nine hundredths with ten hundredths. Nine hundredths sits to the left of ten hundredths, because the tenths column decides: zero tenths is less than one tenth.",
       notation: "0.09 — 0.10",
       caption:
         "Nine hundredths is to the left of ten hundredths. The digits 9 and 1 mislead. The tenths column decides: 0 against 1.",
@@ -161,7 +161,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
       id: "r3",
       kind: "maths.area-model",
       body:
-        "A square cut into one hundred equal cells. Three tenths of the square is a band of thirty cells. Two tenths of that band is six cells.",
+        "A square is cut into one hundred equal cells. The picture shows three tenths of the square (thirty cells) and two tenths of that band (six cells), so the product is six hundredths.",
       notation: "0.3 × 0.2 = 0.06",
       caption:
         "Six cells out of a hundred is six hundredths. The picture shows why tenths times tenths land in the hundredths column.",
@@ -169,7 +169,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Three divisions that never reach a remainder of zero. The block that repeats is shown.",
+      body: "Three divisions never reach a remainder of zero, so the digits repeat: one third is nought point three repeating, one sixth is nought point one six repeating, and one seventh repeats one four two eight five seven. The dots or ellipsis mark the repeating block.",
       notation: "1/3 = 0.333...   1/6 = 0.1666...   1/7 = 0.142857142857...",
       caption:
         "The dots or the ellipsis mark the block that repeats. The length of the block decides what to multiply by. That is how you convert back to a fraction.",
@@ -177,7 +177,7 @@ export const MATHS_DECIMALS: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "The subtraction that removes the repeating tail, as an equation.",
+      body: "x is the repeating decimal nought point two seven repeating, a number with no unit. The equation shows that multiplying by 100 lines up two copies of the repeating block; subtracting leaves 99x = 27, so x = 27/99 = 3/11.",
       notation: "x = 0.272727...   100x = 27.272727...   99x = 27   x = 27/99 = 3/11",
       caption:
         "Multiplying by 100 lines up two copies of the repeating block. Subtracting leaves a whole-number equation with no decimal tail.",

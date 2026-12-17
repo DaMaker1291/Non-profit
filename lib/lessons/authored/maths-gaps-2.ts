@@ -84,7 +84,7 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The sentence is translated one operation at a time. The variable is the number. The left side doubles it, then adds three.",
+        "x is the number the story asks for, with no unit. The equation says twice x plus three equals 17, so 2x = 14 and x = 7.",
       notation: "2x + 3 = 17",
       caption:
         "The equation solves to x = 7. The question asked for the number, and the number is 7. The 17 is the result of the words, not the answer. So it is not the value to report.",
@@ -93,7 +93,7 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "The mixture equation balances the concentrate. The left side counts the concentrate after x litres of pure juice go in. The right side takes half of the new total.",
+        "x is the litres of pure juice added, in litres. The equation says 6 + x equals half of 20 + x, so 12 + 2x = 20 + x and x = 8.",
       notation: "6 + x = 0.5(20 + x)",
       caption:
         "The answer is 8 litres of pure juice. Put it back and the mix holds 14 litres of concentrate in 28 litres. That is 50%, which is the strength the story asked for.",
@@ -102,7 +102,7 @@ export const MATHS_MIXTURE_PROBLEMS = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "A work-rate problem adds rates, and not times. One painter finishes in 4 hours, so they do 1/4 of the job each hour. The other finishes in 6 hours.",
+        "One painter does one quarter of the job each hour and the other does one sixth, so their rates add to five twelfths per hour. The equation shows the job takes twelve fifths, or 2.4 hours, not 10 hours.",
       notation: "1/4 + 1/6 = 5/12 job per hour, so the time is 12/5 = 2.4 hours",
       caption:
         "The rates add to 5/12 of the job per hour, so the job takes 12/5 = 2.4 hours. Adding 4 and 6 would give 10 hours, which is slower than either painter alone. Rates add; times do not.",
@@ -391,16 +391,16 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Repeated proportional change is a starting amount times a multiplier to a power. The power counts the periods. Each period multiplies the last result, so the count is the exponent.",
+        "A is the final amount in pounds; P is the starting amount in pounds; r is the rate, no unit; n is the count of periods. The formula says A = P(1 + r)ⁿ multiplies by the factor n times.",
       notation: "A = P(1 + r)ⁿ for growth; A = P(1 − r)ⁿ for decay",
       caption:
-        "For P = 500, r = 0.04 and n = 3, the amount is 500 × 1.04³ = £562.43. The exponent counts the periods, and not the size of the percentage. A longer time and a bigger rate change the answer in different ways.",
+        "For P = 500, r = 0.04 and n = 3, growth gives 500 × 1.04³ = £562.43; decay uses 1 − 0.04 = 0.96 as the multiplier each period.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Half-life uses a multiplier of one half for each interval of h. The exponent is the number of intervals, which is t divided by h.",
+        "A is final mass in grams; A₀ is starting mass in grams; h is half-life in years (units); t is time in years (units). The formula says A is A₀ times one half to the power t/h.",
       notation: "A = A₀ × (1/2)^(t/h)",
       caption:
         "For a 20 g sample with a 5-year half-life, 15 years holds three intervals. The exponent is 3, so 20 × (1/2)³ = 2.5 g remains after that time. Each further half-life halves what is left again.",
@@ -409,10 +409,10 @@ export const MATHS_GROWTH_DECAY = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "Exponential growth curves upward, because the increase is proportional to the current amount. Decay approaches zero, and the model never reaches it.",
+        "x is the time in years (units); y is the amount in pounds (units). The equations show y = 1200 × 1.05ˣ multiplies by 1.05 each year (power x counts years), while y = 1200 + 60x adds 60 yearly.",
       notation: "y = 1200 × 1.05ˣ versus y = 1200 + 60x",
       caption:
-        "After 10 years the exponential model gives about 1,955, while the linear model gives 1,800. The gap widens, because the exponential increase itself grows with the amount each period.",
+        "After 10 years, multiplying by 1.05 each year gives about 1,955, while adding 60 each year gives 1,800. The gap widens because the multiplying amount grows each year.",
     },
   ],
   workedExamples: [
@@ -702,16 +702,16 @@ export const MATHS_LOGS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The definition links a logarithm to the exponent in a power. The base stays the same on both sides.",
+        "a is the base (no unit); b is the number (no unit); c is the power (no unit). The definition says logₐ b = c means aᶜ = b: a logarithm is the power you raise the base to.",
       notation: "logₐ b = c  ⇔  aᶜ = b, for a > 0, a ≠ 1, b > 0",
       caption:
-        "log₂ 32 = 5 because 2⁵ = 32. The logarithm answers which exponent produces the number, and never which root it holds. Read the base from below the log, and read the argument as the result.",
+        "log₂ 32 = 5 because 2⁵ = 32. The logarithm tells you the power: read the base below the log and the number you want after it.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "The product law is the index law for adding exponents, read in reverse. The arguments multiply while the logs add.",
+        "x is a positive number (no unit); y is a positive number (no unit); a is the base (no unit). The product law says the logarithm of xy is the sum of their logs: multiply the numbers, add the powers.",
       notation: "logₐ(xy) = logₐ x + logₐ y",
       caption:
         "For x = 4 and y = 8 with base 2, log₂ 4 + log₂ 8 = 2 + 3 = 5, and log₂ 32 is also 5. The two sides agree, because 4 × 8 = 32, so the product law holds for any positive pair.",
@@ -720,10 +720,10 @@ export const MATHS_LOGS = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "The graph of y = log x mirrors y = 10ˣ across the line y = x. It grows without bound, and ever more slowly. It is undefined at x = 0.",
+        "x is the positive input (no unit); y is its base-10 logarithm (no unit). The graph shows log₁₀ x is the power of 10 giving x, so y = 0 when x = 1 and x must be above 0.",
       notation: "y = log₁₀ x; domain x > 0; y = 0 at x = 1",
       caption:
-        "The curve crosses the x-axis at 1 and never touches the y-axis. The vertical asymptote at x = 0 shows the domain restriction. Only positive arguments have a logarithm, so the curve never reaches zero.",
+        "The curve crosses the horizontal axis at x = 1 and never touches the vertical axis, because x must be above 0. Only positive inputs have a logarithm, so the curve never reaches zero.",
     },
   ],
   workedExamples: [
@@ -1004,19 +1004,19 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The power rule differentiates each term of a polynomial. The exponent becomes a multiplier and then decreases by one.",
+        "a is the coefficient (no unit); x is the variable (no unit); n is the power (no unit); d/dx is the derivative (no unit). The rule says d/dx of axⁿ is n·a·xⁿ⁻¹: multiply by n, lower the power by one.",
       notation: "d/dx (axⁿ) = an x^(n−1); d/dx (constant) = 0",
       caption:
-        "For y = 3x² − 4x + 1, the derivative is 6x − 4. The constant 1 disappears, because it does not change the gradient at any point. The −4x term leaves the −4 in place.",
+        "For the expression 3x² − 4x + 1, the derivative is 6x − 4. The constant 1 disappears, because it does not change the gradient at any point, and the −4x term leaves −4.",
     },
     {
       id: "r2",
       kind: "maths.graph",
       body:
-        "At a stationary point the tangent is horizontal. The gradient sign changes from positive to negative at a maximum. It changes the other way at a minimum.",
+        "d/dx = gradient, no unit; x = input, no unit; y = output, no unit. At x = 2, y = 3x² − 12x + 5 has zero gradient; x² means x squared, and (2, −7) is the minimum.",
       notation: "dy/dx = 0 at x = 2; y = 3x² − 12x + 5 has a minimum at (2, −7)",
       caption:
-        "The second derivative is 6, which is positive, so the curve is concave up. That makes the stationary point a minimum, and not a maximum. It sits at (2, −7), where the curve turns.",
+        "The gradient is negative just before x = 2 and positive just after, so the point (2, −7) is a minimum. The curve turns upward there, which is why the gradient is zero.",
       figure: {
         spec: {
           kind: "scatter",
@@ -1042,7 +1042,7 @@ export const MATHS_CALCULUS_DIFF = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "A fixed perimeter turns the area into a function of one side. The constraint removes the second variable before differentiation begins.",
+        "x, y are sides (metres); P is perimeter (metres); A is area (square metres). The rule gives P = 2x + 2y = 20, so y = 10 − x and A = 10x − x²; squared means times itself.",
       notation: "P = 2x + 2y = 20 ⇒ y = 10 − x; A = x(10 − x) = 10x − x²",
       caption:
         "Differentiating gives 10 − 2x, so x = 5 and y = 5. The maximum area is 25 square units, and a square attains it here. That shape is the best one for any fixed length of wall.",

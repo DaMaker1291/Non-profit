@@ -83,9 +83,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "2 ditambah 3 kali 4 tanpa kurung. perkalian adalah satu jumlah 12.",
+      "body": "Aturan urutan operasi menunjukkan 2 + 3 × 4 dihitung dengan perkalian lebih dulu. Tiga kali empat adalah 12, lalu ditambah 2 menjadi 14.",
       "notation": "2 + 3 × 4 = 14",
-      "caption": "Hasilnya adalah satu jumlah. Jadi dua ditambahkan sekali ke dua belas.",
+      "caption": "Karena perkalian dikerjakan lebih dulu, 3 × 4 menjadi 12. Setelah itu baru 2 ditambahkan, sehingga hasilnya 14.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -107,16 +107,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Tiga angka yang sama, dengan penjumlahan dalam kurung. Lima sekarang adalah jumlah tunggal.",
+      "body": "Tanda kurung menunjukkan urutan: (2 + 3) × 4 berarti 2 + 3 dihitung lebih dulu. Hasilnya 5 × 4 = 20, bukan 14.",
       "notation": "(2 + 3) × 4 = 20",
-      "caption": "Bentuk ini mengubah kuantitas suatu kelompok. Nilai berubah dengannya. Tidak ada bentuk yang salah. Mereka menjawab pertanyaan yang berbeda."
+      "caption": "Kurung membuat 2 + 3 menjadi satu bilangan, yaitu 5. Baru setelah itu 5 dikalikan 4, sehingga hasilnya 20."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Berdiri peringkat, baca dari kiri ke kanan: membagi dulu, lalu perkalian apa yang tersisa.",
+      "body": "Urutan operasi menunjukkan 12 ÷ 3 × 2 dihitung dari kiri ke kanan. Pertama 12 ÷ 3 = 4, lalu 4 × 2 = 8.",
       "notation": "12 ÷ 3 × 2 = 8",
-      "caption": "Empat berasal dari pembagian. dua dikalikan empat. Membaca dua sebagai bagian dari pembagi akan memberi dua."
+      "caption": "Perkalian dan pembagian sama kuat, jadi kerjakan dari kiri ke kanan. Jika 3 × 2 dihitung dulu, hasilnya akan salah."
     }
   ],
   "workedExamples": [

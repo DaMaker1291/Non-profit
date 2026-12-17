@@ -90,9 +90,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.area-model",
-      "body": "Sân là một bình phương có cạnh x, có hai dải 3 x. Góc là 3 bởi 3 nên diện tích của nó là 9. Góc được đánh dấu là mảnh biến hình khía thành bình phương.",
+      "body": "x là số, không có đơn vị; x² là x bình phương. Hình cho biết x² + 6x + 9 = (x + 3)², vì ô góc 3 × 3 = 9 hoàn thành hình vuông cạnh x + 3.",
       "notation": "x² + 6x + 9 = (x + 3)²",
-      "caption": "Bình phương x² và hai dải 3x tạo thành x² + 6x. 9 được đánh dấu sẽ đóng góc. Bình phương đã hoàn thành có cạnh x + 3 và diện tích (x + 3)².",
+      "caption": "Hình vuông x² và hai dải 3x tạo thành x² + 6x. Ô 9 được đánh dấu lấp góc, nên hình vuông hoàn chỉnh có cạnh x + 3 và diện tích (x + 3)².",
       "figure": {
         "spec": {
           "kind": "rectangle",
@@ -126,16 +126,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Khi biểu thức đã có một hằng số, hãy cộng góc còn thiếu và trừ lại. Hai thay đổi hủy bỏ. Giá trị vẫn giữ nguyên và dấu ngoặc trở thành một bình phương hoàn hảo.",
+      "body": "x là số, không có đơn vị; x² là x bình phương. Phép biến đổi cho biết thêm 9 rồi bớt 9 để được (x + 3)² − 4, nên giá trị không đổi.",
       "notation": "x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4",
-      "caption": "9 đi vào bên trong bình phương và đi thẳng ra ngoài. Tại x = 0 cả hai dạng đều cho 5. Đó là kiểm tra xem giá trị không thay đổi."
+      "caption": "9 được thêm vào trong ngoặc và bớt ra ngoài để giữ nguyên giá trị. Tại x = 0, cả hai dạng đều cho 5, nên phép kiểm tra đúng."
     },
     {
       "id": "r3",
       "kind": "maths.graph",
-      "body": "Bình phương đã hoàn thành là bản sao đã dịch chuyển của y = x². Dấu ngoặc di chuyển đường cong sang một bên. Hằng số di chuyển nó lên hoặc xuống. Vì vậy, bạn có thể đọc được bước ngoặt từ những con số.",
+      "body": "x và y là số, không có đơn vị; (x+3)² là bình phương. Đồ thị cho biết y=(x+3)²−4 có đỉnh (−3,−4) vì ngoặc bằng 0 tại x=−3 và trừ 4 hạ đồ thị xuống.",
       "notation": "y = (x + 3)² − 4 · đỉnh (−3, −4)",
-      "caption": "Bình phương bằng 0 tại x = −3, vì vậy điểm thấp nhất là ở đó. −4 sau dấu ngoặc sẽ di chuyển toàn bộ đường cong xuống dưới 4. Vậy −4 là giá trị nhỏ nhất."
+      "caption": "Ngoặc bằng 0 tại x = −3 nên điểm thấp nhất nằm ở đó. Số −4 trừ vào cả đồ thị nên giá trị nhỏ nhất là −4."
     }
   ],
   "workedExamples": [

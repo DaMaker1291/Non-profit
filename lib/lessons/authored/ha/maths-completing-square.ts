@@ -103,7 +103,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "Baranda murabba'i ne mai gefe x, tare da ɗiga biyu na 3 da x. Kusurwar 3 da 3 ce, don haka yankinta 9. Kusurwar da aka yi wa alama ita ce ɓangaren da ke mai da siffar mai kusurwa zuwa murabba'i.",
+        "x shi ne tsayin gefe, babu raka'a; murabba'i shi ne x sau kanta. Zanen yana nuna x²+6x+9=(x+3)², inda ƙara 9 ya cika murabba'in gefen x+3.",
       notation: "x² + 6x + 9 = (x + 3)²",
       caption:
         "Murabba'in x² da ɗigan 3x guda biyu suna yin x² + 6x. 9 da aka yi wa alama yana rufe kusurwar. Murabba'in da aka cika yana da gefe x + 3 da yanki (x + 3)².",
@@ -128,7 +128,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Idan maganar tana riga da lambas maras canji, ka ƙara kusurwar da ta ɓace sannan ka sake debe ta. Canjin biyu suna soke juna. Darajar ba ta canzawa, baka kuma ya zama cikakken murabba'i.",
+        "x shi ne gefen murabba'i, babu raka'a; x² shi ne x sau kanta. Ka'idar tana cewa x²+6x+5=(x+3)²−4 bayan ƙara da cire 9, don haka darajar ba ta canzawa.",
       notation: "x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4",
       caption:
         "9 yana shiga cikin murabba'i sannan yana fita kai tsaye. A x = 0 duka siffofin biyu suna ba da 5. Wannan shi ne dubawa cewa darajar ba ta canza ba.",
@@ -137,7 +137,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Murabba'in da aka cika kwafi ne na y = x² da aka matsar. Baka yana matsar da baka a gefe. Lambar maras canji tana matsar da shi sama ko ƙasa. Don haka za ka iya karanta wurin juyawa daga lambobin.",
+        "x da y su ne haɗin zanen, babu raka'a; x² shi ne murabba'i (x sau kanta). Ka'idar tana cewa y=(x+3)²−4, don haka juyawar lanƙwasa tana a (−3,−4).",
       notation: "y = (x + 3)² − 4   ·   turning point (−3, −4)",
       caption:
         "Murabba'in sifili ne a x = −3, don haka mafi ƙasƙanci yana nan. −4 da ke bayan baka yana matsar da dukan baka ƙasa da 4. Don haka −4 shi ne mafi ƙanƙantar daraja.",

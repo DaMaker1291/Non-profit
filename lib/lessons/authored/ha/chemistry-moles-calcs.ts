@@ -136,7 +136,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "Wannan alaƙar tana mai da nauyin da aka auna zuwa adadi. Nauyin mol shi ne nauyin mol ɗaya. Yana mai da gram zuwa mol. Lambarsa tana daidai da nauyin tsari na dangi, wanda ba shi da raka'a.",
+        "n shi ne adadi a mol; m shi ne nauyi a g; M shi ne jimlar nauyi a g/mol; Mᵣ shi ne adadi babu raka'a; g shi ne gram. Ka'idar tana cewa n=m÷M da m=n×M.",
       notation: "n = m ÷ M        m = n × M        M in g/mol        Mᵣ is dimensionless",
       caption:
         "Domin sodium hydroxide, Mr = 23 + 16 + 1 = 40. Don haka M = 40 g/mol. Sannan 8.0 g ÷ 40 g/mol = 0.20 mol. Komawa baya: 0.20 mol × 40 g/mol = 8.0 g.",
@@ -156,7 +156,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "chemistry.formula",
       body:
-        "Maida hankali shi ne adadi ga kowane girma na halli. Ka mai da girma zuwa dm³ kafin ka saka lamba. dm³ ɗaya 1000 cm³ ne.",
+        "c shi ne adadi a mol/dm³; n shi ne adadi a mol; V shi ne girma a dm³, wato kubu. Ka'idar tana cewa c=n÷V da n=c×V.",
       notation: "c = n ÷ V        n = c × V        V in dm³        cm³ ÷ 1000 = dm³",
       caption:
         "25.0 cm³ = 0.0250 dm³. Don haka 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol. Amfani da 25 dm³ zai yi girma sau dubu.",
@@ -165,7 +165,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "Lambobin da ke gaba su ne rabon mol. Ba rabon nauyi ba ne. Ka mai da kowane nauyi zuwa mol kafin ka yi amfani da shi.",
+        "C shi ne carbon; H shi ne hydrogen; O shi ne oxygen. Ka'idar tana nuna propane da oxygen suna samar da carbon dioxide da ruwa, tare da rabon mol 1:5:3:4.",
       notation:
         "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O       1 mol : 5 mol : 3 mol : 4 mol",
       caption:
@@ -175,7 +175,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "Mol ɗaya na kowane abu yana ɗauke da adadi ɗaya na ƙwayoyin zarra. Su ƙwayoyin sun bambanta a nauyi. Mol ɗaya na ruwa yana ɗauke da raka'o'in tsari 6.02 × 10²³. Haka ma mol ɗaya na carbon dioxide. Nauyin su sun bambanta domin H₂O da CO₂ suna da nauyin tsari na dangi daban.",
+        "C shi ne carbon; H shi ne hydrogen; O shi ne oxygen, duk babu raka'a. Hoton yana nuna mol ɗaya na ruwa da carbon dioxide kowanne yana ɗauke da 6.02×10²³ barbashi, wato iko na goma; ruwa yana kusan g 18, carbon dioxide kuma g 44.",
       notation:
         "1 mol H₂O = 6.02 × 10²³ formula units ≈ 18 g   ·   1 mol CO₂ = 6.02 × 10²³ formula units ≈ 44 g",
       caption:
@@ -185,7 +185,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r5",
       kind: "chemistry.calculation",
       body:
-        "Ba koyaushe sinadaran suke cikin rabo daidai ba. Ka raba kowane adadi da lambar da ke gabansa. Ƙaramin sakamako na sinadarin da ya fara ƙarewa ne. Wannan sinadarin shi ne yake sarrafa samfurin.",
+        "H shi ne hydrogen; O shi ne oxygen. Ka'idar tana nuna rabon mol: 4.0 mol H₂÷2=2.0 da 1.0 mol O₂÷1=1.0, don haka O₂ shi ne mai iyaka kuma mol 2.0 na ruwa ke samuwa.",
       notation:
         "2H₂ + O₂ → 2H₂O   ·   4.0 mol H₂ ÷ 2 = 2.0   ·   1.0 mol O₂ ÷ 1 = 1.0   ·   O₂ is limiting   ·   2.0 mol H₂O forms",
       caption:

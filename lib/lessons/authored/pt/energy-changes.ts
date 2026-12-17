@@ -108,16 +108,16 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "A equação balanceada fixa quantas ligações se quebram e quantas se formam. Uma molécula de hidrogênio e uma de cloro quebram três ligações no total. Duas moléculas de cloreto de hidrogênio formam então duas novas ligações.",
+        "H representa hidrogênio; Cl representa cloro, elementos sem unidade. A equação mostra que H₂ + Cl₂ forma 2 HCl: uma ligação H–H e uma Cl–Cl se quebram, e duas H–Cl se formam.",
       notation: "H₂ + Cl₂ → 2HCl",
       caption:
-        "A equação está balanceada. Cada lado tem dois átomos de hidrogênio e dois de cloro. Use H–H 436, Cl–Cl 243 e H–Cl 432 kJ/mol. Então ΔH = 679 − 864 = −185 kJ/mol.",
+        "A equação está balanceada: cada lado tem dois átomos de hidrogênio e dois de cloro. Com H–H 436, Cl–Cl 243 e H–Cl 432 kJ/mol, a variação de entalpia é 679 − 864 = −185 kJ/mol.",
     },
     {
       id: "r2",
       kind: "chemistry.calculation",
       body:
-        "A equação da calorimetria conta o calor ganho pela água. A massa precisa estar em gramas. A capacidade térmica específica precisa estar em joules por grama por grau. A variação de temperatura precisa estar em graus Celsius. O resultado está em joules.",
+        "q significa calor em J; m significa massa em g; c significa capacidade térmica em J/g°C; ΔT significa variação de temperatura em °C. A fórmula mostra q = m × c × ΔT, o calor ganho pela água.",
       notation: "q = m × c × ΔT",
       caption:
         "A água tem massa de 100 g e aquece 6,8 °C. Então q = 100 × 4,18 × 6,8 = 2842,4 J. Esse é o calor da quantidade que reagiu. Ainda não é uma variação de entalpia por mol.",
@@ -126,16 +126,16 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "No pico, as partículas que colidem têm energia suficiente para começar a quebrar as ligações antigas. O pico é um estado de transição. Não é um produto estável. Partículas que não o alcançam ricocheteiam sem mudar. É por isso que uma reação favorável ainda pode ser lenta.",
+        "O diagrama mostra a barreira de ativação entre reagentes e produtos; as partículas precisam de energia para atravessar o estado de transição, e um catalisador baixa a barreira.",
       notation: "reagentes → estado de transição → produtos",
       caption:
-        "A barreira é a energia de ativação. A diferença entre os níveis dos reagentes e dos produtos é ΔH. Um catalisador baixa a barreira. Não muda a diferença.",
+        "A barreira é a energia de ativação. A diferença entre os níveis dos reagentes e dos produtos é a variação de entalpia. Um catalisador baixa a barreira e não muda essa diferença.",
     },
     {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "A contabilidade das ligações é uma subtração, e a ordem importa. Some todas as ligações quebradas nos reagentes. Some todas as ligações formadas nos produtos. Depois subtraia o segundo total do primeiro. Um resultado negativo significa que as ligações formadas liberaram mais do que as ligações quebradas absorveram.",
+        "ΔH representa a variação de entalpia em kJ/mol; Σ representa a soma, sem unidade. A fórmula mostra que ΔH é a soma das energias das ligações quebradas menos a soma das ligações formadas.",
       notation: "ΔH = Σ(ligações quebradas) − Σ(ligações formadas)",
       caption:
         "Para H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. A resposta é uma estimativa. As entalpias de ligação são médias, não valores desta reação.",

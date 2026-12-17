@@ -103,7 +103,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Sehemu zote mbili zimeandikwa upya kwa kumi na mbili. Viwango sasa vinahusu ukubwa sawa wa sehemu.",
+      body: "Kujumlisha sehemu zenye asili tofauti kunahitaji kwanza kuzibadilisha ziwe na asili moja ya kumi na mbili. Inasema kwamba 1/3 = 4/12 na 1/4 = 3/12, kwa hiyo jumla ni 7/12.",
       notation: "1/3 + 1/4 = 4/12 + 3/12 = 7/12",
       caption:
         "Kila kiasi na asili vilizidishwa kwa namba ile ile. Thamani hazikubadilika. Ukubwa wa vipande peke yake ulibadilika.",
@@ -112,7 +112,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Mstatili uliogawanywa katika safu tano na mistari mitatu. Tatu kati ya safu tano zimetiwa rangi. Mbili kati ya mistari mitatu imetiwa rangi. Eneo la kuingiliana ni sita kwa kumi na tano ya kitu kizima.",
+        "Mstatili umegawanywa katika safu tano na mistari mitatu; sehemu ya kuingiliana ni 2/3 ya 3/5. Inaonyesha kwamba kuzidisha sehemu huzidisha juu kwa juu na chini kwa chini: 2/3 × 3/5 = 6/15 = 2/5.",
       notation: "2/3 × 3/5 = 6/15 = 2/5",
       caption:
         "Eneo la kuingiliana ni sehemu ya sehemu. Gridi huonyesha kwa nini viwango vinazidishwa. Ni mbili kati ya mistari mitatu, ndani ya tatu kati ya safu tano.",
@@ -120,7 +120,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Mbili kwa tatu zimewekwa alama kwa kumi na mbili. Kila tatu ni mbili kwa sita. Kwa hiyo mbili kwa tatu ni nne kwa sita.",
+      body: "Swali la kugawanya 2/3 kwa 1/6 linauliza ni vipande vingapi vya 1/6 viko katika 2/3. Inaonyesha kwamba 2/3 = 4/6, kwa hiyo kuna vipande vinne vya 1/6 na jibu ni 4.",
       notation: "2/3 ÷ 1/6 = 4",
       caption:
         "Hesabu kumi na mbili hadi mbili kwa tatu. Zipo nne. Hilo ni jibu la kugawanya kama swali la kuingia. Huhitaji kupindua kitu chochote.",

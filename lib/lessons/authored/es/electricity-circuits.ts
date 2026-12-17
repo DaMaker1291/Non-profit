@@ -99,37 +99,37 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "La relación entre diferencia de potencial, corriente y resistencia. Despeja antes de sustituir. Así la magnitud que quieres queda sola a la izquierda.",
+        "V es la diferencia de potencial en voltios; I es la corriente en amperios; R es la resistencia en ohmios. La ecuación dice que V = I R relaciona las tres magnitudes.",
       notation: "V = I R",
       caption:
-        "V es la diferencia de potencial en voltios. I es la corriente en amperios. R es la resistencia en ohmios. La ecuación vale para un componente a temperatura constante.",
+        "La ecuación vale para un componente a temperatura constante. Despeja la magnitud que buscas antes de sustituir y deja su unidad en la respuesta.",
     },
     {
       id: "r2",
       kind: "physics.units",
       body:
-        "Cada símbolo es una magnitud con unidad. La unidad es lo que hace comprobable una respuesta.",
+        "V es diferencia de potencial en voltios (V); I es corriente en amperios (A); R es resistencia en ohmios (Ω); P es potencia en vatios (W). La tabla dice que cada símbolo lleva su unidad.",
       notation: "V en voltios (V) · I en amperios (A) · R en ohmios (Ω) · P en vatios (W)",
       caption:
-        "Una respuesta «cuatro» no es una respuesta. Cuatro ohmios es una respuesta. Cuatro voltios sería otra afirmación sobre el circuito.",
+        "Una respuesta «cuatro» no dice la unidad; cuatro ohmios sí. Cada símbolo de la tabla nombra una magnitud y su unidad, como V en voltios o A en amperios.",
     },
     {
       id: "r3",
       kind: "physics.model",
       body:
-        "Dos circuitos lado a lado. En el circuito en serie, un camino pasa por las dos bombillas. La misma corriente pasa por cada bombilla. La tensión de la fuente se reparte entre ellas. En el circuito en paralelo, cada bombilla tiene su propia rama. Cada rama recibe toda la tensión de la fuente. La corriente se reparte entre las ramas.",
+        "El diagrama muestra dos circuitos: en serie hay un solo camino y la misma corriente pasa por las dos bombillas. En paralelo cada bombilla tiene su propia rama con toda la tensión de la fuente y la corriente se reparte.",
       notation: "serie: un camino · paralelo: dos ramas en la misma fuente",
       caption:
-        "Las flechas importan. En serie la corriente tiene una sola ruta. En paralelo se divide en el nodo y se vuelve a juntar. La etiqueta de tensión se escribe en cada rama. No se escribe en todo el circuito.",
+        "En serie la corriente tiene una sola ruta y la tensión se reparte entre las bombillas. En paralelo la corriente se divide en el nodo y se vuelve a juntar, mientras cada rama recibe toda la tensión.",
     },
     {
       id: "r4",
       kind: "physics.graph",
       body:
-        "Corriente frente a diferencia de potencial, para una resistencia fija y para una bombilla de filamento. La resistencia da una recta que pasa por el origen. La curva de la bombilla sube al calentarse. Su resistencia sube con ella.",
+        "El gráfico muestra corriente frente a diferencia de potencial. La resistencia fija da una recta por el origen; la bombilla de filamento da una curva que se aplana porque su resistencia sube al calentarse.",
       notation: "resistencia: recta por el origen · bombilla: curva que se inclina y luego se aplana",
       caption:
-        "La pendiente de la recta es uno dividido por la resistencia. Pendiente es la inclinación. La curva no es un error. La suposición de temperatura constante ha dejado de cumplirse.",
+        "La pendiente de la recta es uno dividido por la resistencia; pendiente es la inclinación. La curva no es un error: la temperatura ya no es constante.",
     },
   ],
 

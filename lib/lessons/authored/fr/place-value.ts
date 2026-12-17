@@ -89,7 +89,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Un nombre, écrit comme les trois quantités que gardent ses colonnes.",
+      body: "La notation montre que 452 se décompose en 400 + 50 + 2, sans unité. Chaque colonne compte une valeur dix fois plus grande que celle de droite.",
       notation: "452 = 400 + 50 + 2",
       caption:
         "Le chiffre quatre vaut quatre centaines, le cinq vaut cinquante et le deux vaut deux. Additionner les trois quantités redonne le nombre.",
@@ -98,7 +98,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Blocs en base dix pour 452 : quatre plaques de cent, cinq barres de dix et deux cubes de un. Le dessin est la même somme que dit la notation.",
+        "La notation montre 4 centaines + 5 dizaines + 2 unités, soit 452.",
       notation: "4 centaines + 5 dizaines + 2 unités",
       caption:
         "Dix cubes font une barre et dix barres font une plaque. C'est pourquoi une colonne vaut dix fois la suivante, et pourquoi la retenue fonctionne.",
@@ -106,7 +106,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Les mêmes chiffres à deux positions, très éloignées sur la droite.",
+      body: "La droite montre 3 040 et 3 400, deux nombres sans unité. La colonne des centaines décide lequel est le plus grand.",
       notation: "3 040 — 3 400",
       caption:
         "Dans 3 040 le chiffre des centaines est 0 ; dans 3 400 c'est 4. La colonne la plus haute qui change décide lequel est le plus grand, et ici c'est celle des centaines.",

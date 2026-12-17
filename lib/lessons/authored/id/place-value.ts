@@ -75,23 +75,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Satu angka, ditulis sebagai tiga jumlah kolomnya memegang.",
+      "body": "Bentuk diperluas menunjukkan bahwa 452 sama dengan 400 + 50 + 2. Angka 4 menempati ratusan, 5 puluhan, dan 2 satuan.",
       "notation": "452 = 400 + 50 + 2",
-      "caption": "Empat bernilai empat ratus, lima bernilai lima puluh, dua bernilai dua. Tambahkan tiga jumlah dan Anda mendapatkan kembali angka."
+      "caption": "4 bernilai 400, 5 bernilai 50, dan 2 bernilai 2. Jika ketiga bagian dijumlahkan, hasilnya kembali 452."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Ada empat blok persegi, lima batang sepuluh dan dua unit kubus.",
+      "body": "Model nilai tempat menunjukkan 4 ratus, 5 puluhan, dan 2 satuan. Sepuluh satuan membentuk 1 puluhan, dan sepuluh puluhan membentuk 1 ratusan.",
       "notation": "4 hundreds + 5 tens + 2 ones",
-      "caption": "Sepuluh unit kubus membuat satu batang. Sepuluh batang membuat satu datar. Jadi setiap kolom bernilai sepuluh dari yang di sebelah kanannya. Itulah mengapa membawa pekerjaan."
+      "caption": "Setiap kelompok berisi sepuluh unit dari kolom di kanannya. Itulah sebabnya nilai setiap kolom sepuluh kali lebih besar."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Digit yang sama dalam dua posisi, jauh terpisah di garis.",
+      "body": "Garis bilangan menunjukkan dua angka dengan digit depan yang sama, yaitu 3,040 dan 3,400. Kolom ratusan berbeda: 0 pada 3,040 dan 4 pada 3,400, jadi 3,400 lebih besar.",
       "notation": "3,040 — 3,400",
-      "caption": "Dalam 3,040 angka ratusan adalah 0, dalam 3,400 adalah 4. kolom tertinggi yang berbeda menentukan.",
+      "caption": "Bandingkan kolom paling kiri yang berbeda. Di sini kolom ratusan langsung menentukan angka mana yang lebih besar.",
       "figure": {
         "spec": {
           "kind": "number-line",

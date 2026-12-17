@@ -93,23 +93,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Cả hai phân số đều được viết lại ở dạng thứ mười hai. Số lượng bây giờ đề cập đến cùng kích thước của một phần.",
+      "body": "Hai phân số được quy đồng về cùng mẫu 12. Phép cộng cho biết 1/3 + 1/4 = 4/12 + 3/12 = 7/12.",
       "notation": "1/3 + 1/4 = 4/12 + 3/12 = 7/12",
-      "caption": "Mỗi phần trên và dưới được nhân với cùng một số. Các giá trị không thay đổi. Chỉ có kích thước của các bộ phận thay đổi."
+      "caption": "Nhân cả tử số và mẫu số của mỗi phân số với cùng một số để đổi mẫu. Giá trị mỗi phân số không đổi, chỉ kích thước phần thay đổi."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Hình chữ nhật cắt thành năm cột và ba hàng. Ba trong số năm cột được tô màu. Hai trong số ba hàng được tô màu. Sự chồng chéo là sáu phần mười lăm của toàn bộ.",
+      "body": "Hình chữ nhật chia 5 cột và 3 hàng; tô 3 cột và 2 hàng. Phần chồng nhau gồm 6 ô trên 15, nên hình cho biết 2/3 × 3/5 = 6/15 = 2/5.",
       "notation": "2/3 × 3/5 = 6/15 = 2/5",
-      "caption": "Sự chồng chéo là một phần của một phần. Lưới cho thấy lý do tại sao số lượng nhân lên. Nó là hai trong ba hàng, bên trong ba trong năm cột."
+      "caption": "Phần chồng nhau là một phần của một phần. Lưới cho thấy tử số nhân với nhau và mẫu số nhân với nhau."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Hai phần ba được đánh dấu ở phần sáu. Mỗi phần ba là hai phần sáu. Vậy hai phần ba là bốn phần sáu.",
+      "body": "Mỗi phần ba bằng hai phần sáu, nên hai phần ba bằng bốn phần sáu. Trục số cho biết trong 2/3 có 4 nhóm 1/6, vậy 2/3 ÷ 1/6 = 4.",
       "notation": "2/3 ÷ 1/6 = 4",
-      "caption": "Đếm số thứ sáu lên đến hai phần ba. Có bốn. Đó là sự phân chia được trả lời như một câu hỏi về sự phù hợp. Bạn không cần phải lật bất cứ điều gì.",
+      "caption": "Đếm các phần sáu cho đến 2/3 ta được bốn phần. Chia cho 1/6 chính là hỏi có bao nhiêu phần sáu trong 2/3.",
       "figure": {
         "spec": {
           "kind": "number-line",

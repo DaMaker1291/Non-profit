@@ -104,40 +104,40 @@ export const COMPUTING_LISTS: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This program has an off-by-one error. It starts at index 1. So it adds the second, third and fourth scores. The first score is never added. Run it, then repair the range so each score counts once.",
+        "scores is the list of four numbers; i is each index number; total is the running sum. The faulty program starts at index 1, so it skips scores[0] and prints 239 instead of 311.",
       notation: `scores = [72, 85, 64, 90]
 total = 0
 for i in range(1, len(scores)):
     total = total + scores[i]
 print(total)`,
       caption:
-        "The output is 239, not 311. The missing 72 is the first item, at index 0. The loop's start is the bug, so the first run is the one to fix.",
+        "The output is 239, not 311. The missing 72 is the first item at index 0; starting the loop at 0 fixes it.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Trace the repaired loop over the four scores. The index column is a position. The total column is the running sum after that run.",
+        "i is the index number from 0 to 3; total is the running sum after each pass. The trace shows scores 72, 85, 64 and 90 adding to 311, with the last index 3.",
       notation:
         "i = 0: scores[0] = 72, total = 72 · i = 1: scores[1] = 85, total = 157 · i = 2: scores[2] = 64, total = 221 · i = 3: scores[3] = 90, total = 311",
       caption:
-        "Four runs for four items. The last index is 3, one less than len(scores), which is 4. The trace has the same number of rows as the list has items.",
+        "Four runs for four items. The last index is 3, one less than the list length 4.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The tests check a normal case, the first index and the boundary. The third case is invalid on purpose. It proves the program raises IndexError rather than inventing a value.",
+        "scores is the list of four numbers; the tests check its first value 72, last value 90, length 4, and that index 4 raises IndexError. They check a normal index, both boundaries, and an invalid index.",
       notation:
         "scores[0] = 72 · scores[3] = 90 · len(scores) = 4 · scores[4] raises IndexError",
       caption:
-        "A boundary test is not an optional extra. It separates a list of length four from a list with a fifth position. The first case alone cannot show that difference.",
+        "A boundary test is not optional. It separates a list of length four from a list with a fifth position.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "This program should add a score and keep the list. Instead it replaces the list with None. append changes the list in place and returns None. Assigning that result throws the collection away.",
+        "scores is the list of numbers; append adds 90 to the list in place but returns the value None. Assigning that result back to scores overwrites the list with None; calling scores.append(90) without assignment keeps the list and prints all four scores.",
       notation: `scores = [72, 85, 64]
 scores = scores.append(90)
 print(scores)  # None
@@ -147,7 +147,7 @@ scores = [72, 85, 64]
 scores.append(90)
 print(scores)  # [72, 85, 64, 90]`,
       caption:
-        "Read a method call as an action plus a return value. Here the action is useful and the return value is not. Only one of the two belongs to the list.",
+        "A method call has an action and a return value. Here append changes the list and returns None, so assigning the result would lose the list.",
     },
   ],
 

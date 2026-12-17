@@ -88,16 +88,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Hệ số đếm các bản sao của một ẩn số. Ba hộp và bốn quầy rời là ba bản sao của x cộng bốn. Chúng không phải là các chữ số ba và bốn được viết cạnh nhau.",
+      "body": "x là số chưa biết, không có đơn vị; 3 là hệ số chỉ ba bản x. Biểu thức cho biết 3x + 4 gồm ba bản x cộng thêm 4.",
       "notation": "3x + 4",
-      "caption": "3 cho biết có ba hộp. X tên những gì có trong hộp. 4 đếm các bộ đếm rời nên nó là một dòng tích riêng biệt. Nó không thể được hợp nhất với các hộp."
+      "caption": "Hệ số 3 đếm ba hộp, còn x là thứ trong mỗi hộp. Số 4 là bốn đơn vị rời nên không gộp được với 3x."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "hình chữ nhật cao ba đơn vị có chiều rộng x và 4. Nó chia thành hai ô. Các vùng ô là 3x và 12. Toàn bộ khu vực là tổng của họ.",
+      "body": "x là số chưa biết, không có đơn vị; 3 và 4 là các số. Hình chữ nhật cho biết 3(x + 4) = 3 × x + 3 × 4 = 3x + 12.",
       "notation": "3(x + 4) = 3 × x + 3 × 4 = 3x + 12",
-      "caption": "Mô hình diện tích cho thấy tại sao mọi số hạng trong ngoặc đều được nhân với nhau. 12 không phải là một phụ kiện. Đó là diện tích của ô thứ hai.",
+      "caption": "Mỗi số hạng trong ngoặc được nhân với 3. Hình chữ nhật chia thành hai ô có diện tích 3x và 12, nên tổng là 3x + 12.",
       "figure": {
         "spec": {
           "kind": "rectangle",
@@ -124,9 +124,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Tập hợp các nhóm từ giống nhau theo phần chữ cái trước. Các số hạng x và các hằng số được tính vào các họ riêng biệt. Sau đó chúng được viết cùng nhau.",
+      "body": "x là số chưa biết, không có đơn vị. Phép biến đổi cho biết các số hạng chứa x gộp thành 4x, còn các hằng số gộp thành 13, nên kết quả là 4x + 13.",
       "notation": "7x + 4 − 3x + 9 = (7x − 3x) + (4 + 9) = 4x + 13",
-      "caption": "Các số hạng x kết hợp thành bốn bản sao của x. Các hằng số kết hợp thành mười ba. Hai kết quả này khác nhau vì chúng mô tả các loại lượng khác nhau."
+      "caption": "Bảy bản x trừ ba bản x còn bốn bản x. Bốn cộng chín bằng mười ba, nên biểu thức gọn lại thành 4x + 13."
     }
   ],
   "workedExamples": [

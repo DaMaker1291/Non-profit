@@ -103,7 +103,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Les deux fractions sont réécrites en douzièmes. Les nombres de parts se rapportent maintenant à la même taille de part.",
+      body: "Les deux fractions sont réécrites en douzièmes, sans unité. La notation montre que 1/3 + 1/4 = 4/12 + 3/12 = 7/12.",
       notation: "1/3 + 1/4 = 4/12 + 3/12 = 7/12",
       caption:
         "Chaque numérateur et chaque dénominateur ont été multipliés par le même nombre. Les valeurs n'ont pas changé. Seule la taille des parts a changé.",
@@ -112,7 +112,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Un rectangle coupé en cinq colonnes et trois lignes. Trois des cinq colonnes sont coloriées. Deux des trois lignes sont coloriées. Le recouvrement représente six quinzièmes de l'unité.",
+        "Le rectangle coupé en 5 colonnes et 3 lignes montre un recouvrement de 6 cases sur 15, sans unité. La notation dit que 2/3 × 3/5 = 6/15 = 2/5.",
       notation: "2/3 × 3/5 = 6/15 = 2/5",
       caption:
         "Le recouvrement est la partie d'une partie. La grille montre pourquoi les numérateurs se multiplient. Ce sont deux des trois lignes, à l'intérieur de trois des cinq colonnes.",
@@ -120,7 +120,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Deux tiers marqués en sixièmes. Chaque tiers vaut deux sixièmes. Donc deux tiers valent quatre sixièmes.",
+      body: "La droite montre deux tiers marqués en sixièmes, sans unité. La notation dit que 2/3 ÷ 1/6 = 4, car chaque tiers vaut deux sixièmes.",
       notation: "2/3 ÷ 1/6 = 4",
       caption:
         "Compte les sixièmes jusqu'à deux tiers. Il y en a quatre. C'est la division répondue comme une question de contenance. Tu n'as pas besoin d'inverser quoi que ce soit.",

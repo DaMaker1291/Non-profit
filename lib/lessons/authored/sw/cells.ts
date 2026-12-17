@@ -89,7 +89,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "Seli ya mnyama ina kiwamboseli kinachodhibiti kinachoingia na kutoka. Sitoplazimu ni mahali athari hutokea. Kiini hushikilia maelekezo ya urithi. Mitochondria hutoa nishati kutoka glukosi. Ribosomu hukusanya protini. Kila sehemu ina kazi badala ya jina tu, ili orodha iwe na maana.",
+        "Kiwamboseli hushika seli na kudhibiti kinachoingia na kutoka, sitoplazimu ni mahali athari hutokea, na kiini hushikilia maelekezo ya urithi. Kinaonyesha kwamba mitochondria hutoa nishati na ribosomu hukusanya protini.",
       notation: "kiwamboseli · sitoplazimu · kiini · mitochondria · ribosomu",
       caption:
         "Kiwamboseli ni ukingo. Si ukuta wa chumba, kwa sababu kinachagua kinachovuka. Seli iliyopoteza udhibiti huo ingejazwa na kila kitu kinachoizunguka. Pia ingepoteza vitu inavyohitaji.",
@@ -98,7 +98,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "biology.process",
       body:
-        "Oksijeni huingia kwenye seli kwa sababu mkusanyiko wake nje ni mkubwa kuliko ndani. Kwa hiyo inasambaa (diffuse) chini ya mteremko huo. Kaboni dioksidi hutoka kwa sababu hiyo hiyo kinyume. Upumuaji huifanya iwe ya haraka kuliko inavyotumika.",
+        "Oksijeni huingia kwenye seli kwa usambazaji kwa sababu mkusanyiko wake ni mkubwa nje kuliko ndani, na kaboni dioksidi hutoka kinyume chake. Inaonyesha kwamba usambazaji unahitaji mteremko wa mkusanyiko na njia fupi.",
       notation: "oksijeni: juu nje → chini ndani · kaboni dioksidi: juu ndani → chini nje",
       caption:
         "Usambazaji unahitaji tofauti katika mkusanyiko. Pia unahitaji njia fupi. Seli iliyobanwa inashikilia vyote viwili. Ndiyo sababu umbo la seli ya damu nyekundu ni sehemu ya kazi yake. Si bahati mbaya ya mchoro.",
@@ -107,7 +107,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Seli ya unywele wa mzizi ni ndefu na nyembamba. Umbo hili hutoa eneo kubwa la uso linalogusana na udongo. Eneo hilo kubwa huruhusu maji na ayoni za madini kuvuka haraka. Seli fupi na mviringo ya ujazo sawa haiwezi kufanya hivyo.",
+        "Seli ya unywele wa mzizi ina kichomo kirefu na nyembamba kinachoongeza eneo la uso linalogusana na udongo. Inaonyesha kwamba eneo kubwa la uso huruhusu maji na ayoni za madini kuingia haraka.",
       notation: "kichomo kirefu → eneo kubwa la uso → unyonyaji wa haraka",
       caption:
         "Kichomo huongeza kidogo tu kwenye ujazo wa seli. Kwa hiyo karibu faida yote iko kwenye eneo la uso. Radiator hufanya biashara hiyo hiyo. Imeundwa na mabawa kwa sababu hiyo hiyo.",
@@ -116,7 +116,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "biology.structure-function",
       body:
-        "Seli ya mmea ina ukuta wa selulosi nje ya kiwamboseli chake. Ukuta ni imara chini ya mvutano. Uimara huo huruhusu seli kushikilia umbo lake. Pia huruhusu mmea kusimama wima bila mifupa. Vakuoli inasukuma kiwamboseli dhidi ya ukuta, kwa hiyo tishu zinabaki imara.",
+        "Ukuta wa selulosi wa seli ya mmea ni imara chini ya mvutano na huruhusu mmea kusimama wima bila mifupa. Inaonyesha kwamba vakuoli hushinikiza kiwamboseli dhidi ya ukuta, na shinikizo hilo hufanya tishu zinabaki imara.",
       notation: "ukutaseli: selulosi · vakuoli: hifadhi ya maji na uvimbe (turgor)",
       caption:
         "Mmea uliopoteza maji hunyauka. Vakuoli zake zimepungua. Kiwamboseli hakikandamizwi tena dhidi ya ukuta. Ukuta bado upo. Ndiyo sababu mmea hauanguki kabisa.",

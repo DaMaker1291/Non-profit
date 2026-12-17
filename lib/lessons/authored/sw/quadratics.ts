@@ -92,7 +92,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Mlinganyo huo huo wa mraba katika umbo lililopanuliwa na lililotenganishwa kwa vigawo. Namba mbili zinazidiana kupata sita na kujumlisha kupata tano.",
+        "x ni namba isiyojulikana, bila kipimo; x² ni mraba wa x, na x² + 5x + 6 hutoa (x + 2)(x + 3). Inasema kwamba 2 na 3 huzidisha kupata 6 na kujumlisha kupata 5.",
       notation: "x² + 5x + 6 = (x + 2)(x + 3)",
       caption:
         "Kupanua upande wa kulia hurudisha upande wa kushoto kwa usahihi. Mzizi ni thamani inayofanya kila mabano kuwa sifuri. Kwa hiyo mizizi ni hasi mbili na hasi tatu. Si chanya mbili na chanya tatu.",
@@ -101,7 +101,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Kupanua huzidisha kila muhula katika bano moja la mabano kwa kila muhula katika bano lingine. Zao nne ni x², mbili x, tatu x na sita. Mihula miwili ya x huunganishwa kuwa muhula wa kati.",
+        "x ni namba isiyojulikana, bila kipimo; kupanua mabano huzidisha kila muhula wa kwanza kwa kila muhula wa pili. Inaonyesha kwamba (x + 2)(x + 3) = x² + 5x + 6, na x² ni mraba wa x.",
       notation: "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "Kila muhula katika mabano ya kwanza hukutana na kila muhula katika mabano ya pili. Zao nne ni x², mbili x, tatu x na sita. Mihula miwili ya x ni zao tofauti ambazo zinajumlishwa. Ndiyo sababu kizidishi cha kati ni tano.",
@@ -110,10 +110,10 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Kibaguzi ni sehemu iliyo chini ya kipeo cha pili katika fomula ya mraba. Alama yake huamua ni mara ngapi parabola inakutana na mhimili wa x.",
+        "x ni namba isiyojulikana, bila kipimo; a, b na c ni vizidishi, bila kipimo; b² ni mraba wa b. Inasema kwamba x = (−b ± √Δ)/2a, ambapo Δ = b² − 4ac ni kibaguzi na √Δ ni mzizi wa pili.",
       notation: "x = (−b ± √(b² − 4ac)) / 2a   ·   Δ = b² − 4ac",
       caption:
-        "Kibaguzi chanya hutoa mizizi miwili halisi. Sifuri hutoa mzizi mmoja unaorudiwa. Kibaguzi hasi hakitoi mizizi halisi. Fomula bado hufanya kazi. Lakini kipeo cha pili cha namba hasi si halisi.",
+        "Kibaguzi chanya hutoa mizizi miwili halisi. Sifuri hutoa mzizi mmoja unaorudiwa. Kibaguzi hasi hakitoi mizizi halisi. Fomula bado hufanya kazi, lakini mzizi wa pili wa namba hasi si halisi.",
     },
   ],
 

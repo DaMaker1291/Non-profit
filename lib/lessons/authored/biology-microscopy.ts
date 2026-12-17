@@ -108,27 +108,27 @@ export const BIOLOGY_MICROSCOPY: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "A light microscope uses a glass objective lens close to the specimen and a second eyepiece lens because each lens refracts light to form a magnified image, and the two magnifications multiply to give the total. The condenser and diaphragm control illumination because a transparent specimen needs contrast as well as size.",
+        "A light microscope has an objective lens near the specimen and an eyepiece lens; both bend light to magnify, and their magnifications multiply. The diagram shows how they combine, which allows total magnification while the condenser and diaphragm control light.",
       notation:
         "objective lens × eyepiece lens = total magnification · condenser and diaphragm control light",
       caption:
-        "The lenses enlarge the image; they do not change the wavelength of light. That wavelength is why the resolution has a limit even when the magnification is increased.",
+        "The lenses enlarge the image; they do not change the wavelength of light. That wavelength sets a limit on resolution even when magnification increases.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "Magnification is calculated as image size divided by actual size because both are lengths and the ratio says how many times the image has been enlarged. The two lengths must be in the same unit because the units cancel; the result is a pure number, while the answer to an actual-size calculation carries a unit.",
+        "Magnification is image size divided by actual size; because both lengths use the same unit, the units cancel and the answer is a pure ratio. Rearranging gives image = magnification × actual, and actual = image ÷ magnification.",
       notation:
         "magnification = image ÷ actual · image = magnification × actual · actual = image ÷ magnification",
       caption:
-        "The equation is a ratio, not a formula to memorise separately in three forms. Rearranging it is the same operation as solving any other ratio.",
+        "The equation is a ratio, not three separate formulas to memorise. Changing its subject is the same rearrangement used for any ratio.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "An electron microscope focuses electrons with electromagnets rather than glass lenses because electrons are scattered by air and by glass. The column is evacuated because the beam must travel without colliding with gas molecules. The shorter electron wavelength gives a much higher resolution, which is why structures below the light limit become visible.",
+        "An electron microscope uses electromagnets, not glass lenses, to focus electrons; its vacuum column stops them hitting air, and their shorter wavelength causes higher resolution. The diagram shows the beam passing through electromagnets and a vacuum column to a detector.",
       notation:
         "electron beam → electromagnets → vacuum column → detector · shorter wavelength → higher resolution",
       caption:
@@ -138,7 +138,7 @@ export const BIOLOGY_MICROSCOPY: AuthoredLesson = {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "To use a scale bar, measure the printed bar with a ruler, read the actual length written beside it, and convert both to the same unit. Dividing the measured length by the actual length gives the magnification. The actual size of any structure in the same image is then its measured image size divided by that magnification.",
+        "A scale bar is the printed line on a micrograph with its real length written beside it: measure the bar and the structure in the same unit, then divide measured bar length by stated actual length to get magnification. The calculation shows actual size = measured image size ÷ magnification, so any structure in the same image can be measured even when magnification is not printed.",
       notation:
         "measured bar ÷ stated actual length = magnification · measured structure ÷ magnification = actual size",
       caption:

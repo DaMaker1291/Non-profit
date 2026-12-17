@@ -104,16 +104,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Dấu ngoặc đơn nhân mọi số hạng bên trong nó. Số bên ngoài nhân với toàn bộ số lượng. Nó không phải là một nhãn cho hạng tử đầu tiên.",
+      "body": "x là số chưa biết, không có đơn vị; 4, 2, 5 và 3 là các số. Đẳng thức cho biết 4 nhân vào cả 2x và −5 được 8x − 20, còn 3(x + 4) = 3x + 12.",
       "notation": "4(2x − 5) = 8x − 20 · 3(x + 4) = 3x + 12",
-      "caption": "4 nhân cả 2x và −5. Kiểm tra tại x = 3. Dấu ngoặc mang lại 4 × 1 = 4. Việc khai triển mang lại cho 24 − 20 = 4. Vì vậy, hai hình thức đồng ý ở giá trị đó, đó là mục đích của séc."
+      "caption": "4 nhân cả 2x lẫn −5, không chỉ hạng tử đầu. Thử x = 3: 4(2×3 − 5) = 4 và 8×3 − 20 = 4, nên hai cách viết bằng nhau."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Tích của hai dấu ngoặc là hình chữ nhật. Nó chia thành bốn hình chữ nhật nhỏ hơn. Mọi số hạng của dấu ngoặc thứ nhất đều đáp ứng mọi số hạng của dấu ngoặc thứ hai. Hai hình chữ nhật chéo tham gia vào số hạng giữa.",
+      "body": "x là số chưa biết, không có đơn vị; x² là x bình phương. Hình chữ nhật cho biết (x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6.",
       "notation": "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6",
-      "caption": "Bốn khu vực là x², 2x, 3x và 6. Hệ số ở giữa 5 là tổng của hai hệ số chéo. Nó không phải là một con số được chọn để làm cho câu trả lời trông gọn gàng hơn.",
+      "caption": "Bốn ô có diện tích x², 2x, 3x và 6. Hai ô chéo cộng lại thành 5x, nên kết quả là x² + 5x + 6.",
       "figure": {
         "spec": {
           "kind": "rectangle",
@@ -144,16 +144,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Phân tích nhân tử chạy ngược lại mô hình diện tích. Hằng số cho biết tích của hai số. Hệ số ở giữa cho tổng của chúng. Cả hai manh mối phải nắm giữ cùng một lúc.",
+      "body": "x là số, không có đơn vị; x² đọc là x bình phương. Đẳng thức cho biết x² + 7x + 12 = (x + 3)(x + 4) vì 3 × 4 = 12 và 3 + 4 = 7.",
       "notation": "x² + 7x + 12 = (x + 3)(x + 4) vì 3 × 4 = 12 và 3 + 4 = 7",
-      "caption": "Cặp 2 và 6 cũng nhân thành 12. Nó thêm vào 8, vì vậy (x + 2)(x + 6) bị từ chối. Khai triển ứng viên trở lại là để kiểm tra xem cả hai điều kiện đều được đáp ứng."
+      "caption": "Cặp 2 và 6 cũng nhân ra 12 nhưng cộng ra 8, nên không đúng. Nhân lại (x + 3)(x + 4) để kiểm tra cả hai điều kiện."
     },
     {
       "id": "r4",
       "kind": "maths.proof",
-      "body": "Hiệu của hai bình phương là trường hợp tích chéo bằng nhau. Họ cũng trái ngược nhau. Sự triệt tiêu của họ đến từ việc khai triển. Nó không phải là một quy tắc riêng biệt.",
+      "body": "x là số chưa biết, không có đơn vị; x² là x bình phương. Đẳng thức cho biết (x + 5)(x − 5) = x² − 25 vì hai tích chéo +5x và −5x triệt tiêu nhau.",
       "notation": "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25",
-      "caption": "+5x và −5x bị triệt tiêu. Chúng có cùng kích thước với các dấu hiệu trái ngược nhau. Những gì còn lại là bình phương của số hạng thứ nhất, trừ đi bình phương của số hạng thứ hai."
+      "caption": "+5x và −5x triệt tiêu vì cùng độ lớn, ngược dấu. Kết quả còn lại là bình phương số hạng thứ nhất trừ bình phương số hạng thứ hai."
     }
   ],
   "workedExamples": [

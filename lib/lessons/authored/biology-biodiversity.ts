@@ -106,37 +106,37 @@ export const BIOLOGY_BIODIVERSITY: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "A wildlife corridor is a strip of habitat that joins two larger patches. It has value for movement because animals can cross between patches without entering unsuitable land, which lets individuals find mates and allows a population to recolonise a patch after a local loss. Its usefulness depends on its width, the cover it provides and whether the land around it is hostile; a narrow strip beside a busy road is not the same corridor as a broad band of native vegetation.",
+        "A and B are two habitat patches, with no unit; the corridor joins them. The diagram shows a native strip that allows animals to move between A and B without crossing hostile land, so populations can mix and recolonise.",
       notation: "habitat patch A ↔ connected native corridor ↔ habitat patch B",
       caption:
-        "The corridor is not merely a line on a map. It is a structure whose function is movement, and it works only if an animal will actually enter it, survive the crossing and find suitable habitat at the other end.",
+        "A corridor is not merely a line on a map. It works only if an animal will enter it, survive the crossing, and find suitable habitat at both ends.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "Habitat fragmentation divides a continuous area into isolated pieces. A small patch supports a smaller population, so genetic drift and inbreeding become more likely because there are fewer unrelated mates available. Edges also increase: the boundary of a patch is drier, windier and more exposed than its interior, and species that need deep shade or undisturbed soil can disappear from a patch that still looks green from above.",
+        "Fragmentation splits a habitat into isolated patches, so that each small patch has fewer individuals, more inbreeding, and more exposed edge. The diagram shows a road or clearing blocking gene flow, which can remove species even when green space remains.",
       notation: "continuous habitat → road or clearing → isolated patches → smaller populations → reduced gene flow",
       caption:
-        "The sequence explains why a landscape can lose species even when the total area of green space stays the same. The damage is in the division and the new edges, not only in the number of hectares removed.",
+        "Gene flow is the movement of genes between populations when animals breed across patches. Loss of species can happen even when the total green area stays the same, because of division and new edges.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "Fertiliser washed from fields carries nitrate and phosphate into a river. Those nutrients cause an algal bloom because the algae have been released from a limiting factor. When the algae die, decomposers break them down and use oxygen from the water, so oxygen levels fall and fish and invertebrates may suffocate. The pollution is not the algae themselves; it is the nutrient input that sets the whole sequence in motion.",
+        "Fertiliser runoff adds nitrate and phosphate to a river, causing an algal bloom; when the algae die, decomposers use oxygen, so that fish may suffocate. The diagram shows this chain from nutrient runoff to oxygen depletion and animal death.",
       notation: "nutrient runoff → algal bloom → decomposition → oxygen depletion → animals die",
       caption:
-        "A food chain can be damaged without a poison being sprayed directly into the water. The added nutrient changes the growth of one group, and the oxygen demand of the decomposers then affects everything else.",
+        "Decomposers are bacteria and fungi that break down dead material. A food chain can be damaged without direct poison, because added nutrients change growth and then oxygen demand.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "A quadrat survey places a square frame at coordinates generated randomly within the study area, because random placement avoids the observer choosing unusually flower-rich ground. The same frame size and the same number of repeats are used at each site, and the survey is repeated at the same season. The count from each quadrat is recorded separately before a mean is calculated, so that one unusually crowded quadrat remains visible in the data.",
+        "m is metres, the unit of length, and m² means m times itself (square metres). The quadrat (square frame) results show counts 14, 16, 12 and 18 with mean 15 per quadrat on 0.5 m², giving a density of 30 per m².",
       notation: "quadrat area 0.5 m² · counts 14, 16, 12, 18 · mean 15 per quadrat · density 30 per m²",
       caption:
-        "The method is part of the result. A quadrat sample estimates a larger area only when its placement, size, number of repeats and season are stated, and the estimate carries the variation between quadrats as well as the mean.",
+        "The method is part of the result. A quadrat survey estimates a larger area only when placement, frame size, number of repeats and season are stated, and the estimate carries the variation between quadrats as well as the mean.",
     },
   ],
 

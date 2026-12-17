@@ -117,7 +117,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "Pars de cinq. −3 est un déplacement de trois vers la gauche. Le soustraire annule ce déplacement : tu vas donc de trois vers la droite. Tu arrives à huit.",
+        "La droite montre un départ de 5, puis le retrait de −3, un déplacement de trois vers la gauche qui s'annule. La notation dit que 5 − (−3) = 8, sans unité.",
       notation: "5 − (−3) = 8",
       caption:
         "La flèche se retourne. Elle ne raccourcit pas. Annuler un déplacement vers la gauche fait aller la position vers la droite. C'est pourquoi le résultat augmente.",
@@ -146,7 +146,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Quatre valeurs sur une même droite : −9, −4, 0 et 2. Lis-les de gauche à droite.",
+      body: "La droite montre −9, −4, 0 et 2 dans l'ordre croissant, sans unité. Lire de gauche à droite va du plus petit au plus grand.",
       notation: "−9 < −4 < 0 < 2",
       caption:
         "De gauche à droite, on va du plus petit au plus grand. −9 est le plus à gauche, donc le plus petit. Pourtant 9 est le plus grand chiffre de la droite.",
@@ -155,7 +155,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Décide du signe d'un produit avant de multiplier. Chaque facteur négatif change le signe une fois. La taille est le produit des deux tailles.",
+        "Le produit de deux nombres négatifs a un signe positif. La notation montre que (−2) × (−3) = 6, sans unité : la taille est le produit des deux tailles.",
       notation: "(−2) × (−3) = 6",
       caption:
         "Deux changements ramènent le signe positif. La taille est six : elle vient du produit des deux tailles. Les signes ne changent pas la taille.",
@@ -163,7 +163,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Un dénominateur commun transforme une comparaison de fractions en comparaison de positions.",
+      body: "Un dénominateur commun, 12, transforme la comparaison de −2/3 et −3/4 en comparaison de positions. La notation montre que −3/4 = −9/12 est plus à gauche que −2/3 = −8/12.",
       notation: "−2/3 = −8/12   −3/4 = −9/12   donc −3/4 < −2/3",
       caption:
         "Les deux valeurs sont à gauche de zéro. −9/12 est plus à gauche que −8/12. C'est donc le plus petit nombre.",
@@ -171,7 +171,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "Décide d'abord du signe. Multiplie ou divise les tailles ensuite.",
+      body: "Le signe du quotient est négatif, puis on multiplie par la fraction renversée. La notation montre que −3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8, sans unité.",
       notation: "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
       caption:
         "Une valeur négative rend le quotient négatif. Diviser par deux cinquièmes revient à multiplier par cinq demis. La taille est donc quinze huitièmes.",

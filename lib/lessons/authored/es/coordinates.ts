@@ -100,31 +100,31 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Un par es un recorrido desde el origen. El primer número avanza en horizontal. El segundo avanza en vertical. Los signos dicen hacia qué lado.",
+        "El diagrama muestra cómo un par indica un recorrido desde el origen: primero horizontal y luego vertical. (3, -2) va 3 a la derecha y 2 hacia abajo; (0, -4) va 4 hacia abajo.",
       notation:
         "(3, -2) = 3 a la derecha, 2 hacia abajo   ·   (-3, 2) = 3 a la izquierda, 2 hacia arriba   ·   (0, -4) = sin movimiento horizontal, 4 hacia abajo",
       caption:
-        "Cambiar los números cambia el recorrido. (3, -2) queda en la esquina inferior derecha y (-3, 2) en la superior izquierda. Un cero significa ningún movimiento en ese eje. Por eso (0, -4) queda en el eje vertical, no en un cuadrante.",
+        "Cambiar los números cambia el recorrido: (3, −2) queda abajo a la derecha y (−3, 2) arriba a la izquierda. Un cero en horizontal deja el punto sobre el eje vertical.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Una ecuación da una y para cada x. Una tabla convierte la regla en puntos. Un punto pertenece cuando su par satisface la regla.",
+        "x es la entrada horizontal, sin unidad; y es la salida vertical, sin unidad. La ecuación y = 2x + 1 dice que con x = 2 sale y = 5, así que (2, 5) sirve y (2, 4) no.",
       notation:
         "y = 2x + 1   ·   x = -1, 0, 1, 2   ·   y = -1, 1, 3, 5   ·   prueba (2, 4): 2(2) + 1 = 5, no 4",
       caption:
-        "El punto (2, 5) pertenece a la recta. La regla produce 5 a partir de x = 2. (2, 4) queda una unidad por debajo y falla en la misma prueba. La intersección (0, 1) es la fila de la tabla en que x = 0.",
+        "La tabla convierte la regla en puntos. (2, 5) satisface y = 2x + 1 y (2, 4) queda una unidad por debajo; el punto (0, 1) es la fila con x = 0.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Una recta cuya ecuación contiene solo y fija la altura. Por eso es horizontal. Una recta cuya ecuación contiene solo x fija la posición horizontal. Por eso es vertical.",
+        "x es la posición horizontal, sin unidad; y es la altura, sin unidad. Dice que y = 3 es horizontal, x = −2 es vertical y se cruzan en (−2, 3).",
       notation:
         "y = 3: (0, 3), (2, 3), (-1, 3)   ·   x = -2: (-2, 0), (-2, 3), (-2, -1)   ·   intersección (-2, 3)",
       caption:
-        "Todo punto de y = 3 tiene altura 3, sea cual sea x. Eso forma una recta horizontal. Todo punto de x = -2 tiene x = -2, sea cual sea la altura. Se encuentran una vez, en (-2, 3). Ese es el único par que satisface las dos.",
+        "Todos los puntos de y = 3 tienen altura 3, sea cual sea x, y forman una recta horizontal. Todos los de x = −2 tienen x = −2 y forman una recta vertical; se cruzan una vez en (−2, 3).",
     },
   ],
 

@@ -101,37 +101,37 @@ export const BIOLOGY_DIFFUSION: AuthoredLesson = {
       id: "r1",
       kind: "biology.process",
       body:
-        "Oxygen diffuses from the alveolus into the blood because its concentration is higher in the air than in the blood arriving at the lungs. Carbon dioxide diffuses the other way because respiration has made its concentration higher in the blood, so the gradient drives it out.",
+        "Oxygen moves from the alveolus (air sac) into blood, from high to low concentration; carbon dioxide moves from blood into the alveolus, from high to low concentration. The diagram shows each gas spreading down its own concentration gradient.",
       notation: "alveolus: high oxygen → blood: low oxygen · blood: high carbon dioxide → alveolus: low carbon dioxide",
       caption:
-        "Both gases move down their own gradients. The lungs do not pump oxygen into the blood; breathing maintains the gradients that make diffusion continue.",
+        "Both gases move down their own concentration gradients. The lungs do not pump oxygen; breathing keeps replacing the air so the gradients continue.",
     },
     {
       id: "r2",
       kind: "biology.structure-function",
       body:
-        "A root hair cell is long and thin because that shape gives a large surface area in contact with the soil, which lets water and mineral ions cross the membrane faster than a short, round cell could manage.",
+        "A root hair cell has a long, thin extension that gives a large surface area touching soil. The diagram shows how that large surface allows water and mineral ions to cross the membrane faster than a short, round cell could.",
       notation: "long extension → large surface area → faster absorption",
       caption:
-        "The extension adds surface far more than it adds volume, which is the same trade a radiator makes when it is built with fins.",
+        "The extension adds far more surface than volume, so most of the gain is area for absorption. A radiator uses fins for the same reason.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "Water moves across a partially permeable membrane from the dilute solution to the concentrated one because the solute cannot cross to equalise the concentrations, so water is the only particle that can reduce the difference.",
+        "Water moves across a partially permeable membrane from a dilute solution (more water) to a concentrated solution (less water), because the dissolved solute cannot cross to even them out. The diagram shows net water movement toward the concentrated side.",
       notation: "dilute side: more water → concentrated side: less water",
       caption:
-        "The membrane is the deciding condition. If it were fully permeable, the solute would diffuse too and there would be no lasting osmotic flow.",
+        "Osmosis is water spreading through a partially permeable membrane, which lets water through but not the solute. If the membrane were fully permeable, solute would spread too and the flow would stop.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "Potato cylinders placed in sucrose solutions lose mass in concentrated solutions and gain mass in pure water. The change is caused by water leaving or entering the cells by osmosis, so the graph crosses zero at the concentration where the cell contents are in balance with the solution.",
+        "Potato cylinders lose mass in concentrated sucrose solution and gain mass in pure water because water leaves or enters the cells by osmosis. The results show a graph crossing zero at the concentration where the potato cell contents are in balance with the solution.",
       notation: "mass change: positive in water · zero at the balance point · negative in concentrated sucrose",
       caption:
-        "The zero crossing is the useful measurement: it estimates the concentration inside the potato cells without opening them.",
+        "The zero crossing estimates the concentration inside the potato cells without opening them. Mass gain or loss measures water movement into or out of the cells.",
     },
   ],
 

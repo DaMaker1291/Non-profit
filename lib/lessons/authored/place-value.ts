@@ -93,7 +93,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "One number, written as the three amounts its columns hold.",
+      body: "The number 452 is written as the amounts its columns hold: four hundreds, five tens and two ones. The equation shows four hundred plus fifty plus two gives 452.",
       notation: "452 = 400 + 50 + 2",
       caption:
         "The four is worth four hundreds. The five is worth fifty. The two is worth two. Add the three amounts and you get the number back.",
@@ -102,7 +102,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Base-ten blocks for 452. There are four flat hundreds, five ten-rods and two unit cubes. The picture shows the same sum.",
+        "The base-ten blocks show 452 as four flat hundreds, five ten-rods and two unit cubes. The picture shows the same sum as the digits: ten ones make one rod, and ten rods make one flat.",
       notation: "4 hundreds + 5 tens + 2 ones",
       caption:
         "Ten unit cubes make one rod. Ten rods make one flat. So each column is worth ten of the one on its right. That is why carrying works.",
@@ -110,7 +110,7 @@ export const MATHS_PLACE_VALUE: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "The same digits in two positions, far apart on the line.",
+      body: "The number line shows 3,040 compared with 3,400, which have the same digits in different columns. The highest column that differs is the hundreds column: zero hundreds is less than four hundreds, so 3,040 is smaller.",
       notation: "3,040 — 3,400",
       caption:
         "In 3,040 the hundreds digit is 0. In 3,400 it is 4. The highest column that differs decides. Here that is the hundreds column.",

@@ -108,17 +108,17 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "A binary search over a sorted list. It returns the index of the target, or −1 when the target is absent. Each pass moves a bound past the middle, so the range shrinks.",
+        "binary_search is the search function; items is the sorted list; target is the value to find; low and high are index bounds; mid is the middle index. The function returns the target's index or −1, halving the range each pass.",
       notation:
         "def binary_search(items, target):\n    low = 0\n    high = len(items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid\n        if items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1",
       caption:
-        "The loop condition includes equality, because a range of one item is still worth checking. Each branch moves a bound past the middle. So the range always shrinks and the loop ends.",
+        "The loop must also check a range of one item. Each branch moves a bound past the middle, so the range always shrinks and the loop ends.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Trace for the target 23 in the sorted list 2, 5, 8, 12, 16, 23, 38, 56, 72, 91. Step one: low 0, high 9, mid 4, value 16, which is too small. Step two: low 5, high 9, mid 7, value 56, which is too large. Step three: low 5, high 6, mid 5, value 23, found at index 5.",
+        "low and high are the first and last index bounds of the remaining list; mid is the middle index checked. The trace shows the search for 23 in a ten-item list: three comparisons, then index 5 is returned.",
       notation:
         "low = 0, high = 9 → mid = 4 (16) → low = 5\nlow = 5, high = 9 → mid = 7 (56) → high = 6\nlow = 5, high = 6 → mid = 5 (23) → return 5",
       caption:
@@ -128,7 +128,7 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
       id: "r3",
       kind: "computing.test",
       body:
-        "Five tests cover the cases that bounds errors break. An empty list returns −1. A single item returns 0 when it matches and −1 when it does not. The first item and the last item are found. A target between two values returns −1.",
+        "binary_search is the search function; each line shows the value it returns for a list and target. The tests check the empty list, a single item, both ends of a list, and a missing target.",
       notation:
         "binary_search([], 3) = -1\nbinary_search([7], 7) = 0\nbinary_search([7], 3) = -1\nbinary_search([1, 3, 5, 7], 1) = 0\nbinary_search([1, 3, 5, 7], 7) = 3\nbinary_search([1, 3, 5, 7], 4) = -1",
       caption:
@@ -138,11 +138,11 @@ export const COMPUTING_SEARCHING: AuthoredLesson = {
       id: "r4",
       kind: "computing.debug",
       body:
-        "A version that never checks a one-item range. The loop runs while low is less than high. When the bounds meet, the loop exits. It returns −1 without comparing the only remaining item. A search for the last item of a list therefore fails.",
+        "low and high are the first and last index bounds; mid is the middle index checked. The faulty loop stops when low meets high, so it skips the last remaining item and returns −1.",
       notation:
         "while low < high:        # wrong: excludes the final item\n    mid = (low + high) // 2\n    if items[mid] == target:\n        return mid\n    if items[mid] < target:\n        low = mid + 1\n    else:\n        high = mid",
       caption:
-        "The repair is to use low <= high and to move high to mid − 1. The range can then shrink to one item, and that item is still checked.",
+        "The repair is to keep the loop running while low is less than or equal to high, and to move high to mid − 1. Then a one-item range is still checked.",
     },
   ],
 

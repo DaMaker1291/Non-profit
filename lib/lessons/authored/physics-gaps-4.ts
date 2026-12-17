@@ -84,7 +84,7 @@ export const PHYSICS_ATOMS_NUCLEUS = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "The mass number is the number of protons plus the number of neutrons. The neutron number is the mass number minus the atomic number.",
+        "A, Z and N are mass number, atomic number and neutron number, all counts with no unit. The equations say mass number equals atomic number plus neutron number, and neutron number equals mass number minus atomic number.",
       notation: "A = Z + N; N = A − Z",
       caption:
         "For carbon-14, Z = 6 and A = 14, so N = 8. The atom has 6 protons, 8 neutrons and 6 electrons when neutral.",
@@ -93,7 +93,7 @@ export const PHYSICS_ATOMS_NUCLEUS = defineGapLesson({
       id: "r2",
       kind: "physics.equation",
       body:
-        "The charge of a nucleus is the number of protons times the elementary charge. A neutral atom has an equal number of electrons.",
+        "Z is atomic number, a count with no unit; e is the elementary charge in coulombs. The rule says a nucleus has charge +Ze, and a neutral atom has Z electrons.",
       notation: "nuclear charge = +Ze; neutral atom: electrons = Z",
       caption:
         "Carbon has Z = 6, so its nucleus has charge +6e and a neutral carbon atom has 6 electrons.",
@@ -102,7 +102,7 @@ export const PHYSICS_ATOMS_NUCLEUS = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Proton and neutron numbers are counts, not lengths or masses. Atomic masses are often quoted in atomic mass units, while the kilogram is the SI unit.",
+        "Z, N and A are proton, neutron and mass numbers, all counts with no unit. The key shows atomic mass in atomic mass units (u) or kg and charge in coulombs (C).",
       notation: "Z, N, A: counts · mass: u or kg · charge: C",
       caption:
         "A count has no unit. The mass number 14 means 14 nucleons, not 14 kilograms or 14 atomic mass units exactly, because binding energy changes the mass slightly.",
@@ -405,7 +405,7 @@ export const PHYSICS_RADIOACTIVITY = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "After n half-lives, the remaining amount is the original amount multiplied by one half n times.",
+        "n is the number of half-lives, a count with no unit; remaining and initial are amounts in grams. The formula says remaining equals initial times (1/2) raised to the power n, which halves the amount n times.",
       notation: "remaining = initial × (1/2)ⁿ",
       caption:
         "For 80 g and three half-lives, remaining = 80 × (1/2)³ = 10 g. The exponent counts half-lives, not days.",
@@ -414,7 +414,7 @@ export const PHYSICS_RADIOACTIVITY = defineGapLesson({
       id: "r2",
       kind: "physics.equation",
       body:
-        "Activity follows the same halving rule as the number of undecayed nuclei.",
+        "A is activity in becquerels; A₀ is the starting activity in becquerels; n is the number of half-lives, a count with no unit. The formula says A equals A₀ times (1/2) raised to the power n.",
       notation: "A = A₀ × (1/2)ⁿ",
       caption:
         "A source of 800 Bq after three half-lives has activity 100 Bq. The becquerel is one decay per second.",
@@ -423,7 +423,7 @@ export const PHYSICS_RADIOACTIVITY = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Activity is measured in becquerels, time in seconds or the unit given for the half-life, and absorbed dose in grays.",
+        "A is activity in becquerels (Bq); t is time in seconds (s); absorbed dose is in grays (Gy). The key shows the units used in half-life calculations.",
       notation: "A: Bq · t: s · dose: Gy",
       caption:
         "A becquerel is one nuclear decay per second. The half-life may be quoted in seconds, days or years; convert the elapsed time to the same unit before counting half-lives.",
@@ -723,16 +723,16 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "Newton's law of gravitation gives the attractive force between two masses separated by a distance measured between their centres.",
+        "F is gravitational force in newtons; G is the gravitational constant in N m²/kg²; m₁ and m₂ are masses in kilograms; r is distance in metres. The formula says F equals G times m₁ times m₂ divided by r squared.",
       notation: "F = Gm₁m₂/r²",
       caption:
-        "The force is proportional to both masses and inversely proportional to the square of the separation. Doubling r quarters the force.",
+        "Doubling either mass doubles the gravitational force. Doubling the separation r makes the force one quarter as large.",
     },
     {
       id: "r2",
       kind: "physics.equation",
       body:
-        "Gravitational field strength is the force per unit mass. For a spherical mass, it is GM divided by the square of the distance from the centre.",
+        "g is field strength in N/kg; F is force (N); m and M are small and planet masses (kg); G is the gravitational constant (N m²/kg²); r is distance in m. The formula gives g = F/m = GM/r squared.",
       notation: "g = F/m = GM/r²",
       caption:
         "At Earth's surface, g is about 9.8 N/kg. At twice the radius, the field strength is one quarter as large.",
@@ -741,10 +741,10 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Force is measured in newtons, mass in kilograms, distance in metres and field strength in newtons per kilogram.",
+        "F is force in N; m is mass in kg; r is distance in m; g is field strength in N/kg; G is the gravitational constant in N m²/kg². The key shows the units; m² means metres squared.",
       notation: "F: N · m: kg · r: m · g: N/kg · G: N m²/kg²",
       caption:
-        "The units of G are chosen so that Gm₁m₂/r² gives newtons. Field strength in N/kg is numerically the same as acceleration in m/s².",
+        "The units of G make the gravitational formula give newtons. Field strength in N/kg is numerically the same as acceleration in m/s².",
     },
   ],
   workedExamples: [
@@ -1028,7 +1028,7 @@ export const PHYSICS_ASTROPHYSICS = defineGapLesson({
       id: "r1",
       kind: "physics.equation",
       body:
-        "For a circular orbit, the orbital speed is the circumference divided by the period.",
+        "v is orbital speed in metres per second; r is orbit radius in metres; T is orbital period in seconds; π is pi, the circle number. The formula says speed equals circumference 2πr divided by period T.",
       notation: "v = 2πr/T",
       caption:
         "A geostationary orbit with r = 4.22 × 10⁷ m and T = 86,400 s has v ≈ 3.1 × 10³ m/s.",
@@ -1037,7 +1037,7 @@ export const PHYSICS_ASTROPHYSICS = defineGapLesson({
       id: "r2",
       kind: "physics.equation",
       body:
-        "Hubble's law relates recession speed to distance through the Hubble constant.",
+        "v is recession speed in kilometres per second; d is galaxy distance in megaparsecs, a length unit; H₀ is the Hubble constant in km/s per megaparsec. The formula v = H₀d says recession speed equals the Hubble constant times distance.",
       notation: "v = H₀d",
       caption:
         "With H₀ = 70 km/s/Mpc and d = 100 Mpc, v = 7,000 km/s. The units cancel to leave a speed.",
@@ -1046,10 +1046,10 @@ export const PHYSICS_ASTROPHYSICS = defineGapLesson({
       id: "r3",
       kind: "physics.units",
       body:
-        "Orbital speed is in metres per second, period in seconds, distance in metres or megaparsecs and the Hubble constant in kilometres per second per megaparsec.",
+        "s is seconds; v is speed in m/s; T is period in s; r is radius in m; d is distance in megaparsecs, a length unit; H₀ is the Hubble constant in km/s/Mpc. The key shows the units.",
       notation: "v: m/s or km/s · T: s · r: m · d: Mpc · H₀: km/s/Mpc",
       caption:
-        "The Hubble constant's unit looks like a speed per distance, which is a reciprocal time. The megaparsec is a distance unit used for galaxies.",
+        "The Hubble constant's unit is speed divided by distance, which is one divided by time. The megaparsec is a distance unit used for galaxies.",
     },
   ],
   workedExamples: [

@@ -100,7 +100,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Biyu tafiya ce daga mafari. Lambar farko tana motsawa a kwance. Ta biyu tana motsawa a tsaye. Alamun suna nuna wace hanya.",
+        "Kowane nau'i na lamba biyu hanya ce: na farko yana tafiya a kwance, na biyu a tsaye, kuma alamar tana nuna hanya. Hoton yana nuna (3,−2) ita ce dama 3 da ƙasa 2.",
       notation:
         "(3, -2) = dama 3, ƙasa 2   ·   (-3, 2) = hagu 3, sama 2   ·   (0, -4) = babu motsi a kwance, ƙasa 4",
       caption:
@@ -127,7 +127,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Daidaito yana ba da y ɗaya ga kowane x. Jadawali yana mai da dokar wurare. Wuri yana cancanta ne kawai idan biyun nasa ya biya dokar.",
+        "x shi ne shigarwa a kwance, babu raka'a; y shi ne fitarwa a tsaye, babu raka'a. Ka'idar tana cewa y=2x+1, x=2 yana ba da y=5, ba 4 ba.",
       notation:
         "y = 2x + 1   ·   x = -1, 0, 1, 2   ·   y = -1, 1, 3, 5   ·   gwada (2, 4): 2(2) + 1 = 5, ba 4 ba",
       caption:
@@ -137,7 +137,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Layin da daidaitonsa ya ƙunshi y kawai yana sa tsayin a wuri. Don haka yana a kwance. Layin da daidaitonsa ya ƙunshi x kawai yana sa wurin kwance a wuri. Don haka yana a tsaye.",
+        "x shi ne haɗin kwance, babu raka'a; y shi ne haɗin tsaye, babu raka'a. Ka'idar tana cewa y=3 layi ne a kwance, x=−2 kuma a tsaye, don haka suna haɗuwa a (−2,3).",
       notation:
         "y = 3: (0, 3), (2, 3), (-1, 3)   ·   x = -2: (-2, 0), (-2, 3), (-2, -1)   ·   haɗuwa (-2, 3)",
       caption:

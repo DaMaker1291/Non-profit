@@ -89,7 +89,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Namba moja, iliyoandikwa kama kiasi cha tatu ambacho safu zake zinashikilia.",
+      body: "Namba 452 imeandikwa kama jumla ya thamani za safu zake: mamia 400, makumi 50 na mamoja 2. Inasema kwamba kujumlisha thamani hizi tatu hurejesha namba ile ile.",
       notation: "452 = 400 + 50 + 2",
       caption:
         "Nne ina thamani ya mamia manne. Tano ina thamani ya hamsini. Mbili ina thamani ya mbili. Jumlisha kiasi hicho cha tatu na unapata namba yenyewe.",
@@ -98,7 +98,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Vitalu vya thamani ya nafasi (base-ten blocks) vya 452. Kuna mamia manne ya mbao, makumi matano ya fimbo na mamoja mawili ya vitengo. Mchoro unaonyesha jumla ile ile.",
+        "Vitalu vya thamani ya nafasi vinaonyesha 452 kama mamia 4, makumi 5 na mamoja 2. Kinaonyesha jumla sawa kama 400 + 50 + 2.",
       notation: "mamia 4 + makumi 5 + mamoja 2",
       caption:
         "Vipande kumi vya vitengo hutengeneza fimbo moja. Fimbo kumi hutengeneza mbao moja. Kwa hiyo kila safu ina thamani ya kumi ya ile iliyo kulia kwake. Ndiyo sababu kuhamisha (carry) hufanya kazi.",
@@ -106,7 +106,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Tarakimu zile zile katika nafasi mbili, zilizo mbali sana kwenye mstari.",
+      body: "Namba 3,040 na 3,400 zina tarakimu zile zile nne. Inaonyesha kwamba safu ya mamia ndiyo inavyoamua ipi ni kubwa zaidi: 0 dhidi ya 4.",
       notation: "3,040 — 3,400",
       caption:
         "Katika 3,040 tarakimu ya mamia ni 0. Katika 3,400 ni 4. Safu ya juu inayotofautiana huamua. Hapa ni safu ya mamia.",

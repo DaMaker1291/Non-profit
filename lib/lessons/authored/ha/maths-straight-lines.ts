@@ -117,7 +117,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Daidaiton yana ambaton darajar farawa da saurin canji. Lambar da ke gaban x ita ce gangara. Lambar da ba ta da harafi ita ce daraja idan x = 0.",
+        "x da y su ne haɗin zanen, babu raka'a. Ka'idar tana cewa y=2x+1 yana da gangara 2 kuma yana ratsa y-axis a 1; kowane 1 gaba yana haura 2.",
       notation: "y = 2x + 1   ·   gangara 2   ·   yankewar y 1   ·   yana ratsa (0, 1)",
       caption:
         "Layin yana hawa raka'a biyu ga kowane raka'a ɗaya a kwance. Yana ratsa layin tsaye a 1. Nemi ɗayan ratsawar daban. Warware 2x + 1 = 0 sai x = −1/2.",
@@ -145,7 +145,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.graph",
       body:
-        "Triangle na tashi bisa gudu shi ne gangara, an zana shi a kan layin. Ƙafar tsaye ita ce canjin y. Ƙafar kwance ita ce canjin x.",
+        "Hoton triangle a kan layi yana nuna tashi 6 da gudu 3 tsakanin (1,3) da (4,9). Raba 6 da 3 yana ba da gangara 2.",
       notation: "wurare (1, 3) da (4, 9)   ·   tashi 6   ·   gudu 3   ·   gangara 6 ÷ 3 = 2",
       caption:
         "Triangle ba ya canza layin. Yana sa rabawar a ganu da sauƙi. Shida bisa uku gangara ɗaya ce da biyu bisa ɗaya.",
@@ -154,7 +154,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Gangarar layi mai kusurwa ta 90° ita ce juyawarta mara kyau. Ninka gangarori biyu za ka sami −1. Wannan ninkin alama ce ta kusurwa ta 90°.",
+        "x da y su ne haɗin zanen, babu raka'a. Ka'idar tana cewa y=2x+1 yana da gangara 2; layi mai kusurwa ta 90° yana da gangara −1/2 domin 2×(−1/2)=−1.",
       notation: "y = 2x + 1   ·   gangara mai kusurwa ta 90° = −1/2   ·   2 × (−1/2) = −1",
       caption:
         "Layin da yake kusurwa ta 90° yana sauka rabin raka'a ga kowane raka'a a kwance. Kana buƙatar alamar debe da juyawar lambar. Canza ɗaya kawai sai kusurwar ba ta 90° ba.",
@@ -163,7 +163,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Layi biyu suna haɗuwa inda darajojin y ɗinsu suka daidaita. Warware wannan daidaiton sai ka sami x na haɗuwar. Ko wanne daidaito na asali zai ba y.",
+        "d shi ne nisa a km. Ka'idar tana cewa 5+0.2d=2+0.5d → 3=0.3d → d=10, don haka maki biyu suna haɗuwa a km 10.",
       notation: "5 + 0.2d = 2 + 0.5d   →   3 = 0.3d   →   d = 10",
       caption:
         "A 10 km yarjejeniyoyin biyu suna biyan kuɗi ɗaya. Kowane daidaito magana ce game da kuɗi. Haɗuwar ita ce nisa inda maganganun biyu suka yarda.",

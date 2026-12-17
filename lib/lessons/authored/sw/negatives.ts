@@ -116,7 +116,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "Anza tano. Hasi tatu ni mwendo wa hatua tatu kushoto. Kuondoa mwendo huo kunaufuta. Kwa hiyo unaenda hatua tatu kulia badala yake. Unaishia nane.",
+        "Kutoa hasi tatu kutoka tano ni kama kuondoa mwendo wa hatua tatu kwenda kushoto. Inasema kwamba kuondoa mwendo huo wa kushoto ni sawa na kuongeza hatua tatu kwenda kulia, kwa hiyo 5 − (−3) = 8.",
       notation: "5 − (−3) = 8",
       caption:
         "Mshale unageuka. Haufupiki. Ondoa mwendo wa kushoto na nafasi inaenda kulia. Ndiyo sababu jibu linakua.",
@@ -146,7 +146,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.number-line",
       body:
-        "Thamani nne kwenye mstari mmoja: hasi tisa, hasi nne, sifuri na mbili. Zisome kutoka kushoto kwenda kulia.",
+        "Alama < inamaanisha 'ni ndogo kuliko' na hivyo vipengele vinaonyeshwa kwa mpangilio kutoka ndogo hadi kubwa. Inaonyesha kwamba −9 ni ndogo kuliko −4, ambayo ni ndogo kuliko 0, na 0 ni ndogo kuliko 2.",
       notation: "−9 < −4 < 0 < 2",
       caption:
         "Kutoka kushoto kwenda kulia ni ndogo hadi kubwa. Hasi tisa iko mbali zaidi kushoto, kwa hiyo ni ndogo zaidi. Lakini tisa ni tarakimu kubwa zaidi kwenye mstari.",
@@ -155,7 +155,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Amua ishara ya zao kabla ya kuzidisha. Kila kigawo hasi hubadilisha ishara mara moja. Ukubwa ni zao la ukubwa wote viwili.",
+        "Kuzidisha namba mbili hasi huzalisha jibu chanya. Inasema kwamba (−2) × (−3) = 6, kwa sababu ishara mbili hasi hufutana.",
       notation: "(−2) × (−3) = 6",
       caption:
         "Kubadilika mara mbili kunarejesha ishara chanya. Ukubwa ni sita. Unatoka kwa kuzidisha ukubwa wote viwili. Ishara hazibadilishi ukubwa.",
@@ -163,7 +163,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Asili ya pamoja hubadilisha kulinganisha sehemu kuwa kulinganisha nafasi.",
+      body: "Sehemu zenye asili tofauti hubadilishwa kuwa sehemu zenye asili moja kabla ya kulinganisha. Inaonyesha kwamba −3/4 = −9/12 na −2/3 = −8/12, kwa hiyo −3/4 ni ndogo kuliko −2/3.",
       notation: "−2/3 = −8/12   −3/4 = −9/12   kwa hiyo −3/4 < −2/3",
       caption:
         "Thamani zote ziko kushoto ya sifuri. Hasi tisa juu ya kumi na mbili iko mbali zaidi kushoto kuliko hasi nane juu ya kumi na mbili. Kwa hiyo ni namba ndogo zaidi.",
@@ -171,7 +171,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "Amua ishara kwanza. Zidisha au gawanya ukubwa pili.",
+      body: "Kugawanya kwa sehemu ni kuzidisha kwa sehemu ile iliyopinduliwa, na ishara hasi hubaki. Inasema kwamba −3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8.",
       notation: "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
       caption:
         "Thamani moja hasi hufanya jibu la mgawanyo kuwa hasi. Kugawanya kwa mbili juu ya tano ni sawa na kuzidisha kwa tano juu ya mbili. Kwa hiyo ukubwa ni kumi na tano juu ya nane.",

@@ -100,7 +100,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Kowace ka'ida tana bayyana idan ka rubuta kwafin. Ka'idar ninkawa tana haɗa rukunin kwafi biyu. Ka'idar rabawa tana soke kwafi. Ka'idar maɗaukaki kan maɗaukaki tana ƙidaya rukunin kwafi.",
+        "a shi ne tushen lambar, babu raka'a; a² shi ne a×a, wato murabba'i, a³ shi ne a×a×a. Ka'idar tana cewa a²×a³=a⁵ kuma (a²)³=a⁶.",
       notation:
         "a² × a³ = (a·a)(a·a·a) = a⁵   ·   a⁵ ÷ a² = a³   ·   (a²)³ = a⁶   ·   3a² × 4a³ = 12a⁵",
       caption:
@@ -124,7 +124,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Jerin maɗaukaki masu sauka na nuna maɗaukakin sifili da maras kyau. Suna ci gaba da wannan tsari ɗaya. Ba sabuwar ma'ana ba ce.",
+        "Jerin ikon 2 yana nuna kowace murabba'a rabin wacce ta gabata ce: 2⁵=32, 2⁴=16, 2³=8, 2²=4, 2¹=2, 2⁰=1, 2⁻¹=1/2, 2⁻²=1/4.",
       notation:
         "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4   ·   kowane ajali rabin wanda ya gabata ne",
       caption:
@@ -134,7 +134,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Ana karanta maɗaukakin juzu'i a ɓangarori biyu. Lambar ƙasa tana ɗaukar tushe. Sa'an nan lambar sama tana ɗaga sakamakon zuwa maɗaukaki.",
+        "a shi ne tushen lambar, babu raka'a; tushen murabba'i shi ne lambar da ta ninka kanta ta ba da ita. Ka'idar tana cewa 16³⁄⁴=(⁴√16)³=8, don haka aᵐ⁄ⁿ=(ⁿ√a)ᵐ.",
       notation:
         "16³⁄⁴ = (⁴√16)³ = 2³ = 8   ·   27²⁄³ = (³√27)² = 3² = 9   ·   aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
       caption:

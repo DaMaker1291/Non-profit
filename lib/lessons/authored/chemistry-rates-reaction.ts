@@ -133,39 +133,39 @@ export const CHEMISTRY_RATES_REACTION: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "The reaction of magnesium with hydrochloric acid produces hydrogen gas, so the volume of gas collected is a direct observable of how far the reaction has gone.",
+        "Mg, H and Cl are magnesium, hydrogen and chlorine. The equation shows magnesium reacting with hydrochloric acid to make magnesium chloride and hydrogen gas, so the gas volume measures how far the reaction has gone.",
       notation: "Mg + 2HCl → MgCl₂ + H₂",
       caption:
-        "The equation is balanced: one magnesium, two hydrogen and two chlorine atoms on each side. The gas volume rises as H₂ is produced, and the rate is the change in that volume divided by the time.",
+        "One Mg, two H and two Cl atoms sit on each side. The gas volume rises as H₂ forms, and rate is the change in volume divided by the time.",
     },
     {
       id: "r2",
       kind: "chemistry.particle-model",
       body:
-        "Reactant particles move through the mixture and collide. A collision can succeed only when the particles have at least the activation energy and meet in a suitable orientation. Increasing concentration increases the number of collisions; heating increases both the number and the fraction that succeed.",
+        "Eₐ is activation energy in joules per mole (J/mol), the minimum energy a collision needs to react. The formula says rate equals collision frequency times the fraction of collisions with energy at least Eₐ.",
       notation:
         "rate = collision frequency × fraction of collisions with energy ≥ Eₐ",
       caption:
-        "The equation is a summary, not a calculation to memorise. Surface area changes the exposed area where collisions can occur; a catalyst lowers Eₐ and therefore raises the successful fraction.",
+        "The formula is a summary, not a calculation to memorise. More concentration means more collisions; a catalyst lowers Eₐ, so more collisions succeed.",
     },
     {
       id: "r3",
       kind: "chemistry.calculation",
       body:
-        "Mean rate is found by dividing the measured change by the time interval. The units must be converted to a consistent time unit before dividing, and the answer carries the unit of the change divided by the unit of time.",
+        "The formula says mean rate is the change in amount divided by the time taken, in units such as cm³/s. Convert the time to seconds first, then divide.",
       notation: "mean rate = change in amount ÷ time taken",
       caption:
-        "For 48 cm³ in 2.0 minutes: 2.0 minutes is 120 s, so the mean rate is 48 ÷ 120 = 0.40 cm³/s. A rate is not the same as the total volume collected.",
+        "For 48 cm³ in 2.0 minutes, change 2.0 minutes to 120 s, then divide: 48 ÷ 120 = 0.40 cm³/s. Mean rate is not the same as the total volume collected.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "A catalyst offers a different route between the same reactants and products. The new route has a lower peak, so more collisions have enough energy to cross it, but the starting and finishing levels are unchanged.",
+        "Eₐ is the activation energy in joules per mole (J/mol), the minimum energy needed for a collision to react. The diagram shows the catalysed route has a lower Eₐ than the uncatalysed route, while reactants and products keep the same energy.",
       notation:
         "uncatalysed route: higher Eₐ   ·   catalysed route: lower Eₐ   ·   reactants and products unchanged",
       caption:
-        "The catalyst is regenerated at the end of the route. It changes the rate and the time needed to reach equilibrium, not the final position or the overall energy change.",
+        "A catalyst is regenerated at the end. It changes the rate and the time needed to reach equilibrium, not the final position or the overall energy change.",
     },
   ],
 

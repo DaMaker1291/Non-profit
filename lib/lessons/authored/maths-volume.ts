@@ -154,7 +154,7 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A cuboid's volume is the number of unit cubes inside it. One layer is length times width, and the height fixes how many layers there are.",
+        "l, w and h are length, width and height in cm; V is volume in cm³, with cubed meaning multiplied three times. The formula V = lwh gives 3 × 4 × 5 = 60 cm³.",
       notation:
         "V = lwh   ·   3 cm × 4 cm × 5 cm → V = 60 cm³",
       caption:
@@ -164,7 +164,7 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A prism's volume is its cross-section area times the length. A cylinder is the circular case of the same rule.",
+        "A, V, h, r and π are area in cm², volume in cm³, height in cm, radius in cm and pi (circle ratio), no unit. Squared means times itself; formulas give V = A × h and V = πr²h.",
       notation:
         "V = A × h   ·   cylinder: V = πr²h   ·   r = 2 cm, h = 10 cm → V = 40π ≈ 125.7 cm³",
       caption:
@@ -174,7 +174,7 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Surface area is the area of the net. A cuboid has three pairs of matching faces. A closed cylinder has two circles and one curved rectangle.",
+        "S is surface area in cm²; l, w, h, r are length, width, height, radius in cm; π is pi, circle ratio, no unit. Squared means times itself; formulas give cuboid and cylinder surface area.",
       notation:
         "cuboid: S = 2(lw + lh + wh)   ·   2(12 + 15 + 20) = 94 cm²   ·   cylinder: S = 2πr² + 2πrh",
       caption:
@@ -184,7 +184,7 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Under a scale factor k, each length is multiplied by k. Each area is multiplied by k² and each volume by k³.",
+        "k is the scale factor, with no unit. The rule shows each length × k, each area × k² and each volume × k³: squared means k × k and cubed means k × k × k, so doubling gives area × 4 and volume × 8.",
       notation:
         "k = 2: length × 2   ·   area × 4   ·   volume × 8   ·   cube 3 cm → 6 cm: 27 cm³ → 216 cm³",
       caption:
@@ -194,7 +194,7 @@ export const MATHS_VOLUME: AuthoredLesson = {
       id: "r5",
       kind: "maths.expression",
       body:
-        "Capacity changes a volume into litres or millilitres. It uses the size of the unit, not a new volume formula.",
+        "Capacity changes a volume into litres or millilitres; cubed means a unit multiplied by itself three times. The conversions show 1 cm³ = 1 mL, 1 L = 1,000 cm³ and 1 m³ = 1,000,000 cm³ = 1,000 L.",
       notation:
         "1 cm³ = 1 mL   ·   1 L = 1,000 cm³   ·   1 m³ = 1,000,000 cm³ = 1,000 L   ·   72,000 cm³ = 72 L",
       caption:

@@ -83,9 +83,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Phương trình bậc hai tương tự ở dạng khai triển và phân tích thành nhân tử. Hai số nhân với nhau thành sáu và cộng lại thành năm.",
+      "body": "x là số, không có đơn vị; x² là x bình phương. Đẳng thức cho biết x²+5x+6=(x+2)(x+3) vì 2×3=6 và 2+3=5.",
       "notation": "x² + 5x + 6 = (x + 2)(x + 3)",
-      "caption": "Việc mở rộng vế phải sẽ trả về chính xác vế trái. Nghiệm là giá trị làm cho dấu ngoặc bằng 0. Vậy các nghiệm là âm hai và âm ba. Chúng không phải là dương hai và dương ba.",
+      "caption": "Khai triển vế phải trả lại chính vế trái. Nghiệm là giá trị làm một ngoặc bằng 0, nên nghiệm là −2 và −3, không phải 2 và 3.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -124,16 +124,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Việc mở rộng sẽ nhân mỗi số hạng trong một ngoặc với mỗi số hạng trong ngoặc kia. Bốn tích là x², hai x, ba x và sáu. Hai số hạng x kết hợp thành số hạng ở giữa.",
+      "body": "x là số, không có đơn vị; x² là x bình phương. Hình cho biết (x+2)(x+3)=x²+2x+3x+6=x²+5x+6, với hai tích chéo 2x và 3x gộp thành 5x.",
       "notation": "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
-      "caption": "Mọi số hạng trong ngoặc đầu tiên đều đáp ứng mọi số hạng trong ngoặc thứ hai. Bốn tích là x², hai x, ba x và sáu. Hai số hạng x là các tích khác nhau được cộng vào. Đó là lý do tại sao hệ số ở giữa là năm."
+      "caption": "Mỗi số hạng trong ngoặc thứ nhất nhân với mỗi số hạng trong ngoặc thứ hai. Bốn tích là x², 2x, 3x và 6; hai tích chéo cộng lại thành 5x."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Phân biệt là phần dưới căn bậc hai trong công thức bậc hai. Dấu của nó quyết định số lần parabol gặp trục hoành Ox.",
+      "body": "a,b,c và x là các số, không đơn vị; Δ là biệt thức, không đơn vị. Dấu √ là căn bậc hai, b² là b bình phương; công thức cho biết x=(−b±√(b²−4ac))/2a, Δ=b²−4ac cho biết số nghiệm thay đổi.",
       "notation": "x = (−b ± √(b² − 4ac)) / 2a · Δ = b² − 4ac",
-      "caption": "Phân biệt dương tính cho hai nghiệm thực. Zero cho một nghiệm kép. Biệt thức âm không có nghiệm thực. Công thức vẫn hoạt động. Nhưng căn bậc hai của số âm không có thật."
+      "caption": "Δ dương cho hai nghiệm thực; Δ bằng 0 cho một nghiệm kép; Δ âm không cho nghiệm thực vì không có căn bậc hai của số âm."
     }
   ],
   "workedExamples": [

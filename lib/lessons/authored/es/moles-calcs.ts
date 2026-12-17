@@ -134,49 +134,49 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "Este enlace transforma una masa medida en una cantidad. La masa molar es la masa de un mol. Convierte gramos en moles. Su número es igual a la masa molar relativa, que no tiene unidad.",
+        "n es cantidad en mol; m es masa en gramos (g es gramo, no gravedad); M es masa molar en g/mol; Mᵣ es masa relativa, sin unidad. Muestran que n = m ÷ M y m = n × M.",
       notation: "n = m ÷ M        m = n × M        M en g/mol        Mᵣ no tiene unidades",
       caption:
-        "Para el hidróxido de sodio, Mr = 23 + 16 + 1 = 40. Así que M = 40 g/mol. Entonces 8.0 g ÷ 40 g/mol = 0.20 mol. Volviendo: 0.20 mol × 40 g/mol = 8.0 g.",
+        "Para el hidróxido de sodio, Mᵣ = 23 + 16 + 1 = 40, así que M = 40 g/mol. Entonces 8.0 g ÷ 40 g/mol = 0.20 mol, y 0.20 mol × 40 g/mol = 8.0 g.",
     },
     {
       id: "r2",
       kind: "chemistry.formula",
       body:
-        "La concentración es una cantidad por volumen de disolución. Cambia el volumen a decímetros cúbicos antes de sustituir. Un dm³ son 1000 cm³.",
+        "c es la concentración en mol/dm³; n es la cantidad en mol; V es el volumen en dm³ (decímetros al cubo). Las ecuaciones dicen que c = n ÷ V y que 1 dm³ = 1000 cm³.",
       notation: "c = n ÷ V        n = c × V        V en dm³        cm³ ÷ 1000 = dm³",
       caption:
-        "25.0 cm³ = 0.0250 dm³. Así que 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol. Usar 25 dm³ sería mil veces mayor.",
+        "25.0 cm³ = 0.0250 dm³. Así, 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol; usar 25 dm³ daría un resultado mil veces mayor.",
     },
     {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "Los coeficientes son la proporción en moles. No son una proporción de masas. Convierte cada masa en moles antes de usarlos.",
+        "C es carbono, H es hidrógeno y O es oxígeno, sin unidad. La ecuación dice que la proporción en moles es 1 mol de C₃H₈ : 5 mol de O₂ : 3 mol de CO₂ : 4 mol de H₂O.",
       notation:
         "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O       1 mol : 5 mol : 3 mol : 4 mol",
       caption:
-        "4.4 g de propano son 0.10 mol, porque Mr(C₃H₈) = 44. Así que su masa molar M = 44 g/mol. La proporción 1:4 da 0.40 mol de agua. Esa masa es 7.2 g.",
+        "Los coeficientes dan la proporción en moles, no en masa. 4.4 g de propano son 0.10 mol, y la proporción 1:4 da 0.40 mol de agua, que pesa 7.2 g.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "Un mol de cualquier sustancia contiene el mismo número de partículas. Las partículas difieren en masa. Un mol de agua contiene 6.02 × 10²³ unidades de fórmula. Un mol de dióxido de carbono también. Sus masas difieren porque H₂O y CO₂ tienen masas molares relativas distintas.",
+        "C es carbono, H es hidrógeno y O es oxígeno, todos sin unidad. La ecuación muestra que 1 mol de H₂O o CO₂ contiene 6.02 × 10²³ unidades de fórmula (una potencia de 10): unas 18 g de agua y unas 44 g de dióxido de carbono.",
       notation:
         "1 mol H₂O = 6.02 × 10²³ unidades de fórmula ≈ 18 g   ·   1 mol CO₂ = 6.02 × 10²³ unidades de fórmula ≈ 44 g",
       caption:
-        "La cuenta es la misma. La masa de cada partícula no. Así que un mol une una cuenta de partículas con una masa que se puede pesar. No es una masa fija.",
+        "Un mol de cualquier sustancia tiene el mismo número de partículas, 6.02 × 10²³. Las masas difieren porque las moléculas de agua y de dióxido de carbono tienen masas distintas.",
     },
     {
       id: "r5",
       kind: "chemistry.calculation",
       body:
-        "Los reactivos a menudo no están en la proporción exacta. Divide cada cantidad por su coeficiente. El cociente menor pertenece al reactivo limitante. Ese reactivo controla el producto.",
+        "H es hidrógeno y O es oxígeno, sin unidad. La ecuación muestra que 4.0 mol de H₂ divididos entre 2 dan 2.0 y 1.0 mol de O₂ dividido entre 1 da 1.0, así que el O₂ es el reactivo limitante y se forman 2.0 mol de H₂O.",
       notation:
         "2H₂ + O₂ → 2H₂O   ·   4.0 mol H₂ ÷ 2 = 2.0   ·   1.0 mol O₂ ÷ 1 = 1.0   ·   O₂ es limitante   ·   2.0 mol H₂O se forman",
       caption:
-        "El oxígeno se acaba primero. Así que el producto se detiene en 2.0 mol, aunque todavía queda hidrógeno. Los 2.0 mol de hidrógeno que sobran son el exceso.",
+        "El oxígeno se acaba primero, así que el producto se detiene en 2.0 mol aunque sobre hidrógeno. Los 2.0 mol de hidrógeno que quedan son el exceso.",
     },
   ],
 

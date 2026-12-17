@@ -118,42 +118,42 @@ export const BIOLOGY_IMMUNE_HEALTH: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "An antibody has a variable region whose shape is complementary to one antigen, which allows it to bind that antigen specifically. Binding can neutralise a toxin, block a virus from entering a cell, or link pathogens together so phagocytes can engulf them. The constant region allows the antibody to interact with immune cells, so the same basic protein can be used in different ways against different antigens.",
+        "An antibody has a variable region shaped to fit one antigen, so it binds it; it can neutralise toxins, block viruses, or clump pathogens for phagocytes. The diagram shows the constant region that allows immune cells to recognise the antibody.",
       notation:
         "antigen → antibody variable region (specific fit) → neutralisation / clumping / marking → phagocytosis",
       caption:
-        "The fit is the reason one antibody does not protect against every pathogen. A changed antigen can reduce the fit and allow a pathogen to evade existing immunity.",
+        "Phagocytes are white blood cells that engulf pathogens. The fit is why one antibody does not protect against every pathogen; a changed antigen can evade existing immunity.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "A phagocyte recognises a pathogen as foreign, extends its membrane around it and engulfs it into a vesicle. A lysosome fuses with the vesicle and releases enzymes that digest the pathogen, and the phagocyte may display antigen fragments on its surface. This process is non-specific because it does not require a particular antibody, but it is an important bridge to the specific response.",
+        "Phagocytes are white blood cells that recognise a pathogen, wrap around it, and engulf it into a vesicle. The diagram shows lysosomes digesting it because they contain enzymes, then antigen pieces displayed on the surface to alert lymphocytes.",
       notation:
         "phagocyte → recognition → engulfment → vesicle + lysosome → digestion → antigen presentation",
       caption:
-        "The phagocyte does not make antibodies. It engulfs and digests, then presents fragments that help lymphocytes recognise the antigen.",
+        "Lysosomes are enzyme-filled packets inside the cell; lymphocytes are white blood cells that make antibodies. The phagocyte does not make antibodies: it engulfs, digests, and presents antigen pieces.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "On first exposure to an antigen, the matching lymphocyte must be selected and multiplied, so antibody concentration rises only after a lag because the clone needs time to expand. Memory cells remain after the infection. On second exposure, memory cells respond rapidly and produce a larger antibody response sooner, so the pathogen is cleared before it causes the same illness. This difference is the reason a vaccine can protect without a previous infection.",
+        "On first exposure to an antigen, the matching lymphocyte multiplies, so that antibody rises after a lag and memory cells remain. The diagram shows a second exposure making memory cells respond faster and produce more antibody, clearing the pathogen sooner.",
       notation:
         "first exposure → lag → small antibody response → memory cells\n" +
         "second exposure → rapid memory response → large antibody response → protection",
       caption:
-        "The graph's shape is the explanation: the second response starts earlier and reaches a higher concentration. It is not simply the same response repeated faster by chance.",
+        "The second response starts sooner and reaches a higher antibody level. This is why a vaccine can protect before a real infection.",
     },
     {
       id: "r4",
       kind: "biology.process",
       body:
-        "A vaccine presents an antigen without causing the disease because the antigen is in a form that cannot replicate dangerously, so the immune system produces antibodies and memory cells. If the real pathogen later enters, the memory response is faster and stronger, which reduces the chance of illness. When enough people are immune, transmission chains are less likely to continue, which protects people who cannot be vaccinated.",
+        "A vaccine shows the immune system an antigen in a safe form that cannot cause the disease, so that the body makes antibodies and memory cells without becoming ill. The diagram shows that if the real pathogen later enters, memory cells respond faster and stronger; when enough people are immune, transmission chains break and unvaccinated people are protected.",
       notation:
         "vaccine antigen → immune response → memory cells → real pathogen exposure → rapid secondary response → less illness and transmission",
       caption:
-        "Vaccination trains the response before exposure. Herd immunity is the population consequence, not a guarantee that an individual cannot be infected.",
+        "An antigen is a marker on a pathogen that the immune system recognises. Vaccination trains the response before exposure; herd immunity is the population effect, not a guarantee that an individual cannot be infected.",
     },
   ],
 

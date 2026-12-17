@@ -83,9 +83,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Pada bentuk kuadrat yang sama, dua angka dikalikan menjadi enam dan ditambah menjadi lima.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Faktorisasi menunjukkan x² + 5x + 6 = (x + 2)(x + 3) karena 2 × 3 = 6 dan 2 + 3 = 5, dengan x² berarti x kuadrat.",
       "notation": "x² + 5x + 6 = (x + 2)(x + 3)",
-      "caption": "Jika kita menjabarkan sisi kanan, kita akan mengembalikan sisi kiri dengan tepat. akar adalah nilai yang membuat kurung nol. jadi akar adalah negatif dua dan negatif tiga. mereka tidak positif dua dan positif tiga.",
+      "caption": "Jika (x + 2)(x + 3) dijabarkan, hasilnya kembali x² + 5x + 6. Akar-akarnya adalah nilai yang membuat setiap kurung nol, yaitu −2 dan −3.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -124,16 +124,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Perkembangan mengalikan setiap istilah dalam satu kelompok dengan setiap istilah di yang lain. empat produk adalah x², dua x, tiga x dan enam. Dua istilah x menggabungkan menjadi istilah tengah.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Penjabaran menunjukkan (x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6, dengan x² berarti x kuadrat.",
       "notation": "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
-      "caption": "Setiap istilah dalam kelompok pertama memenuhi setiap istilah dalam kelompok kedua. empat produk adalah x², dua x, tiga x dan enam. Dua istilah x adalah produk yang berbeda yang kebetulan menambahkan. Itulah mengapa koefisien tengah adalah lima."
+      "caption": "Setiap suku di kurung pertama dikalikan dengan setiap suku di kurung kedua. Empat hasilnya x², 2x, 3x, dan 6; suku 2x + 3x bergabung menjadi 5x."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Diskriminan adalah bagian di bawah akar kuadrat dalam rumus kuadrat. Tanda-tanda itu menentukan berapa kali parabola bertemu dengan sumbu x.",
+      "body": "a, b, c dan x adalah bilangan tanpa satuan: a, b, c koefisien dan x akar yang dicari. Rumus x = (−b ± √(b² − 4ac)) / 2a menunjukkan akar kuadrat, pangkat dua, dan diskriminan Δ = b² − 4ac.",
       "notation": "x = (−b ± √(b² − 4ac)) / 2a · Δ = b² − 4ac",
-      "caption": "Sebuah diskriminan positif memberikan dua akar nyata. Nol memberikan satu akar berulang. Diskriminan negatif tidak memberikan akar nyata. Rumusnya masih berfungsi. Tapi akar persegi dari bilangan negatif tidak nyata."
+      "caption": "Tanda ± berarti ada dua kemungkinan tanda, ditambah atau dikurangi. Bagian Δ = b² − 4ac adalah diskriminan, dan akar kuadratnya menunjukkan banyak titik potong dengan sumbu x."
     }
   ],
   "workedExamples": [

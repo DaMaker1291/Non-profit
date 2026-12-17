@@ -88,7 +88,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "biology.process",
       body:
-        "Klorofili ndani ya kloroplasti hufyonza mwanga. Nishati ya mwanga huendesha kazi mbili. Huvunja maji na kushikilia kaboni dioksidi ndani ya glukosi. Oksijeni hutoka kwenye jani kwa usambazaji. Mkusanyiko wake ndani ya jani ni mkubwa kuliko nje.",
+        "C, H na O ni kaboni, hidrojeni na oksijeni, bila kipimo. Inaonyesha kwamba 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ hutumia mwanga kubadilisha kaboni dioksidi na maji kuwa glukosi na oksijeni.",
       notation: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
       caption:
         "Nishati ya mwanga huendesha mshale. Ondoa mwanga na mchakato unasimama. Kila kitu kinachoitikia bado kipo.",
@@ -97,7 +97,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "biology.structure-function",
       body:
-        "Seli za palisade (palisade cells) ziko karibu na juu ya jani. Zimejaa kloroplasti. Ziko juu ili zikamate mwanga mwingi zaidi kwanza.",
+        "Seli za palisade ziko karibu na juu ya jani na zimejaa kloroplasti. Inaonyesha kwamba umbo hili huzikamata mwanga mwingi kwanza kabla mwanga haujafika kwenye tabaka za chini.",
       notation: "palisade mesophyll: kloroplasti nyingi, tabaka la juu",
       caption:
         "Muundo unatumikia kazi. Kloroplasti zikiwa chini zingekamata mwanga mdogo sana. Kujenga jani kungegharimu kiasi kile kile.",
@@ -106,7 +106,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Stoma (stomata) ziko upande wa chini wa jani. Nafasi za hewa ziko kati ya seli za spongy (spongy cells), ili gesi iwe na njia fupi yenye unyevu.",
+        "Stoma ziko upande wa chini wa jani na nafasi za hewa ziko kati ya seli za spongy. Inaonyesha kwamba hii hutoa njia fupi yenye unyevu kwa usambazaji wa gesi.",
       notation: "stoma + nafasi ya hewa: njia fupi ya usambazaji, eneo kubwa la uso",
       caption:
         "Usambazaji unahitaji mteremko na njia fupi. Muundo wa jani hutoa vyote viwili. Jani zito na kavu lingefanya usanisinuru hafifu, hata kwenye jua kamili.",
@@ -115,7 +115,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "Pondweed iko sentimita 10, 20, 30 na 40 kutoka kwa taa. Mtu anahesabu mapovu ya oksijeni kwa dakika moja kwa kila umbali. Halijoto na kaboni dioksidi vinashikiliwa visivyobadilika. Mmea hupumzika kabla ya kila hesabu.",
+        "Pondweed iko sentimita 10, 20, 30 na 40 kutoka kwa taa, na mapovu ya oksijeni huhesabiwa kwa dakika moja kwa kila umbali. Inaonyesha kwamba kasi ya usanisinuru hupimwa kwa idadi ya mapovu kwa dakika wakati halijoto na kaboni dioksidi vinadhibitiwa.",
       notation: "umbali 10, 20, 30, 40 cm · mapovu kwa dakika yanarekodiwa · vipengele vingine vinadhibitiwa",
       caption:
         "Hesabu ya mapovu huwakilisha kasi. Vipengele vilivyodhibitiwa ndivyo vinavyokuwezesha kulaumu umbali. Bila hivyo, joto au kaboni dioksidi inaweza kuwa sababu.",

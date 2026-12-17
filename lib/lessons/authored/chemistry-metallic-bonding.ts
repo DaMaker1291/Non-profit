@@ -132,27 +132,27 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.particle-model",
       body:
-        "A metal lattice contains positive ions at regular sites. The outer electrons are not assigned to one ion; they are delocalised across the whole structure. The attraction between the positive ions and this electron sea is the metallic bond.",
+        "M, Na, Mg and Al are a metal, sodium, magnesium and aluminium, all with no unit. The diagram shows Mⁿ⁺ ions in a lattice with delocalised electrons; Na gives 1 outer electron, Mg 2 and Al 3.",
       notation:
         "metal lattice: Mⁿ⁺ ions + delocalised electrons   ·   Na contributes 1 outer electron per atom   ·   Mg contributes 2   ·   Al contributes 3",
       caption:
-        "There are no negative ions in the lattice. The electrons supply the negative charge, and the whole piece remains neutral because the positive and negative totals balance.",
+        "There are no negative ions in the lattice. Delocalised electrons supply the negative charge, and the whole metal is neutral because positive and negative totals balance.",
     },
     {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "A metal atom can be represented as losing one or more outer electrons to the shared sea. The electron is not given to a particular non-metal atom, so this is not the formation of an ionic compound.",
+        "Na, Mg and Al are sodium, magnesium and aluminium; e is an electron, all with no unit. The equations show each metal atom losing outer electrons to a shared sea; superscripts show charge, not powers.",
       notation:
         "Na → Na⁺ + e⁻   ·   Mg → Mg²⁺ + 2e⁻   ·   Al → Al³⁺ + 3e⁻   ·   the electrons are delocalised, not transferred to an anion",
       caption:
-        "The equations account for charge, but the product is a lattice of cations plus mobile electrons. Writing a separate negative ion would describe an ionic solid, not a metal.",
+        "The electrons are delocalised in the metal, not transferred to a negative ion. Writing a separate anion would describe an ionic solid, not a metal.",
     },
     {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "Pure metals have layers of identical atoms. The layers can slide because the metallic attraction is non-directional and continues after the shift. An alloy contains atoms of different sizes, so the layers are distorted and sliding becomes harder.",
+        "The diagram shows pure metal layers sliding easily, because metallic attraction works in all directions. In an alloy, different-sized atoms distort the layers, so it is harder.",
       notation:
         "pure metal: regular layers, easy slip, softer   ·   substitutional alloy: different-sized atoms replace host atoms, layers distorted, harder   ·   interstitial alloy: small atoms fit between host atoms, lattice strained, harder",
       caption:
@@ -162,11 +162,11 @@ export const CHEMISTRY_METALLIC_BONDING: AuthoredLesson = {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "An alloy has a variable composition, so it does not have a single formula in the way a compound does. Its composition is described by mass percentage or by the elements present.",
+        "Cu, Zn, Fe and C are copper, zinc, iron and carbon. The diagram shows alloys as mixtures with variable composition: brass is mostly copper with zinc, steel is mostly iron with carbon, and solder's mixture depends on its use.",
       notation:
         "brass: mainly Cu with Zn, composition variable   ·   steel: mainly Fe with C and other elements   ·   solder: a low-melting alloy whose composition depends on its use",
       caption:
-        "“Brass is CuZn” would suggest a fixed compound. Brass is a mixture, and its properties change with the proportions and with other elements added.",
+        "Brass is a mixture, not the fixed compound CuZn; its properties change with the proportions and with other elements added.",
     },
   ],
 

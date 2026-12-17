@@ -88,9 +88,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "physics.equation",
-      "body": "Hubungan antara potensi perbedaan, arus dan resistance. rearrange sebelum Anda mengganti. maka jumlah yang Anda inginkan hanya di sebelah kiri.",
+      "body": "V adalah beda potensial dalam volt; I adalah arus dalam ampere; R adalah hambatan dalam ohm. Persamaan V = I R menunjukkan beda potensial sama dengan arus dikali hambatan.",
       "notation": "V = I R",
-      "caption": "V adalah perbedaan potensial dalam volt. I adalah arus dalam amper. R adalah resistensi dalam ohm. Persamaan berlaku untuk komponen pada suhu konstan.",
+      "caption": "Jika arus 2 A dan hambatan 3 Ω, maka V = 2 × 3 = 6 V. Persamaan ini berlaku untuk komponen pada suhu tetap.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -125,23 +125,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "physics.units",
-      "body": "Setiap simbol adalah kuantitas dengan satuan. Satuan adalah apa yang membuat jawaban dapat diperiksa.",
+      "body": "V adalah tegangan dalam volt (V); I adalah arus dalam ampere (A); R adalah hambatan dalam ohm (Ω); P adalah daya dalam watt (W). Tabel satuan menunjukkan lambang setiap besaran dan satuannya.",
       "notation": "V in volts (V) · I in amperes (A) · R in ohms (Ω) · P in watts (W)",
-      "caption": "4 volt akan menjadi klaim yang berbeda tentang sirkuit."
+      "caption": "V diukur dalam volt (V), I dalam ampere (A), R dalam ohm (Ω), dan P dalam watt (W). Satuan ini membuat jawaban dapat diperiksa dan dibandingkan."
     },
     {
       "id": "r3",
       "kind": "physics.model",
-      "body": "Dalam rangkaian satu jalur berjalan melalui kedua bohlam. arus yang sama melewati setiap bohlam. Tegangan pasokan dibagi antara mereka. Dalam rangkaian paralel setiap bohlam memiliki cabang sendiri. Setiap cabang memiliki tegangan pasokan penuh. arus dibagi antara cabang.",
+      "body": "Rangkaian seri menunjukkan satu jalur untuk arus yang sama melewati setiap komponen. Rangkaian paralel menunjukkan dua cabang dengan tegangan penuh yang sama, sehingga arus terbagi.",
       "notation": "series: one path · parallel: two branches across the same supply",
-      "caption": "Pada serial arus memiliki satu rute. secara paralel ia terbelah di simpul dan bergabung kembali. label tegangan ditulis di setiap cabang."
+      "caption": "Pada rangkaian seri, arus punya satu rute sehingga sama di setiap komponen. Pada rangkaian paralel, arus terbagi di titik cabang lalu bergabung kembali."
     },
     {
       "id": "r4",
       "kind": "physics.graph",
-      "body": "arus terhadap perbedaan potensial, untuk resistansi tetap dan untuk bohlam filamen. Resistansi memberikan garis lurus melalui asal. kurva bohlam meningkat saat ia panas. Resistansi meningkat dengannya.",
+      "body": "Grafik menunjukkan arus terhadap beda potensial untuk resistor dan bola lampu. Resistor memberi garis lurus melalui titik asal, sedangkan bola lampu memberi kurva yang makin landai saat lampu panas.",
       "notation": "resistor: straight through origin · bulb: curve steepening then flattening",
-      "caption": "gradien garis lurus adalah satu atas resistensi. gradien berarti tegak. kurva bukan kesalahan. asumsi suhu konstan telah berhenti bertahan."
+      "caption": "Gradien garis lurus adalah satu dibagi hambatan. Kurva bola lampu tidak salah; hambatannya naik saat suhu filamen naik."
     }
   ],
   "workedExamples": [

@@ -117,7 +117,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Mabano moja huzidisha kila muhula ulio ndani yake. Namba iliyo nje huzidisha kiasi kizima. Si lebo ya muhula wa kwanza.",
+        "x ni namba isiyojulikana, bila kipimo; namba iliyo nje ya mabano huzidisha kila muhula ulio ndani. Inasema kwamba 4(2x − 5) = 8x − 20 na 3(x + 4) = 3x + 12.",
       notation: "4(2x − 5) = 8x − 20   ·   3(x + 4) = 3x + 12",
       caption:
         "4 inazidisha 2x na −5. Kagua kwa x = 3. Mabano hutoa 4 × 1 = 4. Upanuzi hutoa 24 − 20 = 4. Kwa hiyo namna hizi mbili zinakubaliana kwa thamani hiyo, na ndiyo kazi ya ukaguzi.",
@@ -126,7 +126,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Zao la mabano mawili ni mstatili. Unagawanyika kuwa mistatili minne midogo. Kila muhula wa mabano ya kwanza hukutana na kila muhula wa ya pili. Mistatili miwili ya kuvuka huungana kuwa muhula wa kati.",
+        "x ni namba isiyojulikana, bila kipimo; zao la mabano mawili ni mstatili unaogawanywa katika mistatili minne midogo. Inaonyesha kwamba (x + 3)(x + 2) = x² + 5x + 6, na x² ni mraba wa x.",
       notation: "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "Maeneo manne ni x², 2x, 3x na 6. Kizidishi cha kati 5 ni jumla ya vizidishi viwili vya kuvuka. Si namba iliyochaguliwa ili jibu lionekane nadhifu.",
@@ -150,7 +150,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Kutenganisha kwa vigawo (factorise) huendesha kielelezo cha eneo kurudi nyuma. Namba isiyobadilika hutoa zao la namba mbili. Kizidishi cha kati hutoa jumla yao. Vidokezo vyote viwili lazima vikubaliane kwa wakati mmoja.",
+        "x ni namba isiyojulikana, bila kipimo; kutenganisha kwa vigawo hupata namba mbili zinazozidisha kupata 12 na kujumlisha kupata 7. Inasema kwamba x² + 7x + 12 = (x + 3)(x + 4), na x² ni mraba wa x.",
       notation: "x² + 7x + 12 = (x + 3)(x + 4)   kwa sababu 3 × 4 = 12 na 3 + 4 = 7",
       caption:
         "Jozi 2 na 6 pia inazidisha kupata 12. Inajumlisha kupata 8, kwa hiyo (x + 2)(x + 6) inakataliwa. Kupanua jibu linalowezekana tena ndiyo ukaguzi kwamba masharti yote mawili yalikidhiwa.",
@@ -159,7 +159,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.proof",
       body:
-        "Tofauti ya miraba miwili ni hali ambapo zao za kuvuka ni sawa. Pia ni tofauti kwa ishara. Kufutana kwao kunatoka kwa kupanua. Si kanuni tofauti.",
+        "x ni namba isiyojulikana, bila kipimo; tofauti ya miraba miwili ni zao la mabano (x + 5)(x − 5). Inasema kwamba (x + 5)(x − 5) = x² − 25, na x² ni mraba wa x.",
       notation: "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25",
       caption:
         "+5x na −5x hufutana. Ni sawa kwa ukubwa na tofauti kwa ishara. Kinachobaki ni mraba wa muhula wa kwanza kutoa mraba wa wa pili.",

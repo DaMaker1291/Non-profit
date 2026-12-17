@@ -118,7 +118,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Maɓallin murabba'i na iya fita daga tushe. Tushen ninkin abu shi ne ninkin tushen su. Wannan ita ce ka'idar ninka tushe. Maɓallin murabba'i mafi girma shi ne yake ba da surd mafi sauƙi.",
+        "Ka'idar tana nuna tushen murabba'i na samfur: √72=√(36×2)=√36×√2=6√2.",
       notation: "√72 = √(36 × 2) = √36 × √2 = 6√2",
       caption:
         "Maɓallin 36 cikakken murabba'i ne. Tushensa lamba cikakkiya ce 6. Maɓallin 2 ba shi da maɓallin murabba'i sai 1. Don haka 6√2 an sauƙaƙa shi gaba ɗaya.",
@@ -141,7 +141,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Surd masu kama suna haɗuwa ta tattara lambobin da ke gaba. Surd da ba su kama ba suna zama daban. Ka sauƙaƙa da farko, sannan surd ɗaya na iya bayyana.",
+        "Ka'idar tana nuna tushen murabba'i: √18+√8=3√2+2√2=5√2, amma √2+√3 ba sa haɗuwa.",
       notation: "√18 + √8 = 3√2 + 2√2 = 5√2   ·   √2 + √3 cannot be combined",
       caption:
         "Jimlar farko tana da kwafin surd ɗaya guda biyar. Ta biyu tana da surds biyu daban. Jimlar su ba tushen jimlar ba ce.",
@@ -150,7 +150,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.proof",
       body:
-        "Kawar da surd yana ninkawa da wani siffar 1. Idan ƙasa tana da ɓangarori biyu, surd mai alaƙa yana kawar da ƙangarorin tsallakewa.",
+        "Ka'idar tana nuna cire tushen murabba'i daga ƙasa: 1/(3+√2)×(3−√2)/(3−√2)=(3−√2)/(9−2)=(3−√2)/7.",
       notation: "1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7",
       caption:
         "Ƙasa ta zama 7, domin ɓangarorin surd sun soke juna. Sama ma ta canza. Darajar juzu'in ba ta canzawa, domin an ninka shi da 1.",
@@ -159,7 +159,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "Ninka sau biyu yana kwatanta maganganun surd biyu. Magana ita ce jimla ko ninki ba tare da alamar daidai ba. Maganganu biyu tabbatattu masu murabba'i daban lambobi ne daban.",
+        "Ka'idar tana nuna (√2+√3)²=5+2√6≈9.899, ba 5 ba. Murabba'i shi ne lambar sau kanta; tushen murabba'i na 5 shi ne √5, don haka (√5)²=5.",
       notation: "(√2 + √3)² = 5 + 2√6 ≈ 9.899   ·   (√5)² = 5",
       caption:
         "Murabba'in √2 + √3 ya fi 5 da yawa. Don haka √2 + √3 ba √5 ba ne. Ƙangaren tsallakewa 2√6 shi ne dalilin.",

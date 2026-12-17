@@ -110,7 +110,7 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Two angles on a straight line make a half-turn. Take the known part away from 180°. Around a point the whole is 360°.",
+        "x and y are unknown angles in degrees. The equations say the three angles on a straight line add to 180°, so x = 65°, and the four angles around a point add to 360°, so y = 100°.",
       notation:
         "52° + 63° + x = 180°   so   x = 65°   ·   60° + 95° + 105° + y = 360°   so   y = 100°",
       caption:
@@ -120,17 +120,17 @@ export const MATHS_ANGLES_LINES: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A transversal crosses two parallel lines. Alternate angles are equal. Co-interior angles sit on the same side and add to 180°. The parallel marks are given information, not decoration.",
+        "x and y are angles in degrees. The diagram shows alternate angles between parallel lines are equal, so x = 68°; co-interior angles add to 180°, so y = 112°.",
       notation:
         "alternate:  x = 68°   ·   co-interior:  x + y = 180°   so   y = 112°",
       caption:
-        "The 68° angle and its alternate angle are equal, because the lines are parallel. The co-interior angle is the supplement, not another 68°. Together they make the straight angle at that crossing.",
+        "The 68° angle and its alternate angle are equal, because the lines are parallel. Co-interior angles add to 180°, so the other angle is 112°, not another 68°.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "A polygon with n sides splits into n − 2 triangles. For a regular polygon, divide the interior total by n. The exterior angles always total 360°, so each one is 360° divided by n.",
+        "n is the number of sides, a count with no unit. The rule says interior angles add to (n − 2) × 180° (so 108° each in a regular pentagon), and exterior angles total 360° (72° each).",
       notation:
         "interior sum = (n − 2) × 180°   ·   regular pentagon: 540° ÷ 5 = 108°   ·   exterior: 360° ÷ 5 = 72°",
       caption:

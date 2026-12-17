@@ -99,36 +99,37 @@ export const CHEMISTRY_EQUATIONS: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "Methane burns completely in oxygen. One carbon, four hydrogen and four oxygen sit on each side.",
+        "C, H and O are carbon, hydrogen and oxygen. The equation shows methane burning in oxygen: one carbon, four hydrogen and four oxygen atoms sit on each side after rearrangement.",
       notation: "CH₄ + 2O₂ → CO₂ + 2H₂O",
       caption:
-        "The coefficients are the amounts. Change the two in front of O₂ and oxygen no longer balances. Change the subscript in H₂O and you have hydrogen peroxide, not water.",
+        "The numbers in front are amounts: changing the 2 in front of O₂ unbalances oxygen. Changing the small 2 in H₂O gives hydrogen peroxide, not water.",
     },
     {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "Propane burns completely. Balance carbon first. Then balance hydrogen. Count oxygen last.",
+        "C, H and O are carbon, hydrogen and oxygen. The equation shows propane burning: 3CO₂ and 4H₂O balance 10 oxygen atoms, so 5O₂ are needed on the left.",
       notation: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
       caption:
-        "Carbon forces three CO₂. Hydrogen forces four H₂O. Oxygen is left to count. Three times two plus four times one is ten oxygen atoms. That is five O₂ molecules.",
+        "Carbon forces three CO₂ and hydrogen forces four H₂O. That needs ten oxygen atoms on the right, which is five O₂ molecules on the left.",
     },
     {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "The same reaction drawn as particles. One methane and two oxygen molecules sit on the left. One carbon dioxide and two water molecules sit on the right. Every atom can be traced from left to right.",
+        "C, H and O are carbon, hydrogen and oxygen. The diagram shows one methane molecule and two oxygen molecules becoming one carbon dioxide and two water molecules, with every atom conserved.",
       notation: "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (particle counts)",
       caption:
-        "Nothing is created. Nothing disappears. The atoms are rearranged. The symbol equation compresses this picture into one line.",
+        "No atom is created or lost; the atoms are only rearranged. The symbol equation compresses this particle picture into one line.",
     },
     {
       id: "r4",
       kind: "chemistry.calculation",
-      body: "The three steps from a mass of one substance to a mass of another.",
+      body:
+        "n is amount in moles; m is mass in grams; Mᵣ is relative formula mass, with no unit. The flow says divide mass by Mᵣ to get moles, use the balanced-equation ratio, then multiply by the other Mᵣ to get mass.",
       notation: "n = m / Mᵣ  →  ratio from the balanced equation  →  m = n × Mᵣ",
       caption:
-        "Divide by relative formula mass to reach moles. Apply the equation's ratio. Multiply by the other relative formula mass to return to grams. Skipping the first step is the error this caption prevents.",
+        "Divide by relative formula mass to reach moles, apply the equation's mole ratio, then multiply by the other relative formula mass to return to grams. Skipping the first step is the common error.",
     },
   ],
 

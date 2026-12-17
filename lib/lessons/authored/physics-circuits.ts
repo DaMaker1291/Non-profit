@@ -103,7 +103,7 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "The link between potential difference, current and resistance. Rearrange before you substitute. Then the quantity you want is alone on the left.",
+        "V is potential difference (voltage) in volts; I is current in amperes; R is resistance in ohms. The equation V = I R says voltage equals current times resistance for a component at constant temperature.",
       notation: "V = I R",
       caption:
         "V is the potential difference in volts. I is the current in amperes. R is the resistance in ohms. The equation holds for a component at a constant temperature.",
@@ -112,7 +112,7 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
       id: "r2",
       kind: "physics.units",
       body:
-        "Each symbol is a quantity with a unit. The unit is what makes an answer checkable.",
+        "V is potential difference in volts (V); I is current in amperes (A); R is resistance in ohms (Ω); P is power in watts (W). The key shows the unit that each quantity is measured in.",
       notation: "V in volts (V) · I in amperes (A) · R in ohms (Ω) · P in watts (W)",
       caption:
         "An answer of four is not an answer. Four ohms is an answer. Four volts would be a different claim about the circuit.",
@@ -121,7 +121,7 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
       id: "r3",
       kind: "physics.model",
       body:
-        "Two circuits side by side. In the series circuit one path runs through both bulbs. The same current passes each bulb. The supply voltage divides between them. In the parallel circuit each bulb has its own branch. Each branch has the full supply voltage. The current divides between the branches.",
+        "The diagram shows series: one path, so the same current passes both bulbs and the supply voltage divides. In parallel each bulb has its own branch across the supply, so voltage is full and current divides.",
       notation: "series: one path · parallel: two branches across the same supply",
       caption:
         "The arrows matter. In series the current has one route. In parallel it splits at the junction and rejoins. The voltage label is written across each branch. It is not written across the whole circuit.",
@@ -130,7 +130,7 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
       id: "r4",
       kind: "physics.graph",
       body:
-        "Current against potential difference, for a fixed resistor and for a filament bulb. The resistor gives a straight line through the origin. The bulb curve rises as it heats. Its resistance rises with it.",
+        "The graph shows current against potential difference for a fixed resistor and a filament bulb. The resistor gives a straight line through the origin. The bulb curve rises as it heats, so its resistance rises with it.",
       notation: "resistor: straight through origin · bulb: curve steepening then flattening",
       caption:
         "The gradient of the straight line is one over the resistance. Gradient means steepness. The curve is not a mistake. The constant-temperature assumption has stopped holding.",

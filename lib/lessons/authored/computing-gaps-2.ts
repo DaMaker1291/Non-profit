@@ -90,31 +90,31 @@ export const COMPUTING_CYBERSECURITY = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The function tests a password's shape before anything is hashed. It returns a reason, not only a yes or no. A learner can then see which rule failed.",
+        "password is the input text; password_problem is the function checking it. The function returns \"too short\" below 12 characters, asks for uppercase or a digit/symbol when missing, and returns \"ok\" otherwise.",
       notation:
         "def password_problem(password):\n    if len(password) < 12:\n        return \"too short\"\n    if password.lower() == password:\n        return \"add an uppercase letter\"\n    if password.isalpha():\n        return \"add a digit or symbol\"\n    return \"ok\"\n\nprint(password_problem(\"correcthorse\"))\nprint(password_problem(\"CorrectHorse7!\"))",
       caption:
-        "Length is checked first, because it buys the most against guessing. The function states a policy, not a promise. A long password can still be phished from its owner.",
+        "Length is checked first because longer passwords are harder to guess. The function only states a password rule; it cannot stop someone tricking a user into giving the password away.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace follows a phishing attempt. It moves from the user, to the fake page, to the real service. It shows where each defence acts, and which step has no control at all.",
+        "The trace follows a phishing attack: a user types a password on a fake page, then an attacker tries to log in. It shows multi-factor authentication (MFA) blocks the login but cannot stop the fake page collecting the password.",
       notation:
         "step 1: attacker sends link -> user clicks\nstep 2: fake page collects password = true\nstep 3: attacker logs in -> MFA challenge -> access = denied\nstep 4: no MFA -> access = granted; server logs one new-country login",
       caption:
-        "MFA blocks the stolen password at the login step. It does not stop the fake page from collecting it. The trace shows the risk that remains after the control.",
+        "MFA blocks the stolen password at the login step, but it does not stop the fake page from collecting it. The trace shows the risk that remains.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "A test for a control needs the attack it should stop. It also needs a valid case that must still work. Both belong in the suite.",
+        "password_problem is the password-checking function; the tests check a too-short password, a valid password, and a long password missing uppercase. A test must also keep a valid long password working, because blocking every password is secure but useless.",
       notation:
         "assert password_problem(\"short\") == \"too short\"\nassert password_problem(\"CorrectHorse7!\") == \"ok\"\nassert password_problem(\"alllowercase1\") == \"add an uppercase letter\"\n# A rejected valid password is a denial of service against the user.",
       caption:
-        "The long valid password matters as much as the attack case. A control that blocks everything is secure and useless. Both cases belong in the test.",
+        "The long valid password matters as much as the attack case. A control that blocks everything is secure and useless, so both cases belong in the test.",
     },
   ],
   workedExamples: [
@@ -437,31 +437,31 @@ export const COMPUTING_DATABASES = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The query names the columns it needs. It filters on a number and sorts the result. It avoids SELECT star, so a later schema change cannot add columns to the report.",
+        "The query selects name and tutor_group from students, keeps rows with year_group 10 and art_grade above 80, and sorts by name ascending. It returns only those two named columns, so later table changes cannot add unexpected columns.",
       notation:
         "SELECT name, tutor_group\nFROM students\nWHERE year_group = 10 AND art_grade > 80\nORDER BY name ASC;",
       caption:
-        "FROM chooses the table. WHERE filters rows. SELECT keeps two columns. ORDER BY sorts. The written order is not the order the database evaluates. A named column list also keeps a later schema change out of the report.",
+        "FROM chooses the students table; WHERE filters rows; SELECT keeps two columns; ORDER BY sorts them. The written order is not the order the database runs them, and naming the columns keeps later table changes out of the report.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace follows one join, from an enrolment to a student. The foreign key is the bridge. A missing match appears as a null instead of vanishing.",
+        "name and tutor are the student's name and tutor group text; course is the class text. The trace shows an inner join matching student number 7, giving Ada and Art; a left join keeps missing student 9 with name NULL.",
       notation:
         "students: (id=7, name=\"Ada\", tutor=\"10B\")\nenrolments: (student_id=7, course=\"Art\")\njoin on students.id = enrolments.student_id\nresult: (name=\"Ada\", course=\"Art\")\nmissing student 9 -> left join keeps the enrolment with name = NULL",
       caption:
-        "An inner join would drop the enrolment with no matching student. A left join keeps it and shows the missing reference as null. The join type is part of the question.",
+        "An inner join would drop an enrolment with no matching student. A left join keeps it and shows the missing reference as NULL; the join type is part of the question.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The test checks the query's result and a boundary value. It does not stop at a query that runs without an error.",
+        "query is the function returning names that pass a grade test; tests check grade > 80, grade > 81 and grade = 80. Grade 80 is included by >= but excluded by >, so the boundary catches the error.",
       notation:
         "assert query(\"grade > 80\") == [\"Ada\", \"Ben\"]\nassert query(\"grade > 81\") == [\"Ben\"]\nassert query(\"grade = 80\") == [\"Cleo\"]\n# A grade exactly 80 is included by >= and excluded by >.",
       caption:
-        "The boundary case separates a strict comparison from an inclusive one. A query can run without error and still answer the wrong question. Both cases belong in the test.",
+        "The boundary case separates a strict comparison from an inclusive one. A query can run without error and still answer the wrong question.",
     },
   ],
   workedExamples: [
@@ -794,31 +794,31 @@ export const COMPUTING_NETWORKS = defineGapLesson({
       id: "r1",
       kind: "computing.code",
       body:
-        "The program splits a message into numbered packets. It then rebuilds them by sequence number. This is a model, not a real TCP stack. It still shows why the number matters.",
+        "i and size are number values; message and payload are text values; parts and packets are list values; packetize and reassemble are each a function; ordered is a sorted list value. packetize splits message; reassemble joins payload; ordered sorts packets.",
       notation:
         "def packetize(message, size=4):\n    return [(i, message[i:i + size]) for i in range(0, len(message), size)]\n\ndef reassemble(packets):\n    ordered = sorted(packets, key=lambda packet: packet[0])\n    return \"\".join(payload for _, payload in ordered)\n\nparts = packetize(\"NETWORKS\")\nprint(reassemble(list(reversed(parts))))",
       caption:
-        "The sequence number is the index of each slice. Sorting by it restores the original order, even when the packets arrive reversed. That sorting is the core of the ordering job TCP does for a stream.",
+        "Sequence number i is the index of each slice. Sorting packets by i restores the original order when they arrive reversed; the network protocol TCP uses this idea to deliver an ordered stream.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "The trace follows one request. It covers name resolution, the connection and the response. Each line names the layer at work. A failure can then be located, not just called “the internet is down”.",
+        "body is the page text in the response, 18 KB; certificate is the security proof value checked for validity. The trace shows the name lookup and secure connection succeed, then the web request returns status 200 OK with the body.",
       notation:
         "browser: GET https://school.example\nDNS result = 203.0.113.10 (cache miss)\nTCP connection = established on 443 (3-way handshake)\nTLS session keys = derived; certificate = valid\nHTTP status = 200 OK; body = 18 KB HTML\nbrowser: parse HTML, request CSS and images",
       caption:
-        "DNS happens before any connection can be made. The HTTP request happens after the connection and its TLS handshake. A certificate error and a missing page are therefore different failures at different steps.",
+        "DNS is the name lookup that turns a web address into a number address; TCP is the connection rule; TLS checks the certificate and makes keys; HTTP is the web request. A certificate error and a missing page therefore fail at different steps.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The test checks loss and reordering. Those are the two things a small reassembler must survive. A test that only sends packets in order never uses the sequence number.",
+        "parts is the list of numbered packets made by packetize from two-letter slices of ABCDEFGH; packetize splits text and reassemble joins packets. The tests check that reassemble rebuilds ABCDEFGH from normal, reversed and shuffled order.",
       notation:
         "parts = packetize(\"ABCDEFGH\", 2)\nassert reassemble(parts) == \"ABCDEFGH\"\nassert reassemble(list(reversed(parts))) == \"ABCDEFGH\"\nassert reassemble([parts[2], parts[0], parts[3], parts[1]]) == \"ABCDEFGH\"\n# A missing packet would leave a gap; TCP requests it again.",
       caption:
-        "Reversing and shuffling the packets proves one thing. Reassembly reads the sequence number, not the arrival order. A missing packet is a separate problem, and that one is the reliability case.",
+        "Sequence numbers are the indices of the slices. Reversing and shuffling the packets shows that reassembly reads the sequence number, not the arrival order; a missing packet is a separate reliability case.",
     },
   ],
   workedExamples: [

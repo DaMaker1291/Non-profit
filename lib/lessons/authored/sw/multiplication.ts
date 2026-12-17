@@ -108,7 +108,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Zao la tarakimu mbili lililogawanywa kwa thamani ya nafasi. Kuhamisha kumeandikwa.",
+      body: "23 huzidishwa kwa 4 kwa kugawanya 23 kuwa 20 na 3 kwanza. Inasema kwamba 20 × 4 = 80 na 3 × 4 = 12, kisha 80 + 12 = 92.",
       notation: "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
       caption:
         "Mstatili unagawanyika kuwa ishirini mara nne na tatu mara nne. Kumi na mbili kutoka mamoja kunatengeneza kumi moja. Kumi hiyo inaenda kwenye safu ya makumi.",
@@ -117,7 +117,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Mstatili wenye upana wa kumi na nne na urefu wa ishirini na tatu. Makumi na mamoja ya kila namba huuukata kuwa vipande vinne.",
+        "Mstatili wa upana 14 na urefu 23 hugawanywa kuwa vipande vinne vya thamani ya nafasi. Inaonyesha kwamba 10 × 20 = 200, 10 × 3 = 30, 4 × 20 = 80 na 4 × 3 = 12.",
       notation: "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
       caption:
         "Vipande vinne, zao la sehemu nne. Kipande cha 200 ndicho ambacho safu iliyosogezwa inawakilisha.",
@@ -126,7 +126,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Miruko minne ya ishirini na tatu. Ipangie kama miruko minne ya ishirini na miruko minne ya tatu.",
+        "Miruko minne ya 23 inagawanywa kuwa miruko minne ya 20 na minne ya 3. Inasema kwamba 4 × 20 = 80, 4 × 3 = 12 na 80 + 12 = 92.",
       notation: "4 × 20 = 80; 4 × 3 = 12; 80 + 12 = 92",
       caption:
         "Miruko si miruko minne ya 23 iliyochorwa kwa ukubwa halisi. Ni makundi yale yale manne, yaliyogawanywa kwa thamani ya nafasi. Ishirini mara nne inafikia themanini. Tatu mara nne inaongeza kumi na mbili. Sehemu zinaungana tena kwenye tisini na mbili.",

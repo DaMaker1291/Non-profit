@@ -106,7 +106,7 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "Gravitational potential energy is stored by raising a mass. The formula counts a change in height. The reference level cancels when the object comes back.",
+        "GPE is gravitational potential energy in joules; m is mass in kilograms; g is gravitational field strength in newtons per kilogram; h is height in metres. The formula says GPE equals mass times g times height.",
       notation: "GPE = m × g × h",
       caption:
         "GPE is in joules. Mass is in kilograms and height in metres. Field strength is in newtons per kilogram. A 2 kg book lifted 1.5 m gains 29.4 J. The unit comes out as joules.",
@@ -115,7 +115,7 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       id: "r2",
       kind: "physics.equation",
       body:
-        "Kinetic energy is the energy of motion. Speed is squared. A small speed change moves the store far more than the same mass change.",
+        "KE is kinetic energy in joules; m is mass in kilograms; v is speed in metres per second. The formula says KE equals ½ times m times v squared, where squared means v times itself.",
       notation: "KE = ½ × m × v²",
       caption:
         "KE is in joules. Mass is in kilograms and speed is in metres per second. A 0.20 kg ball at 5 m/s has 2.5 J. The square of the speed is why this number grows so fast.",
@@ -124,7 +124,7 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "Every quantity in an energy calculation has a unit. The unit is how you check that the formula was rearranged correctly. A bare number is not a physical answer.",
+        "g is gravitational field strength in newtons per kilogram (N/kg); the key lists the unit for each energy quantity. The units show that mass times g times height gives joules.",
       notation: "energy: J · mass: kg · height: m · speed: m/s · g: N/kg",
       caption:
         "Kilograms times newtons per kilogram gives newtons. Newtons times metres gives joules. If the unit is not joules, the substitution or the rearrangement is wrong.",
@@ -133,7 +133,7 @@ export const PHYSICS_ENERGY: AuthoredLesson = {
       id: "r4",
       kind: "physics.model",
       body:
-        "A coaster car at the top has a large gravitational store. Its kinetic store is almost zero. As it descends the gravitational store empties and the kinetic store fills. Friction and air also move some energy to the thermal store.",
+        "GPE is gravitational potential energy in joules (energy stored by height); KE is kinetic energy in joules (energy stored by motion). The diagram shows that as the coaster descends, GPE falls and KE rises, while friction and air add thermal and sound energy.",
       notation: "top: GPE large, KE small → bottom: GPE small, KE large + thermal + sound",
       caption:
         "The car does not create energy as it speeds up. It converts stored gravitational energy into kinetic energy. Some is dissipated to the track and the air.",

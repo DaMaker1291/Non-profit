@@ -114,7 +114,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "Fara a biyar. Minus uku motsi ne na uku zuwa hagu. Debewa yana cire wannan motsi. Don haka kana tafiya uku zuwa dama maimakon. Kana ƙarewa a takwas.",
+        "Layin lamba yana nuna 5−(−3)=8. Cire motsi uku zuwa hagu yana juya kibiyar zuwa dama uku, don haka tana ƙarewa a 8.",
       notation: "5 − (−3) = 8",
       caption:
         "Kibiya tana juyawa. Ba ta gajarta ba. Cire motsi zuwa hagu, wurin yana tafiya dama. Shi ya sa amsar take ƙaruwa.",
@@ -143,7 +143,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "Darajoji huɗu a layi ɗaya: minus tara, minus huɗu, sifili da biyu. Karanta su daga hagu zuwa dama.",
+      body: "Layin lamba yana nuna −9<−4<0<2 daga hagu zuwa dama. Wanda ke hagu shi ne mafi ƙanƙanta, don haka −9 ta fi −4 ƙanƙanta.",
       notation: "−9 < −4 < 0 < 2",
       caption:
         "Daga hagu zuwa dama shine ƙarami zuwa babba. Minus tara ya fi nisa zuwa hagu, don haka shi ne ƙarami. Duk da cewa tara ita ce babbar lamba a layin.",
@@ -152,7 +152,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Yanke shawarar alamar samfur kafin ka ninka. Kowace maɓalli mara kyau tana juya alama sau ɗaya. Girman shine samfurin girman biyu.",
+        "Ka'idar tana cewa (−2)×(−3)=6. Kowace alama mara kyau tana juya alamar sau ɗaya; juyawa biyu suna dawo da tabbatacce, girman 2×3 kuma 6 ne.",
       notation: "(−2) × (−3) = 6",
       caption:
         "Juyawa biyu suna dawo da alamar tabbatacce. Girman shida ne. Ya fito daga ninka girman biyu. Alamomin ba su canza girman ba.",
@@ -160,7 +160,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "Lambar ƙasa ɗaya tana mai da kwatancen juzu'i kwatancen wurare.",
+      body: "Ka'idar tana cewa −2/3=−8/12 da −3/4=−9/12. Daidai da ƙasa 12, −9/12 yana hagu na −8/12, don haka −3/4 ta fi −2/3 ƙanƙanta.",
       notation: "−2/3 = −8/12   −3/4 = −9/12   so −3/4 < −2/3",
       caption:
         "Duk darajojin biyu suna hagu na sifili. Minus tara bisa goma sha biyu ya fi minus takwas bisa goma sha biyu nisa zuwa hagu. Don haka shi ne ƙaramar lamba.",
@@ -168,7 +168,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "Yanke shawarar alama da farko. Ninka ko raba girman na biyu.",
+      body: "Ka'idar tana cewa rabon mara kyau ɗaya yana sa sakamakon ya zama mara kyau. Raba da 2/5 daidai ne da ninka da 5/2, don haka −3/4÷2/5=−15/8.",
       notation: "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
       caption:
         "Daraja ɗaya mara kyau tana sa rabon ya zama mara kyau. Raba da biyu bisa biyar daidai ne da ninka da biyar bisa biyu. Don haka girman shine goma sha biyar bisa takwas.",

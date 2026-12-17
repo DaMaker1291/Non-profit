@@ -88,9 +88,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Cặp là một cuộc hành trình từ cội nguồn. Số đầu tiên di chuyển theo chiều ngang. Thứ hai di chuyển theo chiều dọc. Các dấu cho biết hướng nào.",
+      "body": "Mỗi cặp số là một hành trình từ gốc tọa độ: số đầu đi ngang, số sau đi dọc. Hình cho biết dấu cộng hoặc trừ quy định hướng sang phải, trái, lên hay xuống.",
       "notation": "(3, -2) = 3 sang phải, 2 xuống · (-3, 2) = 3 sang trái, 2 lên · (0, -4) = không dịch ngang, 4 xuống",
-      "caption": "Hoán đổi những con số hoán đổi cuộc hành trình. (3, -2) ở dưới cùng bên phải và (-3, 2) ở trên cùng bên trái. 0 có nghĩa là không có chuyển động dọc theo trục đó. Đó là lý do tại sao (0, -4) nằm trên trục thẳng đứng, không nằm trong góc phần tư.",
+      "caption": "Đổi chỗ hai số sẽ đổi hành trình: (3, −2) ở dưới bên phải, còn (−3, 2) ở trên bên trái. Số 0 nghĩa là không dịch theo trục đó, nên (0, −4) nằm trên trục đứng.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -121,16 +121,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Một phương trình cho một y cho mỗi x. Bảng biến quy tắc thành điểm. Điểm A chỉ thuộc về khi cặp của nó thỏa mãn quy tắc.",
+      "body": "x và y là số vào và số ra, không có đơn vị. Quy tắc y=2x+1 cho biết mỗi x cho một y; thử (2,4) cho 2(2)+1=5, không phải 4.",
       "notation": "y = 2x + 1 · x = -1, 0, 1, 2 · y = -1, 1, 3, 5 · thử (2, 4): 2(2) + 1 = 5, không phải 4",
-      "caption": "Điểm (2, 5) nằm trên đường thẳng. Quy tắc tạo ra 5 từ x = 2. (2, 4) là một đơn vị ở dưới nó và không đạt được bài kiểm tra tương tự. Phần chặn (0, 1) là hàng của bảng nơi x = 0."
+      "caption": "Điểm (2, 5) nằm trên đường vì quy tắc cho 5 từ x = 2. Còn (2, 4) thấp hơn một đơn vị nên không thỏa quy tắc; tại x = 0, y = 1."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Dòng có phương trình chỉ chứa y sẽ cố định chiều cao. Vì vậy nó nằm ngang. Đường A có phương trình chỉ chứa x cố định vị trí nằm ngang. Vì vậy, nó là theo chiều dọc.",
+      "body": "x và y là các số, không có đơn vị. Hình cho biết y = 3 là đường ngang cao 3, x = −2 là đường đứng, và hai đường cắt nhau tại (−2, 3).",
       "notation": "y = 3: (0, 3), (2, 3), (-1, 3) · x = -2: (-2, 0), (-2, 3), (-2, -1) · giao điểm (-2, 3)",
-      "caption": "Mọi điểm trên y = 3 đều có chiều cao 3, bất kể x của nó là gì. Điều đó tạo thành một đường ngang. Mọi điểm trên x = -2 đều có x = -2, bất kể chiều cao của nó. Họ gặp nhau một lần tại (-2, 3). Đó là một cặp thỏa mãn cả hai."
+      "caption": "Mọi điểm trên y = 3 có chiều cao 3 bất kể x. Mọi điểm trên x = −2 có hoành độ −2 bất kể y; hai đường gặp nhau tại (−2, 3)."
     }
   ],
   "workedExamples": [

@@ -144,7 +144,7 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A point on the unit circle has coordinates (cos θ, sin θ). Its distance from the origin gives the Pythagorean identity.",
+        "x and y are the point's coordinates, with no unit; θ is the angle in degrees; sine is the y-coordinate and cosine is the x-coordinate. The identity says x² + y² = 1, with squared meaning multiplied by itself.",
       notation:
         "x² + y² = 1  →  cos²θ + sin²θ = 1   ·   sin²θ means (sin θ)²",
       caption:
@@ -154,27 +154,27 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Tangent is the ratio of the coordinates. It is undefined wherever cosine is zero.",
+        "θ is the angle in degrees; sine is the y-coordinate and cosine is the x-coordinate. Tangent is a ratio (sine ÷ cosine); the formula says tan θ = sin θ / cos θ, undefined when cosine is 0.",
       notation:
         "tan θ = sin θ / cos θ   ·   tan 90° is undefined because cos 90° = 0   ·   tan(θ + 180°) = tan θ",
       caption:
-        "The quotient identity is why the tangent graph repeats every 180°. It is also why the graph has a gap at 90° and 270°.",
+        "This formula is why tan θ is undefined at 90° and 270°, where cosine is zero. It also shows why the tangent graph repeats every 180°.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "The exact values at the special angles come from two triangles. One is half a square, and the other is half an equilateral triangle.",
+        "Sine is the y-coordinate and cosine is the x-coordinate of an angle on the unit circle; square root means the number that times itself gives the value. Exact values at 0°, 30°, 45°, 60° and 90° come from two triangles.",
       notation:
         "sin 0° = 0, cos 0° = 1   ·   sin 30° = 1/2, cos 30° = √3/2   ·   sin 45° = cos 45° = √2/2   ·   sin 60° = √3/2, cos 60° = 1/2   ·   sin 90° = 1, cos 90° = 0",
       caption:
-        "Tangent is the quotient. tan 30° = 1/√3 = √3/3, tan 45° = 1 and tan 60° = √3. At 90° it is undefined, not zero.",
+        "Tangent is sine divided by cosine, so tan 30° = 1/√3 = √3/3, tan 45° = 1 and tan 60° = √3. At 90° it is undefined, not zero, because cosine is zero.",
     },
     {
       id: "r4",
       kind: "maths.graph",
       body:
-        "The sine and cosine graphs repeat every 360° with amplitude 1. The tangent graph repeats every 180° and has gaps where cosine is zero.",
+        "y is the wave height, with no unit; θ is the angle in degrees. Sine is the y-coordinate, cosine is the x-coordinate, and tangent is the ratio sine ÷ cosine; the graphs show they repeat every 360°, with tangent undefined at 90° and 270°.",
       notation:
         "y = sin θ: 0, 1, 0, −1, 0 at 0°, 90°, 180°, 270°, 360°   ·   y = cos θ: 1, 0, −1, 0, 1 at the same angles   ·   y = tan θ: asymptote at 90° and 270°",
       caption:

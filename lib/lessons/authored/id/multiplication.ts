@@ -102,9 +102,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Produk dua digit dibagi dengan nilai tempat.",
+      "body": "Perhitungan menunjukkan 23 × 4 dipecah menurut nilai tempat menjadi (20 × 4) + (3 × 4). Hasilnya 80 + 12 = 92, yaitu 4 kali 20 ditambah 4 kali 3.",
       "notation": "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
-      "caption": "persegi panjang dibagi menjadi dua puluh empat dan tiga empat. Dua belas dari satu menjadi satu sepuluh. sepuluh itu masuk ke kolom sepuluh.",
+      "caption": "23 dipecah menjadi 20 dan 3. Empat kali 20 adalah 80, empat kali 3 adalah 12, lalu keduanya dijumlahkan.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -134,16 +134,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Sebuah segi empat belas lebar dan dua puluh tiga tinggi. puluhan dan satu dari setiap angka memotongnya menjadi empat blok.",
+      "body": "Model luas menunjukkan perkalian (10 + 4) × (20 + 3) sebagai empat bagian. Setiap bagian adalah hasil kali satu puluhan atau satuan, lalu semuanya dijumlahkan.",
       "notation": "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
-      "caption": "Empat blok, empat produk parsial. 200 blok adalah yang baris yang bergeser berdiri untuk."
+      "caption": "Empat bagian itu adalah 200, 30, 80, dan 12. Jumlah keempatnya adalah hasil perkalian 14 × 23."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Empat lompatan dari 23.. ..mengelompokkan mereka sebagai empat lompatan dari 20 dan empat lompatan dari 3.",
+      "body": "Garis bilangan menunjukkan 4 × 23 dipecah menjadi 4 × 20 = 80 dan 4 × 3 = 12. Kedua hasil itu dijumlahkan menjadi 80 + 12 = 92.",
       "notation": "4 × 20 = 80; 4 × 3 = 12; 80 + 12 = 92",
-      "caption": "Jump bukan empat lompatan dari 23 ditarik ke skala. Mereka adalah empat kelompok yang sama, dibagi berdasarkan nilai tempat. Empat puluh mencapai delapan puluh. Empat tiga menambahkan dua belas. Bagian bergabung kembali pada dua puluh sembilan."
+      "caption": "Empat lompatan dari 20 mencapai 80, lalu empat lompatan dari 3 mencapai 12. Kedua lompatan itu berakhir di 92."
     }
   ],
   "workedExamples": [

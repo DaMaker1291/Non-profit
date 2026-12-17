@@ -93,7 +93,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Daidaiton murabba'i ɗaya a siffar faɗaɗɗiya da siffar da aka saka a cikin baka. Lambobin biyu suna ninka zuwa shida kuma suna ƙara zuwa biyar.",
+        "x shi ne lambar da ba a sani ba, babu raka'a; x² shi ne murabba'i (x sau kanta). Ka'idar tana cewa x²+5x+6=(x+2)(x+3), don haka tushen shine x=−2 da x=−3.",
       notation: "x² + 5x + 6 = (x + 2)(x + 3)",
       caption:
         "Faɗaɗa gefen dama yana mayar da gefen hagu daidai. Tushe daraja ce da ke sa baka sifili. Don haka tushen su ne debe biyu da debe uku. Ba biyu mai kyau da uku mai kyau ba ne.",
@@ -121,7 +121,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Faɗaɗawa tana ninka kowane ɓangare a bakan ɗaya da kowane ɓangare a ɗayan. Ninkin huɗu su ne x², biyu x, uku x da shida. Ɓangarorin x biyu suna haɗuwa a ɓangaren tsakiya.",
+        "x shi ne lambar da ba a sani ba, babu raka'a; x² shi ne murabba'i (x sau kanta). Faɗaɗawar tana nuna (x+2)(x+3)=x²+2x+3x+6=x²+5x+6.",
       notation: "(x + 2)(x + 3) = x² + 2x + 3x + 6 = x² + 5x + 6",
       caption:
         "Kowane ɓangare a bakan farko yana haɗuwa da kowane ɓangare a bakan biyu. Ninkin huɗu su ne x², biyu x, uku x da shida. Ɓangarorin x biyu ninki ne dabam da suka haɗu. Shi yasa coefficient na tsakiya biyar ne.",
@@ -130,7 +130,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Mai rarrabewa shi ne ɓangaren da ke ƙarƙashin tushen murabba'i a dabarar murabba'i. Alamarsa tana yanke shawara sau nawa parabola yake haɗuwa da layin x.",
+        "a, b da c su ne adadi, babu raka'a; x shi ne abin da ba a sani ba, babu raka'a; Δ shi ne canji, babu raka'a. Ka'idar tana cewa x=(−b±√(b²−4ac))/2a; √ shi ne tushen murabba'i.",
       notation: "x = (−b ± √(b² − 4ac)) / 2a   ·   Δ = b² − 4ac",
       caption:
         "Mai rarrabewa mai kyau yana ba tushe na gaske biyu. Sifili yana ba tushe ɗaya da aka maimaita. Mai rarrabewa mara kyau ba ya ba tushen gaske. Dabara har yanzu tana aiki. Amma tushen murabba'in lambar mara kyau ba ta gaske ba ce.",

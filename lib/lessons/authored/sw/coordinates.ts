@@ -100,7 +100,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Jozi ni safari kutoka kipenyo cha shoka. Namba ya kwanza husogea kwa mlalo. Ya pili husogea kwa wima. Ishara husema mwelekeo.",
+        "Jozi ya namba ni mwendo wa mlalo kisha wima, bila kipimo. Inaonyesha (3, -2) ni kulia na chini, (-3, 2) ni kushoto na juu.",
       notation:
         "(3, -2) = 3 kulia, 2 chini   ·   (-3, 2) = 3 kushoto, 2 juu   ·   (0, -4) = hakuna mwendo wa mlalo, 4 chini",
       caption:
@@ -110,7 +110,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Mlinganyo hutoa y moja kwa kila x. Jedwali hubadilisha kanuni kuwa pointi. Pointi inamhusu tu wakati jozi yake inakidhi kanuni.",
+        "x ni namba ya kwanza, bila kipimo; y ni namba ya pili, bila kipimo; kanuni y = 2x + 1 hutoa y kwa x. Inaonyesha kwamba (2, 5) iko kwenye mstari kwa sababu 4 + 1 = 5.",
       notation:
         "y = 2x + 1   ·   x = -1, 0, 1, 2   ·   y = -1, 1, 3, 5   ·   jaribu (2, 4): 2(2) + 1 = 5, si 4",
       caption:
@@ -120,7 +120,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Mstari ambao mlinganyo wake una y tu huweka urefu. Kwa hiyo ni wa mlalo. Mstari ambao mlinganyo wake una x tu huweka mahali pa mlalo. Kwa hiyo ni wa wima.",
+        "x ni mwendo wa mlalo, bila kipimo; y ni urefu wa wima, bila kipimo; mlinganyo y = 3 ni mstari wa mlalo na x = -2 ni mstari wa wima. Inaonyesha kwamba mistari hiyo inakutana kwenye (-2, 3).",
       notation:
         "y = 3: (0, 3), (2, 3), (-1, 3)   ·   x = -2: (-2, 0), (-2, 3), (-2, -1)   ·   makutano (-2, 3)",
       caption:

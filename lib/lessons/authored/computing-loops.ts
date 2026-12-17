@@ -99,39 +99,39 @@ export const COMPUTING_LOOPS: AuthoredLesson = {
       id: "r1",
       kind: "computing.code",
       body:
-        "This program adds the numbers 1 to 5. The total is created before the loop. It is updated on every pass, and it is printed once after the loop ends.",
+        "total is the running sum, a number starting at 0; n is the loop number from 1 to 5. The loop adds each n to total and prints the final total, 15.",
       notation:
         "total = 0\nfor n in range(1, 6):\n    total = total + n\nprint(total)",
       caption:
-        "range(1, 6) gives 1, 2, 3, 4 and 5. The stop value 6 is left out, which is why a loop that reaches 5 is written with 6 and why the total reaches 15.",
+        "The loop runs five times, for n equal to 1, 2, 3, 4 and 5. The stop value 6 is left out, so total reaches 15.",
     },
     {
       id: "r2",
       kind: "computing.trace",
       body:
-        "Before the loop, total = 0. On the first pass n = 1, so total = 0 + 1 = 1. On the second pass n = 2, so total = 1 + 2 = 3. The passes continue to n = 5. The total is then 15 and the loop ends.",
+        "n is the loop number, starting at 1; total is the running sum of numbers after each pass. The trace shows n reaching 5 and total ending at 15, which the program prints.",
       notation: "n = 1 → total = 1 · n = 2 → total = 3 · n = 5 → total = 15",
       caption:
-        "The trace records the values after each pass. The final row is the value the program prints. It is not the value at the start of the last pass. Read the bottom row.",
+        "The trace records the values after each pass. The final row is the value the program prints, not the value at the start of the last pass.",
     },
     {
       id: "r3",
       kind: "computing.test",
       body:
-        "The normal test expects 15 for range(1, 6). A boundary test with range(1, 1) expects 0: the range is empty and the body never runs. A one-item test with range(1, 2) expects 1. These three cases separate a correct loop from one that is off by one.",
+        "The test checks three loop ranges and their totals: 1 to 5 gives 15, an empty range gives 0, and 1 alone gives 1. An empty range catches a loop that assumes at least one item.",
       notation: "range(1, 6) → 15 · range(1, 1) → 0 · range(1, 2) → 1",
       caption:
-        "An empty range is not a broken test. It catches a loop that assumes at least one item. It costs one line beside the normal case.",
+        "An empty range is not a broken test. It catches a loop that assumes at least one item.",
     },
     {
       id: "r4",
       kind: "computing.debug",
       body:
-        "This while loop never ends because count never changes inside the body. The condition count < 5 stays true, so the program prints 0 again and again. The repair adds an update to count on every pass.",
+        "count is the number printed on each pass, starting at 0. The faulty program shows why it never ends: count never changes; adding count = count + 1 inside lets the loop reach 5 and stop.",
       notation:
         "count = 0\nwhile count < 5:\n    print(count)\n\n# repair\ncount = 0\nwhile count < 5:\n    print(count)\n    count = count + 1",
       caption:
-        "A while loop needs a change that moves the condition towards false. Without that change the loop is valid syntax. It never ends, and the screen fills with the same line.",
+        "A while loop needs a change that moves the condition toward false. Without that change the loop is valid syntax, but it never ends.",
     },
   ],
 

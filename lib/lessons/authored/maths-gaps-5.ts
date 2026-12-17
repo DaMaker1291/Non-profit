@@ -86,7 +86,7 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Take every point a fixed distance r from a point O. That set is a circle. The distance r is the radius, so the rule itself draws the circle.",
+        "O is the centre point (no unit); P is a point (no unit); r is the radius in cm. The rule says the locus is every point P with OP = r, which draws a circle centred on O.",
       notation: "locus = {P : OP = r}",
       caption:
         "For r = 3 cm, every point on the circle is exactly 3 cm from O. The inside of the circle is not part of the locus. Only a rule of “at most” includes it.",
@@ -95,7 +95,7 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "The perpendicular bisector is defined by equal distances to the two endpoints. The construction makes that equality with arcs of equal radius.",
+        "A and B are fixed points (no unit); P is a point (no unit). The rule says PA = PB makes P equally far from A and B: the perpendicular bisector of AB cuts AB in half at 90°.",
       notation: "locus = {P : PA = PB}",
       caption:
         "Every point on the perpendicular bisector of AB is equally far from A. It is equally far from B too. The line crosses AB at its midpoint, and it meets AB at a right angle.",
@@ -104,7 +104,7 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "r3",
       kind: "maths.graph",
       body:
-        "A circle and a pair of parallel lines can meet in points or arcs. When both conditions must hold, the answer is the overlap, not the union.",
+        "Points 5 m from a straight wall make two parallel lines; points 3 m from a tap make a circle. The diagram shows the solution is where they meet, because both distances must hold at once.",
       notation: "5 m from a wall: two parallel lines; 3 m from a tap: a circle; solution = intersections",
       caption:
         "The circle may meet each parallel line twice, once or not at all. The number of meeting points is part of the answer. Count them before you shade.",
@@ -113,7 +113,7 @@ export const MATHS_LOCI_CONSTRUCTIONS = defineGapLesson({
       id: "r4",
       kind: "maths.expression",
       body:
-        "A construction with compasses and a straight edge is a sequence of equal-distance steps. It is not a measured guess. The steps below build the perpendicular bisector of AB.",
+        "A and B are the two endpoints of segment AB (no unit); X and Y are the two arc-crossing points (no unit). The construction shows equal-radius arcs from A and B crossing at X and Y; joining X and Y builds the perpendicular bisector.",
       notation:
         "1. Open the compass to more than half of AB.\n2. With the point on A, draw an arc above and below AB.\n3. With the same radius and the point on B, draw arcs cutting the first pair at X and Y.\n4. Draw the straight line through X and Y.\n5. Check: XA = XB and YA = YB; the line meets AB at its midpoint at 90°.",
       caption:
@@ -452,7 +452,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "The back bearing is the opposite direction. It is a half turn away.",
+        "θ is the forward bearing in degrees, measured clockwise from north. The rule says the reverse bearing is θ + 180°, and if the answer passes 360° you subtract 360° to stay between 000° and 360°.",
       notation: "reverse bearing = θ + 180° (mod 360°)",
       caption:
         "For 060° the back bearing is 240°. For 310°, add 180° to get 490°. Then subtract 360° to get 130°.",
@@ -461,7 +461,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "r2",
       kind: "maths.graph",
       body:
-        "Two bearings from one point give the angle between the routes. That angle is the one inside the triangle.",
+        "Both bearings are measured clockwise from the same north line. The diagram shows the angle between the two routes is the difference 110° − 30° = 80°, which is the angle inside the triangle.",
       notation: "bearing 030° and bearing 110° ⇒ included angle = 80°",
       caption:
         "Both bearings start at the same north line. Subtract the smaller from the larger. The triangle uses that angle, not the bearings.",
@@ -470,7 +470,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "The cosine rule finds the distance between two places. You need two sides and the angle between them.",
+        "a, b and c are side lengths in km; C is the angle opposite c in degrees. Cosine is adjacent ÷ hypotenuse; squared means times itself; the rule says c² = a² + b² − 2ab cos C.",
       notation: "c² = a² + b² − 2ab cos C",
       caption:
         "For sides of 8 km and 5 km with 60° between them. c² = 64 + 25 − 40 = 49. So the distance is 7 km.",
@@ -479,7 +479,7 @@ export const MATHS_BEARINGS = defineGapLesson({
       id: "r4",
       kind: "maths.expression",
       body:
-        "Measuring a bearing is a set of physical steps. The north line is the reference, and zero goes on it.",
+        "The steps show a physical method: draw a vertical north line through the point, put the protractor centre on the point with 0° on north, and read clockwise from north. Write the angle with three digits between 000° and 360°.",
       notation:
         "1. Draw a vertical north line through the point.\n2. Place the protractor centre on the point, with 0° on the north line.\n3. Read clockwise from north.\n4. Write the angle with three digits, between 000° and 360°.",
       caption:
@@ -795,7 +795,7 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Direct proportion has a fixed ratio and a line through the origin. The gradient is the constant of proportionality.",
+        "k is the constant of proportionality (no unit); x and y are quantities in matching units. The equation says y = kx, so y ÷ x = k, and the graph is a straight line through the origin.",
       notation: "y = kx; y/x = k",
       caption:
         "When y = 6 and x = 4, k = 1.5. The point (10, 15) sits on the same line. The plotted points are (0, 0), (2, 3), (4, 6), (6, 9) and (10, 15).",
@@ -825,7 +825,7 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "Inverse proportion has a fixed product. The graph bends towards both axes and never touches them.",
+        "k is the constant product, with no unit; x and y are quantities in matching units. The equation says y = k/x, so x times y always equals k, and the graph curves towards both axes without touching them.",
       notation: "y = k/x; xy = k",
       caption:
         "When y = 6 and x = 4, k = 24. Then x = 8 gives y = 3. The plotted points are (1, 24), (2, 12), (3, 8) and (4, 6). They continue as (6, 4), (8, 3) and (12, 2).",
@@ -856,7 +856,7 @@ export const MATHS_PROPORTIONAL_GRAPHS = defineGapLesson({
       id: "r3",
       kind: "maths.graph",
       body:
-        "A direct graph is a straight line from the origin. An inverse graph curves towards both axes.",
+        "x and y are the two plotted quantities in matching units. The graph shows direct proportion is a straight line from the origin where y = 1.5x, while inverse proportion is a curve where y = 24/x.",
       notation: "direct: y = 1.5x; inverse: y = 24/x",
       caption:
         "The direct line doubles both coordinates together. The inverse curve halves the height when the width doubles.",

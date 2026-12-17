@@ -106,7 +106,7 @@ export const MATHS_ALGEBRA_EXPRESSIONS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A coefficient counts copies of one unknown. Three boxes and four loose counters are three copies of x plus four. They are not the digits three and four written side by side.",
+        "x is the unknown number in a box with no unit; the 3 counts three boxes and the 4 counts loose counters. The expression 3x + 4 means three copies of x plus 4.",
       notation: "3x + 4",
       caption:
         "The 3 says there are three boxes. The x names what is in a box. The 4 counts loose counters, so it is a separate family. It cannot be merged with the boxes.",
@@ -115,7 +115,7 @@ export const MATHS_ALGEBRA_EXPRESSIONS: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "A rectangle three units high has widths x and 4. It splits into two cells. The cell areas are 3x and 12. The whole area is their sum.",
+        "x is an unknown length in units; the 3 is a height and 4 is a width. The area model shows 3(x + 4) = 3x + 12: every term inside the bracket is multiplied by 3.",
       notation: "3(x + 4) = 3 × x + 3 × 4 = 3x + 12",
       caption:
         "The area model shows why every term in the bracket is multiplied. The 12 is not an extra. It is the area of the second cell.",
@@ -136,7 +136,7 @@ export const MATHS_ALGEBRA_EXPRESSIONS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Collecting like terms groups by the letter part first. The x terms and the constants are counted in separate families. Then they are written together.",
+        "x is the unknown number with no unit; 7x, 4, −3x and 9 are terms. Collecting like terms shows (7x − 3x) + (4 + 9) = 4x + 13.",
       notation: "7x + 4 − 3x + 9 = (7x − 3x) + (4 + 9) = 4x + 13",
       caption:
         "The x terms combine to four copies of x. The constants combine to thirteen. The two results stay apart, because they describe different kinds of amount.",

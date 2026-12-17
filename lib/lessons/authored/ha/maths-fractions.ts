@@ -101,7 +101,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Adadi ɗaya, an rubuta shi a hanyoyi uku. Kowane layi lamba ɗaya ce. Babu ɗaya daga cikinsu da yake tarawa.",
+        "Ka'idar tana cewa 3/4=0.75=75%. Hanyoyi uku ne na rubuta adadi ɗaya: juzu'i, adadi na goma da kashi.",
       notation: "3/4 = 0.75 = 75%",
       caption:
         "Uku bisa huɗu, sifili da saba'in da biyar, da kashi saba'in da biyar. Dukkansu suna tsaye a aya ɗaya a kan layin. Alamar daidai gaskiya ce. Sunan kawai ke canzawa.",
@@ -110,7 +110,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Sanduna biyu masu girman ɗaya. Sandan sama yana da sassa huɗu, kuma uku a inuwa. Sandan ƙasa yana da sassa takwas, kuma shida a inuwa. Dukkan sandunan suna nuna adadin inuwa ɗaya. Wannan shi ne ma'anar uku bisa huɗu daidai da shida bisa takwas.",
+        "Hoton mashaya yana nuna 3/4=6/8. Yanke kowane kwata zuwa rabi yana ninka adadin ɓangarori amma adadin da aka yi inuwa baya canzawa.",
       notation: "3/4 = 6/8",
       caption:
         "Yanka kowane rubu'i a rabi. Za ka sami adadi ninki biyu na ɓangarori. Kowane ɓangare rabin girman ne. Adadin inuwa ba ya motsawa. Shi ya sa ninka sassan biyu ke riƙe darajar.",
@@ -150,7 +150,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Layi daga sifili zuwa ɗaya. Yana nuna rabi, sannan rubu'i, sannan takwas. Uku bisa huɗu yana tsaye uku bisa huɗu na hanyar. Biyar bisa takwas yana nan da nan bayan tsakiya.",
+        "Layin lamba yana nuna rabi, kwata da kashi takwas daga 0 zuwa 1. 3/4 yana kwata uku na hanya, 5/8 kuma yana kusa da tsakiya.",
       caption:
         "Wuri girma ne. Biyar bisa takwas ya wuce rabi. Biyar ya fi rabin takwas yawa. Kana iya ganin hakan ba tare da lambar ƙasa ɗaya ba.",
       figure: {

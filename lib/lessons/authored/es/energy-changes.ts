@@ -108,37 +108,37 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "La ecuación ajustada fija cuántos enlaces se rompen y cuántos se forman. Una molécula de hidrógeno y una de cloro rompen tres enlaces en total. Después se forman dos moléculas de cloruro de hidrógeno con dos enlaces nuevos.",
+        "H es hidrógeno y Cl es cloro, sin unidad. La ecuación muestra que H₂ y Cl₂ forman dos HCl: se rompen dos enlaces y se forman dos enlaces nuevos.",
       notation: "H₂ + Cl₂ → 2HCl",
       caption:
-        "La ecuación está ajustada. Cada lado tiene dos átomos de hidrógeno y dos de cloro. Usa H–H 436, Cl–Cl 243 y H–Cl 432 kJ/mol. Entonces ΔH = 679 − 864 = −185 kJ/mol.",
+        "La ecuación está ajustada: cada lado tiene dos átomos de hidrógeno y dos de cloro. El cambio de entalpía (ΔH) = 679 − 864 = −185 kJ/mol.",
     },
     {
       id: "r2",
       kind: "chemistry.calculation",
       body:
-        "La ecuación de la calorimetría cuenta el calor ganado por el agua. La masa tiene que estar en gramos. La capacidad calorífica específica tiene que estar en julios por gramo y grado. El cambio de temperatura tiene que estar en grados Celsius. El resultado está en julios.",
+        "q es el calor en julios; m es la masa en gramos; c es la capacidad calorífica específica en J/(g °C); ΔT es el cambio de temperatura en °C. La ecuación dice que q = m × c × ΔT.",
       notation: "q = m × c × ΔT",
       caption:
-        "El agua tiene una masa de 100 g y se calienta 6.8 °C. Entonces q = 100 × 4.18 × 6.8 = 2842.4 J. Ese es el calor de la cantidad que reaccionó. Todavía no es un cambio de entalpía por mol.",
+        "El agua de masa 100 g se calienta 6.8 °C, así que q = 100 × 4.18 × 6.8 = 2842.4 J. Ese calor corresponde a la cantidad que reaccionó; falta dividir entre los moles para obtener la entalpía por mol.",
     },
     {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "En el máximo, las partículas que chocan tienen energía suficiente para empezar a romper los enlaces antiguos. El máximo es un estado de transición. No es un producto estable. Las partículas que no lo alcanzan rebotan sin cambiar. Por eso una reacción favorable puede seguir siendo lenta.",
+        "El diagrama muestra que las partículas suben al estado de transición en el máximo de energía y bajan a los productos.",
       notation: "reactivos → estado de transición → productos",
       caption:
-        "La barrera es la energía de activación. La diferencia entre los niveles de reactivos y productos es ΔH. Un catalizador baja la barrera. No cambia la diferencia.",
+        "La barrera del máximo es la energía de activación. La diferencia entre reactivos y productos es el cambio de entalpía ΔH, que un catalizador no cambia.",
     },
     {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "La contabilidad de enlaces es una resta, y el orden importa. Suma todos los enlaces rotos en los reactivos. Suma todos los enlaces formados en los productos. Después resta el segundo total del primero. Un resultado negativo significa que los enlaces formados liberaron más de lo que los enlaces rotos absorbieron.",
+        "ΔH es el cambio de entalpía en kJ/mol; Σ es la suma de las energías de enlace, en kJ/mol. La ecuación dice que ΔH = Σ(enlaces rotos) − Σ(enlaces formados), es decir, la suma de los enlaces rotos menos la suma de los formados.",
       notation: "ΔH = Σ(enlaces rotos) − Σ(enlaces formados)",
       caption:
-        "Para H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. La respuesta es una estimación. Las entalpías de enlace son medias, no valores de esta reacción.",
+        "Para H₂ + Cl₂ → 2HCl, 679 − 864 = −185 kJ/mol. Es una estimación porque las entalpías de enlace son valores medios.",
     },
   ],
 

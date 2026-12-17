@@ -93,9 +93,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "chemistry.equation",
-      "body": "Persamaan seimbang menentukan berapa banyak ikatan yang pecah dan berapa banyak yang terbentuk. Satu molekul hidrogen dan satu molekul klorin memecahkan tiga ikatan secara total. Dua molekul klorida hidrogen kemudian membentuk dua ikatan baru.",
+      "body": "Cl adalah klorin dan H adalah hidrogen, keduanya tanpa satuan. Persamaan H₂ + Cl₂ → 2HCl menunjukkan satu molekul hidrogen dan satu molekul klorin membentuk dua molekul hidrogen klorida; ΔH adalah perubahan entalpi dalam kJ/mol.",
       "notation": "H₂ + Cl₂ → 2HCl",
-      "caption": "Persamaan ini seimbang. Setiap sisi memiliki dua atom hidrogen dan dua atom klorin. Gunakan HH 436, ClCl 243 dan HCl 432 kJ/mol. Kemudian ΔH = 679 − 864 = −185 kJ/mol",
+      "caption": "Gunakan energi ikatan: H–H 436, Cl–Cl 243, dan H–Cl 432 kJ/mol, sehingga ΔH = 679 − 864 = −185 kJ/mol. Tanda negatif berarti reaksi melepaskan energi.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -124,23 +124,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "chemistry.calculation",
-      "body": "Kalorimetri persamaan menghitung panas yang diperoleh oleh air. massa harus dalam gram. kapasitas panas spesifik harus dalam joule per gram per derajat. Perubahan suhu harus dalam derajat Celsius. Hasilnya adalah joule.",
+      "body": "q adalah kalor (J); m adalah massa (g); c adalah kapasitas kalor spesifik (J/g°C); ΔT adalah perubahan temperatur (°C). Persamaan q = m × c × ΔT menunjukkan kalor sama dengan massa kali kapasitas kali perubahan suhu.",
       "notation": "q = m × c × ΔT",
-      "caption": "Air memiliki massa 100 g dan memanaskan 6,8 ° C. Kemudian q = 100 × 4,18 × 6,8 = 2842,4 J. Itu adalah panas untuk jumlah yang bereaksi."
+      "caption": "Air bermassa 100 g dipanaskan 6.8 °C: q = 100 × 4.18 × 6.8 = 2842.4 J. Itu adalah kalor yang diserap untuk jumlah zat yang bereaksi."
     },
     {
       "id": "r3",
       "kind": "chemistry.particle-model",
-      "body": "Pada puncak, partikel yang bertabrakan memiliki cukup energi untuk mulai memecahkan ikatan lama. puncak adalah keadaan transisi. Ini bukan produk yang stabil. Partikel yang tidak mencapai itu melompat terpisah tidak berubah. Itulah sebabnya reaksi yang menguntungkan masih bisa lambat.",
+      "body": "Diagram menunjukkan reaktan menuju keadaan transisi lalu produk, dengan ΔH sebagai perubahan entalpi. Keadaan transisi adalah puncak energi tempat ikatan lama mulai putus, sehingga reaksi yang melepaskan energi pun bisa lambat.",
       "notation": "reactants → transition state → products",
-      "caption": "Penghalang adalah energi aktivasi. Perbedaan antara tingkat reaktan dan produk adalah ΔH. Katalis menurunkan penghalang."
+      "caption": "Energi aktivasi adalah penghalang dari reaktan ke puncak. Selisih energi reaktan dan produk adalah ΔH, dan katalis menurunkan penghalang tanpa mengubah ΔH."
     },
     {
       "id": "r4",
       "kind": "chemistry.formula",
-      "body": "Binding itu adalah pengurangan, dan urutan penting. Tambahkan setiap ikatan yang rusak dalam reaktan. Tambahkan setiap Ikatan yang terbentuk dalam produk. Kemudian mengurangi total kedua dari yang pertama. Hasil negatif berarti ikatan yang terbentuk dilepaskan lebih banyak daripada ikatan yang rusak diserap.",
+      "body": "ΔH adalah perubahan entalpi dalam kJ/mol; Σ adalah jumlah, tanpa satuan. Rumus ΔH = Σ(ikatan putus) − Σ(ikatan terbentuk) menunjukkan jumlah energi ikatan yang terputus dikurangi jumlah energi ikatan yang terbentuk.",
       "notation": "ΔH = Σ(bonds broken) − Σ(bonds formed)",
-      "caption": "Untuk H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. Jawaban adalah perkiraan. Entalpi Bond adalah rata-rata, bukan nilai untuk satu reaksi ini."
+      "caption": "Untuk H₂ + Cl₂ → 2HCl, energi ikatan yang putus 679 kJ/mol dan yang terbentuk 864 kJ/mol. Jadi ΔH = 679 − 864 = −185 kJ/mol; nilai ini perkiraan karena energi ikatan adalah rata-rata."
     }
   ],
   "workedExamples": [

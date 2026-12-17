@@ -109,37 +109,37 @@ export const BIOLOGY_BREATHING_GAS: AuthoredLesson = {
       id: "r1",
       kind: "biology.structure-function",
       body:
-        "An alveolus has a very large total surface area and a wall one cell thick, because a large area gives more space for gases to cross and a short distance lets them cross quickly. The moist surface allows oxygen and carbon dioxide to dissolve, and the surrounding capillaries keep blood close to the air so the gradient is maintained.",
+        "An alveolus (air sac) has a large surface area, a one-cell-thick moist wall, and many nearby capillaries. The diagram shows a short path and a steep gradient, which allows fast gas exchange.",
       notation: "large surface area + thin moist wall + capillary network → fast diffusion",
       caption:
-        "No single feature is enough. A large surface with a thick wall would still diffuse slowly; a thin wall with a tiny surface would exchange too little. The structure works as a set of linked adaptations.",
+        "No single feature is enough: a large surface with a thick wall would still be slow, and a thin wall with a tiny surface would exchange too little. The features work together.",
     },
     {
       id: "r2",
       kind: "biology.process",
       body:
-        "During inhalation, the diaphragm contracts and flattens while the external intercostal muscles raise the ribs. Thoracic volume increases because the chest cavity expands, so pressure inside the lungs falls below atmospheric pressure and air flows in. During resting exhalation, the muscles relax, elastic recoil reduces the volume, pressure rises and air flows out.",
+        "The diagram shows breathing in: diaphragm contracts and flattens, rib muscles lift ribs, chest volume rises, lung pressure falls, and air flows in. Breathing out reverses this because muscles relax, volume falls, pressure rises, and air leaves.",
       notation: "diaphragm contracts → thorax volume increases → pressure falls → air enters · muscles relax → volume decreases → pressure rises → air leaves",
       caption:
-        "The cause is the pressure difference, not a force pulling air. The muscles change the volume; the pressure change does the rest.",
+        "The cause is the pressure difference, not a force pulling air in. The muscles change the chest volume, and the pressure change does the rest.",
     },
     {
       id: "r3",
       kind: "biology.process",
       body:
-        "At the alveolar surface, oxygen diffuses from the alveolar air into the blood because its partial pressure is higher in the air than in the blood arriving at the lungs. Carbon dioxide diffuses from the blood into the alveolar air because respiration has raised its partial pressure in the blood. Blood flow carries oxygen away and brings more carbon dioxide, while ventilation replaces the alveolar air.",
+        "O is oxygen; C is carbon. The diagram shows O₂ moving from the alveolus (air sac) into blood and CO₂ moving into the alveolus, each gas moving down its concentration gradient.",
       notation: "alveolus: high O₂ → blood: low O₂ · blood: high CO₂ → alveolus: low CO₂",
       caption:
-        "Both gases move down their own gradients. The lungs do not pump oxygen into the blood; they maintain the conditions in which diffusion can continue.",
+        "Each gas moves from higher to lower concentration. The lungs do not pump oxygen; breathing keeps the gradients going.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "A comparison of dry inhaled and exhaled air shows that oxygen falls from about 21% to about 16%, carbon dioxide rises from about 0.04% to about 4%, and nitrogen remains close to 78%. Exhaled air is also warmer and more humid. The oxygen has not been turned into carbon dioxide; some oxygen has been used in respiration, and carbon dioxide has been added by respiring cells.",
+        "O is oxygen; C is carbon; N is nitrogen. The comparison shows inhaled air is about 21% oxygen, 0.04% carbon dioxide and 78% nitrogen, while exhaled air is about 16% oxygen, 4% carbon dioxide and 78% nitrogen.",
       notation: "inhaled: O₂ ≈ 21%, CO₂ ≈ 0.04% · exhaled: O₂ ≈ 16%, CO₂ ≈ 4% · N₂ ≈ 78% in both",
       caption:
-        "The percentages are approximate and refer to dry air. The important comparison is the direction of change, not a claim that exhaled air is pure carbon dioxide.",
+        "The percentages are approximate and refer to dry air. The important change is the direction: oxygen falls and carbon dioxide rises, not that exhaled air is pure carbon dioxide.",
     },
   ],
 

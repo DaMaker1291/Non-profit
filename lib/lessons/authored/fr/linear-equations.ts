@@ -89,21 +89,21 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Commence avec trois sacs et cinq poids sur un plateau. Vingt poids sont sur l'autre plateau. Retire cinq poids de chaque plateau. Partage les quinze poids restants entre les trois sacs.",
+      "body": "x est le nombre de jetons dans un sac, sans unité. La notation montre les étapes : 3x + 5 = 20, puis 3x = 15, puis x = 5.",
       "notation": "3x + 5 = 20  →  3x = 15  →  x = 5",
       "caption": "Chaque flèche est une opération appliquée aux deux membres. La balance reste équilibrée à chaque étape. La dernière équation décrit donc le même x que la première."
     },
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Quand x est dans les deux membres, soustrais d'abord le plus petit terme en x. Les termes en x se retrouvent d'un côté. Les nombres se retrouvent de l'autre.",
+      "body": "x est le nombre inconnu, sans unité. La notation montre qu'en soustrayant 2x aux deux membres, 5x + 3 = 2x + 18 devient x = 5.",
       "notation": "5x + 3 = 2x + 18  →  3x + 3 = 18  →  3x = 15  →  x = 5",
       "caption": "Soustrais 2x aux deux membres. Le terme en x quitte le membre de droite, et l'égalité reste vraie. Il reste une équation à deux étapes."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Une parenthèse peut être développée ou divisée. Les deux routes donnent la même valeur. Les deux appliquent une opération valide à toute l'équation.",
+      "body": "x est le nombre inconnu, sans unité. La notation montre deux routes vers x = 3 : développer en 3x + 6 = 15, ou diviser par 3 en x + 2 = 5.",
       "notation": "3(x + 2) = 15  →  3x + 6 = 15  →  x = 3   ·   or   x + 2 = 5  →  x = 3",
       "caption": "Les deux routes semblent différentes, mais toutes deux utilisent la balance. La route la plus courte est un choix sur les nombres. Ce n'est pas une autre règle."
     }

@@ -127,7 +127,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "Start at five. Minus three is a move of three to the left. Subtracting it removes that move. So you go three to the right instead. You end at eight.",
+        "The number line starts at five; subtracting minus three means removing a move of three to the left, which turns the arrow three steps right. The move ends at eight.",
       notation: "5 − (−3) = 8",
       caption:
         "The arrow turns around. It does not get shorter. Remove a move to the left and the position goes right. That is why the answer grows.",
@@ -157,7 +157,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       id: "r2",
       kind: "maths.number-line",
       body:
-        "Four values on one line: minus nine, minus four, zero and two. Read them from left to right.",
+        "The number line places minus nine, minus four, zero and two in order from left to right. The line shows that leftmost is smallest, so minus nine is the smallest even though nine is the largest digit.",
       notation: "−9 < −4 < 0 < 2",
       caption:
         "Left to right is smallest to largest. Minus nine is furthest left, so it is the smallest. Yet nine is the largest digit on the line.",
@@ -166,7 +166,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Decide the sign of a product before you multiply. Each negative factor flips the sign once. The size is the product of the two sizes.",
+        "Each negative factor flips the sign once, so two negative factors bring the sign back to positive. The product shows the size is two times three, which is six.",
       notation: "(−2) × (−3) = 6",
       caption:
         "Two flips bring back the positive sign. The size is six. It comes from multiplying the two sizes. The signs do not change the size.",
@@ -174,7 +174,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
     {
       id: "r4",
       kind: "maths.expression",
-      body: "A common denominator turns a comparison of fractions into a comparison of positions.",
+      body: "A common denominator puts both fractions in twelfths: minus two thirds is minus eight twelfths and minus three quarters is minus nine twelfths. The line shows minus nine twelfths is further left, so minus three quarters is smaller.",
       notation: "−2/3 = −8/12   −3/4 = −9/12   so −3/4 < −2/3",
       caption:
         "Both values are left of zero. Minus nine twelfths is further left than minus eight twelfths. So it is the smaller number.",
@@ -182,7 +182,7 @@ export const MATHS_NEGATIVES: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "Decide the sign first. Multiply or divide the sizes second.",
+      body: "One negative value makes the quotient negative. The rule shows dividing by two fifths is multiplying by five halves, so the size is fifteen eighths and the answer is minus fifteen eighths.",
       notation: "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
       caption:
         "One negative value makes the quotient negative. Dividing by two fifths is the same as multiplying by five halves. So the size is fifteen eighths.",

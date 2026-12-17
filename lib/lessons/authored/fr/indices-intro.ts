@@ -100,31 +100,31 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Chaque loi est visible quand on écrit les copies. La loi de multiplication réunit deux groupes de copies. La loi de division annule des copies. La loi de puissance compte des groupes de copies.",
+        "a est un nombre sans unité ; les exposants comptent les copies de a, une puissance. La notation montre que a² × a³ = a⁵, a⁵ ÷ a² = a³ et (a²)³ = a⁶.",
       notation:
         "a² × a³ = (a·a)(a·a·a) = a⁵   ·   a⁵ ÷ a² = a³   ·   (a²)³ = a⁶   ·   3a² × 4a³ = 12a⁵",
       caption:
-        "La première ligne a deux copies, puis trois copies. Cela fait cinq en tout, donc les exposants s'additionnent. La deuxième ligne annule deux des cinq copies. Il en reste trois, donc les exposants se soustraient. La troisième ligne est trois groupes de deux copies. Cela fait six en tout, donc les exposants se multiplient. Le coefficient 3 × 4 est séparé. Il compte des termes entiers, pas des copies de a.",
+        "Les lois des exposants viennent du comptage des copies de a. Multiplier additionne les comptes, diviser les soustrait, et une puissance de puissance les multiplie.",
     },
     {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Une liste décroissante de puissances montre les exposants zéro et négatifs. Ils continuent le même schéma. Ce ne sont pas de nouvelles définitions.",
+        "Les exposants forment une puissance. La notation montre que chaque terme divise le précédent par 2, avec 2⁰ = 1, 2⁻¹ = 1/2 et 2⁻² = 1/4.",
       notation:
         "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4   ·   chaque terme est le précédent divisé par 2",
       caption:
-        "Chaque étape divise par 2. Dépasser 2¹ force 2⁰ = 1. Puis 2⁻¹ = 1/2 et 2⁻² = 1/4. Les valeurs restent positives. Seul l'exposant devient négatif. Un exposant négatif note une division, pas un nombre négatif.",
+        "Chaque étape divise par 2 : 2⁰ = 1, puis 2⁻¹ = 1/2 et 2⁻² = 1/4. Un exposant négatif note une division, pas un nombre négatif.",
     },
     {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Un exposant fractionnaire se lit en deux parties. Le dénominateur prend la racine. Puis le numérateur élève le résultat à une puissance.",
+        "a est un nombre sans unité ; un exposant fractionnaire est une puissance. La notation montre que 16³⁄⁴ = (⁴√16)³ = 8, avec le signe √ de la racine carrée pour la racine quatrième.",
       notation:
         "16³⁄⁴ = (⁴√16)³ = 2³ = 8   ·   27²⁄³ = (³√27)² = 3² = 9   ·   aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
       caption:
-        "L'ordre est un choix, pas une règle. On peut prendre la racine avant ou après la puissance. Prendre la racine d'abord garde les nombres petits. La racine quatrième de 16 est 2, puis 2³ fait 8. Élever d'abord donnerait la racine quatrième de 4096. C'est le même 8, mais plus difficile à voir.",
+        "Un exposant fractionnaire se lit en deux temps : le dénominateur prend la racine, puis le numérateur élève à une puissance. Prendre la racine d'abord garde les nombres petits.",
     },
   ],
 

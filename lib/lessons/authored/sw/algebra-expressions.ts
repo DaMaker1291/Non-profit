@@ -100,7 +100,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Kizidishi huhesabu nakala za kisichojulikana kimoja. Masanduku matatu na vipande vinne vilivyo nje ni nakala tatu za x pamoja na nne. Si tarakimu tatu na nne zilizoandikwa kando.",
+        "x ni namba isiyojulikana, bila kipimo; 3x inamaanisha nakala tatu za x, na 4 ni namba ya kujumlisha. Inasema kwamba 3x + 4 ni usemi wa aljebra wenye muhula mmoja wa x na kimoja kisichojulikana.",
       notation: "3x + 4",
       caption:
         "3 husema kuna masanduku matatu. x hutaja kilichomo katika sanduku. 4 huhesabu vipande vilivyo nje, kwa hiyo ni kundi tofauti. Haliwezi kuunganishwa na masanduku.",
@@ -109,7 +109,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Mstatili wenye urefu wa vitengo vitatu una upana wa x na 4. Unagawanyika katika vipande viwili. Eneo la kipande ni 3x na 12. Eneo lote ni jumla yao.",
+        "x ni namba isiyojulikana, bila kipimo; mstatili wa urefu 3 na upana x + 4 una eneo 3(x + 4). Inaonyesha kwamba 3 huzidisha kila muhula ndani ya mabano: 3x + 12.",
       notation: "3(x + 4) = 3 × x + 3 × 4 = 3x + 12",
       caption:
         "Mfano wa eneo huonyesha kwa nini kila muhula ndani ya mabano unazidishwa. 12 si nyongeza. Ni eneo la kipande cha pili.",
@@ -130,7 +130,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Kukusanya mihula inayofanana hupanga kwa sehemu ya herufi kwanza. Mihula ya x na namba zisizo na herufi huhesabiwa katika makundi tofauti. Kisha huandikwa pamoja.",
+        "x ni namba isiyojulikana, bila kipimo; mihula inayofanana ya x hukusanywa pamoja, na namba zisizo na x hukusanywa pamoja. Inasema kwamba 7x − 3x = 4x na 4 + 9 = 13, kwa hiyo jibu ni 4x + 13.",
       notation: "7x + 4 − 3x + 9 = (7x − 3x) + (4 + 9) = 4x + 13",
       caption:
         "Mihula ya x huungana kuwa nakala nne za x. Namba zisizo na herufi huungana kuwa kumi na tatu. Matokeo mawili yanabaki kando, kwa sababu yanataja aina tofauti za kiasi.",

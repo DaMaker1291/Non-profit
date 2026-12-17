@@ -127,7 +127,7 @@ export const CHEMISTRY_ANALYSIS_TESTS: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "Flame colours are evidence for the metal ion. The wire must be clean and the flame non-luminous, because contamination changes the colour. A flame test does not identify the anion and does not measure concentration.",
+        "Li, Na, K, Ca, Cu and Ba are lithium, sodium, potassium, calcium, copper and barium, all with no unit. The diagram shows each metal's flame colour: crimson, yellow, lilac, orange-red, green-blue and pale green.",
       notation:
         "Li crimson · Na yellow · K lilac · Ca orange-red · Cu green-blue · Ba pale green (easily masked)",
       caption:
@@ -137,41 +137,41 @@ export const CHEMISTRY_ANALYSIS_TESTS: AuthoredLesson = {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "The charge on the metal ion decides how many hydroxide ions are needed. The precipitate's colour is an observation; its behaviour in excess sodium hydroxide is a second, independent observation that separates the white hydroxides.",
+        "Cu, Fe, Al, Zn, O and H are copper, iron, aluminium, zinc, oxygen and hydrogen (not powers: superscripts show charge); s is solid, no unit. The equations show copper blue, iron red-brown, Al and Zn white, soluble in excess alkali.",
       notation:
         "Cu²⁺ + 2OH⁻ → Cu(OH)₂(s) blue   ·   Fe³⁺ + 3OH⁻ → Fe(OH)₃(s) red-brown   ·   Al(OH)₃(s) + OH⁻ → [Al(OH)₄]⁻ soluble   ·   Zn(OH)₂(s) + 2OH⁻ → [Zn(OH)₄]²⁻ soluble",
       caption:
-        "Copper and iron precipitates have distinctive colours. Aluminium and zinc hydroxides are white but dissolve in excess alkali; calcium and magnesium hydroxides are white and remain insoluble. A white precipitate alone is not an identification.",
+        "Copper(II) hydroxide is blue and iron(III) hydroxide is red-brown. Aluminium and zinc hydroxides are white but dissolve in excess sodium hydroxide; a white precipitate alone does not identify the metal.",
     },
     {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "The anion tests are ordered to remove an interfering ion before the confirming precipitate is formed. Carbonate is removed by acid; the acid is chosen so that it does not add the ion being tested for.",
+        "Ag, Ba, Br, C, Cl, H, I, O, S are silver, barium, bromine, carbon, chlorine, hydrogen, iodine, oxygen and sulfur (not powers: superscripts show charge); s is solid, no unit. The equations show carbonate, sulfate and halide tests forming solids.",
       notation:
         "CO₃²⁻ + 2H⁺ → CO₂ + H₂O   ·   Ba²⁺ + SO₄²⁻ → BaSO₄(s)   ·   Ag⁺ + Cl⁻ → AgCl(s)   ·   Ag⁺ + Br⁻ → AgBr(s)   ·   Ag⁺ + I⁻ → AgI(s)",
       caption:
-        "Add dilute hydrochloric acid before barium chloride for sulfate, and dilute nitric acid before silver nitrate for a halide. The first acid removes carbonate without adding sulfate; the second removes carbonate without adding a halide. The wrong acid can create the result it is supposed to test for.",
+        "Add dilute hydrochloric acid before barium chloride for sulfate, and dilute nitric acid before silver nitrate for halide ions, to remove carbonate first. The first acid adds no sulfate; the second adds no halide.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "In solution, copper(II) ions and hydroxide ions are separate and mobile. When the solutions are mixed, the oppositely charged ions attract one another and arrange into a solid lattice. The lattice cannot stay in solution, so it appears as a blue precipitate. Adding excess sodium hydroxide does not dissolve this lattice, which is why copper(II) remains a precipitate while the amphoteric aluminium and zinc hydroxides redissolve.",
+        "aq means dissolved in water, with no unit; s is the solid-state label, with no unit; Cu, O and H are copper, oxygen and hydrogen (superscripts show charge, not powers). The diagram shows mobile Cu²⁺ and OH⁻ ions leaving solution to form a solid Cu(OH)₂ lattice, which does not dissolve in excess alkali.",
       notation:
         "Cu²⁺(aq) + 2OH⁻(aq) → Cu(OH)₂(s)   ·   mobile ions → ordered solid lattice",
       caption:
-        "The precipitate is not a colour added to the solution; it is a new solid phase formed when the ions leave the solution and pack into a lattice. The excess-alkali test asks whether that lattice can react further with hydroxide ions.",
+        "The blue precipitate is solid copper(II) hydroxide, a new phase formed when the ions leave solution. Excess sodium hydroxide does not dissolve it, unlike aluminium and zinc hydroxides.",
     },
     {
       id: "r5",
       kind: "chemistry.calculation",
       body:
-        "Chromatography gives a distance for the spot and a distance for the solvent front. Their ratio, measured from the same baseline, is the Rf value. It is dimensionless and cannot exceed one.",
+        "Rf is the retention factor, a ratio with no unit; it is the distance travelled by the spot divided by the distance travelled by the solvent front, both in cm. The calculation says Rf is 4.5 cm ÷ 9.0 cm = 0.50, a ratio with no unit.",
       notation:
         "Rf = distance from baseline to spot centre ÷ distance from baseline to solvent front = 4.5 cm ÷ 9.0 cm = 0.50",
       caption:
-        "Changing the solvent, paper or temperature changes Rf, so an unknown is compared with standards run on the same plate under the same conditions. A matching value is evidence, not proof.",
+        "Changing the solvent, paper or temperature changes Rf, so compare an unknown with standards run on the same plate. A matching value is evidence, not proof.",
     },
   ],
 

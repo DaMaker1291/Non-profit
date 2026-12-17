@@ -105,9 +105,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Phương trình đặt tên cho giá trị bắt đầu và tỉ lệ. Số đứng trước x là hệ số góc. Hằng số là giá trị khi x = 0.",
+      "body": "x và y là các số, không có đơn vị. Phương trình y = 2x + 1 cho biết hệ số góc là 2 và tung độ gốc là 1, nên đường đi qua (0, 1).",
       "notation": "y = 2x + 1 · hệ số góc 2 · tung độ gốc 1 · đi qua (0, 1)",
-      "caption": "Đường thẳng tăng lên hai đơn vị cho mỗi đơn vị ngang. Nó cắt trục thẳng đứng tại 1. Tìm lối đi khác riêng biệt. Giải 2x + 1 = 0 và x = −1/2.",
+      "caption": "Đường tăng 2 đơn vị theo chiều đứng cho mỗi 1 đơn vị theo chiều ngang. Nó cắt trục đứng tại 1; giải 2x + 1 = 0 được x = −1/2.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -146,23 +146,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.graph",
-      "body": "Tam giác tăng/chạy là hệ số góc, được vẽ trên đường thẳng. Chân thẳng đứng là sự thay đổi của y. Chân phẳng là sự thay đổi của x.",
+      "body": "Hai điểm (1, 3) và (4, 9) lệch nhau 6 theo chiều đứng và 3 theo chiều ngang. Hình cho biết hệ số góc bằng 6 ÷ 3 = 2, vì tăng chia chạy.",
       "notation": "các điểm (1, 3) và (4, 9) · tăng 6 · chạy 3 · hệ số góc 6 ÷ 3 = 2",
-      "caption": "Hình tam giác không thay đổi đường thẳng. Nó làm cho sự phân chia dễ dàng nhìn thấy. Sáu trên ba có cùng hệ số góc như hai trên một."
+      "caption": "Tam giác tăng chạy không làm đổi đường thẳng, nó chỉ giúp thấy phép chia. Sáu chia ba bằng hai, cùng hệ số góc với hai chia một."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Hệ số góc vuông góc của là nghịch đảo âm. Nhân hai hệ số góc và bạn nhận được −1. Tích đó là dấu hiệu của một góc vuông.",
+      "body": "x và y là số, không có đơn vị. Với y=2x+1, đường cho biết hệ số góc vuông góc là −1/2 vì đổi dấu và lật ngược 2 thành 1/2, và 2×(−1/2)=−1.",
       "notation": "y = 2x + 1 · hệ số góc vuông góc = −1/2 · 2 × (−1/2) = −1",
-      "caption": "Đường vuông góc giảm đi nửa đơn vị cho mỗi đơn vị đi qua. Bạn cần dấu trừ và nghịch đảo. Chỉ thay đổi một và góc không phải là góc vuông."
+      "caption": "Đường vuông góc giảm nửa đơn vị theo chiều đứng cho mỗi đơn vị sang phải. Cần cả dấu trừ lẫn việc lật ngược 2 thành 1/2; chỉ đổi một thứ thì không vuông góc."
     },
     {
       "id": "r4",
       "kind": "maths.expression",
-      "body": "Hai đường gặp nhau tại đó giá trị y của chúng bằng nhau. Giải phương trình đó và bạn nhận được x của giao điểm. Phương trình ban đầu sẽ cho kết quả y.",
+      "body": "d là khoảng cách tính bằng km. Phương trình cho biết hai chi phí bằng nhau khi 5 + 0,2d = 2 + 0,5d, giải ra 3 = 0,3d nên d = 10.",
       "notation": "5 + 0,2d = 2 + 0,5d → 3 = 0,3d → d = 10",
-      "caption": "Tại km 10, cả hai mức giá đều tính như nhau. Mỗi phương trình là một yêu cầu về chi phí. Việc vượt qua là khoảng cách mà hai tuyên bố đồng ý."
+      "caption": "Tại 10 km, hai mức giá bằng nhau. Mỗi vế là một cách tính chi phí; điểm gặp là khoảng cách mà hai cách tính cho cùng kết quả."
     }
   ],
   "workedExamples": [

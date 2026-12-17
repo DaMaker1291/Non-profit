@@ -121,37 +121,37 @@ export const CHEMISTRY_ENERGY_CHANGES: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "The balanced equation fixes how many bonds break and how many form. One hydrogen molecule and one chlorine molecule break three bonds in total. Two hydrogen chloride molecules then form two new bonds.",
+        "H is hydrogen; Cl is chlorine, both with no unit. The equation says hydrogen and chlorine form hydrogen chloride, with two H and two Cl atoms on each side.",
       notation: "H₂ + Cl₂ → 2HCl",
       caption:
-        "The equation is balanced. Each side has two hydrogen atoms and two chlorine atoms. Use H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol. Then ΔH = 679 − 864 = −185 kJ/mol.",
+        "For H–H 436, Cl–Cl 243 and H–Cl 432 kJ/mol, breaking bonds takes 679 kJ/mol and forming bonds gives 864 kJ/mol. The reaction releases 185 kJ/mol.",
     },
     {
       id: "r2",
       kind: "chemistry.calculation",
       body:
-        "The calorimetry equation counts the heat gained by the water. The mass must be in grams. The specific heat capacity must be in joules per gram per degree. The temperature change must be in degrees Celsius. The result is in joules.",
+        "q is heat in joules; m is mass in grams; c is specific heat capacity in J/g°C; ΔT is temperature change in °C. The equation says heat gained is mass × specific heat × temperature change.",
       notation: "q = m × c × ΔT",
       caption:
-        "The water has a mass of 100 g and warms by 6.8 °C. Then q = 100 × 4.18 × 6.8 = 2842.4 J. That is the heat for the amount that reacted. It is not yet an enthalpy change per mole.",
+        "The water has a mass of 100 g and warms by 6.8 °C. Then q = 100 × 4.18 × 6.8 = 2842.4 J; that is the heat for the amount that reacted, not yet an enthalpy change per mole.",
     },
     {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "At the peak, the colliding particles have enough energy to start breaking the old bonds. The peak is a transition state. It is not a stable product. Particles that do not reach it bounce apart unchanged. That is why a favourable reaction can still be slow.",
+        "The hump is the transition state: an unstable arrangement particles pass through, not a product. The diagram shows reactants gaining activation energy to reach it, then products forming; a catalyst lowers the hump.",
       notation: "reactants → transition state → products",
       caption:
-        "The barrier is the activation energy. The difference between the reactant and product levels is ΔH. A catalyst lowers the barrier. It does not change the difference.",
+        "The barrier is the activation energy. The energy difference between reactants and products is the enthalpy change; a catalyst lowers the barrier without changing that difference.",
     },
     {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "The bond ledger is a subtraction, and the order matters. Add every bond broken in the reactants. Add every bond formed in the products. Then subtract the second total from the first. A negative result means the bonds formed released more than the bonds broken absorbed.",
+        "ΔH is the enthalpy change of reaction in kJ/mol, a change in energy; Σ means the sum, the total of a list. The formula says ΔH equals the total energy to break bonds minus the total energy released forming bonds.",
       notation: "ΔH = Σ(bonds broken) − Σ(bonds formed)",
       caption:
-        "For H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. The answer is an estimate. Bond enthalpies are averages, not values for this one reaction.",
+        "When breaking bonds takes 679 kJ/mol and forming them gives 864 kJ/mol, ΔH = 679 − 864 = −185 kJ/mol. The answer is an estimate because bond enthalpies are averages.",
     },
   ],
 

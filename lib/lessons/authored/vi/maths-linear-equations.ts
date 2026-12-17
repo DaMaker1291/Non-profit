@@ -88,9 +88,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Bắt đầu với ba túi và năm quả cân trên một chảo. Hai mươi quả cân đặt trên chảo kia. Lấy năm quả cân ra khỏi mỗi chảo. Chia mười lăm cái còn lại trong ba túi.",
+      "body": "x là số viên bi trong mỗi túi, không có đơn vị. Các mũi tên cho biết bớt 5 ở hai vế rồi chia hai vế cho 3, nên 3x + 5 = 20 dẫn đến x = 5.",
       "notation": "3x + 5 = 20 → 3x = 15 → x = 5",
-      "caption": "Mỗi mũi tên là một thao tác ở cả hai bên. Sự cân bằng giữ ở mỗi bước. Vậy phương trình cuối cùng mô tả x giống như phương trình đầu tiên.",
+      "caption": "Mỗi mũi tên là một phép toán làm cho cả hai vế. Cân bằng được giữ ở mọi bước, nên phương trình cuối cùng cho cùng giá trị x như ban đầu.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -116,16 +116,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Với x ở cả hai vế, trước tiên hãy trừ số hạng x nhỏ hơn. Các số hạng x sau đó nằm ở một bên. Các con số nằm chồng lên nhau.",
+      "body": "x là số chưa biết, không có đơn vị. Phép biến đổi cho biết trừ 2x ở hai vế được 3x + 3 = 18, rồi trừ 3 và chia 3 được x = 5.",
       "notation": "5x + 3 = 2x + 18 → 3x + 3 = 18 → 3x = 15 → x = 5",
-      "caption": "Trừ 2x từ cả hai vế. Số hạng x rời khỏi vế phải và đẳng thức vẫn giữ nguyên. Những gì còn lại là một phương trình có hai bước."
+      "caption": "Trừ 2x ở cả hai vế để đưa số hạng x về một bên. Sau đó trừ 3 rồi chia 3, ta được x = 5."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Dấu ngoặc có thể được nhân lên hoặc chia ra. Cả hai tuyến đường đều đạt cùng một giá trị. Cả hai đều áp dụng một phép toán hợp lệ cho toàn bộ phương trình.",
+      "body": "x là số, không có đơn vị. Hai cách cho biết cùng kết quả: 3(x + 2) = 15 cho 3x + 6 = 15 hoặc x + 2 = 5, đều dẫn đến x = 3.",
       "notation": "3(x + 2) = 15 → 3x + 6 = 15 → x = 3 · hoặc x + 2 = 5 → x = 3",
-      "caption": "Hai tuyến đường trông khác nhau, nhưng cả hai đều sử dụng sự cân bằng. Con đường ngắn hơn là sự lựa chọn về các con số. Đó không phải là một quy tắc khác."
+      "caption": "Hai đường đi trông khác nhưng đều dùng tính cân bằng. Nhân vào ngoặc hoặc chia cả hai vế cho 3 đều cho x = 3."
     }
   ],
   "workedExamples": [

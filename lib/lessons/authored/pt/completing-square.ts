@@ -102,7 +102,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "O pátio é um quadrado de lado x, com duas faixas de 3 por x. O canto é 3 por 3, então sua área é 9. O canto marcado é a peça que transforma a forma com falha em um quadrado.",
+        "x representa o lado do quadrado maior, sem unidade. A figura mostra que x² + 6x + 9 é o quadrado completo de lado x + 3, e (x + 3)² é x + 3 ao quadrado.",
       notation: "x² + 6x + 9 = (x + 3)²",
       caption:
         "O quadrado x² e as duas faixas 3x formam x² + 6x. O 9 marcado fecha o canto. O quadrado completado tem lado x + 3 e área (x + 3)².",
@@ -127,7 +127,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Quando a expressão já tem uma constante, some o canto que falta e subtraia-o de novo. As duas mudanças se cancelam. O valor não muda, e o parêntese se torna um quadrado perfeito.",
+        "x representa um número, sem unidade. A regra mostra que somar e subtrair 9 transforma x² + 6x + 5 em (x + 3)² − 4, um quadrado completo sem mudar o valor.",
       notation: "x² + 6x + 5 = (x² + 6x + 9) − 9 + 5 = (x + 3)² − 4",
       caption:
         "O 9 entra dentro do quadrado e sai logo em seguida. Em x = 0 as duas formas dão 5. Essa é a conferência de que o valor não mudou.",
@@ -136,7 +136,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "O quadrado completado é uma cópia deslocada de y = x². O parêntese move a curva para os lados. A constante move para cima ou para baixo. Então você pode ler o ponto de virada pelos números.",
+        "x e y representam as coordenadas em unidades, sem unidade. A figura mostra que y = (x + 3)² − 4 é uma parábola com ponto de virada em (−3, −4), porque o quadrado zera em x = −3.",
       notation: "y = (x + 3)² − 4   ·   ponto de virada (−3, −4)",
       caption:
         "O quadrado é zero em x = −3, então o ponto mais baixo fica ali. O −4 depois do parêntese move a curva inteira 4 unidades para baixo. Então −4 é o valor mínimo.",

@@ -125,51 +125,51 @@ export const CHEMISTRY_ELECTROLYSIS: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.particle-model",
       body:
-        "An electrolytic cell has two electrodes dipping into an electrolyte and connected to a direct-current supply. The electrode connected to the negative terminal is the cathode; the electrode connected to the positive terminal is the anode. Positive ions move towards the cathode and negative ions towards the anode. Electrons move through the wires and the supply, not through the liquid.",
+        "The diagram shows positive cations moving to the negative cathode, negative anions moving to the positive anode, and electrons carrying current in the wires. Ions gain electrons (reduction) or lose electrons (oxidation) at the electrodes.",
       notation:
         "cathode (−): cations arrive, gain electrons, reduction   ·   anode (+): anions arrive, lose electrons, oxidation   ·   electrolyte: mobile ions carry the current   ·   external circuit: electrons carry the current",
       caption:
-        "The polarity belongs to the power supply, not to the ion. A cation is attracted to the negative cathode; an anion is attracted to the positive anode. The names are not synonyms for the signs.",
+        "The polarity belongs to the power supply, not to the ion. A cation is attracted to the negative cathode; an anion is attracted to the positive anode; the names are not synonyms for the signs.",
     },
     {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "In a molten binary compound, the only ions present come from the compound itself. The metal cation is reduced at the cathode and the non-metal anion is oxidised at the anode. The two half-equations must transfer the same number of electrons before they are combined.",
+        "Na, Cl, Pb, Br, Al and O are sodium, chlorine, lead, bromine, aluminium and oxygen; e is an electron, no unit. The equations show molten salts splitting into metal and non-metal; superscripts show charge, not powers.",
       notation:
         "molten NaCl: cathode Na⁺ + e⁻ → Na   ·   anode 2Cl⁻ → Cl₂ + 2e⁻   ·   overall 2Na⁺ + 2Cl⁻ → 2Na + Cl₂\nmolten PbBr₂: cathode Pb²⁺ + 2e⁻ → Pb   ·   anode 2Br⁻ → Br₂ + 2e⁻\nmolten Al₂O₃: cathode Al³⁺ + 3e⁻ → Al   ·   anode 2O²⁻ → O₂ + 4e⁻",
       caption:
-        "The metal appears at the cathode because its ions gain electrons there. The non-metal appears at the anode because its ions lose electrons there. A molten salt has no water to provide a competing H⁺ or OH⁻.",
+        "The metal forms at the cathode because metal ions gain electrons; the non-metal forms at the anode because non-metal ions lose electrons. A molten salt has no water to compete.",
     },
     {
       id: "r3",
       kind: "chemistry.equation",
       body:
-        "In aqueous solution, water supplies a small concentration of H⁺ and OH⁻ ions. These compete with the salt's ions. The product depends on which ion is discharged, which in turn depends on the identity and concentration of the ions and on the electrode material.",
+        "Cu, Cl, H and O are copper, chlorine, hydrogen and oxygen; e is an electron, no unit. The equations show competing ions at each electrode; superscripts show charge, not powers, and H₂O, H⁺ and OH⁻ come from water.",
       notation:
         "cathode, water: 2H₂O + 2e⁻ → H₂ + 2OH⁻   ·   cathode, copper: Cu²⁺ + 2e⁻ → Cu\nanode, hydroxide: 4OH⁻ → O₂ + 2H₂O + 4e⁻   ·   anode, concentrated chloride: 2Cl⁻ → Cl₂ + 2e⁻\ncopper anode: Cu → Cu²⁺ + 2e⁻",
       caption:
-        "The half-equation names what actually reacts. Hydrogen at the cathode does not mean sodium metal formed and then reacted; it means H⁺ from water was reduced instead of Na⁺. Oxygen at the anode comes from OH⁻, not from O²⁻ ions in the solution.",
+        "The half-equations show what actually reacts. Hydrogen at the cathode means water was reduced instead of another ion; oxygen at the anode comes from hydroxide ions, not oxide ions.",
     },
     {
       id: "r4",
       kind: "chemistry.formula",
       body:
-        "The same salt can give different products in different states or at different concentrations. The observations are part of the evidence: a gas, a metal deposit, a colour change or a pH change tells the learner which electrode reaction occurred.",
+        "Na, Cl, H, O, Cu and S are sodium, chlorine, hydrogen, oxygen, copper and sulfur. The diagram compares products at the electrodes for molten and aqueous sodium chloride and copper sulfate solutions, with inert or copper electrodes, showing how concentration and electrode material change the products.",
       notation:
         "molten NaCl: Na at cathode, Cl₂ at anode   ·   concentrated brine: H₂ at cathode, Cl₂ at anode, NaOH left in solution   ·   dilute NaCl: H₂ at cathode, O₂ at anode   ·   CuSO₄ with inert electrodes: Cu at cathode, O₂ at anode   ·   CuSO₄ with copper electrodes: Cu transferred from anode to cathode",
       caption:
-        "Do not memorise one product list for sodium chloride. First decide whether the compound is molten or aqueous, then identify the ions competing at each electrode. Concentration and electrode material can change the answer.",
+        "Do not memorise one product list for sodium chloride. First decide whether the salt is molten or aqueous, then identify the ions competing at each electrode; concentration and electrode material can change the products.",
     },
     {
       id: "r5",
       kind: "chemistry.calculation",
       body:
-        "The charge passed is the product of current and time. At a fixed electrode reaction, twice the charge transfers twice as many electrons, so twice as many ions are discharged. The mass also depends on the charge on the ion: a 2+ ion needs two electrons per atom, while a 1+ ion needs one.",
+        "Q is charge in coulombs (C); I is current in amperes (A); t is time in seconds (s); e is an electron, with no unit. The equations say charge equals current × time, and moles of metal equal (Q ÷ 96 500) ÷ the ion's charge.",
       notation:
         "Q = I × t   ·   current in A, time in s, charge in C\n2.0 A × 300 s = 600 C\n1 mol e⁻ = 96 500 C   ·   moles of metal = (Q ÷ 96 500) ÷ charge on the ion",
       caption:
-        "Current is not the same as charge. A small current for a long time can pass more charge than a large current for a short time. The question must give both, or give the charge directly.",
+        "Current is not charge. A small current for a long time can pass more charge than a large current for a shorter time, so use both current and time.",
     },
   ],
 

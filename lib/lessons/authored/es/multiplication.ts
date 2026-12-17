@@ -105,28 +105,28 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Un producto de dos cifras separado por valor posicional. La llevada queda escrita.",
+      body: "La ecuación separa 23 en 20 y 3 para multiplicar por 4. La suma dice que (20 × 4) + (3 × 4) = 80 + 12 = 92.",
       notation: "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
       caption:
-        "El rectángulo se separa en veinte por cuatro y tres por cuatro. El doce de las unidades forma una decena. Esa decena pasa a la columna de las decenas.",
+        "Veinte por cuatro son ochenta y tres por cuatro son doce. El doce lleva una decena a la columna de las decenas y el total es 92.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Un rectángulo de catorce de ancho y veintitrés de alto. Las decenas y las unidades de cada número lo cortan en cuatro bloques.",
+        "El modelo de área muestra (10 + 4) por (20 + 3) en cuatro bloques. La ecuación suma 200 + 30 + 80 + 12.",
       notation: "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
       caption:
-        "Cuatro bloques, cuatro productos parciales. El bloque de 200 es el que representa la fila desplazada.",
+        "Los cuatro bloques dan cuatro productos parciales. El bloque de 200 corresponde a 10 × 20 y muestra la fila desplazada.",
     },
     {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "Cuatro saltos de veintitrés. Agrúpalos como cuatro saltos de veinte y cuatro saltos de tres.",
+        "La recta numérica agrupa cuatro saltos de 23 como 4 × 20 y 4 × 3. Las ecuaciones dicen que 80 + 12 = 92.",
       notation: "4 × 20 = 80; 4 × 3 = 12; 80 + 12 = 92",
       caption:
-        "Los saltos no son cuatro saltos de 23 dibujados a escala. Son los mismos cuatro grupos, separados por valor posicional. Cuatro veintes llegan a ochenta. Cuatro treses añaden doce. Las partes se reúnen en noventa y dos.",
+        "Cuatro saltos de veinte llegan a ochenta y cuatro saltos de tres añaden doce. Juntos dan cuatro saltos de veintitrés, o sea 92.",
     },
   ],
 

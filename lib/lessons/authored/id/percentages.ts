@@ -82,9 +82,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.area-model",
-      "body": "100 grid persegi. 15 grid berbayar. grid adalah keseluruhan. setiap kuadrat adalah 1 persen. bagian berbayar adalah bagian.",
+      "body": "Model persen menunjukkan 15% dari 40. Seratus sel mewakili keseluruhan, setiap sel bernilai 1%, dan 15 sel bernilai 6.",
       "notation": "15% of 40 = 6",
-      "caption": "15 persegi dari 100 adalah 15 per cent. diterapkan pada 40, setiap persegi bernilai 0,4. 15 dari mereka membuat 6.",
+      "caption": "15 dari 100 sel berarti 15%. Karena 15% dari 40 adalah 6, setiap sel mewakili 40 ÷ 100 = 0.4, lalu 15 × 0.4 = 6.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -125,16 +125,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "Pembagian persentase menjadi bagian yang mudah ditemukan. Tidak perlu kalkulator.",
+      "body": "Perhitungan menunjukkan 15% dari 40 dipecah menjadi 10% dan 5%. Sepuluh persen dari 40 adalah 4, lima persen adalah 2, dan jumlahnya 6.",
       "notation": "15% of 40 = 10% + 5% = 4 + 2 = 6",
-      "caption": "10% adalah sepersepuluh dari jumlahnya. 5% adalah setengah dari itu. rute pembagian dan perkalian 0.15 setuju."
+      "caption": "10% adalah sepersepuluh dari 40, yaitu 4. 5% adalah setengah dari 10%, yaitu 2, sehingga 15% adalah 6."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Peningkatan dan penurunan sama adalah dua perkalian.",
+      "body": "Persamaan menunjukkan kenaikan 20% lalu penurunan 20% dari 40. Mengalikan dengan 1.2 lalu 0.8 memberi 38.40, bukan 40, karena penurunan dihitung dari harga yang sudah naik.",
       "notation": "40 × 1.2 × 0.8 = 38.40",
-      "caption": "Multiplikator kedua bertindak pada harga yang naik, bukan pada awal."
+      "caption": "Faktor 1.2 menambah 20%, sedangkan faktor 0.8 mengurangi 20% dari nilai baru itu. Urutan ini membuat hasil akhirnya lebih kecil dari 40."
     }
   ],
   "workedExamples": [

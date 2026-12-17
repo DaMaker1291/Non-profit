@@ -86,9 +86,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "biology.process",
-      "body": "Chất diệp lục trong lục lạp hấp thụ ánh sáng. Năng lượng ánh sáng thúc đẩy hai công việc. Nó tách nước và cố định carbon dioxide thành glucose. Oxygen rời khỏi lá bằng cách khuếch tán. Nồng độ của nó bên trong lá cao hơn bên ngoài.",
+      "body": "C là cacbon; H là hiđro; O là oxi. Phương trình cho biết 6 CO₂ và 6 H₂O dùng ánh sáng tạo C₆H₁₂O₆ (glucose) và 6 O₂.",
       "notation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
-      "caption": "Năng lượng ánh sáng điều khiển mũi tên. Lấy ánh sáng đi và quá trình dừng lại. Mọi chất phản ứng vẫn còn đó.",
+      "caption": "Chất diệp lục trong lục lạp hấp thụ ánh sáng để tách nước và cố định CO₂ thành glucose. Ôxi sinh ra khuếch tán ra khỏi lá vì nồng độ bên trong cao hơn bên ngoài.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -127,23 +127,23 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "biology.structure-function",
-      "body": "Các tế bào rào chắn nằm gần mặt trên của lá. Chúng chứa đầy lục lạp. Họ ngồi cao để đón được nhiều ánh sáng nhất trước tiên.",
+      "body": "Các tế bào mô giậu nằm sát mặt trên của lá và chứa nhiều lục lạp. Hình cho biết lớp này ở trên cao để đón nhiều ánh sáng nhất trước khi ánh sáng đi qua các lớp khác.",
       "notation": "lớp mô giậu: dày đặc lục lạp, ở lớp trên",
-      "caption": "Cấu trúc phục vụ chức năng. Lục lạp ở phía dưới sẽ bắt được ít ánh sáng hơn. Việc xây dựng chiếc lá sẽ có giá như nhau."
+      "caption": "Cấu trúc phục vụ chức năng. Lục lạp nằm sâu bên dưới sẽ nhận ít ánh sáng hơn, còn lá vẫn phải chịu cùng chi phí xây dựng."
     },
     {
       "id": "r3",
       "kind": "biology.structure-function",
-      "body": "Khí khổng ngồi ở mặt dưới của lá. Khoảng không khí nằm giữa các tế bào xốp, do đó khí có đường đi ngắn và ẩm.",
+      "body": "Khí khổng ở mặt dưới lá mở ra khoảng gian bào giữa các tế bào xốp. Hình cho biết khoảng này cho khí một đường khuếch tán ngắn và ẩm, giúp trao đổi khí nhanh.",
       "notation": "khí khổng + khoảng gian bào: đường khuếch tán ngắn, diện tích bề mặt lớn",
-      "caption": "Khuếch tán cần có hệ số góc và đường dẫn ngắn. Cấu trúc của chiếc lá mang lại cả hai điều đó. Lá khô, dày của sẽ quang hợp kém, ngay cả dưới ánh nắng đầy đủ."
+      "caption": "Khuếch tán cần chênh lệch nồng độ và đường đi ngắn. Cấu trúc lá cho cả hai; lá khô, dày sẽ quang hợp kém ngay cả dưới nắng đầy đủ."
     },
     {
       "id": "r4",
       "kind": "biology.experiment",
-      "body": "Pondweed nằm ở 10, 20, 30 và 40 cm từ một chiếc đèn. Có người đếm bọt oxygen trong một phút ở mỗi khoảng cách. Nhiệt độ và carbon dioxide được giữ không đổi. Cây nghỉ ngơi trước mỗi lần đếm.",
+      "body": "Cây rong đặt cách đèn 10, 20, 30 và 40 cm, đếm bọt khí ôxi mỗi phút. Hình cho biết số bọt khí cho biết tốc độ quang hợp khi nhiệt độ và khí cacbonic được giữ cố định, nên khoảng cách là biến duy nhất thay đổi.",
       "notation": "khoảng cách 10, 20, 30, 40 cm · đếm số bọt khí mỗi phút · kiểm soát các yếu tố khác",
-      "caption": "Số lượng bong bóng tượng trưng cho tỉ lệ. Các biến được kiểm soát là nguyên nhân khiến bạn đổ lỗi cho khoảng cách. Nếu không có chúng, hơi ấm hoặc khí carbon dioxide có thể là nguyên nhân."
+      "caption": "Số bọt khí đại diện cho tốc độ quang hợp. Giữ cố định nhiệt độ và khí cacbonic để chắc chắn rằng chỉ khoảng cách đến đèn gây ra thay đổi."
     }
   ],
   "workedExamples": [

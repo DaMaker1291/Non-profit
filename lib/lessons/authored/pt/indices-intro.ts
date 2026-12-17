@@ -100,7 +100,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Cada propriedade fica visível quando você escreve as cópias. A propriedade da multiplicação junta dois grupos de cópias. A da divisão cancela cópias. A da potência de potência conta grupos de cópias.",
+        "a representa um número, sem unidade; a² representa a ao quadrado, ou a × a. A regra mostra que multiplicar potências de mesma base soma os expoentes, dividir subtrai e uma potência de potência multiplica.",
       notation:
         "a² × a³ = (a·a)(a·a·a) = a⁵   ·   a⁵ ÷ a² = a³   ·   (a²)³ = a⁶   ·   3a² × 4a³ = 12a⁵",
       caption:
@@ -110,7 +110,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Uma lista decrescente de potências mostra expoentes zero e negativos. Eles continuam o mesmo padrão. Não são definições novas.",
+        "A lista mostra potências de 2 decrescentes, com expoente zero igual a 1 e expoente negativo igual a uma divisão.",
       notation:
         "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4   ·   cada termo é o anterior dividido por 2",
       caption:
@@ -120,7 +120,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Um expoente fracionário é lido em duas partes. O denominador tira a raiz. Depois o numerador eleva o resultado a uma potência.",
+        "a representa um número, sem unidade. A regra mostra que um expoente fracionário tira a raiz indicada pelo denominador, como a raiz quadrada, e depois eleva o resultado à potência do numerador.",
       notation:
         "16³⁄⁴ = (⁴√16)³ = 2³ = 8   ·   27²⁄³ = (³√27)² = 3² = 9   ·   aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
       caption:

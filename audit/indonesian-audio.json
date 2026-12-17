@@ -20,8 +20,8 @@
   "clipCount": 530,
   "normalization": "lowercase; digits, decimals, fractions and maths symbols written as spoken Indonesian words; superscripts read as pangkat; Greek letters and unit symbols spelled; unsupported characters replaced by spaces and counted in droppedCharacters",
   "droppedCharacters": {
-    "(": 142,
-    ")": 141
+    "(": 190,
+    ")": 189
   },
   "unplayedByHuman": true,
   "playNote": "Files measured with ffprobe and decoded with ffmpeg only; never played aloud on the rendering machine.",
@@ -87,14 +87,14 @@
       "decoded": true
     },
     "id/maths/place-value/see-2": {
-      "hash": "fb11d6f8de754c66",
-      "bytes": 40045,
+      "hash": "cbe465222959b17f",
+      "bytes": 61758,
       "audio": "/audio/id/maths/place-value/see-2.m4a",
       "subject": "maths",
       "conceptId": "place-value",
-      "words": 19,
-      "ttsWords": 19,
-      "durationSec": 9.3,
+      "words": 30,
+      "ttsWords": 30,
+      "durationSec": 14.6,
       "measured": true,
       "decoded": true
     },
@@ -111,26 +111,26 @@
       "decoded": true
     },
     "id/maths/place-value/see-1": {
-      "hash": "51d8c064f791718e",
-      "bytes": 62365,
+      "hash": "55712a20412f6af4",
+      "bytes": 71796,
       "audio": "/audio/id/maths/place-value/see-1.m4a",
       "subject": "maths",
       "conceptId": "place-value",
-      "words": 26,
-      "ttsWords": 33,
-      "durationSec": 14.6,
+      "words": 28,
+      "ttsWords": 41,
+      "durationSec": 16.9,
       "measured": true,
       "decoded": true
     },
     "id/maths/place-value/see-3": {
-      "hash": "ce8db43abf48421f",
-      "bytes": 49887,
+      "hash": "d3157f3659778061",
+      "bytes": 73380,
       "audio": "/audio/id/maths/place-value/see-3.m4a",
       "subject": "maths",
       "conceptId": "place-value",
-      "words": 18,
-      "ttsWords": 22,
-      "durationSec": 11.6,
+      "words": 31,
+      "ttsWords": 38,
+      "durationSec": 17.2,
       "measured": true,
       "decoded": true
     },
@@ -339,14 +339,14 @@
       "decoded": true
     },
     "id/maths/multiplication/see-2": {
-      "hash": "2f99da1db5f730fb",
-      "bytes": 62658,
+      "hash": "6920fd966645e100",
+      "bytes": 90174,
       "audio": "/audio/id/maths/multiplication/see-2.m4a",
       "subject": "maths",
       "conceptId": "multiplication",
-      "words": 29,
-      "ttsWords": 36,
-      "durationSec": 15,
+      "words": 41,
+      "ttsWords": 48,
+      "durationSec": 21.8,
       "measured": true,
       "decoded": true
     },
@@ -363,26 +363,26 @@
       "decoded": true
     },
     "id/maths/multiplication/see-1": {
-      "hash": "43a2921a01acbc50",
-      "bytes": 84421,
+      "hash": "2f243cbe3997cff4",
+      "bytes": 109160,
       "audio": "/audio/id/maths/multiplication/see-1.m4a",
       "subject": "maths",
       "conceptId": "multiplication",
-      "words": 40,
-      "ttsWords": 50,
-      "durationSec": 20.4,
+      "words": 48,
+      "ttsWords": 67,
+      "durationSec": 26.4,
       "measured": true,
       "decoded": true
     },
     "id/maths/multiplication/see-3": {
-      "hash": "89e96d9f20c6ae46",
-      "bytes": 79901,
+      "hash": "4063eedc30cf3c4a",
+      "bytes": 108323,
       "audio": "/audio/id/maths/multiplication/see-3.m4a",
       "subject": "maths",
       "conceptId": "multiplication",
-      "words": 34,
-      "ttsWords": 46,
-      "durationSec": 18.9,
+      "words": 44,
+      "ttsWords": 66,
+      "durationSec": 25.9,
       "measured": true,
       "decoded": true
     },
@@ -603,14 +603,14 @@
       "decoded": true
     },
     "id/maths/negatives/see-1": {
-      "hash": "b1656916d450d6db",
-      "bytes": 57873,
+      "hash": "2e2eec3929a376e6",
+      "bytes": 62647,
       "audio": "/audio/id/maths/negatives/see-1.m4a",
       "subject": "maths",
       "conceptId": "negatives",
-      "words": 25,
-      "ttsWords": 26,
-      "durationSec": 13.3,
+      "words": 31,
+      "ttsWords": 33,
+      "durationSec": 14.9,
       "measured": true,
       "decoded": true
     },
@@ -627,26 +627,26 @@
       "decoded": true
     },
     "id/maths/negatives/see-3": {
-      "hash": "bd63a99c52dd8417",
-      "bytes": 37916,
+      "hash": "1090862471c5deda",
+      "bytes": 59400,
       "audio": "/audio/id/maths/negatives/see-3.m4a",
       "subject": "maths",
       "conceptId": "negatives",
-      "words": 17,
-      "ttsWords": 18,
-      "durationSec": 8.8,
+      "words": 27,
+      "ttsWords": 29,
+      "durationSec": 14.3,
       "measured": true,
       "decoded": true
     },
     "id/maths/negatives/see-2": {
-      "hash": "028c1e05f5356d2f",
-      "bytes": 56449,
+      "hash": "2650aa3d6be8a879",
+      "bytes": 69210,
       "audio": "/audio/id/maths/negatives/see-2.m4a",
       "subject": "maths",
       "conceptId": "negatives",
-      "words": 29,
-      "ttsWords": 32,
-      "durationSec": 13.4,
+      "words": 36,
+      "ttsWords": 42,
+      "durationSec": 16.4,
       "measured": true,
       "decoded": true
     },
@@ -867,14 +867,14 @@
       "decoded": true
     },
     "id/maths/fractions/see-3": {
-      "hash": "50dda42fa020e673",
-      "bytes": 21959,
+      "hash": "ec0660f148975f2e",
+      "bytes": 57414,
       "audio": "/audio/id/maths/fractions/see-3.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 10,
-      "ttsWords": 10,
-      "durationSec": 5.2,
+      "words": 26,
+      "ttsWords": 34,
+      "durationSec": 13.6,
       "measured": true,
       "decoded": true
     },
@@ -891,26 +891,26 @@
       "decoded": true
     },
     "id/maths/fractions/see-2": {
-      "hash": "07dcb34169950004",
-      "bytes": 48503,
+      "hash": "b6b6fc4f1c86dc3b",
+      "bytes": 67020,
       "audio": "/audio/id/maths/fractions/see-2.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 19,
-      "ttsWords": 24,
-      "durationSec": 11.5,
+      "words": 27,
+      "ttsWords": 36,
+      "durationSec": 16.1,
       "measured": true,
       "decoded": true
     },
     "id/maths/fractions/see-1": {
-      "hash": "78652a260bcc6d8b",
-      "bytes": 71596,
+      "hash": "bb3996c1d3adabc3",
+      "bytes": 77137,
       "audio": "/audio/id/maths/fractions/see-1.m4a",
       "subject": "maths",
       "conceptId": "fractions",
-      "words": 31,
-      "ttsWords": 41,
-      "durationSec": 16.6,
+      "words": 30,
+      "ttsWords": 48,
+      "durationSec": 18.3,
       "measured": true,
       "decoded": true
     },
@@ -1131,14 +1131,14 @@
       "decoded": true
     },
     "id/maths/fraction-ops/see-1": {
-      "hash": "a7f4fab788ffade2",
-      "bytes": 56338,
+      "hash": "2d2ecc2664bb5699",
+      "bytes": 91275,
       "audio": "/audio/id/maths/fraction-ops/see-1.m4a",
       "subject": "maths",
       "conceptId": "fraction-ops",
-      "words": 22,
-      "ttsWords": 37,
-      "durationSec": 13.7,
+      "words": 28,
+      "ttsWords": 63,
+      "durationSec": 21.6,
       "measured": true,
       "decoded": true
     },
@@ -1155,26 +1155,26 @@
       "decoded": true
     },
     "id/maths/fraction-ops/see-3": {
-      "hash": "e03d9f1c25c61280",
-      "bytes": 33035,
+      "hash": "03dc39fad067dbd8",
+      "bytes": 67797,
       "audio": "/audio/id/maths/fraction-ops/see-3.m4a",
       "subject": "maths",
       "conceptId": "fraction-ops",
-      "words": 13,
-      "ttsWords": 18,
-      "durationSec": 7.6,
+      "words": 27,
+      "ttsWords": 43,
+      "durationSec": 15.9,
       "measured": true,
       "decoded": true
     },
     "id/maths/fraction-ops/see-2": {
-      "hash": "49d79ab65be2472d",
-      "bytes": 71523,
+      "hash": "27f01ed5f9177a89",
+      "bytes": 76176,
       "audio": "/audio/id/maths/fraction-ops/see-2.m4a",
       "subject": "maths",
       "conceptId": "fraction-ops",
-      "words": 30,
-      "ttsWords": 41,
-      "durationSec": 16.4,
+      "words": 29,
+      "ttsWords": 47,
+      "durationSec": 18.2,
       "measured": true,
       "decoded": true
     },
@@ -1407,26 +1407,26 @@
       "decoded": true
     },
     "id/maths/factors-primes/see-2": {
-      "hash": "40cac5bce6a57db3",
-      "bytes": 69294,
+      "hash": "9c8c7e266eb9e326",
+      "bytes": 66766,
       "audio": "/audio/id/maths/factors-primes/see-2.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
       "words": 30,
-      "ttsWords": 36,
-      "durationSec": 16.1,
+      "ttsWords": 35,
+      "durationSec": 15.6,
       "measured": true,
       "decoded": true
     },
     "id/maths/factors-primes/see-1": {
-      "hash": "24b6b244287768c1",
-      "bytes": 92588,
+      "hash": "1b8ebba27546d06b",
+      "bytes": 114513,
       "audio": "/audio/id/maths/factors-primes/see-1.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 38,
-      "ttsWords": 57,
-      "durationSec": 22.2,
+      "words": 51,
+      "ttsWords": 74,
+      "durationSec": 27.4,
       "measured": true,
       "decoded": true
     },
@@ -1443,14 +1443,14 @@
       "decoded": true
     },
     "id/maths/factors-primes/see-3": {
-      "hash": "8fa99ba410aa6db7",
-      "bytes": 87741,
+      "hash": "95bbb71c68d635c0",
+      "bytes": 137324,
       "audio": "/audio/id/maths/factors-primes/see-3.m4a",
       "subject": "maths",
       "conceptId": "factors-primes",
-      "words": 44,
-      "ttsWords": 54,
-      "durationSec": 21,
+      "words": 71,
+      "ttsWords": 88,
+      "durationSec": 33.1,
       "measured": true,
       "decoded": true
     },
@@ -1671,26 +1671,26 @@
       "decoded": true
     },
     "id/maths/decimals/see-1": {
-      "hash": "ddb31846b6db7b26",
-      "bytes": 62153,
+      "hash": "e19ea5baad087376",
+      "bytes": 82998,
       "audio": "/audio/id/maths/decimals/see-1.m4a",
       "subject": "maths",
       "conceptId": "decimals",
-      "words": 17,
-      "ttsWords": 36,
-      "durationSec": 15,
+      "words": 30,
+      "ttsWords": 49,
+      "durationSec": 20,
       "measured": true,
       "decoded": true
     },
     "id/maths/decimals/see-2": {
-      "hash": "5371d35054925273",
-      "bytes": 41232,
+      "hash": "75153df492ef3d3f",
+      "bytes": 67614,
       "audio": "/audio/id/maths/decimals/see-2.m4a",
       "subject": "maths",
       "conceptId": "decimals",
-      "words": 14,
-      "ttsWords": 20,
-      "durationSec": 9.5,
+      "words": 20,
+      "ttsWords": 41,
+      "durationSec": 16.2,
       "measured": true,
       "decoded": true
     },
@@ -1707,14 +1707,14 @@
       "decoded": true
     },
     "id/maths/decimals/see-3": {
-      "hash": "f79130c9c8ec4509",
-      "bytes": 55773,
+      "hash": "fb6286293a8ccc1a",
+      "bytes": 74446,
       "audio": "/audio/id/maths/decimals/see-3.m4a",
       "subject": "maths",
       "conceptId": "decimals",
-      "words": 22,
-      "ttsWords": 30,
-      "durationSec": 13.4,
+      "words": 30,
+      "ttsWords": 45,
+      "durationSec": 17.8,
       "measured": true,
       "decoded": true
     },
@@ -1923,14 +1923,14 @@
       "decoded": true
     },
     "id/maths/percentages/see-1": {
-      "hash": "37e834c062ac5f9b",
-      "bytes": 61809,
+      "hash": "89f1c72a24f02d3e",
+      "bytes": 60263,
       "audio": "/audio/id/maths/percentages/see-1.m4a",
       "subject": "maths",
       "conceptId": "percentages",
-      "words": 27,
-      "ttsWords": 34,
-      "durationSec": 14.6,
+      "words": 30,
+      "ttsWords": 36,
+      "durationSec": 14.3,
       "measured": true,
       "decoded": true
     },
@@ -1947,26 +1947,26 @@
       "decoded": true
     },
     "id/maths/percentages/see-3": {
-      "hash": "e281bcba30d5a285",
-      "bytes": 49461,
+      "hash": "be6ced9d9b35ca61",
+      "bytes": 99323,
       "audio": "/audio/id/maths/percentages/see-3.m4a",
       "subject": "maths",
       "conceptId": "percentages",
-      "words": 17,
-      "ttsWords": 28,
-      "durationSec": 11.5,
+      "words": 37,
+      "ttsWords": 61,
+      "durationSec": 23.7,
       "measured": true,
       "decoded": true
     },
     "id/maths/percentages/see-2": {
-      "hash": "24688b44bf85652f",
-      "bytes": 77712,
+      "hash": "1e04ec9adce4c434",
+      "bytes": 85807,
       "audio": "/audio/id/maths/percentages/see-2.m4a",
       "subject": "maths",
       "conceptId": "percentages",
-      "words": 39,
-      "ttsWords": 47,
-      "durationSec": 18.4,
+      "words": 48,
+      "ttsWords": 56,
+      "durationSec": 20.6,
       "measured": true,
       "decoded": true
     },
@@ -2175,26 +2175,26 @@
       "decoded": true
     },
     "id/maths/order-ops/see-1": {
-      "hash": "fef5fe9b9b611d8a",
-      "bytes": 39645,
+      "hash": "389b71c179c39d9c",
+      "bytes": 64870,
       "audio": "/audio/id/maths/order-ops/see-1.m4a",
       "subject": "maths",
       "conceptId": "order-ops",
-      "words": 18,
-      "ttsWords": 20,
-      "durationSec": 9.4,
+      "words": 31,
+      "ttsWords": 35,
+      "durationSec": 15.2,
       "measured": true,
       "decoded": true
     },
     "id/maths/order-ops/see-2": {
-      "hash": "16175b4463ee6438",
-      "bytes": 37886,
+      "hash": "c4ac0b3fb5f8cb42",
+      "bytes": 64161,
       "audio": "/audio/id/maths/order-ops/see-2.m4a",
       "subject": "maths",
       "conceptId": "order-ops",
-      "words": 16,
-      "ttsWords": 18,
-      "durationSec": 8.9,
+      "words": 31,
+      "ttsWords": 36,
+      "durationSec": 15.4,
       "measured": true,
       "decoded": true
     },
@@ -2211,14 +2211,14 @@
       "decoded": true
     },
     "id/maths/order-ops/see-3": {
-      "hash": "a3e6645e80ab06a5",
-      "bytes": 53886,
+      "hash": "f0d5dcb2499e3843",
+      "bytes": 71296,
       "audio": "/audio/id/maths/order-ops/see-3.m4a",
       "subject": "maths",
       "conceptId": "order-ops",
-      "words": 24,
-      "ttsWords": 26,
-      "durationSec": 13,
+      "words": 35,
+      "ttsWords": 41,
+      "durationSec": 16.4,
       "measured": true,
       "decoded": true
     },
@@ -2451,26 +2451,26 @@
       "decoded": true
     },
     "id/maths/indices-intro/see-1": {
-      "hash": "ecdc406f2ca9b65a",
-      "bytes": 99247,
+      "hash": "346bc3f7212c1f85",
+      "bytes": 127485,
       "audio": "/audio/id/maths/indices-intro/see-1.m4a",
       "subject": "maths",
       "conceptId": "indices-intro",
-      "words": 51,
-      "ttsWords": 64,
-      "durationSec": 23.4,
+      "words": 74,
+      "ttsWords": 90,
+      "durationSec": 30.6,
       "measured": true,
       "decoded": true
     },
     "id/maths/indices-intro/see-3": {
-      "hash": "e505772ede0a418c",
-      "bytes": 102798,
+      "hash": "7d14df9d14dc8568",
+      "bytes": 151109,
       "audio": "/audio/id/maths/indices-intro/see-3.m4a",
       "subject": "maths",
       "conceptId": "indices-intro",
-      "words": 44,
-      "ttsWords": 69,
-      "durationSec": 24.3,
+      "words": 65,
+      "ttsWords": 108,
+      "durationSec": 35.9,
       "measured": true,
       "decoded": true
     },
@@ -2487,14 +2487,14 @@
       "decoded": true
     },
     "id/maths/indices-intro/see-2": {
-      "hash": "87af487f29f44d3f",
-      "bytes": 123644,
+      "hash": "565a60aefc3901cc",
+      "bytes": 137218,
       "audio": "/audio/id/maths/indices-intro/see-2.m4a",
       "subject": "maths",
       "conceptId": "indices-intro",
-      "words": 68,
-      "ttsWords": 82,
-      "durationSec": 29.8,
+      "words": 78,
+      "ttsWords": 92,
+      "durationSec": 33.3,
       "measured": true,
       "decoded": true
     },
@@ -2703,14 +2703,14 @@
       "decoded": true
     },
     "id/maths/algebra-expressions/see-1": {
-      "hash": "d61eb19586fa70a9",
-      "bytes": 50898,
+      "hash": "0549d5bde88d0eed",
+      "bytes": 50050,
       "audio": "/audio/id/maths/algebra-expressions/see-1.m4a",
       "subject": "maths",
       "conceptId": "algebra-expressions",
-      "words": 25,
-      "ttsWords": 25,
-      "durationSec": 11.4,
+      "words": 24,
+      "ttsWords": 26,
+      "durationSec": 11.9,
       "measured": true,
       "decoded": true
     },
@@ -2727,14 +2727,14 @@
       "decoded": true
     },
     "id/maths/algebra-expressions/see-2": {
-      "hash": "40fb6f7c577270d7",
-      "bytes": 70153,
+      "hash": "fba5a1ed4a6282ec",
+      "bytes": 81288,
       "audio": "/audio/id/maths/algebra-expressions/see-2.m4a",
       "subject": "maths",
       "conceptId": "algebra-expressions",
-      "words": 32,
-      "ttsWords": 37,
-      "durationSec": 16.4,
+      "words": 41,
+      "ttsWords": 46,
+      "durationSec": 19.4,
       "measured": true,
       "decoded": true
     },
@@ -2751,14 +2751,14 @@
       "decoded": true
     },
     "id/maths/algebra-expressions/see-3": {
-      "hash": "b6524e370db1526d",
-      "bytes": 70220,
+      "hash": "cbcff47edc436bc6",
+      "bytes": 94220,
       "audio": "/audio/id/maths/algebra-expressions/see-3.m4a",
       "subject": "maths",
       "conceptId": "algebra-expressions",
-      "words": 32,
-      "ttsWords": 35,
-      "durationSec": 16.6,
+      "words": 44,
+      "ttsWords": 49,
+      "durationSec": 22.6,
       "measured": true,
       "decoded": true
     },
@@ -2967,14 +2967,14 @@
       "decoded": true
     },
     "id/maths/algebra-expand/see-1": {
-      "hash": "788f7594400c68e1",
-      "bytes": 59976,
+      "hash": "6d1ebbd354e644c6",
+      "bytes": 102521,
       "audio": "/audio/id/maths/algebra-expand/see-1.m4a",
       "subject": "maths",
       "conceptId": "algebra-expand",
-      "words": 27,
-      "ttsWords": 34,
-      "durationSec": 13.7,
+      "words": 48,
+      "ttsWords": 60,
+      "durationSec": 24.2,
       "measured": true,
       "decoded": true
     },
@@ -3003,26 +3003,26 @@
       "decoded": true
     },
     "id/maths/algebra-expand/see-2": {
-      "hash": "efdfc93bb9394b0d",
-      "bytes": 73790,
+      "hash": "ca1772d14c5ef207",
+      "bytes": 92783,
       "audio": "/audio/id/maths/algebra-expand/see-2.m4a",
       "subject": "maths",
       "conceptId": "algebra-expand",
-      "words": 38,
-      "ttsWords": 41,
-      "durationSec": 17.1,
+      "words": 49,
+      "ttsWords": 53,
+      "durationSec": 21.8,
       "measured": true,
       "decoded": true
     },
     "id/maths/algebra-expand/see-3": {
-      "hash": "048890aabfee2d90",
-      "bytes": 86683,
+      "hash": "1729ad38da796d29",
+      "bytes": 124959,
       "audio": "/audio/id/maths/algebra-expand/see-3.m4a",
       "subject": "maths",
       "conceptId": "algebra-expand",
-      "words": 43,
-      "ttsWords": 51,
-      "durationSec": 20.5,
+      "words": 64,
+      "ttsWords": 76,
+      "durationSec": 29.6,
       "measured": true,
       "decoded": true
     },
@@ -3231,14 +3231,14 @@
       "decoded": true
     },
     "id/maths/linear-equations/see-1": {
-      "hash": "0714c2483bbc7dbc",
-      "bytes": 79149,
+      "hash": "2867323d75a25d96",
+      "bytes": 92283,
       "audio": "/audio/id/maths/linear-equations/see-1.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 36,
-      "ttsWords": 41,
-      "durationSec": 18.2,
+      "words": 45,
+      "ttsWords": 55,
+      "durationSec": 22,
       "measured": true,
       "decoded": true
     },
@@ -3255,26 +3255,26 @@
       "decoded": true
     },
     "id/maths/linear-equations/see-2": {
-      "hash": "36c79e67071ace6a",
-      "bytes": 75019,
+      "hash": "60da8f5fd37e2542",
+      "bytes": 114854,
       "audio": "/audio/id/maths/linear-equations/see-2.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 35,
-      "ttsWords": 42,
-      "durationSec": 18,
+      "words": 55,
+      "ttsWords": 65,
+      "durationSec": 27.5,
       "measured": true,
       "decoded": true
     },
     "id/maths/linear-equations/see-3": {
-      "hash": "116c3c3e0cb957c7",
-      "bytes": 82109,
+      "hash": "1fb0e6ca6a1e31d3",
+      "bytes": 113646,
       "audio": "/audio/id/maths/linear-equations/see-3.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 42,
-      "ttsWords": 50,
-      "durationSec": 19.8,
+      "words": 56,
+      "ttsWords": 68,
+      "durationSec": 27,
       "measured": true,
       "decoded": true
     },
@@ -3507,26 +3507,26 @@
       "decoded": true
     },
     "id/maths/coordinates/see-1": {
-      "hash": "10838e4e0bf023ac",
-      "bytes": 85669,
+      "hash": "df8a6216ecc82f1e",
+      "bytes": 93867,
       "audio": "/audio/id/maths/coordinates/see-1.m4a",
       "subject": "maths",
       "conceptId": "coordinates",
-      "words": 39,
-      "ttsWords": 47,
-      "durationSec": 20.5,
+      "words": 45,
+      "ttsWords": 51,
+      "durationSec": 22.4,
       "measured": true,
       "decoded": true
     },
     "id/maths/coordinates/see-2": {
-      "hash": "5ff8d017ea847a5b",
-      "bytes": 90097,
+      "hash": "9b7cf70aaf9db360",
+      "bytes": 130702,
       "audio": "/audio/id/maths/coordinates/see-2.m4a",
       "subject": "maths",
       "conceptId": "coordinates",
-      "words": 43,
-      "ttsWords": 51,
-      "durationSec": 21.2,
+      "words": 65,
+      "ttsWords": 75,
+      "durationSec": 31.3,
       "measured": true,
       "decoded": true
     },
@@ -3555,14 +3555,14 @@
       "decoded": true
     },
     "id/maths/coordinates/see-3": {
-      "hash": "c3e129c0200044aa",
-      "bytes": 92866,
+      "hash": "0998cb96b08bdd10",
+      "bytes": 124076,
       "audio": "/audio/id/maths/coordinates/see-3.m4a",
       "subject": "maths",
       "conceptId": "coordinates",
-      "words": 38,
-      "ttsWords": 48,
-      "durationSec": 21.8,
+      "words": 56,
+      "ttsWords": 67,
+      "durationSec": 29.7,
       "measured": true,
       "decoded": true
     },
@@ -3759,14 +3759,14 @@
       "decoded": true
     },
     "id/maths/straight-lines/see-1": {
-      "hash": "ed49c8ae649494db",
-      "bytes": 44428,
+      "hash": "bcb705252e4a39ba",
+      "bytes": 90005,
       "audio": "/audio/id/maths/straight-lines/see-1.m4a",
       "subject": "maths",
       "conceptId": "straight-lines",
-      "words": 26,
-      "ttsWords": 28,
-      "durationSec": 10.7,
+      "words": 46,
+      "ttsWords": 49,
+      "durationSec": 21.4,
       "measured": true,
       "decoded": true
     },
@@ -3783,26 +3783,26 @@
       "decoded": true
     },
     "id/maths/straight-lines/see-2": {
-      "hash": "dd9ff975e9f11692",
-      "bytes": 80100,
+      "hash": "b4ae8e72e0085618",
+      "bytes": 92375,
       "audio": "/audio/id/maths/straight-lines/see-2.m4a",
       "subject": "maths",
       "conceptId": "straight-lines",
-      "words": 42,
-      "ttsWords": 43,
-      "durationSec": 18.3,
+      "words": 47,
+      "ttsWords": 49,
+      "durationSec": 22.2,
       "measured": true,
       "decoded": true
     },
     "id/maths/straight-lines/see-3": {
-      "hash": "6b5f23c490d99d07",
-      "bytes": 84322,
+      "hash": "2f9943075270c5a0",
+      "bytes": 112708,
       "audio": "/audio/id/maths/straight-lines/see-3.m4a",
       "subject": "maths",
       "conceptId": "straight-lines",
-      "words": 44,
-      "ttsWords": 51,
-      "durationSec": 19.9,
+      "words": 54,
+      "ttsWords": 67,
+      "durationSec": 27,
       "measured": true,
       "decoded": true
     },
@@ -4023,26 +4023,26 @@
       "decoded": true
     },
     "id/maths/quadratics/see-3": {
-      "hash": "18a56030c4d42666",
-      "bytes": 63681,
+      "hash": "f3ce4251c1f501b0",
+      "bytes": 112863,
       "audio": "/audio/id/maths/quadratics/see-3.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
-      "words": 32,
-      "ttsWords": 35,
-      "durationSec": 15,
+      "words": 65,
+      "ttsWords": 71,
+      "durationSec": 26.9,
       "measured": true,
       "decoded": true
     },
     "id/maths/quadratics/see-1": {
-      "hash": "3afda374439d2ef3",
-      "bytes": 90953,
+      "hash": "5854db35498f42cb",
+      "bytes": 99514,
       "audio": "/audio/id/maths/quadratics/see-1.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
-      "words": 46,
-      "ttsWords": 48,
-      "durationSec": 20.8,
+      "words": 52,
+      "ttsWords": 58,
+      "durationSec": 23.4,
       "measured": true,
       "decoded": true
     },
@@ -4059,14 +4059,14 @@
       "decoded": true
     },
     "id/maths/quadratics/see-2": {
-      "hash": "8599c2f1df082ae8",
-      "bytes": 102375,
+      "hash": "62b3ac3a3cd6148a",
+      "bytes": 108701,
       "audio": "/audio/id/maths/quadratics/see-2.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
-      "words": 53,
-      "ttsWords": 56,
-      "durationSec": 24,
+      "words": 58,
+      "ttsWords": 64,
+      "durationSec": 25.9,
       "measured": true,
       "decoded": true
     },
@@ -4275,14 +4275,14 @@
       "decoded": true
     },
     "id/maths/surds/see-1": {
-      "hash": "63a1a78de62949fc",
-      "bytes": 84076,
+      "hash": "b5ef0ed204884794",
+      "bytes": 105312,
       "audio": "/audio/id/maths/surds/see-1.m4a",
       "subject": "maths",
       "conceptId": "surds",
-      "words": 29,
-      "ttsWords": 46,
-      "durationSec": 19.4,
+      "words": 35,
+      "ttsWords": 67,
+      "durationSec": 25.1,
       "measured": true,
       "decoded": true
     },
@@ -4299,26 +4299,26 @@
       "decoded": true
     },
     "id/maths/surds/see-2": {
-      "hash": "b55ca03e00ec1b87",
-      "bytes": 74954,
+      "hash": "d7d10a7a7fb28843",
+      "bytes": 115646,
       "audio": "/audio/id/maths/surds/see-2.m4a",
       "subject": "maths",
       "conceptId": "surds",
-      "words": 30,
-      "ttsWords": 43,
-      "durationSec": 17,
+      "words": 45,
+      "ttsWords": 72,
+      "durationSec": 27,
       "measured": true,
       "decoded": true
     },
     "id/maths/surds/see-3": {
-      "hash": "eaae397a2015bda5",
-      "bytes": 76910,
+      "hash": "963a75154cb376bd",
+      "bytes": 126475,
       "audio": "/audio/id/maths/surds/see-3.m4a",
       "subject": "maths",
       "conceptId": "surds",
-      "words": 31,
-      "ttsWords": 46,
-      "durationSec": 18.4,
+      "words": 55,
+      "ttsWords": 83,
+      "durationSec": 30.4,
       "measured": true,
       "decoded": true
     },
@@ -4551,38 +4551,38 @@
       "decoded": true
     },
     "id/maths/completing-square/see-1": {
-      "hash": "1a28d7f1d9c2f6e9",
-      "bytes": 76899,
+      "hash": "4824e774b11d49bb",
+      "bytes": 95949,
       "audio": "/audio/id/maths/completing-square/see-1.m4a",
       "subject": "maths",
       "conceptId": "completing-square",
-      "words": 40,
-      "ttsWords": 41,
-      "durationSec": 18.1,
+      "words": 53,
+      "ttsWords": 56,
+      "durationSec": 22.7,
       "measured": true,
       "decoded": true
     },
     "id/maths/completing-square/see-2": {
-      "hash": "d14b88ca77985f17",
-      "bytes": 92012,
+      "hash": "41e5c77e603d884b",
+      "bytes": 113659,
       "audio": "/audio/id/maths/completing-square/see-2.m4a",
       "subject": "maths",
       "conceptId": "completing-square",
-      "words": 47,
-      "ttsWords": 50,
-      "durationSec": 21.5,
+      "words": 60,
+      "ttsWords": 62,
+      "durationSec": 26.8,
       "measured": true,
       "decoded": true
     },
     "id/maths/completing-square/see-3": {
-      "hash": "c97ff923684e398a",
-      "bytes": 79733,
+      "hash": "b11839d433c1b78b",
+      "bytes": 99893,
       "audio": "/audio/id/maths/completing-square/see-3.m4a",
       "subject": "maths",
       "conceptId": "completing-square",
-      "words": 44,
-      "ttsWords": 46,
-      "durationSec": 18.9,
+      "words": 58,
+      "ttsWords": 60,
+      "durationSec": 23.7,
       "measured": true,
       "decoded": true
     },
@@ -4791,26 +4791,26 @@
       "decoded": true
     },
     "id/physics/electricity-circuits/see-1": {
-      "hash": "51085b35055c1921",
-      "bytes": 33676,
+      "hash": "769b024a49cf3c3a",
+      "bytes": 63905,
       "audio": "/audio/id/physics/electricity-circuits/see-1.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 15,
-      "ttsWords": 16,
-      "durationSec": 7.6,
+      "words": 33,
+      "ttsWords": 35,
+      "durationSec": 15,
       "measured": true,
       "decoded": true
     },
     "id/physics/electricity-circuits/see-2": {
-      "hash": "2104e519aad07bbf",
-      "bytes": 41208,
+      "hash": "a9bbf15d9b0ad8ab",
+      "bytes": 82159,
       "audio": "/audio/id/physics/electricity-circuits/see-2.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 28,
-      "ttsWords": 28,
-      "durationSec": 9.9,
+      "words": 51,
+      "ttsWords": 51,
+      "durationSec": 19.6,
       "measured": true,
       "decoded": true
     },
@@ -4839,14 +4839,14 @@
       "decoded": true
     },
     "id/physics/electricity-circuits/see-3": {
-      "hash": "4f7c51d86acba593",
-      "bytes": 64347,
+      "hash": "4687333c89d6f100",
+      "bytes": 69405,
       "audio": "/audio/id/physics/electricity-circuits/see-3.m4a",
       "subject": "physics",
       "conceptId": "electricity-circuits",
-      "words": 32,
-      "ttsWords": 32,
-      "durationSec": 15.3,
+      "words": 36,
+      "ttsWords": 36,
+      "durationSec": 16.7,
       "measured": true,
       "decoded": true
     },
@@ -5091,38 +5091,38 @@
       "decoded": true
     },
     "id/chemistry/moles-calcs/see-1": {
-      "hash": "6234a7fa8713c4ca",
-      "bytes": 75183,
+      "hash": "6be489ce900249a4",
+      "bytes": 103128,
       "audio": "/audio/id/chemistry/moles-calcs/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 34,
-      "ttsWords": 49,
-      "durationSec": 17.7,
+      "words": 58,
+      "ttsWords": 67,
+      "durationSec": 24.6,
       "measured": true,
       "decoded": true
     },
     "id/chemistry/moles-calcs/see-3": {
-      "hash": "ac4f9d7e2bc60af6",
-      "bytes": 86304,
+      "hash": "47dadead496e52cb",
+      "bytes": 112222,
       "audio": "/audio/id/chemistry/moles-calcs/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 46,
-      "ttsWords": 60,
-      "durationSec": 20.7,
+      "words": 69,
+      "ttsWords": 69,
+      "durationSec": 26.7,
       "measured": true,
       "decoded": true
     },
     "id/chemistry/moles-calcs/see-2": {
-      "hash": "95793a9537cc45cc",
-      "bytes": 102980,
+      "hash": "99bbacbf4c2f5054",
+      "bytes": 125470,
       "audio": "/audio/id/chemistry/moles-calcs/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "moles-calcs",
-      "words": 41,
-      "ttsWords": 72,
-      "durationSec": 24.5,
+      "words": 68,
+      "ttsWords": 75,
+      "durationSec": 30.1,
       "measured": true,
       "decoded": true
     },
@@ -5355,38 +5355,38 @@
       "decoded": true
     },
     "id/chemistry/equations-stoich/see-1": {
-      "hash": "5b32dc37eaa97f8b",
-      "bytes": 73952,
+      "hash": "207964f2937d5de9",
+      "bytes": 99668,
       "audio": "/audio/id/chemistry/equations-stoich/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 43,
-      "ttsWords": 43,
-      "durationSec": 17.1,
+      "words": 61,
+      "ttsWords": 61,
+      "durationSec": 23.6,
       "measured": true,
       "decoded": true
     },
     "id/chemistry/equations-stoich/see-2": {
-      "hash": "4bc7bb757ec15775",
-      "bytes": 93225,
+      "hash": "58e9bb0ed3c24982",
+      "bytes": 102580,
       "audio": "/audio/id/chemistry/equations-stoich/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 51,
-      "ttsWords": 51,
-      "durationSec": 21.5,
+      "words": 62,
+      "ttsWords": 62,
+      "durationSec": 24.1,
       "measured": true,
       "decoded": true
     },
     "id/chemistry/equations-stoich/see-3": {
-      "hash": "91b6a990ed5c0b38",
-      "bytes": 63813,
+      "hash": "883c4826c59e2aac",
+      "bytes": 96630,
       "audio": "/audio/id/chemistry/equations-stoich/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "equations-stoich",
-      "words": 39,
-      "ttsWords": 40,
-      "durationSec": 15.6,
+      "words": 60,
+      "ttsWords": 60,
+      "durationSec": 23.3,
       "measured": true,
       "decoded": true
     },
@@ -5607,14 +5607,14 @@
       "decoded": true
     },
     "id/chemistry/energy-changes/see-1": {
-      "hash": "e57be3fe0886058d",
-      "bytes": 44236,
+      "hash": "59238e5a9ff80559",
+      "bytes": 98732,
       "audio": "/audio/id/chemistry/energy-changes/see-1.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 22,
-      "ttsWords": 22,
-      "durationSec": 10.7,
+      "words": 49,
+      "ttsWords": 51,
+      "durationSec": 23.7,
       "measured": true,
       "decoded": true
     },
@@ -5631,26 +5631,26 @@
       "decoded": true
     },
     "id/chemistry/energy-changes/see-3": {
-      "hash": "c8cd485879ce5abd",
-      "bytes": 48281,
+      "hash": "5bac54537a7b31ef",
+      "bytes": 84549,
       "audio": "/audio/id/chemistry/energy-changes/see-3.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 19,
-      "ttsWords": 19,
-      "durationSec": 11.3,
+      "words": 38,
+      "ttsWords": 38,
+      "durationSec": 19.9,
       "measured": true,
       "decoded": true
     },
     "id/chemistry/energy-changes/see-2": {
-      "hash": "01c77fa0fef62bfd",
-      "bytes": 71171,
+      "hash": "f3fc220d1007bce7",
+      "bytes": 92486,
       "audio": "/audio/id/chemistry/energy-changes/see-2.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
-      "words": 29,
-      "ttsWords": 39,
-      "durationSec": 16.8,
+      "words": 50,
+      "ttsWords": 54,
+      "durationSec": 22,
       "measured": true,
       "decoded": true
     },
@@ -5871,14 +5871,14 @@
       "decoded": true
     },
     "id/biology/cells/see-1": {
-      "hash": "59cf212f3022dc32",
-      "bytes": 50012,
+      "hash": "8100dd98e89d194e",
+      "bytes": 75653,
       "audio": "/audio/id/biology/cells/see-1.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 22,
-      "ttsWords": 22,
-      "durationSec": 11.8,
+      "words": 33,
+      "ttsWords": 34,
+      "durationSec": 18.3,
       "measured": true,
       "decoded": true
     },
@@ -5895,26 +5895,26 @@
       "decoded": true
     },
     "id/biology/cells/see-3": {
-      "hash": "6c8ac6bb801e5e40",
-      "bytes": 49916,
+      "hash": "8eeb183cd77064db",
+      "bytes": 70835,
       "audio": "/audio/id/biology/cells/see-3.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 21,
-      "ttsWords": 21,
-      "durationSec": 11.9,
+      "words": 35,
+      "ttsWords": 35,
+      "durationSec": 17,
       "measured": true,
       "decoded": true
     },
     "id/biology/cells/see-2": {
-      "hash": "491d30a9e6f77270",
-      "bytes": 56389,
+      "hash": "ba74de8adfe5d65b",
+      "bytes": 77583,
       "audio": "/audio/id/biology/cells/see-2.m4a",
       "subject": "biology",
       "conceptId": "cells",
-      "words": 23,
-      "ttsWords": 23,
-      "durationSec": 13.2,
+      "words": 38,
+      "ttsWords": 38,
+      "durationSec": 18.3,
       "measured": true,
       "decoded": true
     },
@@ -6135,14 +6135,14 @@
       "decoded": true
     },
     "id/biology/photosynthesis/see-1": {
-      "hash": "8bb5c7c215a38a8a",
-      "bytes": 50974,
+      "hash": "fb73ddfc709405c9",
+      "bytes": 114219,
       "audio": "/audio/id/biology/photosynthesis/see-1.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 29,
-      "ttsWords": 29,
-      "durationSec": 12.2,
+      "words": 66,
+      "ttsWords": 66,
+      "durationSec": 27.3,
       "measured": true,
       "decoded": true
     },
@@ -6159,14 +6159,14 @@
       "decoded": true
     },
     "id/biology/photosynthesis/see-2": {
-      "hash": "1289dd93114ce483",
-      "bytes": 54181,
+      "hash": "c86de68c0dda1627",
+      "bytes": 58642,
       "audio": "/audio/id/biology/photosynthesis/see-2.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 24,
-      "ttsWords": 25,
-      "durationSec": 12.9,
+      "words": 25,
+      "ttsWords": 26,
+      "durationSec": 13.6,
       "measured": true,
       "decoded": true
     },
@@ -6183,14 +6183,14 @@
       "decoded": true
     },
     "id/biology/photosynthesis/see-3": {
-      "hash": "3fbf8dc03b34956a",
-      "bytes": 70386,
+      "hash": "702045eadb7348aa",
+      "bytes": 69726,
       "audio": "/audio/id/biology/photosynthesis/see-3.m4a",
       "subject": "biology",
       "conceptId": "photosynthesis",
-      "words": 32,
-      "ttsWords": 32,
-      "durationSec": 16.9,
+      "words": 36,
+      "ttsWords": 36,
+      "durationSec": 16.6,
       "measured": true,
       "decoded": true
     },
@@ -6392,169 +6392,169 @@
       "subject": "maths",
       "conceptId": "place-value",
       "frames": 20,
-      "bytes": 669346,
-      "seconds": 159.5
+      "bytes": 723983,
+      "seconds": 172.7
     },
     "maths/multiplication": {
       "subject": "maths",
       "conceptId": "multiplication",
       "frames": 22,
-      "bytes": 775423,
-      "seconds": 184.3
+      "bytes": 856100,
+      "seconds": 204.1
     },
     "maths/negatives": {
       "subject": "maths",
       "conceptId": "negatives",
       "frames": 22,
-      "bytes": 734938,
-      "seconds": 174.8
+      "bytes": 773957,
+      "seconds": 184.9
     },
     "maths/fractions": {
       "subject": "maths",
       "conceptId": "fractions",
       "frames": 22,
-      "bytes": 738096,
-      "seconds": 175.9
+      "bytes": 797609,
+      "seconds": 190.6
     },
     "maths/fraction-ops": {
       "subject": "maths",
       "conceptId": "fraction-ops",
       "frames": 22,
-      "bytes": 799751,
-      "seconds": 187.7
+      "bytes": 874103,
+      "seconds": 205.7
     },
     "maths/factors-primes": {
       "subject": "maths",
       "conceptId": "factors-primes",
       "frames": 22,
-      "bytes": 856663,
-      "seconds": 203.299
+      "bytes": 925643,
+      "seconds": 220.099
     },
     "maths/decimals": {
       "subject": "maths",
       "conceptId": "decimals",
       "frames": 23,
-      "bytes": 845386,
-      "seconds": 200.4
+      "bytes": 911286,
+      "seconds": 216.5
     },
     "maths/percentages": {
       "subject": "maths",
       "conceptId": "percentages",
       "frames": 21,
-      "bytes": 829241,
-      "seconds": 196.6
+      "bytes": 885652,
+      "seconds": 210.7
     },
     "maths/order-ops": {
       "subject": "maths",
       "conceptId": "order-ops",
       "frames": 21,
-      "bytes": 693382,
-      "seconds": 165.7
+      "bytes": 762292,
+      "seconds": 181.4
     },
     "maths/indices-intro": {
       "subject": "maths",
       "conceptId": "indices-intro",
       "frames": 22,
-      "bytes": 1047590,
-      "seconds": 248.7
+      "bytes": 1137713,
+      "seconds": 271
     },
     "maths/algebra-expressions": {
       "subject": "maths",
       "conceptId": "algebra-expressions",
       "frames": 22,
-      "bytes": 822741,
-      "seconds": 194.2
+      "bytes": 857028,
+      "seconds": 203.7
     },
     "maths/algebra-expand": {
       "subject": "maths",
       "conceptId": "algebra-expand",
       "frames": 22,
-      "bytes": 925107,
-      "seconds": 219.6
+      "bytes": 1024921,
+      "seconds": 243.9
     },
     "maths/linear-equations": {
       "subject": "maths",
       "conceptId": "linear-equations",
       "frames": 22,
-      "bytes": 874952,
-      "seconds": 207.9
+      "bytes": 959458,
+      "seconds": 228.4
     },
     "maths/coordinates": {
       "subject": "maths",
       "conceptId": "coordinates",
       "frames": 22,
-      "bytes": 902964,
-      "seconds": 213
+      "bytes": 982977,
+      "seconds": 232.9
     },
     "maths/straight-lines": {
       "subject": "maths",
       "conceptId": "straight-lines",
       "frames": 22,
-      "bytes": 890625,
-      "seconds": 209.3
+      "bytes": 976863,
+      "seconds": 231
     },
     "maths/quadratics": {
       "subject": "maths",
       "conceptId": "quadratics",
       "frames": 21,
-      "bytes": 902423,
-      "seconds": 212.5
+      "bytes": 966492,
+      "seconds": 228.9
     },
     "maths/surds": {
       "subject": "maths",
       "conceptId": "surds",
       "frames": 22,
-      "bytes": 1009862,
-      "seconds": 237.8
+      "bytes": 1121355,
+      "seconds": 265.5
     },
     "maths/completing-square": {
       "subject": "maths",
       "conceptId": "completing-square",
       "frames": 22,
-      "bytes": 878302,
-      "seconds": 207.9
+      "bytes": 939159,
+      "seconds": 222.6
     },
     "physics/electricity-circuits": {
       "subject": "physics",
       "conceptId": "electricity-circuits",
       "frames": 22,
-      "bytes": 892281,
-      "seconds": 208.935
+      "bytes": 968519,
+      "seconds": 227.435
     },
     "chemistry/moles-calcs": {
       "subject": "chemistry",
       "conceptId": "moles-calcs",
       "frames": 23,
-      "bytes": 971403,
-      "seconds": 230.6
+      "bytes": 1047756,
+      "seconds": 249.1
     },
     "chemistry/equations-stoich": {
       "subject": "chemistry",
       "conceptId": "equations-stoich",
       "frames": 22,
-      "bytes": 745583,
-      "seconds": 177.5
+      "bytes": 813471,
+      "seconds": 194.3
     },
     "chemistry/energy-changes": {
       "subject": "chemistry",
       "conceptId": "energy-changes",
       "frames": 22,
-      "bytes": 938070,
-      "seconds": 223.7
+      "bytes": 1050149,
+      "seconds": 250.5
     },
     "biology/cells": {
       "subject": "biology",
       "conceptId": "cells",
       "frames": 22,
-      "bytes": 712894,
-      "seconds": 169.5
+      "bytes": 780648,
+      "seconds": 186.2
     },
     "biology/photosynthesis": {
       "subject": "biology",
       "conceptId": "photosynthesis",
       "frames": 22,
-      "bytes": 812824,
-      "seconds": 193.315
+      "bytes": 879870,
+      "seconds": 208.815
     },
     "maths/instructions": {
       "subject": "maths",
@@ -6592,7 +6592,7 @@
       "seconds": 20.7
     }
   },
-  "renderedAt": "2026-12-16T06:16:18.434Z",
+  "renderedAt": "2026-12-17T00:20:22.278Z",
   "totals": {
     "lessons": 24,
     "subjects": 5,
@@ -6601,7 +6601,7 @@
     "instructionClips": 5,
     "measured": 530,
     "decoded": 530,
-    "bytes": 20704369,
-    "seconds": 4904.349
+    "bytes": 22451526,
+    "seconds": 5332.649
   }
 }

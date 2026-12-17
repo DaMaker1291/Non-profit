@@ -98,7 +98,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Kila kanuni inaonekana unapoandika nakala. Kanuni ya kuzidisha inaunganisha makundi mawili ya nakala. Kanuni ya kugawanya inaondoa nakala. Kanuni ya kipeo cha kipeo huhesabu makundi ya nakala.",
+        "a ni namba isiyojulikana, bila kipimo; kipeo kinaonyesha ni mara ngapi namba hiyo inazidishwa yenyewe. Inasema kwamba a² × a³ = a⁵ kwa sababu mraba na mchemraba huunganisha nakala, na (a²)³ = a⁶ kwa sababu vipeo huzidishwa.",
       notation:
         "a² × a³ = (a·a)(a·a·a) = a⁵   ·   a⁵ ÷ a² = a³   ·   (a²)³ = a⁶   ·   3a² × 4a³ = 12a⁵",
       caption:
@@ -108,7 +108,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Orodha ya vipeo inayoshuka inaonyesha vipeo vya sifuri na hasi. Vinaendeleza mfumo huo huo. Si ufafanuzi mpya.",
+        "Kipeo chanya huonyesha kuzidisha namba yenyewe, na kipeo cha sifuri huonyesha 1. Inaonyesha kwamba 2⁵ = 32, 2⁰ = 1, na vipeo hasi kama 2⁻¹ = 1/2 humaanisha kugawanya.",
       notation:
         "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4   ·   kila muhula ni uliotangulia ukigawanywa kwa 2",
       caption:
@@ -118,7 +118,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Kipeo cha sehemu kinasomwa kwa sehemu mbili. Asili huchukua mzizi. Kisha kiasi huinua matokeo kwa kipeo.",
+        "a ni namba isiyojulikana, bila kipimo; kipeo cha sehemu kinaonyesha mzizi kama mzizi wa pili au wa tatu. Inasema kwamba 16³⁄⁴ = (⁴√16)³ = 8 na aᵐ⁄ⁿ = (ⁿ√a)ᵐ, kwa hiyo mzizi huchukuliwa kwanza.",
       notation:
         "16³⁄⁴ = (⁴√16)³ = 2³ = 8   ·   27²⁄³ = (³√27)² = 3² = 9   ·   aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
       caption:

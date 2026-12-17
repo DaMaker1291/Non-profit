@@ -101,37 +101,37 @@ export const BIOLOGY_PHOTOSYNTHESIS: AuthoredLesson = {
       id: "r1",
       kind: "biology.process",
       body:
-        "Chlorophyll in the chloroplast absorbs light. The light energy drives two jobs. It splits water and fixes carbon dioxide into glucose. Oxygen leaves the leaf by diffusion. Its concentration inside the leaf is higher than outside.",
+        "C is carbon; H is hydrogen; O is oxygen. The equation says light energy drives six carbon dioxide and six water molecules to make one glucose and six oxygen molecules.",
       notation: "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
       caption:
-        "Light energy drives the arrow. Take the light away and the process stops. Every reactant is still there.",
+        "Light energy powers the reaction. Without light the reaction stops, even if carbon dioxide and water are still there.",
     },
     {
       id: "r2",
       kind: "biology.structure-function",
       body:
-        "Palisade cells sit near the top of the leaf. They are packed with chloroplasts. They sit high so that they catch the most light first.",
+        "Palisade cells are the leaf's upper layer, packed with chloroplasts (the green structures that absorb light). The diagram shows this layer sitting at the top so that it catches the most light first.",
       notation: "palisade mesophyll: chloroplast-dense, upper layer",
       caption:
-        "The structure serves the function. Chloroplasts at the bottom would catch far less light. Building the leaf would cost the same.",
+        "Chloroplasts lower in the leaf would catch far less light. Putting the light-absorbing cells at the top makes the leaf better at photosynthesis.",
     },
     {
       id: "r3",
       kind: "biology.structure-function",
       body:
-        "Stomata sit on the underside of the leaf. Air spaces lie between the spongy cells, so that gas has a short, moist path.",
+        "Stomata are tiny leaf openings, mostly underneath, which let gas spread quickly because air spaces give a short, moist path. The diagram shows a large surface and a short path for gas.",
       notation: "stoma + air space: short diffusion path, large surface area",
       caption:
-        "Diffusion needs a gradient and a short path. The leaf's structure gives both. A thick, dry leaf would photosynthesise poorly, even in full sun.",
+        "Gas spreads easily through the leaf's short, moist air path. A thick, dry leaf would take in carbon dioxide much more slowly, even in full sun.",
     },
     {
       id: "r4",
       kind: "biology.experiment",
       body:
-        "Pondweed sits at 10, 20, 30 and 40 cm from a lamp. Someone counts the oxygen bubbles for one minute at each distance. Temperature and carbon dioxide are held constant. The plant rests before each count.",
+        "Pondweed sits 10, 20, 30 and 40 cm from a lamp while oxygen bubbles are counted for one minute at each distance. The results show the rate at each distance because temperature and carbon dioxide are held constant and the plant rests before each count.",
       notation: "distance 10, 20, 30, 40 cm · bubbles per minute recorded · other factors controlled",
       caption:
-        "Bubble count stands in for rate. The controlled variables are what let you blame the distance. Without them, the warmth or the carbon dioxide could be the cause.",
+        "Counting bubbles measures the rate of photosynthesis. Keeping temperature and carbon dioxide the same means any change can be blamed on distance from the lamp.",
     },
   ],
 

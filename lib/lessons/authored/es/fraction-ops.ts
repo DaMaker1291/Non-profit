@@ -97,27 +97,27 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Las dos fracciones se reescriben en doceavos. Las cuentas ahora se refieren al mismo tamaño de parte.",
+        "La ecuación reescribe 1/3 y 1/4 en doceavos para sumar partes del mismo tamaño. Dice que 4/12 + 3/12 = 7/12.",
       notation: "1/3 + 1/4 = 4/12 + 3/12 = 7/12",
       caption:
-        "El numerador y el denominador se multiplicaron por el mismo número. Los valores no cambiaron. Solo cambió el tamaño de las partes.",
+        "Multiplicar numerador y denominador por el mismo número cambia el tamaño de las partes, no el valor. Por eso 1/3 + 1/4 = 7/12.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Un rectángulo cortado en cinco columnas y tres filas. Tres de las cinco columnas están sombreadas. Dos de las tres filas están sombreadas. El cruce es seis quinceavos del entero.",
+        "El modelo de área muestra 2/3 de 3/5 como el cruce sombreado de una cuadrícula de 15 partes. La ecuación dice que el cruce es 6/15, que se simplifica a 2/5.",
       notation: "2/3 × 3/5 = 6/15 = 2/5",
       caption:
-        "El cruce es la parte de una parte. La cuadrícula muestra por qué las cuentas se multiplican. Son dos de las tres filas, dentro de tres de las cinco columnas.",
+        "El cruce es la parte de una parte. Hay dos filas de tres sombreadas dentro de tres columnas de cinco, así que se multiplican los numeradores y los denominadores.",
     },
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Dos tercios marcados en sextos. Cada tercio son dos sextos. Así que dos tercios son cuatro sextos.",
+      body: "La recta numérica marca 2/3 en sextos: cada tercio son dos sextos y dos tercios son cuatro sextos. La división dice que caben 4 veces 1/6 en 2/3.",
       notation: "2/3 ÷ 1/6 = 4",
       caption:
-        "Cuenta los sextos hasta dos tercios. Hay cuatro. Esa es la división respondida como pregunta de encaje. No necesitas invertir nada.",
+        "Contar los sextos hasta dos tercios da cuatro. Esa es la respuesta de 2/3 ÷ 1/6 sin invertir nada.",
       figure: {
         spec: {
           kind: "number-line",

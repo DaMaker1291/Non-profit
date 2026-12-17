@@ -141,7 +141,7 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "The square on the hypotenuse equals the sum of the two leg squares. The hypotenuse sits opposite the right angle.",
+        "a and b are the legs (cm); c is the hypotenuse (cm). The theorem says a² + b² = c², with squared meaning times itself, so legs 6 and 8 give c² = 100 and c = 10.",
       notation:
         "a² + b² = c²   ·   legs 6 and 8 → c² = 36 + 64 = 100 → c = 10",
       caption:
@@ -156,7 +156,7 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "To find a leg, rearrange the theorem before you substitute. Subtract the known leg's square from the hypotenuse's square.",
+        "a and b are the legs (cm); c is the hypotenuse (cm). The theorem says a² = c² − b², so c = 13 and b = 5 give a² = 144 and a = 12; squared means times itself.",
       notation:
         "a² = c² − b²   ·   c = 13, b = 5 → a² = 169 − 25 = 144 → a = 12",
       caption:
@@ -166,7 +166,7 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       id: "r3",
       kind: "maths.proof",
       body:
-        "This is the converse. Test the longest side. If its square equals the sum of the other two squares, the triangle is right-angled.",
+        "A triangle has sides 9, 12 and 15 cm. Squared means multiplied by itself: 9² + 12² = 81 + 144 = 225 = 15², so the converse of Pythagoras says it is right-angled.",
       notation:
         "9² + 12² = 81 + 144 = 225 = 15²   →   right-angled, with the right angle opposite the 15 cm side",
       caption:
@@ -176,7 +176,7 @@ export const MATHS_PYTHAGORAS: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body:
-        "A Pythagorean triple is three whole numbers that fit the rule. Every multiple of a triple is another triple.",
+        "A Pythagorean triple is three whole numbers that fit a² + b² = c², where squared means multiplied by itself, such as 3, 4, 5. The list shows that multiplying every side by the same number keeps the rule true, so 6-8-10 is double 3-4-5 and 5-12-13 and 8-15-17 also fit.",
       notation:
         "3² + 4² = 5²   ·   6-8-10 = 2 × (3-4-5)   ·   5² + 12² = 13²   ·   8² + 15² = 17²",
       caption:

@@ -99,7 +99,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "Fara da jaka uku da ma'auni biyar a matsayin ɗaya. Ma'auni ashirin suna a ɗayan matsayin. Cire ma'auni biyar daga kowane matsayi. Rarraba goma sha biyar da suka rage a kan jaka ukun.",
+        "x shi ne lambar da ba a sani ba, babu raka'a. Ka'idar tana nuna 3x+5=20 → 3x=15 → x=5; cire 5 daga kowane gefe da raba da 3 suna kiyaye daidaito.",
       notation: "3x + 5 = 20  →  3x = 15  →  x = 5",
       caption:
         "Kowace kibiya aiki ɗaya ce a kan gefe biyu. Ma'auni yana daidaita a kowane mataki. Don haka daidaiton ƙarshe yana bayanin x ɗaya da na farko.",
@@ -121,7 +121,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "Idan x yana a gefe biyu, fara deben ɓangaren x mafi ƙanƙanta. Sai ɓangarorin x su zauna a gefe ɗaya. Lambobin kuma su zauna a ɗayan gefen.",
+        "x shi ne lambar da ba a sani ba, babu raka'a. Ka'idar tana nuna 5x+3=2x+18 → 3x+3=18 → x=5 bayan an cire 2x da 3 sannan a raba da 3.",
       notation: "5x + 3 = 2x + 18  →  3x + 3 = 18  →  3x = 15  →  x = 5",
       caption:
         "Debe 2x a gefe biyu. Ɓangaren x ya bar gefen dama, kuma daidaito yana nan. Abin da ya rage daidaito ne mai matakai biyu.",
@@ -130,7 +130,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Ana iya faɗaɗa baka, ko a raba shi. Hanyoyi biyu duk suna kai wa daraja ɗaya. Dukansu suna yin aiki halal a kan dukan daidaiton.",
+        "x shi ne lambar da ba a sani ba, babu raka'a. Ka'idar tana nuna 3(x+2)=15 → 3x+6=15 → x=3, ko kuma raba da 3: x+2=5 → x=3.",
       notation: "3(x + 2) = 15  →  3x + 6 = 15  →  x = 3   ·   ko kuma   x + 2 = 5  →  x = 3",
       caption:
         "Hanyoyin biyu sun bambanta a kamanni, amma dukansu suna amfani da ma'auni. Hanya mafi gajarta zaɓi ne da ya shafi lambobin. Ba wata doka dabam ba ce.",

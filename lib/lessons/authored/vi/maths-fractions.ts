@@ -96,16 +96,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Lượng tương tự, được viết theo ba cách. Mỗi dòng là một số. Không ai trong số họ là một tổng.",
+      "body": "Ba phần tư, 0,75 và 75% cùng chỉ một lượng. Đẳng thức cho biết ba cách viết này bằng nhau.",
       "notation": "3/4 = 0,75 = 75%",
-      "caption": "Ba phần tư, 0,75 và bảy mươi lăm phần trăm. Cả ba nằm tại cùng một điểm trên trục số. Các dấu bằng đều đúng. Chỉ có cách viết thay đổi."
+      "caption": "Cả ba giá trị nằm cùng một điểm trên trục số. Chúng chỉ khác cách viết."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Hai thanh có cùng kích thước. Thanh trên có bốn phần và ba phần được tô màu. Thanh dưới có tám phần và sáu phần được tô màu. Cả hai thanh hiển thị cùng một lượng được tô màu. Đó là ý nghĩa của ba phần tư bằng sáu phần tám.",
+      "body": "Hai thanh dài bằng nhau, một thanh chia 4 phần và tô 3 phần, thanh kia chia 8 phần và tô 6 phần. Hình cho biết hai thanh tô cùng một lượng nên 3/4 = 6/8.",
       "notation": "3/4 = 6/8",
-      "caption": "Chia đôi mỗi phần tư. Bạn nhận được gấp đôi số mảnh, mỗi mảnh nhỏ bằng một nửa. Số phần tô màu không đổi. Vì vậy, nhân cả tử số và mẫu số với 2 vẫn giữ nguyên giá trị.",
+      "caption": "Gấp đôi mỗi phần tư thành hai phần tám. Số phần tô màu cũng gấp đôi từ 3 lên 6, nên giá trị không đổi.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -185,8 +185,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Dòng từ 0 đến 1. Nó đánh dấu một nửa, rồi một phần tư, rồi một phần tám. Ba phần tư nằm ở ba phần tư chặng đường. Năm phần tám nằm ngay giữa.",
-      "caption": "Vị trí là kích thước. Năm phần tám đã qua một nửa. Năm là hơn một nửa của tám. Bạn có thể thấy điều đó nếu không có số đáy chung.",
+      "body": "Trục số từ 0 đến 1 chia các đoạn thành nửa, phần tư và phần tám. Hình cho biết 5/8 nằm bên phải 1/2 đúng 1/8 đơn vị.",
+      "caption": "Ba phần tư nằm ở ba phần tư chặng đường. Năm phần tám vượt qua một nửa đúng một phần tám.",
       "figure": {
         "spec": {
           "kind": "number-line",

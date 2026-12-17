@@ -86,7 +86,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.area-model",
       body:
-        "Gridi ya mraba mia moja. Miraba kumi na tano imetiwa rangi. Gridi ni kizima. Kila mraba ni asilimia moja. Sehemu iliyotiwa rangi ni sehemu ya kizima.",
+        "Gridi ya mraba mia moja ina miraba kumi na tano iliyotiwa rangi, ambayo ni 15% ya kizima. Inaonyesha kwamba 15% ya 40 ni 6 kwa sababu kila mraba mmoja wa asilimia una thamani ya 0.4.",
       notation: "15% of 40 = 6",
       caption:
         "Miraba kumi na tano kati ya mia moja ni kumi na tano ya mia. Ikitekelezwa kwa arobaini, kila mraba una thamani ya 0.4. Kumi na tano kati ya hizo hufanya 6.",
@@ -111,7 +111,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.expression",
-      body: "Kugawanya asilimia katika sehemu ambazo ni rahisi kupata. Hakuna kikokotoo kinachohitajika.",
+      body: "15% ya 40 inaweza kugawanywa kuwa 10% na 5%, ambazo ni rahisi kuhesabu. Inasema kwamba 10% ya 40 ni 4, 5% ya 40 ni 2, na 4 + 2 = 6.",
       notation: "15% of 40 = 10% + 5% = 4 + 2 = 6",
       caption:
         "Kumi kwa asilimia ni moja ya kumi ya kiasi. Tano kwa asilimia ni nusu ya hiyo. Njia ya kugawanya na kizidishi 0.15 vinakubaliana.",
@@ -119,7 +119,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Kupanda na kushuka kwa kiasi sawa ni vizidishi viwili. Kuzidisha kunavyoonyesha kwa nini havifutani.",
+      body: "Kupandisha bei kwa 20% ni kuzidisha kwa 1.2, na kushusha kwa 20% ni kuzidisha kwa 0.8. Inaonyesha kwamba 40 × 1.2 × 0.8 = 38.40, si 40, kwa sababu asilimia hizo mbili hufanya kazi kwa msingi tofauti.",
       notation: "40 × 1.2 × 0.8 = 38.40",
       caption:
         "Kizidishi cha pili kinafanya kazi kwa bei iliyopandishwa, si kwa mwanzo. Pamoja vinatoa 0.96 ya mwanzo, si 1.",

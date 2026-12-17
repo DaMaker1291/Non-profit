@@ -132,60 +132,60 @@ export const CHEMISTRY_COVALENT_BONDING: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "The same counting rule produces every common formula in this lesson. Carbon needs four bonds, nitrogen three, oxygen two and hydrogen one. A double bond uses two of an atom's bonds; a triple bond uses three.",
+        "C, H, N and O are carbon, hydrogen, nitrogen and oxygen. The diagram shows bonds as shared pairs: carbon forms four, nitrogen three, oxygen two and hydrogen one.",
       notation:
         "H₂: H–H (1 shared pair)   ·   CH₄: four C–H bonds (4 pairs)   ·   NH₃: three N–H bonds and one lone pair on N   ·   H₂O: two O–H bonds and two lone pairs on O   ·   CO₂: O=C=O (4 shared pairs in total)   ·   N₂: N≡N (3 shared pairs)",
       caption:
-        "Count bonds, not atoms. Carbon dioxide has two oxygen atoms but four shared pairs, because each C=O bond is a double bond. The molecular formula alone would not tell you that.",
+        "Count bonds, not atoms. Carbon dioxide has two oxygen atoms but four shared pairs because each C=O is a double bond.",
     },
     {
       id: "r2",
       kind: "chemistry.particle-model",
       body:
-        "A dot-and-cross diagram is an electron bookkeeping diagram. One atom's outer electrons are dots and the other's are crosses; the pair in the overlap is shared. In water, oxygen brings six outer electrons and each hydrogen brings one, so the molecule has four pairs around oxygen: two bonding pairs and two lone pairs.",
+        "H and O are hydrogen and oxygen, both with no unit; a dot (•) is one outer electron. The diagram shows two H atoms sharing a pair, and each H counts the shared pair as a full duet.",
       notation:
         "H• + •H → H:H   ·   O with 2 H: two O–H bonding pairs and two lone pairs on O   ·   each H counts the shared pair as a full duet",
       caption:
-        "The shared pair belongs to both atoms for the purpose of counting a full shell. That is why one pair can complete two atoms at once, and why the bond is not an electron transfer.",
+        "The shared pair belongs to both atoms when counting a full outer shell. That is why one pair completes two atoms at once, and why this bond is sharing, not electron transfer.",
     },
     {
       id: "r3",
       kind: "chemistry.formula",
       body:
-        "Bond order is the number of shared pairs between the same two atoms. More shared pairs mean a shorter, stronger bond. The effect is not the same as placing two separate single bonds side by side, and it restricts rotation around the bond.",
+        "C is carbon, with no unit. The diagram shows one, two and three shared pairs for single, double and triple bonds: more pairs mean a shorter, stronger bond between the same two carbon atoms.",
       notation:
         "single: 1 pair   ·   double: 2 pairs   ·   triple: 3 pairs   ·   C–C > C=C > C≡C in length, and C–C < C=C < C≡C in strength (for the same pair of atoms)",
       caption:
-        "A C=C bond is one bond of order two. It is shorter and stronger than a C–C single bond, and the two carbon atoms cannot rotate freely relative to each other.",
+        "A double bond is two shared pairs between the same two carbon atoms; it is shorter and stronger than a single bond, and the atoms cannot rotate freely.",
     },
     {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "In a simple molecular substance, the strong covalent bonds are inside each molecule and the weak attractions are between molecules. Melting and boiling overcome the forces between molecules; the molecules themselves stay intact. There are no free ions or delocalised electrons, so the substance does not conduct.",
+        "The diagram shows strong covalent bonds inside each molecule and weak intermolecular forces between molecules, so melting or boiling separates molecules without breaking covalent bonds. With no free ions or delocalised electrons, the substance does not conduct electricity.",
       notation:
         "inside a molecule: strong covalent bonds   ·   between molecules: weak intermolecular forces   ·   boiling: molecules separate, covalent bonds do not break",
       caption:
-        "Steam is still H₂O. Boiling water overcomes the attractions between water molecules, not the O–H bonds inside them. This is why a molecular substance can have strong bonds and a low boiling point at the same time.",
+        "Steam is still water. Boiling overcomes attractions between water molecules, not the covalent bonds inside them; that is why strong bonds can sit in a substance with a low boiling point.",
     },
     {
       id: "r5",
       kind: "chemistry.particle-model",
       body:
-        "Diamond and graphite have the same atoms but different networks. Diamond's tetrahedral network has no free electrons. Graphite's layers contain delocalised electrons and are held together by weak forces, so the layers slide and the electrons conduct along them.",
+        "C, O and Si are carbon, oxygen and silicon, with no unit; D means dimensional in 3-D and has no unit. The diagram shows diamond and graphite as carbon networks: diamond is rigid in 3-D, while graphite has layers and delocalised electrons, and SiO₂ is a giant covalent network.",
       notation:
         "diamond: C bonded to 4 C in 3-D, all electrons localised, hard, does not conduct   ·   graphite: C bonded to 3 C in layers, one delocalised electron per C, soft, conducts along the layer   ·   SiO₂: Si–O network, high melting point, does not conduct",
       caption:
-        "The property follows the structure. Graphite is soft because its layers slide and conducts because its delocalised electrons move; diamond is hard because its network is rigid in three dimensions and has no mobile electrons.",
+        "Graphite is soft because its layers slide and conducts because its delocalised electrons move along the layers; diamond is hard because its 3-D network is rigid and has no mobile electrons.",
     },
     {
       id: "r6",
       kind: "chemistry.equation",
       body:
-        "A covalent bond can be written as an equation in which two atoms contribute one electron each to the same shared pair. The equation is a bookkeeping statement: the atoms remain distinct, but the pair is counted in both outer shells. For hydrogen, two hydrogen atoms form one H–H bond.",
+        "H is hydrogen, with no unit; a dot (•) is one outer electron. The equation shows two hydrogen atoms sharing one electron each to form one single bond, H–H.",
       notation: "H· + ·H → H–H   ·   one shared pair = one single bond",
       caption:
-        "The arrow does not mean the nuclei merge. It means the two atoms are now held together by the shared pair, and each hydrogen counts both electrons in that pair as its full duet.",
+        "The arrow does not mean the nuclei merge. It means the two atoms are held together by a shared pair, and each hydrogen counts both electrons as its full duet.",
     },
   ],
 

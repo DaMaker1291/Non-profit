@@ -97,7 +97,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.equation",
       body:
-        "Le méthane brûle complètement dans le dioxygène. Un carbone, quatre hydrogènes et quatre oxygènes se trouvent de chaque côté.",
+        "C est le carbone, H l'hydrogène et O l'oxygène. La notation montre que CH₄ + 2O₂ → CO₂ + 2H₂O conserve un carbone, quatre hydrogènes et quatre oxygènes de chaque côté.",
       notation: "CH₄ + 2O₂ → CO₂ + 2H₂O",
       caption:
         "Les coefficients sont les quantités. Change le deux devant O₂ et l'oxygène n'est plus équilibré. Change l'indice dans H₂O et tu obtiens du peroxyde d'hydrogène, pas de l'eau.",
@@ -106,7 +106,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "chemistry.equation",
       body:
-        "Le propane brûle complètement. Équilibre d'abord le carbone. Puis l'hydrogène. Compte l'oxygène en dernier.",
+        "C est le carbone, H l'hydrogène et O l'oxygène. La notation montre que C₃H₈ + 5O₂ → 3CO₂ + 4H₂O équilibre trois carbones, huit hydrogènes et dix oxygènes.",
       notation: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
       caption:
         "Le carbone impose trois CO₂. L'hydrogène impose quatre H₂O. Il reste à compter l'oxygène. Trois fois deux plus quatre fois un font dix atomes d'oxygène. Cela fait cinq molécules O₂.",
@@ -115,7 +115,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.particle-model",
       body:
-        "La même réaction dessinée avec des particules. Un méthane et deux molécules de dioxygène sont à gauche. Un dioxyde de carbone et deux molécules d'eau sont à droite. Chaque atome peut être suivi de gauche à droite.",
+        "C est le carbone, H l'hydrogène et O l'oxygène. La notation montre qu'une molécule de CH₄ et deux molécules de O₂ donnent une molécule de CO₂ et deux molécules de H₂O.",
       notation: "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (nombre de particules)",
       caption:
         "Rien n'est créé. Rien ne disparaît. Les atomes sont réarrangés. L'équation avec des symboles compresse ce dessin en une ligne.",
@@ -123,7 +123,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r4",
       kind: "chemistry.calculation",
-      body: "Les trois étapes qui mènent de la masse d'une substance à la masse d'une autre.",
+      body: "Mᵣ est la masse molaire relative sans unité, m la masse en g, n la quantité en mol. La notation montre que n = m / Mᵣ donne m = n × Mᵣ.",
       notation: "n = m / Mᵣ  →  rapport de l'équation équilibrée  →  m = n × Mᵣ",
       caption:
         "Divise par la masse molaire pour atteindre les moles. Applique le rapport de l'équation. Multiplie par l'autre masse molaire pour revenir aux grammes. Sauter la première étape est l'erreur que cette légende empêche.",

@@ -102,9 +102,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Tích có hai chữ số được chia theo giá trị vị trí. Việc mang theo được viết ra.",
+      "body": "23 gồm 20 và 3. Phép tính cho biết 23 × 4 bằng (20 × 4) + (3 × 4), tức 80 + 12 = 92.",
       "notation": "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
-      "caption": "Hình chữ nhật được chia thành hai mươi phần bốn và ba phần bốn. Mười hai từ số một thành một mười. Số mười đó đi vào cột hàng chục.",
+      "caption": "Ta nhân riêng 20 với 4 được 80, rồi nhân 3 với 4 được 12. Cộng 80 và 12 lại được 92.",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -134,16 +134,16 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "hình chữ nhật rộng mười bốn và cao hai mươi ba. Hàng chục và hàng đơn vị của mỗi số cắt nó thành bốn khối.",
+      "body": "10 + 4 = 14 và 20 + 3 = 23. Hình chữ nhật cho biết 14 × 23 được chia thành bốn phần: 200, 30, 80 và 12.",
       "notation": "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
-      "caption": "Bốn khối, bốn tích một phần. Khối 200 là khối được dịch chuyển hàng."
+      "caption": "Mỗi cạnh được tách theo hàng chục và hàng đơn vị. Bốn ô của hình chữ nhật có diện tích 200, 30, 80 và 12."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Bốn lần nhảy trong số hai mươi ba. Nhóm chúng thành bốn lần nhảy trong số hai mươi và bốn lần nhảy trong số ba lần.",
+      "body": "4 × 20 = 80 và 4 × 3 = 12. Trục số cho biết ta nhảy 4 lần 20 bước rồi 4 lần 3 bước, tổng cộng 92.",
       "notation": "4 × 20 = 80; 4 × 3 = 12; 80 + 12 = 92",
-      "caption": "Các bước nhảy không phải là bốn bước nhảy của 23 được vẽ theo tỉ lệ. Họ là bốn nhóm giống nhau, được chia theo giá trị vị trí. Bốn mươi đạt đến tám mươi. Bốn số ba thêm mười hai. Các phần nối lại vào lúc chín mươi hai."
+      "caption": "Bốn bước nhảy 20 bước đến 80. Bốn bước nhảy 3 bước thêm 12. Cộng lại ta đến 92."
     }
   ],
   "workedExamples": [

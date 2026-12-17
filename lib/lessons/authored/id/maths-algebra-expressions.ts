@@ -88,16 +88,16 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Koefisien menghitung salinan satu yang tidak diketahui. Tiga kotak dan empat penghitung longgar adalah tiga salinan dari x ditambah empat. Mereka bukan digit tiga dan empat ditulis berdekatan.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Bentuk 3x + 4 berarti tiga salinan x ditambah 4, bukan angka 34.",
       "notation": "3x + 4",
-      "caption": "3 mengatakan ada tiga kotak. x menyebut apa yang ada di kotak. 4 menghitung jumlah yang longgar, jadi ini adalah keluarga terpisah."
+      "caption": "Koefisien 3 menunjukkan ada tiga kotak berisi x. Angka 4 berdiri terpisah sebagai empat satuan longgar."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "persegi panjang 3 unit memiliki lebar x dan 4. Ini dibagi menjadi dua sel. luas sel adalah 3x dan 12.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Model luas menunjukkan persegi panjang dengan lebar x dan 4 serta tinggi 3, sehingga luasnya 3x + 12.",
       "notation": "3(x + 4) = 3 × x + 3 × 4 = 3x + 12",
-      "caption": "Model area menunjukkan mengapa setiap istilah dalam kurung dikalikan. 12 bukan tambahan. itu adalah area sel kedua.",
+      "caption": "Setiap suku di dalam kurung dikalikan 3. Bagian 3 × 4 = 12 adalah luas sel kedua, bukan tambahan biasa.",
       "figure": {
         "spec": {
           "kind": "rectangle",
@@ -124,9 +124,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Mengumpulkan kelompok istilah seperti dengan bagian huruf pertama. Istilah x dan konstanta dihitung dalam keluarga terpisah. Kemudian mereka ditulis bersama-sama.",
+      "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Dengan mengelompokkan suku sejenis, persamaan menunjukkan (7x − 3x) + (4 + 9) = 4x + 13.",
       "notation": "7x + 4 − 3x + 9 = (7x − 3x) + (4 + 9) = 4x + 13",
-      "caption": "Istilah x menggabungkan menjadi empat salinan dari x. Konstan menggabungkan menjadi tiga belas. Dua hasil tetap terpisah, karena mereka menggambarkan berbagai jenis jumlah."
+      "caption": "Suku yang memuat x digabung menjadi 4x, sedangkan angka 4 dan 9 digabung menjadi 13. Kedua hasil itu tetap terpisah karena jenisnya berbeda."
     }
   ],
   "workedExamples": [

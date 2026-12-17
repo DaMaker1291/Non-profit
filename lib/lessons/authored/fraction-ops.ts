@@ -121,7 +121,7 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "Both fractions are rewritten in twelfths. The counts now refer to the same size of part.",
+      body: "Both fractions are rewritten in twelfths: one third is four twelfths and one quarter is three twelfths. The equation shows the parts are now the same size, so four twelfths plus three twelfths is seven twelfths.",
       notation: "1/3 + 1/4 = 4/12 + 3/12 = 7/12",
       caption:
         "Each top and bottom was multiplied by the same number. The values did not change. Only the size of the parts changed.",
@@ -130,7 +130,7 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "A rectangle cut into five columns and three rows. Three of the five columns are shaded. Two of the three rows are shaded. The overlap is six fifteenths of the whole.",
+        "A rectangle is cut into five columns and three rows, with three columns and two rows shaded. The overlap shows six fifteenths of the whole, which simplifies to two fifths.",
       notation: "2/3 × 3/5 = 6/15 = 2/5",
       caption:
         "The overlap is the part of a part. The grid shows why the counts multiply. It is two of the three rows, inside three of the five columns.",
@@ -138,7 +138,7 @@ export const MATHS_FRACTION_OPS: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Two thirds marked in sixths. Each third is two sixths. So two thirds is four sixths.",
+      body: "The number line marks two thirds in sixths: each third is two sixths, so two thirds is four sixths. The line shows four sixths fit into two thirds, so the division answer is four.",
       notation: "2/3 ÷ 1/6 = 4",
       caption:
         "Count the sixths up to two thirds. There are four. That is the division answered as a question about fit. You do not need to flip anything.",

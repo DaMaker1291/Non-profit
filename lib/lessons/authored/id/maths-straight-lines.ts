@@ -105,9 +105,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Persamaan ini menamakan nilai awal dan laju. Angka di depan x adalah gradien. Konstan adalah nilai ketika x = 0.",
+      "body": "x adalah nilai mendatar, tanpa satuan; y adalah nilai tegak, tanpa satuan. Persamaan y = 2x + 1 menunjukkan gradien 2 dan titik potong tegak 1, sehingga garis melalui (0, 1).",
       "notation": "y = 2x + 1 · gradient 2 · y-intercept 1 · through (0, 1)",
-      "caption": "Garis ini naik dua unit untuk setiap satu unit di seberang.",
+      "caption": "Gradien 2 berarti garis naik 2 satuan untuk setiap 1 satuan ke kanan. Garis memotong sumbu tegak di y = 1.",
       "figure": {
         "spec": {
           "kind": "scatter",
@@ -146,23 +146,23 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.graph",
-      "body": "Segitiga naik/jalan adalah gradien, ditarik di garis. kaki tegak adalah perubahan dalam y. kaki datar adalah perubahan dalam x.",
+      "body": "Segitiga kemiringan menunjukkan perubahan tegak dibagi perubahan mendatar. Dari (1, 3) ke (4, 9), naiknya 6 dan jalannya 3, sehingga gradiennya 6 ÷ 3 = 2.",
       "notation": "points (1, 3) and (4, 9) · rise 6 · run 3 · gradient 6 ÷ 3 = 2",
-      "caption": "Segitiga tidak mengubah garis. Itu membuat pembagian mudah dilihat. enam di atas tiga adalah gradien yang sama dengan dua di atas satu."
+      "caption": "Sisi tegak segitiga adalah perubahan y, yaitu 6, dan sisi datar adalah perubahan x, yaitu 3. Perbandingan 6 ÷ 3 sama dengan gradien garis."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Sebuah gradien tegak lurus adalah negatif berlawanan. Perkalikan dua gradien dan Anda mendapatkan −1. Produk itu adalah tanda sudut lurus.",
+      "body": "x adalah nilai mendatar, tanpa satuan; y adalah nilai tegak, tanpa satuan. Persamaan y = 2x + 1 menunjukkan gradien 2, sehingga gradien tegak lurusnya −1/2 karena 2 × (−1/2) = −1.",
       "notation": "y = 2x + 1 · perpendicular gradient = −1/2 · 2 × (−1/2) = −1",
-      "caption": "garis lurus jatuh setengah satuan untuk setiap satuan di seluruh. Anda perlu tanda minus dan yang saling. ubah hanya satu dan sudut tidak sudut lurus."
+      "caption": "Gradien tegak lurus adalah kebalikan yang tandanya dibalik: dari 2 menjadi −1/2. Hasil kali kedua gradien adalah −1."
     },
     {
       "id": "r4",
       "kind": "maths.expression",
-      "body": "Dua garis bertemu di mana nilai y mereka sama. Solusi persamaan itu dan Anda mendapatkan x dari persimpangan.",
+      "body": "d adalah jarak dalam km. Persamaan menunjukkan 5 + 0.2d = 2 + 0.5d diselesaikan menjadi 0.3d = 3, sehingga d = 10 km.",
       "notation": "5 + 0.2d = 2 + 0.5d → 3 = 0.3d → d = 10",
-      "caption": "Pada 10 km kedua tarif dikenakan biaya yang sama. Setiap persamaan adalah klaim tentang biaya."
+      "caption": "Pada jarak 10 km, kedua tarif biaya sama. Menyamakan kedua biaya menunjukkan 3 = 0.3d, jadi d = 10."
     }
   ],
   "workedExamples": [

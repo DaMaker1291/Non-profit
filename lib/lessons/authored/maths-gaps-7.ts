@@ -94,7 +94,7 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "Two chords crossing at P split each one into two parts. The two products are equal.",
+        "A, B, C and D are points on the circle (no unit); P is the intersection point (no unit). The theorem says the two products of chord parts are equal: PA × PB = PC × PD.",
       notation: "PA × PB = PC × PD",
       caption:
         "Chords AB and CD cross at P. With PA = 4, PB = 6 and PC = 3, the first product is 4 × 6 = 24. So PD = 24 ÷ 3 = 8. The second product is 3 × 8 = 24, so both chords agree.",
@@ -103,7 +103,7 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "A tangent and a secant share an external point. The tangent squared equals the outside part times the whole secant.",
+        "P is the outside point (no unit); T is the tangent point (no unit); A and B are secant points (no unit). The rule says PT² = PA × PB: squared means times itself; tangent squared equals outside times whole.",
       notation: "PT² = PA × PB",
       caption:
         "A tangent PT and a secant from P. The outside part PA is 4 and the whole secant PB is 9, so PT² = 4 × 9 = 36. The tangent is 6, because 6² = 36.",
@@ -112,7 +112,7 @@ export const MATHS_CIRCLE_GEOMETRY_ADV = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "The alternate segment theorem moves an angle. The angle between tangent and chord equals the angle in the opposite segment.",
+        "The diagram shows an angle between a tangent and a chord. The angle between the tangent and chord equals the angle in the alternate segment, the part of the circle on the other side of that chord.",
       notation: "angle between tangent and chord = angle in the alternate segment",
       caption:
         "The tangent meets a chord at the point of contact. The angle between them equals the angle in the alternate segment. That angle stands on the same chord. This rule gives an angle, not a length.",
@@ -435,7 +435,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "A base-2 numeral is a sum of powers of two. Only the positions with a 1 contribute.",
+        "A base-2 numeral uses digits 0 and 1, and each place is a power of two: 1, 2, 4, 8. The equation shows 1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11.",
       notation: "1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11",
       caption:
         "The places from the right are 1, 2, 4 and 8. The zero in the fours place means that power is not used.",
@@ -444,7 +444,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "A base-16 numeral uses A to F for ten to fifteen. Each digit is multiplied by a power of sixteen.",
+        "A₁₆ is the hexadecimal digit A, worth ten, with no unit; places are powers of sixteen. The equation shows 2A₁₆ = 2×16 + 10×1 = 42, so 2 is worth thirty-two and A is worth ten.",
       notation: "2A₁₆ = 2×16 + 10×1 = 42",
       caption:
         "The symbol A stands for ten. The numeral is not “twenty-A”; it is a place-value expression.",
@@ -453,7 +453,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "Repeated division by the target base gives the digits. Each digit is a remainder. Read them from last to first.",
+        "Repeated division by 2 gives the digits of a base-2 numeral as remainders. The example shows 42 ÷ 2 giving remainders 0, 1, 0, 1, 0, 1; read them from last to first to get 101010₂.",
       notation: "42 ÷ 2: remainders 0, 1, 0, 1, 0, 1 ⇒ 101010₂",
       caption:
         "The first remainder is the least significant digit. Reading the remainders in the order produced would reverse the number.",
@@ -462,7 +462,7 @@ export const MATHS_NUMBER_BASES = defineGapLesson({
       id: "r4",
       kind: "maths.expression",
       body:
-        "Every hexadecimal digit is one four-bit pattern. The table below joins the two notations. In a group of four, the leading zeros are part of the pattern. They are not decoration. A group of four bits is called a nibble.",
+        "A, B, C, D, E and F are the hex digits for ten, eleven, twelve, thirteen, fourteen and fifteen, with no unit. The table shows each hex digit as a four-bit pattern, so grouping binary digits in fours from the right lets you replace each group with one hex digit.",
       notation:
         "0 = 0000   1 = 0001   2 = 0010   3 = 0011\n4 = 0100   5 = 0101   6 = 0110   7 = 0111\n8 = 1000   9 = 1001   A = 1010   B = 1011\nC = 1100   D = 1101   E = 1110   F = 1111",
       caption:
@@ -756,7 +756,7 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       id: "r1",
       kind: "maths.expression",
       body:
-        "AND is true only when both inputs are true. OR is true when at least one input is true.",
+        "P and Q are statements that are either true or false, with no unit. The rule says P AND Q is true only when both are true, while P OR Q is true when at least one is true.",
       notation: "P AND Q; P OR Q",
       caption:
         "For P true and Q false, P AND Q is false. P OR Q is true on that same row. The two connectives differ here and on no other row of the four.",
@@ -765,7 +765,7 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       id: "r2",
       kind: "maths.expression",
       body:
-        "An implication is false in one case only. The premise is true and the conclusion is false.",
+        "P and Q are statements that are either true or false, with no unit. The rule says P → Q means 'if P then Q', and it is false only when P is true and Q is false.",
       notation: "P → Q is false exactly when P is true and Q is false",
       caption:
         "The three other rows are true, and they include the rows where P is false. A promise is not broken when its premise never happens, so the implication still stands.",
@@ -774,7 +774,7 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       id: "r3",
       kind: "maths.expression",
       body:
-        "De Morgan's law rewrites a negated conjunction as a disjunction of negations.",
+        "P and Q are statements that are either true or false, with no unit. The rule says NOT (P AND Q) = (NOT P) OR (NOT Q): negating 'both' means at least one is false.",
       notation: "NOT (P AND Q) = (NOT P) OR (NOT Q)",
       caption:
         "The two expressions have identical truth columns. That match is what equivalence means. A truth table proves the match by covering all four rows at once.",
@@ -783,7 +783,7 @@ export const MATHS_LOGIC_MATHS = defineGapLesson({
       id: "r4",
       kind: "maths.expression",
       body:
-        "A truth table is a grid. It has one row per combination of inputs. The table below holds all four rows for two propositions. Read across a row to evaluate each compound statement.",
+        "P is a statement with no unit; Q is a statement with no unit; T is the true value with no unit; F is the false value with no unit. The truth table shows one row for each pair of inputs, evaluating P AND Q, P OR Q and P → Q.",
       notation:
         "P  Q  |  P AND Q  |  P OR Q  |  P → Q\nT  T  |    T      |    T     |    T\nT  F  |    F      |    T     |    F\nF  T  |    F      |    T     |    T\nF  F  |    F      |    F     |    T",
       caption:

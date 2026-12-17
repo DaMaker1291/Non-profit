@@ -102,7 +102,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "The written sum, with the exchange recorded above the tens column.",
+      body: "The written sum shows forty-seven plus twenty-five. The ones add to twelve, so two ones stay and one ten is carried to the tens column.",
       notation: "47 + 25 = 72",
       caption:
         "Seven ones and five ones make twelve ones. Two ones stay in the ones column. One ten is carried into the tens column. The columns keep the kinds apart, so tens never mix with ones.",
@@ -111,7 +111,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Base-ten blocks for both numbers. Four tens and seven ones sit beside two tens and five ones. The seven loose ones and five loose ones make a new rod. Two cubes are left over.",
+        "Four tens and seven ones plus two tens and five ones make seven tens and two ones. The picture shows ten ones trading for one rod, so the total stays the same.",
       notation: "4 tens + 7 ones  +  2 tens + 5 ones  =  7 tens + 2 ones",
       caption:
         "Ten unit cubes become one rod, so the picture is an exchange. The carried one belongs in the tens column. It is a ten, not a single one, so it joins the other tens.",
@@ -119,7 +119,7 @@ export const MATHS_ADDITION: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "Adding twenty-five in two jumps, tens first and then ones.",
+      body: "The number line adds twenty-five in two jumps: first forty-seven plus twenty makes sixty-seven, then plus five makes seventy-two. The jumps show addition as movement along the line.",
       notation: "47 → 67 → 72",
       caption:
         "Forty-seven plus twenty is sixty-seven. Then plus five more is seventy-two. Jumps on the line show addition as movement and as a mental method written down.",

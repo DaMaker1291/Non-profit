@@ -110,7 +110,7 @@ export const MATHS_DATA_CHARTS: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "A frequency table becomes a bar chart. Each count is the height of its bar. The bars start at zero, so their lengths stay in step with the counts.",
+        "The bar chart shows each count as a bar height: football 12, netball 8, swimming 5, athletics 3. All bars start at zero, so heights match counts; the total is 28.",
       notation:
         "football 12 · netball 8 · swimming 5 · athletics 3 · total 28 · scale 0 to 12, step 2",
       caption:
@@ -120,7 +120,7 @@ export const MATHS_DATA_CHARTS: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "A pie chart turns each group's share into an angle. The circle is the total. So every angle is share × 360°, and the angles add to 360°.",
+        "The pie chart shows each share of the 60 learners as an angle out of 360°: walk 90°, bus 144°, car 72°, cycle 54°. The angles add to 360°, and 24 bus users are 40%.",
       notation:
         "travel to school, 60 learners: walk 15, bus 24, car 12, cycle 9   ·   angles 90°, 144°, 72°, 54°   ·   sum 360°   ·   bus = 40%",
       caption:
@@ -130,7 +130,7 @@ export const MATHS_DATA_CHARTS: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Two values can look almost equal or three times apart. It depends where the bar axis starts. The numbers do not change. The lengths do.",
+        "The chart shows cycling rising from 32 to 36, a true change of +4 or 12.5%. On an axis from 30 to 40 the bar heights are 2 and 6, which looks three times taller.",
       notation:
         "cycling 32 → 36   ·   true change +4 = 12.5%   ·   axis 0–40: heights 80% and 90%   ·   axis 30–40: heights 2 and 6 = 3×",
       caption:
