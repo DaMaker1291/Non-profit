@@ -75,15 +75,15 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "A multiplicação junta grupos iguais",
       paragraphs: [
-        "A multiplicação é uma forma rápida de juntar grupos iguais. Quatro grupos de três formam doze. Cada grupo tem exatamente a mesma quantidade. A adição repetida dá o mesmo total aqui. Três mais três mais três mais três é doze. Sete responderia quatro mais três. Essa é outra pergunta. Um quadro é outra imagem da mesma coisa. Imagine quatro fileiras com três fichas em cada fileira. O produto é a contagem total de fichas. Aqui o produto é doze.",
-        "A tabuada guarda esses fatos. Saber que seis vezes sete são quarenta e dois economiza tempo depois. Você pode fatorar, estimar e perceber padrões rapidamente. Você não reconstrói cada produto do zero. Um fato memorizado libera sua atenção para o método escrito. Os fatores são os números que você multiplica. Em quatro vezes três, os fatores são quatro e três. Trocar a ordem deles não altera a resposta. Isso se chama lei comutativa.",
+        "A multiplicação é uma forma rápida de juntar grupos iguais. Quatro grupos de três formam doze. Cada grupo tem exatamente a mesma quantidade. A adição repetida dá o mesmo total aqui. Três mais três mais três mais três é doze. Sete seria quatro mais três. Essa é outra conta. Um quadro de fileiras e colunas é outra imagem da mesma coisa. Imagine quatro fileiras com três fichas em cada fileira. O produto é a contagem total de fichas. Aqui o produto é doze.",
+        "A tabuada guarda esses fatos. Saber que seis vezes sete são quarenta e dois economiza tempo depois. Você pode fatorar, estimar e perceber padrões rapidamente. Você não reconstrói cada produto do zero. Um fato memorizado libera sua atenção para o método escrito. Os fatores são os números que você multiplica. Em quatro vezes três, os fatores são quatro e três. Trocar a ordem deles não altera a resposta. Isso se chama propriedade comutativa.",
       ],
     },
     {
       heading: "Decomponha por valor posicional",
       paragraphs: [
-        "Vinte e três vezes quatro parece difícil no começo. Vinte e três não é um fato que a tabuada guarda. Então decomponha em vinte e três. Decompor significa separar por valor posicional. Quatro grupos de vinte formam oitenta. Quatro grupos de três formam doze. Oitenta mais doze formam noventa e dois. A separação é justa porque as partes voltam a formar vinte e três. Cada parte recebe o mesmo multiplicador, quatro. A lei distributiva justifica esse passo.",
-        "O método da grade desenha a mesma separação como um retângulo. Imagine um retângulo com vinte e três de comprimento e quatro de largura, cortado em dois. Um bloco é vinte por quatro, que contém oitenta. O outro é três por quatro, que contém doze. Somar os dois blocos dá noventa e dois. A multiplicação curta escreve o mesmo cálculo em colunas. Quando quatro vezes três dá doze, o doze transborda da coluna das unidades. Dez unidades viram uma dezena, então o um é transportado. Depois essa dezena é somada à coluna das dezenas. O transporte funciona porque dez unidades são iguais a uma dezena. É uma troca, não uma regra mágica. O método da grade pressupõe que cada algarismo mantém seu valor posicional. Essa suposição trata vinte como duas dezenas, não como um dois.",
+        "Vinte e três vezes quatro parece difícil no começo. Vinte e três não é um fato que a tabuada guarda. Então decomponha 23 em 20 e 3. Decompor significa separar por valor posicional. Quatro grupos de vinte formam oitenta. Quatro grupos de três formam doze. Oitenta mais doze formam noventa e dois. A separação é justa porque as partes voltam a formar vinte e três. Cada parte recebe o mesmo multiplicador, quatro. A propriedade distributiva justifica esse passo.",
+        "O método da grade desenha a mesma separação como um retângulo. Imagine um retângulo com vinte e três de comprimento e quatro de largura, cortado em dois. Um bloco mede 20 por 4 e vale 80. O outro mede 3 por 4 e vale 12. Somar os dois blocos dá noventa e dois. A multiplicação armada escreve o mesmo cálculo em colunas. Quando 4 × 3 = 12, escrevemos o 2 na coluna das unidades e transportamos 1 dezena para a coluna das dezenas. O transporte funciona porque dez unidades são iguais a uma dezena. É uma troca, não uma regra mágica. O método da grade pressupõe que cada algarismo mantém seu valor posicional. Essa suposição trata vinte como duas dezenas, não como um dois.",
       ],
     },
     {
@@ -96,7 +96,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Preveja o tamanho antes de calcular",
       paragraphs: [
-        "A multiplicação nem sempre torna um número maior. Multiplicar por um número menor que um toma uma fração da quantidade. Metade de metade é um quarto, então 0,5 vezes 0,5 é 0,25. Isso é quatro vezes menor que 0,5 vezes 2. O método escrito continua valendo. Multiplique os algarismos como números inteiros e depois coloque a vírgula. Conte as casas decimais dos dois fatores para colocá-la. Cinco décimos vezes cinco décimos tem duas casas decimais na resposta. Uma estimativa rápida pega uma vírgula fora do lugar. Quarenta vezes trinta é mil e duzentos, então uma resposta com quatro algarismos se encaixa. O mesmo princípio vale para a multiplicação longa com decimais.",
+        "A multiplicação nem sempre torna um número maior. Multiplicar por um número menor que um toma uma fração da quantidade. Metade de metade é um quarto, então 0,5 vezes 0,5 é 0,25. 0,25 é um quarto do resultado de 0,5 × 2, que é 1. O método escrito continua valendo. Multiplique os algarismos como números inteiros e depois coloque a vírgula. Conte as casas decimais dos dois fatores para colocá-la. Cinco décimos vezes cinco décimos dá vinte e cinco centésimos, com duas casas decimais na resposta. Uma estimativa rápida pega uma vírgula fora do lugar. Quarenta vezes trinta é mil e duzentos, então uma resposta com quatro algarismos se encaixa. O mesmo princípio vale para a multiplicação longa com decimais.",
       ],
     },
   ],
@@ -138,7 +138,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         {
           move: "Decomponha 23 em 20 e 3 antes de multiplicar.",
           why:
-            "Vinte e três não é um fato que você sabe de cor. Vinte e três são. A decomposição transforma um produto difícil em dois fáceis.",
+            "Vinte e três não é um fato da tabuada. Decompor 23 em 20 e 3 transforma um produto difícil em dois fáceis.",
         },
         {
           move: "Multiplique cada parte por 4. Vinte vezes quatro dá 80. Três vezes quatro dá 12.",
@@ -182,9 +182,9 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "m1",
       belief: "A segunda linha do método escrito é o produto das unidades escrito de novo.",
       whyItFails:
-        "A segunda linha é multiplicada pelo algarismo das dezenas. Então cada algarismo nela é dez vezes maior. Vinte e três vezes o 1 em quatorze é duzentos e trinta. Não é vinte e três. Deixar o deslocamento de fora perde duzentos. Então 23 vezes 14 dá 115, cerca de um terço da resposta verdadeira.",
+        "A segunda linha é multiplicada pelo algarismo das dezenas. Então cada algarismo nela é dez vezes maior. Vinte e três vezes o 1 em quatorze é duzentos e trinta. Não é vinte e três. Deixar o deslocamento de fora perde duzentos. Assim, quem esquece o deslocamento obtém 115, cerca de um terço da resposta verdadeira.",
       correction:
-        "Escreva um zero na coluna das unidades da segunda linha. Ou comece uma coluna à esquerda. Diga em voz alta que a linha conta dezenas. O posicionamento é a matemática. Não é uma escolha de layout.",
+        "Escreva um zero na coluna das unidades da segunda linha. Ou comece uma coluna à esquerda. Diga em voz alta que a linha conta dezenas. O posicionamento faz parte da conta. Não é uma escolha de layout.",
       contrast: {
         wrong: "23 × 14 = 23 + 92 = 115",
         right: "23 × 14 = 230 + 92 = 322",
@@ -196,7 +196,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       whyItFails:
         "A multiplicação aumenta uma quantidade só quando o multiplicador é maior que um. Metade de metade é um quarto. Então 0,5 vezes 0,5 é 0,25. Isso é menor que qualquer um dos fatores. Um fator é um dos números que você multiplica. Um aluno que pensa o contrário aceita uma vírgula no lugar errado. 2,5 cabe na expectativa. 0,25 não.",
       correction:
-        "Preveja o tamanho antes de calcular. Dois décimos de três décimos devem ser menor que três décimos. Se os algarismos dão uma resposta maior, a vírgula está no lugar errado. A previsão pega isso.",
+        "Preveja o tamanho antes de calcular. O produto de dois décimos por três décimos deve ser menor que três décimos. Se os algarismos dão uma resposta maior, a vírgula está no lugar errado. A previsão pega isso.",
       contrast: {
         wrong: "0,5 × 0,5 = 2,5, porque multiplicar torna os números maiores",
         right: "0,5 × 0,5 = 0,25, porque metade de metade é um quarto",
@@ -284,7 +284,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "Decompõe 43 em 40 e 3, mantendo o valor de dezena do 4.",
         "Usa 27 × 40 = 1.080 e 27 × 3 = 81, depois soma para obter 1.161.",
       ],
-      check: { accepted: ["1161", "1,161"] },
+      check: { accepted: ["1161", "1,161", "1.161"] },
     },
   ],
 

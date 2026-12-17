@@ -31,7 +31,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Explicar e calcular expoentes zero, negativos e fracionários. Deduzi-los da propriedade da divisão e do inverso da multiplicação.",
+        "Explicar e calcular expoentes zero, negativos e fracionários. Deduzir cada um a partir da propriedade da divisão e do inverso da multiplicação.",
       evidence:
         "O aluno deduz a⁰ = 1 de aⁿ ÷ aⁿ, calcula 2⁻³ como 1/8 e calcula 27²⁄³ como 9 tirando primeiro a raiz cúbica e depois elevando ao quadrado, dizendo qual número é a raiz e qual é a potência.",
     },
@@ -59,7 +59,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Uma folha de papel tem cerca de 0.1 mm de espessura. Dobre-a ao meio dez vezes. A pilha teria 0.1 × 2¹⁰ = 102.4 mm de espessura. Isso é mais ou menos a largura da sua mão. A pilha tem 1024 camadas. Não tem 10 × 2 = 20 camadas. O número pequeno elevado aqui se chama expoente. O expoente conta quantas cópias você multiplica. Então uma duplicação repetida cresce muito mais rápido que uma adição repetida. A mesma notação mostra por que 2⁵ × 2³ = 2⁸. Mas 2⁵ + 2³ é 40. A propriedade da multiplicação junta cópias. A adição não.",
+      "Uma folha de papel tem cerca de 0.1 mm de espessura. Dobre-a ao meio dez vezes. A pilha teria 0.1 × 2¹⁰ = 102.4 mm de espessura. Isso é mais ou menos a largura da sua mão. A pilha tem 1024 camadas. Não tem 10 × 2 = 20 camadas. O número 10 escrito em cima do 2 se chama expoente. O expoente conta quantas cópias você multiplica. Então uma duplicação repetida cresce muito mais rápido que uma adição repetida. A mesma notação mostra por que 2⁵ × 2³ = 2⁸. Mas 2⁵ + 2³ é 40. A propriedade da multiplicação junta cópias. A adição não.",
     why:
       "Um expoente não é uma operação nova. É uma forma curta de escrever multiplicação repetida. Por isso as propriedades são simples. Pegue a² × a³. Escrevendo, aparecem cinco cópias de a, então as contagens se somam. Dividir a⁵ por a² cancela duas delas. (a²)³ são três grupos de duas cópias. As propriedades valem só quando a base é a mesma. Cópias de números diferentes não podem ser contadas juntas. Expoentes zero, negativos e fracionários não são três exceções separadas. A potência a⁰ vem de dividir uma potência por ela mesma. A potência a⁻² vem de continuar a subtração abaixo de zero. A potência a¹⁄² vem de perguntar qual número multiplicado por ele mesmo dá a. A lição termina com uma verificação para qualquer afirmação duvidosa. Coloque um número pequeno. Calcule os dois lados.",
   },

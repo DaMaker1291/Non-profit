@@ -31,6 +31,7 @@ import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { vietnameseTitleFor } from "@/lib/lessons/authored/vi";
 import { spanishNextLesson, spanishTitleFor } from "@/lib/lessons/authored/es";
 import { frenchNextLesson, frenchTitleFor } from "@/lib/lessons/authored/fr";
+import { portugueseNextLesson, portugueseTitleFor } from "@/lib/lessons/authored/pt";
 import { ctitle } from "@/lib/content-i18n";
 import { assessmentItemMarks, isGradable, orderedAssessmentItems } from "@/lib/lesson-assessment";
 import { assessmentIntro, assessmentResultTemplates, nextLessonLabel } from "@/lib/lesson-assessment-i18n";
@@ -448,13 +449,17 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     ? spanishNextLesson(conceptId)?.conceptId ?? null
     : language === "fr"
       ? frenchNextLesson(conceptId)?.conceptId ?? null
-      : navigation?.next?.id ?? null;
-  const nextHref = nextLessonId ? `/concepts/${nextLessonId}${language === "es" ? "?lang=es" : language === "fr" ? "?lang=fr" : ""}` : null;
+      : language === "pt"
+        ? portugueseNextLesson(conceptId)?.conceptId ?? null
+        : navigation?.next?.id ?? null;
+  const nextHref = nextLessonId ? `/concepts/${nextLessonId}${language === "es" ? "?lang=es" : language === "fr" ? "?lang=fr" : language === "pt" ? "?lang=pt" : ""}` : null;
   const nextTitle = nextLessonId
     ? language === "es"
       ? spanishTitleFor(nextLessonId) ?? ctitle("es", nextLessonId)
       : language === "fr"
         ? frenchTitleFor(nextLessonId) ?? ctitle("fr", nextLessonId)
+        : language === "pt"
+          ? portugueseTitleFor(nextLessonId) ?? ctitle("pt", nextLessonId)
         : navigation?.next?.title ?? ""
     : "";
   const passPercent = Math.round(PUBLIC_REVIEW_THRESHOLD * 100);
@@ -472,7 +477,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     nextLabel: nextLessonLabel(language),
   };
 
-  const audioFigure = audioFigureFor(lesson, language === "en" || language === "es" || language === "fr" ? planFor(conceptId)?.figure ?? null : null);
+  const audioFigure = audioFigureFor(lesson, language === "en" || language === "es" || language === "fr" || language === "pt" ? planFor(conceptId)?.figure ?? null : null);
   const audioFrames = isAudioSubject(lesson.subject) && hasRecordedAudio(language) && audioFigure
     ? audioFramesFor(lesson, audioFigure, language)
     : [];
@@ -495,7 +500,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   const chromeData = {
     taughtYes: taughtLabels.yes,
     taughtNo: taughtLabels.notQuite,
-    taughtAnswerPrefix: language === "es" ? "La respuesta es " : language === "fr" ? "La réponse est " : "The answer is ",
+    taughtAnswerPrefix: language === "es" ? "La respuesta es " : language === "fr" ? "La réponse est " : language === "pt" ? "A resposta é " : "The answer is ",
     title: chrome.title,
     lead: chrome.lead,
     listenRecap: chrome.listenRecap,
@@ -632,6 +637,11 @@ export function buildLessonHtml(
     // keeps French shaping and read-aloud voices correct, while formula blocks
     // stay isolated LTR.
     html = html.replace(/<html\b[^>]*>/i, '<html lang="fr" dir="ltr">');
+  } else if (language === "pt") {
+    // Portuguese uses Latin script and reads left to right. The language
+    // attribute keeps Portuguese shaping and read-aloud voices correct, while
+    // formula blocks stay isolated LTR.
+    html = html.replace(/<html\b[^>]*>/i, '<html lang="pt" dir="ltr">');
   }
 
   // Framework preloads/modulepreloads would still make the browser fetch JS.

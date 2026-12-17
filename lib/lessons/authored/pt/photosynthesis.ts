@@ -58,7 +58,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Uma batata fica em um armário escuro por um mês. Ela cresce um broto pálido e fino. A mesma batata em uma janela ensolarada cresce um broto curto e verde. A batata tinha a mesma energia armazenada nos dois lugares. No armário, ela não tinha luz.",
+      "Uma batata fica em um armário escuro por um mês. Ela produz um broto pálido e fino. A mesma batata em uma janela ensolarada produz um broto curto e verde. A batata tinha a mesma energia armazenada nos dois lugares. No armário, ela não tinha luz.",
     why:
       "A fotossíntese transforma energia luminosa em energia química na glicose. Tudo o que uma planta constrói começa ali. Toda cadeia alimentar também começa ali. Mas uma planta não é um painel solar que funciona só na luz. Ela também respira, o tempo todo, em todas as células. O equilíbrio entre essas duas velocidades explica a troca de gases da folha. Ela absorve um gás de dia e o outro à noite.",
   },
@@ -67,8 +67,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "A reação, e onde ela acontece",
       paragraphs: [
-        "A fotossíntese absorve dióxido de carbono e água. Usa energia da luz. Constrói glicose e libera oxigênio. A equação em palavras diz tudo isso em uma linha. Dióxido de carbono mais água formam glicose mais oxigênio. A equação balanceada usa seis de cada. Seis dióxido de carbono mais seis água formam uma glicose e seis oxigênio. A reação acontece dentro dos cloroplastos. Um cloroplasto contém clorofila. A clorofila é o pigmento verde que absorve luz. Uma célula de raiz não tem cloroplastos. Então uma raiz não pode produzir seu próprio açúcar. As raízes dependem das folhas acima delas.",
-        "A glicose não é apenas combustível. Parte da glicose é usada imediatamente na respiração. Parte é transformada em amido e armazenada. O amido é como uma planta guarda açúcar para a noite. Parte vira celulose para as paredes celulares. Parte se une ao nitrogênio para formar aminoácidos. O oxigênio sai da planta como gás. O oxigênio vem da quebra da água. Não vem do dióxido de carbono. Esse detalhe vale pontos em uma prova. O oxigênio sai da folha por difusão. A concentração dentro da folha é maior que fora. A difusão leva o oxigênio a favor desse gradiente.",
+        "A fotossíntese absorve dióxido de carbono e água. Usa energia da luz. Constrói glicose e libera oxigênio. A equação em palavras diz tudo isso em uma linha. Dióxido de carbono mais água formam glicose mais oxigênio. A equação balanceada usa seis de cada. Seis moléculas de dióxido de carbono mais seis moléculas de água formam uma molécula de glicose e seis moléculas de oxigênio. A reação acontece dentro dos cloroplastos. Um cloroplasto contém clorofila. A clorofila é o pigmento verde que absorve luz. Uma célula de raiz não tem cloroplastos. Então uma raiz não pode produzir seu próprio açúcar. As raízes dependem das folhas acima delas.",
+        "A glicose não é apenas combustível. Parte da glicose é usada imediatamente na respiração. Parte é transformada em amido e armazenada. O amido é como uma planta guarda açúcar para a noite. Parte vira celulose para as paredes celulares. Parte se une ao nitrogênio para formar aminoácidos. O oxigênio sai da planta como gás. O oxigênio vem da quebra da água. Não vem do dióxido de carbono. Esse detalhe aparece em muitas provas. O oxigênio sai da folha por difusão. A concentração dentro da folha é maior que fora. A difusão leva o oxigênio a favor desse gradiente.",
       ],
     },
     {

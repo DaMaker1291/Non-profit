@@ -77,8 +77,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Um zero mantém uma coluna aberta",
       paragraphs: [
-        "Agora veja três mil e quarenta. Um zero ocupa o lugar das centenas. Essa coluna não contém nada. O zero não é só uma ausência, porém. Ele mantém os outros algarismos nos lugares certos. Apague esse zero e todos os algarismos à sua esquerda deslizam para a direita. Três mil e quarenta viraria trezentos e quatro. É uma quantidade muito diferente. Essa ideia supõe que você lê os algarismos da esquerda para a direita em colunas fixas. O zero é um marcador de posição e faz trabalho de verdade. Um número sem ele é um número novo. Nunca é uma forma abreviada do antigo.",
-        "Outra armadilha é acreditar que mais algarismos significa uma quantidade maior. Novecentos e noventa e nove tem três algarismos. Mil tem quatro, e é maior. Agora tente o contrário com um número mais curto. Noventa e nove é mais curto que cem e é menor. O comprimento sozinho nunca decide uma comparação. Encontre a coluna à esquerda que não está vazia. Compare os algarismos ali primeiro. Só se eles forem iguais você avança para a coluna seguinte. Essa única coluna vale mais que todas as colunas à sua direita juntas. Por isso ela resolve a maioria das comparações na hora.",
+        "Agora veja três mil e quarenta. Um zero ocupa o lugar das centenas. Essa coluna não contém nada. O zero não é só uma ausência, porém. Ele mantém os outros algarismos nos lugares certos. Apague esse zero e todos os algarismos à sua esquerda deslizam para a direita. Três mil e quarenta viraria trezentos e quarenta. É uma quantidade muito diferente. Essa ideia supõe que você lê os algarismos da esquerda para a direita em colunas fixas. O zero é um marcador de posição e faz um trabalho importante. Um número sem ele é um número novo. Nunca é uma forma abreviada do antigo.",
+        "Outra armadilha é acreditar que mais algarismos significa uma quantidade maior. Novecentos e noventa e nove têm três algarismos. Mil tem quatro, e é maior. Agora tente o contrário com um número mais curto. Noventa e nove é mais curto que cem e é menor. O comprimento sozinho nunca decide uma comparação. Encontre a coluna à esquerda que não está vazia. Compare os algarismos ali primeiro. Só se eles forem iguais você avança para a coluna seguinte. Essa única coluna vale mais que todas as colunas à sua direita juntas. Por isso ela resolve a maioria das comparações na hora.",
       ],
     },
   ],
@@ -168,7 +168,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         {
           move: "Mantenha o zero no número original: 3.040. Ele mantém a coluna das centenas aberta entre o 3 e o 4.",
           why:
-            "Sem esse zero os algarismos deslizam para a direita. O número passa a ser lido como trezentos e quatro. O zero faz um trabalho. Não representa uma quantidade.",
+            "Sem esse zero os algarismos deslizam para a direita. O número passa a ser lido como trezentos e quarenta. O zero faz um trabalho importante. Não representa uma quantidade.",
         },
       ],
       answer: "3.040 = 3.000 + 40, e o zero mantém a coluna das centenas aberta",
@@ -180,7 +180,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "m1",
       belief: "O número mais longo é sempre o maior.",
       whyItFails:
-        "O comprimento conta colunas. Uma coluna pode estar vazia ou ser pequena. Novecentos e noventa e nove tem três algarismos. Mil tem quatro. Mesmo assim mil é maior. O comprimento ignora quanto vale cada coluna.",
+        "O comprimento conta colunas. Uma coluna pode estar vazia ou ser pequena. Novecentos e noventa e nove têm três algarismos. Mil tem quatro. Mesmo assim mil é maior. O comprimento ignora quanto vale cada coluna.",
       correction:
         "Compare a coluna mais à esquerda que não está vazia. Ela supera todas as colunas à sua direita. Então decide antes de você ler qualquer outro algarismo.",
       contrast: {
@@ -192,7 +192,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "m2",
       belief: "Um zero não acrescenta nada, então pode ser retirado do número.",
       whyItFails:
-        "O zero não tem valor próprio. Mas ele mantém uma coluna aberta. Retire-o e todos os algarismos à sua direita deslizam uma coluna para a esquerda. Então cada algarismo passa a valer outra coisa. Três mil e quarenta vira trezentos e quatro.",
+        "O zero não tem valor próprio. Mas ele mantém uma coluna aberta. Retire-o e todos os algarismos à sua direita deslizam uma coluna para a esquerda. Então cada algarismo passa a valer outra coisa. Três mil e quarenta vira trezentos e quarenta.",
       correction:
         "Leia o zero como uma instrução sobre a coluna. Ele não é uma quantidade. Diz que esta coluna está vazia. Não diz que você pode apagar a coluna.",
       contrast: {
@@ -245,7 +245,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "Escreve quatro algarismos, com as mesmas colunas que 3.040.",
         "Mantém o zero entre o 3 e o 4, para que o 4 fique na coluna das dezenas em vez de deslizar para as centenas.",
       ],
-      check: { accepted: ["3040", "3,040"] },
+      check: { accepted: ["3040", "3,040", "3.040"] },
     },
     {
       id: "a2",
@@ -253,7 +253,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       prompt:
         "Um aluno diz que 999 é maior que 1.000 porque tem três algarismos preenchidos e 1.000 tem só um. Explique o que há de errado nesse raciocínio.",
       modelAnswer:
-        "Contar algarismos preenchidos compara colunas como se todas valessem o mesmo. As colunas não são iguais: o 1 em 1.000 vale mil, que é mais que novecentas, nove dezenas e nove unidades somadas. A coluna mais à esquerda que não está vazia decide a comparação.",
+        "Contar algarismos preenchidos compara colunas como se todas valessem o mesmo. As colunas não são iguais: o 1 em 1.000 vale mil, que é mais que novecentos e noventa e nove. A coluna mais à esquerda que não está vazia decide a comparação.",
       marking: [
         "Afirma que as colunas têm valores diferentes, e não contam todas igual.",
         "Identifica a coluna dos milhares como maior que as centenas, dezenas e unidades juntas.",
@@ -264,11 +264,11 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "a3",
       kind: "constructed-response",
       prompt:
-        "Em 452, o 5 é movido uma casa para a esquerda. Diga seu novo valor. Explique por que o valor mudou nesse fator.",
+        "Em 452, o 5 é movido uma casa para a esquerda. Diga seu novo valor. Explique por que o valor mudou nessa mudança de coluna.",
       modelAnswer:
         "Passa a valer 500 em vez de 50. O 5 sai da coluna das dezenas para a coluna das centenas. Cada coluna vale dez vezes a coluna à sua direita, então o mesmo algarismo na coluna seguinte à esquerda vale dez vezes mais: cinco dezenas viram cinco centenas.",
       marking: [
-        "Dá 500, não 50 ou 5.",
+        "Escreve 500, não 50 ou 5.",
         "Explica a mudança como passagem da coluna das dezenas para a das centenas.",
         "Afirma a relação de dez para um entre colunas vizinhas.",
       ],

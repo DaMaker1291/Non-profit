@@ -107,13 +107,14 @@ function localizedAudioRoot(subject: AudioSubject | string, language = "en"): st
   if (language === "ha") return `/audio/ha/${subject}`;
   if (language === "es") return `/audio/es/${subject}`;
   if (language === "fr") return `/audio/fr/${subject}`;
+  if (language === "pt") return `/audio/pt/${subject}`;
   return language === "bn" ? `/audio/bn/${subject}` : audioRoot(subject);
 }
 
 /** Languages with checked-in recorded frames. Other translated lessons only
  *  have the English audio root, so a public page must not play that as if it
  *  were the lesson's own language. */
-export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn", "es", "fr"];
+export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn", "es", "fr", "pt"];
 
 export function hasRecordedAudio(language = "en"): boolean {
   return RECORDED_AUDIO_LANGS.includes(language);
@@ -190,6 +191,14 @@ export function markedCheckInstructions(subject: AudioSubject | string, language
     return `Ceci est la vérification notée de ${names[subject] ?? subject}. Écoute la question, puis choisis une réponse. ` +
       "Tu peux réécouter la question et les réponses avec le bouton de son à côté. " +
       "Ta réponse est notée dès que tu la choisis. Ensuite, la page t'explique ce que signifie ta réponse.";
+  }
+  if (language === "pt") {
+    const names: Record<string, string> = {
+      maths: "matemática", chemistry: "química", physics: "física", biology: "biologia", computing: "computação",
+    };
+    return `Esta é a verificação avaliada de ${names[subject] ?? subject}. Ouça a pergunta e escolha uma resposta. ` +
+      "Você pode ouvir a pergunta e as alternativas de novo pelo botão de som ao lado. " +
+      "Sua resposta é corrigida assim que você escolhe. Depois a página explica o que sua resposta significa.";
   }
   return `This is the marked ${subject} check. Listen to the question, then choose one answer. ` +
     "You can hear the question and the answers again with the sound button beside it. " +

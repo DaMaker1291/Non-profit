@@ -77,22 +77,22 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       heading: "Some o canto e depois tire-o de volta",
       paragraphs: [
         "Às vezes a constante já está lá. Em x² + 6x + 5 a constante é 5, não 9. Uma constante é um número sem x. Some 9 para formar o quadrado perfeito. Depois subtraia 9 na mesma hora. Então a escrita é (x² + 6x + 9) − 9 + 5. As duas mudanças se cancelam. O valor é o mesmo para todo x. O parêntese agora é um quadrado perfeito. Os números que sobram podem ser juntados.",
-        "A resposta é (x + 3)² − 4. O parêntese é o quadrado completado. O −4 é o que sobrou. O 9 somado sai, e o 5 entra. O coeficiente é o número na frente de x. A regra cabe em uma linha. Pegue metade do coeficiente de x. Eleve essa metade ao quadrado. Coloque a metade no parêntese. Subtraia o quadrado da constante. Para x² + 6x + 5 a metade é 3. Seu quadrado é 9. Depois 5 − 9 = −4. A forma é (x + 3)² − 4.",
+        "A resposta é (x + 3)² − 4. O parêntese é o quadrado completado. O −4 é o que sobrou. O 9 somado é subtraído, e o 5 original entra na conta. O coeficiente é o número na frente de x. A regra cabe em uma linha. Pegue metade do coeficiente de x. Eleve essa metade ao quadrado. Coloque a metade no parêntese. Subtraia o quadrado da constante. Para x² + 6x + 5 a metade é 3. Seu quadrado é 9. Depois 5 − 9 = −4. A forma é (x + 3)² − 4.",
         "O sinal da metade segue o sinal do termo com x. Para x² − 6x a metade é −3. Então o parêntese é (x − 3)². O quadrado que você subtrai ainda é 9. Escrever (x + 3)² para x² − 6x não é um pequeno deslize. Desenvolva e o termo do meio é +6x. O sinal está errado, então a expressão mudou. Uma linha de desenvolvimento pega esse erro. Por isso o método termina com uma conferência, não com uma resposta decorada.",
       ],
     },
     {
       heading: "O quadrado completado mostra o ponto de virada",
       paragraphs: [
-        "Um quadrado nunca é negativo. (x + 3)² é zero em x = −3. É positivo em todos os outros pontos. Então (x + 3)² − 4 é pelo menos −4. Ele atinge −4 só quando o parêntese é zero. Isso acontece em x = −3. Então o ponto de virada é (−3, −4). O ponto de virada é o ponto mais baixo ou mais alto da curva. A reta vertical que passa por ele é o eixo de simetria. A curva se espelha dos dois lados dessa reta. Este é um mínimo, e você não precisou de tabela nem de desenho. O número depois do parêntese é o valor mínimo. O número que zera o parêntese é a coordenada x. Seu sinal é o oposto do sinal do parêntese.",
+        "Um quadrado nunca é negativo. (x + 3)² é zero em x = −3. É positivo em todos os outros pontos. Então (x + 3)² − 4 é pelo menos −4. Ele atinge −4 só quando o parêntese é zero. Isso acontece em x = −3. Então o ponto de virada é (−3, −4). O ponto de virada é o ponto mais baixo ou mais alto da curva. A reta vertical que passa por ele é o eixo de simetria. A curva se espelha dos dois lados dessa reta. Este é um mínimo, e você não precisou de tabela nem de desenho. Quando o quadrado é somado, o número depois do parêntese é o valor mínimo. O número que zera o parêntese é a coordenada x. Seu sinal é o oposto do sinal do parêntese.",
         "Se o quadrado é subtraído, a resposta vira. 5 − (x − 2)² tem máximo 5 em x = 2. O quadrado é pelo menos zero, e você o tira. Então o topo da curva é 5. O sinal na frente do parêntese decide mínimo ou máximo. O sinal dentro do parêntese decide a coordenada x. Mantenha esses dois sinais separados. Essa é a maior parte da habilidade.",
       ],
     },
     {
       heading: "O mesmo movimento resolve equações",
       paragraphs: [
-        "Completar o quadrado também resolve equações que não fatoram. Comece com x² + 4x + 1 = 0. Uma equação tem sinal de igual e pede os valores de x. Escreva o lado esquerdo como (x + 2)² − 3. Passe o −3 para o outro lado: (x + 2)² = 3. Um quadrado igual a 3 tem duas raízes quadradas. Uma raiz quadrada é o número que, elevado ao quadrado, dá o valor. As raízes são +√3 e −√3. Então x + 2 = √3 ou x + 2 = −√3. Isso dá x = −2 + √3 ou x = −2 − √3. Tomar só a raiz positiva perde uma resposta. É a mesma perda de tirar o ± da fórmula resolutiva.",
-        "A fórmula resolutiva é este processo feito uma vez com letras. Uma equação do 2.º grau é uma expressão com termo x². Divida por a. Complete o quadrado nos coeficientes gerais. A fórmula aparece com seu ± porque um quadrado tem duas raízes. Por isso a fórmula não precisa de outra prova para ser aceita. É este método com letras em vez de números. A parte dentro da raiz decide as duas raízes. Elas podem ser reais, repetidas ou inexistentes. O gráfico mostra o mesmo fato.",
+        "Completar o quadrado também resolve equações que não fatoram. Comece com x² + 4x + 1 = 0. Uma equação tem sinal de igual e pede os valores de x que a tornam verdadeira. Escreva o lado esquerdo como (x + 2)² − 3. Passe o −3 para o outro lado: (x + 2)² = 3. Um quadrado igual a 3 tem duas raízes quadradas. Uma raiz quadrada é o número que, elevado ao quadrado, dá o valor. As raízes são +√3 e −√3. Então x + 2 = √3 ou x + 2 = −√3. Isso dá x = −2 + √3 ou x = −2 − √3. Tomar só a raiz positiva perde uma resposta. É a mesma perda de tirar o ± da fórmula resolutiva.",
+        "A fórmula resolutiva é este processo feito uma vez com letras. Uma equação do 2.º grau é uma expressão com termo x². Divida por a. Complete o quadrado nos coeficientes gerais. A fórmula aparece com seu ± porque um quadrado tem duas raízes. Por isso a fórmula não precisa de outra prova para ser aceita. É este método com letras em vez de números. O discriminante, a parte sob a raiz, decide se há duas raízes reais distintas, uma raiz real repetida ou nenhuma raiz real. O gráfico mostra o mesmo fato.",
       ],
     },
   ],
@@ -136,7 +136,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "x e y representam as coordenadas em unidades, sem unidade. A figura mostra que y = (x + 3)² − 4 é uma parábola com ponto de virada em (−3, −4), porque o quadrado zera em x = −3.",
+        "x e y representam as coordenadas de um ponto, sem unidade. A figura mostra que y = (x + 3)² − 4 é uma parábola com ponto de virada em (−3, −4), porque o quadrado zera em x = −3.",
       notation: "y = (x + 3)² − 4   ·   ponto de virada (−3, −4)",
       caption:
         "O quadrado é zero em x = −3, então o ponto mais baixo fica ali. O −4 depois do parêntese move a curva inteira 4 unidades para baixo. Então −4 é o valor mínimo.",
@@ -333,7 +333,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "Eleva a metade ao quadrado para obter 36, que é o canto que falta.",
       ],
       check: {
-        accepted: ["36", "36.0"],
+        accepted: ["36", "36.0", "36,0"],
       },
     },
     {

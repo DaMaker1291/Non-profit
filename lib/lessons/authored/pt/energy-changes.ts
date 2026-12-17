@@ -67,9 +67,9 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Abra um aquecedor de mãos e ele fica quente. Quebre uma bolsa de gelo e ela fica fria. As duas são reações químicas. Nenhuma está ligada na tomada. A diferença é a direção da energia. No aquecedor de mãos, os produtos retêm menos entalpia que os reagentes. A energia que sobra sai como calor. Na bolsa de gelo, os produtos retêm mais. Essa energia extra vem da sua mão.",
+      "Ative um aquecedor de mãos e ele fica quente. Aperte uma bolsa de gelo instantânea e ela fica fria. As duas são reações químicas. Nenhuma está ligada na tomada. A diferença é a direção da energia. No aquecedor de mãos, os produtos retêm menos entalpia que os reagentes. A energia que sobra sai como calor. Na bolsa de gelo, os produtos retêm mais. Essa energia extra vem da sua mão.",
     why:
-      "As mudanças de energia são como a química se paga. Um combustível é útil porque queimá-lo libera energia. Uma bolsa de gelo é útil porque dissolver um sal absorve energia. A mesma contabilidade explica um perfil de reação. Explica por que o perfil tem uma colina. Explica por que um catalisador acelera uma reação. Ele não faz a reação liberar mais energia. Também explica um resultado de calorimetria. Uma variação de temperatura precisa ser dividida pela quantidade que reagiu. Uma única definição de exotérmico não responde a essas perguntas.",
+      "As mudanças de energia são a contabilidade da química. Um combustível é útil porque queimá-lo libera energia. Uma bolsa de gelo é útil porque dissolver um sal absorve energia. A mesma contabilidade explica um perfil de reação. Explica por que o perfil tem uma colina. Explica por que um catalisador acelera uma reação. Ele não faz a reação liberar mais energia. Também explica um resultado de calorimetria. Uma variação de temperatura precisa ser dividida pela quantidade que reagiu. Uma única definição de exotérmico não responde a essas perguntas.",
   },
 
   explanation: [
@@ -83,8 +83,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Quebrar ligações custa energia; formar ligações devolve",
       paragraphs: [
-        "Uma ligação covalente é uma organização estável de elétrons compartilhados. Separar os átomos custa energia. Então toda ligação quebrada nos reagentes é um custo. Formar uma nova ligação libera energia. Então toda ligação formada nos produtos é um pagamento. Uma reação é exotérmica quando os pagamentos são maiores que os custos. Quebrar uma ligação não libera energia. A contabilidade total simplesmente tem mais entradas que saídas.",
-        "As entalpias de ligação são médias. Cada uma é medida para uma ligação no estado gasoso. Então o total é uma estimativa, não um valor exato. A mesma ligação O–H tem entalpias ligeiramente diferentes na água e em um álcool. A tabela dá uma média de muitos compostos. O método prevê bem o sinal. Também prevê bem o tamanho aproximado. Não substitui um calorímetro quando é preciso um valor exato. O cálculo também supõe que toda ligação listada se rompe. Isso é verdade para os átomos. O mecanismo pode quebrar ligações diferentes.",
+        "Uma ligação covalente é uma organização estável de elétrons compartilhados. Separar os átomos custa energia. Então toda ligação quebrada nos reagentes é um custo. Formar uma nova ligação libera energia. Então toda ligação formada nos produtos é um pagamento. Uma reação é exotérmica quando os pagamentos são maiores que os custos. Quebrar uma ligação não libera energia. O saldo total simplesmente tem mais energia recebida do que gasta.",
+        "As energias de ligação são médias. Cada uma é medida para uma ligação no estado gasoso. Então o total é uma estimativa, não um valor exato. A mesma ligação O–H tem entalpias ligeiramente diferentes na água e em um álcool. A tabela dá uma média de muitos compostos. O método prevê bem o sinal. Também prevê bem o tamanho aproximado. Não substitui um calorímetro quando é preciso um valor exato. O cálculo também supõe que toda ligação listada se rompe. Isso é verdade para os átomos. O mecanismo pode quebrar ligações diferentes.",
       ],
     },
     {
@@ -138,7 +138,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "ΔH representa a variação de entalpia em kJ/mol; Σ representa a soma, sem unidade. A fórmula mostra que ΔH é a soma das energias das ligações quebradas menos a soma das ligações formadas.",
       notation: "ΔH = Σ(ligações quebradas) − Σ(ligações formadas)",
       caption:
-        "Para H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. A resposta é uma estimativa. As entalpias de ligação são médias, não valores desta reação.",
+        "Para H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol. A resposta é uma estimativa. As energias de ligação são médias, não valores desta reação.",
     },
   ],
 
@@ -154,7 +154,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
             "Quebrar ligações é o custo de energia. Conte toda ligação dos reagentes que se quebra antes de olhar para qualquer ligação dos produtos.",
         },
         {
-          move: "Some as entalpias de ligação: 436 + 243 = 679 kJ/mol absorvidos.",
+          move: "Some as energias de ligação: 436 + 243 = 679 kJ/mol absorvidos.",
           why:
             "Essas são médias para ligações gasosas. O total estima a energia necessária para separar os reagentes em átomos.",
         },

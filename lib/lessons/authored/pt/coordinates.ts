@@ -59,7 +59,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     hook:
       "Uma cidade é organizada em uma grade. A estação de trem fica no centro. Um amigo manda uma mensagem: 'me encontre em (3, 2)'. Três quadras a leste e duas ao norte é uma cafeteria. Duas quadras a leste e três ao norte é o canal. Os mesmos dois números nomeiam dois lugares diferentes. Coordenadas são um endereço. A ordem é a parte que diz em qual rua você entra primeiro.",
     why:
-      "Uma grade transforma um par de números em um lugar. Transforma uma equação em um conjunto de lugares. Por isso os gráficos são úteis. A figura não é enfeite. Ela guarda todo par que obedece a uma regra. Três perguntas tornam qualquer gráfico posterior legível. Qual número é horizontal e qual é vertical? O que significa uma coordenada zero? Qual quantidade a equação fixa? Um aluno que responde a essas três sabe marcar um ponto. Sabe testar se um ponto pertence a uma reta. Sabe distinguir uma reta horizontal de uma vertical. E sabe ler onde duas retas se cruzam. O cruzamento é o mesmo que resolver duas equações ao mesmo tempo.",
+      "Uma grade transforma um par de números em um lugar. Transforma uma equação em um conjunto de lugares. Por isso os gráficos são úteis. A figura não é enfeite. Ela guarda todos os pares que obedecem a uma regra. Três perguntas tornam qualquer gráfico posterior legível. Qual número é horizontal e qual é vertical? O que significa uma coordenada zero? Qual quantidade a equação fixa? Um aluno que responde a essas três sabe marcar um ponto. Sabe testar se um ponto pertence a uma reta. Sabe distinguir uma reta horizontal de uma vertical. E sabe ler onde duas retas se cruzam. O cruzamento é o mesmo que resolver duas equações ao mesmo tempo.",
   },
 
   explanation: [
@@ -74,13 +74,13 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       heading: "Uma equação é uma regra que diz quais pontos pertencem",
       paragraphs: [
         "y = 2x + 1 não nomeia uma figura. Afirma uma relação. Escolha um x, dobre-o e some um. O resultado é o y que pertence a ele. Escolha x = -1, 0, 1 e 2. Então y = -1, 1, 3 e 5. Os quatro pares satisfazem a regra. São (-1, -1), (0, 1), (1, 3) e (2, 5). Marque esses pares e una-os. Você obtém uma reta. A retidão é um fato sobre a regra. Cada passo de 1 em x soma um 2 constante em y. Uma curva que passa pelos pontos de uma regra linear mostra um erro de conta na tabela. Não é uma descoberta sobre a regra.",
-        "Um ponto pertence à reta exatamente quando suas duas coordenadas satisfazem a equação. Teste (2, 4). Substitua x = 2: 2(2) + 1 = 5. O y do ponto é 4. Então (2, 4) não pertence à reta. Fica uma unidade abaixo de (2, 5). O teste não é opcional. Um gráfico lido a olho pode errar por um quadrado. Uma tabela pode ter um deslize, e a figura então o desenha fielmente. A interseção com o eixo vertical é o ponto em que x = 0. Aqui é (0, 1). A reta cruza o eixo horizontal onde y = 0. Encontre isso resolvendo 2x + 1 = 0. Não leia da tabela.",
+        "Um ponto pertence à reta exatamente quando suas duas coordenadas satisfazem a equação. Teste (2, 4). Substitua x = 2: 2(2) + 1 = 5. O y do ponto é 4. Então (2, 4) não pertence à reta. Fica uma unidade abaixo de (2, 5). O teste não é opcional. Um gráfico lido a olho pode errar por uma unidade da grade. Uma tabela pode conter um erro, e a figura então o desenha fielmente. A interseção com o eixo vertical é o ponto em que x = 0. Aqui é (0, 1). A reta cruza o eixo horizontal onde y = 0. Encontre isso resolvendo 2x + 1 = 0. Não leia da tabela.",
       ],
     },
     {
       heading: "Retas horizontais e verticais fixam uma coordenada",
       paragraphs: [
-        "Uma reta cuja equação contém só y fixa a altura. Todo ponto de y = 3 tem y = 3, qualquer que seja seu x. Então (0, 3), (2, 3) e (-1, 3) pertencem a ela. A reta corre na horizontal. Uma reta cuja equação contém só x fixa a posição horizontal. Todo ponto de x = -2 tem x = -2. Então (-2, 0), (-2, 3) e (-2, -1) pertencem a ela. A reta corre na vertical. A letra da equação diz qual coordenada está presa. A coordenada presa decide a direção. Um y preso significa reta horizontal. Um x preso significa reta vertical.",
+        "Uma reta cuja equação contém só y fixa a altura. Todo ponto de y = 3 tem y = 3, qualquer que seja seu x. Então (0, 3), (2, 3) e (-1, 3) pertencem a ela. A reta é horizontal. Uma reta cuja equação contém só x fixa a posição horizontal. Todo ponto de x = -2 tem x = -2. Então (-2, 0), (-2, 3) e (-2, -1) pertencem a ela. A reta é vertical. A letra da equação diz qual coordenada está presa. A coordenada presa decide a direção. Um y preso significa reta horizontal. Um x preso significa reta vertical.",
         "Também é por isso que os eixos têm essas equações. O eixo horizontal é y = 0. O eixo vertical é x = 0. Não são duas retas a mais para memorizar. Os eixos são as retas em que uma coordenada é sempre zero. Uma reta como y = 2x passa pela origem. Substituir x = 0 dá y = 0. Uma reta como y = 2x + 1 não passa. Sua interseção com o eixo vertical é 1. Ler uma interseção no gráfico é uma substituição disfarçada. Conferir desse modo protege de um eixo mal rotulado. Também protege de uma escala irregular.",
       ],
     },
@@ -174,7 +174,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         {
           move: "A reta cruza o eixo vertical em (0, -1). Esse é o valor de y quando x = 0.",
           why:
-            "A interseção é um item da tabela, não um fato separado. A equação e a tabela devem dar o mesmo ponto.",
+            "A interseção é um dos itens da tabela, não um fato separado. A equação e a tabela devem dar o mesmo ponto.",
         },
         {
           move: "Teste (3, 4). Substitua x = 3 na regra: 2(3) - 1 = 5. O y do ponto é 4. Então (3, 4) não pertence à reta. (3, 5) pertence.",

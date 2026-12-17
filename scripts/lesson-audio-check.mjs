@@ -110,6 +110,19 @@ ok(N.spokenTextFr("1 dm³ = 1000 cm³").includes("un décimètre cube") && N.spo
 ok(N.spokenTextFr("I = 1 A").includes("un ampère"), "French speech: one ampere is un ampère");
 ok(CFG.hasRecordedAudio("fr"), "French audio: fr is a recorded-audio language");
 ok(CFG.lessonAudioPath("maths", "place-value", "start", "fr") === "/audio/fr/maths/place-value/start.m4a", "French audio: path is under /audio/fr");
+ok(!/⁻|₂|→/.test(N.spokenTextPt("2e⁻ H₂O CO₂ →")), "Portuguese speech: no symbol survives into the voice");
+ok(N.spokenTextPt("H₂O").includes("água"), "Portuguese speech: H₂O is água");
+ok(N.spokenTextPt("H₂O₂").includes("peróxido de hidrogênio") && !/água 2/.test(N.spokenTextPt("H₂O₂")), "Portuguese speech: H₂O₂ is peróxido de hidrogênio, not água 2");
+ok(N.spokenTextPt("6.02 × 10²³").includes("10 elevado a 23"), "Portuguese speech: 10²³ is 10 elevado a 23");
+ok(N.spokenTextPt("menos 9 < menos 4").includes("menor que"), "Portuguese speech: < is menor que");
+ok(N.spokenTextPt("menos 2 > menos 7").includes("maior que"), "Portuguese speech: > is maior que");
+ok(N.spokenTextPt("2H₂ + O₂ → 2H₂O").includes("duas moléculas de hidrogênio") && N.spokenTextPt("2H₂ + O₂ → 2H₂O").includes("duas moléculas de água"), "Portuguese speech: coefficients count molecules");
+ok(N.spokenTextPt("o propano C₃H₈").includes("o propano") && !/propano propano/.test(N.spokenTextPt("o propano C₃H₈")), "Portuguese speech: a named formula is not repeated");
+ok(N.spokenTextPt("1 mol de C₃H₈").includes("um mol") && N.spokenTextPt("1 mol de C₃H₈").includes("propano"), "Portuguese speech: one mole is um mol de propano");
+ok(N.spokenTextPt("1 dm³ = 1000 cm³").includes("um decímetro cúbico") && N.spokenTextPt("1 dm³ = 1000 cm³").includes("centímetros cúbicos"), "Portuguese speech: cubic units agree in number");
+ok(N.spokenTextPt("I = 1 A").includes("um ampère"), "Portuguese speech: one ampere is um ampère");
+ok(CFG.hasRecordedAudio("pt"), "Portuguese audio: pt is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "pt") === "/audio/pt/maths/place-value/start.m4a", "Portuguese audio: path is under /audio/pt");
 ok(N.sentenceCount("One. Two.") === 2 && N.sentenceCount("2.6. The answer") === 1, "speech: a decimal does not end a sentence");
 ok(F.shortCaption("One short sentence. Two short sentences. Three sentences are too many.", 30).split(".").length <= 3, "speech: a frame caption is trimmed to two sentences");
 
@@ -300,6 +313,84 @@ for (const subject of SUBJECTS) {
 }
 const frInstructions = CFG.markedCheckInstructions("maths", "fr");
 ok(frInstructions.includes("vérification notée") && frInstructions.includes("mathématiques"), "French audio: marked-check instructions are French");
+
+// ── 2d. Portuguese taught lessons: the same frame rules, Portuguese audio ──
+const PT = require("../.verify/lessons/authored/pt/index.js");
+let portugueseReport = null;
+try {
+  portugueseReport = JSON.parse(readFileSync(join(ROOT, "audit", "portuguese-audio.json"), "utf8"));
+} catch {
+  portugueseReport = null;
+}
+ok(Boolean(portugueseReport), "Portuguese audio: audit/portuguese-audio.json exists");
+let portugueseLessons = 0;
+let portugueseFrames = 0;
+for (const lesson of PT.PORTUGUESE_LESSONS) {
+  portugueseLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `pt/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "pt");
+  portugueseFrames += frames.length;
+  ok(frames.length >= 12, `pt/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `pt/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `pt/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(N.wordCount(frame.caption) <= CONFIG.maxWords + 8, `${where}: the caption is short (${N.wordCount(frame.caption)} words)`);
+    ok(Boolean(frame.figure?.spec?.kind), `${where}: has a picture or diagram`);
+    ok(frame.audio.startsWith(`/audio/pt/${lesson.subject}/`), `${where}: audio is a checked-in Portuguese public file`);
+    const file = publicFile(frame.audio);
+    ok(existsSync(file), `${where}: audio exists in the build (${frame.audio})`);
+    if (existsSync(file)) {
+      const size = statSync(file).size;
+      bytes += size;
+      ok(size > 0, `${where}: audio is not empty`);
+    }
+    ok(frame.speech.length > 0, `${where}: has spoken text`);
+    ok(!/⁻|₂|→/.test(frame.speech), `${where}: the voice reads meaning, not symbols`);
+    const row = portugueseReport?.frames?.[where];
+    ok(Boolean(row), `${where}: measured in audit/portuguese-audio.json`);
+    if (row) {
+      ok(row.rules?.loudness === true, `${where}: loudness is -16 LUFS +/- 1`);
+      ok(row.rules?.truePeak === true, `${where}: true peak is below -1.5 dBFS`);
+      ok(row.rules?.gap === true, `${where}: gap is at most 0.5 s`);
+      ok(row.rules?.padding === true, `${where}: padding is at most 0.2 s`);
+      ok(row.rules?.clipping === true, `${where}: no clipping`);
+      ok(row.pass === true, `${where}: the audit row passes the frame rules`);
+    }
+  }
+  const lessonRow = portugueseReport?.lessons?.[`${lesson.subject}/${lesson.conceptId}`];
+  ok(Boolean(lessonRow), `pt/${lesson.subject}/${lesson.conceptId}: lesson rollup exists`);
+  const rollRows = frames
+    .map((frame) => portugueseReport?.frames?.[`pt/${lesson.subject}/${lesson.conceptId}/${frame.id}`])
+    .filter(Boolean);
+  const rollWords = rollRows.reduce((sum, row) => sum + (row.words ?? 0), 0);
+  const rollSeconds = rollRows.reduce((sum, row) => sum + (row.seconds ?? 0), 0);
+  const rollWpm = rollSeconds ? (rollWords / rollSeconds) * 60 : 0;
+  ok(lessonRow?.frames === frames.length, `pt/${lesson.subject}/${lesson.conceptId}: lesson rollup frame count matches its frames (${lessonRow?.frames} vs ${frames.length})`);
+  ok(lessonRow?.words === rollWords, `pt/${lesson.subject}/${lesson.conceptId}: lesson rollup words match its frames (${lessonRow?.words} vs ${rollWords})`);
+  ok(Math.abs((lessonRow?.seconds ?? 0) - rollSeconds) < 0.05, `pt/${lesson.subject}/${lesson.conceptId}: lesson rollup seconds match its frames`);
+  ok(Math.abs((lessonRow?.wpm ?? 0) - rollWpm) < 0.1, `pt/${lesson.subject}/${lesson.conceptId}: lesson rollup WPM matches its frames`);
+  ok(
+    lessonRow?.wpm >= 120 && lessonRow?.wpm <= 145,
+    `pt/${lesson.subject}/${lesson.conceptId}: lesson WPM is 120-145 (${lessonRow?.wpm})`,
+  );
+  ok(bytes > 0, `pt/${lesson.subject}/${lesson.conceptId}: audio bytes measured`);
+  ok(bytes <= CONFIG.maxLessonBytes, `pt/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
+}
+ok(portugueseLessons === 24, `Portuguese audio: all 24 draft lessons are checked (${portugueseLessons})`);
+ok(portugueseFrames >= portugueseLessons * 12, `Portuguese audio: the sequence is complete (${portugueseFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "pt"));
+  ok(existsSync(audioFile), `pt/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "pt")})`);
+  const row = portugueseReport?.frames?.[`pt/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.pass), `pt/${subject}: the instruction clip passes the frame rules`);
+  ok(row?.rules?.wpm === true, `pt/${subject}: the instruction clip WPM is 120-145`);
+}
+const ptInstructions = CFG.markedCheckInstructions("maths", "pt");
+ok(ptInstructions.includes("verificação avaliada") && ptInstructions.includes("matemática"), "Portuguese audio: marked-check instructions are Portuguese");
 
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);

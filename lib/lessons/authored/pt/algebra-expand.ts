@@ -7,10 +7,10 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, álgebra: desenvolver parênteses simples e duplos, reduzir termos semelhantes, fatorar expressões quadráticas e diferença de dois quadrados",
-    level: "Key Stage 3 ao GCSE",
+      "BNCC e Aprendizagens Essenciais: desenvolver parênteses simples e duplos, reduzir termos semelhantes, fatorar expressões quadráticas e diferença de dois quadrados",
+    level: "Anos finais do ensino fundamental ao início do ensino médio",
     note:
-      "Escopo citado conforme o conteúdo publicado de matemática do GCSE. A aula deduz o desenvolvimento a partir de um modelo de área e escreve todos os exemplos, práticas, avaliações e tarefas de transferência. Nenhum texto de especificação, livro didático ou prova é reproduzido.",
+      "Escopo citado a partir do conteúdo curricular publicado de Matemática. A lição deduz o desenvolvimento a partir de um modelo de área e escreve todos os exemplos, práticas, avaliações e tarefas de transferência. Nenhum texto de currículo, livro didático ou prova é reproduzido.",
   },
   declaredStatus: "draft",
 
@@ -72,7 +72,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     hook:
       "Um jardim tem x + 3 metros de comprimento e x + 2 metros de largura. A parte x fica marcada no mesmo lugar em cada lado. Linhas ligam essas marcas, e o jardim se divide em quatro retângulos menores. Um é um quadrado de área x². Dois são faixas de área 2x e 3x. Um é um canto de área 6. A área total é x² + 5x + 6. O 5x não é uma regra inventada por alguém. São as duas faixas lado a lado.",
     why:
-      "Desenvolver parênteses costuma ser ensinado como uma lengalenga: primeiro, fora, dentro, último. A lengalenga pode dar os símbolos certos. Mas o aluno pode não saber por que o termo médio está ali. Por isso x² + 6 é uma resposta errada tão comum. O modelo de área mostra as peças que faltam. Fatorar passa a ser a busca pelos lados que formaram essas quatro áreas. A mesma figura ajuda com equações do 2.º grau. Ajuda a completar o quadrado. Ajuda com a diferença de dois quadrados. Então o esforço é pago várias vezes.",
+      "Desenvolver parênteses costuma ser ensinado como um macete: primeiro, fora, dentro, último. O macete pode dar os símbolos certos. Mas o aluno pode não saber por que o termo médio está ali. Por isso x² + 6 é uma resposta errada tão comum. O modelo de área mostra as peças que faltam. Fatorar passa a ser a busca pelos lados que formaram essas quatro áreas. A mesma figura ajuda com equações do 2.º grau. Ajuda a completar o quadrado. Ajuda com a diferença de dois quadrados. Então o esforço é pago várias vezes.",
   },
 
   explanation: [
@@ -81,7 +81,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       paragraphs: [
         "Uma expressão como 4(2x − 5) significa quatro cópias do parêntese inteiro. O parêntese tem dois termos. Multiplicar o parêntese por quatro multiplica cada parte. Quatro cópias de 2x dão 8x. Quatro cópias de −5 dão −20. Então o desenvolvimento é 8x − 20. Se você escrever 8x − 5, o 4 chegou só ao primeiro termo. Isso muda o valor da expressão.",
         "A propriedade distributiva é o nome formal dessa regra. O modelo de área é a razão pela qual ela é verdadeira. Pegue um retângulo de largura 4 e comprimento 2x − 5. Divida-o em uma parte de área 8x e outra de área −20. Essa divisão só funciona se a parte negativa contar como parte do comprimento. O sinal de menos não é enfeite. Ele pertence ao termo. É multiplicado junto com o tamanho desse termo.",
-        "Uma verificação por substituição faz a regra se corrigir sozinha. Em x = 3, o original 4(2x − 5) é 4 × 1 = 4. O desenvolvimento correto 8x − 20 dá 24 − 20 = 4. O errado 8x − 5 dá 24 − 5 = 19. Um valor de x basta para mostrar o erro. A verificação não pede que você confie no desenvolvimento que está testando.",
+        "Uma verificação por substituição mostra na hora se a regra está certa. Em x = 3, o original 4(2x − 5) é 4 × 1 = 4. O desenvolvimento correto 8x − 20 dá 24 − 20 = 4. O errado 8x − 5 dá 24 − 5 = 19. Um valor de x basta para mostrar o erro. A verificação não pede que você confie no desenvolvimento que está testando.",
       ],
     },
     {
@@ -449,7 +449,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       basis: "curriculum-citation",
       licence: "official-reference",
       attribution:
-        "Escopo citado conforme o conteúdo publicado de matemática do GCSE para desenvolvimento algébrico e fatoração.",
+        "Escopo citado a partir do conteúdo curricular publicado de Matemática para desenvolvimento algébrico e fatoração (BNCC e Aprendizagens Essenciais).",
       reproduction: "none",
     },
   ],

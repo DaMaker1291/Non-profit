@@ -51,15 +51,15 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   },
   introduction: {
     hook:
-      "Maya compra três cadernos e uma caneta por £5. Ela paga £20 no total. Quanto custa um caderno? Tente preços se quiser. A álgebra é um caminho mais rápido. Deixe o caderno custar x. A letra x é a incógnita. É o valor que você ainda não encontrou. Então 3x + 5 = 20. Desfaça os dois passos que formaram o lado esquerdo. Subtraia o 5. Divida por 3. Um caderno custa £5. Os mesmos dois movimentos resolvem toda equação desse formato.",
+      "Maya compra três cadernos e uma caneta de £5 e paga £20 no total. Quanto custa cada caderno? Tente alguns preços se quiser; a álgebra chega mais rápido. Se cada caderno custa x libras, x é a incógnita: o valor que ainda falta descobrir. O total dá 3x + 5 = 20. Desfaça os dois passos que formaram o lado esquerdo: subtraia 5 e divida por 3. Cada caderno custa £5. Os mesmos dois movimentos resolvem toda equação desse formato.",
     why:
-      "Uma equação é uma afirmação. Ela diz que dois lados têm o mesmo valor. O sinal de igual é um equilíbrio. Mude um lado sozinho e a afirmação já não é a mesma com que você começou. Resolver é deixar a incógnita sozinha. Faça a mesma operação nos dois lados em cada passo. Desfaça os passos na ordem inversa. A expressão foi montada numa ordem. x foi multiplicado por 3, e depois 5 foi somado. Então a adição sai primeiro. Esta lição também cobre incógnitas nos dois lados, parênteses e a verificação por substituição.",
+      "Uma equação afirma que dois lados têm o mesmo valor, como uma balança em equilíbrio. Se você mudar só um lado, a igualdade deixa de valer. Resolver é deixar a incógnita sozinha: faça a mesma operação nos dois lados em cada passo e desfaça os passos na ordem inversa. A expressão foi montada multiplicando x por 3 e depois somando 5, então a adição sai primeiro. Esta lição também cobre incógnitas nos dois lados, parênteses e a verificação por substituição.",
   },
   explanation: [
     {
       heading: "Uma equação é um equilíbrio, e todo movimento precisa mantê-lo",
       paragraphs: [
-        "3x + 5 é uma expressão. Uma expressão não tem sinal de igual. Ela é formada a partir de x em dois movimentos. Primeiro multiplique x por 3. Depois some 5. A equação 3x + 5 = 20 diz que o resultado é 20. Para encontrar x, volte pelo caminho que veio. A operação que desfaz outra é sua inversa. Tire o 5 que foi somado. Depois desfaça a multiplicação por 3. Cada movimento age sobre um lado inteiro. Não é um símbolo pulando o sinal de igual. Subtraia 5 só do lado esquerdo, e esse lado muda de valor. A equação quebra.",
+        "3x + 5 é uma expressão. Uma expressão não tem sinal de igual. Ela é formada a partir de x em dois movimentos. Primeiro multiplique x por 3. Depois some 5. A equação 3x + 5 = 20 diz que o resultado é 20. Para encontrar x, volte pelo caminho que veio. A operação que desfaz outra é sua inversa. Subtraia 5 dos dois lados para desfazer a adição. Depois divida os dois lados por 3 para desfazer a multiplicação. Cada movimento age sobre um lado inteiro. Não é um símbolo pulando o sinal de igual: se você subtrair 5 só do lado esquerdo, esse lado muda de valor e a equação quebra.",
         "Uma equação diz que duas expressões são iguais. Então a mesma operação vai nos dois lados. Some 7 aos dois lados de 4x − 7 = 17. Você obtém 4x = 24. Os lados continuam iguais, porque os dois cresceram na mesma quantidade. Divida os dois lados por 4. Você obtém x = 6. Isso não é um conjunto de regras. É como um equilíbrio se comporta. Vale para somar e subtrair. Vale para multiplicar e dividir também. O número pelo qual você divide não pode ser zero.",
       ],
     },
@@ -67,20 +67,20 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       heading: "Desfaça as operações na ordem inversa",
       paragraphs: [
         "A ordem importa. Em 2x + 9 = 21, x foi multiplicado por 2. Depois 9 foi somado. A adição veio por último, então sai primeiro. Subtraia 9 dos dois lados. Você obtém 2x = 12. Divida por 2. Você obtém x = 6. Divida por 2 primeiro e você obtém x + 4,5 = 10,5. Isso ainda é verdade. Mas x não está sozinho. Você depois subtrai 4,5, e os números ficam mais difíceis.",
-        "O mesmo raciocínio trata de um sinal de menos e de um coeficiente negativo. Um coeficiente é o número na frente de x. Em 5 − 2x = 11, o termo com x está sendo subtraído. Some 2x aos dois lados. Esse costuma ser o primeiro movimento limpo. Você obtém 5 = 11 + 2x. Subtraia 11. Divida por 2. Você obtém x = −3. Mais de um caminho pode funcionar. Todo caminho precisa manter o equilíbrio. Todo caminho precisa terminar com a incógnita sozinha. Um caminho que deixa x na resposta não terminou.",
+        "O mesmo raciocínio trata de um sinal de menos e de um coeficiente negativo. Um coeficiente é o número na frente de x. Em 5 − 2x = 11, o termo com x está sendo subtraído. Some 2x aos dois lados. Esse costuma ser o primeiro movimento limpo. Você obtém 5 = 11 + 2x. Subtraia 11 dos dois lados para obter −6 = 2x. Divida por 2 para obter x = −3. Mais de um caminho pode funcionar. Todo caminho precisa manter o equilíbrio. Todo caminho precisa terminar com a incógnita sozinha. Um caminho que deixa x na resposta não terminou.",
       ],
     },
     {
       heading: "Incógnitas nos dois lados: reúna primeiro os termos com x",
       paragraphs: [
-        "Quando x aparece nos dois lados, junte os termos com x num lado. Junte os números no outro. Pegue 5x + 3 = 2x + 18. Subtraia 2x dos dois lados. Você obtém 3x + 3 = 18. Subtraia 3. Você obtém 3x = 15. Divida por 3. Você obtém x = 5. Por que subtrair 2x e não 5x? Os dois são permitidos. Subtrair o termo menor com x deixa um termo com x positivo. Isso costuma ser mais fácil. Qualquer escolha está certa se a aritmética estiver certa.",
-        "Um parêntese agrupa termos numa quantidade. Ele acrescenta um passo, não uma regra nova. Pegue 3(x + 2) = 15. Você pode desenvolver primeiro. Isso dá 3x + 6 = 15, e depois resolve. Ou divida os dois lados por 3 primeiro. Isso dá x + 2 = 5. Os dois caminhos estão corretos. Desenvolva quando o parêntese estiver confuso, ou quando os dois lados tiverem parênteses. Divida primeiro quando o fator dividir o outro lado exatamente. Escolha olhando os números. Não execute uma rotina toda vez.",
+        "Quando x aparece nos dois lados, junte os termos com x num lado. Junte os números no outro. Considere 5x + 3 = 2x + 18. Subtraia 2x dos dois lados. Você obtém 3x + 3 = 18. Subtraia 3. Você obtém 3x = 15. Divida por 3. Você obtém x = 5. Por que subtrair 2x e não 5x? Os dois são permitidos. Subtrair o termo menor com x deixa um termo com x positivo. Isso costuma ser mais fácil. Qualquer escolha está certa se a aritmética estiver certa.",
+        "Um parêntese agrupa termos numa quantidade. Ele acrescenta um passo, não uma regra nova. Considere 3(x + 2) = 15. Você pode desenvolver primeiro. Isso dá 3x + 6 = 15, e depois resolve. Ou divida os dois lados por 3 primeiro. Isso dá x + 2 = 5. Os dois caminhos estão corretos. Desenvolva quando o parêntese estiver confuso, ou quando os dois lados tiverem parênteses. Divida primeiro quando o fator dividir o outro lado exatamente. Escolha olhando os números. Não execute uma rotina toda vez.",
       ],
     },
     {
       heading: "Substitua de volta: a verificação faz parte da solução",
       paragraphs: [
-        "Uma solução é um valor que torna a equação original verdadeira. Você encontrou x = 5 para 3x + 5 = 20. Coloque 5 no lado esquerdo da original. Colocar um número no lugar da letra se chama substituição. 3 × 5 + 5 = 15 + 5 = 20. Isso confere com o lado direito. A verificação leva segundos. Pega um erro de sinal, um erro de conta e um erro ao reunir termos. Importa mais quando a equação veio de uma história. A álgebra pode estar certa enquanto a equação descreve a coisa errada.",
+        "Uma solução é um valor que torna a equação original verdadeira. Você encontrou x = 5 para 3x + 5 = 20. Coloque 5 no lado esquerdo da original. Colocar um número no lugar da letra se chama substituição. 3 × 5 + 5 = 15 + 5 = 20. Isso confere com o lado direito. A verificação leva segundos e pega um erro de sinal, um erro de conta e um erro ao reunir termos. Importa mais quando a equação veio de uma história. A álgebra pode estar certa enquanto a equação descreve a coisa errada.",
         "A verificação também mostra por que 'passa para o outro lado e troca o sinal' não basta. Esse conselho funciona para um termo que está sendo somado ou subtraído. Subtrair um termo dos dois lados parece um movimento para o outro lado. Mas não descreve uma multiplicação nem uma divisão. Não dá motivo para o movimento. Nomeie a operação. Diga por que ela vai nos dois lados. Assim você resolve equações para as quais o atalho nunca foi feito.",
       ],
     },
@@ -90,7 +90,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "x representa o número de pesos em cada sacola, sem unidade. A notação mostra que tirar 5 dos dois pratos dá 3x = 15 e repartir por 3 dá x = 5.",
+        "x representa a massa de cada sacola, sem unidade. A notação mostra que tirar 5 dos dois pratos dá 3x = 15 e repartir por 3 dá x = 5.",
       notation: "3x + 5 = 20  →  3x = 15  →  x = 5",
       caption:
         "Cada seta é uma operação nos dois lados. O equilíbrio vale em cada passo. Então a última equação descreve o mesmo x que a primeira.",
@@ -196,7 +196,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "m3",
       belief: "3(x + 2) significa 3x + 2, porque o 3 só multiplica o x.",
       whyItFails:
-        "O parêntese agrupa x + 2 como uma quantidade. O 3 multiplica essa quantidade inteira. Desenvolver dá 3x + 6. Perca o 6 e a equação muda. A resposta então falha na verificação.",
+        "O parêntese agrupa x + 2 como uma quantidade. O 3 multiplica essa quantidade inteira. Desenvolver dá 3x + 6. Se esquecer o 6, a equação muda. A resposta então falha na verificação.",
       correction:
         "Multiplique cada termo dentro do parêntese pelo fator de fora. Tente x = 1 para ver a diferença. 3(1 + 2) = 9. Mas 3 × 1 + 2 = 5.",
       contrast: {

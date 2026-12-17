@@ -63,7 +63,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   explanation: [
     {
-      heading: "Uma equação registra a conservação. Ela não é uma descrição.",
+      heading: "Uma equação registra a conservação dos átomos",
       paragraphs: [
         "Uma equação química balanceada mostra os mesmos átomos antes e depois da reação. A contagem não muda. Só muda a organização dos átomos. A queima do metano é escrita como CH₄ + 2O₂ → CO₂ + 2H₂O. Conte o carbono: um átomo de cada lado. Conte o hidrogênio: quatro átomos de cada lado. Conte o oxigênio: quatro átomos de cada lado. Assim, a equação registra uma regra sobre a matéria. A matéria nunca é criada em uma reação. Também nunca é destruída. Por isso você pode conferir uma equação sem saber como a reação acontece. Conte cada elemento dos dois lados, um elemento por vez. Se uma contagem for diferente, a equação inventou ou perdeu matéria. Nenhuma reação real faz isso. Essa conferência também é como uma prova corrige uma resposta de balanceamento. O propano, C₃H₈, precisa de cinco O₂ para formar três CO₂ e quatro H₂O. O carbono é três e três. O hidrogênio é oito e oito. O oxigênio é dez e dez.",
         "Os números em uma equação também são um plano para um processo real. O fogão a gás queima metano com bastante ar e produz uma chama azul. Uma caldeira com defeito queima o mesmo metano com pouco ar. Essa chama amarela produz monóxido de carbono, que pode matar pessoas enquanto dormem. O combustível não mudou. A quantidade de oxigênio que chegou à chama mudou. Uma equação balanceada é o registro. Ela mostra qual produto uma dada quantidade de ar pode produzir.",
@@ -72,13 +72,13 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Um número na frente muda a quantidade. Um número dentro muda a substância.",
       paragraphs: [
-        "O número na frente de uma fórmula é chamado de coeficiente. Ele multiplica a espécie inteira. Dois O₂ significam quatro átomos de oxigênio, não dois. O número pequeno dentro de uma fórmula é um índice. Esse número pertence à própria substância. H₂O é água. H₂O₂ é peróxido de hidrogênio, que é um alvejante. Ambos são produtos químicos reais, então um índice nunca é algo que você pode mudar. Trocar H₂O por H₂O₂ significa balancear outra reação. A contagem de átomos coincide e a química é falsa. Isso deixa uma única mudança permitida, e só uma. Colocar um coeficiente na frente de uma fórmula inteira, ou mudar um coeficiente. Continue até que cada elemento coincida dos dois lados. Pense nisso como álgebra com átomos. Você está procurando multiplicadores inteiros. O menor conjunto de números inteiros é a resposta que uma prova espera. Um coeficiente que não fica inteiro geralmente significa que a equação precisa ser dobrada. Trocar O₂ por O₃ cria ozônio em vez de oxigênio. A contagem pode coincidir. As substâncias estão erradas.",
+        "O número na frente de uma fórmula é chamado de coeficiente. Ele multiplica a espécie inteira. Dois O₂ significam quatro átomos de oxigênio, não dois. O número pequeno dentro de uma fórmula é um subscrito. Esse número pertence à própria substância. H₂O é água. H₂O₂ é peróxido de hidrogênio, a água oxigenada. Ambas são substâncias reais, então um subscrito nunca é algo que você pode mudar. Trocar H₂O por H₂O₂ significa balancear outra reação. A contagem de átomos coincide e a química é falsa. Isso deixa uma única mudança permitida, e só uma. Colocar um coeficiente na frente de uma fórmula inteira, ou mudar um coeficiente. Continue até que cada elemento coincida dos dois lados. Pense nisso como álgebra com átomos. Você está procurando multiplicadores inteiros. O menor conjunto de números inteiros é a resposta que uma prova costuma pedir. Um coeficiente que não fica inteiro geralmente significa que a equação precisa ser dobrada. Trocar O₂ por O₃ cria ozônio em vez de oxigênio. A contagem pode coincidir. As substâncias estão erradas.",
       ],
     },
     {
       heading: "Uma equação balanceada é uma razão de quantidades",
       paragraphs: [
-        "Os coeficientes dão a razão em que as partículas reagem. Dois H₂ mais um O₂ formam dois H₂O. Duas moléculas encontram uma molécula, e duas moléculas de água são produzidas. Se você contar em mols, a razão é idêntica. Um mol é um número fixo e muito grande de partículas. A razão é uma razão de quantidades. Nunca é uma razão de massas. Um mol de moléculas de oxigênio tem massa de 32 g. Um mol de moléculas de hidrogênio tem massa de 2 g. Então a razão em mols e a razão em massa são números totalmente diferentes. Misturá-las é o erro mais comum neste tema.",
+        "Os coeficientes dão a razão em que as partículas reagem. Dois H₂ mais um O₂ formam dois H₂O. Duas moléculas de H₂ reagem com uma molécula de O₂ e formam duas moléculas de água. Se você contar em mols, a razão é idêntica. Um mol é um número fixo e muito grande de partículas. A razão é uma razão de quantidades. Nunca é uma razão de massas. Um mol de moléculas de oxigênio tem massa de 32 g. Um mol de moléculas de hidrogênio tem massa de 2 g. Então a razão em mols e a razão em massa são números totalmente diferentes. Misturá-las é o erro mais comum neste tema.",
         "A razão também supõe que os dois reagentes estejam presentes nas quantidades certas. O reagente que acaba primeiro é o reagente limitante. Ele decide quanto produto pode se formar. O outro reagente está em excesso, e parte dele sobra. Procure essa informação na questão antes de calcular. Uma questão pode dar as quantidades de dois reagentes. Calcule os mols de cada um. Depois compare cada um com a razão da equação.",
       ],
     },
@@ -98,7 +98,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "C representa carbono; H representa hidrogênio; O representa oxigênio, sem unidade. A equação mostra que 1 CH₄ reage com 2 O₂ e forma 1 CO₂ e 2 H₂O, com os mesmos átomos dos dois lados.",
       notation: "CH₄ + 2O₂ → CO₂ + 2H₂O",
       caption:
-        "Os coeficientes são as quantidades: com 2 O₂ o oxigênio fica equilibrado. Se trocar o coeficiente ou o índice de uma fórmula, a equação deixa de representar a mesma reação.",
+        "Os coeficientes são as quantidades: com 2 O₂ o oxigênio fica equilibrado. Se trocar o coeficiente ou o subscrito de uma fórmula, a equação deixa de representar a mesma reação.",
     },
     {
       id: "r2",
@@ -181,11 +181,11 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "m1",
       belief: "Você balanceia uma equação mudando os números pequenos dentro das fórmulas.",
       whyItFails:
-        "Um índice faz parte da identidade da substância. H₂O transformado em H₂O₂ equilibra o hidrogênio. Também deixa de descrever a água. O peróxido de hidrogênio é outro composto, com outras propriedades. A equação ficaria balanceada e falsa.",
+        "Um subscrito faz parte da identidade da substância. H₂O transformado em H₂O₂ equilibra o hidrogênio. Também deixa de descrever a água. O peróxido de hidrogênio é outro composto, com outras propriedades. A equação ficaria balanceada e falsa.",
       correction:
         "Balanceie com coeficientes na frente das fórmulas inteiras. A substância fixa sua fórmula. Você escolhe apenas quantas delas existem.",
       contrast: {
-        wrong: "CH₄ + O₂ → CO₂ + H₂O₂ (balanceada editando um índice)",
+        wrong: "CH₄ + O₂ → CO₂ + H₂O₂ (balanceada editando um subscrito)",
         right: "CH₄ + 2O₂ → CO₂ + 2H₂O (balanceada com coeficientes)",
       },
     },
@@ -264,9 +264,9 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       prompt:
         "Um aluno balanceia a queima do metano como CH₄ + O₂ → CO₂ + H₂O₂. As contagens de átomos coincidem. Explique por que a equação continua errada.",
       modelAnswer:
-        "A troca do índice transforma água em peróxido de hidrogênio. Essa é outra substância. O balanceamento não pode mudar quais produtos químicos estão presentes. Então a fórmula continua H₂O. O coeficiente na frente dela sobe para dois. A equação corrigida é CH₄ + 2O₂ → CO₂ + 2H₂O.",
+        "A troca do subscrito transforma água em peróxido de hidrogênio. Essa é outra substância. O balanceamento não pode mudar quais produtos químicos estão presentes. Então a fórmula continua H₂O. O coeficiente na frente dela sobe para dois. A equação corrigida é CH₄ + 2O₂ → CO₂ + 2H₂O.",
       marking: [
-        "Afirma que um índice faz parte da identidade da substância e que H₂O₂ é outro composto.",
+        "Afirma que um subscrito faz parte da identidade da substância e que H₂O₂ é outro composto.",
         "Afirma que apenas os coeficientes podem mudar no balanceamento.",
         "Dá a equação balanceada correta com o coeficiente dois na frente de H₂O e O₂.",
       ],
@@ -355,7 +355,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   summary: [
     "Uma equação balanceia os átomos, porque uma reação os conserva.",
-    "Um coeficiente muda a quantidade. Um índice muda a substância.",
+    "Um coeficiente muda a quantidade. Um subscrito muda a substância.",
     "Uma equação balanceada é uma razão de mols, não uma razão de massas.",
     "O trabalho quantitativo tem três passos: massa para mols, razão, mols para massa.",
   ],
@@ -364,12 +364,12 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       need: "screen-reader",
       alternative:
-        "As fórmulas são anunciadas elemento por elemento, com os índices lidos como palavras — C H quatro — e os coeficientes são anunciados como 'duas moléculas de'.",
+        "As fórmulas são anunciadas elemento por elemento, com os subscritos lidos como palavras — C H quatro — e os coeficientes são anunciados como 'duas moléculas de'.",
     },
     {
       need: "low-vision",
       alternative:
-        "As equações aparecem em tamanho grande, com coeficientes e índices separados visualmente, para que um coeficiente nunca seja confundido com um índice.",
+        "As equações aparecem em tamanho grande, com coeficientes e subscritos separados visualmente, para que um coeficiente nunca seja confundido com um subscrito.",
     },
     {
       need: "dyslexia",

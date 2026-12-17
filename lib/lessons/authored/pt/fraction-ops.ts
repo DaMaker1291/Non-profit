@@ -106,7 +106,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Uma malha de 3 linhas por 5 colunas mostra 2/3 das linhas dentro de 3/5 das colunas. A figura mostra que a sobreposição tem 6 células de 15, e 6/15 é igual a 2/5.",
+        "Uma malha de 3 linhas por 5 colunas mostra duas das três linhas dentro de três das cinco colunas. A figura mostra que a sobreposição tem 6 células de 15, e 6/15 é igual a 2/5.",
       notation: "2/3 × 3/5 = 6/15 = 2/5",
       caption:
         "A sobreposição é a parte de uma parte. A malha mostra por que as contagens se multiplicam. São duas das três linhas, dentro de três das cinco colunas.",
@@ -156,7 +156,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         },
         {
           move:
-            "Some as contagens de doze avos. 4/12 + 3/12 = 7/12. Verifique se a resposta fica entre um terço e um meio.",
+            "Some as contagens de doze avos. 4/12 + 3/12 = 7/12. Verifique se a resposta é maior que um terço e menor que um inteiro, como deve ser ao somar duas frações positivas.",
           why: "Os doze avos agora têm o mesmo tamanho, então é uma soma comum. A estimativa confirma o tamanho do resultado.",
         },
       ],
@@ -336,7 +336,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       prompt:
         "Um aluno escreve um terço mais um quarto igual a dois sétimos e diz que somou os numeradores e os denominadores. Explique por que essa resposta não pode estar certa e depois dê a soma correta.",
       modelAnswer:
-        "Somar os denominadores soma dois tamanhos de parte, o que produz um tamanho de um sétimo que não pertence a nenhuma das frações. A soma de duas frações positivas tem de ser maior que cada parcela, e dois sétimos é menor que um terço, então falha numa verificação que não precisa de conta. As frações primeiro precisam ser escritas no mesmo tamanho de parte: um terço são quatro doze avos e um quarto são três doze avos, que somam sete doze avos.",
+        "Somar os denominadores soma dois tamanhos de parte, o que produz um tamanho de um sétimo que não pertence a nenhuma das frações. A soma de duas frações positivas tem de ser maior que cada parcela, e dois sétimos é menor que um terço, então falha numa verificação que não precisa de conta. As frações primeiro precisam ser escritas no mesmo tamanho de parte: um terço é quatro doze avos e um quarto é três doze avos, que somam sete doze avos.",
       marking: [
         "Diz que os denominadores indicam tamanhos de parte e não podem ser somados.",
         "Usa a verificação de tamanho: a soma deve exceder cada fração.",

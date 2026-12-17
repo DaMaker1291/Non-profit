@@ -121,7 +121,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.expression",
-      body: "Um aumento de 20% e uma queda de 20% são dois multiplicadores: 1,2 e 0,8. A conta mostra que 40 × 1,2 × 0,8 = 38,40, porque o segundo multiplicador age sobre o preço já aumentado.",
+      body: "Um aumento de 20% e uma queda de 20% são dois multiplicadores: 1.2 e 0.8. A conta mostra que 40 × 1.2 × 0.8 = 38.40, porque o segundo multiplicador age sobre o preço já aumentado.",
       notation: "40 × 1.2 × 0.8 = 38.40",
       caption:
         "O segundo multiplicador age sobre o preço aumentado, não sobre o início. Juntos dão 0.96 do início, não 1.",

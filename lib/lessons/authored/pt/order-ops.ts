@@ -70,7 +70,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Parênteses, depois potências, depois multiplicar e dividir",
       paragraphs: [
-        "Aqui está a ordem. Parênteses vêm primeiro. Depois potências, também chamadas de exponenciação. Depois multiplicação e divisão. Depois adição e subtração. Resolva primeiro o que está dentro dos parênteses mais internos. Um parêntese existe para dizer que essa parte é uma única quantidade. Potências vêm em seguida, porque uma potência é um jeito curto de escrever fatores iguais. Multiplicação e divisão têm a mesma prioridade. Adição e subtração têm a prioridade seguinte. Quando duas operações têm a mesma prioridade, resolva da esquerda para a direita.",
+        "Aqui está a ordem. Parênteses vêm primeiro. Depois potências, ou potenciação. Depois multiplicação e divisão. Depois adição e subtração. Resolva primeiro o que está dentro dos parênteses mais internos. Um parêntese existe para dizer que essa parte é uma única quantidade. Potências vêm em seguida, porque uma potência é um jeito curto de escrever fatores iguais. Multiplicação e divisão têm a mesma prioridade. Adição e subtração têm a prioridade seguinte. Quando duas operações têm a mesma prioridade, resolva da esquerda para a direita.",
         "Uma potência é um jeito curto de escrever uma multiplicação repetida. Dois ao cubo significa dois vezes dois vezes dois. Isso é oito. A potência é uma única quantidade, então calcule-a antes da multiplicação ao redor. Em três mais dois ao cubo vezes dois, a potência dá oito. Depois oito vezes dois é dezesseis. Depois some o três uma vez, e você obtém dezenove. A potência se aplica apenas ao número logo abaixo dela. Esse número se chama base. O expoente se aplica só à base, não à expressão inteira.",
         "Ter a mesma prioridade importa mais do que parece. Doze dividido por três vezes dois é oito. Não é dois. A divisão vem primeiro, depois a multiplicação. O dois não está dentro do sinal de divisão. A subtração funciona do mesmo jeito. Dez menos três menos dois é cinco. A primeira subtração deixa sete. A segunda tira dois disso. Leia a expressão como uma série de passos em cada prioridade. Não a leia como uma lista de símbolos.",
       ],
@@ -78,7 +78,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Você pode acrescentar parênteses, não só obedecê-los",
       paragraphs: [
-        "Os parênteses não estão ali só para serem obedecidos. Você pode escrevê-los. Dois, três e quatro dão quatorze quando a multiplicação vem primeiro. Dão vinte quando você coloca a adição entre parênteses. Então os mesmos números podem ter valores diferentes. Escrever um parêntese é o jeito de um problema dizer qual quantidade ele quer. Substitua os números de volta depois de colocar os parênteses. Substituir é colocar os números de volta. É assim que você confere que não mudou o valor.",
+        "Os parênteses não estão ali só para serem obedecidos. Você pode escrevê-los. Os números 2, 3 e 4 dão 14 quando a multiplicação vem primeiro. Dão 20 quando você coloca a adição entre parênteses: (2 + 3) × 4. Então os mesmos números podem ter valores diferentes. Escrever um parêntese é o jeito de um problema dizer qual quantidade ele quer. Substitua os números de volta depois de colocar os parênteses. Substituir é colocar os números de volta. É assim que você confere que não mudou o valor.",
         "Então os parênteses são uma ferramenta para resolver, não uma regra para sobreviver. Você pode partir de um valor-alvo. Depois perguntar qual agrupamento o produz. Suponha que três mais quatro vezes cinco deva ser igual a trinta e cinco. Então a adição precisa estar entre parênteses. Só a forma com parênteses soma primeiro. Trabalhar de trás para frente a partir do alvo é o raciocínio que uma questão de parênteses pede. Também é o passo mais esquecido.",
       ],
     },
@@ -322,7 +322,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   summary: [
     "Uma expressão tem uma leitura combinada. Todas as pessoas que a calculam obtêm o mesmo valor.",
-    "Parênteses vêm primeiro. Depois potências, também chamadas de exponenciação. Depois multiplicação e divisão. Depois adição e subtração.",
+    "Parênteses vêm primeiro. Depois potências, ou potenciação. Depois multiplicação e divisão. Depois adição e subtração.",
     "Multiplicação e divisão têm a mesma prioridade. Adição e subtração também. Dentro de uma prioridade, resolva da esquerda para a direita.",
     "Você pode acrescentar parênteses para dizer qual quantidade quer. Trabalhar de trás para frente a partir de um alvo mostra onde eles ficam.",
   ],

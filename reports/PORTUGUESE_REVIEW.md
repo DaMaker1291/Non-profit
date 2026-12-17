@@ -1,8 +1,8 @@
 # Portuguese draft review
 
-**Status: DRAFT. Not ready, not finished, not verified, not usable.**
+**Status: DRAFT taught edition. Not reviewed by a native Portuguese-speaking teacher yet.**
 
-This file records what the machine draft is unsure about. It is not a review. A native Portuguese-speaking teacher must read every lesson and decide each item below. The Portuguese pages carry the same warning in Portuguese and English.
+This file records what the machine draft is unsure about. It is not a review. A native Portuguese-speaking teacher must read every lesson and decide each item below. The Portuguese pages carry the same warning in Portuguese. The English repeat is hidden on Portuguese pages.
 
 ## Variant chosen
 
@@ -25,6 +25,8 @@ Expect the other variant to differ most in:
 - Structure, IDs, maths, figures, answer keys and code are unchanged; only words were translated.
 - `translationProblems` reports 0 structural problems for all 24, and the untranslated share is below the project allowance.
 - No lesson claims a human review. Every record says `status: "machine"` and `declaredStatus: "draft"`.
+- Every lesson now carries the full question-first taught path: a try-it before each rule, worked steps, a quick check, re-teach notes, examples and a recap. A machine pass fixed wrong facts, thin explanations and awkward Portuguese; no human reviewed it.
+- Each lesson has Brazilian Portuguese audio frames generated on this machine with the piper voice `pt_BR-faber-medium` (530 frames, 20-23 per lesson, plus subject instruction clips). The audio is computer-generated and no native teacher has checked it.
 - **Not checked:** native fluency, local school usage, currency, curriculum level, or whether a Portuguese teacher would teach the idea this way. Those are the rows below.
 
 ## Sources
@@ -92,3 +94,214 @@ See `reports/PORTUGUESE_SOURCES.md` for the BNCC, Portugal Aprendizagens Essenci
 5. Check that every figure, number, symbol and accepted answer still matches the English lesson.
 6. Decide whether the Brazilian variant is right for the target class, or whether the Portugal/Africa wording in brackets should become the main term.
 7. Only after that should anyone change `declaredStatus` or add a review record. This draft does not do so.
+
+## Taught key terms across the 24 lessons
+
+The taught path names these terms in the explanations. A native teacher should confirm each term and its local variant.
+
+- MDC
+- MMC
+- agrupamento
+- algarismo
+- amperímetro
+- ampère
+- base
+- bicôncava
+- calcular
+- calorimetria
+- capacidade térmica específica
+- carga
+- casas decimais
+- catalisador
+- celulose
+- centésimos
+- citoplasma
+- clorofila
+- cloroplasto
+- coeficiente
+- coeficiente angular
+- coluna
+- completar o quadrado
+- composto
+- comutativa
+- concentração
+- conjugado
+- conservação
+- constante
+- constante de Avogadro
+- controle
+- coordenada
+- corrente
+- da esquerda para a direita
+- decimal
+- decompor
+- decímetro cúbico
+- denominador
+- denominador comum
+- desenvolver
+- deslocamento
+- desnaturação
+- diferença de dois quadrados
+- diferença de potencial
+- diodo
+- direção
+- discriminante
+- dividendo
+- divisor comum
+- décimos
+- dízima finita
+- dízima periódica
+- eixo
+- eixo de simetria
+- eixos
+- endotérmica
+- energia de ativação
+- energias de ligação
+- entalpia
+- equação
+- equação balanceada
+- equação do 1.º grau
+- equação do 2.º grau
+- equação química balanceada
+- equações simultâneas
+- equilíbrio
+- especializada
+- estimativa
+- excesso
+- exotérmica
+- expoente
+- expoente fracionário
+- expoente negativo
+- expressão
+- fator
+- fator comum
+- fator limitante
+- fator primo
+- fatorar
+- fatoração
+- fatoração em primos
+- fotossíntese
+- fração equivalente
+- fração imprópria
+- fração unitária
+- frações próprias
+- fórmula resolutiva
+- glicose
+- hemoglobina
+- incógnita
+- indefinido
+- interseção
+- interseção com o eixo x
+- interseção com o eixo y
+- inverso
+- irracional
+- marcador de posição
+- massa molar
+- massa molar relativa
+- medida indireta
+- membrana
+- mesma base
+- mitocôndrias
+- modelo de área
+- mol
+- multiplicador
+- máximo
+- máximo divisor comum
+- método da grade
+- mínimo
+- mínimo múltiplo comum
+- múltiplo
+- múltiplo comum
+- negativo
+- notação de potência
+- numerador
+- núcleo
+- número de Avogadro
+- número misto
+- número negativo
+- número primo
+- ohm
+- operação
+- operação inversa
+- ordem das operações
+- ordem inversa
+- organela
+- origem
+- paralelas
+- paralelo
+- parede celular
+- parábola
+- parêntese
+- parênteses
+- perpendicular
+- perímetro
+- ponto de compensação
+- ponto de virada
+- ponto decimal
+- ponto ótimo
+- por cento
+- porcentagem
+- porcentagem inversa
+- posição
+- potência
+- produto
+- produto parcial
+- proporção em mols
+- propriedade da multiplicação
+- propriedade distributiva
+- propriedade do produto nulo
+- quadrado completado
+- quadrado perfeito
+- quadrante
+- quadro
+- quociente
+- racional
+- racionalizar
+- radicais semelhantes
+- radical
+- raiz
+- raiz quadrada
+- reagente limitante
+- recíproco
+- regra do produto
+- resistência
+- resistência total
+- respiração
+- reta
+- reta horizontal
+- reta numérica
+- reta vertical
+- reunir
+- simplificar
+- solução
+- soma
+- subida sobre avanço
+- subscrito
+- substituir
+- substituição
+- subtrair
+- série
+- tabela de valores
+- taxa
+- termistor
+- termo
+- termos cruzados
+- termos semelhantes
+- teste justo
+- todo
+- transporte
+- troca
+- troca líquida
+- vacúolo
+- valor posicional
+- variações sucessivas
+- variável
+- volt
+- voltímetro
+- volume
+- vértice
+- vírgula decimal
+- zero final
+- área de superfície
+- árvore de fatores
+- ΔH

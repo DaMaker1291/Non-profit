@@ -70,24 +70,24 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Um táxi cobra £3 para começar e £2 por quilômetro. A corrida de d quilômetros custa 3 + 2d. Um quilômetro custa £5. Dois custam £7. Três custam £9. Esses pontos ficam em uma reta. O £3 é onde a reta começa em d = 0. O £2 é quanto ela sobe por cada quilômetro extra. Toda equação de reta carrega esses dois fatos. A situação não precisa ser um táxi.",
+      "Um táxi cobra £3 para começar e £2 por quilômetro rodado. Para d quilômetros, a corrida custa 3 + 2d. Em d = 0 o custo é £3, e cada quilômetro extra aumenta a corrida em £2. Esses dois números aparecem no gráfico: um diz onde a reta começa e o outro diz quanto ela sobe. Toda equação de reta carrega esses dois fatos, e a situação não precisa ser um táxi.",
     why:
       "Um gráfico é um registro curto de uma relação. A equação é a regra que o produziu. Um aluno que só marca pontos consegue descrever a reta. Esse aluno não sabe dizer por que a reta cruza ali. Não sabe dizer onde duas retas se encontram. Mantenha o coeficiente angular e a interseção separados. Uma reta então tem dois controles. Um muda a inclinação. O outro levanta ou abaixa a reta sem incliná-la. Use essa separação para comparar uma taxa. Use-a para modelar um custo. Use-a para ler um gráfico em ciências.",
   },
 
   explanation: [
     {
-      heading: "O coeficiente angular é uma taxa, não uma inclinação adivinhada a olho",
+      heading: "O coeficiente angular é uma taxa, não uma inclinação estimada a olho",
       paragraphs: [
-        "O coeficiente angular mede a rapidez com que a reta sobe. É a variação de y dividida pela variação de x. Também se diz subida sobre avanço. Pegue os pontos (2, 5) e (6, 13). A variação de y é 13 − 5 = 8. A variação de x é 6 − 2 = 4. Então o coeficiente angular é 8 ÷ 4 = 2. A reta sobe duas unidades para cada uma unidade à direita.",
-        "A ordem da subtração importa. Use o primeiro ponto primeiro nas duas diferenças. Então a resposta coincide com a que usa o segundo ponto primeiro. Inverta só uma diferença e o sinal troca. Uma reta que cai da esquerda para a direita tem coeficiente angular negativo. Uma reta horizontal tem coeficiente angular zero. O avanço de uma reta vertical é zero. Então seu coeficiente angular não pode ser escrito. Uma reta vertical não é uma função de x. Você não pode escrevê-la como y = mx + c.",
+        "O coeficiente angular mede a rapidez com que a reta sobe. É a variação de y dividida pela variação de x. Também se diz subida sobre avanço. Considere os pontos (2, 5) e (6, 13). A variação de y é 13 − 5 = 8. A variação de x é 6 − 2 = 4. Então o coeficiente angular é 8 ÷ 4 = 2. A reta sobe duas unidades para cada unidade à direita.",
+        "A ordem da subtração importa. Use o primeiro ponto primeiro nas duas diferenças. Então a resposta coincide com a que usa o segundo ponto primeiro. Inverta só uma diferença e o sinal troca. Uma reta que cai da esquerda para a direita tem coeficiente angular negativo. Uma reta horizontal tem coeficiente angular zero. O avanço de uma reta vertical é zero, então seu coeficiente angular é indefinido. Uma reta vertical não é uma função de x e não pode ser escrita como y = mx + c.",
         "O coeficiente angular é uma taxa, então suas unidades vêm dos eixos. Um gráfico distância–tempo tem metros em um eixo e segundos no outro. Seu coeficiente angular é em metros por segundo. Um gráfico custo–quantidade tem coeficiente angular em libras por item. Um coeficiente angular sem unidades esconde o que a reta afirma sobre a situação real.",
       ],
     },
     {
       heading: "A constante c diz onde a reta começa, não onde ela cruza o outro eixo",
       paragraphs: [
-        "Coloque x = 0 em y = mx + c. O valor que você obtém é c. Então a reta cruza o eixo vertical em (0, c). Pegue y = 3x − 4. A reta cruza o eixo vertical em −4. O outro cruzamento é outra pergunta. É onde y = 0. Resolva 3x − 4 = 0 e você obtém x = 4/3. As duas interseções costumam ser números diferentes. Chamar as duas de c é uma fonte confiável de erro.",
+        "Coloque x = 0 em y = mx + c. O valor que você obtém é c. Então a reta cruza o eixo vertical em (0, c). Considere y = 3x − 4. A reta cruza o eixo vertical em −4. O outro cruzamento é outra pergunta. É onde y = 0. Resolva 3x − 4 = 0 e você obtém x = 4/3. As duas interseções costumam ser números diferentes. Chamar as duas de c é uma fonte confiável de erro.",
         "O valor m é o coeficiente angular. É o número à frente de x. Some 1 a x e y varia por m. Um m positivo faz a reta subir. Um m negativo faz cair. Mudar c move a reta inteira para cima ou para baixo. A inclinação não muda. Mudar m inclina a reta em torno de sua interseção. Duas retas com o mesmo m e c diferente são paralelas. Sobem na mesma taxa e nunca se encontram. Se m e c forem iguais, as duas equações descrevem uma só reta. Então todo ponto é compartilhado. Esse par é coincidente, não paralelo.",
         "Uma reta horizontal tem equação y = c. Isso é o mesmo que y = 0x + c. Seu coeficiente angular é zero, porque y não muda. Uma reta vertical tem equação x = a. Não tem coeficiente angular no sentido de y = mx + c. Sua inclinação é indefinida, não infinita. Mantenha esses dois casos especiais separados. Assim você não usa uma fórmula onde ela não funciona.",
       ],
@@ -95,9 +95,9 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Dois pontos fixam a reta, e um ponto mais um coeficiente angular também",
       paragraphs: [
-        "Encontre o coeficiente angular primeiro. Depois coloque-o em y = mx + c com um dos pontos. Colocar um ponto é substituí-lo. Pegue (1, 3) e (4, 9). O coeficiente angular é (9 − 3) ÷ (4 − 1) = 2. Coloque x = 1 e y = 3 em y = 2x + c. Então 3 = 2 + c, logo c = 1. A equação é y = 2x + 1. Confira o outro ponto: 2 × 4 + 1 = 9.",
-        "Às vezes você conhece um ponto e o coeficiente angular. Então só a interseção é desconhecida. Pegue uma reta de coeficiente angular −3 que passa por (2, 7). Ela satisfaz 7 = −3 × 2 + c. Então c = 13 e a equação é y = −3x + 13. Qualquer ponto funciona do mesmo modo. Se dois pontos dão dois valores de c, o coeficiente angular está errado.",
-        "Retas paralelas compartilham o coeficiente angular. Sobem na mesma taxa. Retas perpendiculares têm coeficientes angulares que se multiplicam por −1. Então uma reta perpendicular a y = 2x + 1 tem coeficiente angular −1/2. O menos transforma a subida em queda. O recíproco gira o ângulo em um ângulo reto. A reta não fica apenas menos inclinada. Esse é um fato da geometria. Não é uma regra para decorar sozinha.",
+        "Encontre o coeficiente angular primeiro. Depois coloque-o em y = mx + c com um dos pontos. Colocar um ponto é substituí-lo. Considere (1, 3) e (4, 9). O coeficiente angular é (9 − 3) ÷ (4 − 1) = 2. Coloque x = 1 e y = 3 em y = 2x + c. Então 3 = 2 + c, logo c = 1. A equação é y = 2x + 1. Confira o outro ponto: 2 × 4 + 1 = 9.",
+        "Às vezes você conhece um ponto e o coeficiente angular. Então só a interseção é desconhecida. Considere uma reta de coeficiente angular −3 que passa por (2, 7). Ela satisfaz 7 = −3 × 2 + c. Então c = 13 e a equação é y = −3x + 13. Qualquer ponto funciona do mesmo modo. Se dois pontos dão dois valores de c, o coeficiente angular está errado.",
+        "Retas paralelas compartilham o coeficiente angular. Sobem na mesma taxa. Retas perpendiculares têm coeficientes angulares que se multiplicam por −1. Então uma reta perpendicular a y = 2x + 1 tem coeficiente angular −1/2. O sinal de menos transforma a subida em queda, e o recíproco com o sinal trocado gira a reta em um ângulo reto. A reta perpendicular não fica apenas menos inclinada. Esse é um fato da geometria. Não é uma regra para decorar sozinha.",
       ],
     },
     {
@@ -118,7 +118,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "x e y são números, sem unidade. A equação mostra que y = 2x + 1 tem coeficiente angular 2 e cruza o eixo vertical em 1.",
       notation: "y = 2x + 1   ·   coeficiente angular 2   ·   interseção y 1   ·   passa por (0, 1)",
       caption:
-        "A reta sobe duas unidades para cada uma unidade à direita. Cruza o eixo vertical em 1. Encontre o outro cruzamento separadamente. Resolva 2x + 1 = 0 e x = −1/2.",
+        "A reta sobe duas unidades para cada unidade à direita. Cruza o eixo vertical em 1. Encontre o outro cruzamento separadamente. Resolva 2x + 1 = 0 e x = −1/2.",
     },
     {
       id: "r2",
@@ -341,7 +341,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       prompt:
         "Um gráfico mostra a reta y = 2x − 1. Diga seu coeficiente angular e sua interseção com o eixo y. Encontre sua interseção com o eixo x. Diga o que o coeficiente angular significa para cada 1 unidade extra de x.",
       modelAnswer:
-        "A equação está na forma y = mx + c. Então o coeficiente angular é 2 e a interseção y é (0, −1). A interseção x é onde y = 0. Então 0 = 2x − 1 dá x = 0,5. A reta cruza em (0,5, 0). Um coeficiente angular 2 significa que y sobe 2 quando x sobe 1. A reta sobe duas vezes mais rápido do que avança para a direita.",
+        "A equação está na forma y = mx + c. Então o coeficiente angular é 2 e a interseção y é (0, −1). A interseção x é onde y = 0. Então 0 = 2x − 1 dá x = 0,5. A reta cruza em (0,5, 0). Um coeficiente angular 2 significa que y sobe 2 quando x sobe 1. A reta sobe 2 unidades para cada 1 unidade à direita.",
       marking: [
         "Lê o coeficiente angular como 2 e a interseção y como (0, −1).",
         "Resolve 2x − 1 = 0 para encontrar a interseção x 0,5.",

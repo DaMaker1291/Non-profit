@@ -8,7 +8,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   curriculum: {
     reference: "BNCC e Aprendizagens Essenciais: linguagem algébrica, termos semelhantes e desenvolvimento de parênteses",
     level: "Anos finais do ensino fundamental ao início do ensino médio",
-    note: "Escopo citado a partir do conteúdo publicado de matemática GCSE. Nenhum texto de currículo ou livro didático é reproduzido.",
+    note: "Escopo citado a partir do conteúdo curricular publicado de Matemática (BNCC e Aprendizagens Essenciais). Nenhum texto de currículo ou livro didático é reproduzido.",
   },
   objectives: [
     {
@@ -90,10 +90,10 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "x representa o número de fichas dentro de cada caixa, sem unidade. A expressão mostra que 3x é três cópias de x e o 4 são quatro fichas soltas, que não se juntam com x.",
+        "x representa o número de marcadores dentro de cada caixa, sem unidade. A expressão mostra que 3x é três cópias de x e o 4 são quatro marcadores soltos, que não se juntam com x.",
       notation: "3x + 4",
       caption:
-        "O 3 diz que há três caixas. O x nomeia o que há numa caixa. O 4 conta fichas soltas, então é uma família separada. Não pode ser juntado com as caixas.",
+        "O 3 diz que há três caixas. O x nomeia o que há numa caixa. O 4 conta marcadores soltos, então é uma família separada. Não pode ser juntado com as caixas.",
     },
     {
       id: "r2",
@@ -373,7 +373,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       sourceId: "gcse-mathematics-subject-content",
       basis: "curriculum-citation",
       licence: "official-reference",
-      attribution: "Escopo citado a partir do conteúdo publicado de matemática GCSE para álgebra.",
+      attribution: "Escopo citado a partir do conteúdo curricular publicado de Matemática para álgebra (BNCC e Aprendizagens Essenciais).",
       reproduction: "none",
     },
   ],

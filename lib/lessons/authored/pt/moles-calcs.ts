@@ -75,7 +75,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Você não consegue contar 6,02 × 10²³ partículas uma por uma. Mas consegue pesar uma amostra. O mol liga essas duas ações. É uma contagem fixa de partículas. A massa de um mol em gramas é igual à massa molar relativa da substância. Essa massa é a massa molar, em gramas por mol. Assim um químico transforma uma leitura na balança em uma contagem de partículas. Depois a contagem volta a ser massa de produto.",
+      "Você não consegue contar 6,02 × 10²³ partículas uma por uma. Mas consegue pesar uma amostra. O mol liga essas duas ações. É uma contagem fixa de partículas. A massa de um mol em gramas é igual à massa molar relativa da substância. Essa massa por mol é a massa molar, em gramas por mol. Assim um químico transforma uma leitura na balança em uma contagem de partículas. Depois a contagem volta a ser massa de produto.",
     why:
       "Todo cálculo químico faz o mesmo movimento. Primeiro obtenha a quantidade em mols. Depois use uma proporção. Uma massa, um volume de solução e uma equação balanceada não podem ser comparados como estão. O mol dá a eles uma unidade comum. Ele também decide o que uma reação pode formar. O reagente que acaba primeiro limita o produto. Isso é verdade por mais que você acrescente do outro reagente.",
   },
@@ -86,26 +86,26 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       paragraphs: [
         "Um mol é uma quantidade de matéria. Ele contém 6,02 × 10²³ partículas. Esse número é a constante de Avogadro. Um mol não é uma massa nem um volume. É uma contagem. A unidade é grande porque os átomos são muito pequenos.",
         "O número foi escolhido por uma razão. A massa de um mol em gramas é igual à massa molar relativa. Um mol de carbono-12 tem 12 g. Um mol de água tem cerca de 18 g. Um mol de hidróxido de sódio tem 40 g. Cada amostra contém o mesmo número de unidades de fórmula. As massas são diferentes.",
-        "A massa molar relativa é escrita Mr. Some as massas atômicas relativas de cada átomo da fórmula. Para NaOH, Mr = 23 + 16 + 1 = 40. Para CO₂, Mr = 12 + 2 × 16 = 44. Um índice pertence ao átomo imediatamente antes dele. Então o 2 em CO₂ dobra só o oxigênio.",
-        "Mr é uma razão. Não tem unidade. A massa molar é a massa de um mol. Sua unidade é g/mol. Seu número é igual a Mr. A ligação é n = m ÷ M. Aqui n é mols, m é massa em gramas e M é massa molar. Confira a unidade: gramas ÷ gramas por mol deixa mols. Escrever Mr com unidade mistura uma razão com uma massa.",
+        "A massa molar relativa é escrita Mᵣ. Some as massas atômicas relativas de cada átomo da fórmula. Para NaOH, Mᵣ = 23 + 16 + 1 = 40. Para CO₂, Mᵣ = 12 + 2 × 16 = 44. Um índice pertence ao átomo imediatamente antes dele. Então o 2 em CO₂ dobra só o oxigênio.",
+        "Mᵣ é uma grandeza relativa. Não tem unidade. A massa molar é a massa de um mol. Sua unidade é g/mol. Seu número é igual ao de Mᵣ. A ligação é n = m ÷ M. Aqui n é mols, m é massa em gramas e M é massa molar. Confira a unidade: gramas ÷ gramas por mol deixa mols. Escrever Mᵣ com unidade mistura uma grandeza relativa com uma massa.",
       ],
     },
     {
       heading: "Trabalhe em mols, depois converta de volta para a unidade pedida",
       paragraphs: [
         "A maioria das questões dá uma grandeza e pede outra. Transforme a grandeza dada em mols primeiro. Depois use a ligação química. Depois transforme a resposta na unidade pedida. Essa ordem mantém a aritmética e a proporção separadas.",
-        "Tome 8,0 g de hidróxido de sódio. Mr = 40, então M = 40 g/mol. Depois n = 8,0 ÷ 40 = 0,20 mol. Volte pelo outro caminho: m = 0,20 × 40 = 8,0 g. O passo inverso é a conferência. Ele deve devolver a massa da questão.",
+        "Considere 8,0 g de hidróxido de sódio. Mᵣ = 40, então M = 40 g/mol. Depois n = 8,0 ÷ 40 = 0,20 mol. Volte pelo outro caminho: m = 0,20 × 40 = 8,0 g. O passo inverso é a conferência. Ele deve devolver a massa da questão.",
         "Uma questão de solução dá concentração e volume em vez de massa. Concentração é a quantidade de soluto em um decímetro cúbico de solução. Sua unidade é mol/dm³. Um decímetro cúbico é 1000 cm³. Então divida um volume em cm³ por 1000 primeiro. Depois use n = c × V, com V em dm³.",
-        "Tome 25,0 cm³ de hidróxido de sódio 0,100 mol/dm³. V = 25,0 ÷ 1000 = 0,0250 dm³. Depois n = 0,100 × 0,0250 = 0,00250 mol. Usar 25 em vez de 0,0250 dá 2,5 mol. Isso é mil vezes maior para um volume tão pequeno.",
+        "Considere 25,0 cm³ de hidróxido de sódio 0,100 mol/dm³. V = 25,0 ÷ 1000 = 0,0250 dm³. Depois n = 0,100 × 0,0250 = 0,00250 mol. Usar 25 em vez de 0,0250 dá 2,5 mol. Isso é mil vezes maior para um volume tão pequeno.",
         "As mesmas ligações funcionam ao contrário. Para encontrar uma concentração, use c = n ÷ V. Para encontrar um volume, use V = n ÷ c. Escreva a unidade em cada substituição. Um número que está bem em uma unidade pode ser absurdo em outra.",
       ],
     },
     {
       heading: "A equação balanceada dá uma proporção em mols",
       paragraphs: [
-        "Os coeficientes de uma equação balanceada dão a proporção em que as partículas reagem. Tome 2H₂ + O₂ → 2H₂O. Duas moléculas de hidrogênio encontram uma molécula de oxigênio. Formam duas moléculas de água. Aumente a escala e a proporção é a mesma. Dois mols de hidrogênio reagem com um mol de oxigênio. Formam dois mols de água.",
+        "Os coeficientes de uma equação balanceada dão a proporção em que as partículas reagem. Considere 2H₂ + O₂ → 2H₂O. Duas moléculas de hidrogênio encontram uma molécula de oxigênio. Formam duas moléculas de água. Aumente a escala e a proporção é a mesma. Dois mols de hidrogênio reagem com um mol de oxigênio. Formam dois mols de água.",
         "Os coeficientes não são massas. Dois mols de H₂ têm massa de cerca de 4 g. Um mol de O₂ tem massa de cerca de 32 g. Uma proporção de 4 para 32 é uma proporção de massas. Não é a proporção de reação. Converta cada massa em mols primeiro.",
-        "Queimar propano é um exemplo completo. C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. A proporção é 1 mol de propano para 5 mol de oxigênio. Ela dá 3 mol de dióxido de carbono e 4 mol de água. Tome 4,4 g de propano. Sua massa molar é 44 g/mol. Então n = 4,4 ÷ 44 = 0,10 mol. A proporção dá 0,40 mol de água. Sua massa é 0,40 × 18 = 7,2 g.",
+        "Queimar propano é um exemplo completo. C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. A proporção é 1 mol de propano para 5 mol de oxigênio. Ela dá 3 mol de dióxido de carbono e 4 mol de água. Considere 4,4 g de propano. Sua massa molar é 44 g/mol. Então n = 4,4 ÷ 44 = 0,10 mol. A proporção dá 0,40 mol de água. Sua massa é 0,40 × 18 = 7,2 g.",
         "A proporção pertence à equação balanceada. Não pertence à amostra. Uma massa diferente de propano muda os mols que reagem. Não muda a proporção 1:4. Balanceie a equação primeiro. Uma equação desbalanceada não dá uma proporção confiável.",
       ],
     },
@@ -113,7 +113,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       heading: "O reagente limitante acaba primeiro",
       paragraphs: [
         "Muitas vezes os reagentes não são fornecidos na proporção exata. Um deles é consumido primeiro. Esse reagente é o reagente limitante. Ele limita a quantidade de produto. O outro reagente está em excesso. Parte dele sobra. O reagente limitante não é sempre o de menor massa. Nem sempre o de menos mols.",
-        "Divida a quantidade de cada reagente pelo seu coeficiente. O menor quociente marca o reagente limitante. Tome 2H₂ + O₂ → 2H₂O com 4,0 mol de H₂ e 1,0 mol de O₂. O hidrogênio dá 4,0 ÷ 2 = 2,0. O oxigênio dá 1,0 ÷ 1 = 1,0. O oxigênio tem o menor quociente. Então o oxigênio limita a reação. O produto é 2,0 mol de água. Depois sobram 2,0 mol de hidrogênio.",
+        "Divida a quantidade de cada reagente pelo seu coeficiente. O menor quociente marca o reagente limitante. Considere 2H₂ + O₂ → 2H₂O com 4,0 mol de H₂ e 1,0 mol de O₂. O hidrogênio dá 4,0 ÷ 2 = 2,0. O oxigênio dá 1,0 ÷ 1 = 1,0. O oxigênio tem o menor quociente. Então o oxigênio limita a reação. O produto é 2,0 mol de água. Depois sobram 2,0 mol de hidrogênio.",
         "Uma conferência rápida em palavras dá a mesma resposta. Dois mols de hidrogênio precisam de um mol de oxigênio. Quatro mols de hidrogênio precisariam de dois mols de oxigênio. Só há um. Então o oxigênio acaba primeiro. Essa conferência é mais fácil de dizer. A comparação dividida pelo coeficiente funciona em todos os casos.",
         "Quando você tiver o reagente limitante, use sua quantidade com a proporção. Não some os produtos dos dois reagentes. Não use a quantidade em excesso como se toda ela tivesse reagido. O reagente que acaba fixa o máximo de produto.",
       ],
@@ -162,7 +162,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "chemistry.particle-model",
       body:
-        "C, H e O representam carbono, hidrogênio e oxigênio, sem unidade. Um mol mostra 6,02 × 10²³ partículas, uma potência de 10, mas cada substância tem massa molar diferente.",
+        "C, H e O representam carbono, hidrogênio e oxigênio, sem unidade. Um mol mostra 6,02 × 10²³ partículas: o fator 10²³ é uma potência de dez, mas cada substância tem massa molar diferente.",
       notation:
         "1 mol H₂O = 6,02 × 10²³ unidades de fórmula ≈ 18 g   ·   1 mol CO₂ = 6,02 × 10²³ unidades de fórmula ≈ 44 g",
       caption:
@@ -188,7 +188,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       steps: [
         {
           move:
-            "Some cada átomo da fórmula para obter a massa molar relativa.",
+            "Some as massas atômicas relativas de cada átomo da fórmula para obter a massa molar relativa.",
           why:
             "NaOH tem um sódio, um oxigênio e um hidrogênio. Então 23 + 16 + 1 = 40. A massa molar relativa é 40, sem unidade. A massa molar é 40 g/mol. Essa é a massa de um mol.",
         },
@@ -206,7 +206,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         },
       ],
       answer:
-        "Mr(NaOH) = 23 + 16 + 1 = 40. Então M = 40 g/mol. 8,0 g ÷ 40 g/mol = 0,20 mol. A massa de 0,20 mol é 0,20 mol × 40 g/mol = 8,0 g.",
+        "Mᵣ(NaOH) = 23 + 16 + 1 = 40. Então M = 40 g/mol. 8,0 g ÷ 40 g/mol = 0,20 mol. A massa de 0,20 mol é 0,20 mol × 40 g/mol = 8,0 g.",
     },
     {
       id: "w2",

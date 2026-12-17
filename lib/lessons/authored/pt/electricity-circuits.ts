@@ -60,7 +60,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     hook:
       "Duas lâmpadas idênticas. Uma bateria. Ligue-as uma depois da outra. As duas ficam fracas. Agora ligue-as lado a lado. Dê a cada lâmpada seu próprio caminho de volta à bateria. As duas ficam tão brilhantes quanto uma lâmpada sozinha.",
     why:
-      "As lâmpadas não mudaram. A bateria não mudou. Então a diferença deve estar no que cada lâmpada recebe. Um circuito é uma história de energia contada em duas moedas. A carga flui e nunca é gasta. A energia por carga é entregue e é gasta. Mantenha essas duas ideias separadas, e este assunto fica simples.",
+      "As lâmpadas não mudaram. A bateria não mudou. Então a diferença deve estar no que cada lâmpada recebe. Um circuito é uma história de energia contada com duas grandezas: a carga e a energia. A carga flui e nunca é gasta. A energia por carga é transferida e consumida. Mantenha essas duas ideias separadas, e este assunto fica simples.",
   },
 
   explanation: [
@@ -74,22 +74,22 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Diferença de potencial é energia por carga, e é o que se divide",
       paragraphs: [
-        "A bateria dá a cada coulomb certa quantidade de energia. Quando a carga passa por um componente, parte da energia sai como luz e calor. A diferença de potencial nesse componente conta essa energia. É a energia transferida para cada coulomb que passa. Sua unidade é o volt. Um volt é um joule por coulomb. Então o número e sua unidade fazem parte da resposta.",
+        "A bateria dá a cada coulomb certa quantidade de energia. Quando a carga passa por um componente, parte da energia sai como luz e calor. A diferença de potencial nesse componente mede essa energia. É a energia transferida para cada coulomb que passa. Sua unidade é o volt. Um volt é um joule por coulomb. Então o número e sua unidade fazem parte da resposta.",
         "Em um circuito em série, a carga passa por cada componente por vez. A energia por coulomb é entregue em etapas. Então as diferenças de potencial se somam à tensão da fonte. Em um circuito em paralelo, cada ramo fica diretamente ligado à fonte. Cada ramo recebe toda a energia por coulomb. Então cada ramo recebe a tensão total da fonte. A corrente se divide, porque a carga tem mais de um caminho. Um voltímetro mede diferença de potencial. Ele é ligado entre os terminais do componente, não em série com ele.",
       ],
     },
     {
       heading: "Resistência é a oposição que determina a corrente",
       paragraphs: [
-        "Resistência mede quanto um componente se opõe à corrente. Sua unidade é o ohm. Para um componente em temperatura constante, a corrente é proporcional à diferença de potencial. Proporcional significa que uma dobra quando a outra dobra. A constante nessa relação é a resistência. Então diferença de potencial é igual a corrente vezes resistência. Reorganizar a fórmula é a habilidade do dia a dia. Resistência é tensão dividida por corrente. Corrente é tensão dividida por resistência.",
-        "Essa regra supõe que a temperatura permanece a mesma. Uma lâmpada de filamento esquenta enquanto brilha. Sua resistência aumenta conforme esquenta. Então seu gráfico de corrente por tensão é curvo. A linha não é reta. Nomear a suposição faz parte de usar a equação com honestidade. Alguns componentes quebram a suposição de propósito. Um termistor muda a resistência com a temperatura. Um diodo deixa a corrente passar em um sentido só.",
+        "Resistência mede quanto um componente se opõe à corrente. Sua unidade é o ohm. Para um componente em temperatura constante, a corrente é proporcional à diferença de potencial. Proporcional significa que uma dobra quando a outra dobra. A constante nessa relação é a resistência. Então diferença de potencial é igual a corrente vezes resistência. Reorganizar a fórmula é uma habilidade cotidiana. Resistência é tensão dividida por corrente. Corrente é tensão dividida por resistência.",
+        "Essa regra supõe que a temperatura permanece a mesma. Uma lâmpada de filamento esquenta enquanto brilha. Sua resistência aumenta conforme esquenta. Então seu gráfico de corrente por tensão é curvo. A linha não é reta. Explicitar a suposição faz parte de usar a equação com honestidade. Alguns componentes quebram a suposição de propósito. Um termistor muda a resistência com a temperatura. Um diodo deixa a corrente passar em um sentido só.",
       ],
     },
     {
       heading: "Série e paralelo são consequências, não convenções",
       paragraphs: [
         "Em série há um caminho. A corrente não tem para onde ir. Então é a mesma em todo o laço. As resistências se somam, porque a carga é empurrada por cada obstáculo por vez. Em paralelo há vários caminhos. A corrente se divide entre eles. A resistência total diminui. Um novo caminho facilita o fluxo da carga. Então um circuito em paralelo puxa mais corrente da mesma fonte.",
-        "As duas regras vêm dos mesmos dois fatos. A carga se conserva em um nó. A energia por coulomb se conserva ao longo de um laço. Um aluno que consegue deduzir as regras consegue começar uma questão nova. Essa questão pode ser uma que ele nunca viu. Um aluno que decorou “série soma” não tem reserva. Um circuito misto precisa das duas regras ao mesmo tempo.",
+        "As duas regras vêm dos mesmos dois fatos. A carga se conserva em um nó. A energia por coulomb se conserva ao longo de um laço. Um aluno que consegue deduzir as regras consegue começar uma questão nova. Essa questão pode ser uma que ele nunca viu. Um aluno que decorou “série soma” não tem um princípio para recorrer. Um circuito misto precisa das duas regras ao mesmo tempo.",
       ],
     },
   ],
@@ -127,7 +127,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       kind: "physics.graph",
       body:
         "O gráfico mostra a corrente contra a tensão para um resistor fixo e para uma lâmpada. O resistor dá uma reta pela origem e a lâmpada dá uma curva que achata ao esquentar, porque a resistência sobe.",
-      notation: "resistor: reta pela origem · lâmpada: curva que fica mais inclinada e depois achata",
+      notation: "resistor: reta pela origem · lâmpada: curva que começa inclinada e depois achata",
       caption:
         "A inclinação da reta é um dividido pela resistência. Inclinação é o quanto a reta sobe. A curva não é um erro. A suposição de temperatura constante deixou de valer.",
     },
@@ -188,7 +188,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       whyItFails:
         "A carga se conserva. Se uma lâmpada gastasse corrente, a carga teria de se acumular dentro dela. Nada na física permite isso. O que a lâmpada tira é energia, não carga. Então a corrente depois da lâmpada é igual à corrente antes dela.",
       correction:
-        "Mantenha as duas moedas separadas. A carga circula pelo laço e nunca é gasta. A energia por carga é entregue em cada componente. Um amperímetro marca o mesmo valor em todo o circuito em série. A leitura do voltímetro é a que muda.",
+        "Mantenha as duas grandezas separadas. A carga circula pelo laço e nunca é gasta. A energia por carga é entregue em cada componente. Um amperímetro marca o mesmo valor em todo o circuito em série. A leitura do voltímetro é a que muda.",
       contrast: {
         wrong: "a corrente depois da lâmpada é menor porque a lâmpada usou parte dela",
         right: "a corrente é a mesma; a lâmpada transferiu energia da carga que passou por ela",
@@ -441,7 +441,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       prompt:
         "Explique, em termos de energia por coulomb, o que significa uma leitura de 6 V no voltímetro ligado a uma lâmpada.",
       answer:
-        "6 J de energia são transferidos da carga para os arredores da lâmpada, por coulomb de carga que passa por ela — como luz e calor.",
+        "6 J de energia são transferidos da carga para o ambiente ao redor da lâmpada, por coulomb de carga que passa por ela — como luz e calor.",
       when: "week-later",
     },
     {

@@ -73,7 +73,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Uma fração conta partes de um mesmo tamanho",
       paragraphs: [
-        "Escreva uma fração como dois números inteiros empilhados, com uma linha entre eles. Em cinco oitavos, o número de baixo se chama denominador. Ele registra em quantas partes iguais o inteiro foi cortado. O número de cima se chama numerador. Ele conta quantas dessas partes você toma. Cada parte é um oitavo aqui, então cinco delas formam cinco oitavos. A linha significa sobre, não subtração. Leia a fração como cinco partes, cada uma de um oitavo.",
+        "Uma fração é escrita como dois números inteiros, um sobre o outro, com uma linha entre eles. Em cinco oitavos, o número de baixo se chama denominador. Ele registra em quantas partes iguais o inteiro foi cortado. O número de cima se chama numerador. Ele conta quantas dessas partes você toma. Cada parte é um oitavo aqui, então cinco delas formam cinco oitavos. A linha significa divisão, não subtração. Leia a fração como cinco partes, cada uma de um oitavo.",
         "Uma fração unitária tem numerador um. Um quinto é uma fração unitária, e um oitavo também. Um denominador maior significa uma parte menor. Corte um bolo em cinco partes iguais e cada parte é um quinto. Corte o mesmo bolo em oito partes e cada parte é menor. Toda parte deve encolher quando o inteiro é dividido em mais partes. O bolo em si não cresceu. Então um oitavo é menos que um quinto, embora oito seja mais que cinco. O número de baixo diz o tamanho de uma parte. Ele nunca diz quantas partes você tem.",
       ],
     },
@@ -87,14 +87,14 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Uma fração é um número na reta",
       paragraphs: [
-        "Toda fração é um único ponto na reta numérica. Três quartos fica entre zero e um. Está mais perto de um do que de zero. Quando você vê a fração como um ponto, comparar e somar fica mais fácil. Você compara posições, não malabarismos com regras. Uma fração imprópria como sete quartos também é um ponto. Sete quartos é mais que um. Escreva como um inteiro e três quartos, o que chamamos de um inteiro e três quartos. Sete quartos dividido por quatro dá um com três de resto. Um número misto mostra simplesmente os inteiros ao lado da parte restante.",
-        "A reta numérica dá um teste rápido contra um meio. Dobra o numerador e compara com o denominador. Se o dobro for menor, a fração fica abaixo de um meio. Três oitavos dá seis, que é menos que oito. Então três oitavos fica abaixo de um meio. Dois quintos dá quatro, que é menos que cinco. Então dois quintos também fica abaixo de um meio. Para escolher entre eles, reescreva os dois com um denominador comum. Esse teste ainda supõe que o denominador é positivo.",
+        "Toda fração é um único ponto na reta numérica. Três quartos fica entre zero e um e está mais perto de um do que de zero. Quando você vê a fração como um ponto, comparar e somar fica mais fácil: você compara posições, não malabarismos com regras. Uma fração imprópria como sete quartos também é um ponto. Sete quartos é mais que um. Escreva como 1 3/4, que é um número misto: um inteiro e três quartos. Sete dividido por quatro dá um, com resto três. Um número misto mostra os inteiros ao lado da parte restante.",
+        "A reta numérica dá um teste rápido contra um meio. Dobre o numerador e compare com o denominador. Se o dobro for menor, a fração fica abaixo de um meio. Em 3/8, 2 × 3 = 6, que é menos que 8, então 3/8 fica abaixo de um meio. Em 2/5, 2 × 2 = 4, que é menos que 5, então 2/5 também fica abaixo de um meio. Para escolher entre eles, reescreva os dois com um denominador comum. Esse teste ainda supõe que o denominador é positivo.",
       ],
     },
     {
       heading: "Decimais e porcentagens nomeiam o mesmo número",
       paragraphs: [
-        "Três quartos podem ser escritos como zero vírgula setenta e cinco. A mesma quantidade também é setenta e cinco por cento. Mudar a forma nunca muda o tamanho do número. Uma fração, um decimal e uma porcentagem são três formas de escrever um valor. Ver três quartos com clareza torna os dois temas seguintes mais simples. Sem essa imagem, as porcentagens podem parecer um conjunto de truques. A lacuna estaria na ideia de fração. Leve a mesma imagem mental para as três formas.",
+        "Três quartos podem ser escritos como zero vírgula setenta e cinco. A mesma quantidade também é setenta e cinco por cento. Mudar a forma nunca muda o tamanho do número. Uma fração, um decimal e uma porcentagem são três formas de escrever um valor. Uma porcentagem é uma parte de cada 100, então converter um decimal em porcentagem multiplica por 100. Ver uma fração, um decimal e uma porcentagem juntos ajuda a perceber que são o mesmo número.",
       ],
     },
   ],
@@ -389,7 +389,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "Afirma que o valor não muda porque as duas partes foram multiplicadas pelo mesmo número.",
       ],
       check: {
-        accepted: ["8/12", "eight twelfths", "eight-twelfths", "oito doze avos"],
+        accepted: ["8/12", "8 / 12", "eight twelfths", "eight-twelfths", "oito doze avos"],
       },
     },
     {

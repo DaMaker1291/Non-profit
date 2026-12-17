@@ -19550,6 +19550,56 @@ console.log("▸ Portuguese draft lessons");
     pt.PORTUGUESE_LESSONS.every((lesson) => pt.portugueseLessonFor(lesson.conceptId) === lesson),
     "the Portuguese lookup returns the same lesson object",
   );
+  ok(
+    pt.portugueseNextLesson(expected[0])?.conceptId === expected[1] &&
+      pt.portuguesePreviousLesson(expected[1])?.conceptId === expected[0] &&
+      pt.portuguesePreviousLesson(expected[0]) === null &&
+      pt.portugueseNextLesson(expected[expected.length - 1]) === null,
+    "Portuguese next and previous links stay inside the Portuguese sequence",
+  );
+  const verify = require("../.verify/lesson-verify.js");
+  const ptTaughtProblems = [];
+  for (const lesson of pt.PORTUGUESE_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      ptTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) ptTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) ptTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) ptTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) ptTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) ptTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) ptTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    ptTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    ptTaughtProblems.length === 0,
+    `every Portuguese draft has the full question-first taught path${ptTaughtProblems.length ? `: ${ptTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const ptTermDocs = `${fs.readFileSync("reports/PORTUGUESE_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/PORTUGUESE_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const ptMissingTerms = new Set();
+  for (const lesson of pt.PORTUGUESE_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!ptTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) ptMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    ptMissingTerms.size === 0,
+    `every Portuguese taught key term is recorded in reports/PORTUGUESE_SOURCES.md or reports/PORTUGUESE_REVIEW.md${ptMissingTerms.size ? `: ${[...ptMissingTerms].slice(0, 12).join(", ")}` : ""}`,
+  );
 }
 
 console.log("▸ Spanish draft lessons");

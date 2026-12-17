@@ -1516,7 +1516,32 @@ const FR_TAUGHT: TaughtChrome = {
   tryEach: "Essaie chaque question. Un indice est là si tu en as besoin, et la réponse n'apparaît qu'après ton essai.",
 };
 
+const PT_TAUGHT: TaughtChrome = {
+  yourTurn: "Sua vez",
+  tryThisFirst: "Tente isto primeiro",
+  chooseAnswer: "Escolha uma resposta",
+  yourAnswer: "Sua resposta",
+  rule: "Regra",
+  quickGo: "Teste rápido",
+  formula: "Fórmula",
+  yes: "Sim.",
+  notQuite: "Quase lá.",
+  answerIs: (answer) => `A resposta é ${answer}.`,
+  chooseQuick: "Escolha uma resposta para o teste rápido",
+  checkYourself: "Confira sua resposta",
+  ideaOf: (n, total) => `Ideia ${n} de ${total}`,
+  watchOut: "Atenção",
+  wrongIdea: "A ideia errada",
+  whyItFails: "Por que ela falha",
+  theFix: "A correção",
+  step: (n) => `Passo ${n}`,
+  why: "Por quê:",
+  answer: "Resposta",
+  morePractice: "Mais prática",
+  tryEach: "Tente cada uma. Há uma dica se você precisar, e a resposta aparece depois que você tentar.",
+};
+
 export function taughtChrome(language: string | undefined): TaughtChrome {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
-  return code === "es" ? ES_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
+  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
 }

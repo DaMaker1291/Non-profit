@@ -25,7 +25,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       statement:
         "Explicar como a forma de uma célula especializada a ajuda a fazer um trabalho.",
       evidence:
-        "Para uma célula com pelo absorvente, o aluno liga a longa extensão a uma área de superfície maior e, portanto, a uma velocidade maior de absorção de água e íons minerais.",
+        "Para uma célula do pelo radicular, o aluno liga a longa extensão a uma área de superfície maior e, portanto, a uma velocidade maior de absorção de água e íons minerais.",
     },
     {
       statement:
@@ -58,7 +58,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Raspe a superfície da sua pele. O corte se fecha em alguns dias. Nada é acrescentado de fora. As células na borda do corte se dividem e preenchem o espaço. Uma célula consegue fazer isso porque é uma oficina que pode copiar a si mesma. Um corte no caule de uma planta cicatriza do mesmo jeito. Também uma arranhadura na escama de um peixe e um ferimento em uma folha.",
+      "Arranhe a superfície da sua pele. O corte se fecha em alguns dias. Nada é acrescentado de fora. As células na borda do corte se dividem e preenchem o espaço. Uma célula consegue fazer isso porque é uma oficina que pode copiar a si mesma. Um corte no caule de uma planta cicatriza do mesmo jeito. Também uma arranhadura na escama de um peixe e um ferimento em uma folha.",
     why:
       "A célula é a menor unidade capaz de realizar todos os processos da vida. Ela absorve material. Libera energia. Constrói moléculas. Copia suas próprias instruções. Quase toda pergunta em biologia pergunta o que uma célula está fazendo. É por isso que as partes dentro dela importam. Uma lista de nomes não é uma explicação. Cada parte existe por causa de um trabalho. A forma de uma célula é evidência do trabalho que ela faz.",
   },
@@ -82,14 +82,14 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       heading: "Especialização é uma forma fazendo um trabalho",
       paragraphs: [
         "A maioria das células de um organismo grande é especializada. Isso significa que sua forma e suas partes servem a uma tarefa. Uma hemácia tem uma concavidade em cada lado. Essa forma é chamada de bicôncava. Ela dá à célula uma grande superfície para seu volume. Assim a célula pode absorver e liberar oxigênio rapidamente. A célula também perde seu núcleo quando amadurece. Isso deixa mais espaço para a hemoglobina. A hemoglobina é o pigmento que transporta oxigênio. Sem núcleo, a célula não pode se dividir nem se reparar. Ela vive cerca de quatro meses.",
-        "Uma célula com pelo absorvente tem uma extensão longa e fina para dentro do solo. A extensão aumenta a área de superfície da célula. Água e íons minerais podem então atravessar a membrana mais rápido. Um espermatozoide tem uma cauda para se mover. Também tem muitas mitocôndrias. Essas mitocôndrias liberam a energia que o movimento precisa. Uma célula nervosa é longa. Uma célula pode levar um sinal por uma longa distância. Em todos os casos, a forma não é decoração. É a forma física do trabalho. Íons minerais também podem ser absorvidos por transporte ativo. Transporte ativo é o movimento que usa energia, não difusão. Ele pode empurrar uma substância contra um gradiente. Um gradiente é uma diferença de concentração.",
+        "Uma célula do pelo radicular tem uma extensão longa e fina para dentro do solo. A extensão aumenta a área de superfície da célula. Água e íons minerais podem então atravessar a membrana mais rápido. Um espermatozoide tem uma cauda para se mover. Também tem muitas mitocôndrias. Essas mitocôndrias liberam a energia que o movimento precisa. Uma célula nervosa é longa. Ela pode levar um sinal por uma longa distância. Em todos os casos, a forma não é decoração. É a forma física do trabalho. Íons minerais também podem ser absorvidos por transporte ativo. Transporte ativo é o movimento que usa energia, não difusão. Ele pode empurrar uma substância contra um gradiente. Um gradiente é uma diferença de concentração.",
       ],
     },
     {
       heading: "Por que as células ficam pequenas",
       paragraphs: [
         "Quando uma célula cresce, seu volume aumenta muito mais rápido que sua área de superfície. O volume cresce com o cubo de um comprimento. A área cresce com o quadrado de um comprimento. Uma célula que dobra de largura tem oito vezes o volume. Tem apenas quatro vezes a membrana. Oxigênio e glicose entram pela membrana. Os resíduos saem pelo mesmo caminho. Uma célula grande não consegue abastecer seu interior rápido o suficiente. Uma membrana melhor não resolveria isso.",
-        "Então um organismo grande é formado por muitas células pequenas. Algumas células enormes não funcionariam. Células que precisam de troca rápida têm formas que acrescentam superfície. Elas são achatadas, alongadas ou dobradas. Uma célula com pelo absorvente é pequena, mas tem uma longa extensão. Ela ganha superfície sem ganhar muito volume. O revestimento do intestino delgado funciona do mesmo jeito. Ele tem projeções em forma de dedo em vez de um tubo liso.",
+        "Então um organismo grande é formado por muitas células pequenas. Algumas células enormes não funcionariam. Células que precisam de troca rápida têm formas que acrescentam superfície. Elas são achatadas, alongadas ou dobradas. Uma célula do pelo radicular é pequena, mas tem uma longa extensão. Ela ganha superfície sem ganhar muito volume. O revestimento do intestino delgado funciona do mesmo jeito. Ele tem projeções em forma de dedo em vez de um tubo liso.",
       ],
     },
   ],
@@ -137,7 +137,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "w1",
       prompt:
-        "Uma célula com pelo absorvente tem uma extensão longa e fina para dentro do solo. Explique como essa forma ajuda a planta a absorver água e íons minerais.",
+        "Uma célula do pelo radicular tem uma extensão longa e fina para dentro do solo. Explique como essa forma ajuda a planta a absorver água e íons minerais.",
       steps: [
         {
           move:
@@ -361,7 +361,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     },
     {
       id: "x2",
-      prompt: "Por que uma célula com pelo absorvente não tem cloroplastos?",
+      prompt: "Por que uma célula do pelo radicular não tem cloroplastos?",
       answer:
         "Os cloroplastos absorvem luz para a fotossíntese, e nenhuma luz chega a uma raiz debaixo da terra, então a célula não precisa deles.",
       when: "week-later",

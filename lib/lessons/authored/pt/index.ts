@@ -23,6 +23,7 @@ import { PORTUGUESE_LESSON as EQUATIONS_STOICH } from "./equations-stoich";
 import { PORTUGUESE_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { PORTUGUESE_LESSON as CELLS } from "./cells";
 import { PORTUGUESE_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
+import { applyPortugueseTaughtPath } from "./taught";
 
 // THE PORTUGUESE DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -35,7 +36,7 @@ import { PORTUGUESE_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
 // page prints a bilingual draft notice, and `reports/PORTUGUESE_REVIEW.md` names
 // what a native Portuguese-speaking teacher must check. Nothing in this file is
 // a claim of review.
-export const PORTUGUESE_LESSONS: readonly AuthoredLesson[] = [
+const BASE_PORTUGUESE_LESSONS: readonly AuthoredLesson[] = [
   PLACE_VALUE,
   MULTIPLICATION,
   NEGATIVES,
@@ -61,6 +62,8 @@ export const PORTUGUESE_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
 ];
+
+export const PORTUGUESE_LESSONS: readonly AuthoredLesson[] = BASE_PORTUGUESE_LESSONS.map(applyPortugueseTaughtPath);
 
 export const PORTUGUESE_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   PORTUGUESE_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),
@@ -104,4 +107,17 @@ export function portugueseLessonFor(conceptId: string): AuthoredLesson | null {
 
 export function portugueseTitleFor(conceptId: string): string | null {
   return PORTUGUESE_TITLES[conceptId] ?? null;
+}
+
+/** The next and previous lesson in the Portuguese draft sequence. A Portuguese
+ *  page must never send a learner to an English fallback merely because the
+ *  English genome has a neighbouring concept with no Portuguese lesson yet. */
+export function portugueseNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = PORTUGUESE_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? PORTUGUESE_LESSONS[index + 1] ?? null : null;
+}
+
+export function portuguesePreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = PORTUGUESE_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? PORTUGUESE_LESSONS[index - 1] ?? null : null;
 }

@@ -84,14 +84,14 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       heading: "Abaixo de zero ainda é uma posição",
       paragraphs: [
         "Um número negativo é uma posição na reta numérica. Não é um sinal de menos grudado em uma quantidade. Temperaturas abaixo de zero, andares abaixo do chão, profundidades sob a água e dívidas vão todas para o mesmo lado. Esse lado é para baixo, ou para a esquerda, ou abaixo da linha onde zero fica. Dois são dois passos à direita de zero. Menos dois são dois passos à esquerda. Os dois estão a dois passos de zero, em lados opostos.",
-        "Distância de zero e posição são duas coisas diferentes. É por isso que ordenar negativos surpreende as pessoas. Sete é maior que dois. Mas menos sete está mais à esquerda que menos dois. Então menos sete é o número menor. Os algarismos dizem a que distância de zero o valor fica. O sinal diz de que lado. Ler da esquerda para a direita dá do menor para o maior. Então menos sete vem antes de menos dois.",
+        "Distância de zero e posição são duas coisas diferentes. É por isso que ordenar negativos surpreende as pessoas. Sete é maior que dois. Mas menos sete está mais à esquerda que menos dois. Então menos sete é o número menor. Os algarismos dizem a que distância de zero o valor está. O sinal diz de que lado. Ler da esquerda para a direita dá do menor para o maior. Então menos sete vem antes de menos dois.",
       ],
     },
     {
       heading: "Somar move para a direita, subtrair move para a esquerda",
       paragraphs: [
         "Somar move você ao longo da reta. Subtrair move você no sentido contrário. O sinal do número diz para que lado o movimento vai. Somar quatro move para a direita quatro passos. Somar menos quatro move para a esquerda quatro passos. Subtrair três move para a esquerda três. Subtrair menos três desfaz um movimento para a esquerda. Então envia você para a direita três. A operação nomeia o movimento. O sinal nomeia a direção.",
-        "Então cinco menos menos três é oito, não dois. Uma dívida de três é cancelada. Você não deve mais três, então está três melhor. Sua posição sobe de cinco para oito. Leia como uma viagem. Comece em cinco. Remova um movimento de três para a esquerda. Você chega em oito. Confira a resposta na reta. Isso pega o erro comum de subtrair os tamanhos. Os sinais decidem a resposta, não os tamanhos.",
+        "Então 5 − (−3) = 8, e não 2. Você deixa de dever três, então fica três melhor. Sua posição sobe de cinco para oito. Leia como uma viagem: comece em cinco e remova um movimento de três para a esquerda. Você chega em oito. Confira a resposta na reta. Isso pega o erro comum de subtrair os tamanhos. Os sinais decidem a direção, não os tamanhos.",
       ],
     },
     {
@@ -104,8 +104,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "Uma fração também pode ficar abaixo de zero",
       paragraphs: [
-        "Uma fração é um número, então tem um lugar na mesma reta. Menos dois terços é dois terços de um passo à esquerda de zero. Menos três quartos é três quartos de um passo à esquerda. Para ordená-las, use um denominador comum. Menos dois terços é menos oito doze avos. Menos três quartos é menos nove doze avos. Menos nove doze avos está mais à esquerda. Então menos três quartos é o número menor. O sinal não muda como as frações se comparam. Muda de que lado de zero elas estão.",
-        "As quatro operações usam as mesmas regras de sinal, com a aritmética de frações que você já conhece. Some ou subtraia só depois que os denominadores coincidirem. Menos dois terços mais um quarto é menos oito doze avos mais três doze avos. Isso é menos cinco doze avos. O termo negativo é maior em tamanho, então a resposta continua negativa. Para multiplicação e divisão, decida o sinal primeiro. Depois trabalhe com os tamanhos. Menos dois terços vezes menos um meio é positivo um terço. Menos três quartos dividido por dois quintos é menos três quartos vezes cinco meios. Isso é menos quinze oitavos. Uma fração negativa não é um novo tipo de número. É a mesma aritmética com uma direção.",
+        "Uma fração é um número, então tem um lugar na mesma reta. −2/3 fica a dois terços de um passo à esquerda de zero, e −3/4 fica a três quartos de um passo à esquerda. Para ordená-las, use um denominador comum: −2/3 = −8/12 e −3/4 = −9/12. Como −9/12 está mais à esquerda, −3/4 é o número menor. O sinal não muda a forma de comparar as frações; ele muda o lado de zero em que elas ficam.",
+        "As quatro operações usam as mesmas regras de sinal, com a aritmética de frações que você já conhece. Some ou subtraia só depois que os denominadores coincidirem: −2/3 + 1/4 = −8/12 + 3/12 = −5/12. O termo negativo é maior em tamanho, então a resposta continua negativa. Para multiplicação e divisão, decida o sinal primeiro e depois trabalhe com os tamanhos: (−2/3) × (−1/2) = +1/3 e −3/4 ÷ 2/5 = −3/4 × 5/2 = −15/8. Uma fração negativa não é um novo tipo de número. É a mesma aritmética com uma direção.",
       ],
     },
   ],
@@ -115,10 +115,10 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "Comece em 5 na reta e subtraia −3, que é um movimento de 3 para a esquerda. Tirar esse movimento vira a flecha para a direita e termina em 8; a figura mostra que a resposta cresce.",
+        "Comece em 5 na reta e subtraia −3. Subtrair −3 equivale a somar 3: a flecha vira para a direita e termina em 8; a figura mostra que a resposta cresce.",
       notation: "5 − (−3) = 8",
       caption:
-        "A flecha vira. Não fica mais curta. Remova um movimento para a esquerda e a posição vai para a direita. É por isso que a resposta cresce.",
+        "A flecha vira para a direita. O movimento não fica mais curto. Subtrair um número negativo desfaz um movimento para a esquerda, e a posição avança para a direita. É por isso que a resposta cresce.",
       figure: {
         spec: {
           kind: "number-line",
@@ -165,7 +165,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       body: "Reescrever as duas frações em doze avos mostra que −8/12 e −9/12 estão à esquerda de zero. A reta mostra que −9/12 fica mais à esquerda, então −3/4 é o número menor.",
       notation: "−2/3 = −8/12   −3/4 = −9/12   so −3/4 < −2/3",
       caption:
-        "Os dois valores estão à esquerda de zero. Menos nove doze avos está mais à esquerda que menos oito doze avos. Então é o número menor.",
+        "Os dois valores estão à esquerda de zero. −9/12 está mais à esquerda que −8/12. Então −3/4 é o número menor.",
     },
     {
       id: "r5",

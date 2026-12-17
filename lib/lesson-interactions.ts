@@ -32,23 +32,30 @@ function criterion(
 ): StructuredCriterionMark {
   const es = language === "es";
   const fr = language === "fr";
+  const pt = language === "pt";
   const detail = given && given.trim()
     ? expected
       ? es
         ? `${why} Diste “${given.trim()}”; la respuesta modelo es “${expected}”.`
-        : fr
-          ? `${why} Tu as répondu « ${given.trim()} » ; la réponse attendue est « ${expected} ».`
-          : `${why} You gave “${given.trim()}”; the authored answer is “${expected}”.`
+        : pt
+          ? `${why} Você respondeu “${given.trim()}”; a resposta modelo é “${expected}”.`
+          : fr
+            ? `${why} Tu as répondu « ${given.trim()} » ; la réponse attendue est « ${expected} ».`
+            : `${why} You gave “${given.trim()}”; the authored answer is “${expected}”.`
       : es
         ? `${why} Diste “${given.trim()}”.`
-        : fr
-          ? `${why} Tu as répondu « ${given.trim()} ».`
-          : `${why} You gave “${given.trim()}”.`
+        : pt
+          ? `${why} Você respondeu “${given.trim()}”.`
+          : fr
+            ? `${why} Tu as répondu « ${given.trim()} ».`
+            : `${why} You gave “${given.trim()}”.`
     : es
       ? `${why} No se introdujo nada.`
-      : fr
-        ? `${why} Aucune réponse n'a été saisie.`
-        : `${why} Nothing was entered.`;
+      : pt
+        ? `${why} Nada foi digitado.`
+        : fr
+          ? `${why} Aucune réponse n'a été saisie.`
+          : `${why} Nothing was entered.`;
   return {
     id,
     kind: "evidence",
@@ -96,6 +103,7 @@ export function gradeGapFill(item: AssessmentItem, answers: InteractionPayload, 
   if (answers.some((answer) => typeof answer !== "string")) return null;
   const es = language === "es";
   const fr = language === "fr";
+  const pt = language === "pt";
   const criteria = spec.gaps.map((gap, index) => {
     const given = normaliseAnswer(answers[index] ?? "");
     const accepted = gap.accepted.map(normaliseAnswer);
@@ -106,9 +114,11 @@ export function gradeGapFill(item: AssessmentItem, answers: InteractionPayload, 
       correct,
       gap.feedback ?? (es
         ? "Este hueco se califica como una respuesta completa, no por si contiene una palabra clave."
-        : fr
-          ? "Cet emplacement est noté comme une réponse complète, et non selon la présence d'un mot-clé."
-          : "This gap is marked as a whole answer, not by whether it contains a keyword."),
+        : pt
+          ? "Esta lacuna é corrigida como uma resposta inteira, não por conter uma palavra-chave."
+          : fr
+            ? "Cet emplacement est noté comme une réponse complète, et non selon la présence d'un mot-clé."
+            : "This gap is marked as a whole answer, not by whether it contains a keyword."),
       answers[index],
       gap.accepted[0],
       language,
@@ -125,6 +135,7 @@ export function gradeMatching(item: AssessmentItem, answers: InteractionPayload,
   if (answers.length !== spec.left.length || answers.some((answer) => answer && !rightIds.includes(answer))) return null;
   const es = language === "es";
   const fr = language === "fr";
+  const pt = language === "pt";
   let answered = 0;
   const criteria = spec.left.map((left, index) => {
     const given = answers[index] ?? "";
@@ -136,7 +147,7 @@ export function gradeMatching(item: AssessmentItem, answers: InteractionPayload,
       `match-${left.id}`,
       `${left.text} → ${wanted?.text ?? expected}`,
       given === expected,
-      es ? "Cada pareja gana su propia marca." : fr ? "Chaque paire gagne son propre point." : "Each pairing earns its own mark.",
+      es ? "Cada pareja gana su propia marca." : pt ? "Cada par ganha seu próprio ponto." : fr ? "Chaque paire gagne son propre point." : "Each pairing earns its own mark.",
       chosen?.text,
       wanted?.text,
       language,
@@ -153,19 +164,22 @@ export function gradeOrdering(item: AssessmentItem, answers: InteractionPayload,
   if (!validIds(answers, itemIds)) return null;
   const es = language === "es";
   const fr = language === "fr";
+  const pt = language === "pt";
   const criteria = spec.correctOrder.map((id, position) => {
     const entry = spec.items.find((candidate) => candidate.id === id);
     const givenId = answers[position] ?? "";
     const given = spec.items.find((candidate) => candidate.id === givenId);
     return criterion(
       `order-${id}`,
-      es ? `Posición ${position + 1}: ${entry?.text ?? id}` : fr ? `Position ${position + 1} : ${entry?.text ?? id}` : `Position ${position + 1}: ${entry?.text ?? id}`,
+      es ? `Posición ${position + 1}: ${entry?.text ?? id}` : pt ? `Posição ${position + 1}: ${entry?.text ?? id}` : fr ? `Position ${position + 1} : ${entry?.text ?? id}` : `Position ${position + 1}: ${entry?.text ?? id}`,
       givenId === id,
       es
         ? "Se otorga un punto por cada elemento colocado en su posición correcta."
-        : fr
-          ? "Un point est accordé pour chaque élément placé à la bonne position."
-          : "One mark is awarded for each item placed in its correct position.",
+        : pt
+          ? "Um ponto é dado para cada item colocado na posição correta."
+          : fr
+            ? "Un point est accordé pour chaque élément placé à la bonne position."
+            : "One mark is awarded for each item placed in its correct position.",
       given ? `${position + 1}. ${given.text}` : undefined,
       `${position + 1}. ${entry?.text ?? id}`,
       language,
@@ -182,6 +196,7 @@ export function gradeDiagram(item: AssessmentItem, answers: InteractionPayload, 
   if (answers.length !== spec.labels.length || answers.some((answer) => answer && !targetIds.includes(answer))) return null;
   const es = language === "es";
   const fr = language === "fr";
+  const pt = language === "pt";
   let answered = 0;
   const criteria = spec.labels.map((label, index) => {
     const given = answers[index] ?? "";
@@ -190,13 +205,13 @@ export function gradeDiagram(item: AssessmentItem, answers: InteractionPayload, 
     const wanted = spec.targets.find((target) => target.id === label.targetId);
     const describe = (id?: string) => {
       const position = spec.targets.findIndex((target) => target.id === id);
-      return position >= 0 ? `${es ? "posición" : "position"} ${position + 1}` : id ?? "";
+      return position >= 0 ? `${es ? "posición" : pt ? "posição" : "position"} ${position + 1}` : id ?? "";
     };
     return criterion(
       `diagram-${label.id}`,
       `${label.text} → ${describe(label.targetId)}`,
       given === label.targetId,
-      es ? "Cada etiqueta gana su propia marca." : fr ? "Chaque étiquette gagne son propre point." : "Each label earns its own mark.",
+      es ? "Cada etiqueta gana su propia marca." : pt ? "Cada etiqueta ganha seu próprio ponto." : fr ? "Chaque étiquette gagne son propre point." : "Each label earns its own mark.",
       describe(given),
       describe(label.targetId),
       language,
