@@ -70,8 +70,8 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       heading: "Parenthèses, puis puissances, puis multiplications et divisions",
       paragraphs: [
-        "Voici l'ordre. Les parenthèses d'abord. Puis les puissances, aussi appelées exposants. Puis les multiplications et les divisions. Puis les additions et les soustractions. Commence par les parenthèses les plus intérieures. Une parenthèse sert à dire que cette partie est une seule quantité. Les puissances viennent ensuite, parce qu'une puissance est une écriture courte de facteurs égaux. La multiplication et la division ont le même rang. L'addition et la soustraction ont le rang en dessous. Quand deux opérations ont le même rang, avance de gauche à droite.",
-        "Une puissance est une écriture courte d'une multiplication répétée. Deux au cube signifie deux fois deux fois deux. Cela fait huit. La puissance est une seule quantité : calcule-la avant la multiplication autour. Dans trois plus deux au cube fois deux, la puissance donne huit. Puis huit fois deux font seize. Ajoute ensuite le trois une fois, et tu obtiens dix-neuf. La puissance ne s'applique qu'au nombre juste en dessous. Ce nombre s'appelle la base. L'exposant s'applique à la base seule, pas à toute l'expression.",
+        "Voici l'ordre. Les parenthèses d'abord. Puis les puissances. Puis les multiplications et les divisions. Puis les additions et les soustractions. Commence par les parenthèses les plus intérieures. Une parenthèse sert à dire que cette partie est une seule quantité. Les puissances viennent ensuite, parce qu'une puissance est une écriture courte de facteurs égaux. La multiplication et la division ont le même rang. L'addition et la soustraction ont le rang en dessous. Quand deux opérations ont le même rang, avance de gauche à droite.",
+        "Une puissance est une écriture courte d'une multiplication répétée. Deux au cube s'écrit 2³ et signifie 2 × 2 × 2, ce qui fait huit. La puissance est une seule quantité : calcule-la avant la multiplication autour. Dans trois plus deux au cube fois deux, la puissance donne huit. Puis huit fois deux font seize. Ajoute ensuite le trois une fois, et tu obtiens dix-neuf. La puissance ne s'applique qu'au nombre juste en dessous. Ce nombre s'appelle la base. L'exposant s'applique à la base seule, pas à toute l'expression.",
         "Le partage d'un rang compte plus qu'il n'y paraît. Douze divisé par trois fois deux font huit. Pas deux. La division se fait d'abord, puis la multiplication. Le deux n'est pas sous le signe de division. La soustraction fonctionne de la même façon. Dix moins trois moins deux font cinq. La première soustraction laisse sept. La seconde enlève deux à ce sept. Lis l'expression comme une suite d'étapes à chaque rang. Ne la lis pas comme une liste de symboles.",
       ],
     },
@@ -322,7 +322,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
 
   summary: [
     "Une expression a une seule lecture convenue. Tous ceux qui la calculent obtiennent la même valeur.",
-    "Les parenthèses d'abord. Puis les puissances, aussi appelées exposants. Puis les multiplications et divisions. Puis les additions et soustractions.",
+    "Les parenthèses d'abord. Puis les puissances. Puis les multiplications et divisions. Puis les additions et soustractions.",
     "La multiplication et la division ont le même rang. L'addition et la soustraction aussi. Dans un même rang, avance de gauche à droite.",
     "Tu peux ajouter des parenthèses pour dire quelle quantité tu vises. Revenir de la cible montre où elles vont.",
   ],

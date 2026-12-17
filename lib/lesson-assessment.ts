@@ -66,7 +66,7 @@ export function gradeStructuredAssessment(
   if (item.scored === false) return null;
   if (!item.structured || item.structured.parts.length === 0) return null;
   const grade = gradeStructuredParts([...item.structured.parts], [...answers], [...working]);
-  return language === "es" ? localizeStructuredSpanish(grade) : grade;
+  return language === "es" ? localizeStructuredSpanish(grade) : language === "fr" ? localizeStructuredFrench(grade) : grade;
 }
 
 /** The structured marker writes its generic criterion text in English. A
@@ -114,6 +114,54 @@ function localizeStructuredSpanish(grade: StructuredGrade): StructuredGrade {
         ...criterion,
         label: labelEs(criterion.label),
         why: whyEs(criterion.why),
+      })),
+    })),
+  };
+}
+
+/** Same contract as the Spanish localiser: the surrounding verdict and
+ *  generic criterion text must be French, while authored labels already in
+ *  French pass through unchanged. */
+function localizeStructuredFrench(grade: StructuredGrade): StructuredGrade {
+  const exact: Record<string, string> = {
+    "correct answer": "réponse correcte",
+    "No answer was given.": "Aucune réponse n'a été donnée.",
+    "The answer is correct.": "La réponse est correcte.",
+    "The answer is not correct.": "La réponse n'est pas correcte.",
+    "No working was shown, so the method mark could not be awarded.":
+      "Aucune démarche n'a été montrée, donc le point de méthode n'a pas pu être accordé.",
+    "This cell was left blank.": "Cette case a été laissée vide.",
+    "The value in this cell is correct.": "La valeur de cette case est correcte.",
+    "The value in this cell is not correct.": "La valeur de cette case n'est pas correcte.",
+    "This cell is not correct.": "Cette case n'est pas correcte.",
+  };
+  const whyFr = (why: string): string => {
+    if (exact[why]) return exact[why];
+    const missingUnit = /^The answer is missing its unit \((.+)\)\.$/.exec(why);
+    if (missingUnit) return `Il manque l'unité à la réponse (${missingUnit[1]}).`;
+    const workingShows = /^The working shows (.+)\.$/.exec(why);
+    if (workingShows) return `La démarche montre ${workingShows[1]}.`;
+    const workingMismatch = /^The working does not match a form of (.+) this question can check\.$/.exec(why);
+    if (workingMismatch) return `La démarche ne correspond à aucune forme de ${workingMismatch[1]} que cette question peut vérifier.`;
+    const includes = /^The response includes (.+)\.$/.exec(why);
+    if (includes) return `La réponse inclut ${includes[1]}.`;
+    const notIncludes = /^The response does not include (.+)\.$/.exec(why);
+    if (notIncludes) return `La réponse n'inclut pas ${notIncludes[1]}.`;
+    return why;
+  };
+  const labelFr = (label: string): string => {
+    if (exact[label]) return exact[label];
+    const cell = /^cell (\d+)$/.exec(label);
+    return cell ? `case ${cell[1]}` : label;
+  };
+  return {
+    ...grade,
+    parts: grade.parts.map((part) => ({
+      ...part,
+      criteria: part.criteria.map((criterion) => ({
+        ...criterion,
+        label: labelFr(criterion.label),
+        why: whyFr(criterion.why),
       })),
     })),
   };

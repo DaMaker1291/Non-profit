@@ -62,9 +62,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Une recette demande deux tiers de tasse. Le verre doseur est gradué en douzièmes. Rien ne cloche. Deux tiers ne sont pas une autre quantité en douzièmes. C'est la même quantité, avec des parts de taille différente. La plupart des erreurs sur les fractions portent sur la taille des parts. Elles ne portent pas sur l'arithmétique.",
+      "Une recette demande deux tiers de tasse. Le verre doseur est gradué en douzièmes. Ce n'est pas un problème : deux tiers ne deviennent pas une autre quantité quand on les compte en douzièmes. C'est la même quantité, avec des parts plus petites. La plupart des erreurs sur les fractions portent sur la taille des parts, pas sur l'arithmétique.",
     why:
-      "Le dénominateur indique la taille d'une part. Le numérateur compte combien de parts tu as. Tu peux additionner des nombres de parts seulement quand les tailles sont identiques. Trois mètres plus quatre mètres font sept mètres. Trois mètres plus quatre centimètres ne font pas sept de quoi que ce soit tant que tu n'as pas converti. Les fractions fonctionnent de la même façon. Une fois que tu vois cela, les quatre opérations suivent. Elles cessent d'être des règles à mémoriser.",
+      "Le dénominateur indique la taille d'une part. Le numérateur compte combien de parts tu as. Tu peux additionner des nombres de parts seulement quand les tailles sont identiques. Trois mètres plus quatre mètres font sept mètres. Trois mètres plus quatre centimètres ne font ni sept mètres ni sept centimètres tant que tu n'as pas converti l'un des deux. Les fractions fonctionnent de la même façon. Une fois que tu vois cela, les quatre opérations suivent. Elles cessent d'être des règles à mémoriser.",
   },
 
   explanation: [
@@ -72,7 +72,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       heading: "Un dénominateur est une taille",
       paragraphs: [
         "Une fraction porte deux informations. Le nombre du bas, appelé dénominateur, indique la taille d'une part. Les quarts sont plus grands que les sixièmes, parce que la même unité est coupée en moins de parts. Le nombre du haut, appelé numérateur, compte combien de parts tu as. Trois quarts plus un quart est facile. Les deux nombres de parts utilisent la même taille, donc quatre quarts font une unité. Un tiers plus un quart n'est pas ce genre de somme. Les parts comptées n'ont pas la même taille.",
-        "La mesure fonctionne de la même façon. Trois mètres plus quatre mètres font sept mètres. Trois mètres plus quatre centimètres ne font pas sept de quoi que ce soit tant que tu n'as pas converti l'un des deux. Une somme comme un tiers plus un quart doit d'abord être réécrite. Avant cela, les nombres de parts ne veulent pas dire la même chose. Voir que les tailles diffèrent est la partie difficile. L'arithmétique qui suit est un simple comptage.",
+        "La mesure fonctionne de la même façon. Trois mètres plus quatre mètres font sept mètres. Trois mètres plus quatre centimètres ne font ni sept mètres ni sept centimètres tant que tu n'as pas converti l'un des deux. Une somme comme un tiers plus un quart doit d'abord être réécrite. Avant cela, les nombres de parts ne veulent pas dire la même chose. Voir que les tailles diffèrent est la partie difficile. L'arithmétique qui suit est un simple comptage.",
       ],
     },
     {
@@ -123,7 +123,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       body: "La droite montre deux tiers marqués en sixièmes, sans unité. La notation dit que 2/3 ÷ 1/6 = 4, car chaque tiers vaut deux sixièmes.",
       notation: "2/3 ÷ 1/6 = 4",
       caption:
-        "Compte les sixièmes jusqu'à deux tiers. Il y en a quatre. C'est la division répondue comme une question de contenance. Tu n'as pas besoin d'inverser quoi que ce soit.",
+        "Compte les sixièmes jusqu'à deux tiers. Il y en a quatre. On répond à la division en comptant combien de parts tiennent dans le tout. Tu n'as pas besoin d'inverser quoi que ce soit.",
       figure: {
         spec: {
           kind: "number-line",
@@ -229,7 +229,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
           move:
             "Pour 2/3 × 3/5, multiplie les numérateurs et les dénominateurs. 2 × 3 sur 3 × 5 donne 6/15. Cela se simplifie en 2/5. C'est plus petit que 2/3 et que 3/5.",
           why:
-            "Deux tiers de trois cinquièmes, c'est une partie de trois cinquièmes. Cette partie est aussi plus petite que deux tiers, parce que trois cinquièmes sont plus petits que un. Les deux comparaisons tiennent quand les deux facteurs sont inférieurs à un.",
+            "Deux tiers de trois cinquièmes, c'est une partie de trois cinquièmes. Cette partie est aussi plus petite que deux tiers, parce que trois cinquièmes sont plus petits que 1. Les deux comparaisons sont vraies quand les deux facteurs sont inférieurs à 1.",
         },
         {
           move:
@@ -239,7 +239,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         },
         {
           move:
-            "Énonce la règle avec sa condition. Deux fractions propres positives ont un produit plus petit que chaque facteur. Un facteur supérieur à un peut rendre le produit plus grand.",
+            "Énonce la règle avec sa condition. Deux fractions propres positives ont un produit plus petit que chaque facteur. Un facteur supérieur à 1 peut rendre le produit plus grand.",
           why:
             "La condition fait partie de la règle. Dire que la multiplication rend toujours les fractions plus petites contredirait le deuxième produit. L'élève ne saurait alors plus quel résultat croire.",
         },
@@ -317,7 +317,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       hint: "Demande combien de huitièmes tiennent dans trois quarts.",
       answer: "6, parce que trois quarts valent six huitièmes",
       feedback: {
-        correct: "La division a été répondue comme un comptage de huitièmes, donc la règle n'était pas nécessaire.",
+        correct: "La division a été traitée comme un comptage de huitièmes : la règle n'était donc pas nécessaire.",
         incorrect:
           "Chaque quart contient deux huitièmes, donc trois quarts en contiennent six, et six huitièmes représentent la totalité de trois quarts.",
       },

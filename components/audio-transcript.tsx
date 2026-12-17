@@ -30,9 +30,10 @@ export default function AudioTranscript({
   const vi = code === "vi";
   const am = code === "am";
   const es = code === "es";
+  const fr = code === "fr";
   return (
-    <section className="audio-transcript" aria-label={vi ? "Bài học nói bằng chữ" : id ? "Pelajaran lisan dalam teks" : am ? "የተነገረው ትምህርት በጽሑፍ" : ha ? "Darasin da aka yi magana a rubuce" : bn ? "বলা পাঠটি লেখায়" : hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : es ? "La lección hablada en palabras" : "The spoken lesson in words"} lang={lang}>
-      <h2 className="audio-transcript-title">{heading}</h2>
+    <section className="audio-transcript" aria-label={vi ? "Bài học nói bằng chữ" : id ? "Pelajaran lisan dalam teks" : am ? "የተነገረው ትምህርት በጽሑፍ" : ha ? "Darasin da aka yi magana a rubuce" : bn ? "বলা পাঠটি লেখায়" : hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : es ? "La lección hablada en palabras" : fr ? "La leçon parlée en mots" : "The spoken lesson in words"} lang={lang}>
+      <h2 className="audio-transcript-title">{fr && heading === "Read the spoken lesson" ? "Lire la leçon parlée" : heading}</h2>
       <p className="small muted" style={{ margin: "2px 0 8px" }}>
         {vi
           ? "Mỗi bước được viết ra ở đây theo đúng thứ tự của giọng nói. Bạn có thể đọc toàn bộ bài học mà không cần phát âm thanh và không cần bấm Tiếp theo."
@@ -52,6 +53,8 @@ export default function AudioTranscript({
           ? "Kila hatua imeandikwa hapa kwa mpangilio. Unaweza kusoma somo lote bila kucheza sauti na bila kubonyeza Endelea."
           : es
           ? "Cada paso está escrito aquí en el orden en que lo dice la voz. Puedes leer toda la lección sin reproducir sonido y sin pulsar Siguiente."
+          : fr
+          ? "Chaque étape est écrite ici dans l'ordre où la voix la dit. Tu peux lire toute la leçon sans lancer de son et sans appuyer sur Suivant."
           : "Every frame is written out here in the order the voice speaks it. You can read the whole lesson without playing any sound and without pressing Next."}
       </p>
       <ol className="audio-transcript-list">

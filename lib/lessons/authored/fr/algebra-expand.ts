@@ -97,14 +97,14 @@ export const FRENCH_LESSON: AuthoredLesson = {
       heading: "Une parenthèse est une seule quantité. Chaque partie est multipliée.",
       paragraphs: [
         "Une expression comme 4(2x − 5) signifie quatre copies de la parenthèse entière. La parenthèse contient deux termes. Multiplier la parenthèse par quatre multiplie chaque partie. Quatre copies de 2x donnent 8x. Quatre copies de −5 donnent −20. Le développement est donc 8x − 20. Si tu écris 8x − 5, le 4 n'a atteint que le premier terme. La valeur de l'expression change.",
-        "La distributivité est le nom formel de cette règle. Le modèle d'aire en est la raison. Prends un rectangle de largeur 4 et de longueur 2x − 5. Coupe-le en une partie d'aire 8x et une partie d'aire −20. Cette découpe ne fonctionne que si la partie négative compte dans la longueur. Le signe moins n'est pas une décoration. Il appartient au terme. Il est multiplié avec la taille de ce terme.",
+        "La distributivité est le nom formel de cette règle, et le modèle d'aire aide à voir pourquoi. Un rectangle de largeur 4 et de longueur 2x − 5 se calcule en multipliant 4 par chacun des deux termes de la longueur : 4 × 2x = 8x et 4 × (−5) = −20. Le signe moins n'est pas une décoration : il appartient au terme −5 et se multiplie avec lui.",
         "Une vérification par substitution fait corriger la règle par elle-même. Pour x = 3, l'expression de départ 4(2x − 5) vaut 4 × 1 = 4. Le bon développement 8x − 20 donne 24 − 20 = 4. Le faux 8x − 5 donne 24 − 5 = 19. Une seule valeur de x suffit à montrer l'erreur. La vérification ne demande pas de faire confiance au développement que tu testes.",
       ],
     },
     {
       heading: "Deux parenthèses font quatre produits. Deux sont des morceaux croisés.",
       paragraphs: [
-        "(x + 3)(x + 2) est l'aire d'un rectangle. Sa longueur et sa largeur sont chacune coupées en deux parties. Les quatre petits rectangles ont pour aires x², 2x, 3x et 6. La première vient de x fois x. Les deux suivantes sont les produits croisés : x fois 2, et 3 fois x. La dernière est 3 fois 2. Développer, c'est écrire les quatre aires. Ensuite, on réunit les deux termes semblables. 2x + 3x = 5x.",
+        "(x + 3)(x + 2) est l'aire d'un rectangle. Sa longueur et sa largeur sont chacune coupées en deux parties. Les quatre petits rectangles ont pour aires respectives x², 2x, 3x et 6. La première vient de x fois x. Les deux suivantes sont les produits croisés : x fois 2, et 3 fois x. La dernière est 3 fois 2. Développer, c'est écrire les quatre aires. Ensuite, on réunit les deux termes semblables. 2x + 3x = 5x.",
         "Le coefficient 5 n'est donc pas 3 + 2 choisi au hasard. C'est la somme des deux nombres qui multiplient x une fois chacun. Dans (x + 3)(x + 2), ces nombres sont 3 et 2. Dans (x + 7)(x + 1), ce sont 7 et 1. Le terme du milieu est 8x. La constante est toujours le produit des deux nombres. Le coefficient du milieu est toujours leur somme. Voir les deux rôles en même temps rend la factorisation possible plus tard.",
         "Un signe appartient au terme qui le suit. Prends (x − 3)(x + 2). La deuxième parenthèse donne +2x. La première donne −3x et −6. Les termes croisés sont +2x et −3x, dont la somme est −x. La constante est −6. Le développement est donc x² − x − 6. Le moins devant 3 ne disparaît pas quand le terme rencontre x. Il change le signe de tout le produit.",
       ],
@@ -275,13 +275,13 @@ export const FRENCH_LESSON: AuthoredLesson = {
     },
     {
       id: "m2",
-      belief: "Un signe moins devant une parenthèse ne change que le premier terme intérieur.",
+      belief: "Dans (x − 3)(x + 2), le signe moins ne s'applique qu'au premier produit : on écrit x² − 3x + 6.",
       whyItFails:
-        "Le moins appartient à chaque terme qui le suit dans la parenthèse. Dans (x − 3)(x + 2), le −3 multiplie à la fois x et +2. Cela donne −3x et −6. Si on applique le moins seulement au premier produit, la constante reste positive. La valeur du développement change. Une substitution pour x = 4 montre la différence tout de suite.",
+        "Le moins appartient au terme −3, qui multiplie à la fois x et +2. Cela donne −3x et −6. Si on applique le moins seulement au premier produit, la constante reste positive : x² − 3x + 6. Pour x = 4, l'expression de départ donne (1)(6) = 6, tandis que x² − 3x + 6 donne 16 − 12 + 6 = 10. La valeur change.",
       correction:
-        "Traite le signe comme une partie de son terme. Écris les quatre produits avec leurs signes. Réunis ensuite. Si cela aide, réécris la soustraction comme l'addition d'un négatif avant de développer.",
+        "Traite le signe comme une partie de son terme. Écris les quatre produits avec leurs signes : x², +2x, −3x et −6. Réunis ensuite en x² − x − 6. Si cela aide, réécris la soustraction comme l'addition d'un négatif avant de développer.",
       contrast: {
-        wrong: "(x − 3)(x + 2) = x² + 5x + 6",
+        wrong: "(x − 3)(x + 2) = x² − 3x + 6",
         right: "(x − 3)(x + 2) = x² − x − 6",
       },
     },
@@ -351,7 +351,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Forme les quatre produits, dont les deux termes croisés −3x et 7x.",
         "Réunit les termes croisés en 4x et garde la constante négative.",
       ],
-      check: { accepted: ["x² + 4x − 21", "x^2+4x-21", "x²+4x−21"] },
+      check: { accepted: ["x² + 4x − 21", "x^2+4x-21", "x²+4x−21", "x^2 + 4x - 21", "x² + 4x - 21", "x2+4x-21"] },
     },
     {
       id: "a2",
@@ -375,7 +375,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Reconnaît que les deux termes sont des carrés et utilise des signes opposés dans les deux parenthèses.",
         "Vérifie que les produits croisés s'annulent et qu'il ne reste aucun terme en x.",
       ],
-      check: { accepted: ["(5x + 7)(5x − 7)", "(5x-7)(5x+7)", "(5x+7)(5x-7)"] },
+      check: { accepted: ["(5x + 7)(5x − 7)", "(5x-7)(5x+7)", "(5x+7)(5x-7)", "(5x + 7)(5x - 7)", "(5x+7)(5x−7)", "(5x + 7)(5x-7)"] },
     },
   ],
 

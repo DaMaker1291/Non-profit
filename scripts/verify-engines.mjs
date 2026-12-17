@@ -19454,6 +19454,49 @@ console.log("▸ French draft lessons");
     fr.FRENCH_LESSONS.every((lesson) => fr.frenchLessonFor(lesson.conceptId) === lesson),
     "the French lookup returns the same lesson object",
   );
+  const verify = require("../.verify/lesson-verify.js");
+  const frTaughtProblems = [];
+  for (const lesson of fr.FRENCH_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      frTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) frTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) frTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) frTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) frTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) frTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) frTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    frTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    frTaughtProblems.length === 0,
+    `every French draft has the full question-first taught path${frTaughtProblems.length ? `: ${frTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const frTermDocs = `${fs.readFileSync("reports/FRENCH_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/FRENCH_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const frMissingTerms = new Set();
+  for (const lesson of fr.FRENCH_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!frTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) frMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    frMissingTerms.size === 0,
+    `every French taught key term is recorded in reports/FRENCH_SOURCES.md or reports/FRENCH_REVIEW.md${frMissingTerms.size ? `: ${[...frMissingTerms].slice(0, 12).join(", ")}` : ""}`,
+  );
 }
 
 console.log("▸ Portuguese draft lessons");

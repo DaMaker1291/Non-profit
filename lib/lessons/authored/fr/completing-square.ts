@@ -71,16 +71,16 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       heading: "Un carré et deux bandes égales laissent un coin manquant",
       paragraphs: [
-        "x² + 6x n'est pas un carré parfait. Un carré parfait est un facteur multiplié par lui-même. Le x² est un carré de côté x. Le 6x est deux bandes égales, chacune de 3x. Une bande longe chacun de deux côtés. Séparer 6 en 3 + 3 n'est pas une astuce. Les bandes sont égales parce que la première forme est un carré. Chaque bande prend donc la moitié du coefficient de x. La forme est un carré, deux bandes et un coin manquant. C'est pourquoi un seul facteur ne peut pas encore la décrire.",
+        "x² + 6x n'est pas un carré parfait. Un carré parfait est le produit d'une expression par elle-même. Le x² est un carré de côté x. Le 6x est deux bandes égales, chacune de 3x. Une bande longe chacun de deux côtés. Séparer 6 en 3 + 3 n'est pas une astuce. Les bandes sont égales parce que la première forme est un carré. Chaque bande prend donc la moitié du coefficient de x. La forme est un carré, deux bandes et un coin manquant. C'est pourquoi une seule parenthèse ne peut pas encore la décrire.",
         "Le coin manquant mesure 3 mètres sur 3 mètres. Son aire vaut 9. Ajouter ce coin donne x² + 6x + 9. C'est un carré de côté x + 3. Développer, c'est multiplier les facteurs. Développons (x + 3)² : on obtient x² + 3x + 3x + 9. Ce sont les mêmes quatre morceaux : le carré, les deux bandes et le coin. L'image et le développement décrivent un seul objet. Chacun vérifie l'autre. Le 6 a été divisé par deux parce qu'il y a deux bandes égales. Ce n'est pas parce que 6 serait un nombre pratique.",
       ],
     },
     {
       heading: "Ajouter le coin, puis le retirer",
       paragraphs: [
-        "Parfois, la constante est déjà présente. Dans x² + 6x + 5, la constante vaut 5, pas 9. Une constante est un nombre sans x. Ajouter 9 pour former le carré parfait. Puis retrancher 9 tout de suite. L'écriture devient (x² + 6x + 9) − 9 + 5. Les deux changements s'annulent. La valeur reste la même pour tout x. Le facteur est maintenant un carré parfait. Les nombres restants peuvent être regroupés.",
-        "La réponse est (x + 3)² − 4. Le facteur est le carré complété. Le −4 est ce qui reste. Le 9 ajouté sort, et le 5 entre. Le coefficient est le nombre devant x. La règle tient en une ligne. Prendre la moitié du coefficient de x. Élever cette moitié au carré. Mettre la moitié dans le facteur. Retrancher le carré à la constante. Pour x² + 6x + 5, la moitié vaut 3. Son carré vaut 9. Puis 5 − 9 = −4. La forme est (x + 3)² − 4.",
-        "Le signe de la moitié suit le signe du terme en x. Pour x² − 6x, la moitié vaut −3. Le facteur est donc (x − 3)². Le carré retranché vaut toujours 9. Écrire (x + 3)² pour x² − 6x n'est pas une petite erreur. En développant, le terme du milieu vaut +6x. Le signe est faux, donc l'expression a changé. Une seule ligne de développement repère cette erreur. C'est pourquoi la méthode se termine par une vérification, pas par une réponse mémorisée.",
+        "Parfois, la constante est déjà présente. Dans x² + 6x + 5, la constante vaut 5, pas 9. Une constante est un nombre sans x. Ajouter 9 pour former le carré parfait. Puis retrancher 9 tout de suite. L'écriture devient (x² + 6x + 9) − 9 + 5. Les deux changements s'annulent. La valeur reste la même pour tout x. L'expression est maintenant un carré parfait. Les nombres restants peuvent être regroupés.",
+        "La réponse est (x + 3)² − 4. La parenthèse est le carré complété. Le −4 est ce qui reste. On retire le 9 ajouté et on ajoute le 5 d'origine. Le coefficient est le nombre devant x. La règle tient en une ligne. Prendre la moitié du coefficient de x. Élever cette moitié au carré. Mettre la moitié dans la parenthèse. Retrancher le carré à la constante. Pour x² + 6x + 5, la moitié vaut 3. Son carré vaut 9. Puis 5 − 9 = −4. La forme est (x + 3)² − 4.",
+        "Le signe de la moitié suit le signe du terme en x. Pour x² − 6x, la moitié vaut −3. La parenthèse est donc (x − 3)². Le carré retranché vaut toujours 9. Écrire (x + 3)² pour x² − 6x n'est pas une petite erreur. En développant, le terme du milieu vaut +6x. Le signe est faux, donc l'expression a changé. Une seule ligne de développement repère cette erreur. C'est pourquoi la méthode se termine par une vérification, pas par une réponse mémorisée.",
       ],
     },
     {
@@ -93,8 +93,8 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       heading: "Le même mouvement résout des équations",
       paragraphs: [
-        "La complétion du carré résout aussi des équations qui ne se factorisent pas. Partons de x² + 4x + 1 = 0. Une équation a un signe égal et demande les valeurs de x. Écrivons le membre de gauche sous la forme (x + 2)² − 3. Déplaçons le −3 : (x + 2)² = 3. Un carré égal à 3 a deux racines carrées. Une racine carrée est le nombre qui, élevé au carré, donne la valeur. Les racines sont +√3 et −√3. Donc x + 2 = √3 ou x + 2 = −√3. On obtient x = −2 + √3 ou x = −2 − √3. Prendre seulement la racine positive perd une réponse. C'est la même perte que si l'on oublie le ± dans la formule des racines.",
-        "La formule des racines est ce procédé fait une fois avec des lettres. Une expression du second degré contient un terme en x². Diviser par a. Compléter le carré avec les coefficients généraux. La formule apparaît avec son ± parce qu'un carré a deux racines. C'est pourquoi la formule n'a pas besoin d'une preuve séparée pour être crue. C'est cette méthode avec des lettres au lieu de nombres. La partie sous la racine décide des deux racines. Elles peuvent être réelles, doubles ou absentes. Le graphique montre le même fait.",
+        "La complétion du carré résout aussi des équations qui ne se factorisent pas. Partons de x² + 4x + 1 = 0. Une équation a un signe égal et demande les valeurs de x. Écrivons le membre de gauche sous la forme (x + 2)² − 3. Déplaçons le −3 : (x + 2)² = 3. Un carré égal à 3 a deux racines carrées. Une racine carrée est le nombre qui, élevé au carré, donne la valeur. Les racines sont +√3 et −√3. Donc x + 2 = √3 ou x + 2 = −√3. On obtient x = −2 + √3 ou x = −2 − √3. Prendre seulement la racine positive perd une réponse. C'est la même perte que si l'on oublie le ± dans la formule de résolution.",
+        "La formule de résolution est ce procédé répété une fois avec des lettres. Une expression du second degré contient un terme en x². Diviser par a. Compléter le carré avec les coefficients généraux. La formule apparaît avec son ± parce qu'un carré a deux racines. La formule générale n'est donc pas une règle à mémoriser à part : c'est cette méthode avec des lettres au lieu de nombres. La partie placée sous la racine est le discriminant : son signe indique deux racines réelles, une racine double ou aucune racine réelle. Le graphique montre le même fait.",
       ],
     },
   ],
@@ -153,9 +153,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
       steps: [
         {
           move:
-            "Prendre la moitié du coefficient de x. La moitié de 6 vaut 3. Le facteur est donc (x + 3).",
+            "Prendre la moitié du coefficient de x. La moitié de 6 vaut 3. La parenthèse est donc (x + 3).",
           why:
-            "Le 6x représente deux bandes de 3x. La moitié du coefficient donne la longueur ajoutée à x. Le facteur utilise cette moitié, pas le 6 entier.",
+            "Le 6x représente deux bandes de 3x. La moitié du coefficient donne la longueur ajoutée à x. La parenthèse utilise cette moitié, pas le 6 entier.",
         },
         {
           move:
@@ -167,11 +167,11 @@ export const FRENCH_LESSON: AuthoredLesson = {
           move:
             "Écrire (x + 3)² pour x² + 6x + 9. Puis regrouper les constantes. (x + 3)² − 9 + 5 = (x + 3)² − 4.",
           why:
-            "Le facteur est maintenant un carré parfait. Les nombres restants sont −9 et le 5 d'origine. Ils se regroupent en −4.",
+            "L'expression est maintenant un carré parfait. Les nombres restants sont −9 et le 5 d'origine. Ils se regroupent en −4.",
         },
         {
           move:
-            "Le facteur vaut zéro pour x = −3. Le minimum vaut donc −4. Le sommet est (−3, −4).",
+            "La parenthèse vaut zéro pour x = −3. Le minimum vaut donc −4. Le sommet est (−3, −4).",
           why:
             "Un carré n'est jamais négatif. La plus petite valeur est la constante après le carré. L'abscisse annule le carré.",
         },
@@ -184,7 +184,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Écrire x² − 8x + 11 sous forme canonique. Donner sa valeur minimale.",
       steps: [
         {
-          move: "Prendre la moitié de −8 : −4. Le facteur est donc (x − 4).",
+          move: "Prendre la moitié de −8 : −4. La parenthèse est donc (x − 4).",
           why:
             "Le signe de la moitié suit le signe du terme en x. (x + 4) donnerait +8x au milieu. Ce signe serait faux.",
         },
@@ -200,7 +200,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         },
         {
           move:
-            "Le facteur vaut zéro pour x = 4. Le minimum vaut donc −5, au point (4, −5).",
+            "La parenthèse vaut zéro pour x = 4. Le minimum vaut donc −5, au point (4, −5).",
           why:
             "Le carré vaut zéro pour x = 4 et il est positif ailleurs. L'expression entière est donc minimale en ce point.",
         },
@@ -214,7 +214,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         {
           move: "La moitié de 4 vaut 2. Commencer par (x + 2)².",
           why:
-            "Le 4 se sépare en deux bandes égales de 2x. C'est pourquoi le facteur utilise 2, pas 4.",
+            "Le 4 se sépare en deux bandes égales de 2x. C'est pourquoi la parenthèse utilise 2, pas 4.",
         },
         {
           move:
@@ -269,11 +269,11 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "m3",
       belief:
-        "Le facteur pour x² − 6x + 5 est (x + 3)². Raison donnée : la moitié de 6 vaut 3.",
+        "La parenthèse pour x² − 6x + 5 est (x + 3)². Raison donnée : la moitié de 6 vaut 3.",
       whyItFails:
-        "La moitié de −6 vaut −3, pas +3. Le signe appartient au terme en x, donc il entre dans le facteur. Développons (x + 3)² : le terme du milieu vaut +6x. L'expression d'origine contient −6x. Ce signe est faux. La vérification par développement repère l'erreur avant que la mauvaise forme ne soit utilisée.",
+        "La moitié de −6 vaut −3, pas +3. Le signe appartient au terme en x, donc il entre dans la parenthèse. Développons (x + 3)² : le terme du milieu vaut +6x. L'expression d'origine contient −6x. Ce signe est faux. La vérification par développement repère l'erreur avant que la mauvaise forme ne soit utilisée.",
       correction:
-        "Prendre la moitié du coefficient signé : −6 ÷ 2 = −3. Le facteur est donc (x − 3)². Développer la forme candidate. Le terme du milieu doit revenir avec son signe d'origine.",
+        "Prendre la moitié du coefficient signé : −6 ÷ 2 = −3. La parenthèse est donc (x − 3)². Développer la forme candidate. Le terme du milieu doit revenir avec son signe d'origine.",
       contrast: {
         wrong: "x² − 6x + 5 = (x + 3)² − 4",
         right: "x² − 6x + 5 = (x − 3)² − 4",
@@ -291,9 +291,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
       answer: "(x + 5)² − 18 ; le minimum vaut −18 pour x = −5.",
       feedback: {
         correct:
-          "Tu as pris la moitié de 10, élevé 5 au carré pour obtenir 25, puis regroupé −25 + 7 pour laisser −18. Le facteur vaut zéro pour x = −5, donc −18 est le minimum.",
+          "Tu as pris la moitié de 10, élevé 5 au carré pour obtenir 25, puis regroupé −25 + 7 pour laisser −18. La parenthèse vaut zéro pour x = −5, donc −18 est le minimum.",
         incorrect:
-          "Le facteur doit être (x + 5)² et le carré retranché vaut 25. Regrouper −25 avec le 7 d'origine donne −18, pas 7 ni −25.",
+          "La parenthèse doit être (x + 5)² et le carré retranché vaut 25. Regrouper −25 avec le 7 d'origine donne −18, pas 7 ni −25.",
       },
     },
     {
@@ -305,9 +305,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
       answer: "(x − 2)² − 3 ; le sommet est (2, −3), un minimum.",
       feedback: {
         correct:
-          "Le facteur est (x − 2)² et les constantes se regroupent en −3. Le facteur vaut zéro pour x = 2, donc le minimum vaut −3.",
+          "La parenthèse est (x − 2)² et les constantes se regroupent en −3. Elle vaut zéro pour x = 2, donc le minimum vaut −3.",
         incorrect:
-          "La moitié de −4 vaut −2, donc le facteur est (x − 2), pas (x + 2). Après avoir retranché 4 et ajouté le 1 d'origine, la constante vaut −3.",
+          "La moitié de −4 vaut −2, donc la parenthèse est (x − 2), pas (x + 2). Après avoir retranché 4 et ajouté le 1 d'origine, la constante vaut −3.",
       },
     },
     {
@@ -427,7 +427,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
 
   summary: [
     "x² + bx est un carré de côté x avec deux bandes égales. La moitié de b est la largeur d'une bande. Élever cette moitié au carré donne le coin manquant.",
-    "Pour compléter le carré, ajouter le coin dans le facteur. Retrancher le même nombre à l'extérieur. Puis regrouper les constantes.",
+    "Pour compléter le carré, ajouter le coin dans le carré. Retrancher le même nombre à l'extérieur. Puis regrouper les constantes.",
     "La forme (x + p)² + q a son sommet en (−p, q). Un carré n'est jamais négatif. Donc q est un minimum quand le carré est ajouté. C'est un maximum quand le carré est retranché.",
     "Résoudre de cette façon forme un carré parfait et prend les deux racines. Un nombre positif a une racine carrée positive et une racine carrée négative.",
   ],
@@ -436,7 +436,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       need: "screen-reader",
       alternative:
-        "Chaque expression complétée est lue en mots et en symboles : « x plus trois, le tout au carré, moins quatre », pour que le facteur et la constante retranchée ne soient pas confondus avec des termes séparés.",
+        "Chaque expression complétée est lue en mots et en symboles : « x plus trois, le tout au carré, moins quatre », pour que la parenthèse et la constante retranchée ne soient pas confondues avec des termes séparés.",
     },
     {
       need: "dyslexia",

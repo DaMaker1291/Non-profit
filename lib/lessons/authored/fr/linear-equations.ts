@@ -52,8 +52,8 @@ export const FRENCH_LESSON: AuthoredLesson = {
     ]
   },
   "introduction": {
-    "hook": "Maya achète trois cahiers et un stylo pour 5 £. Elle paie 20 £ en tout. Combien coûte un cahier ? Essaie des prix si tu veux. L'algèbre est une route plus rapide. Appelons x le prix d'un cahier. La lettre x est l'inconnue. C'est la valeur que tu n'as pas encore trouvée. Alors 3x + 5 = 20. Défais les deux étapes qui ont construit le membre de gauche. Soustrais 5. Divise par 3. Un cahier coûte 5 £. Les deux mêmes gestes résolvent toutes les équations de cette forme.",
-    "why": "Une équation est une affirmation. Elle dit que deux membres ont la même valeur. Le signe égal est une balance. Si tu changes un seul membre, l'affirmation n'est plus celle du départ. Résoudre, c'est isoler l'inconnue. Fais la même opération aux deux membres à chaque étape. Défais les étapes dans l'ordre inverse. L'expression a été construite dans un ordre. x a été multiplié par 3, puis 5 a été ajouté. L'addition se défait donc en premier.  Cette leçon traite aussi des inconnues dans les deux membres, des parenthèses et de la vérification par substitution."
+    "hook": "Maya achète trois cahiers et un stylo pour 5 £. Elle paie 20 £ en tout. Combien coûte un cahier ? Essaie des prix si tu veux. L'algèbre est une méthode plus rapide. Appelons x le prix d'un cahier. La lettre x est l'inconnue. C'est la valeur que tu n'as pas encore trouvée. Alors 3x + 5 = 20. Défais les deux étapes qui ont construit le membre de gauche. Soustrais 5. Divise par 3. Un cahier coûte 5 £. Les deux mêmes gestes résolvent toutes les équations de cette forme.",
+    "why": "Une équation est une affirmation. Elle dit que deux membres ont la même valeur. Le signe égal est une balance. Si tu changes un seul membre, l'affirmation n'est plus celle du départ. Résoudre, c'est isoler l'inconnue. Fais la même opération aux deux membres à chaque étape. Défais les étapes dans l'ordre inverse. L'expression a été construite dans un ordre. x a été multiplié par 3, puis 5 a été ajouté. L'addition se défait donc en premier. Cette leçon traite aussi des inconnues dans les deux membres, des parenthèses et de la vérification par substitution."
   },
   "explanation": [
     {
@@ -67,7 +67,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "heading": "Défais les opérations dans l'ordre inverse",
       "paragraphs": [
         "L'ordre compte. Dans 2x + 9 = 21, x a été multiplié par 2. Puis 9 a été ajouté. L'addition est venue en dernier, donc elle se défait en premier. Soustrais 9 aux deux membres. Tu obtiens 2x = 12. Divise par 2. Tu obtiens x = 6. Si tu divises d'abord par 2, tu obtiens x + 4,5 = 10,5. C'est encore vrai. Mais x n'est pas seul. Tu dois ensuite soustraire 4,5, et les nombres sont plus difficiles.",
-        "Le même raisonnement s'applique à un signe moins et à un coefficient négatif. Un coefficient est le nombre devant x. Dans 5 − 2x = 11, le terme en x est soustrait. Ajoute 2x aux deux membres. C'est souvent le premier geste le plus propre. Tu obtiens 5 = 11 + 2x. Soustrais 11. Divise par 2. Tu obtiens x = −3. Plusieurs routes peuvent fonctionner. Chaque route doit garder la balance. Chaque route doit finir avec l'inconnue seule. Une route qui laisse x dans la réponse n'est pas terminée."
+        "Le même raisonnement s'applique à un signe moins et à un coefficient négatif. Un coefficient est le nombre devant x. Dans 5 − 2x = 11, le terme en x est soustrait. Ajoute 2x aux deux membres. C'est souvent le premier geste le plus propre. Tu obtiens 5 = 11 + 2x. Soustrais 11. Divise par 2. Tu obtiens x = −3. Plusieurs méthodes peuvent fonctionner. Chaque méthode doit garder la balance. Chaque méthode doit finir avec l'inconnue seule. Une méthode qui laisse x dans la réponse n'est pas terminée."
       ]
     },
     {
@@ -134,7 +134,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "steps": [
         {
           "move": "Soustrais 2x aux deux membres : 3x + 3 = 18.",
-          "why": "Regrouper les termes en x d'un côté donne la forme à deux étapes que tu sais déjà résoudre. Soustraire 2x est une seule opération sur tout chaque membre."
+          "why": "Regrouper les termes en x d'un côté donne la forme à deux étapes que tu sais déjà résoudre. Soustraire 2x s'applique aux deux membres entiers."
         },
         {
           "move": "Soustrais 3 aux deux membres : 3x = 15.",
@@ -157,7 +157,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "id": "m1",
       "belief": "Tu peux soustraire un nombre d'un seul membre, puis faire la même chose plus tard.",
       "whyItFails": "Le signe égal dit que les deux membres ont la même valeur à chaque étape. Si tu changes un seul membre, c'est faux. L'équation que tu résous ensuite est une autre équation. La réponse peut sembler propre. Elle ne satisfait pas l'équation de départ.",
-      "correction": "Fais chaque opération sur tout chaque membre. Écris-la sur les deux membres dans ton calcul. Une vérification par substitution révèle tout de suite un geste fait d'un seul côté.",
+      "correction": "Applique chaque opération aux deux membres entiers. Écris-la sur les deux membres dans ton calcul. Une vérification par substitution révèle tout de suite un geste fait d'un seul côté.",
       "contrast": {
         "wrong": "3x + 5 = 20, donc 3x = 20 et x = 20/3",
         "right": "3x + 5 = 20, donc 3x = 15 et x = 5"
@@ -299,7 +299,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     }
   ],
   "summary": [
-    "Une équation est une balance. Chaque opération porte sur tout chaque membre.",
+    "Une équation est une balance. Chaque opération porte sur les deux membres entiers.",
     "Défais les étapes dans l'ordre inverse. Pour 3x + 5 = 20, soustrais 5 avant de diviser par 3.",
     "Quand x est dans les deux membres, regroupe les termes en x d'un côté. Regroupe les nombres de l'autre. Puis résous l'équation à deux étapes.",
     "Remets la réponse dans l'équation de départ. La vérification fait partie de la résolution, ce n'est pas un supplément."

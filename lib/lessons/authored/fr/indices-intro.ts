@@ -100,7 +100,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "a est un nombre sans unité ; les exposants comptent les copies de a, une puissance. La notation montre que a² × a³ = a⁵, a⁵ ÷ a² = a³ et (a²)³ = a⁶.",
+        "a est un nombre sans unité ; les exposants comptent les copies de a dans une puissance. La notation montre que a² × a³ = a⁵, a⁵ ÷ a² = a³ et (a²)³ = a⁶.",
       notation:
         "a² × a³ = (a·a)(a·a·a) = a⁵   ·   a⁵ ÷ a² = a³   ·   (a²)³ = a⁶   ·   3a² × 4a³ = 12a⁵",
       caption:
@@ -120,7 +120,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "a est un nombre sans unité ; un exposant fractionnaire est une puissance. La notation montre que 16³⁄⁴ = (⁴√16)³ = 8, avec le signe √ de la racine carrée pour la racine quatrième.",
+        "a est un nombre sans unité ; un exposant fractionnaire est une puissance. La notation montre que 16³⁄⁴ = (⁴√16)³ = 8 : la racine quatrième est la racine carrée de la racine carrée.",
       notation:
         "16³⁄⁴ = (⁴√16)³ = 2³ = 8   ·   27²⁄³ = (³√27)² = 3² = 9   ·   aᵐ⁄ⁿ = (ⁿ√a)ᵐ",
       caption:

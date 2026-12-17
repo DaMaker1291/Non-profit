@@ -316,7 +316,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       check: {
         accepted: [
           "mitochondrion", "mitochondria", "the mitochondrion", "the mitochondria",
-          "mitochondrie", "les mitochondries", "la mitochondrie",
+          "mitochondrie", "les mitochondries", "la mitochondrie", "une mitochondrie",
         ],
       },
     },

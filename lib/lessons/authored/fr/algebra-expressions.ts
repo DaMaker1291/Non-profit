@@ -52,8 +52,8 @@ export const FRENCH_LESSON: AuthoredLesson = {
     ]
   },
   "introduction": {
-    "hook": "Une école range ses feutres de tableau blanc dans des boîtes identiques. Chaque boîte contient le même nombre inconnu de feutres. L'étagère porte trois boîtes et quatre feutres isolés. On peut écrire le total 3x + 4. C'est plus court que de dessiner chaque boîte. Cela n'est utile que si l'on peut encore répondre à des questions. Combien y a-t-il de feutres si une boîte en contient six ? Que se passe-t-il si un autre professeur ajoute deux boîtes ? L'expression est une description courte d'une quantité.  Ce n'est pas un code à apprendre.",
-    "why": "L'algèbre commence quand un nombre n'est pas encore connu. Il faut quand même le compter, le combiner et le comparer. Une lettre est un nom pour ce nombre. Le nombre devant la lettre indique combien de copies on a. Un même problème peut donner à la lettre des valeurs différentes. Dans une expression, la lettre représente une seule valeur. Trois gestes découlent de cette idée. Regrouper les termes qui décrivent le même genre de chose. Développer une parenthèse qui multiplie une quantité entière.  Remplace la lettre par une valeur pour vérifier que l'expression garde le même sens."
+    "hook": "Une école range ses feutres de tableau blanc dans des boîtes identiques. Chaque boîte contient le même nombre inconnu de feutres. L'étagère porte trois boîtes et quatre feutres isolés. On peut écrire le total 3x + 4. C'est plus court que de dessiner chaque boîte. Cela n'est utile que si l'on peut encore répondre à des questions. Combien y a-t-il de feutres si une boîte en contient six ? Que se passe-t-il si un autre professeur ajoute deux boîtes ? L'expression est une description courte d'une quantité. Ce n'est pas un code à apprendre.",
+    "why": "L'algèbre commence quand un nombre n'est pas encore connu. Il faut quand même le compter, le combiner et le comparer. Une lettre est un nom pour ce nombre. Le nombre devant la lettre indique combien de copies on a. Un même problème peut donner à la lettre des valeurs différentes. Dans une expression, la lettre représente une seule valeur. Trois gestes découlent de cette idée. Regrouper les termes qui décrivent le même genre de chose. Développer une parenthèse qui multiplie une quantité entière. Remplace la lettre par une valeur pour vérifier que l'expression garde le même sens."
   },
   "explanation": [
     {
@@ -239,7 +239,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "id": "a1",
       "kind": "constructed-response",
       "prompt": "Explique pourquoi 3x + 2y ne peut pas devenir 5xy. Beaucoup d'élèves développent 3(x + 4) en 3x + 4. Explique pourquoi le bon développement est 3x + 12. Utilise une substitution dans au moins une réponse.",
-      "modelAnswer": "Les termes 3x et 2y ont des lettres différentes. Ils décrivent des genres de quantités différents, donc leurs nombres ne peuvent pas être additionnés. Écrire 5xy transforme leur somme en produit. Pour x = 2 et y = 2, l'expression de départ vaut 10. Le produit 5xy vaut 20. La simplification proposée a donc changé la valeur. Dans 3(x + 4), la parenthèse regroupe x + 4 en une seule quantité. Le 3 multiplie tout le groupe, donc les deux termes sont triplés. Cela donne 3x + 12. Pour x = 2, la parenthèse donne 18.  L'expression 3x + 12 donne aussi 18. L'expression 3x + 4 ne donne que 10. Le modèle d'aire montre la même chose. Le 12 est l'aire de la deuxième cellule, pas un supplément.",
+      "modelAnswer": "Les termes 3x et 2y ont des lettres différentes. Ils décrivent des genres de quantités différents, donc leurs nombres ne peuvent pas être additionnés. Écrire 5xy transforme leur somme en produit. Pour x = 2 et y = 2, l'expression de départ vaut 10. Le produit 5xy vaut 20. La simplification proposée a donc changé la valeur. Dans 3(x + 4), la parenthèse regroupe x + 4 en une seule quantité. Le 3 multiplie tout le groupe, donc les deux termes sont triplés. Cela donne 3x + 12. Pour x = 2, la parenthèse donne 18. L'expression 3x + 12 donne aussi 18. L'expression 3x + 4 ne donne que 10. Le modèle d'aire montre la même chose. Le 12 est l'aire de la deuxième cellule, pas un supplément.",
       "marking": [
         "Dit que x et y sont des termes différents, donc leurs coefficients ne peuvent pas être additionnés.",
         "Explique que 5xy est un produit et non une somme, et justifie la distinction par une substitution.",
@@ -259,7 +259,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "check": {
         "accepted": [
           "5x + 7",
-          "5x+7"
+          "5x+7",
+          "5x +7",
+          "5 x + 7"
         ]
       }
     },

@@ -143,7 +143,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         {
           move: "Équilibre ensuite l'hydrogène. Huit hydrogènes à gauche demandent quatre H₂O.",
           why:
-            "Chaque molécule d'eau contient deux atomes d'hydrogène. Quatre molécules d'eau en contiennent huit. L'hydrogène n'apparaît aussi que dans un produit. Ce coefficient est donc fixé lui aussi.",
+            "Chaque molécule d'eau contient deux atomes d'hydrogène. Quatre molécules d'eau en contiennent huit. L'hydrogène n'apparaît, lui aussi, que dans un produit. Ce coefficient est donc fixé lui aussi.",
         },
         {
           move: "Compte l'oxygène en dernier. Trois CO₂ contiennent six atomes. Quatre H₂O en contiennent quatre de plus. Il en faut dix, donc cinq O₂.",
@@ -183,7 +183,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "m1",
       belief: "On équilibre une équation en changeant les petits nombres à l'intérieur des formules.",
       whyItFails:
-        "Un indice fait partie de l'identité de la substance. H₂O transformé en H₂O₂ équilibre l'hydrogène. Il cesse aussi de décrire l'eau. Le peroxyde d'hydrogène est un autre composé, avec d'autres propriétés. L'équation serait équilibrée et fausse.",
+        "Un indice fait partie de l'identité de la substance. H₂O transformé en H₂O₂ équilibre l'oxygène. Il cesse aussi de décrire l'eau. Le peroxyde d'hydrogène est un autre composé, avec d'autres propriétés. L'équation serait équilibrée et fausse.",
       correction:
         "Équilibre avec des coefficients devant des formules entières. La substance fixe sa formule. Tu choisis seulement combien tu en as.",
       contrast: {
@@ -288,7 +288,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       ],
       check: {
         accepted: [
-          "26.4 g", "26.4g", "26.40 g", "26.40g",
+          "26,4 g", "26,4g", "26,4", "26.4 g", "26.4g", "26.40 g", "26.40g",
           "8.8 g of propane is 0.2 mol. The equation C₃H₈ + 5O₂ → 3CO₂ + 4H₂O gives three moles of carbon dioxide per mole of propane, so 0.6 mol of carbon dioxide is produced. At 44 g per mole that is 26.4 g.",
           "8,8 g de propane font 0,2 mol. L'équation C₃H₈ + 5O₂ → 3CO₂ + 4H₂O donne trois moles de dioxyde de carbone par mole de propane, donc 0,6 mol de dioxyde de carbone est produite. À 44 g par mole, cela fait 26,4 g.",
         ],
@@ -308,7 +308,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       ],
       check: {
         accepted: [
-          "88 g", "88g", "88.0 g", "88.0g", "88",
+          "88 g", "88g", "88,0 g", "88,0g", "88.0 g", "88.0g", "88",
           "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
         ],
       },

@@ -2,15 +2,15 @@
 
 **Status: DRAFT. Not ready, not finished, not verified, not usable.**
 
-This file records what the machine draft is unsure about. It is not a review. A native French-speaking teacher must read every lesson and decide each item below. The French pages carry the same warning in French and English.
+This file records what the machine draft is unsure about. It is not a review. A native French-speaking teacher must read every lesson and decide each item below. Every French page carries the same warning in French.
 
 ## What was checked, and what was not
 
-- The 24 lessons are complete translations of the 24 English authored lessons, in app order.
-- Structure, IDs, maths, figures, answer keys and code are unchanged; only words were translated.
+- The 24 lessons follow the same taught path as the English and Spanish lessons: try-its before each rule, worked steps, marked checks, re-teach, recap, formula panels where English has one, and four-choice opening and quick-check questions.
+- The 24 base drafts were checked against the English taught path and corrected for wrong facts, awkward French, English leaks and thin explanations. The French audio scripts were regenerated from the taught text.
 - `translationProblems` reports 0 structural problems for all 24, and the untranslated share is below the project allowance.
 - No lesson claims a human review. Every record says `status: "machine"` and `declaredStatus: "draft"`.
-- **Not checked:** native fluency, local school usage, currency, curriculum level, or whether a French teacher would teach the idea this way. Those are the rows below.
+- **Not checked:** native fluency, local school usage, currency, curriculum level, or whether a French teacher would teach the idea this way. Those are the rows below. A native French-speaking teacher has not reviewed any lesson yet.
 
 ## Sources
 
@@ -84,3 +84,10 @@ These are the choices most likely to differ between a French textbook and a fran
 4. Confirm the level: some lessons mix collège and lycée vocabulary.
 5. Check that every figure, number, symbol and accepted answer still matches the English lesson.
 6. Only after that should anyone change `declaredStatus` or add a review record. This draft does not do so.
+
+
+## Taught key terms recorded for the French draft
+
+These are the key terms shown in the taught sections of the 24 French lessons. They are recorded here for the native French-speaking teacher who will review the draft.
+
+ampère · ampèremètre · arbre de facteurs · axe · axe de symétrie · axes · base · biconcave · calculer · calorimétrie · capacité thermique massique · carré parfait · catalyseur · cellulose · centièmes · charge · chiffre · chlorophylle · chloroplaste · coefficient · coefficient directeur · colonne · compléter le carré · concentration · conjugué · conservation · constante · constante d'Avogadro · contrôle · coordonnée · cytoplasme · de gauche à droite · décimal · décimal fini · décimal périodique · décimales · décimètre cube · décomposer · décomposition · décomposition en facteurs premiers · dénaturation · dénominateur · dénominateur commun · déplacement · dérivation · développer · différence de deux carrés · diode · discriminant · distributivité · dividende · diviseur · diviseur commun · dixièmes · droite · droite graduée · droite horizontale · droite verticale · échange net · échanges · endothermique · énergie d'activation · énergies de liaison · enthalpie · équation · équation d'une droite · équation du premier degré · équation du second degré · équation équilibrée · équation symbolique équilibrée · équilibre · excès · exothermique · exposant · exposant fractionnaire · exposant négatif · expression · extremum · facteur · facteur limitant · facteur premier · facteurs premiers · factoriser · forme canonique · formule générale · fraction égale · fraction impropre · fraction irréductible · fraction unitaire · fractions propres · glucose · groupement · hémoglobine · inconnue · indice · intensité · intersection · intersection avec l'axe des abscisses · inverse · irrationnel · jeton de position · loi commutative · loi des exposants · masse molaire · masse molaire relative · maximum · membrane · même base · méthode de la grille · méthode posée · minimum · mitochondries · modèle d'aire · mole · montée sur course · multiple · multiple commun · multiplicateur · nombre composé · nombre d'Avogadro · nombre décimal · nombre fractionnaire · nombre premier · nombre rationnel · nombres relatifs · non défini · notation exponentielle · noyau · numérateur · ohm · opération · opération inverse · opposé · optimum · ordonnée à l'origine · ordre inverse · organite · origine · parabole · parallèle · parenthèse · parenthèses · paroi cellulaire · périmètre · périodique · perpendiculaire · PGCD · photosynthèse · plus grand commun diviseur · plus petit commun multiple · point de compensation · position · pour cent · pourcentage · pourcentage inverse · PPCM · priorités opératoires · produit · produits croisés · produits partiels · propriété du produit nul · puissance · quadrant · quotient · racine · racine carrée · radical · radicaux semblables · rang · rapport de quantités de matière · réactif limitant · règle des signes · règle du produit · regrouper · rendre rationnel · résistance · résistance totale · respiration · retenue · sens · série · simplification · simplifier · solution · somme · sommet · spécialisée · substituer · substitution · surface · système d'équations · tableau de points · tableau de valeurs · taux · tension · terme · terme en x · termes semblables · test équitable · thermistance · tout · vacuole · valeur · variable · variations successives · virgule · volt · voltmètre · volume · zéro à la fin · zéro de position · ΔH

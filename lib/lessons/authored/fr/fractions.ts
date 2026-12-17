@@ -82,20 +82,20 @@ export const FRENCH_LESSON: AuthoredLesson = {
       heading: "Une même quantité, plusieurs noms",
       paragraphs: [
         "Multiplier le numérateur et le dénominateur par le même nombre donne une fraction égale. Prends un demi et multiplie les deux nombres par trois. Tu obtiens trois sixièmes. Les morceaux sont plus petits et il y en a plus. La quantité totale reste exactement la même. C'est pourquoi un signe égal convient entre les deux fractions : tu as changé le nom, pas la valeur. Deux tiers devient quatre sixièmes, puis six neuvièmes, puis huit douzièmes. Chaque étape garde la même valeur. La règle suppose que tu multiplies les deux nombres par la même valeur non nulle.",
-        "Pour comparer deux fractions, donne-leur le même dénominateur. Trois quarts et deux tiers ne se comparent pas par leurs numérateurs seuls. Réécris trois quarts en neuf douzièmes. Réécris deux tiers en huit douzièmes. Les morceaux ont maintenant la même taille : les numérateurs décident. Neuf est plus grand que huit, donc trois quarts est plus grand. La même idée simplifie une fraction. Cherche un facteur commun aux deux nombres. Douze sur dix-huit se divise en haut et en bas par six, ce qui donne deux tiers. Arrête-toi quand aucun facteur supérieur à un ne reste. La simplification suppose que le facteur retiré n'est pas nul.",
+        "Pour comparer deux fractions, donne-leur le même dénominateur. Trois quarts et deux tiers ne se comparent pas par leurs numérateurs seuls. Réécris trois quarts en neuf douzièmes. Réécris deux tiers en huit douzièmes. Les morceaux ont maintenant la même taille : les numérateurs décident. Neuf est plus grand que huit, donc trois quarts est plus grand. La même idée simplifie une fraction. Cherche un facteur commun aux deux nombres. Douze dix-huitièmes se simplifie en divisant le numérateur et le dénominateur par six, ce qui donne deux tiers. Arrête-toi quand aucun facteur supérieur à un ne reste. La simplification suppose que le facteur retiré n'est pas nul.",
       ],
     },
     {
       heading: "Une fraction est un seul nombre sur une droite",
       paragraphs: [
-        "Chaque fraction est un point unique sur la droite graduée. Trois quarts se place entre zéro et un, plus près de un que de zéro. Quand tu vois la fraction comme un point, comparer et additionner deviennent plus simples : tu compares des positions au lieu de jongler avec des règles. Une fraction impropre comme sept quarts est aussi un point. Sept quarts est plus grand que un. Écris-la comme un tout et trois quarts, ce qu'on appelle un nombre fractionnaire (ou nombre mixte). Sept quarts divisé par quatre donne un, avec trois quarts restants. Un nombre fractionnaire montre simplement les touts à côté de la partie restante.",
-        "La droite graduée donne un test rapide contre un demi. Double le numérateur et compare-le au dénominateur. Si le double est plus petit, la fraction est sous un demi. Trois huitièmes donne six, inférieur à huit : trois huitièmes est donc sous un demi. Deux cinquièmes donne quatre, inférieur à cinq : deux cinquièmes est aussi sous un demi. Pour choisir entre les deux, réécris-les avec un dénominateur commun. Ce test suppose encore que le dénominateur est positif.",
+        "Chaque fraction est un point unique sur la droite graduée. Trois quarts se place entre zéro et un, plus près de un que de zéro. Quand tu vois la fraction comme un point, comparer et additionner deviennent plus simples : tu compares des positions au lieu de jongler avec des règles. Une fraction impropre comme sept quarts est aussi un point. Sept quarts est plus grand que un. Écris-la comme un tout et trois quarts, ce qu'on appelle un nombre fractionnaire (ou nombre mixte). Sept quarts, c'est quatre quarts, soit un tout, plus trois quarts. Un nombre fractionnaire montre simplement les touts à côté de la partie restante.",
+        "La droite graduée donne un test rapide contre un demi. Double le numérateur et compare-le au dénominateur. Si le double est plus petit, la fraction est sous un demi. Pour trois huitièmes, le double du numérateur vaut six, inférieur à huit : trois huitièmes est donc sous un demi. Pour deux cinquièmes, le double du numérateur vaut quatre, inférieur à cinq : deux cinquièmes est aussi sous un demi. Pour choisir entre les deux, réécris-les avec un dénominateur commun. Ce test suppose encore que le dénominateur est positif.",
       ],
     },
     {
       heading: "Décimaux et pourcentages nomment le même nombre",
       paragraphs: [
-        "Trois quarts peut s'écrire zéro virgule sept cinq. La même quantité vaut aussi soixante-quinze pour cent. Changer l'écriture ne change jamais la taille du nombre. Une fraction, un décimal et un pourcentage sont trois façons d'écrire une même valeur. Voir clairement trois quarts rend les deux sujets suivants plus simples. Sans cette image, les pourcentages peuvent ressembler à un ensemble de recettes. Le problème se situerait en réalité dans l'idée de fraction. Garde la même image mentale dans les trois écritures.",
+        "Trois quarts peut s'écrire 0,75. La même quantité vaut aussi soixante-quinze pour cent. Changer l'écriture ne change jamais la taille du nombre. Une fraction, un décimal et un pourcentage sont trois façons d'écrire une même valeur. Voir clairement trois quarts rend les deux sujets suivants plus simples. Sans cette image, les pourcentages peuvent ressembler à un ensemble de recettes. Le problème se situerait en réalité dans l'idée de fraction. Garde la même image mentale dans les trois écritures.",
       ],
     },
   ],
@@ -105,16 +105,16 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "La notation montre que 3/4, 0,75 et 75 % nomment la même quantité, sans unité. Chaque écriture place le même point sur la droite.",
+        "La notation montre que 3/4, 0,75 et 75 % nomment la même quantité : chaque écriture place le même point sur la droite.",
       notation: "3/4 = 0,75 = 75 %",
       caption:
-        "Trois quarts, zéro virgule sept cinq et soixante-quinze pour cent. Les trois se placent au même point de la droite. Les signes égaux sont vrais. Seul le nom change.",
+        "Trois quarts, 0,75 et 75 %. Les trois se placent au même point de la droite. Les signes égaux sont vrais. Seul le nom change.",
     },
     {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Les deux barres montrent la même quantité colorée : 3 parts sur 4 et 6 parts sur 8, sans unité. La notation dit que 3/4 = 6/8.",
+        "Les deux barres montrent la même quantité colorée : 3 parts sur 4 et 6 parts sur 8, donc 3/4 = 6/8.",
       notation: "3/4 = 6/8",
       caption:
         "Coupe chaque quart en deux. Tu obtiens deux fois plus de morceaux, chacun deux fois plus petit. La quantité colorée ne bouge pas. C'est pourquoi multiplier les deux nombres garde la valeur.",
@@ -154,7 +154,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "La droite montre les demis, les quarts et les huitièmes, sans unité. Trois quarts se placent aux trois quarts du chemin et cinq huitièmes juste après le milieu.",
+        "La droite graduée montre les demis, les quarts et les huitièmes. Trois quarts se placent aux trois quarts du chemin et cinq huitièmes juste après le milieu.",
       caption:
         "La position est la taille. Cinq huitièmes dépasse un demi : cinq est plus que la moitié de huit. On le voit sans dénominateur commun.",
       figure: {
@@ -388,7 +388,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Dit que la valeur ne change pas parce que les deux parties ont été multipliées par le même nombre.",
       ],
       check: {
-        accepted: ["8/12", "eight twelfths", "eight-twelfths", "huit douzièmes", "huit-douzièmes"],
+        accepted: ["8/12", "8 / 12", "huit douzièmes", "huit-douzièmes", "eight twelfths", "eight-twelfths"],
       },
     },
     {
@@ -434,8 +434,8 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "x2",
       prompt:
-        "Écris zéro virgule six sous forme de fraction irréductible, et explique le lien avec les dixièmes.",
-      answer: "Trois cinquièmes, parce que zéro virgule six vaut six dixièmes et que les deux parties se divisent par deux.",
+        "Écris 0,6 sous forme de fraction irréductible, et explique le lien avec les dixièmes.",
+      answer: "Trois cinquièmes, parce que 0,6 vaut six dixièmes et que les deux parties se divisent par deux.",
       when: "week-later",
     },
     {

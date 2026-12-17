@@ -77,17 +77,17 @@ export const FRENCH_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "On affiche les temps de deux coureurs. L'un est 10,9 secondes. L'autre est 10,45 secondes. Le temps qui a le plus de chiffres, 10,45, est le plus rapide. Quarante-cinq centièmes est plus petit que neuf dixièmes. Compter les chiffres donne la réponse inverse.",
+      "On affiche les temps de deux coureurs. L'un est 10,9 secondes, l'autre 10,45 secondes. Le temps qui a le plus de chiffres, 10,45, est pourtant le plus rapide. 45 centièmes, c'est moins que 9 dixièmes. Compter les chiffres donnerait la réponse inverse.",
     why:
-      "Un nombre décimal n'est pas un nombre entier avec un point à la fin. C'est la même rangée de colonnes que tu connais déjà. Elle continue après les unités. La virgule marque seulement l'endroit où s'arrêtent les unités. Une fois que tu vois cela, comparer des décimaux revient à comparer des colonnes. Les multiplier revient à compter des colonnes. Cette leçon utilise aussi les fractions et la division. Les deux dernières questions de départ vérifient ces bases. Si l'une manque, utilise d'abord la leçon sur les fractions ou sur la division.",
+      "Un nombre décimal n'est pas un nombre entier avec une virgule collée à la fin. C'est la même rangée de colonnes que tu connais déjà, prolongée après les unités. La virgule marque seulement l'endroit où s'arrête la colonne des unités. Une fois que tu vois cela, comparer des décimaux revient à comparer des colonnes. Les multiplier revient à compter des colonnes. Cette leçon utilise aussi les fractions et la division. Les deux dernières questions de départ vérifient ces bases. Si l'une manque, utilise d'abord la leçon sur les fractions ou sur la division.",
   },
 
   explanation: [
     {
       heading: "La virgule marque la fin des unités",
       paragraphs: [
-        "Les colonnes à gauche de la virgule comptent les entiers : unités, dizaines, centaines. Chaque colonne vaut dix fois celle de sa droite. Les colonnes à droite continuent le même schéma. C'est la valeur positionnelle, prolongée après la virgule. Le point est la virgule décimale. Il sépare la colonne des unités de celle des dixièmes. La première colonne compte les dixièmes. La suivante compte les centièmes. Chacune vaut un dixième de la colonne de gauche. Un nombre décimal est donc une seule rangée de colonnes. Ce n'est pas deux nombres reliés par une virgule.",
-        "C'est pourquoi 0,3 se lit trois dixièmes. Ce n'est pas seulement zéro virgule trois. Le nom doit dire dans quelle colonne se trouve le chiffre. Le 3 est dans la colonne des dixièmes. Il compte donc trois dixièmes. Trois dixièmes, c'est la même quantité que la fraction trois sur dix. Le chiffre n'a pas changé de sens. Il compte toujours. Ce qui a changé, c'est la taille de ce qui est compté. Le nombre du haut d'une fraction est le numérateur. Le nombre du bas est le dénominateur.",
+        "Les colonnes à gauche de la virgule comptent les entiers : unités, dizaines, centaines. Chaque colonne vaut dix fois celle de sa droite. Les colonnes à droite continuent le même schéma. C'est la valeur positionnelle, prolongée après la virgule. La virgule sépare la colonne des unités de celle des dixièmes. La première colonne compte les dixièmes. La suivante compte les centièmes. Chacune vaut un dixième de la colonne de gauche. Un nombre décimal est donc une seule rangée de colonnes. Ce n'est pas deux nombres reliés par une virgule.",
+        "C'est pourquoi 0,3 se lit trois dixièmes. Ce n'est pas seulement zéro virgule trois. Son nom doit dire dans quelle colonne se trouve le chiffre. Le 3 est dans la colonne des dixièmes. Il compte donc trois dixièmes. Trois dixièmes, c'est la même quantité que la fraction 3/10. Le chiffre n'a pas changé de sens. Il compte toujours. Ce qui a changé, c'est la taille de ce qui est compté. Le nombre du haut d'une fraction est le numérateur. Le nombre du bas est le dénominateur.",
       ],
     },
     {
@@ -101,7 +101,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       heading: "Multiplie les chiffres, puis compte les colonnes",
       paragraphs: [
         "Pour multiplier deux nombres décimaux, multiplie les chiffres comme des nombres entiers. Puis décide où placer la virgule. Trois dixièmes fois deux dixièmes demande deux dixièmes de trois dixièmes. Trois fois deux font six. Un dixième d'un dixième est un centième. Le résultat est donc six centièmes, 0,06. Le résultat a autant de décimales que les deux facteurs réunis.",
-        "Le résultat est plus petit que les deux facteurs. Cela surprend les élèves qui attendent d'une multiplication qu'elle agrandisse un nombre. Une multiplication agrandit un nombre seulement quand le multiplicateur est supérieur à un. Un multiplicateur inférieur à un prend une partie de la quantité. La moitié d'une moitié est un quart. Deux dixièmes de trois dixièmes, c'est moins que trois dixièmes. Vérifie ce sens pour repérer une virgule mal placée.",
+        "Ici, le résultat est plus petit que les deux facteurs. Cela surprend les élèves qui attendent d'une multiplication qu'elle agrandisse toujours un nombre. Une multiplication agrandit un nombre seulement quand le multiplicateur est supérieur à un. Un multiplicateur inférieur à un prend une partie de la quantité. La moitié d'une moitié est un quart. Deux dixièmes de trois dixièmes, c'est moins que trois dixièmes. Vérifie ce sens pour repérer une virgule mal placée.",
       ],
     },
     {
@@ -465,7 +465,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
                 id: "a1",
                 marks: 1,
                 label: "0,41666... avec le 6 qui se répète",
-                accept: ["0.41666...", "0.4166...", "0.416 recurring", "0.41 6 recurring", "0,41666...", "0,4166..."],
+                accept: ["0.41666...", "0.4166...", "0,41666... période 6", "0,4166... période 6", "0,41666...", "0,4166..."],
               },
             ],
             explanation:

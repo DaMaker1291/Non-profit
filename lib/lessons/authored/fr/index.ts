@@ -23,6 +23,7 @@ import { FRENCH_LESSON as EQUATIONS_STOICH } from "./equations-stoich";
 import { FRENCH_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { FRENCH_LESSON as CELLS } from "./cells";
 import { FRENCH_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
+import { applyFrenchTaughtPath } from "./taught";
 
 // THE FRENCH DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -35,7 +36,7 @@ import { FRENCH_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
 // page prints a bilingual draft notice, and `reports/FRENCH_REVIEW.md` names
 // what a native French-speaking teacher must check. Nothing in this file is a
 // claim of review.
-export const FRENCH_LESSONS: readonly AuthoredLesson[] = [
+const BASE_FRENCH_LESSONS: readonly AuthoredLesson[] = [
   PLACE_VALUE,
   MULTIPLICATION,
   NEGATIVES,
@@ -61,6 +62,8 @@ export const FRENCH_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
 ];
+
+export const FRENCH_LESSONS: readonly AuthoredLesson[] = BASE_FRENCH_LESSONS.map(applyFrenchTaughtPath);
 
 export const FRENCH_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   FRENCH_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),
@@ -103,4 +106,17 @@ export function frenchLessonFor(conceptId: string): AuthoredLesson | null {
 
 export function frenchTitleFor(conceptId: string): string | null {
   return FRENCH_TITLES[conceptId] ?? null;
+}
+
+/** The next and previous lesson in the French draft sequence. A French page
+ *  must never send a learner to an English fallback merely because the English
+ *  genome has a neighbouring concept with no French lesson yet. */
+export function frenchNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = FRENCH_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? FRENCH_LESSONS[index + 1] ?? null : null;
+}
+
+export function frenchPreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = FRENCH_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? FRENCH_LESSONS[index - 1] ?? null : null;
 }

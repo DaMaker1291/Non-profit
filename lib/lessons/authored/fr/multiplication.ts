@@ -79,15 +79,15 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       heading: "La multiplication réunit des groupes égaux",
       paragraphs: [
-        "La multiplication est un moyen rapide de réunir des groupes égaux. Quatre groupes de trois font douze. Chaque groupe contient exactement le même nombre. L'addition répétée donne ici le même total : 3 + 3 + 3 + 3 = 12. Sept répondrait à 4 + 3, ce qui est une autre question. Un tableau de points est une autre image de la même chose. Imagine quatre rangées de trois jetons. Le produit est le nombre total de jetons. Ici, le produit est douze.",
-        "Les tables retiennent ces faits. Savoir que 6 × 7 = 42 fait gagner du temps ensuite : on peut factoriser, estimer et repérer des régularités sans reconstruire chaque produit. Un fait mémorisé libère l'attention pour la méthode écrite. Les facteurs sont les nombres que l'on multiplie. Dans 4 × 3, les facteurs sont 4 et 3. Échanger leur ordre ne change pas le résultat : c'est la loi commutative.",
+        "La multiplication est un moyen rapide de réunir des groupes égaux. Quatre groupes de trois font douze. Chaque groupe contient exactement le même nombre. L'addition répétée donne ici le même total : 3 + 3 + 3 + 3 = 12. Sept répondrait à 4 + 3, ce qui est une autre question. Un tableau de points est une autre image de la même chose : imagine quatre rangées de trois jetons. Le produit est le nombre total de jetons, soit douze.",
+        "Les tables de multiplication mémorisent ces résultats. Savoir que 6 × 7 = 42 fait gagner du temps ensuite : on peut factoriser, estimer et repérer des régularités sans reconstruire chaque produit. Un fait mémorisé libère l'attention pour la méthode écrite. Les facteurs sont les nombres que l'on multiplie. Dans 4 × 3, les facteurs sont 4 et 3. Échanger leur ordre ne change pas le résultat : c'est la loi commutative.",
       ],
     },
     {
       heading: "Décomposer selon la valeur positionnelle",
       paragraphs: [
-        "23 × 4 paraît difficile au premier regard. 23 n'est pas un fait des tables. On le décompose donc en 20 et 3. Décomposer, c'est séparer selon la valeur positionnelle. Quatre groupes de 20 font 80. Quatre groupes de 3 font 12. 80 + 12 = 92. Le découpage est juste parce que les parties se réunissent pour redonner 23. Chaque partie reçoit le même multiplicateur, 4. La loi distributive justifie ce geste.",
-        "La méthode de la grille dessine ce découpage sous forme de rectangle. Imagine un rectangle de 23 de long et 4 de large, coupé en deux. Un bloc mesure 20 × 4 et contient 80. L'autre mesure 3 × 4 et contient 12. La somme des deux blocs donne 92. La multiplication posée écrit le même travail en colonnes. Quand 4 × 3 = 12, le 12 dépasse la colonne des unités. Dix unités deviennent une dizaine : on retient 1. Cette dizaine s'ajoute ensuite à la colonne des dizaines. La retenue fonctionne parce que dix unités valent une dizaine. C'est un échange, pas une règle magique. La méthode de la grille suppose que chaque chiffre garde sa valeur positionnelle : 20 est deux dizaines, pas un 2.",
+        "23 × 4 paraît difficile au premier regard, car 23 n'est pas un résultat des tables. On le décompose donc en 20 et 3. Décomposer, c'est séparer selon la valeur positionnelle. Quatre groupes de 20 font 80. Quatre groupes de 3 font 12. 80 + 12 = 92. Le découpage est juste parce que les parties se réunissent pour redonner 23. Chaque partie reçoit le même facteur, 4 : la distributivité justifie ce geste.",
+        "La méthode de la grille dessine ce découpage par un rectangle. Imagine un rectangle de 23 de long et 4 de large, coupé en deux. Un bloc mesure 20 × 4 et contient 80. L'autre mesure 3 × 4 et contient 12. La somme des deux blocs donne 92. La multiplication posée écrit le même travail en colonnes. Quand 3 × 4 = 12, le 12 dépasse la colonne des unités. Dix unités deviennent une dizaine : on retient 1. Cette dizaine s'ajoute ensuite à la colonne des dizaines. La retenue fonctionne parce que dix unités valent une dizaine. C'est un échange, pas une règle magique. La méthode de la grille suppose que chaque chiffre garde sa valeur positionnelle : dans 20, le 2 compte deux dizaines, pas deux unités.",
       ],
     },
     {
@@ -100,7 +100,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       heading: "Prévoir la taille avant de calculer",
       paragraphs: [
-        "Une multiplication ne rend pas toujours un nombre plus grand. Multiplier par un nombre inférieur à un prend une fraction de la quantité. La moitié d'une moitié est un quart, donc 0,5 × 0,5 = 0,25. C'est quatre fois plus petit que 0,5 × 2. La méthode écrite s'applique encore : multiplie les chiffres comme des entiers, puis place la virgule. Compte les décimales des deux facteurs pour la placer. Cinq dixièmes fois cinq dixièmes a deux décimales dans son résultat. Une estimation rapide repère une virgule mal placée. Quarante fois trente font mille deux cents, donc un résultat à quatre chiffres est plausible. Le même principe vaut pour la multiplication posée des décimaux.",
+        "Une multiplication ne rend pas toujours un nombre plus grand. Multiplier par un nombre inférieur à un prend une fraction de la quantité. La moitié d'une moitié est un quart, donc 0,5 × 0,5 = 0,25. C'est quatre fois plus petit que 0,5 × 2 = 1. La méthode écrite s'applique encore : multiplie les chiffres comme des entiers, puis place la virgule. Compte les décimales des deux facteurs pour la placer. Cinq dixièmes fois cinq dixièmes donne un résultat à deux décimales. Une estimation rapide repère une virgule mal placée. Quarante fois trente font 1 200 : un résultat de cet ordre de grandeur est donc plausible. Le même principe vaut pour la multiplication posée des décimaux.",
       ],
     },
   ],
@@ -109,7 +109,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "La notation montre 23 × 4 décomposé en (20 × 4) + (3 × 4), soit 80 + 12 = 92, sans unité. La retenue passe dans la colonne des dizaines.",
+      body: "La décomposition montre que 23 × 4 = (20 × 4) + (3 × 4), soit 80 + 12 = 92. La retenue passe dans la colonne des dizaines.",
       notation: "23 × 4 = (20 × 4) + (3 × 4) = 80 + 12 = 92",
       caption:
         "Le rectangle se coupe en vingt fois quatre et trois fois quatre. Le douze des unités donne une dizaine. Cette dizaine passe dans la colonne des dizaines.",
@@ -118,7 +118,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.area-model",
       body:
-        "Le rectangle de 14 sur 23 est coupé en quatre blocs, sans unité. La notation montre que (10 + 4) × (20 + 3) donne 200 + 30 + 80 + 12.",
+        "Le rectangle de 14 sur 23 est coupé en quatre blocs : il montre que (10 + 4) × (20 + 3) donne 200 + 30 + 80 + 12.",
       notation: "(10 + 4) × (20 + 3) = 200 + 30 + 80 + 12",
       caption:
         "Quatre blocs, quatre produits partiels. Le bloc 200 est celui que représente la ligne décalée.",
@@ -127,7 +127,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.number-line",
       body:
-        "La droite montre quatre sauts de 20 et quatre sauts de 3, sans unité. La notation dit que 4 × 20 = 80, 4 × 3 = 12 et 80 + 12 = 92.",
+        "La droite montre quatre sauts de 20 et quatre sauts de 3 : 4 × 20 = 80, 4 × 3 = 12 et 80 + 12 = 92.",
       notation: "4 × 20 = 80 ; 4 × 3 = 12 ; 80 + 12 = 92",
       caption:
         "Les sauts ne sont pas quatre sauts de 23 dessinés à l'échelle. Ce sont les mêmes quatre groupes, séparés selon la valeur positionnelle. Quatre fois vingt atteint quatre-vingts. Quatre fois trois ajoute douze. Les parties se rejoignent à quatre-vingt-douze.",
@@ -200,7 +200,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       whyItFails:
         "Une multiplication augmente une quantité seulement quand le multiplicateur est supérieur à un. La moitié d'une moitié est un quart, donc 0,5 × 0,5 = 0,25, plus petit que chaque facteur. Un élève qui pense le contraire accepte une virgule au mauvais endroit : 2,5 correspond à son attente, 0,25 non.",
       correction:
-        "Prévois la taille avant de calculer. Deux dixièmes de trois dixièmes doivent être inférieurs à trois dixièmes. Si les chiffres donnent un résultat plus grand, la virgule est mal placée. La prévision le repère.",
+        "Prévois la taille avant de calculer. Prendre deux dixièmes de trois dixièmes donne forcément moins que trois dixièmes. Si les chiffres donnent un résultat plus grand, la virgule est mal placée : la prévision le repère.",
       contrast: {
         wrong: "0,5 × 0,5 = 2,5, parce que multiplier agrandit",
         right: "0,5 × 0,5 = 0,25, parce que la moitié d'une moitié est un quart",

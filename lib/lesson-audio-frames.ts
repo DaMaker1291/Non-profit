@@ -29,7 +29,7 @@ import type { LessonFigureSpec } from "./lesson-figure";
 import type { FigureSpec } from "./types";
 import { firstSentences } from "./lesson-storyboard";
 import { LESSON_AUDIO_CONFIG, lessonAudioPath } from "./lesson-audio-config";
-import { sentenceCount, spokenText, spokenTextEs, wordCount } from "./lesson-audio";
+import { sentenceCount, spokenText, spokenTextEs, spokenTextFr, wordCount } from "./lesson-audio";
 
 export type AudioLessonFigure =
   /** A plan or question figure, drawn by components/question-figure. */
@@ -122,6 +122,7 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
   const vi = language === "vi";
   const am = language === "am";
   const es = language === "es";
+  const fr = language === "fr";
   const figure = audioFigureFor(lesson, planFigure);
   // A frame without a picture is not an audio-first frame. The caller reports
   // the lesson instead of rendering a pictureless sequence.
@@ -133,14 +134,14 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
     frames.push({ ...frame, caption });
   };
 
-  add({ id: "start", kind: "start", eyebrow: vi ? "Bắt đầu tại đây" : id ? "Mulai di sini" : am ? "ከዚህ ይጀምሩ" : ha ? "Fara a nan" : bn ? "এখান থেকে শুরু" : es ? "Empieza aquí" : "Start here", caption: shortCaption(lesson.introduction.hook) });
-  add({ id: "why", kind: "start", eyebrow: vi ? "Vì sao điều này quan trọng" : id ? "Mengapa ini penting" : am ? "ለምን ጠቃሚ ነው" : ha ? "Dalilin da ya sa yake da muhimmanci" : bn ? "কেন এটা দরকার" : es ? "Por qué importa" : "Why it matters", caption: shortCaption(lesson.introduction.why) });
+  add({ id: "start", kind: "start", eyebrow: vi ? "Bắt đầu tại đây" : id ? "Mulai di sini" : am ? "ከዚህ ይጀምሩ" : ha ? "Fara a nan" : bn ? "এখান থেকে শুরু" : es ? "Empieza aquí" : fr ? "Commence ici" : "Start here", caption: shortCaption(lesson.introduction.hook) });
+  add({ id: "why", kind: "start", eyebrow: vi ? "Vì sao điều này quan trọng" : id ? "Mengapa ini penting" : am ? "ለምን ጠቃሚ ነው" : ha ? "Dalilin da ya sa yake da muhimmanci" : bn ? "কেন এটা দরকার" : es ? "Por qué importa" : fr ? "Pourquoi c'est important" : "Why it matters", caption: shortCaption(lesson.introduction.why) });
 
   lesson.explanation.forEach((section, index) => {
     add({
       id: `idea-${index + 1}`,
       kind: "idea",
-      eyebrow: vi ? `Ý tưởng · ${index + 1}` : id ? `Gagasan · ${index + 1}` : am ? `ሐሳብ · ${index + 1}` : ha ? `Ra'ayin · ${index + 1}` : bn ? `ভাবটি · ${index + 1}` : es ? `Idea · ${index + 1}` : `The idea · ${index + 1}`,
+      eyebrow: vi ? `Ý tưởng · ${index + 1}` : id ? `Gagasan · ${index + 1}` : am ? `ሐሳብ · ${index + 1}` : ha ? `Ra'ayin · ${index + 1}` : bn ? `ভাবটি · ${index + 1}` : es ? `Idea · ${index + 1}` : fr ? `Idée · ${index + 1}` : `The idea · ${index + 1}`,
       caption: shortCaption(section.paragraphs[0] ?? ""),
     });
   });
@@ -158,7 +159,7 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
     add({
       id: `see-${index + 1}`,
       kind: "see",
-      eyebrow: vi ? "Xem hình này" : id ? "Lihat ini" : am ? "ይመልከቱት" : ha ? "Duba shi" : bn ? "চোখে দেখুন" : es ? "Míralo" : "See it",
+      eyebrow: vi ? "Xem hình này" : id ? "Lihat ini" : am ? "ይመልከቱት" : ha ? "Duba shi" : bn ? "চোখে দেখুন" : es ? "Míralo" : fr ? "Regarde" : "See it",
       caption: line(block.body || block.caption || ""),
       notation: block.notation ? line(block.notation) : undefined,
       readNotation,
@@ -184,6 +185,8 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
           ? (exampleIndex === 0 ? `একটি দেখুন · ধাপ ${stepIndex + 1}` : `আরেকটি দেখুন · ধাপ ${stepIndex + 1}`)
           : es
           ? (exampleIndex === 0 ? `Mira uno · paso ${stepIndex + 1}` : `Mira otro · paso ${stepIndex + 1}`)
+          : fr
+          ? (exampleIndex === 0 ? `Regarde un exemple · étape ${stepIndex + 1}` : `Regarde un autre · étape ${stepIndex + 1}`)
           : exampleIndex === 0 ? "Watch one · move " + (stepIndex + 1) : "Watch another · move " + (stepIndex + 1),
         caption: shortCaption(`${step.move} ${step.why}`),
       });
@@ -194,16 +197,16 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
   // fails, and the correction. Joined together they ran to 48 words in one
   // frame — two long sentences is not what "short" means to a slow reader.
   lesson.misconceptions.slice(0, 1).forEach((trap) => {
-    add({ id: "trap-belief", kind: "trap", eyebrow: vi ? "Chú ý" : id ? "Awas" : am ? "ተጠንቀቁ" : ha ? "A hankali" : bn ? "সাবধান" : es ? "Cuidado" : "Watch out", caption: shortCaption(`“${trap.belief}”`) });
-    add({ id: "trap-why", kind: "trap", eyebrow: vi ? "Vì sao điều đó sai" : id ? "Mengapa itu salah" : am ? "ለምን አይሠራም" : ha ? "Dalilin da ya sa wannan ba daidai ba ne" : bn ? "কেন এটা ভুল" : es ? "Por qué falla" : "Why that fails", caption: shortCaption(trap.whyItFails) });
-    add({ id: "trap-fix", kind: "trap", eyebrow: vi ? "Cách sửa" : id ? "Perbaikannya" : am ? "ማስተካከያው" : ha ? "Gyara" : bn ? "ঠিক করার উপায়" : es ? "La corrección" : "The fix", caption: shortCaption(trap.contrast.right) });
+    add({ id: "trap-belief", kind: "trap", eyebrow: vi ? "Chú ý" : id ? "Awas" : am ? "ተጠንቀቁ" : ha ? "A hankali" : bn ? "সাবধান" : es ? "Cuidado" : fr ? "Attention" : "Watch out", caption: shortCaption(`“${trap.belief}”`) });
+    add({ id: "trap-why", kind: "trap", eyebrow: vi ? "Vì sao điều đó sai" : id ? "Mengapa itu salah" : am ? "ለምን አይሠራም" : ha ? "Dalilin da ya sa wannan ba daidai ba ne" : bn ? "কেন এটা ভুল" : es ? "Por qué falla" : fr ? "Pourquoi ça ne marche pas" : "Why that fails", caption: shortCaption(trap.whyItFails) });
+    add({ id: "trap-fix", kind: "trap", eyebrow: vi ? "Cách sửa" : id ? "Perbaikannya" : am ? "ማስተካከያው" : ha ? "Gyara" : bn ? "ঠিক করার উপায়" : es ? "La corrección" : fr ? "La correction" : "The fix", caption: shortCaption(trap.contrast.right) });
   });
 
   lesson.summary.slice(0, 4).forEach((entry, index) => {
     add({
       id: `recap-${index + 1}`,
       kind: "recap",
-      eyebrow: vi ? (index === 0 ? "Ghi nhớ điều này" : `Ghi nhớ · ${index + 1}`) : id ? (index === 0 ? "Ingat ini" : `Ingat ini · ${index + 1}`) : am ? (index === 0 ? "ይህን ያስታውሱ" : `ይህን ያስታውሱ · ${index + 1}`) : ha ? (index === 0 ? "Riƙe wannan" : `Riƙe wannan · ${index + 1}`) : bn ? (index === 0 ? "এগুলো মনে রাখুন" : `মনে রাখুন · ${index + 1}`) : es ? (index === 0 ? "Quédate con esto" : `Quédate con esto · ${index + 1}`) : index === 0 ? "Keep this" : `Keep this · ${index + 1}`,
+      eyebrow: vi ? (index === 0 ? "Ghi nhớ điều này" : `Ghi nhớ · ${index + 1}`) : id ? (index === 0 ? "Ingat ini" : `Ingat ini · ${index + 1}`) : am ? (index === 0 ? "ይህን ያስታውሱ" : `ይህን ያስታውሱ · ${index + 1}`) : ha ? (index === 0 ? "Riƙe wannan" : `Riƙe wannan · ${index + 1}`) : bn ? (index === 0 ? "এগুলো মনে রাখুন" : `মনে রাখুন · ${index + 1}`) : es ? (index === 0 ? "Quédate con esto" : `Quédate con esto · ${index + 1}`) : fr ? (index === 0 ? "À retenir" : `À retenir · ${index + 1}`) : index === 0 ? "Keep this" : `Keep this · ${index + 1}`,
       caption: shortCaption(entry),
     });
   });
@@ -211,17 +214,17 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
   return frames.slice(0, MAX_FRAMES).map((frame) => {
     const spokenNotation = frame.readNotation === false ? undefined : frame.notation;
     // Spanish captions often already quote the formula; do not read it twice.
-    const notationForSpeech = es && spokenNotation && frame.caption.includes(spokenNotation) ? undefined : spokenNotation;
+    const notationForSpeech = ((es || fr) && spokenNotation && frame.caption.includes(spokenNotation)) || (fr && spokenNotation && /→/.test(spokenNotation) && /→/.test(frame.caption)) ? undefined : spokenNotation;
     // Vietnamese keeps its original symbols, digits and superscripts in `speech`
     // so the Vietnamese renderer can write every one of them as spoken Vietnamese
     // words. The English-only spokenText pass would otherwise turn them into
     // English words such as "times" and "two".
     const rawSpeech = line([frame.caption, notationForSpeech].filter(Boolean).join(". "));
-    const speech = vi ? rawSpeech : es ? spokenTextEs(rawSpeech) : spokenText(rawSpeech);
+    const speech = vi ? rawSpeech : es ? spokenTextEs(rawSpeech) : fr ? spokenTextFr(rawSpeech) : spokenText(rawSpeech);
     return {
       ...frame,
       figure,
-      speech: speech || (vi ? line(frame.caption) : es ? spokenTextEs(frame.caption) : spokenText(frame.caption)),
+      speech: speech || (vi ? line(frame.caption) : es ? spokenTextEs(frame.caption) : fr ? spokenTextFr(frame.caption) : spokenText(frame.caption)),
       audio: lessonAudioPath(lesson.subject, lesson.conceptId, frame.id, language),
     };
   });

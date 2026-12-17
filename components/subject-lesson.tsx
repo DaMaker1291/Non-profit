@@ -43,6 +43,7 @@ export default function SubjectLesson({
   const vi = lang === "vi";
   const am = lang === "am";
   const es = lang === "es";
+  const fr = lang === "fr";
   const frames = audioFramesFor(lesson, figure, lang);
   const instructions = markedCheckInstructions(lesson.subject, lang);
   const [instructionsFailed, setInstructionsFailed] = useState(false);
@@ -72,15 +73,15 @@ export default function SubjectLesson({
   };
 
   return (
-    <section className="card audio-card" aria-label={vi ? "Đọc hoặc nghe bài học này" : id ? "Baca atau dengarkan pelajaran ini" : am ? "ይህን ትምህርት ያንብቡ ወይም ያዳምጡ" : ha ? "Karanta ko saurare wannan darasin" : bn ? "এই পাঠটি পড়ুন বা শুনুন" : es ? "Lee o escucha esta lección" : "Read or listen to this lesson"} lang={lang}>
-      <p className="eyebrow" style={{ margin: 0 }}>{vi ? "Đọc hoặc nghe" : id ? "Baca atau dengarkan" : am ? "ያንብቡ ወይም ያዳምጡ" : ha ? "Karanta ko saurare" : bn ? "পড়ুন বা শুনুন" : es ? "Lee o escucha" : "Read or listen"}</p>
-      <h2 className="audio-title">{vi ? "Đọc bài học này, hoặc nghe từng bước ngắn" : id ? "Baca pelajaran ini, atau dengarkan dalam langkah-langkah pendek" : am ? "ትምህርቱን ያንብቡ፣ ወይም በአጭር ደረጃዎች ያዳምጡ" : ha ? "Karanta darasin, ko saurare shi a kananan matakai" : bn ? "পাঠটি পড়ুন, বা ছোট ছোট ধাপে শুনুন" : es ? "Lee la lección o escúchala en pasos cortos" : "Read the lesson, or hear it one short step at a time"}</h2>
+    <section className="card audio-card" aria-label={vi ? "Đọc hoặc nghe bài học này" : id ? "Baca atau dengarkan pelajaran ini" : am ? "ይህን ትምህርት ያንብቡ ወይም ያዳምጡ" : ha ? "Karanta ko saurare wannan darasin" : bn ? "এই পাঠটি পড়ুন বা শুনুন" : es ? "Lee o escucha esta lección" : fr ? "Lis ou écoute cette leçon" : "Read or listen to this lesson"} lang={lang}>
+      <p className="eyebrow" style={{ margin: 0 }}>{vi ? "Đọc hoặc nghe" : id ? "Baca atau dengarkan" : am ? "ያንብቡ ወይም ያዳምጡ" : ha ? "Karanta ko saurare" : bn ? "পড়ুন বা শুনুন" : es ? "Lee o escucha" : fr ? "Lire ou écouter" : "Read or listen"}</p>
+      <h2 className="audio-title">{vi ? "Đọc bài học này, hoặc nghe từng bước ngắn" : id ? "Baca pelajaran ini, atau dengarkan dalam langkah-langkah pendek" : am ? "ትምህርቱን ያንብቡ፣ ወይም በአጭር ደረጃዎች ያዳምጡ" : ha ? "Karanta darasin, ko saurare shi a kananan matakai" : bn ? "পাঠটি পড়ুন, বা ছোট ছোট ধাপে শুনুন" : es ? "Lee la lección o escúchala en pasos cortos" : fr ? "Lis la leçon ou écoute-la en étapes courtes" : "Read the lesson, or hear it one short step at a time"}</h2>
 
       {/* THE PLAYER COMES BEFORE THE EXPLANATION. At 360 px the three-line
           explanation pushed Play to y=722 on a 740 px screen, so the one
           control the card exists for was half cut off. The player is the
           teaching; the sentence about how it works can follow it. */}
-      <LessonAudioPlayer frames={frames} lang={lang} label={vi ? "Nghe bài học này" : id ? "Dengarkan pelajaran ini" : am ? "ትምህርቱን ያዳምጡ" : ha ? "Saurari darasin" : bn ? "পাঠটি শুনুন" : es ? "Escuchar esta lección" : `Listen to ${lesson.conceptId}`} />
+      <LessonAudioPlayer frames={frames} lang={lang} label={vi ? "Nghe bài học này" : id ? "Dengarkan pelajaran ini" : am ? "ትምህርቱን ያዳምጡ" : ha ? "Saurari darasin" : bn ? "পাঠটি শুনুন" : es ? "Escuchar esta lección" : fr ? "Écouter cette leçon" : `Listen to ${lesson.conceptId}`} />
       <p className="small muted audio-intro-note">
         {vi
           ? "Mỗi bước có hai câu, một hình và giọng đọc riêng. Những từ giống nhau được in dưới hình và viết đầy đủ ở bên dưới. Giọng này do máy tạo và chỉ nói tiếng Việt. Bản thu là bản nháp; chưa có giáo viên bản ngữ nào kiểm tra. Không có gì được phát cho đến khi bạn bấm Phát."
@@ -94,16 +95,18 @@ export default function SubjectLesson({
           ? "প্রতিটি ধাপে দুটি বাক্য, একটি ছবি আর তার নিজের কণ্ঠ। একই কথা ছবির নিচে ছাপা আছে এবং নিচে সব লেখা আছে। কণ্ঠটি যন্ত্রের, বাংলায় কথা বলে। রেকর্ডিংটি খসড়া; দেশি শিক্ষক এখনও যাচাই করেননি। চালান চাপা পর্যন্ত কিছু বাজে না।"
           : es
           ? "Dos frases, una imagen y su propia voz para cada paso. Las mismas palabras se imprimen bajo la imagen y se escriben todas abajo. La voz es generada por ordenador y habla solo español. La grabación es un borrador; ningún profesor nativo la ha revisado. No se reproduce nada hasta que pulsas Reproducir."
+          : fr
+          ? "Deux phrases, une image et sa propre voix pour chaque étape. Les mêmes mots sont imprimés sous l'image et tous sont écrits plus bas. La voix est générée par ordinateur et ne parle que français. L'enregistrement est un brouillon ; aucun enseignant natif ne l'a encore vérifié. Rien ne se joue tant que tu n'as pas touché Lire."
           : "Two sentences, one picture and its own voice for each frame. The same words are printed under the picture and all of them are written out below. The voice is computer-generated and speaks English only. Nothing plays until you tap Play."}
       </p>
 
       {showTranscript && (
-        <AudioTranscript frames={frames} lang={lang} heading={vi ? "Đọc từng bước" : id ? "Baca setiap langkah" : am ? "እያንዳንዱን ደረጃ ያንብቡ" : ha ? "Karanta kowane mataki" : bn ? "প্রতিটি ধাপ পড়ুন" : es ? "Lee cada paso" : "Read every frame"} />
+        <AudioTranscript frames={frames} lang={lang} heading={vi ? "Đọc từng bước" : id ? "Baca setiap langkah" : am ? "እያንዳንዱን ደረጃ ያንብቡ" : ha ? "Karanta kowane mataki" : bn ? "প্রতিটি ধাপ পড়ুন" : es ? "Lee cada paso" : fr ? "Lire chaque étape" : "Read every frame"} />
       )}
 
       <div className="audio-marked">
 
-        <p className="audio-marked-title">{vi ? "Phần kiểm tra có chấm điểm cũng được đọc" : id ? "Pemeriksaan bertanda juga diucapkan" : am ? "የነጥብ ማረጋገጫውም ይነበባል" : ha ? "Ana kuma karanta gwajin da ake yi wa alama" : bn ? "নম্বরসহ যাচাইও শোনানো হয়" : es ? "La comprobación calificada también se escucha" : "The marked check is spoken too"}</p>
+        <p className="audio-marked-title">{vi ? "Phần kiểm tra có chấm điểm cũng được đọc" : id ? "Pemeriksaan bertanda juga diucapkan" : am ? "የነጥብ ማረጋገጫውም ይነበባል" : ha ? "Ana kuma karanta gwajin da ake yi wa alama" : bn ? "নম্বরসহ যাচাইও শোনানো হয়" : es ? "La comprobación calificada también se escucha" : fr ? "La vérification notée est aussi lue" : "The marked check is spoken too"}</p>
         <p className="small muted" style={{ margin: "2px 0 8px" }}>
           {vi
             ? "Bấm phát trước khi bắt đầu bài kiểm tra. Bạn sẽ nghe bài kiểm tra hỏi gì và câu trả lời của bạn được chấm như thế nào. Bản thân câu hỏi có nút âm thanh riêng bên cạnh."
@@ -117,6 +120,8 @@ export default function SubjectLesson({
             ? "যাচাই শুরুর আগে চালান চাপুন। যাচাই কী জিজ্ঞাসা করে এবং আপনার উত্তর কীভাবে নম্বর পায়, তা শুনবেন। প্রশ্নটির পাশে নিজের শব্দ বোতাম আছে।"
             : es
             ? "Pulsa reproducir antes de empezar la comprobación. Oirás qué pregunta la comprobación y cómo se califica tu respuesta. La pregunta tiene su propio botón de sonido al lado."
+            : fr
+            ? "Touche Lire avant de commencer la vérification. Tu entendras ce que demande la vérification et comment ta réponse est notée. La question elle-même a son bouton sonore à côté."
             : "Tap play before you start the check. You will hear what the check asks and how your answer is marked. The question itself has a sound button beside it."}
         </p>
         <audio
@@ -131,17 +136,17 @@ export default function SubjectLesson({
           type="button"
           className="audio-btn"
           data-audio-instructions="1"
-          data-label-paused={vi ? "▶ Phát hướng dẫn kiểm tra" : id ? "▶ Putar petunjuk pemeriksaan" : am ? "▶ የማረጋገጫ መመሪያውን አጫውት" : ha ? "▶ Kunna umarnin gwajin" : bn ? "▶ যাচাইয়ের নির্দেশনা চালান" : es ? "▶ Reproducir las instrucciones de la comprobación" : "▶ Play the check instructions"}
-          data-label-playing={vi ? "❚❚ Tạm dừng hướng dẫn" : id ? "❚❚ Jeda petunjuk" : am ? "❚❚ መመሪያውን ለአፍታ ማቆም" : ha ? "❚❚ Tsayar da umarnin" : bn ? "❚❚ নির্দেশনা থামান" : es ? "❚❚ Pausar las instrucciones" : "❚❚ Pause the instructions"}
+          data-label-paused={vi ? "▶ Phát hướng dẫn kiểm tra" : id ? "▶ Putar petunjuk pemeriksaan" : am ? "▶ የማረጋገጫ መመሪያውን አጫውት" : ha ? "▶ Kunna umarnin gwajin" : bn ? "▶ যাচাইয়ের নির্দেশনা চালান" : es ? "▶ Reproducir las instrucciones de la comprobación" : fr ? "▶ Lire les instructions de la vérification" : "▶ Play the check instructions"}
+          data-label-playing={vi ? "❚❚ Tạm dừng hướng dẫn" : id ? "❚❚ Jeda petunjuk" : am ? "❚❚ መመሪያውን ለአፍታ ማቆም" : ha ? "❚❚ Tsayar da umarnin" : bn ? "❚❚ নির্দেশনা থামান" : es ? "❚❚ Pausar las instrucciones" : fr ? "❚❚ Mettre les instructions en pause" : "❚❚ Pause the instructions"}
           data-instructions-text={instructions}
           onClick={playInstructions}
         >
           {instructionsPlaying
-            ? (vi ? "❚❚ Tạm dừng hướng dẫn" : id ? "❚❚ Jeda petunjuk" : am ? "❚❚ መመሪያውን ለአፍታ ማቆም" : ha ? "❚❚ Tsayar da umarnin" : bn ? "❚❚ নির্দেশনা থামান" : es ? "❚❚ Pausar las instrucciones" : "❚❚ Pause the instructions")
-            : (vi ? "▶ Phát hướng dẫn kiểm tra" : id ? "▶ Putar petunjuk pemeriksaan" : am ? "▶ የማረጋገጫ መመሪያውን አጫውት" : ha ? "▶ Kunna umarnin gwajin" : bn ? "▶ যাচাইয়ের নির্দেশনা চালান" : es ? "▶ Reproducir las instrucciones de la comprobación" : "▶ Play the check instructions")}
+            ? (vi ? "❚❚ Tạm dừng hướng dẫn" : id ? "❚❚ Jeda petunjuk" : am ? "❚❚ መመሪያውን ለአፍታ ማቆም" : ha ? "❚❚ Tsayar da umarnin" : bn ? "❚❚ নির্দেশনা থামান" : es ? "❚❚ Pausar las instrucciones" : fr ? "❚❚ Mettre les instructions en pause" : "❚❚ Pause the instructions")
+            : (vi ? "▶ Phát hướng dẫn kiểm tra" : id ? "▶ Putar petunjuk pemeriksaan" : am ? "▶ የማረጋገጫ መመሪያውን አጫውት" : ha ? "▶ Kunna umarnin gwajin" : bn ? "▶ যাচাইয়ের নির্দেশনা চালান" : es ? "▶ Reproducir las instrucciones de la comprobación" : fr ? "▶ Lire les instructions de la vérification" : "▶ Play the check instructions")}
         </button>
         <p className="audio-fallback" role="note" data-audio-instructions-fallback="1" hidden={!instructionsFailed}>
-          {vi ? "Âm thanh hướng dẫn không tải được. Nội dung là: " : id ? "Audio petunjuk tidak termuat. Kata-katanya adalah: " : am ? "የመመሪያው ድምጽ አልመጣም። ቃላቱ፦ " : ha ? "Sautin umarnin bai shigo ba. Kalmomin su ne: " : bn ? "নির্দেশনার শব্দটি আসেনি। কথা হলো: " : es ? "El audio de las instrucciones no se cargó. Las palabras son: " : "The instructions audio did not load. The words are: "}{instructions}
+          {vi ? "Âm thanh hướng dẫn không tải được. Nội dung là: " : id ? "Audio petunjuk tidak termuat. Kata-katanya adalah: " : am ? "የመመሪያው ድምጽ አልመጣም። ቃላቱ፦ " : ha ? "Sautin umarnin bai shigo ba. Kalmomin su ne: " : bn ? "নির্দেশনার শব্দটি আসেনি। কথা হলো: " : es ? "El audio de las instrucciones no se cargó. Las palabras son: " : fr ? "Le son des instructions n'a pas chargé. Les mots sont : " : "The instructions audio did not load. The words are: "}{instructions}
         </p>
       </div>
     </section>

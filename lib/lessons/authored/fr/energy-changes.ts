@@ -78,7 +78,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       heading: "Le signe de ΔH indique dans quel sens l'énergie est allée",
       paragraphs: [
         "L'enthalpie est l'énergie qu'un système contient à pression constante. Une réaction peut modifier ce contenu. Les produits peuvent se situer plus bas que les réactifs. Ils peuvent se situer plus haut. ΔH est la différence. C'est produits moins réactifs. Quand les produits contiennent moins, ΔH est négatif. La réaction est exothermique. L'énergie qui quitte le système réchauffe le milieu extérieur. Quand les produits contiennent davantage, ΔH est positif. La réaction est endothermique. Elle prend de l'énergie au milieu extérieur, qui se refroidit.",
-        "Le thermomètre mesure le milieu extérieur, pas le système. C'est pourquoi le signe peut sembler inversé. Une réaction exothermique a un ΔH négatif. Elle réchauffe quand même la solution. Une réaction endothermique a un ΔH positif. Elle refroidit la solution. Une réaction qui ne semble ni chaude ni froide peut quand même changer d'énergie. Le changement peut être faible. La réaction peut aussi être lente. La chaleur part alors aussi vite qu'elle arrive.",
+        "Le thermomètre mesure le milieu extérieur, pas le système. C'est pourquoi le signe peut sembler inversé. Une réaction exothermique a un ΔH négatif. Elle réchauffe quand même la solution. Une réaction endothermique a un ΔH positif. Elle refroidit la solution. Une réaction qui ne semble ni chaude ni froide peut quand même changer d'énergie. Le changement peut être faible. La réaction peut aussi être lente : la chaleur produite se dissipe dans le milieu au fur et à mesure, donc le thermomètre bouge à peine.",
       ],
     },
     {
@@ -325,7 +325,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Donne 50,0 × 4,18 × 4,0 = 836 J avec l'unité.",
       ],
       check: {
-        accepted: ["836 J", "836", "0.836 kJ"],
+        accepted: ["836 J", "836", "836,0 J", "0,836 kJ", "0.836 kJ", "0,836"],
       },
     },
     {

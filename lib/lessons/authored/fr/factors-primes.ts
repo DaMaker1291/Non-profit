@@ -28,7 +28,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "evidence": "L'élève utilise 24 = 2³ × 3 et 36 = 2² × 3² pour obtenir PGCD = 2² × 3 = 12 et PPCM = 2³ × 3² = 72, et explique quelles puissances sont choisies dans chaque cas."
     },
     {
-      "statement": "Expliquez pourquoi un nombre supérieur à 1 n'a qu'une seule décomposition en facteurs premiers. L'ordre peut changer, et rien d'autre.",
+      "statement": "Explique pourquoi un nombre supérieur à 1 n'a qu'une seule décomposition en produit de facteurs premiers. L'ordre des facteurs peut changer, et rien d'autre.",
       "evidence": "L'apprenant affirme que la décomposition d'un nombre composé en facteurs plus petits doit s'arrêter aux nombres premiers, et que deux produits de nombres premiers différents pour un même nombre contrediraient le fait qu'un nombre premier ne peut pas être construit à partir d'autres nombres premiers."
     }
   ],
@@ -58,7 +58,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   },
   "introduction": {
     "hook": "Un carreleur a 36 carreaux carrés. Elle veut former un rectangle sans espace vide. Elle peut faire 1 rangée de 36. Elle peut faire 2 rangées de 18. Elle peut aussi faire 3 rangées de 12. Ou 4 rangées de 9. Ou 6 rangées de 6. Les mêmes 36 dalles permettent de former différents rectangles. Chacun d'entre eux est une paire de facteurs. Le nombre de carreaux ne change jamais.",
-    "why": "Les facteurs et les multiples sont les deux sens d'une opération de multiplication. 6 × 6 = 36. Donc, 6 est un facteur de 36. Et 36 est un multiple de 6. Une fois que vous voyez les deux sens, le PGCD et le PPCM ne sont pas des règles nouvelles. Ils demandent quels sont les facteurs premiers que deux nombres ont en commun. Et quels nombres premiers sont nécessaires pour construire les deux."
+    "why": "Les facteurs et les multiples sont les deux sens d'une opération de multiplication. 6 × 6 = 36, donc 6 est un facteur de 36 et 36 est un multiple de 6. Quand tu vois les deux sens, le PGCD et le PPCM ne sont pas de nouvelles règles. Ils demandent quels nombres premiers deux nombres ont en commun, et quels nombres premiers sont nécessaires pour construire les deux."
   },
   "explanation": [
     {
@@ -74,22 +74,22 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "paragraphs": [
         "Un arbre de facteurs commence par le nombre. On le coupe en une paire de facteurs. Puis on coupe chaque facteur composé. On s'arrête quand il ne reste que des nombres premiers. Pour 36 : coupe en 4 × 9. Coupe 4 en 2 × 2. Coupe 9 en 3 × 3. Les feuilles sont 2, 2, 3 et 3. Donc 36 = 2 × 2 × 3 × 3. Un autre premier découpage donne les mêmes feuilles. Essaie 6 × 6. 6 = 2 × 3. Les deux copies donnent 2 × 3 × 2 × 3. L'ordre change. Les nombres premiers ne changent pas.",
         "La notation avec exposants compte les facteurs répétés. 2 × 2 × 3 × 3 = 2² × 3². Un exposant n'est pas une décoration. Ce n'est pas un autre nombre. C'est une écriture courte d'une multiplication répétée. C'est la même idée que 4³, qui signifie 4 × 4 × 4. Une décomposition en produit de facteurs premiers est terminée seulement quand chaque facteur est premier. 2 × 2 × 9 n'est pas terminé, parce que 9 est composé. 3 × 12 n'est pas terminé, parce que 12 est composé.",
-        "The uniqueness is the quiet engine of this topic. Suppose 36 had two truly different sets of primes. Divide out the primes the sets share. You would have two different products equal to the same number. And no prime would be left in common. That is impossible, because a prime cannot be split into other primes. So a factor tree can start many ways. It always ends in the same primes. That is also why you can read PGCD and PPCM from the prime factorisations once. You do not have to list every factor."
+        "L'unicité est le moteur discret de ce chapitre. Suppose que 36 ait deux ensembles de facteurs premiers vraiment différents. Retire les nombres premiers que les deux ensembles ont en commun. Tu obtiendrais deux produits différents égaux au même nombre, sans aucun facteur premier commun. C'est impossible, car un nombre premier ne peut pas être décomposé en d'autres nombres premiers. Un arbre de facteurs peut donc commencer de plusieurs façons, mais il se termine toujours par les mêmes nombres premiers. C'est aussi pour cela qu'on peut lire le PGCD et le PPCM directement sur les décompositions en facteurs premiers, sans lister tous les diviseurs."
       ]
     },
     {
       "heading": "Le PGCD prend les facteurs premiers communs, le PPCM prend les puissances les plus élevées",
       "paragraphs": [
-        "Write both numbers as prime products. Line up the primes. Take 24 and 36. For 24: 2 × 2 × 2 × 3 = 2³ × 3. For 36: 2 × 2 × 3 × 3 = 2² × 3². A common factor can use only primes in both lists. It cannot use more copies than the number with fewer. The shared primes are two 2s and one 3. So the highest common factor (PGCD) is 2² × 3 = 12. The PGCD is the largest number that divides both 24 and 36 exactly.",
-        "A common multiple must contain enough primes to build each number. To build 24 you need three 2s and one 3. To build 36 you need two 2s and two 3s. Take the highest power of each prime. That gives 2³ × 3² = 8 × 9 = 72. That is the lowest common multiple (PPCM). The PPCM is the smallest number both 24 and 36 divide into. The product 24 × 36 = 864 is also a common multiple. But it has extra copies of the shared primes. So it is not the lowest.",
-        "For two numbers, PGCD × PPCM = the product of the numbers. Here 12 × 72 = 864 = 24 × 36. That identity is a check. It is not a method to memorise. It works because the PGCD keeps the shared primes. The PPCM keeps every prime at its highest power. Between them, each prime is counted as often as it appears. The identity does not work for three numbers. That is why the prime-factor method is the reliable one."
+        "Écris les deux nombres sous forme de produits de facteurs premiers. Aligne les nombres premiers. Prends 24 et 36. Pour 24 : 2 × 2 × 2 × 3 = 2³ × 3. Pour 36 : 2 × 2 × 3 × 3 = 2² × 3². Un diviseur commun ne peut utiliser que des nombres premiers présents dans les deux listes. Il ne peut pas en prendre plus que le nombre qui en a le moins. Les nombres premiers communs sont deux 2 et un 3. Le plus grand commun diviseur (PGCD) est donc 2² × 3 = 12. Le PGCD est le plus grand nombre qui divise exactement 24 et 36.",
+        "Un multiple commun doit contenir assez de nombres premiers pour construire chaque nombre. Pour construire 24, il faut trois 2 et un 3. Pour construire 36, il faut deux 2 et deux 3. Prends la plus grande puissance de chaque nombre premier. Cela donne 2³ × 3² = 8 × 9 = 72. C'est le plus petit commun multiple (PPCM). Le PPCM est le plus petit nombre dans lequel 24 et 36 se divisent tous les deux. Le produit 24 × 36 = 864 est aussi un multiple commun, mais il contient des copies en trop des nombres premiers communs. Ce n'est donc pas le plus petit.",
+        "Pour deux nombres, PGCD × PPCM = le produit des deux nombres. Ici, 12 × 72 = 864 = 24 × 36. Cette égalité sert de vérification, ce n'est pas une méthode à mémoriser. Elle fonctionne parce que le PGCD garde les nombres premiers communs et que le PPCM garde chaque nombre premier à sa plus grande puissance. À eux deux, chaque nombre premier est compté autant de fois qu'il apparaît. L'égalité ne marche pas avec trois nombres. C'est pourquoi la méthode des facteurs premiers est la méthode fiable."
       ]
     },
     {
-      "heading": "Le contexte indique qu'il s'agit d'une question à plusieurs facteurs ou d'une question à choix multiples",
+      "heading": "Le contexte dit s'il faut chercher un diviseur ou un multiple",
       "paragraphs": [
-        "Packing identical boxes from two amounts is a factor question. The number in each box must divide both amounts. 'Greatest possible' asks for the PGCD. Two events that repeat and meet again is a multiple question. The wait must be a multiple of both intervals. 'Next together' asks for the PPCM. The arithmetic can be the same. The decision is the concept.",
-        "The check is always the same. An PGCD answer must divide both numbers. It must not be bigger than either. An PPCM answer must be at least as big as both. And both numbers must divide it. One learner writes 864 for the PPCM of 24 and 36. That is a common multiple, not the lowest. Another writes 6 for the PGCD. That is a common factor, not the highest. The words 'highest' and 'lowest' do real work. An answer that meets only the weaker condition is not finished."
+        "Répartir deux quantités dans des boîtes identiques est une question de diviseurs. Le nombre d'objets par boîte doit diviser les deux quantités. « Le plus grand possible » demande le PGCD. Deux événements qui se répètent et se retrouvent ensemble forment une question de multiples. L'attente doit être un multiple des deux intervalles. « La prochaine fois ensemble » demande le PPCM. Les calculs peuvent être les mêmes : ce qui compte, c'est de choisir la bonne question.",
+        "La vérification est toujours la même. Une réponse pour le PGCD doit diviser les deux nombres et ne pas dépasser le plus petit des deux. Une réponse pour le PPCM doit être au moins aussi grande que les deux, et les deux nombres doivent la diviser. Un élève écrit 864 pour le PPCM de 24 et 36 : c'est un multiple commun, mais pas le plus petit. Un autre écrit 6 pour le PGCD : c'est un diviseur commun, mais pas le plus grand. Les mots « plus grand » et « plus petit » comptent vraiment. Une réponse qui ne remplit que la condition la plus faible n'est pas terminée."
       ]
     }
   ],
@@ -126,18 +126,18 @@ export const FRENCH_LESSON: AuthoredLesson = {
   "workedExamples": [
     {
       "id": "w1",
-      "prompt": "Écrivez 36 sous la forme d'un produit de ses facteurs premiers, puis sous forme d'indice.",
+      "prompt": "Écris 36 sous la forme d'un produit de ses facteurs premiers, puis sous forme d'indice.",
       "steps": [
         {
-          "move": "Décomposez 36 en une paire de facteurs : 4 × 9.",
+          "move": "Décompose 36 en une paire de facteurs : 4 × 9.",
           "why": "N'importe quelle paire de facteurs constitue un point de départ valide. La méthode n'a pas besoin de la décomposition la plus astucieuse."
         },
         {
-          "move": "Décomposez 4 en 2 × 2. Décomposez 9 en 3 × 3.",
+          "move": "Décompose 4 en 2 × 2. Décompose 9 en 3 × 3.",
           "why": "4 et 9 sont des nombres composés. Chacun d'entre eux doit être décomposé davantage. 2 et 3 sont des nombres premiers, ils ne peuvent donc pas être divisés."
         },
         {
-          "move": "Collectez les feuilles premières : 2 × 2 × 3 × 3. Donc, 36 = 2² × 3².",
+          "move": "Rassemble les feuilles premières : 2 × 2 × 3 × 3. Donc, 36 = 2² × 3².",
           "why": "L'indice compte le nombre de fois que chaque nombre premier apparaît. Il y a deux 2 et deux 3. Les deux indices sont donc égaux à 2."
         }
       ],
@@ -145,23 +145,23 @@ export const FRENCH_LESSON: AuthoredLesson = {
     },
     {
       "id": "w2",
-      "prompt": "Trouvez le PGCD et le PPCM de 24 et 36.",
+      "prompt": "Trouve le PGCD et le PPCM de 24 et 36.",
       "steps": [
         {
-          "move": "Écrivez les deux nombres sous forme de produits de nombres premiers. 24 = 2³ × 3. Et 36 = 2² × 3².",
+          "move": "Écris les deux nombres sous forme de produits de nombres premiers. 24 = 2³ × 3. Et 36 = 2² × 3².",
           "why": "La décomposition en facteurs premiers est un langage commun. Elle permet de comparer les deux nombres."
         },
         {
-          "move": "Pour le PGCD, prenez les nombres premiers communs à la puissance la plus faible. Cela donne 2² × 3 = 12.",
+          "move": "Pour le PGCD, prends les nombres premiers communs à la puissance la plus faible. Cela donne 2² × 3 = 12.",
           "why": "Un facteur commun ne peut pas utiliser un nombre premier manquant dans l'un des nombres. Il ne peut pas utiliser plus de copies que le nombre qui en a le moins. La puissance la plus faible est la plus grande quantité commune."
         },
         {
-          "move": "Pour le PPCM, prenez chaque nombre premier à sa puissance la plus élevée. Cela donne 2³ × 3² = 8 × 9 = 72.",
+          "move": "Pour le PPCM, prends chaque nombre premier à sa puissance la plus élevée. Cela donne 2³ × 3² = 8 × 9 = 72.",
           "why": "Un multiple commun doit contenir suffisamment de nombres premiers pour constituer chaque nombre. La plus grande puissance de chaque nombre premier est exactement ce qui est nécessaire."
         },
         {
           "move": "Vérification : 12 × 72 = 864 = 24 × 36.",
-          "why": "Pour deux nombres, le PGCD multiplié par le PPCM est égal au produit. La vérification détecte une puissance incorrecte avant que vous n'utilisiez la réponse."
+          "why": "Pour deux nombres, le PGCD multiplié par le PPCM est égal au produit. La vérification détecte une puissance incorrecte avant d'utiliser la réponse."
         }
       ],
       "answer": "PGCD = 12 ; PPCM = 72"
@@ -175,11 +175,11 @@ export const FRENCH_LESSON: AuthoredLesson = {
           "why": "La première sonnerie retentit à des multiples de 18 minutes après neuf heures. La deuxième sonne aux multiples de 24. Elles ne se rejoignent qu'à un nombre que les deux listes atteignent."
         },
         {
-          "move": "Trouvez le PPCM(18, 24). 18 = 2 × 3² et 24 = 2³ × 3. Le PPCM est donc 2³ × 3² = 72.",
+          "move": "Trouve le PPCM(18, 24). 18 = 2 × 3² et 24 = 2³ × 3. Le PPCM est donc 2³ × 3² = 72.",
           "why": "La plus grande puissance de 2 est 2³. La plus grande puissance de 3 est 3². Des puissances inférieures ne permettraient pas de former l'un des nombres."
         },
         {
-          "move": "Ajoutez 72 minutes à 09 h 00. L'heure suivante est 10 h 12.",
+          "move": "Ajoute 72 minutes à 09 h 00. L'heure suivante est 10 h 12.",
           "why": "Le PPCM est un temps d'attente en minutes. Ce n'est pas une heure. 60 minutes font passer l'horloge à 10 h 00. Les 12 minutes restantes l'amènent à 10 h 12."
         }
       ],
@@ -201,7 +201,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "id": "m2",
       "belief": "9 est un multiple de 36 parce que 36 est plus grand que 9.",
       "whyItFails": "Le fait d'être plus petit ne fait pas d'un nombre un multiple. Un multiple de 36 est égal à 36 fois un nombre entier. Ce sont 36, 72, 108 et ainsi de suite. Tous ces nombres sont au moins égaux à 36. 9 est un diviseur de 36, car 9 × 4 = 36. Le lien a un sens. En l'inversant, on transforme une affirmation vraie concernant un facteur en une affirmation fausse concernant un multiple.",
-      "correction": "Demandez quel nombre est multiplié. 9 × 4 = 36 fait de 9 un facteur de 36. Et 36 est un multiple de 9. Un multiple de 36 doit être égal à 36 fois un nombre entier.",
+      "correction": "Demande quel nombre est multiplié. 9 × 4 = 36 fait de 9 un facteur de 36. Et 36 est un multiple de 9. Un multiple de 36 doit être égal à 36 fois un nombre entier.",
       "contrast": {
         "wrong": "9 est un multiple de 36",
         "right": "9 est un diviseur de 36 ; 36 est un multiple de 9"
@@ -211,7 +211,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "id": "m3",
       "belief": "Le PGCD de 24 et 36 est 6, car 6 est un facteur commun.",
       "whyItFails": "6 divise bien les deux nombres. C'est donc un facteur commun. Mais la question demande le plus grand commun diviseur. 12 divise également les deux : 24 ÷ 12 = 2 et 36 ÷ 12 = 3. Et 12 est plus grand que 6. Donc, 6 ne peut pas être le plus grand. S'arrêter au premier facteur commun signifie que la recherche n'est pas terminée.",
-      "correction": "Utilisez les décompositions en facteurs premiers : 24 = 2³ × 3 et 36 = 2² × 3². Prenez les nombres premiers communs à leurs puissances les plus faibles. Cela donne 2² × 3 = 12. Vérifiez que 12 divise les deux nombres. Et vérifiez qu'il n'existe pas de facteur commun plus grand.",
+      "correction": "Utilise les décompositions en facteurs premiers : 24 = 2³ × 3 et 36 = 2² × 3². Prends les nombres premiers communs à leurs puissances les plus faibles. Cela donne 2² × 3 = 12. Vérifie que 12 divise les deux nombres. Et vérifie qu'il n'existe pas de facteur commun plus grand.",
       "contrast": {
         "wrong": "PGCD(24, 36) = 6 car les deux nombres sont pairs et divisibles par 6",
         "right": "PGCD(24, 36) = 12 = 2² × 3"
@@ -221,7 +221,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "id": "m4",
       "belief": "Le PPCM de 24 et 36 est 864, car 24 × 36 = 864.",
       "whyItFails": "864 est un multiple commun. 24 et 36 le divisent tous les deux. Mais ce n'est pas le plus petit. Le produit contient toujours des copies supplémentaires des nombres premiers que les nombres ont en commun. Ici, 24 × 36 compte deux fois les facteurs premiers communs 2² × 3. Le PPCM n'a besoin de chaque nombre premier qu'à sa puissance la plus élevée.",
-      "correction": "Prenez la puissance la plus élevée de chaque nombre premier présent : 2³ × 3² = 72. Vérifiez que 72 ÷ 24 = 3 et 72 ÷ 36 = 2. Le produit est une borne supérieure. Ce n'est pas la réponse au « plus petit ».",
+      "correction": "Prends la puissance la plus élevée de chaque nombre premier présent : 2³ × 3² = 72. Vérifie que 72 ÷ 24 = 3 et 72 ÷ 36 = 2. Le produit est une borne supérieure. Ce n'est pas la réponse au « plus petit ».",
       "contrast": {
         "wrong": "PPCM(24, 36) = 24 × 36 = 864",
         "right": "PPCM(24, 36) = 2³ × 3² = 72"
@@ -231,17 +231,17 @@ export const FRENCH_LESSON: AuthoredLesson = {
   "guidedPractice": [
     {
       "id": "p1",
-      "prompt": "Énumérez toutes les paires de facteurs de 40.",
-      "hint": "Commencez par 1 × 40 et progressez vers les valeurs supérieures. Arrêtez-vous lorsque le facteur que vous testez répéterait une paire que vous avez déjà.",
+      "prompt": "Énumère toutes les paires de facteurs de 40.",
+      "hint": "Commence par 1 × 40 et augmente le premier facteur. Arrête-toi lorsque le facteur testé répéterait une paire déjà trouvée.",
       "answer": "1 × 40, 2 × 20, 4 × 10 et 5 × 8. Le prochain candidat est 8, ce qui répéterait 5 × 8.",
       "feedback": {
         "correct": "Les paires sont complètes et la recherche s’est arrêtée à la limite de la racine carrée, où les paires commencent à se répéter.",
-        "incorrect": "Testez chaque nombre entier à partir de 1 : 1 × 40, 2 × 20, 3 ne divise pas 40, 4 × 10, 5 × 8, et 6, 7 ne divisent pas 40. La paire 8 × 5 répète 5 × 8, donc la liste est complète."
+        "incorrect": "Teste chaque nombre entier à partir de 1 : 1 × 40, 2 × 20, 3 ne divise pas 40, 4 × 10, 5 × 8, et 6, 7 ne divisent pas 40. La paire 8 × 5 répète 5 × 8, donc la liste est complète."
       }
     },
     {
       "id": "p2",
-      "prompt": "Écrivez 60 sous la forme d'un produit de ses facteurs premiers sous forme d'indice.",
+      "prompt": "Écris 60 sous la forme d'un produit de ses facteurs premiers sous forme d'indice.",
       "hint": "Commence par 6 × 10, puis décompose les deux facteurs en nombres premiers.",
       "answer": "60 = 2 × 2 × 3 × 5 = 2² × 3 × 5",
       "feedback": {
@@ -251,12 +251,12 @@ export const FRENCH_LESSON: AuthoredLesson = {
     },
     {
       "id": "p3",
-      "prompt": "Trouvez le PGCD et le PPCM de 18 et 30.",
-      "hint": "18 = 2 × 3² et 30 = 2 × 3 × 5. Pour le PGCD, prenez les nombres premiers communs à la puissance la plus faible ; pour le PPCM, prenez chaque nombre premier à la puissance la plus élevée.",
+      "prompt": "Trouve le PGCD et le PPCM de 18 et 30.",
+      "hint": "18 = 2 × 3² et 30 = 2 × 3 × 5. Pour le PGCD, prends les nombres premiers communs à la puissance la plus faible ; pour le PPCM, prends chaque nombre premier à la puissance la plus élevée.",
       "answer": "PGCD = 6 ; PPCM = 90",
       "feedback": {
         "correct": "Le PGCD utilise 2 × 3, et le PPCM utilise 2 × 3² × 5 ; les deux vérifications se divisent correctement.",
-        "incorrect": "Les nombres premiers communs sont un 2 et un 3, donc le PGCD = 6. Le PPCM nécessite la plus grande puissance de chaque nombre premier présent : 2 × 3² × 5 = 90. Vérifiez : 90 ÷ 18 = 5 et 90 ÷ 30 = 3."
+        "incorrect": "Les nombres premiers communs sont un 2 et un 3, donc le PGCD = 6. Le PPCM nécessite la plus grande puissance de chaque nombre premier présent : 2 × 3² × 5 = 90. Vérifie : 90 ÷ 18 = 5 et 90 ÷ 30 = 3."
       }
     },
     {
@@ -274,7 +274,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "a1",
       "kind": "short-answer",
-      "prompt": "Écrivez 36 sous la forme d'un produit de ses facteurs premiers. N'utilisez pas la notation exponentielle.",
+      "prompt": "Écris 36 sous la forme d'un produit de ses facteurs premiers. N'utilise pas la notation exponentielle.",
       "modelAnswer": "2 × 2 × 3 × 3 ",
       "marking": [
         "Les quatre facteurs sont premiers ; aucun facteur composé ne reste.",
@@ -293,7 +293,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "a2",
       "kind": "short-answer",
-      "prompt": "Écrivez 36 sous la forme d'un produit de ses facteurs premiers. Utilisez la forme exponentielle, avec un exposant pour les répétitions.",
+      "prompt": "Écris 36 sous la forme d'un produit de ses facteurs premiers. Utilise la forme exponentielle, avec un exposant pour les répétitions.",
       "modelAnswer": "2² × 3²",
       "marking": [
         "Écrit les deux 2 répétés et les deux 3 répétés avec des exposants, et non comme quatre facteurs séparés.",
@@ -314,7 +314,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "a3",
       "kind": "structured",
-      "prompt": "Complétez le tableau en indiquant une réponse correcte dans chaque ligne.",
+      "prompt": "Complète le tableau en indiquant une réponse correcte dans chaque ligne.",
       "modelAnswer": "Un facteur de 36 supérieur à 10 : 12 (18 et 36 sont également corrects). Un multiple de 7 compris entre 20 et 30 : 21 (28 est également correct).",
       "marking": [
         "Choisit un nombre qui divise 36 exactement et qui est supérieur à 10 (1 point).",
@@ -330,7 +330,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
             "response": "table",
             "table": {
               "columns": [
-                "Votre réponse"
+                "Ta réponse"
               ],
               "rows": [
                 {
@@ -351,13 +351,13 @@ export const FRENCH_LESSON: AuthoredLesson = {
           },
           {
             "id": "b",
-            "prompt": "Écrivez un multiple de 7 compris entre 20 et 30.",
+            "prompt": "Écris un multiple de 7 compris entre 20 et 30.",
             "marks": 1,
             "answer": 0,
             "response": "table",
             "table": {
               "columns": [
-                "Votre réponse"
+                "Ta réponse"
               ],
               "rows": [
                 {
@@ -381,7 +381,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "a4",
       "kind": "short-answer",
-      "prompt": "Écrivez tous les facteurs communs de 9 et 12.",
+      "prompt": "Écris tous les facteurs communs de 9 et 12.",
       "modelAnswer": "1 et 3",
       "marking": [
         "Donne à la fois 1 et 3.",
@@ -390,40 +390,38 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "check": {
         "accepted": [
           "1 et 3",
-          "1 and 3",
-          "3 and 1",
-          "1 and 3 only",
           "3 et 1",
           "1, 3",
           "1,3",
-          "3 et 1",
-          "1 et 3",
-          "1 et 3",
-          "3 et 1"
+          "1 et 3 seulement",
+          "seulement 1 et 3",
+          "1 and 3",
+          "3 and 1",
+          "1 and 3 only"
         ]
       }
     },
     {
       "id": "a5",
       "kind": "structured",
-      "prompt": "Pour les nombres 9 et 12, calculez le PGCD et le PPCM.",
+      "prompt": "Pour les nombres 9 et 12, calcule le PGCD et le PPCM.",
       "modelAnswer": "PGCD = 3 et PPCM = 36, car 3 est le plus grand diviseur commun et 36 est le premier multiple commun.",
       "marking": [
-        "PGCD is the largest number dividing both 9 and 12 (1 mark).",
-        "PPCM is the smallest number both 9 and 12 divide into (1 mark)."
+        "Le PGCD est le plus grand nombre qui divise à la fois 9 et 12 (1 point).",
+        "Le PPCM est le plus petit nombre dans lequel 9 et 12 se divisent (1 point)."
       ],
       "structured": {
         "parts": [
           {
             "id": "a",
-            "prompt": "Calculez le plus grand commun diviseur (PGCD) de 9 et 12.",
+            "prompt": "Calcule le plus grand commun diviseur (PGCD) de 9 et 12.",
             "marks": 1,
             "answer": 3,
             "explanation": "Les diviseurs de 9 sont 1, 3 et 9 ; les diviseurs de 12 sont 1, 2, 3, 4, 6 et 12. Les diviseurs communs sont 1 et 3, et le plus grand est 3. Donc PGCD(9, 12) = 3."
           },
           {
             "id": "b",
-            "prompt": "Calculez le plus petit commun multiple (PPCM) de 9 et 12.",
+            "prompt": "Calcule le plus petit commun multiple (PPCM) de 9 et 12.",
             "marks": 1,
             "answer": 36,
             "explanation": "Les multiples de 9 sont 9, 18, 27, 36, ... et les multiples de 12 sont 12, 24, 36, ... Le premier nombre commun aux deux listes est 36, donc PPCM(9, 12) = 36. Le produit 9 × 12 = 108 est également un multiple commun, mais ce n'est pas le plus petit."
@@ -434,11 +432,11 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "a6",
       "kind": "structured",
-      "prompt": "Trouvez le PGCD et le PPCM de 24 et 36. Utilisez les décompositions en facteurs premiers.",
+      "prompt": "Trouve le PGCD et le PPCM de 24 et 36. Utilise les décompositions en facteurs premiers.",
       "modelAnswer": "24 = 2³ × 3 et 36 = 2² × 3² ; PGCD = 2² × 3 = 12 ; PPCM = 2³ × 3² = 72.",
       "marking": [
-        "PGCD is the product of the shared primes at the lower powers (1 mark).",
-        "PPCM is the product of every prime at its highest power (1 mark)."
+        "Le PGCD est le produit des nombres premiers communs à leurs plus faibles puissances (1 point).",
+        "Le PPCM est le produit de chaque nombre premier à sa plus grande puissance (1 point)."
       ],
       "structured": {
         "parts": [
@@ -488,7 +486,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "whyItTransfers": "L'élève doit décider que la taille de la boîte est un diviseur commun de 48 et 60, choisir le plus grand, puis diviser les deux quantités pour obtenir le nombre de boîtes. La décision vient d'abord ; l'arithmétique est la partie facile.",
       "answer": "12 stylos par boîte. 48 ÷ 12 = 4 boîtes de stylos rouges et 60 ÷ 12 = 5 boîtes de stylos bleus, donc 9 boîtes en tout. Le PGCD est 12 ; 6 est un diviseur commun mais pas le plus grand, donc il faudrait plus de boîtes que nécessaire.",
       "marking": [
-        "Recognises the box size as a common factor and chooses the PGCD.",
+        "Reconnaît que la taille des boîtes est un diviseur commun et choisit le PGCD.",
         "Donne 12 stylos par boîte.",
         "Divise les deux quantités par 12 et donne 9 boîtes en tout."
       ]
@@ -500,7 +498,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "answer": "À 09:00, parce que PPCM(15, 20) = 60 minutes. Le premier bus part à 08:15, 08:30, 08:45 et 09:00 ; le second à 08:20, 08:40 et 09:00. Le premier départ commun après 08:00 est 09:00. Additionner 15 + 20 = 35 ne décrit aucun départ : à 08:35 aucun des deux bus ne part, et les bus ont fait respectivement deux et un trajets. 35 est la somme d'un intervalle de chaque horaire, pas un moment qui apparaît dans les deux horaires.",
       "marking": [
         "Donne 09:00 ou 60 minutes après 08:00.",
-        "Uses the PPCM rather than the sum.",
+        "Utilise le PPCM plutôt que la somme.",
         "Explique que 35 n'est pas un départ commun : à 08:35 aucun des deux bus ne part, et les deux horaires ne se sont pas rejoints."
       ]
     }
@@ -535,8 +533,8 @@ export const FRENCH_LESSON: AuthoredLesson = {
     "Un diviseur divise un nombre exactement. Un multiple est ce nombre multiplié par un entier.",
     "Un nombre premier a exactement deux diviseurs différents, 1 et lui-même. 1 n'est pas premier.",
     "La décomposition en produit de facteurs premiers casse un nombre jusqu'à ce que chaque facteur soit premier. La notation avec exposants compte les facteurs premiers répétés.",
-    "The PGCD uses the shared primes at the lower powers. The PPCM uses every prime at its highest power.",
-    "The context decides. Identical groups use the PGCD. Repeat events that meet again use the PPCM."
+    "Le PGCD utilise les nombres premiers communs à leurs plus faibles puissances. Le PPCM utilise chaque nombre premier à sa plus grande puissance.",
+    "Le contexte décide. Des groupes identiques demandent le PGCD. Des événements qui se retrouvent ensemble demandent le PPCM."
   ],
   "accessibility": [
     {

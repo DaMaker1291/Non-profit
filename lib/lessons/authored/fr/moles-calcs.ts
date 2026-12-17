@@ -77,7 +77,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "On ne peut pas compter 6.02 × 10²³ particules une par une. On peut peser un échantillon. La mole relie ces deux actions. C'est un nombre fixe de particules. La masse d'une mole en grammes est égale à la masse molaire de la substance. Cette masse est la masse molaire, en grammes par mole. Un chimiste peut donc transformer une lecture de balance en un nombre de particules. Puis ce nombre redevient une masse de produit.",
+      "On ne peut pas compter 6.02 × 10²³ particules une par une. On peut peser un échantillon. La mole relie ces deux actions. C'est un nombre fixe de particules. La masse d'une mole en grammes est égale à la masse molaire relative de la substance. Cette masse, exprimée en grammes par mole, s'appelle la masse molaire. Un chimiste peut donc transformer une lecture de balance en un nombre de particules. Puis ce nombre redevient une masse de produit.",
     why:
       "Chaque calcul de chimie fait le même mouvement. Obtenir d'abord la quantité de matière en moles. Puis utiliser un rapport. Une masse, un volume de solution et une équation équilibrée ne peuvent pas être comparés tels quels. La mole leur donne une unité commune. Elle décide aussi de ce qu'une réaction peut produire. Le réactif qui s'épuise en premier plafonne le produit. C'est vrai quelle que soit la quantité ajoutée de l'autre réactif.",
   },
@@ -87,9 +87,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
       heading: "Une mole est un compte que l'on peut peser",
       paragraphs: [
         "Une mole est une quantité de matière. Elle contient 6.02 × 10²³ particules. Ce nombre est la constante d'Avogadro. Une mole n'est ni une masse ni un volume. C'est un compte. L'unité est grande parce que les atomes sont très petits.",
-        "Le nombre est choisi pour une raison. La masse d'une mole en grammes est égale à la masse molaire. Une mole de carbone-12 pèse 12 g. Une mole d'eau pèse environ 18 g. Une mole d'hydroxyde de sodium pèse 40 g. Chaque échantillon contient le même nombre d'unités de formule. Les masses diffèrent.",
-        "La masse molaire est notée Mr. On additionne les masses atomiques relatives de chaque atome de la formule. Pour NaOH, Mr = 23 + 16 + 1 = 40. Pour CO₂, Mr = 12 + 2 × 16 = 44. Un indice appartient à l'atome qui le précède. Le 2 de CO₂ double donc seulement l'oxygène.",
-        "Mr est un rapport. Il n'a pas d'unité. La masse molaire est la masse d'une mole. Son unité est g/mol. Son nombre est égal à Mr. La relation est n = m ÷ M. Ici, n est la quantité de matière, m la masse en grammes et M la masse molaire. Vérifier l'unité : des grammes divisés par des grammes par mole donnent des moles. Écrire Mr avec une unité mélange un rapport et une masse.",
+        "Ce nombre n'est pas arbitraire : la masse d'une mole en grammes est égale à la masse molaire relative. Une mole de carbone-12 pèse 12 g. Une mole d'eau pèse environ 18 g. Une mole d'hydroxyde de sodium pèse 40 g. Chaque échantillon contient le même nombre d'unités de formule. Les masses diffèrent.",
+        "La masse molaire relative est notée Mᵣ. On additionne les masses atomiques relatives de chaque atome de la formule. Pour NaOH, Mᵣ = 23 + 16 + 1 = 40. Pour CO₂, Mᵣ = 12 + 2 × 16 = 44. Un indice appartient à l'atome qui le précède. Le 2 de CO₂ double donc seulement l'oxygène.",
+        "Mᵣ est un rapport sans unité. La masse molaire est la masse d'une mole ; son unité est g/mol et sa valeur numérique est égale à Mᵣ. La relation est n = m ÷ M. Ici, n est la quantité de matière, m la masse en grammes et M la masse molaire. Vérifier l'unité : des grammes divisés par des grammes par mole donnent des moles. Écrire Mᵣ avec une unité mélange un rapport et une masse.",
       ],
     },
     {
@@ -97,7 +97,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Travailler en moles, puis revenir à l'unité demandée",
       paragraphs: [
         "La plupart des questions donnent une grandeur et en demandent une autre. Convertir d'abord la grandeur donnée en moles. Puis utiliser le lien chimique. Puis convertir la réponse dans l'unité demandée. Cet ordre sépare l'arithmétique du rapport.",
-        "Prenons 8.0 g d'hydroxyde de sodium. Mr = 40, donc M = 40 g/mol. Alors n = 8.0 ÷ 40 = 0.20 mol. Dans l'autre sens : m = 0.20 × 40 = 8.0 g. L'étape inverse est la vérification. Elle doit redonner la masse de la question.",
+        "Prenons 8.0 g d'hydroxyde de sodium. Mᵣ = 40, donc M = 40 g/mol. Alors n = 8.0 ÷ 40 = 0.20 mol. Dans l'autre sens : m = 0.20 × 40 = 8.0 g. L'étape inverse est la vérification. Elle doit redonner la masse de la question.",
         "Une question de solution donne une concentration et un volume au lieu d'une masse. La concentration est la quantité de soluté dans un décimètre cube de solution. Son unité est mol/dm³. Un décimètre cube vaut 1000 cm³. Diviser d'abord un volume en cm³ par 1000. Puis utiliser n = c × V, avec V en dm³.",
         "Prenons 25.0 cm³ d'hydroxyde de sodium à 0.100 mol/dm³. V = 25.0 ÷ 1000 = 0.0250 dm³. Alors n = 0.100 × 0.0250 = 0.00250 mol. Utiliser 25 au lieu de 0.0250 donne 2.5 mol. C'est mille fois trop grand pour un si petit volume.",
         "Les mêmes liens fonctionnent dans l'autre sens. Pour trouver une concentration, utiliser c = n ÷ V. Pour trouver un volume, utiliser V = n ÷ c. Écrire l'unité à chaque remplacement. Un nombre correct dans une unité peut être absurde dans une autre.",
@@ -195,7 +195,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
           move:
             "Additionner chaque atome de la formule pour obtenir la masse molaire.",
           why:
-            "NaOH contient un sodium, un oxygène et un hydrogène. Donc 23 + 16 + 1 = 40. La masse molaire vaut 40, sans unité. La masse molaire est 40 g/mol. C'est la masse d'une mole.",
+            "NaOH contient un sodium, un oxygène et un hydrogène. Donc 23 + 16 + 1 = 40. La masse molaire relative Mᵣ vaut 40, sans unité. La masse molaire M vaut 40 g/mol. C'est la masse d'une mole.",
         },
         {
           move:
@@ -211,7 +211,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         },
       ],
       answer:
-        "Mr(NaOH) = 23 + 16 + 1 = 40. Donc M = 40 g/mol. 8.0 g ÷ 40 g/mol = 0.20 mol. La masse de 0.20 mol vaut 0.20 mol × 40 g/mol = 8.0 g.",
+        "Mᵣ(NaOH) = 23 + 16 + 1 = 40. Donc M = 40 g/mol. 8.0 g ÷ 40 g/mol = 0.20 mol. La masse de 0.20 mol vaut 0.20 mol × 40 g/mol = 8.0 g.",
     },
     {
       id: "w2",
@@ -277,12 +277,12 @@ export const FRENCH_LESSON: AuthoredLesson = {
       whyItFails:
         "Une mole est un compte de 6.02 × 10²³ particules. Ce n'est pas une masse fixe. Une mole de carbone-12 pèse 12 g. Une mole d'eau pèse environ 18 g. Leurs particules ont des masses différentes. Le compte est le même. La masse de chaque particule ne l'est pas.",
       correction:
-        "Garder le compte et la masse séparés. Une mole contient toujours le nombre d'Avogadro de particules. Sa masse en grammes est égale à la masse molaire de cette substance.",
+        "Garder le compte et la masse séparés. Une mole contient toujours le nombre d'Avogadro de particules. Sa masse en grammes est égale à la masse molaire relative de cette substance.",
       contrast: {
         wrong:
           "une mole de n'importe quelle substance pèse pareil parce qu'une mole est une masse",
         right:
-          "une mole contient le même nombre de particules, mais sa masse en grammes est égale à la masse molaire de cette substance",
+          "une mole contient le même nombre de particules, mais sa masse en grammes est égale à la masse molaire relative de cette substance",
       },
     },
     {
@@ -393,7 +393,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Donne 0.050 mol avec l'unité.",
       ],
       check: {
-        accepted: ["0.050 mol", "0.05 mol", "0.050", "0.05"],
+        accepted: ["0.050 mol", "0.05 mol", "0,050 mol", "0,05 mol", "0.050", "0.05", "0,050", "0,05"],
       },
     },
     {
@@ -408,7 +408,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Donne 0.0100 mol avec l'unité.",
       ],
       check: {
-        accepted: ["0.0100 mol", "0.01 mol", "0.0100", "0.01"],
+        accepted: ["0.0100 mol", "0.01 mol", "0,0100 mol", "0,01 mol", "0.0100", "0.01", "0,0100", "0,01"],
       },
     },
     {
@@ -450,7 +450,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Remplace 0.25 mol et 44 g/mol pour obtenir 11 g avec l'unité.",
       ],
       check: {
-        accepted: ["11 g", "11g", "11", "eleven grams", "onze grammes"],
+        accepted: ["11 g", "11g", "11", "onze grammes", "11 grammes", "eleven grams"],
       },
     },
   ],
@@ -479,7 +479,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       prompt:
         "Dire ce qu'est une mole et expliquer pourquoi une mole d'eau et une mole de dioxyde de carbone ont des masses différentes.",
       answer:
-        "Une mole contient 6.02 × 10²³ particules. Une mole d'eau a une masse d'environ 18 g et une mole de dioxyde de carbone une masse de 44 g, car leurs particules ont des masses molaires différentes, même si le nombre de particules est le même.",
+        "Une mole contient 6.02 × 10²³ particules. Une mole d'eau a une masse d'environ 18 g et une mole de dioxyde de carbone une masse de 44 g, car leurs particules ont des masses molaires relatives différentes, même si le nombre de particules est le même.",
       when: "next-day",
     },
     {
@@ -501,7 +501,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   ],
 
   summary: [
-    "Une mole contient 6.02 × 10²³ particules. Une mole a une masse en grammes égale à la masse molaire. Cette masse est la masse molaire, en g/mol.",
+    "Une mole contient 6.02 × 10²³ particules. Une mole a une masse en grammes égale à la masse molaire relative. Cette masse, en g/mol, s'appelle la masse molaire.",
     "Convertir une masse en moles avec n = m ÷ M. Convertir un volume en dm³ avant d'utiliser n = c × V.",
     "Les coefficients d'une équation équilibrée donnent un rapport de quantités de matière. Ils ne donnent pas un rapport de masses. Convertir d'abord chaque masse en moles.",
     "Le réactif limitant a la plus petite quantité divisée par son coefficient. Il plafonne le produit. L'autre réactif est en excès.",

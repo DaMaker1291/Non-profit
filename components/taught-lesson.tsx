@@ -45,8 +45,8 @@ export function TaughtLessonReading({
                 yourAnswerLabel={chrome.yourAnswerLabel}
                 incorrectLabel={chrome.incorrectLabel}
                 compareLabel={chrome.compareLabel}
-                ifRightLabel={language === "es" ? "Si tu respuesta coincide" : undefined}
-                ifNotLabel={language === "es" ? "Si no coincide" : undefined}
+                ifRightLabel={language === "es" ? "Si tu respuesta coincide" : language === "fr" ? "Si ta réponse correspond" : undefined}
+                ifNotLabel={language === "es" ? "Si no coincide" : language === "fr" ? "Si elle ne correspond pas" : undefined}
               />
             </div>
           ))}

@@ -86,28 +86,28 @@ export const FRENCH_LESSON: AuthoredLesson = {
       heading: "Sous zéro, c'est encore une position",
       paragraphs: [
         "Un nombre négatif est une position sur la droite graduée. Ce n'est pas un signe moins collé à une quantité. Les températures sous zéro, les étages sous le sol, les profondeurs sous l'eau et les dettes vont toutes dans le même sens : vers le bas, vers la gauche, ou sous la ligne où se trouve zéro. Deux est à deux pas à droite de zéro. Moins deux est à deux pas à gauche. Les deux sont à deux pas de zéro, de part et d'autre.",
-        "La distance à zéro et la position sont deux choses différentes. C'est pourquoi le rangement des négatifs surprend. Sept est plus grand que deux. Mais −7 est plus à gauche que −2. Donc −7 est le plus petit nombre. Les chiffres disent à quelle distance de zéro la valeur se trouve. Le signe dit de quel côté. En lisant de gauche à droite, on va du plus petit au plus grand. Donc −7 vient avant −2.",
+        "La distance à zéro et la position sont deux choses différentes. C'est pourquoi le classement des nombres négatifs surprend. Sept est plus grand que deux. Mais −7 est plus à gauche que −2. Donc −7 est le plus petit nombre. Les chiffres disent à quelle distance de zéro la valeur se trouve. Le signe dit de quel côté. En lisant de gauche à droite, on va du plus petit au plus grand. Donc −7 vient avant −2.",
       ],
     },
     {
       heading: "Additionner va à droite, soustraire va à gauche",
       paragraphs: [
         "Additionner déplace le long de la droite. Soustraire déplace dans l'autre sens. Le signe du nombre dit dans quel sens va le déplacement. Ajouter 4 avance de quatre pas vers la droite. Ajouter −4 avance de quatre pas vers la gauche. Soustraire 3 recule de trois pas. Soustraire −3 annule un déplacement vers la gauche : cela fait donc avancer de trois pas vers la droite. L'opération nomme le déplacement. Le signe nomme le sens.",
-        "Ainsi 5 − (−3) = 8, et non 2. Une dette de trois est annulée. Tu ne dois plus trois : tu es trois de mieux. Ta position passe de cinq à huit. Lis cela comme un trajet. Pars de cinq. Retire un déplacement de trois vers la gauche. Tu arrives à huit. Vérifie sur la droite. Cela repère l'erreur fréquente qui consiste à soustraire les tailles. Ce sont les signes qui décident, pas les tailles.",
+        "Ainsi 5 − (−3) = 8, et non 2. Une dette de trois est annulée : tu as trois de plus. Ta position passe de cinq à huit. Lis cela comme un trajet. Pars de cinq. Retire un déplacement de trois vers la gauche. Tu arrives à huit. Vérifie sur la droite. Cela repère l'erreur fréquente qui consiste à soustraire les tailles. Ce sont les signes qui décident, pas les tailles.",
       ],
     },
     {
       heading: "Deux négatifs donnent un positif",
       paragraphs: [
         "Multiplier par un nombre négatif inverse le sens. Deux négatifs l'inversent deux fois. Cela ramène au point de départ. 6 × (−1) = −6. Applique encore −1 et tu obtiens 6. C'est pourquoi deux négatifs donnent un positif. Chaque facteur négatif change le signe une fois. Deux changements s'annulent. La division suit la même règle. Une division demande quel nombre, multiplié par le diviseur, donne le résultat.",
-        "Une régularité montre la règle sans la réciter. Garde le deuxième facteur à −3. 3 × (−3) = −9. 2 × (−3) = −6. 1 × (−3) = −3. 0 × (−3) = 0. Chaque fois que le premier facteur baisse de 1, le produit augmente de 3. Continue la régularité. (−1) × (−3) = 3. (−2) × (−3) = 6. Les mêmes pas marchent pour tout facteur négatif fixé. La règle de signe n'est donc pas un cas particulier.",
+        "Une régularité montre la règle sans la réciter. Garde le deuxième facteur à −3. 3 × (−3) = −9. 2 × (−3) = −6. 1 × (−3) = −3. 0 × (−3) = 0. Chaque fois que le premier facteur baisse de 1, le produit augmente de 3. Continue la régularité. (−1) × (−3) = 3. (−2) × (−3) = 6. Le même raisonnement fonctionne pour n'importe quel facteur négatif fixé. La règle de signe n'est donc pas un cas particulier.",
       ],
     },
     {
       heading: "Une fraction peut aussi se trouver sous zéro",
       paragraphs: [
-        "Une fraction est un nombre : elle a donc une place sur la même droite. −2/3 est à deux tiers de pas à gauche de zéro. −3/4 est à trois quarts de pas à gauche. Pour les ranger, utilise un dénominateur commun. −2/3 = −8/12. −3/4 = −9/12. −9/12 est plus à gauche. Donc −3/4 est le plus petit nombre. Le signe ne change pas la façon de comparer les fractions. Il change le côté de zéro où elles se trouvent.",
-        "Les quatre opérations utilisent les mêmes règles de signe, avec l'arithmétique des fractions que tu connais. Additionne ou soustrais seulement après avoir aligné les dénominateurs. −2/3 + 1/4 = −8/12 + 3/12 = −5/12. Le terme négatif est plus grand en taille, donc le résultat reste négatif. Pour multiplier et diviser, décide d'abord du signe, puis travaille avec les tailles. (−2/3) × (−1/2) = 1/3. −3/4 ÷ 2/5 = −3/4 × 5/2 = −15/8. Une fraction négative n'est pas une nouvelle sorte de nombre. C'est la même arithmétique, avec un sens.",
+        "Une fraction est un nombre : elle a donc une place sur la même droite. −2/3 se trouve à deux tiers d'unité à gauche de zéro ; −3/4 se trouve à trois quarts d'unité à gauche. Pour les ranger, utilise un dénominateur commun. −2/3 = −8/12. −3/4 = −9/12. −9/12 est plus à gauche. Donc −3/4 est le plus petit nombre. Le signe ne change pas la façon de comparer les fractions. Il change le côté de zéro où elles se trouvent.",
+        "Les quatre opérations utilisent les mêmes règles de signe, avec l'arithmétique des fractions que tu connais. Additionne ou soustrais seulement après avoir aligné les dénominateurs. −2/3 + 1/4 = −8/12 + 3/12 = −5/12. Le terme négatif est plus grand en valeur absolue, donc le résultat reste négatif. Pour multiplier et diviser, décide d'abord du signe, puis travaille avec les tailles. (−2/3) × (−1/2) = 1/3. −3/4 ÷ 2/5 = −3/4 × 5/2 = −15/8. Une fraction négative n'est pas une nouvelle sorte de nombre. C'est la même arithmétique, avec un sens.",
       ],
     },
   ],
@@ -117,7 +117,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.number-line",
       body:
-        "La droite montre un départ de 5, puis le retrait de −3, un déplacement de trois vers la gauche qui s'annule. La notation dit que 5 − (−3) = 8, sans unité.",
+        "La droite montre un départ de 5, puis le retrait de −3, un déplacement de trois vers la gauche qui s'annule : 5 − (−3) = 8.",
       notation: "5 − (−3) = 8",
       caption:
         "La flèche se retourne. Elle ne raccourcit pas. Annuler un déplacement vers la gauche fait aller la position vers la droite. C'est pourquoi le résultat augmente.",
@@ -146,7 +146,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "maths.number-line",
-      body: "La droite montre −9, −4, 0 et 2 dans l'ordre croissant, sans unité. Lire de gauche à droite va du plus petit au plus grand.",
+      body: "La droite montre −9, −4, 0 et 2 dans l'ordre croissant. Lire de gauche à droite va du plus petit au plus grand.",
       notation: "−9 < −4 < 0 < 2",
       caption:
         "De gauche à droite, on va du plus petit au plus grand. −9 est le plus à gauche, donc le plus petit. Pourtant 9 est le plus grand chiffre de la droite.",
@@ -155,7 +155,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.expression",
       body:
-        "Le produit de deux nombres négatifs a un signe positif. La notation montre que (−2) × (−3) = 6, sans unité : la taille est le produit des deux tailles.",
+        "Le produit de deux nombres négatifs a un signe positif : (−2) × (−3) = 6. Ce calcul montre que la taille est le produit des deux tailles.",
       notation: "(−2) × (−3) = 6",
       caption:
         "Deux changements ramènent le signe positif. La taille est six : elle vient du produit des deux tailles. Les signes ne changent pas la taille.",
@@ -171,7 +171,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r5",
       kind: "maths.expression",
-      body: "Le signe du quotient est négatif, puis on multiplie par la fraction renversée. La notation montre que −3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8, sans unité.",
+      body: "La règle montre que le signe du quotient est négatif, puis on multiplie par la fraction renversée : −3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8.",
       notation: "−3/4 ÷ 2/5 = −(3/4 × 5/2) = −15/8",
       caption:
         "Une valeur négative rend le quotient négatif. Diviser par deux cinquièmes revient à multiplier par cinq demis. La taille est donc quinze huitièmes.",
@@ -237,7 +237,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         {
           move: "Additionne les numérateurs signés : −8 + 3 = −5. La somme est −5/12.",
           why:
-            "Le terme négatif est plus grand en taille, donc le résultat reste négatif. Ajouter trois douzièmes à moins huit douzièmes avance vers la droite sans atteindre zéro.",
+            "Le terme négatif est plus grand en valeur absolue, donc le résultat reste négatif. Ajouter trois douzièmes à moins huit douzièmes avance vers la droite sans atteindre zéro.",
         },
         {
           move: "Vérifie sur la droite. −2/3 vaut environ −0,67. Ajoute 0,25 et tu avances vers −0,42 environ. C'est −5/12.",
@@ -310,7 +310,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "m2",
       belief: "5 − (−3) = 2, parce que soustraire rend toujours un nombre plus petit.",
       whyItFails:
-        "Soustraire rend un nombre plus petit seulement quand on soustrait une quantité positive. Soustraire un négatif annule une dette : le total augmente de la taille de cette dette. Annule trois de dette et l'emprunteur se retrouve trois de mieux. La position monte à 8, pas à 2.",
+        "Soustraire rend un nombre plus petit seulement quand on soustrait une quantité positive. Soustraire un négatif annule une dette : le total augmente de la taille de cette dette. Annule trois de dette et l'emprunteur a trois de plus. La position monte à 8, pas à 2.",
       correction:
         "Réécris toute soustraction d'un négatif comme une addition. 5 − (−3) devient 5 + 3. Le sens est alors clair. La droite graduée confirme le résultat.",
       contrast: {
@@ -324,7 +324,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       whyItFails:
         "Les dénominateurs nomment la taille des morceaux. Des tiers et des quarts n'ont pas la même taille. Les additionner comme s'ils comptaient un même morceau est faux. Le bas obtenu n'est pas une unité commune, et le résultat ne décrit aucune quantité réelle. Réécris d'abord les deux fractions en douzièmes : −8/12 + 3/12 = −5/12.",
       correction:
-        "Cherche d'abord un dénominateur commun, puis additionne seulement les numérateurs. Le signe voyage avec chaque numérateur : le terme négatif ajoute −8 douzièmes, pas +8 douzièmes.",
+        "Cherche d'abord un dénominateur commun, puis additionne seulement les numérateurs. Le signe s'applique à chaque numérateur : le terme négatif ajoute −8 douzièmes, pas +8 douzièmes.",
       contrast: {
         wrong: "−2/3 + 1/4 = −1/7",
         right: "−2/3 + 1/4 = −5/12",
@@ -466,7 +466,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
               },
             ],
             explanation:
-              "−8/12 + 3/12 = −5/12. Le terme négatif est plus grand en taille, donc le résultat reste négatif.",
+              "−8/12 + 3/12 = −5/12. Le terme négatif est plus grand en valeur absolue, donc le résultat reste négatif.",
           },
         ],
       },
@@ -538,7 +538,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Place les nombres négatifs à gauche de zéro et les range par position : −9 est plus petit que −4 même si 9 est plus grand que 4.",
         "Donne l'ordre complet −9, −4, 0, 2.",
       ],
-      check: { accepted: ["-9, -4, 0, 2", "−9, −4, 0, 2", "-9,-4,0,2", "−9,−4,0,2"] },
+      check: { accepted: ["-9, -4, 0, 2", "−9, −4, 0, 2", "-9,-4,0,2", "−9,−4,0,2", "-9 ; -4 ; 0 ; 2", "−9 ; −4 ; 0 ; 2", "−9 −4 0 2"] },
     },
     {
       id: "a7",

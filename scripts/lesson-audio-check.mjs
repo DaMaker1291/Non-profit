@@ -97,6 +97,19 @@ ok(N.spokenTextEs("1 dm³ = 1000 cm³").includes("un decímetro cúbico") && N.s
 ok(N.spokenTextEs("I = 1 A").includes("un amperio"), "Spanish speech: one ampere is un amperio");
 ok(CFG.hasRecordedAudio("es"), "Spanish audio: es is a recorded-audio language");
 ok(CFG.lessonAudioPath("maths", "place-value", "start", "es") === "/audio/es/maths/place-value/start.m4a", "Spanish audio: path is under /audio/es");
+ok(!/⁻|₂|→/.test(N.spokenTextFr("2e⁻ H₂O CO₂ →")), "French speech: no symbol survives into the voice");
+ok(N.spokenTextFr("H₂O").includes("eau"), "French speech: H₂O is eau");
+ok(N.spokenTextFr("H₂O₂").includes("peroxyde d'hydrogène") && !/eau 2/.test(N.spokenTextFr("H₂O₂")), "French speech: H₂O₂ is peroxyde d'hydrogène, not eau 2");
+ok(N.spokenTextFr("6.02 × 10²³").includes("10 puissance 23"), "French speech: 10²³ is 10 puissance 23");
+ok(N.spokenTextFr("moins 9 < moins 4").includes("inférieur à"), "French speech: < is inférieur à");
+ok(N.spokenTextFr("moins 2 > moins 7").includes("supérieur à"), "French speech: > is supérieur à");
+ok(N.spokenTextFr("2H₂ + O₂ → 2H₂O").includes("deux molécules de dihydrogène") && N.spokenTextFr("2H₂ + O₂ → 2H₂O").includes("deux molécules d'eau"), "French speech: coefficients count molecules");
+ok(N.spokenTextFr("le propane C₃H₈").includes("le propane") && !/propane propane/.test(N.spokenTextFr("le propane C₃H₈")), "French speech: a named formula is not repeated");
+ok(N.spokenTextFr("1 mol de C₃H₈").includes("une mole") && N.spokenTextFr("1 mol de C₃H₈").includes("propane"), "French speech: one mole is une mole");
+ok(N.spokenTextFr("1 dm³ = 1000 cm³").includes("un décimètre cube") && N.spokenTextFr("1 dm³ = 1000 cm³").includes("centimètres cubes"), "French speech: cubic units agree in number");
+ok(N.spokenTextFr("I = 1 A").includes("un ampère"), "French speech: one ampere is un ampère");
+ok(CFG.hasRecordedAudio("fr"), "French audio: fr is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "fr") === "/audio/fr/maths/place-value/start.m4a", "French audio: path is under /audio/fr");
 ok(N.sentenceCount("One. Two.") === 2 && N.sentenceCount("2.6. The answer") === 1, "speech: a decimal does not end a sentence");
 ok(F.shortCaption("One short sentence. Two short sentences. Three sentences are too many.", 30).split(".").length <= 3, "speech: a frame caption is trimmed to two sentences");
 
@@ -219,6 +232,74 @@ for (const subject of SUBJECTS) {
   ok(Boolean(row?.pass), `es/${subject}: the instruction clip passes the frame rules`);
   ok(row?.rules?.wpm === true, `es/${subject}: the instruction clip WPM is 120-145`);
 }
+
+// ── 2c. French taught lessons: the same frame rules, French audio ──────────
+const FR = require("../.verify/lessons/authored/fr/index.js");
+let frenchReport = null;
+try {
+  frenchReport = JSON.parse(readFileSync(join(ROOT, "audit", "french-audio.json"), "utf8"));
+} catch {
+  frenchReport = null;
+}
+ok(Boolean(frenchReport), "French audio: audit/french-audio.json exists");
+let frenchLessons = 0;
+let frenchFrames = 0;
+for (const lesson of FR.FRENCH_LESSONS) {
+  frenchLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `fr/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "fr");
+  frenchFrames += frames.length;
+  ok(frames.length >= 12, `fr/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `fr/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `fr/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(N.wordCount(frame.caption) <= CONFIG.maxWords + 8, `${where}: the caption is short (${N.wordCount(frame.caption)} words)`);
+    ok(Boolean(frame.figure?.spec?.kind), `${where}: has a picture or diagram`);
+    ok(frame.audio.startsWith(`/audio/fr/${lesson.subject}/`), `${where}: audio is a checked-in French public file`);
+    const file = publicFile(frame.audio);
+    ok(existsSync(file), `${where}: audio exists in the build (${frame.audio})`);
+    if (existsSync(file)) {
+      const size = statSync(file).size;
+      bytes += size;
+      ok(size > 0, `${where}: audio is not empty`);
+    }
+    ok(frame.speech.length > 0, `${where}: has spoken text`);
+    ok(!/⁻|₂|→/.test(frame.speech), `${where}: the voice reads meaning, not symbols`);
+    const row = frenchReport?.frames?.[where];
+    ok(Boolean(row), `${where}: measured in audit/french-audio.json`);
+    if (row) {
+      ok(row.rules?.loudness === true, `${where}: loudness is -16 LUFS +/- 1`);
+      ok(row.rules?.truePeak === true, `${where}: true peak is below -1.5 dBFS`);
+      ok(row.rules?.gap === true, `${where}: gap is at most 0.5 s`);
+      ok(row.rules?.padding === true, `${where}: padding is at most 0.2 s`);
+      ok(row.rules?.clipping === true, `${where}: no clipping`);
+      ok(row.pass === true, `${where}: the audit row passes the frame rules`);
+    }
+  }
+  const lessonRow = frenchReport?.lessons?.[`${lesson.subject}/${lesson.conceptId}`];
+  ok(Boolean(lessonRow), `fr/${lesson.subject}/${lesson.conceptId}: lesson rollup exists`);
+  ok(
+    lessonRow?.wpm >= 120 && lessonRow?.wpm <= 145,
+    `fr/${lesson.subject}/${lesson.conceptId}: lesson WPM is 120-145 (${lessonRow?.wpm})`,
+  );
+  ok(bytes > 0, `fr/${lesson.subject}/${lesson.conceptId}: audio bytes measured`);
+  ok(bytes <= CONFIG.maxLessonBytes, `fr/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
+}
+ok(frenchLessons === 24, `French audio: all 24 draft lessons are checked (${frenchLessons})`);
+ok(frenchFrames >= frenchLessons * 12, `French audio: the sequence is complete (${frenchFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "fr"));
+  ok(existsSync(audioFile), `fr/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "fr")})`);
+  const row = frenchReport?.frames?.[`fr/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.pass), `fr/${subject}: the instruction clip passes the frame rules`);
+  ok(row?.rules?.wpm === true, `fr/${subject}: the instruction clip WPM is 120-145`);
+}
+const frInstructions = CFG.markedCheckInstructions("maths", "fr");
+ok(frInstructions.includes("vérification notée") && frInstructions.includes("mathématiques"), "French audio: marked-check instructions are French");
 
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);

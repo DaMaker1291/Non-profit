@@ -65,22 +65,22 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       heading: "Chaque colonne a sa propre valeur",
       paragraphs: [
-        "Dans quatre cent cinquante-deux, le chiffre quatre ne vaut pas quatre. Il occupe la colonne des centaines, donc il vaut quatre centaines. Le cinq est dans la colonne des dizaines et vaut cinquante. Le deux est dans celle des unités et vaut deux. Le nombre est la somme de ces trois quantités, et c'est pourquoi il dépasse quatre ou cinquante-deux pris séparément.",
-        "Les colonnes sont fixées d'avance ; ce n'est pas le chiffre qui les choisit. C'est ce qui permet au même symbole de jouer des rôles différents : un sept dans les dizaines vaut soixante-dix, et ce même sept dans les unités de mille vaut sept mille. Le chiffre compte ; la colonne dit ce qui est compté.",
+        "Dans quatre cent cinquante-deux, le chiffre quatre ne vaut pas quatre. Il occupe la colonne des centaines et vaut donc quatre cents. Le cinq est dans la colonne des dizaines et vaut cinquante. Le deux est dans celle des unités et vaut deux. Le nombre est la somme de ces trois quantités : c'est pourquoi le même chiffre change de valeur lorsqu'il se déplace.",
+        "Les colonnes sont fixées d'avance ; ce n'est pas le chiffre qui les choisit. C'est ce qui permet au même symbole de jouer des rôles différents : un sept placé dans la colonne des dizaines vaut soixante-dix, et ce même sept dans la colonne des unités de mille vaut sept mille. Le chiffre compte ; la colonne dit ce qui est compté.",
       ],
     },
     {
       heading: "Chaque colonne vaut dix fois celle de droite",
       paragraphs: [
-        "Dix unités font une dizaine ; dix dizaines font une centaine ; dix centaines font une unité de mille. Comme chaque colonne vaut dix fois celle de droite, déplacer un chiffre d'un rang vers la gauche multiplie sa valeur par dix. Voilà tout le système écrit, et c'est pourquoi on retient une quand une colonne atteint dix.",
-        "Le motif continue à droite de la virgule, où chaque colonne vaut un dixième de celle de gauche. Un nombre ne se coupe donc pas en une partie entière et une fraction qui s'ignorent : c'est une seule rangée de colonnes, et la virgule marque seulement la fin des unités.",
+        "Dix unités font une dizaine ; dix dizaines font une centaine ; dix centaines font une unité de mille. Comme chaque colonne vaut dix fois celle de droite, déplacer un chiffre d'un rang vers la gauche multiplie sa valeur par dix. Voilà tout le système écrit, et c'est pourquoi on retient 1 quand une colonne atteint dix.",
+        "Le système continue à droite de la virgule, où chaque colonne vaut un dixième de celle de gauche. Ainsi 3,50 et 3,5 désignent la même quantité : c'est une seule rangée de colonnes, et la virgule sépare les unités des dixièmes.",
       ],
     },
     {
       heading: "Le zéro maintient une colonne ouverte",
       paragraphs: [
-        "Dans trois mille quarante, le zéro des centaines dit que cette colonne est vide. Ce n'est pas rien : sans lui, les chiffres glisseraient vers la droite et le nombre se lirait trois cent quatre. Le zéro est un jeton de position, et un nombre écrit sans lui est un autre nombre, pas une version abrégée du même.",
-        "Cela explique aussi pourquoi un nombre plus long n'est pas toujours plus grand, ni un plus court toujours plus petit. Neuf cent quatre-vingt-dix-neuf a plus de chiffres que mille et pourtant il est plus petit. Ce qui décide de la taille, c'est la colonne la plus haute qui n'est pas vide, car elle vaut plus que toutes celles de droite réunies.",
+        "Dans 3 040, le zéro de la colonne des centaines indique que cette colonne est vide. Ce n'est pas rien : sans lui, les chiffres à sa gauche glisseraient d'un rang vers la droite et le nombre se lirait trois cent quarante. Le zéro est un jeton de position, et un nombre écrit sans lui est un autre nombre, pas une version abrégée du même.",
+        "Cela explique aussi pourquoi un nombre plus long n'est pas toujours plus grand, ni un plus court toujours plus petit. Neuf cent quatre-vingt-dix-neuf a plus de chiffres que mille et pourtant il est plus petit. Ce qui décide de la taille, c'est le rang le plus élevé occupé, car sa valeur dépasse celle de tous les rangs situés à sa droite réunis.",
       ],
     },
   ],
@@ -89,7 +89,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "maths.expression",
-      body: "La notation montre que 452 se décompose en 400 + 50 + 2, sans unité. Chaque colonne compte une valeur dix fois plus grande que celle de droite.",
+      body: "La décomposition de 452 est 400 + 50 + 2 : elle montre que chaque colonne vaut dix fois celle de droite.",
       notation: "452 = 400 + 50 + 2",
       caption:
         "Le chiffre quatre vaut quatre centaines, le cinq vaut cinquante et le deux vaut deux. Additionner les trois quantités redonne le nombre.",
@@ -106,7 +106,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "maths.number-line",
-      body: "La droite montre 3 040 et 3 400, deux nombres sans unité. La colonne des centaines décide lequel est le plus grand.",
+      body: "La droite graduée place 3 040 et 3 400 : elle montre que la colonne des centaines décide lequel est le plus grand.",
       notation: "3 040 — 3 400",
       caption:
         "Dans 3 040 le chiffre des centaines est 0 ; dans 3 400 c'est 4. La colonne la plus haute qui change décide lequel est le plus grand, et ici c'est celle des centaines.",
@@ -170,7 +170,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         {
           move: "Garde le zéro dans le nombre d'origine : 3 040, où il tient ouverte la colonne des centaines entre le 3 et le 4.",
           why:
-            "Sans ce zéro, les chiffres glisseraient vers la droite et le nombre se lirait trois cent quatre. Le zéro fait un travail de structure, il ne représente pas une quantité.",
+            "Sans ce zéro, les chiffres à sa gauche glisseraient vers la droite et le nombre se lirait trois cent quarante. Le zéro fait un travail de structure, il ne représente pas une quantité.",
         },
       ],
       answer: "3 040 = 3 000 + 40, et le zéro tient ouverte la colonne des centaines",
@@ -194,7 +194,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "m2",
       belief: "Un zéro n'apporte rien, on peut donc le retirer d'un nombre.",
       whyItFails:
-        "Le zéro n'a pas de valeur propre, mais il tient une colonne ouverte. Le retirer décale d'une colonne vers la gauche tous les chiffres de sa droite, ce qui change leur valeur : trois mille quarante devient trois cent quatre.",
+        "Le zéro n'a pas de valeur propre, mais il tient une colonne ouverte. Le retirer décale d'une colonne vers la gauche tous les chiffres de sa droite, ce qui change leur valeur : trois mille quarante devient trois cent quarante.",
       correction:
         "Lis le zéro comme une consigne sur la colonne, non comme une quantité. Il dit que cette colonne est vide ; il ne dit pas qu'on peut l'effacer.",
       contrast: {

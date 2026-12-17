@@ -88,7 +88,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     hook:
       "Un taxi facture 3 € au départ et 2 € par kilomètre. La course pour d kilomètres coûte 3 + 2d. Un kilomètre coûte 5 €. Deux kilomètres coûtent 7 €. Trois coûtent 9 €. Ces points sont sur une droite. Le 3 est l'endroit où la droite commence pour d = 0. Le 2 est ce qu'elle monte pour chaque kilomètre de plus. Toute équation de droite porte ces deux faits. La situation n'a pas besoin d'être un taxi.",
     why:
-      "Un graphique est un résumé court d'une relation. L'équation est la règle qui l'a produite. Un élève qui sait seulement placer des points peut décrire la droite. Il ne peut pas dire pourquoi elle coupe là. Il ne peut pas dire où deux droites se rencontrent. Garde le coefficient directeur et l'ordonnée à l'origine séparés. Une droite a alors deux réglages. L'un change la pente. L'autre monte ou descend la droite sans l'incliner. Utilise cette séparation pour comparer un taux, modéliser un coût ou lire un graphique en sciences.",
+      "Un graphique est un résumé court d'une relation. L'équation est la règle qui l'a produite. Un élève qui sait seulement placer des points peut décrire la droite. Il ne peut pas dire où elle coupe les axes. Il ne peut pas dire où deux droites se rencontrent. Garde le coefficient directeur et l'ordonnée à l'origine séparés. Une droite a alors deux réglages. L'un change la pente. L'autre monte ou descend la droite sans l'incliner. Utilise cette séparation pour comparer un taux, modéliser un coût ou lire un graphique en sciences.",
   },
 
   explanation: [
@@ -264,7 +264,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "Une droite perpendiculaire a le coefficient directeur inverse, et le signe reste le même.",
+      belief: "Une droite perpendiculaire a pour coefficient directeur l'inverse, et le signe reste le même.",
       whyItFails:
         "Un inverse seul garde la droite montante. Elle devrait descendre. L'angle n'est alors pas droit. Les coefficients directeurs de deux droites perpendiculaires ont un produit égal à −1. Il faut l'inverse et le changement de signe. Une droite perpendiculaire à y = 3x a pour coefficient directeur −1/3, pas 1/3.",
       correction:
@@ -325,7 +325,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Soustrait les coordonnées dans un ordre constant : 12 − 4 = 8 et 3 − (−1) = 4.",
         "Divise la variation de y par celle de x pour obtenir 2.",
       ],
-      check: { accepted: ["2", "2/1"] },
+      check: { accepted: ["2", "2/1", "2,0", "2.0"] },
     },
     {
       id: "a2",
@@ -349,7 +349,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Utilise le même coefficient directeur −2, car des droites parallèles ont le même coefficient directeur.",
         "Remplace (1 ; 1) pour trouver l'ordonnée à l'origine 3 et vérifie le point.",
       ],
-      check: { accepted: ["y = −2x + 3", "y=-2x+3", "y = -2x + 3"] },
+      check: { accepted: ["y = −2x + 3", "y=-2x+3", "y = -2x + 3", "y = -2x+3", "y = -2 x + 3"] },
     },
     {
       id: "a4",

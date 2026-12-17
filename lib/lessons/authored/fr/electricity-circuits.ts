@@ -90,14 +90,14 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "La résistance est l'opposition qui fixe l'intensité",
       paragraphs: [
         "La résistance mesure l'opposition d'un composant au passage de l'intensité. Son unité est l'ohm. Pour un composant à température constante, l'intensité est proportionnelle à la tension. Proportionnelle signifie que l'une double quand l'autre double. La constante de cette relation est la résistance. La tension est donc égale à l'intensité fois la résistance. Réorganiser la relation est la compétence de tous les jours. La résistance est la tension divisée par l'intensité. L'intensité est la tension divisée par la résistance.",
-        "Cette règle suppose que la température reste constante. Une lampe à filament chauffe quand elle brille. Sa résistance augmente quand elle devient plus chaude. Sa courbe d'intensité en fonction de la tension est donc courbe. La droite n'est pas droite. Nommer l'hypothèse fait partie d'un usage honnête de l'équation. Certains composants brisent volontairement cette hypothèse. Une thermistance change de résistance avec la température. Une diode ne laisse passer l'intensité que dans un sens.",
+        "Cette règle suppose que la température reste constante. Une lampe à filament chauffe quand elle brille. Sa résistance augmente quand elle devient plus chaude. La courbe représentant l'intensité en fonction de la tension n'est donc pas une droite. Nommer l'hypothèse fait partie d'un usage honnête de l'équation. Certains composants brisent volontairement cette hypothèse. Une thermistance change de résistance avec la température. Une diode ne laisse passer l'intensité que dans un sens.",
       ],
     },
     {
       heading:
         "Série et dérivation sont des conséquences, pas des conventions",
       paragraphs: [
-        "En série, il n'y a qu'un chemin. L'intensité ne peut pas aller ailleurs. Elle est donc la même tout autour de la boucle. Les résistances s'additionnent, car la charge est poussée à travers chaque obstacle l'un après l'autre. En dérivation, il y a plusieurs chemins. L'intensité se partage entre eux. La résistance totale diminue. Un nouveau chemin rend le passage de la charge plus facile. Un circuit en dérivation appelle donc plus d'intensité à la même alimentation.",
+        "En série, il n'y a qu'un chemin. L'intensité ne peut pas aller ailleurs. Elle est donc la même tout autour de la boucle. Les résistances s'additionnent, car la charge est poussée à travers chaque obstacle l'un après l'autre. En dérivation, il y a plusieurs chemins. L'intensité se partage entre eux. La résistance totale diminue. Un nouveau chemin rend le passage de la charge plus facile. Un circuit en dérivation demande donc plus d'intensité à la même alimentation.",
         "Les deux règles viennent des deux mêmes faits. La charge est conservée à un nœud. L'énergie par coulomb est conservée autour d'une boucle. Un élève qui sait démontrer les règles peut commencer une question nouvelle. Cette question peut être inconnue. Un élève qui a mémorisé « en série, on additionne » n'a rien pour se rattraper. Un circuit mixte demande les deux règles à la fois.",
       ],
     },
@@ -129,7 +129,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Deux circuits sont comparés : en série, un seul chemin porte la même intensité ; en dérivation, chaque lampe a sa branche. La notation montre que la tension se partage en série et reste entière en dérivation.",
       notation: "série : un chemin · dérivation : deux branches aux bornes de la même alimentation",
       caption:
-        "Les flèches comptent. En série, l'intensité n'a qu'un chemin. En dérivation, elle se sépare au nœud et se rejoint ensuite. La tension est écrite aux bornes de chaque branche. Elle n'est pas écrite aux bornes du circuit entier.",
+        "Les flèches ont leur importance. En série, l'intensité n'a qu'un chemin. En dérivation, elle se sépare au nœud et se rejoint ensuite. La tension est écrite aux bornes de chaque branche. Elle n'est pas écrite aux bornes du circuit entier.",
     },
     {
       id: "r4",
@@ -278,7 +278,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       answer: "2 A dans chaque branche, donc 4 A au total",
       feedback: {
         correct:
-          "Chaque branche a reçu les six volts entiers et appelé deux ampères, et les intensités s'additionnent au nœud car la charge est conservée.",
+          "Chaque branche a reçu les six volts entiers et demandé deux ampères, et les intensités s'additionnent au nœud car la charge est conservée.",
         incorrect:
           "Si tu as divisé la tension entre les branches, tu as traité un circuit en dérivation comme un circuit en série. Chaque branche est branchée directement aux bornes de l'alimentation.",
       },
@@ -357,12 +357,12 @@ export const FRENCH_LESSON: AuthoredLesson = {
             answer: 2,
             unit: "V",
             unitRequired: true,
-            accepted: ["2 V", "2V", "2.0 V"],
+            accepted: ["2 V", "2V", "2.0 V", "2,0 V"],
             method: {
               id: "b:M1",
               marks: 1,
               prompt: "Montrer le calcul utilisé",
-              accept: ["0.5 × 4", "0.50 × 4", "0.5*4", "0.50*4", "0.5 x 4", "0.50 x 4"],
+              accept: ["0.5 × 4", "0.50 × 4", "0,5 × 4", "0,50 × 4", "0.5*4", "0.50*4", "0.5 x 4", "0.50 x 4"],
               label: "intensité × résistance",
             },
             explanation:
@@ -459,7 +459,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       whyItTransfers:
         "Le cadre est un véhicule, pas un circuit dessiné, et l'explication fausse est plausible car l'intensité totale augmente vraiment. L'élève doit séparer la grandeur d'une branche de la grandeur fournie par l'alimentation, avec le même raisonnement dans un contexte sans schéma.",
       answer:
-        "Les lampes sont en dérivation, donc chaque branche reçoit toute la tension de la batterie et appelle la même intensité qu'avec une seule lampe. La batterie fournit plus d'intensité totale car il y a deux branches, pas parce que la première lampe a perdu quelque chose. L'énergie par coulomb aux bornes de la première lampe ne change pas, donc son éclat ne change pas.",
+        "Les lampes sont en dérivation, donc chaque branche reçoit toute la tension de la batterie et demande la même intensité qu'avec une seule lampe. La batterie fournit plus d'intensité totale car il y a deux branches, pas parce que la première lampe a perdu quelque chose. L'énergie par coulomb aux bornes de la première lampe ne change pas, donc son éclat ne change pas.",
       marking: [
         "Identifie le montage en dérivation et affirme que chaque branche reçoit toute la tension d'alimentation.",
         "Distingue l'intensité totale de l'intensité d'une branche.",

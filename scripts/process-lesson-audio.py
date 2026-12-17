@@ -214,6 +214,12 @@ def encode_one(job, factor, workdir, target_path, tp_target, lufs_target):
     # hard limiting can overshoot itself, so a lighter touch is more stable.
     limit = 1.0
     row = None
+    # A short clip can cross an EBU R128 gating boundary between two gains,
+    # so the loudness reading jumps by more than the gain change and a plain
+    # loop can bounce across the target. Keep the best clean encode on disk as
+    # a candidate; if the final pass is not the closest one, restore it.
+    best = None
+    candidate = target_path + ".candidate.m4a"
     for _ in range(24):
         af2 = f"{atempo}volume={gain:.3f}dB,alimiter=limit={limit:.2f}:level=disabled"
         p = subprocess.run(
@@ -229,6 +235,11 @@ def encode_one(job, factor, workdir, target_path, tp_target, lufs_target):
         tp = row["tp"]
         peak_bad = (tp is not None and tp >= -1.75) or row["clipped"] > 0
         loud_bad = lufs is None or abs(lufs - lufs_target) > 0.90
+        clean = not peak_bad and row["rules"]["gap"] and row["rules"]["padding"]
+        err = abs(lufs - lufs_target) if lufs is not None else 999.0
+        if clean and (best is None or err < best[0]):
+            shutil.copyfile(target_path, candidate)
+            best = (err, dict(row))
         if not peak_bad and not loud_bad:
             break
         if peak_bad:
@@ -236,7 +247,15 @@ def encode_one(job, factor, workdir, target_path, tp_target, lufs_target):
             if lufs is not None and lufs > lufs_target + 0.8:
                 gain += (lufs_target - lufs) * 0.5
         elif lufs is not None:
-            gain += (lufs_target - lufs) * 0.9
+            gain += (lufs_target - lufs) * 0.6
+    if best is not None:
+        cur_err = abs(row["lufs"] - lufs_target) if row and row.get("lufs") is not None else 999.0
+        cur_clean = bool(row and row["tp"] is not None and row["tp"] < -1.75 and row["clipped"] == 0 and row["rules"]["gap"] and row["rules"]["padding"])
+        if not cur_clean or best[0] < cur_err:
+            shutil.copyfile(candidate, target_path)
+            row = best[1]
+        if os.path.exists(candidate):
+            os.remove(candidate)
     row["factor"] = round(factor, 4)
     row["bytes"] = os.path.getsize(target_path)
     return row

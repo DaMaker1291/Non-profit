@@ -436,6 +436,278 @@ export function spokenTextEs(text: string): string {
     .trim();
 }
 
+
+const ELEMENT_WORDS_FR: Readonly<Record<string, string>> = {
+  H: "hache", He: "hélium", Li: "lithium", Be: "béryllium", B: "bé", C: "cé", N: "ène", O: "o",
+  F: "effe", Ne: "néon", Na: "sodium", Mg: "magnésium", Al: "aluminium", Si: "silicium",
+  P: "pé", S: "esse", Cl: "chlore", Ar: "argon", K: "ka", Ca: "calcium", Fe: "fer",
+  Cu: "cuivre", Zn: "zinc", Ag: "argent", Ba: "baryum", Pb: "plomb", I: "i",
+  Br: "brome", Mn: "manganèse", Ni: "nickel", Cr: "chrome", Co: "cobalt",
+  Sn: "étain", Au: "or", Hg: "mercure", Pt: "platine", U: "uranium", Ra: "radium",
+  Ti: "titane", Sr: "strontium", Cs: "césium", Rb: "rubidium", Kr: "krypton",
+  Xe: "xénon", Rn: "radon", As: "arsenic", Se: "sélénium", Sb: "antimoine",
+  Bi: "bismuth", Cd: "cadmium", Mo: "molybdène", W: "tungstène", Zr: "zirconium",
+};
+
+function readFormulaFr(token: string): string | null {
+  if (!/^[A-Z]/.test(token)) return null;
+  let rest = token;
+  const parts: string[] = [];
+  let elements = 0;
+  let multiLetter = 0;
+  let counted = 0;
+  while (rest.length > 0) {
+    const symbol = /^[A-Z][a-z]?/.exec(rest)?.[0];
+    if (!symbol || !(symbol in ELEMENT_WORDS_FR)) return null;
+    rest = rest.slice(symbol.length);
+    const digits = /^\d+/.exec(rest)?.[0] ?? "";
+    if (digits) {
+      rest = rest.slice(digits.length);
+      counted += 1;
+    }
+    const count = digits ? Number(digits) : 1;
+    if (symbol.length > 1) multiLetter += 1;
+    parts.push(ELEMENT_WORDS_FR[symbol] + (count !== 1 ? ` ${count}` : ""));
+    elements += 1;
+  }
+  if (elements === 0) return null;
+  if (elements === 1) return counted > 0 ? parts[0] : null;
+  if (counted === 0 && multiLetter === 0) return null;
+  return parts.join(" ");
+}
+
+function replaceFormulaTokensFr(text: string): string {
+  return text.replace(/[A-Z][a-z]?\d*(?:[A-Z][a-z]?\d*)+|[A-Z][a-z]?\d+/g, (token) => {
+    const read = readFormulaFr(token);
+    return read === null ? token : ` ${read} `;
+  });
+}
+
+const FORMULA_NAMES_FR: Readonly<Record<string, { name: string; de: string; count: string }>> = {
+  "H₂O₂": { name: "peroxyde d'hydrogène", de: "de peroxyde d'hydrogène", count: "de peroxyde d'hydrogène" },
+  "H₂O": { name: "eau", de: "d'eau", count: "d'eau" },
+  "CO₂": { name: "dioxyde de carbone", de: "de dioxyde de carbone", count: "de dioxyde de carbone" },
+  "O₂": { name: "dioxygène", de: "de dioxygène", count: "de dioxygène" },
+  "H₂": { name: "dihydrogène", de: "de dihydrogène", count: "de dihydrogène" },
+  "N₂": { name: "diazote", de: "de diazote", count: "de diazote" },
+  "CH₄": { name: "méthane", de: "de méthane", count: "de méthane" },
+  "C₃H₈": { name: "propane", de: "de propane", count: "de propane" },
+  "C₆H₁₂O₆": { name: "glucose", de: "de glucose", count: "de glucose" },
+  "HCl": { name: "chlorure d'hydrogène", de: "de chlorure d'hydrogène", count: "de chlorure d'hydrogène" },
+  "NH₃": { name: "ammoniac", de: "d'ammoniac", count: "d'ammoniac" },
+  "Cl₂": { name: "dichlore", de: "de dichlore", count: "de dichlore" },
+  "NaOH": { name: "hydroxyde de sodium", de: "d'hydroxyde de sodium", count: "d'hydroxyde de sodium" },
+  "CaCO₃": { name: "carbonate de calcium", de: "de carbonate de calcium", count: "de carbonate de calcium" },
+  "CuSO₄": { name: "sulfate de cuivre", de: "de sulfate de cuivre", count: "de sulfate de cuivre" },
+};
+
+const FORMULA_PATTERN_FR = "H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH|CaCO₃|CuSO₄";
+
+/** A counted formula is a count of molecules: "2 O₂" is "deux molécules de
+ *  dioxygène", not "deux dioxygène". The count may be a digit or a French word. */
+function countedFormulaFr(text: string): string {
+  const pattern = new RegExp(
+    `(^|[^A-Za-zÀ-ÿ0-9])((?:un|une|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|\\d+)\\s*)(${FORMULA_PATTERN_FR})(?![₀-₉A-Za-z])`,
+    "gi",
+  );
+  return text.replace(pattern, (match, lead: string, countRaw: string, formula: string) => {
+    const entry = FORMULA_NAMES_FR[formula];
+    if (!entry) return match;
+    const count = countRaw.trim();
+    const isOne = count === "1" || count === "un" || count === "une";
+    return `${lead}${isOne ? "une molécule" : `${count} molécules`} ${entry.count}`;
+  });
+}
+
+const unitFr = (count: string, singular: string, plural: string): string =>
+  Number(count) === 1 ? `un ${singular}` : `${count} ${plural}`;
+
+const currencyFr = (count: string, singular: string, plural: string): string =>
+  Number(count.replace(",", ".")) === 1 ? `un ${singular}` : `${count} ${plural}`;
+
+/** French spoken form for the French audio renderer and the device voice.
+ *  It reads symbols, charges, formulae and units as French words, while
+ *  leaving digits and fractions for the renderer's number-to-words pass. */
+export function spokenTextFr(text: string): string {
+  if (!text) return "";
+  let out = stripUnspoken(text);
+  out = out
+    .replace(
+      /La notation montre que CH₄ \+ 2O₂ → CO₂ \+ 2H₂O conserve un carbone, quatre hydrogènes et quatre oxygènes de chaque côté\./g,
+      "La notation montre que la réaction entre une molécule de méthane et deux molécules de dioxygène, qui donne une molécule de dioxyde de carbone et deux molécules d'eau, conserve un carbone, quatre hydrogènes et quatre oxygènes de chaque côté.",
+    )
+    .replace(
+      /La notation montre que C₃H₈ \+ 5O₂ → 3CO₂ \+ 4H₂O équilibre trois carbones, huit hydrogènes et dix oxygènes\./g,
+      "La notation montre que la réaction entre une molécule de propane et cinq molécules de dioxygène, qui donne trois molécules de dioxyde de carbone et quatre molécules d'eau, équilibre trois carbones, huit hydrogènes et dix oxygènes.",
+    )
+    .replace(
+      /La notation montre que C₃H₈ \+ 5O₂ → 3CO₂ \+ 4H₂O brûle le propane avec le rapport 1 : 5 : 3 : 4\./g,
+      "La notation montre que la combustion d'une molécule de propane avec cinq molécules de dioxygène donne trois molécules de dioxyde de carbone et quatre molécules d'eau, dans le rapport un pour cinq pour trois pour quatre.",
+    )
+    .replace(
+      /La notation montre que H₂ \+ Cl₂ → 2HCl forme deux molécules de chlorure d'hydrogène en conservant deux atomes de chaque élément\./g,
+      "La notation montre que la réaction entre une molécule de dihydrogène et une molécule de dichlore, qui donne deux molécules de chlorure d'hydrogène, conserve deux atomes de chaque élément.",
+    )
+    .replace(
+      /La notation montre que 6CO₂ \+ 6H₂O → C₆H₁₂O₆ \+ 6O₂ transforme six molécules de dioxyde de carbone et six d'eau en glucose et six de dioxygène avec la lumière\./g,
+      "La notation montre que six molécules de dioxyde de carbone et six molécules d'eau donnent une molécule de glucose et six molécules de dioxygène grâce à la lumière.",
+    )
+    .replace(
+      /Prenons 2H₂ \+ O₂ → 2H₂O\./g,
+      "Prenons deux molécules de dihydrogène et une molécule de dioxygène : elles donnent deux molécules d'eau.",
+    )
+    .replace(
+      /CH₄ \+ 2O₂ → CO₂ \+ 2H₂O \(équilibré avec des coefficients\)/g,
+      "une molécule de méthane plus deux molécules de dioxygène donnent une molécule de dioxyde de carbone plus deux molécules d'eau, équilibré avec des coefficients",
+    )
+    .replace(/2H₂\s*\+\s*O₂\s*→\s*2H₂O/g, " deux molécules de dihydrogène plus une molécule de dioxygène donnent deux molécules d'eau ")
+    .replace(/CH₄\s*\+\s*2O₂\s*→\s*CO₂\s*\+\s*2H₂O/g, " une molécule de méthane plus deux molécules de dioxygène donnent une molécule de dioxyde de carbone plus deux molécules d'eau ")
+    .replace(/C₃H₈\s*\+\s*5O₂\s*→\s*3CO₂\s*\+\s*4H₂O/g, " une molécule de propane plus cinq molécules de dioxygène donnent trois molécules de dioxyde de carbone plus quatre molécules d'eau ")
+    .replace(/6CO₂\s*\+\s*6H₂O\s*→\s*C₆H₁₂O₆\s*\+\s*6O₂/g, " six molécules de dioxyde de carbone plus six molécules d'eau donnent une molécule de glucose plus six molécules de dioxygène ")
+    .replace(/H₂\s*\+\s*Cl₂\s*→\s*2HCl/g, " une molécule de dihydrogène plus une molécule de dichlore donnent deux molécules de chlorure d'hydrogène ");
+  // A formula already named in words is not read twice, and a counted formula
+  // is a count of molecules rather than a bare number and a name.
+  out = out.replace(
+    /\b(peroxyde d'hydrogène|dioxyde de carbone|chlorure d'hydrogène|hydroxyde de sodium|carbonate de calcium|sulfate de cuivre|dioxygène|dihydrogène|diazote|méthane|propane|glucose|ammoniac|dichlore|eau)\s*\((?:H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH|CaCO₃|CuSO₄)\)/gi,
+    "$1",
+  );
+  out = out.replace(
+    /\b(propane|méthane|glucose|eau|dioxygène|dihydrogène|diazote|dioxyde de carbone|peroxyde d'hydrogène|ammoniac|dichlore|chlorure d'hydrogène|hydroxyde de sodium)\s+(H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH|CaCO₃|CuSO₄)(?![A-Za-z0-9₀-₉])/gi,
+    "$1",
+  );
+  out = countedFormulaFr(out);
+  out = out.replace(/\bde\s+(H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH|CaCO₃|CuSO₄)(?![A-Za-z0-9₀-₉])/g, (_m, formula: string) => {
+    const entry = FORMULA_NAMES_FR[formula];
+    return entry ? ` ${entry.de} ` : ` ${formula} `;
+  });
+  out = out.replace(/H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH|CaCO₃|CuSO₄/g, (formula) => ` ${FORMULA_NAMES_FR[formula]?.name ?? formula} `);
+  // Named equations and symbols.
+  out = out
+    .replace(/n\s*=\s*m\s*÷\s*M/g, " n égale m divisé par M ")
+    .replace(/m\s*=\s*n\s*×\s*M/g, " m égale n fois M ")
+    .replace(/n\s*=\s*c\s*×\s*V/g, " n égale c fois V ")
+    .replace(/c\s*=\s*n\s*÷\s*V/g, " c égale n divisé par V ")
+    .replace(/V\s*=\s*I\s*×?\s*R/g, " V égale I fois R ")
+    .replace(/R\s*=\s*V\s*÷\s*I/g, " R égale V divisé par I ")
+    .replace(/I\s*=\s*V\s*÷\s*R/g, " I égale V divisé par R ")
+    .replace(/q\s*=\s*m\s*×\s*c\s*×\s*ΔT/g, " q égale m fois c fois delta T ")
+    .replace(/Mᵣ/g, " ème erre ")
+    .replace(/(^|[^A-Za-zÀ-ÿ])Mr(?=$|[^A-Za-zÀ-ÿ])/g, "$1 ème erre ")
+    .replace(/ΔH/g, " delta hache ")
+    .replace(/ΔT/g, " delta té ")
+    .replace(/pH/g, " pé hache ");
+  // Units and symbols before the general symbol pass.
+  out = out
+    .replace(/kJ\s*mol⁻¹/g, " kilojoules par mole ")
+    .replace(/kJ\s*\/\s*mol/g, " kilojoules par mole ")
+    .replace(/g\s*mol⁻¹/g, " grammes par mole ")
+    .replace(/g\s*\/\s*mol/g, " grammes par mole ")
+    .replace(/mol\s*dm⁻³/g, " moles par décimètre cube ")
+    .replace(/mol\s*\/\s*dm³/g, " moles par décimètre cube ")
+    .replace(/mol\s*\/\s*L/g, " moles par litre ")
+    .replace(/J\s*\/\s*\(\s*g\s*°C\s*\)/g, " joules par gramme et degré Celsius ")
+    .replace(/J\s*\/\s*g\s*°C/g, " joules par gramme et degré Celsius ")
+    .replace(/(\d+)\s*°C/g, (_m, n: string) => ` ${unitFr(n, "degré Celsius", "degrés Celsius")} `)
+    .replace(/(\d+)\s*°F/g, (_m, n: string) => ` ${unitFr(n, "degré Fahrenheit", "degrés Fahrenheit")} `)
+    .replace(/°C/g, " degrés Celsius ")
+    .replace(/°F/g, " degrés Fahrenheit ")
+    .replace(/(\d+)\s*cm³/g, (_m, n: string) => ` ${unitFr(n, "centimètre cube", "centimètres cubes")} `)
+    .replace(/(\d+)\s*dm³/g, (_m, n: string) => ` ${unitFr(n, "décimètre cube", "décimètres cubes")} `)
+    .replace(/(\d+)\s*m³/g, (_m, n: string) => ` ${unitFr(n, "mètre cube", "mètres cubes")} `)
+    .replace(/(\d+)\s*cm²/g, (_m, n: string) => ` ${unitFr(n, "centimètre carré", "centimètres carrés")} `)
+    .replace(/(\d+)\s*m²/g, (_m, n: string) => ` ${unitFr(n, "mètre carré", "mètres carrés")} `)
+    .replace(/(\d+)\s*kJ(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "kilojoule", "kilojoules")} `)
+    .replace(/(\d+)\s*J(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "joule", "joules")} `)
+    .replace(/(\d+)\s*kg(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "kilogramme", "kilogrammes")} `)
+    .replace(/(\d+)\s*g(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "gramme", "grammes")} `)
+    .replace(/(\d+)\s*mol(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => (Number(n) === 1 ? " une mole " : ` ${n} moles `))
+    .replace(/(\d+)\s*cm(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "centimètre", "centimètres")} `)
+    .replace(/(\d+)\s*mm(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "millimètre", "millimètres")} `)
+    .replace(/(\d+)\s*m(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "mètre", "mètres")} `)
+    .replace(/(\d+)\s*L(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "litre", "litres")} `)
+    .replace(/(\d+)\s*Ω/g, (_m, n: string) => ` ${unitFr(n, "ohm", "ohms")} `)
+    .replace(/(\d+)\s*V(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "volt", "volts")} `)
+    .replace(/(\d+)\s*A(?![A-Za-zÀ-ÿ])/g, (_m, n: string) => ` ${unitFr(n, "ampère", "ampères")} `)
+    .replace(/\bdm³(?![A-Za-zÀ-ÿ0-9])/g, " décimètres cubes ")
+    .replace(/\bcm³(?![A-Za-zÀ-ÿ0-9])/g, " centimètres cubes ")
+    .replace(/\bm³(?![A-Za-zÀ-ÿ0-9])/g, " mètres cubes ")
+    .replace(/\bcm²(?![A-Za-zÀ-ÿ0-9])/g, " centimètres carrés ")
+    .replace(/\bm²(?![A-Za-zÀ-ÿ0-9])/g, " mètres carrés ");
+  // Charges, subscripts and superscripts.
+  out = out.replace(/([a-zA-Z0-9)\]])\s*⁻\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_match, base: string, run: string) => `${base} puissance moins ${[...run].map((d) => SUPERSCRIPTS[d] ?? "").join("")}`);
+  out = out.replace(/(^|[^A-Za-zÀ-ÿ])(\d+)\s*e\s*[⁻−]/g, (_match, lead: string, count: string) => `${lead}${Number(count) === 1 ? "un électron" : `${count} électrons`}`);
+  out = out.replace(/(^|[^A-Za-zÀ-ÿ])e\s*[⁻−]/g, "$1un électron");
+  out = out.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*([⁺⁻])/g, (_match, digits: string, sign: string) => ` ${digits} ${sign === "⁺" ? "plus" : "moins"} `);
+  out = out.replace(/⁺/g, " plus ").replace(/⁻/g, " moins ");
+  out = out.replace(/(\d)([₀-₉])/g, (_match, before: string, d: string) => `${before} ${SUBSCRIPTS[d] ?? d}`);
+  out = out.replace(/([₀-₉])(?=[a-zà-ÿ])/g, (d) => ` ${SUBSCRIPTS[d] ?? d} `);
+  out = out.replace(/[₀-₉]/g, (d) => SUBSCRIPTS[d] ?? d);
+  out = out.replace(/([a-zA-Z0-9)\]])\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]{2,})/g, (_match, base: string, run: string) => `${base} puissance ${[...run].map((d) => SUPERSCRIPTS[d] ?? "").join("")}`);
+  out = out.replace(/([a-zA-Z0-9)\]])\s*²/g, "$1 au carré");
+  out = out.replace(/([a-zA-Z0-9)\]])\s*³/g, "$1 au cube");
+  out = out.replace(/([a-zA-Z0-9)\]])\s*([⁰¹²³⁴⁵⁶⁷⁸⁹])/g, (_match, base: string, run: string) => `${base} puissance ${SUPERSCRIPTS[run] ?? ""}`);
+  out = out.replace(/ⁿ/g, " puissance n ").replace(/ᵐ/g, " puissance m ");
+  out = out.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (run) => ` puissance ${[...run].map((d) => SUPERSCRIPTS[d] ?? "").join("")} `);
+  out = replaceFormulaTokensFr(out);
+  out = out
+    .replace(/→/g, " donne ")
+    .replace(/⇌/g, " est en équilibre avec ")
+    .replace(/−/g, " moins ")
+    .replace(/(\d)\s*–\s*(\d)/g, "$1 à $2")
+    .replace(/[–—]/g, " ")
+    .replace(/±/g, " plus ou moins ")
+    .replace(/×/g, " fois ")
+    .replace(/·/g, " fois ")
+    .replace(/÷/g, " divisé par ")
+    .replace(/≈/g, " environ ")
+    .replace(/</g, " inférieur à ")
+    .replace(/>/g, " supérieur à ")
+    .replace(/≤/g, " inférieur ou égal à ")
+    .replace(/≥/g, " supérieur ou égal à ")
+    .replace(/≠/g, " différent de ")
+    .replace(/Δ/g, " delta ")
+    .replace(/Σ/g, " somme de ")
+    .replace(/π/g, " pi ")
+    .replace(/μ/g, " micro ")
+    .replace(/°/g, " degrés ")
+    .replace(/%/g, " pour cent ")
+    .replace(/&/g, " et ")
+    .replace(/•/g, " ")
+    .replace(/£\s*(\d+(?:[.,]\d+)?)/g, (_m, n: string) => ` ${currencyFr(n, "livre", "livres")} `)
+    .replace(/€\s*(\d+(?:[.,]\d+)?)/g, (_m, n: string) => ` ${currencyFr(n, "euro", "euros")} `)
+    .replace(/\$\s*(\d+(?:[.,]\d+)?)/g, (_m, n: string) => ` ${currencyFr(n, "dollar", "dollars")} `)
+    .replace(/£/g, " livres ")
+    .replace(/€/g, " euros ")
+    .replace(/\$/g, " dollars ")
+    .replace(/√/g, " racine carrée de ")
+    .replace(/=/g, " égale ")
+    .replace(/\+/g, " plus ")
+    .replace(/\^/g, " puissance ")
+    .replace(/∞/g, " infini ")
+    .replace(/∈/g, " appartient à ")
+    .replace(/∠/g, " angle ")
+    .replace(/△/g, " triangle ")
+    .replace(/⊥/g, " perpendiculaire ")
+    .replace(/∥/g, " parallèle ")
+    .replace(/⇒/g, " implique ")
+    .replace(/⇔/g, " si et seulement si ")
+    .replace(/½/g, " un demi ")
+    .replace(/¼/g, " un quart ")
+    .replace(/¾/g, " trois quarts ")
+    .replace(/[«»"]/g, " ")
+    .replace(/[|_]/g, " ");
+  out = out.replace(/(\w)-(\d)/g, "$1 $2");
+  return out
+    .replace(/\bque une\b/g, "qu'une")
+    .replace(/\bque un\b/g, "qu'un")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/\.{2,}/g, ".")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .trim();
+}
+
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }

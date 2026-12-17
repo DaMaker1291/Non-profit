@@ -63,7 +63,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       heading: "Un pourcentage est une part comptée en centièmes",
       paragraphs: [
-        "Les mots pour cent signifient sur cent. Un pourcentage écrit une part avec un dénominateur fixé à cent. Donc 15 % nomme quinze centièmes du tout. Cela correspond à la fraction 15/100 et au nombre décimal 0,15. Trois façons d'écrire une valeur restent une seule valeur. Comme le nombre du bas ne bouge jamais, deux pourcentages se comparent équitablement. Une remise et une note de test comptent toutes deux des centièmes de leur propre tout. Le cent est l'unité commune qui rend cette comparaison juste. Deux fractions avec des dénominateurs différents sont difficiles à comparer. Les écrire toutes les deux sur 100 les met sur le même pied.",
+        "Les mots pour cent signifient sur cent. Un pourcentage écrit une part avec un dénominateur fixé à cent. Donc 15 % nomme quinze centièmes du tout. Cela correspond à la fraction 15/100 et au nombre décimal 0,15. Trois façons d'écrire une valeur restent une seule valeur. Comme le nombre du bas ne bouge jamais, deux pourcentages se comparent équitablement. Une remise et une note de test comptent toutes deux des centièmes de leur propre tout. Le centième est l'unité commune qui rend cette comparaison juste. Deux fractions avec des dénominateurs différents sont difficiles à comparer. Les écrire toutes les deux sur 100 les met sur le même pied.",
         "Une part peut aussi être plus grande qu'un tout. Un prix peut augmenter de 120 %, soit 1,2 fois l'ancien prix. Une part d'une classe ne peut pas dépasser 100 %, en revanche. Un pourcentage inférieur à 1 est petit, pas nul. Un demi pour cent de 400 vaut 2, parce que 0,005 × 400 = 2. Les fractions se changent en pourcentages de la même façon. Ramène la fraction à un dénominateur de 100, ou multiplie par 100. Trois quarts font soixante-quinze centièmes, donc 75 %. Une note de 80 % signifie 80 points sur 100 possibles. Rappelle-toi qu'un pourcentage agit toujours sur son propre tout. La même part de deux touts différents donne deux quantités différentes.",
       ],
     },
@@ -310,7 +310,12 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "Divise par 0,85 : 68 ÷ 0,85 = 80.",
         "Vérifie que 80 × 0,85 = 68.",
       ],
-      check: { accepted: ["80", "£80", "80 pounds", "80 €", "80 euros"] },
+      check: { accepted: ["80",
+      "80 €",
+      "80€",
+      "80 euros",
+      "£80",
+      "80 pounds"] },
     },
   ],
 
@@ -348,7 +353,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "x3",
       prompt: "Augmente 80 de 15 %, et explique le multiplicateur utilisé.",
       answer:
-        "92. Une hausse de 15 % laisse 115 % du prix initial, donc le multiplicateur est 1,15 ; 80 fois 1,15 font 92. Ajouter 15 % de 80, soit 12, donne le même résultat.",
+        "92 : une hausse de 15 % laisse 115 % du prix initial, donc le multiplicateur est 1,15 ; 80 fois 1,15 font 92. Ajouter 15 % de 80, soit 12, donne le même résultat.",
       when: "month-later",
     },
   ],

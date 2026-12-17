@@ -63,15 +63,15 @@ export const FRENCH_LESSON: AuthoredLesson = {
     hook:
       "Un jardin rectangulaire mesure cinq mètres de plus en longueur qu'en largeur. Son aire est de vingt-quatre mètres carrés. On pourrait deviner la largeur et vérifier encore et encore. Il existe une meilleure méthode. Appelons la largeur x. L'aire vaut x fois x plus cinq. On l'égale à vingt-quatre. L'équation obtenue est une équation du second degré. La résoudre donne la seule largeur qui convient.",
     why:
-      "Une équation du second degré n'est pas une formule à mémoriser. C'est un lien entre deux grandeurs. L'une dépend du carré de l'autre. Sa courbe n'est donc pas une droite, mais une courbe. Elle peut couper l'axe des abscisses deux fois, une fois ou pas du tout. Ces intersections sont les solutions. La forme factorisée, la forme canonique et le discriminant décrivent la même courbe. Chacun répond à une question différente. Cette leçon apprend ce que chacun nous dit. Ainsi, une méthode inconnue reste un problème que l'on peut commencer.",
+      "Une équation du second degré n'est pas une formule à mémoriser. C'est un lien entre deux grandeurs. L'une dépend du carré de l'autre. Sa courbe n'est donc pas une droite, mais une parabole. Elle peut couper l'axe des abscisses deux fois, une fois ou pas du tout. Ces intersections sont les solutions. La forme factorisée, la forme canonique et le discriminant décrivent la même courbe. Chacune répond à une question différente. Cette leçon montre ce que chacune nous dit. Ainsi, une méthode inconnue reste un problème que l'on peut commencer.",
   },
 
   explanation: [
     {
       heading:
-        "Une équation du second degré décrit une courbe. Ses racines sont les points où la courbe rencontre l'axe",
+        "Une équation du second degré décrit une courbe. Ses racines sont les points où la courbe rencontre l'axe des abscisses",
       paragraphs: [
-        "Une expression du second degré a un terme en x² comme plus haute puissance. Un exemple est x² plus cinq x plus six. Sa courbe est une parabole. C'est une courbe régulière en forme de U. Elle s'ouvre vers le haut quand le coefficient de x² est positif. Elle s'ouvre vers le bas quand ce coefficient est négatif. Un coefficient est le nombre placé devant la lettre. Les solutions de l'équation sont les valeurs de x pour lesquelles la courbe coupe l'axe des abscisses. En ces points, l'expression vaut zéro. Ces valeurs sont aussi appelées racines. Une courbe peut couper deux fois, toucher une fois ou manquer l'axe. Une équation du second degré peut donc avoir deux, une ou aucune solution réelle. Une solution réelle est une valeur que l'on peut placer sur la droite.",
+        "Une expression du second degré a un terme en x² comme plus haute puissance. Un exemple est x² plus cinq x plus six. Sa courbe est une parabole. C'est une courbe lisse en forme de U. Elle s'ouvre vers le haut quand le coefficient de x² est positif. Elle s'ouvre vers le bas quand ce coefficient est négatif. Un coefficient est le nombre placé devant la lettre. Les solutions de l'équation sont les valeurs de x pour lesquelles la courbe coupe l'axe des abscisses. En ces points, l'expression vaut zéro. Ces valeurs sont aussi appelées racines. Une parabole peut couper l'axe deux fois, le toucher une fois ou ne pas le rencontrer. Une équation du second degré peut donc avoir deux, une ou aucune solution réelle. Une solution réelle est une valeur que l'on peut placer sur la droite numérique.",
         "Cette image vérifie chaque réponse algébrique. Si la factorisation donne deux racines, la parabole doit couper l'axe en ces deux valeurs. Le discriminant est un nombre construit à partir des coefficients. Il vaut b² moins quatre a c. Il indique combien de racines réelles existent. Un discriminant négatif signifie que la courbe reste au-dessus de l'axe ou en dessous. Une réponse qui contredit l'image n'est pas une petite erreur. L'une des deux descriptions est fausse. Ce désaccord est l'information dont on a besoin. Les intersections ont aussi un nom. Ce sont les intersections avec l'axe des abscisses.",
       ],
     },
@@ -308,14 +308,14 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "a1",
       kind: "constructed-response",
       prompt:
-        "Zéro est particulier. (x + 2)(x + 3) = 0 donne x = −2 ou x = −3. Six n'est pas zéro. Donc (x + 2)(x + 3) = 6 ne donne pas x = 4 ou x = 3. Expliquer pourquoi chaque cas suit cette règle.",
+        "Zéro est un cas particulier. (x + 2)(x + 3) = 0 donne x = −2 ou x = −3. Or 6 n'est pas zéro : (x + 2)(x + 3) = 6 ne permet pas d'écrire x + 2 = 6 ou x + 3 = 6, ce qui donnerait x = 4 ou x = 3. Expliquer pourquoi chaque cas suit cette règle.",
       modelAnswer:
-        "Zéro est particulier. Un produit de deux nombres est nul seulement si au moins un des nombres est nul. Chaque facteur peut donc être posé égal à zéro. On obtient x = −2 ou x = −3. Six n'est pas zéro. Beaucoup de paires de nombres ont pour produit six. Aucun facteur n'est donc forcé de valoir six. L'équation avec six doit être réorganisée pour être égale à zéro. C'est seulement ensuite que l'on peut séparer ses facteurs.",
+        "Zéro est particulier. Un produit de deux nombres est nul seulement si au moins un des nombres est nul. Chaque facteur peut donc être posé égal à zéro. On obtient x = −2 ou x = −3. Six n'est pas zéro. Beaucoup de paires de nombres ont pour produit six. Aucun facteur n'est donc forcé de valoir six. Il faut d'abord ramener l'équation à zéro. C'est seulement ensuite que l'on peut séparer ses facteurs.",
       marking: [
         "Énonce la propriété du produit nul : un produit est nul seulement si un facteur est nul.",
         "L'applique correctement à l'équation égale à zéro et obtient les deux racines négatives.",
         "Explique qu'un produit non nul ne force aucun facteur à valoir ce produit.",
-        "Reconnaît que la seconde équation doit être réorganisée à zéro avant la factorisation.",
+        "Reconnaît que la seconde équation doit être ramenée à zéro avant la factorisation.",
       ],
     },
     {
@@ -336,6 +336,8 @@ export const FRENCH_LESSON: AuthoredLesson = {
           "x = 2 ou x = 5",
           "x=2 ou x=5",
           "2 ou 5",
+          "2 et 5",
+          "x = 2 et x = 5",
         ],
       },
     },
@@ -357,6 +359,10 @@ export const FRENCH_LESSON: AuthoredLesson = {
           "aucune racine réelle",
           "0 racine réelle",
           "zéro racine réelle",
+          "pas de racine réelle",
+          "aucune solution réelle",
+          "pas de solution réelle",
+          "0 solution réelle",
         ],
       },
     },
