@@ -1056,7 +1056,7 @@ export const MATHS_CIRCLE_AREA_ARC = defineGapLesson({
         "The angle of a sector is a fraction of a full turn. That fraction links the angle to the length and to the area.",
       notation: "60° / 360° = 1/6; 90° / 360° = 1/4; 180° / 360° = 1/2",
       caption:
-        "The fraction has no units. It multiplies πr² or 2πr without changing its value. That is why one idea covers both formulas.",
+        "The fraction has no units. It multiplies the full-circle length or area without changing its value. That is why one idea covers both formulas.",
     },
   ],
   workedExamples: [

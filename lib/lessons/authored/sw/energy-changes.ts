@@ -121,7 +121,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         "Kwenye kilele cha mkunjo, chembe zinazogongana zina nishati ya kutosha kuanza kuvunja vifungo vya zamani. Inaonyesha hali ya mpito kati ya vinavyoitikia na bidhaa, ambayo si bidhaa thabiti.",
       notation: "vinavyoitikia → hali ya mpito → bidhaa",
       caption:
-        "Kizuizi ni nishati ya uanzishaji. Tofauti kati ya nishati ya vinavyoitikia na ya bidhaa ni mabadiliko ya enthalpi (ΔH). Kichocheo hupunguza kizuizi na hakibadilishi tofauti hiyo.",
+        "Kizuizi ni nishati ya uanzishaji. Tofauti kati ya nishati ya vinavyoitikia na ya bidhaa ni mabadiliko ya enthalpi. Kichocheo hupunguza kizuizi na hakibadilishi tofauti hiyo.",
     },
     {
       id: "r4",

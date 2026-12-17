@@ -95,7 +95,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "kind": "chemistry.equation",
       "body": "H ሃይድሮጅን እና Cl ክሎሪን ናቸው፤ አሃድ የለውም። ቀመሩ H₂ + Cl₂ → 2HCl ይላል፤ አንድ H–H ትስስርና አንድ Cl–Cl ትስስር ተሰብሮ ሁለት H–Cl ትስስሮች ይፈጠራሉ።",
       "notation": "H₂ + Cl₂ → 2HCl",
-      "caption": "አንድ አሃዝ በሁለት አሃዝ አቶም እና በሁለት ክሎሪን አቶም ይሠራል። HH 436፣ ClCl 243 እና HCl 432 kJ / mol ይጠቀሙ። ከዚያም ΔH = 679 − 864 = −185 kJ / mol.",
+      "caption": "አንድ አሃዝ በሁለት አሃዝ አቶም እና በሁለት ክሎሪን አቶም ይሠራል። HH 436፣ ClCl 243 እና HCl 432 kJ / mol ይጠቀሙ። ከዚያም 679 − 864 = −185 kJ / mol.",
       "figure": {
         "spec": {
           "kind": "number-line",
@@ -118,7 +118,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
             "label": "ΔH = −185 kJ"
           }
         },
-        "caption": "ሙቀት በሚለቅበት ምላሽ የምርቱ enthalpy ከምላሽ ሰጪዎቹ በ185 kJ ይቀንሳል፤ ΔH = −185 kJ።"
+        "caption": "ሙቀት በሚለቅበት ምላሽ የምርቱ enthalpy ከምላሽ ሰጪዎቹ በ185 kJ ይቀንሳል።"
       }
     },
     {
@@ -140,7 +140,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "kind": "chemistry.formula",
       "body": "ΔH ማለት የኃይል ለውጥ በkJ/mol ነው፤ Σ ማለት ድምር ነው፣ አሃድ የለውም። ቀመሩ ΔH = Σ(የተሰበሩ ትስስሮች) − Σ(የተፈጠሩ ትስስሮች) ይላል፤ የተሰበሩት ትስስሮች ኃይል ድምር ከተፈጠሩት ትስስሮች ድምር ይቀነሳል።",
       "notation": "ΔH = Σ(bonds broken) − Σ(bonds formed)",
-      "caption": "H₂ + Cl₂ → 2HCl: 679 − 864 = −185 kJ/mol ለ + Cl₂ → 2HCl: 679 ZXQ6q6QZ ZXq7Q7QZ ZxQ8Q8Q8QZ −185 kJ/mol ለዚያን አንድ ምላሽ የሚሆን ዋጋ አይደለም"
+      "caption": "ለ H₂ + Cl₂ → 2HCl፣ 679 − 864 = −185 kJ/mol። ይህ የአንድ ምላሽ ግምታዊ ዋጋ ነው።"
     }
   ],
   "workedExamples": [

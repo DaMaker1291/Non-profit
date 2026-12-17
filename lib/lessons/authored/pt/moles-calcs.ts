@@ -134,7 +134,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "n representa quantidade em mol; m representa massa em g; M representa massa molar em g/mol; Mᵣ representa massa molar relativa, sem unidade; g representa o grama. A fórmula mostra n = m ÷ M.",
+        "n é quantidade em mol; m é massa em g; M é massa molar em g/mol; Mᵣ é massa molar relativa, sem unidade; g é grama. A fórmula mostra n = m ÷ M: quantidade é massa sobre massa molar.",
       notation: "n = m ÷ M        m = n × M        M em g/mol        Mᵣ é adimensional",
       caption:
         "Para o hidróxido de sódio, Mᵣ = 23 + 16 + 1 = 40; então M = 40 g/mol. Depois 8,0 g ÷ 40 g/mol = 0,20 mol e, voltando, 0,20 mol × 40 g/mol = 8,0 g.",

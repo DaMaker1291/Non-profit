@@ -99,7 +99,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "V es la diferencia de potencial en voltios; I es la corriente en amperios; R es la resistencia en ohmios. La ecuación dice que V = I R relaciona las tres magnitudes.",
+        "V es la diferencia de potencial en voltios; I es la corriente en amperios; R es la resistencia en ohmios. La ecuación dice que V = I R: la tensión es igual a la corriente por la resistencia.",
       notation: "V = I R",
       caption:
         "La ecuación vale para un componente a temperatura constante. Despeja la magnitud que buscas antes de sustituir y deja su unidad en la respuesta.",

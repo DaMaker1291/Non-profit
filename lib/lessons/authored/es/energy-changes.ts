@@ -111,7 +111,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "H es hidrógeno y Cl es cloro, sin unidad. La ecuación muestra que H₂ y Cl₂ forman dos HCl: se rompen dos enlaces y se forman dos enlaces nuevos.",
       notation: "H₂ + Cl₂ → 2HCl",
       caption:
-        "La ecuación está ajustada: cada lado tiene dos átomos de hidrógeno y dos de cloro. El cambio de entalpía (ΔH) = 679 − 864 = −185 kJ/mol.",
+        "La ecuación está ajustada: cada lado tiene dos átomos de hidrógeno y dos de cloro. El cambio de entalpía es 679 − 864 = −185 kJ/mol.",
     },
     {
       id: "r2",
@@ -129,7 +129,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "El diagrama muestra que las partículas suben al estado de transición en el máximo de energía y bajan a los productos.",
       notation: "reactivos → estado de transición → productos",
       caption:
-        "La barrera del máximo es la energía de activación. La diferencia entre reactivos y productos es el cambio de entalpía ΔH, que un catalizador no cambia.",
+        "La barrera del máximo es la energía que hay que superar. La diferencia entre reactivos y productos es el cambio de entalpía, que un catalizador no cambia.",
     },
     {
       id: "r4",

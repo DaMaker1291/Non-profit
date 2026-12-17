@@ -168,7 +168,7 @@ export const MATHS_TRIG_IDENTITY: AuthoredLesson = {
       notation:
         "sin 0° = 0, cos 0° = 1   ·   sin 30° = 1/2, cos 30° = √3/2   ·   sin 45° = cos 45° = √2/2   ·   sin 60° = √3/2, cos 60° = 1/2   ·   sin 90° = 1, cos 90° = 0",
       caption:
-        "Tangent is sine divided by cosine, so tan 30° = 1/√3 = √3/3, tan 45° = 1 and tan 60° = √3. At 90° it is undefined, not zero, because cosine is zero.",
+        "At 30°, sine is 1/2 and cosine is root 3 over 2; at 45° both are root 2 over 2, and at 60° sine is root 3 over 2 with cosine 1/2. At 90° cosine is zero while sine is 1.",
     },
     {
       id: "r4",

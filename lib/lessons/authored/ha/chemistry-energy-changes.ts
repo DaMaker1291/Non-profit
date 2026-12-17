@@ -117,13 +117,13 @@ export const HAUSA_LESSON: AuthoredLesson = {
           ],
           jump: { from: 864, to: 679, label: "ΔH = −185 kJ" },
         },
-        caption: "A aikin da ke fitar da zafi, enthalpy na samfur ya yi ƙasa da na abin da ya shiga da 185 kJ; ΔH = −185 kJ.",
+        caption: "A aikin da ke fitar da zafi, enthalpy na samfur ya yi ƙasa da na abin da ya shiga da 185 kJ.",
       },
       body:
         "Cl shi ne chlorine; H shi ne hydrogen, duk babu raka'a. Ka'idar tana cewa H₂+Cl₂→2HCl yana samar da hydrogen chloride, tare da H biyu da Cl biyu a kowane gefe.",
       notation: "H₂ + Cl₂ → 2HCl",
       caption:
-        "Lissafin ya daidaita. Kowane ɓangare yana da atom hydrogen biyu da atom chlorine biyu. Yi amfani da H–H 436, Cl–Cl 243 da H–Cl 432 kJ/mol. Sannan ΔH = 679 − 864 = −185 kJ/mol.",
+        "Lissafin ya daidaita. Kowane ɓangare yana da atom hydrogen biyu da atom chlorine biyu. Yi amfani da H–H 436, Cl–Cl 243 da H–Cl 432 kJ/mol. Sannan 679 − 864 = −185 kJ/mol.",
     },
     {
       id: "r2",

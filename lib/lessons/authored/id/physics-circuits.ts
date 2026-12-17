@@ -90,7 +90,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "kind": "physics.equation",
       "body": "V adalah beda potensial dalam volt; I adalah arus dalam ampere; R adalah hambatan dalam ohm. Persamaan V = I R menunjukkan beda potensial sama dengan arus dikali hambatan.",
       "notation": "V = I R",
-      "caption": "Jika arus 2 A dan hambatan 3 Ω, maka V = 2 × 3 = 6 V. Persamaan ini berlaku untuk komponen pada suhu tetap.",
+      "caption": "Jika arus 2 ampere dan hambatan 3 ohm, maka V = 2 × 3 = 6 volt. Persamaan ini berlaku untuk komponen pada suhu tetap.",
       "figure": {
         "spec": {
           "kind": "scatter",

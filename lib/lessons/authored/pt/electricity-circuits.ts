@@ -99,7 +99,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "V representa a diferença de potencial em volts; I representa a corrente em ampères; R representa a resistência em ohms. A equação mostra que V = I R e pode ser reorganizada para isolar a grandeza procurada.",
+        "V representa a diferença de potencial em volts; I representa a corrente em ampères; R representa a resistência em ohms. A equação mostra que V = I R: a tensão é igual à corrente vezes a resistência.",
       notation: "V = I R",
       caption:
         "V é a diferença de potencial em volts. I é a corrente em ampères. R é a resistência em ohms. A equação vale para um componente em temperatura constante.",
