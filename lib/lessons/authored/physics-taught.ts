@@ -1,32 +1,5 @@
-import type { TaughtChoice, TaughtQuickGo } from "../../lesson-contract";
-
-export interface TaughtSection {
-  readonly heading: string;
-  readonly paragraphs: readonly string[];
-  readonly keyTerms?: readonly string[];
-  readonly question: string;
-  readonly choices?: readonly TaughtChoice[];
-  readonly accepted?: readonly string[];
-  readonly answer?: string;
-  readonly why: string;
-  readonly rule: string;
-  readonly quickGo: TaughtQuickGo;
-  readonly formula?: {
-    readonly notation: string;
-    readonly meaning: string;
-    readonly example?: string;
-  };
-}
-
-export interface TaughtLesson {
-  readonly hook: string;
-  readonly why: string;
-  readonly sections: readonly TaughtSection[];
-  readonly summary?: readonly string[];
-}
-
-const c = (text: string, correct: boolean, why: string): TaughtChoice => ({ text, correct, why });
-const q = (prompt: string, choices: readonly TaughtChoice[], why = ""): TaughtQuickGo => ({ prompt, choices, why });
+import { c, q } from "./taught";
+import type { TaughtLesson } from "./taught";
 
 export const PHYSICS_TAUGHT: Record<string, TaughtLesson> = {
   "light-optics": {

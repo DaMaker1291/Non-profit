@@ -1,8 +1,5 @@
-import type { TaughtChoice, TaughtQuickGo } from "../../lesson-contract";
-import type { TaughtLesson } from "./physics-taught";
-
-const c = (text: string, correct: boolean, why: string): TaughtChoice => ({ text, correct, why });
-const q = (prompt: string, choices: readonly TaughtChoice[], why = ""): TaughtQuickGo => ({ prompt, choices, why });
+import { c, q } from "./taught";
+import type { TaughtLesson } from "./taught";
 
 export const CHEMISTRY_TAUGHT: Record<string, TaughtLesson> = {
   "equations-stoich": {
@@ -980,6 +977,1088 @@ export const CHEMISTRY_TAUGHT: Record<string, TaughtLesson> = {
       "Can you predict the products of electrolysing a molten compound?",
       "Can you explain why water changes the products in aqueous electrolysis?",
       "Can you use Q = I × t to find the charge?",
+    ],
+  },
+
+  "energy-changes": {
+    hook:
+      "Open a hand warmer and it gets hot. Crack a cold pack and it gets cold. Both are chemical reactions. Neither is plugged in. The difference is the direction of the energy. In the hand warmer, the products hold less enthalpy than the reactants. The spare energy leaves as heat. In the cold pack, the products hold more. That extra energy comes from your hand.",
+    why:
+      "Energy changes are how chemistry pays for itself. A fuel is useful because burning it releases energy. A cold pack is useful because dissolving a salt absorbs energy. The same accounting explains a reaction profile and why a catalyst makes a reaction faster without changing the energy released.",
+    sections: [
+      {
+        heading: "The sign of ΔH says which way the energy went",
+        paragraphs: [
+          "Enthalpy is the energy a system holds at constant pressure. A reaction can change that holding. The products may sit lower than the reactants, or higher. ΔH is products minus reactants.",
+          "When the products hold less, ΔH is negative. That reaction is exothermic. The energy that left the system warms the surroundings. When the products hold more, ΔH is positive. That reaction is endothermic, so it takes energy from the surroundings and they cool.",
+          "The thermometer reads the surroundings, not the system. That is why the sign can feel backwards. An exothermic reaction has a negative ΔH but makes the solution warmer. An endothermic reaction has a positive ΔH and makes the solution colder.",
+        ],
+        keyTerms: ["enthalpy", "exothermic", "endothermic", "ΔH"],
+        question: "A reaction has ΔH = −120 kJ/mol. What does this mean?",
+        choices: [
+          c("It is exothermic and releases energy to the surroundings", true, "ΔH is products minus reactants. A negative value means the products hold less enthalpy, so energy leaves the system and warms the surroundings."),
+          c("It is endothermic and takes in energy", false, "An endothermic reaction has a positive ΔH. A negative ΔH means exothermic."),
+          c("It makes the surroundings colder", false, "An exothermic reaction warms the surroundings. A negative ΔH does not make them colder."),
+          c("It has no energy change", false, "ΔH = −120 kJ/mol is not zero. Energy is released."),
+        ],
+        why: "ΔH is products minus reactants. A negative value means the products hold less enthalpy, so energy leaves the system and warms the surroundings.",
+        rule: "ΔH is products minus reactants; negative means exothermic and positive means endothermic.",
+        quickGo: q("An endothermic reaction has what sign for ΔH?", [
+          c("Positive", true, "In an endothermic reaction the products hold more enthalpy than the reactants, so ΔH is positive."),
+          c("Negative", false, "A negative ΔH is exothermic. Endothermic is positive."),
+          c("Zero", false, "Zero would mean no enthalpy change. Endothermic means energy is taken in."),
+          c("It has no sign", false, "ΔH always has a sign that shows the direction of energy transfer."),
+        ]),
+      },
+      {
+        heading: "Breaking bonds costs energy; making bonds pays it back",
+        paragraphs: [
+          "A covalent bond is a stable arrangement of shared electrons. Pulling the atoms apart takes energy, so every bond broken in the reactants is a cost. Forming a new bond releases energy, so every bond made in the products is a payment.",
+          "A reaction is exothermic when the payments are bigger than the costs, and endothermic when the costs are bigger. Breaking a bond does not release energy; the overall ledger simply has more coming in than going out.",
+          "Bond enthalpies are averages, measured for bonds in the gaseous state, so the total is an estimate rather than an exact value. The method predicts the sign and rough size well, but a calorimeter is needed for an accurate value.",
+        ],
+        keyTerms: ["bond enthalpies", "exothermic", "endothermic"],
+        question: "Why does breaking a bond take energy?",
+        choices: [
+          c("A bond is a stable arrangement, so pulling the atoms apart costs energy", true, "A covalent bond is a stable arrangement of shared electrons. Pulling the atoms apart takes energy; forming a new bond releases it."),
+          c("Breaking a bond releases energy", false, "Breaking a bond takes energy. Forming a new bond releases energy."),
+          c("Bonds are weak", false, "Bonds are stable arrangements. Breaking them takes energy, whether they are strong or not."),
+          c("Breaking a bond makes the surroundings colder", false, "The surroundings cool only if the overall reaction is endothermic. Breaking a bond always costs energy."),
+        ],
+        why: "A covalent bond is a stable arrangement of shared electrons. Pulling the atoms apart takes energy; forming a new bond releases it.",
+        rule: "Breaking bonds costs energy and making bonds releases it; ΔH is bonds broken minus bonds formed.",
+        quickGo: q("In an exothermic reaction, what is true about bonds?", [
+          c("More energy is released making bonds than is taken in breaking bonds", true, "Exothermic means the energy released when new bonds form is greater than the energy needed to break the old bonds."),
+          c("More energy is taken in breaking bonds than is released making bonds", false, "That would be endothermic. Exothermic means bond making releases more than bond breaking costs."),
+          c("No bonds are broken", false, "Bonds are broken in the reactants in any reaction. Exothermic just means making bonds releases more energy."),
+          c("Breaking bonds releases energy", false, "Breaking bonds takes energy. The heat comes from forming new bonds."),
+        ]),
+        formula: {
+          notation: "ΔH = Σ(bonds broken) − Σ(bonds formed)",
+          meaning: "ΔH is the enthalpy change in kJ/mol; Σ means the sum of the bond enthalpies. Breaking bonds is a cost, forming bonds is a payment.",
+          example: "If bonds broken cost 2,000 kJ/mol and bonds formed release 2,400 kJ/mol, ΔH = 2,000 − 2,400 = −400 kJ/mol.",
+        },
+      },
+      {
+        heading: "Calorimetry measures the heat, then the mole divides it",
+        paragraphs: [
+          "A calorimetry experiment lets the reaction heat or cool a known mass of water. The heat exchanged is q = m × c × ΔT. Here m is the mass of water in grams, c is the specific heat capacity, about 4.18 J/g°C for water, and ΔT is the temperature change.",
+          "The result, q, is the heat for the amount that reacted in that experiment. It is not the heat for a whole mole. To report ΔH per mole, divide q by the number of moles that reacted.",
+          "Convert joules to kilojoules before you report kilojoules per mole. Then choose the sign from the temperature change. If the water warmed, the reaction released heat, so ΔH is negative.",
+        ],
+        keyTerms: ["calorimetry", "specific heat capacity", "ΔH"],
+        question: "A reaction warms 100 g of water by 5.0 °C. What is q? Use c = 4.18 J/g°C.",
+        choices: [
+          c("2,090 J", true, "q = m × c × ΔT = 100 × 4.18 × 5.0 = 2,090 J."),
+          c("418 J", false, "That divides by 5 instead of multiplying. q = 100 × 4.18 × 5.0 = 2,090 J."),
+          c("20,900 J", false, "That is ten times too large. Check the multiplication: 100 × 4.18 × 5.0 = 2,090 J."),
+          c("0.0209 J", false, "That divides by the numbers instead of multiplying. q = 2,090 J."),
+        ],
+        why: "q = m × c × ΔT = 100 × 4.18 × 5.0 = 2,090 J.",
+        rule: "Calorimetry gives q = m × c × ΔT for the amount that reacted; divide by moles and convert to kJ/mol for ΔH.",
+        quickGo: q("Why must q be divided by the number of moles?", [
+          c("To find the enthalpy change per mole rather than the total heat for that experiment", true, "q is the total heat for the amount that reacted. Dividing by moles gives the energy per mole, which is what ΔH reports."),
+          c("To change joules into kilojoules", false, "Dividing by moles does not convert units. To convert joules to kilojoules, divide by 1,000."),
+          c("To make the sign negative", false, "The sign comes from the temperature change, not from dividing by moles."),
+          c("To measure the temperature change", false, "The temperature change is measured before the calculation. Dividing by moles gives energy per mole."),
+        ]),
+        formula: {
+          notation: "q = m × c × ΔT",
+          meaning: "q is heat in joules; m is the mass of water in grams; c is specific heat capacity in J/g°C; ΔT is the temperature change in °C.",
+          example: "100 g × 4.18 J/g°C × 5.0 °C = 2,090 J.",
+        },
+      },
+      {
+        heading: "A profile shows a barrier and a difference",
+        paragraphs: [
+          "A reaction profile plots energy against the progress of the reaction. The reactants sit at one level and the products at another. Between them is a peak. The climb from the reactants to the peak is the activation energy.",
+          "The difference between the two levels is ΔH. Those are two different heights. Confusing them is the error the diagram best exposes.",
+          "A catalyst opens another route. It lowers the peak, so more collisions have enough energy and the rate rises. The catalyst does not move the reactant or product levels, so ΔH does not change.",
+        ],
+        keyTerms: ["activation energy", "catalyst", "ΔH"],
+        question: "On a reaction profile, what does the height from the reactants to the peak show?",
+        choices: [
+          c("The activation energy", true, "The climb from the reactants to the peak is the activation energy. ΔH is the difference between the reactant and product levels."),
+          c("The enthalpy change", false, "ΔH is the difference between the reactant and product levels. The climb to the peak is the activation energy."),
+          c("The amount of product", false, "The profile is a sketch of energy, not amount of product."),
+          c("The rate of reaction", false, "The profile shows energy barriers, not the rate directly."),
+        ],
+        why: "The climb from the reactants to the peak is the activation energy. ΔH is the difference between the reactant and product levels.",
+        rule: "On a profile, activation energy is the climb to the peak and ΔH is the difference between reactant and product levels; a catalyst lowers only the peak.",
+        quickGo: q("What does a catalyst change on a reaction profile?", [
+          c("It lowers the activation energy peak but leaves ΔH the same", true, "A catalyst provides a lower-energy route, so the peak is lower. The reactant and product levels stay the same, so ΔH is unchanged."),
+          c("It changes the reactant and product levels", false, "A catalyst does not change the energy of the reactants or products."),
+          c("It makes ΔH more negative", false, "A catalyst leaves ΔH unchanged. It only lowers the activation energy."),
+          c("It removes the activation energy completely", false, "A catalyst lowers the activation energy but does not remove it."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain what a negative ΔH means?",
+      "Can you explain why breaking bonds costs energy?",
+      "Can you use q = m × c × ΔT and divide by moles?",
+      "Can you read activation energy and ΔH from a reaction profile?",
+    ],
+  },
+
+  "analysis-tests": {
+    hook:
+      "Four white solids sit in unlabelled jars on a laboratory bench. One is sodium chloride, one is potassium sulfate, one is copper sulfate and one is calcium carbonate. Three of them look almost identical in the jar, and two of them dissolve to give a colourless solution. A flame test turns one flame lilac and another green-blue; adding acid makes one fizz; adding a colourless solution to another produces a white solid.",
+    why:
+      "Chemical analysis is the discipline of turning an observation into a justified identification. A flame colour tells you about a metal ion, not about the compound; a white precipitate may be one of several insoluble hydroxides. Learning the tests without the order produces a learner who can recite colours but cannot identify an unknown safely.",
+    sections: [
+      {
+        heading: "A flame test identifies a metal ion, not the compound",
+        paragraphs: [
+          "A flame test uses the light emitted by excited atoms. A clean wire is dipped in concentrated hydrochloric acid, heated until it gives no colour, dipped in the sample, and held at the edge of a non-luminous flame.",
+          "Lithium gives a crimson flame, sodium an intense yellow, potassium lilac, calcium orange-red and copper green-blue. Barium can give a pale green, but it is easily masked and not reliable alone.",
+          "The colour comes from the metal ion, not from the anion. Copper sulfate, copper chloride and copper nitrate all give the same green-blue flame. A flame test cannot tell you whether the unknown is a sulfate, chloride or carbonate.",
+        ],
+        keyTerms: ["flame test", "metal ion", "anion"],
+        question: "What does a flame test identify?",
+        choices: [
+          c("The metal ion present", true, "The flame colour comes from the metal ion. Different compounds of the same metal give the same flame colour, so the anion is not identified."),
+          c("The anion present", false, "The anion does not determine the flame colour. The test identifies the metal ion."),
+          c("The exact compound", false, "A flame test cannot identify the compound. It only gives a clue about the metal ion."),
+          c("The concentration of the solution", false, "Brightness depends on the amount on the wire and the flame conditions, so it is not a reliable concentration measurement."),
+        ],
+        why: "The flame colour comes from the metal ion. Different compounds of the same metal give the same flame colour, so the anion is not identified.",
+        rule: "A flame test identifies the metal ion, not the compound or its concentration.",
+        quickGo: q("Copper sulfate and copper chloride are tested in a flame. What do you see?", [
+          c("Both give a green-blue flame", true, "The flame colour comes from the copper ion, so both compounds give the same green-blue flame. The anion is not identified by this test."),
+          c("Copper sulfate gives blue and copper chloride gives green", false, "The anion does not change the flame colour. Both give green-blue."),
+          c("Only copper sulfate gives a colour", false, "Both contain copper ions, so both give a green-blue flame."),
+          c("Both give a lilac flame", false, "Lilac is the potassium flame colour. Copper gives green-blue."),
+        ]),
+      },
+      {
+        heading: "Hydroxide precipitates make the metal ion visible",
+        paragraphs: [
+          "Adding a few drops of dilute sodium hydroxide to a metal salt solution produces an insoluble metal hydroxide. The colour of that precipitate identifies the metal ion.",
+          "Copper(II) gives a blue precipitate, iron(II) a green precipitate that may oxidise to brown on standing, and iron(III) a red-brown precipitate.",
+          "Several metal ions give a white precipitate. Adding excess sodium hydroxide separates them: aluminium hydroxide and zinc hydroxide are amphoteric and dissolve in excess alkali, while calcium hydroxide and magnesium hydroxide remain insoluble.",
+        ],
+        keyTerms: ["precipitate", "sodium hydroxide", "amphoteric"],
+        question: "Which metal ion gives a blue precipitate with sodium hydroxide?",
+        choices: [
+          c("Copper(II)", true, "Copper(II) ions react with hydroxide ions to form blue copper(II) hydroxide precipitate."),
+          c("Iron(II)", false, "Iron(II) gives a green precipitate that may oxidise to brown."),
+          c("Iron(III)", false, "Iron(III) gives a red-brown precipitate."),
+          c("Calcium", false, "Calcium gives a white precipitate that does not dissolve in excess sodium hydroxide."),
+        ],
+        why: "Copper(II) ions react with hydroxide ions to form blue copper(II) hydroxide precipitate.",
+        rule: "A few drops of sodium hydroxide give a coloured hydroxide precipitate; excess sodium hydroxide separates white precipitates.",
+        quickGo: q("A white precipitate forms with a few drops of sodium hydroxide and dissolves in excess. Which metal ion is present?", [
+          c("Aluminium or zinc", true, "Aluminium and zinc hydroxides are amphoteric and dissolve in excess sodium hydroxide. Calcium and magnesium hydroxides remain insoluble."),
+          c("Calcium or magnesium", false, "Calcium and magnesium hydroxides give a white precipitate that stays insoluble in excess sodium hydroxide."),
+          c("Copper(II)", false, "Copper(II) gives a blue precipitate, not a white one."),
+          c("Iron(III)", false, "Iron(III) gives a red-brown precipitate, not a white one."),
+        ]),
+        formula: {
+          notation: "Cu²⁺ + 2OH⁻ → Cu(OH)₂(s)",
+          meaning: "Copper(II) ions react with hydroxide ions to form solid blue copper(II) hydroxide. s means solid; superscripts show charge, not powers.",
+          example: "Fe³⁺ + 3OH⁻ → Fe(OH)₃(s) gives a red-brown precipitate.",
+        },
+      },
+      {
+        heading: "Gas tests and anion tests are a sequence, not a collection",
+        paragraphs: [
+          "The standard gas tests are quick because each gas gives a different observation. Hydrogen gives a squeaky pop with a lighted splint. Oxygen relights a glowing splint. Carbon dioxide turns limewater cloudy. Chlorine bleaches damp litmus paper.",
+          "Carbonate is tested by adding dilute acid. The fizz is carbon dioxide, which turns limewater milky. This test must come before the sulfate and halide tests, because carbonate ions also form white precipitates with barium and silver ions.",
+          "Sulfate is tested by first adding dilute hydrochloric acid, then barium chloride solution. A white precipitate of barium sulfate confirms sulfate. Halides are tested by first adding dilute nitric acid, then silver nitrate solution: chloride gives a white precipitate, bromide cream and iodide yellow.",
+        ],
+        keyTerms: ["limewater", "carbonate", "sulfate", "halide"],
+        question: "Why is dilute acid added before barium chloride in the sulfate test?",
+        choices: [
+          c("To remove carbonate, which would also give a white precipitate", true, "Barium carbonate is also a white precipitate. Acid converts carbonate to carbon dioxide, so a white precipitate that remains in acid is evidence for sulfate."),
+          c("To make the sulfate ions react faster", false, "The acid is there to remove carbonate interference, not to speed up the reaction."),
+          c("To turn sulfate into chloride", false, "The acid does not change sulfate into chloride. It removes carbonate."),
+          c("To make the solution alkaline", false, "The acid makes the solution acidic. It is added to remove carbonate."),
+        ],
+        why: "Barium carbonate is also a white precipitate. Acid converts carbonate to carbon dioxide, so a white precipitate that remains in acid is evidence for sulfate.",
+        rule: "Test for carbonate first, then acidify before barium chloride for sulfate or silver nitrate for halides.",
+        quickGo: q("Which acid should be added before silver nitrate in the halide test?", [
+          c("Dilute nitric acid", true, "Nitric acid removes carbonate without adding a halide ion. Hydrochloric acid would add chloride ions and could give a false positive."),
+          c("Dilute hydrochloric acid", false, "Hydrochloric acid would add chloride ions and could give a false positive for chloride."),
+          c("Dilute sulfuric acid", false, "Sulfuric acid is not used here. Dilute nitric acid removes carbonate without adding a halide."),
+          c("No acid is needed", false, "Without acid, carbonate could form a white precipitate with silver ions and confuse the result."),
+        ]),
+      },
+      {
+        heading: "Chromatography separates before it identifies",
+        paragraphs: [
+          "Paper chromatography separates substances by how far they travel up a stationary phase as a solvent moves past them. A spot is placed on a pencil baseline, the paper is stood in a solvent, and the solvent front is marked when it nears the top.",
+          "A substance that is more soluble in the moving solvent, or less strongly attracted to the paper, travels further. The result is a pattern of spots that can be compared with known substances run on the same paper under the same conditions.",
+          "The Rf value turns the pattern into a number: Rf = distance travelled by the spot ÷ distance travelled by the solvent front. Rf has no units and cannot exceed one. A spot that travels 4.5 cm while the solvent front travels 9.0 cm has Rf = 0.50.",
+        ],
+        keyTerms: ["chromatography", "stationary phase", "Rf"],
+        question: "A spot travels 4.5 cm and the solvent front travels 9.0 cm. What is the Rf value?",
+        choices: [
+          c("0.50", true, "Rf = distance travelled by the spot ÷ distance travelled by the solvent front = 4.5 ÷ 9.0 = 0.50."),
+          c("2.0", false, "That divides the solvent front by the spot distance. Rf is spot ÷ solvent front."),
+          c("4.5", false, "That is the spot distance, not the ratio. Divide by the solvent front distance."),
+          c("0.045", false, "That divides by 100. Rf = 4.5 ÷ 9.0 = 0.50."),
+        ],
+        why: "Rf = distance travelled by the spot ÷ distance travelled by the solvent front = 4.5 ÷ 9.0 = 0.50.",
+        rule: "Chromatography separates substances by their travel up the paper; Rf is the spot distance divided by the solvent front distance.",
+        quickGo: q("Two substances have the same Rf in one solvent. What does that prove?", [
+          c("It makes them likely to be the same, but does not prove it", true, "Two different substances can have the same Rf in one solvent. Matching Rf values are evidence, not proof; a second solvent or an instrument can resolve the ambiguity."),
+          c("It proves they are the same substance", false, "Two different substances can have the same Rf in one solvent. A match is evidence, not proof."),
+          c("It proves they are different substances", false, "A match makes them likely to be the same. It does not prove they are different."),
+          c("It proves neither is a mixture", false, "A pure substance gives one spot, but a match does not prove purity or identity."),
+        ]),
+        formula: {
+          notation: "Rf = distance from baseline to spot centre ÷ distance from baseline to solvent front",
+          meaning: "Rf is the retention factor, a ratio with no unit. Both distances are measured in the same unit, so the units cancel.",
+          example: "4.5 cm ÷ 9.0 cm = 0.50.",
+        },
+      },
+      {
+        heading: "Instrumental methods turn a signal into a calibrated measurement",
+        paragraphs: [
+          "Flame emission spectroscopy uses the same excitation and emission as a flame test, but measures the wavelength and intensity of the emitted light instead of relying on the eye. Each metal has characteristic emission lines.",
+          "The intensity at a chosen wavelength can be compared with solutions of known concentration. The instrument can detect much smaller amounts than a visual flame test, distinguish elements with similar colours, and measure concentration rather than merely detect presence.",
+          "Mass spectrometry ionises a sample and separates the ions by their mass-to-charge ratio. The pattern of molecular and fragment ions can give the relative molecular mass and structural clues. Both methods need calibration and reference standards: an uncalibrated peak is only a signal.",
+        ],
+        keyTerms: ["flame emission spectroscopy", "mass spectrometry", "calibration"],
+        question: "What does flame emission spectroscopy measure that a visual flame test cannot?",
+        choices: [
+          c("The wavelength and intensity of the emitted light, so it can measure concentration", true, "Flame emission spectroscopy measures wavelength and intensity. The intensity can be compared with standards to find concentration, and the instrument can detect much smaller amounts."),
+          c("The mass of the metal ion", false, "Mass spectrometry separates ions by mass-to-charge ratio. Flame emission spectroscopy measures emitted light."),
+          c("The colour of the anion", false, "The flame colour comes from the metal ion. The anion is not identified by flame emission."),
+          c("The temperature of the flame only", false, "The instrument measures the wavelength and intensity of emitted light, not just temperature."),
+        ],
+        why: "Flame emission spectroscopy measures wavelength and intensity. The intensity can be compared with standards to find concentration, and the instrument can detect much smaller amounts.",
+        rule: "An instrumental method turns a signal into an identification or a concentration only after calibration against known standards.",
+        quickGo: q("Why is calibration needed in flame emission spectroscopy?", [
+          c("To link the measured intensity to a known concentration", true, "The instrument measures a signal. A calibration graph made with solutions of known concentration turns that signal into a concentration."),
+          c("To make the flame change colour", false, "Calibration does not change the flame. It links the measured signal to a concentration."),
+          c("To remove the metal ions from the sample", false, "Calibration does not change the sample. It is a comparison with known standards."),
+          c("To replace the need for a standard", false, "Calibration needs standards. It compares the sample signal with known concentrations."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain what a flame test identifies and what it cannot?",
+      "Can you use sodium hydroxide precipitates to identify metal ions?",
+      "Can you give the sulfate and halide tests in the right order?",
+      "Can you calculate and interpret an Rf value?",
+      "Can you explain why an instrument needs calibration?",
+    ],
+  },
+
+  "ionic-bonding": {
+    hook:
+      "Sodium is a soft metal that reacts violently with water. Chlorine is a green, poisonous gas. Combine them and you get white crystals that sit on a dinner table. The atoms have not become harmless by magic: each sodium atom has lost an electron, each chlorine atom has gained one, and the charged particles are locked into a lattice.",
+    why:
+      "Ionic compounds are the salts in seawater, the minerals in rocks, the electrolyte in a battery and the ceramic in a spark plug. Their formulas, melting points and conductivity all come from one structural idea: a giant lattice of charged ions. Learning to balance the charges lets you predict a formula instead of remembering it.",
+    sections: [
+      {
+        heading: "A metal loses electrons and a non-metal gains them",
+        paragraphs: [
+          "An atom is electrically neutral because its protons and electrons balance. Sodium has eleven protons and eleven electrons: 2, 8, 1. Removing the single outer electron leaves eleven protons and ten electrons, giving a charge of 1+. It is the sodium ion, Na⁺, with the stable electron configuration 2, 8.",
+          "Chlorine has seventeen protons and seventeen electrons: 2, 8, 7. It needs one more electron to complete its third shell. Adding one electron gives eighteen electrons and seventeen protons, so the particle has a charge of 1−. It is the chloride ion, Cl⁻, with configuration 2, 8, 8.",
+          "The electron removed from sodium is the electron gained by chlorine. Matter and charge are conserved: one positive charge and one negative charge cancel overall. Group 1 metals form 1+ ions, group 2 metals form 2+ ions, and group 7 halogens form 1− ions.",
+        ],
+        keyTerms: ["ion", "electron configuration", "charge"],
+        question: "Why does sodium form a Na⁺ ion?",
+        choices: [
+          c("It loses one outer electron to reach a stable 2, 8 configuration", true, "Sodium has the configuration 2, 8, 1. Losing the single outer electron leaves 2, 8, and the extra proton gives a 1+ charge."),
+          c("It gains one electron to reach 2, 8, 2", false, "Sodium loses an electron rather than gaining one. Gaining would give 2, 8, 2, which is not a full outer shell."),
+          c("It loses one proton from the nucleus", false, "Protons are not lost in chemical reactions. Sodium loses an electron."),
+          c("It gains one proton from chlorine", false, "Protons are not transferred between atoms. Sodium loses an electron."),
+        ],
+        why: "Sodium has the configuration 2, 8, 1. Losing the single outer electron leaves 2, 8, and the extra proton gives a 1+ charge.",
+        rule: "A metal loses outer electrons to form a positive ion; a non-metal gains electrons to form a negative ion, both reaching a full outer shell.",
+        quickGo: q("What ion does magnesium (2, 8, 2) form?", [
+          c("Mg²⁺", true, "Magnesium loses its two outer electrons to reach 2, 8. Losing two negative charges leaves a 2+ charge."),
+          c("Mg⁺", false, "Magnesium loses two electrons, not one, to reach a full outer shell."),
+          c("Mg²⁻", false, "Magnesium loses electrons and becomes positive. A 2− ion would gain two electrons."),
+          c("Mg⁻", false, "Magnesium loses electrons and becomes positive, not negative."),
+        ]),
+      },
+      {
+        heading: "The ionic bond is the attraction throughout a lattice",
+        paragraphs: [
+          "It is tempting to picture one sodium atom handing an electron to one chlorine atom, after which the two ions sit together as a neat pair. The transfer is real, but the pair is not the structure.",
+          "Each Na⁺ is surrounded by Cl⁻ ions in every direction, and each Cl⁻ is surrounded by Na⁺ ions. The ionic bond is the electrostatic attraction between oppositely charged ions, and it holds the whole arrangement together. There is no single bond that belongs to one pair, and no molecule of NaCl in the solid.",
+          "The repeating arrangement is a giant ionic lattice. In sodium chloride it is cubic, with each ion surrounded by six ions of the opposite charge. The formula NaCl tells you the ratio of ions in the whole crystal: one of each. This is why NaCl is called a formula unit rather than a molecular formula.",
+        ],
+        keyTerms: ["ionic bond", "lattice", "formula unit"],
+        question: "What is an ionic bond in solid sodium chloride?",
+        choices: [
+          c("The electrostatic attraction between Na⁺ and Cl⁻ ions throughout a giant lattice", true, "The ions attract in every direction in a giant lattice. There is no discrete NaCl molecule, and each ion is surrounded by ions of the opposite charge."),
+          c("A single bond between one Na atom and one Cl atom", false, "There is no discrete NaCl molecule in the solid. The attraction is between ions throughout the lattice."),
+          c("A shared pair of electrons between two atoms", false, "That describes a covalent bond. Ionic bonding is the attraction between oppositely charged ions."),
+          c("A bond between two Cl⁻ ions", false, "Like charges repel. The attraction is between Na⁺ and Cl⁻ ions."),
+        ],
+        why: "The ions attract in every direction in a giant lattice. There is no discrete NaCl molecule, and each ion is surrounded by ions of the opposite charge.",
+        rule: "An ionic bond is the electrostatic attraction between oppositely charged ions in a giant lattice, not a bond between one pair.",
+        quickGo: q("How many Cl⁻ ions surround each Na⁺ in the sodium chloride lattice?", [
+          c("Six", true, "In the cubic sodium chloride lattice, each Na⁺ is surrounded by six Cl⁻ ions, and each Cl⁻ by six Na⁺ ions."),
+          c("One", false, "There is no single paired bond. Each Na⁺ is surrounded by six Cl⁻ ions."),
+          c("Two", false, "Each Na⁺ is surrounded by six Cl⁻ ions in the cubic lattice, not two."),
+          c("Eight", false, "In the sodium chloride lattice, each ion has six nearest neighbours of the opposite charge, not eight."),
+        ]),
+      },
+      {
+        heading: "Balance the charges to get the formula",
+        paragraphs: [
+          "An ionic compound must be electrically neutral overall. If the positive and negative charges did not cancel, the substance would have a net charge, which is not what a stable crystal is.",
+          "The formula is the smallest whole-number ratio of each ion that makes the total charge zero. Aluminium forms Al³⁺ and oxygen forms O²⁻. Two Al³⁺ give 6+, and three O²⁻ give 6−, so the formula is Al₂O₃.",
+          "Magnesium chloride is a second check: Mg²⁺ and Cl⁻ need two chloride ions for every magnesium ion, giving MgCl₂. Polyatomic ions are kept together in brackets: calcium nitrate is Ca(NO₃)₂, not CaNO₃₂.",
+        ],
+        keyTerms: ["ionic compound", "polyatomic ion", "formula"],
+        question: "What is the formula of aluminium oxide?",
+        choices: [
+          c("Al₂O₃", true, "Al³⁺ and O²⁻ need two aluminium ions and three oxide ions: 2 × (+3) + 3 × (−2) = 0."),
+          c("AlO", false, "One Al³⁺ and one O²⁻ leave a charge of +1. The charges do not cancel."),
+          c("Al₃O₂", false, "Three Al³⁺ and two O²⁻ give +9 and −4, which does not cancel."),
+          c("Al₂O", false, "Two Al³⁺ and one O²⁻ give +6 and −2, which does not cancel."),
+        ],
+        why: "Al³⁺ and O²⁻ need two aluminium ions and three oxide ions: 2 × (+3) + 3 × (−2) = 0.",
+        rule: "An ionic formula is the smallest whole-number ratio of ions that makes the total charge zero.",
+        quickGo: q("Calcium ions are Ca²⁺ and nitrate ions are NO₃⁻. What is the formula of calcium nitrate?", [
+          c("Ca(NO₃)₂", true, "One Ca²⁺ needs two NO₃⁻ ions to cancel the +2 charge. The brackets keep each nitrate ion together: Ca(NO₃)₂."),
+          c("CaNO₃", false, "One Ca²⁺ and one NO₃⁻ leave a charge of +1. Two nitrate ions are needed."),
+          c("CaNO₃₂", false, "The nitrate ion is a polyatomic ion, so it must be bracketed when doubled: Ca(NO₃)₂."),
+          c("Ca₂NO₃", false, "Two Ca²⁺ and one NO₃⁻ give +4 and −1, which does not cancel."),
+        ]),
+        formula: {
+          notation: "Al₂O₃: (2 × +3) + (3 × −2) = 0",
+          meaning: "The formula balances the charges: two Al³⁺ give +6 and three O²⁻ give −6.",
+          example: "MgCl₂: (+2) + (2 × −1) = 0.",
+        },
+      },
+      {
+        heading: "Properties follow from fixed ions and strong attractions",
+        paragraphs: [
+          "An ionic solid has a high melting point because its ions are held by strong electrostatic attractions in three dimensions. The melting point is not a measure of one bond's strength, because there is no single bond to break.",
+          "Solid ionic compounds do not conduct electricity. Conductivity requires charged particles that are free to move. In the solid lattice, the ions are charged but fixed in place, so they cannot carry a current.",
+          "Melting or dissolving changes that. In a molten ionic compound, the ions are free to move through the liquid, so it conducts. When an ionic solid dissolves in water, the ions separate and are mobile in the solution, so the solution conducts. Ionic crystals are also brittle because a shifted layer can bring like charges next to one another and repel.",
+        ],
+        keyTerms: ["melting point", "conduct", "lattice"],
+        question: "Why does solid sodium chloride not conduct electricity?",
+        choices: [
+          c("Its ions are charged but fixed in place in the lattice", true, "Conductivity needs charged particles that can move. In the solid lattice the ions are fixed, so they cannot carry a current. Melting or dissolving frees them."),
+          c("It has no charged particles", false, "It contains Na⁺ and Cl⁻ ions. They are charged but cannot move."),
+          c("Its ions are neutral", false, "The ions are charged: Na⁺ and Cl⁻. They are fixed in place."),
+          c("It has too many electrons", false, "The electrons are localised in the ions. The problem is that the ions cannot move."),
+        ],
+        why: "Conductivity needs charged particles that can move. In the solid lattice the ions are fixed, so they cannot carry a current. Melting or dissolving frees them.",
+        rule: "Ionic solids have high melting points from strong lattice attractions; they conduct only when the ions become mobile in a melt or solution.",
+        quickGo: q("Why does molten sodium chloride conduct electricity?", [
+          c("Its ions are free to move through the liquid", true, "Melting breaks down the lattice and lets the Na⁺ and Cl⁻ ions move. Mobile ions carry the current."),
+          c("It contains free electrons", false, "The charge carriers in molten sodium chloride are ions, not free electrons."),
+          c("It has become covalent", false, "Melting breaks the lattice but the compound remains ionic. The ions become mobile."),
+          c("Its ions have lost their charge", false, "The ions keep their charge. Melting lets them move."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain how sodium and chlorine form ions?",
+      "Can you explain why an ionic compound is a giant lattice?",
+      "Can you balance charges to write an ionic formula?",
+      "Can you explain why ionic solids conduct only when molten or dissolved?",
+    ],
+  },
+
+  "metallic-bonding": {
+    hook:
+      "A copper wire can carry a current, be bent around a corner and still conduct. A steel bridge can hold a load, flex slightly and not shatter. A gold leaf can be hammered thinner than a micrometre. These are not three unrelated facts about three metals: they come from one structure, in which positive ions sit in a lattice and their outer electrons are shared across the whole piece.",
+    why:
+      "Metals are the materials of wires, frames, engines, coins, cutlery and implants. Their useful properties are consequences of metallic bonding, not a list to memorise. The same model explains why a pure metal is often too soft for a tool, why an alloy is harder, and why a metal conducts while an ionic crystal does not.",
+    sections: [
+      {
+        heading: "Metal atoms release outer electrons into a shared sea",
+        paragraphs: [
+          "A metal atom has relatively few outer electrons. In a solid metal, the atoms pack into a lattice, but they do not keep all of their outer electrons. Those electrons become delocalised: they are not attached to one atom, and they can move throughout the piece.",
+          "What remains at each lattice site is a positive metal ion. The structure is therefore a lattice of cations in a sea of mobile electrons. The total positive charge of all the cations is cancelled by the total negative charge of the electrons, so the metal is neutral overall.",
+          "The metallic bond is the electrostatic attraction between the positive ions and the delocalised electrons. It is not a bond between one pair of atoms, and it has no single direction. That non-directional attraction is why a metal can be deformed without a clean fracture.",
+        ],
+        keyTerms: ["delocalised electron", "lattice", "metallic bond"],
+        question: "What holds a metal lattice together?",
+        choices: [
+          c("The attraction between positive metal ions and delocalised electrons", true, "Metal atoms release outer electrons into a shared sea. The positive ions attract the delocalised electrons, and this attraction holds the lattice together."),
+          c("Ionic bonds between metal ions and non-metal ions", false, "A metal contains no non-metal anions. The negative charge comes from delocalised electrons."),
+          c("Shared pairs between single atoms", false, "Metallic bonding is not a set of localised pairs. The electrons are delocalised across the lattice."),
+          c("Weak forces between molecules", false, "Metals have strong metallic attractions, not weak intermolecular forces."),
+        ],
+        why: "Metal atoms release outer electrons into a shared sea. The positive ions attract the delocalised electrons, and this attraction holds the lattice together.",
+        rule: "Metallic bonding is the attraction between positive metal ions and delocalised outer electrons shared across the lattice.",
+        quickGo: q("Why is a metal neutral overall even though it contains positive ions?", [
+          c("The delocalised electrons balance the positive charge of the ions", true, "The cations carry positive charge and the delocalised electrons carry negative charge. The total positive and negative charge balance."),
+          c("The ions are neutral", false, "The metal ions are positive. The delocalised electrons balance their charge."),
+          c("It contains negative ions", false, "A metal contains no separate negative ions. The negative charge is carried by delocalised electrons."),
+          c("The electrons have left the metal", false, "The delocalised electrons remain within the metal and are attracted by the positive ions."),
+        ]),
+      },
+      {
+        heading: "Mobile electrons explain conductivity",
+        paragraphs: [
+          "Electrical conductivity requires charge carriers that can move through the material. In a metal, the delocalised electrons provide them. When a potential difference is applied across a wire, the electrons drift through the lattice and carry charge from one end to the other.",
+          "The metal ions themselves stay near their lattice positions; they do not have to travel from one electrode to the other. This is why a metal conducts while solid. An ionic solid does not, because its ions are fixed in the lattice and its electrons are localised.",
+          "Metals also conduct heat well. The delocalised electrons can carry kinetic energy through the lattice, and vibrations of the ions transfer energy as well. A metal spoon in hot soup warms at the handle because energy moves along the metal.",
+        ],
+        keyTerms: ["delocalised electrons", "conductivity", "charge carrier"],
+        question: "What are the charge carriers in a metal wire?",
+        choices: [
+          c("Delocalised electrons", true, "The delocalised electrons drift through the lattice when a potential difference is applied. The metal ions stay near their lattice positions."),
+          c("Positive metal ions moving through the wire", false, "The metal ions stay near their lattice positions. The moving charge carriers are electrons."),
+          c("Negative ions", false, "A metal contains no separate negative ions. Its mobile charge carriers are delocalised electrons."),
+          c("Water molecules", false, "Water molecules are not charge carriers in a metal."),
+        ],
+        why: "The delocalised electrons drift through the lattice when a potential difference is applied. The metal ions stay near their lattice positions.",
+        rule: "Metals conduct electricity and heat because their delocalised electrons are free to move and carry energy.",
+        quickGo: q("Why does solid sodium chloride not conduct, while a metal does?", [
+          c("The ionic solid has fixed ions, while the metal has mobile delocalised electrons", true, "Conductivity needs mobile charge carriers. In solid sodium chloride the ions are fixed; in a metal the delocalised electrons can move."),
+          c("The ionic solid has no charged particles", false, "Solid sodium chloride contains charged ions, but they are fixed in the lattice."),
+          c("The metal has mobile ions", false, "In a metal the ions stay near their lattice positions. The mobile charge carriers are electrons."),
+          c("The metal has no electrons", false, "Metals contain delocalised electrons that can move and carry charge."),
+        ]),
+      },
+      {
+        heading: "Layers can slide without the attraction switching off",
+        paragraphs: [
+          "When a metal is bent, one set of lattice planes slides over another. The positive ions move to new positions, and the delocalised electrons move with them. The metallic attraction persists in the new arrangement.",
+          "This is why metals are malleable: they can be hammered into sheets. It is also why they are ductile: they can be drawn into wires. Ionic crystals behave differently, because a shifted layer can bring like charges side by side and split the crystal.",
+          "Malleability does not mean that metallic bonds are weak. Many metals have high melting points because the attraction between the cations and the electron sea is strong. The layers slide because the attraction is non-directional, not because it is absent.",
+        ],
+        keyTerms: ["malleable", "ductile", "non-directional"],
+        question: "Why are metals malleable?",
+        choices: [
+          c("Layers of ions can slide while the non-directional attraction persists", true, "The attraction between the cations and the electron sea is non-directional. When layers slide, the attraction continues in the new arrangement, so the metal bends instead of shattering."),
+          c("Their bonds are weak and break easily", false, "Metallic bonds can be strong. The layers slide because the attraction is non-directional, not because it is weak."),
+          c("Their ions are fixed and cannot move", false, "In a metal the ions can move to new positions when layers slide. The electron sea holds them together."),
+          c("They contain negative ions that repel", false, "Metals contain positive ions and delocalised electrons, not separate negative ions."),
+        ],
+        why: "The attraction between the cations and the electron sea is non-directional. When layers slide, the attraction continues in the new arrangement, so the metal bends instead of shattering.",
+        rule: "Metals are malleable and ductile because layers of ions can slide while the non-directional metallic attraction persists.",
+        quickGo: q("Why do ionic crystals shatter when struck, while metals bend?", [
+          c("A shifted ionic layer brings like charges together, which repel", true, "In an ionic lattice, a shift can place ions of the same charge side by side. Their repulsion splits the crystal. In a metal, the electron sea holds the layers together in the new shape."),
+          c("Ionic bonds are weak", false, "Ionic attractions are strong. The crystal shatters because a shift brings like charges together and they repel."),
+          c("Metals contain no charged particles", false, "Metals contain positive ions and delocalised electrons. The delocalised electrons hold the lattice together as layers slide."),
+          c("Ionic crystals have mobile electrons", false, "Ionic crystals have localised electrons, not mobile ones. Their ions are fixed in the lattice."),
+        ]),
+      },
+      {
+        heading: "Alloys make the layers harder to slide",
+        paragraphs: [
+          "An alloy is a mixture of a metal with one or more other elements, usually other metals. Brass is mainly copper and zinc; steel is mainly iron with carbon and often other elements. The components are not joined in a fixed chemical formula.",
+          "In a substitutional alloy, atoms of a different element replace some of the host metal atoms in the lattice. If the replacement atoms are a different size, the layers are no longer flat and regular, so they cannot slide past one another as easily. The alloy is harder and stronger than the pure metal.",
+          "In an interstitial alloy, smaller atoms fit into the gaps between the larger metal atoms. Carbon in steel is the important example. The carbon atoms distort the iron lattice and make it harder for layers of iron atoms to slip.",
+        ],
+        keyTerms: ["alloy", "substitutional alloy", "interstitial alloy"],
+        question: "Why is an alloy harder than a pure metal?",
+        choices: [
+          c("Different-sized atoms distort the layers, so they cannot slide as easily", true, "In an alloy, atoms of a different size disrupt the regular layers. The layers cannot slide past one another as easily, so the material is harder."),
+          c("The metallic bonds are replaced by ionic bonds", false, "An alloy is still metallic. Its hardness comes from distorted layers, not ionic bonds."),
+          c("The atoms become smaller", false, "The alloy contains atoms of different sizes, which distort the layers. The atoms do not all become smaller."),
+          c("The alloy has no delocalised electrons", false, "An alloy still has delocalised electrons. It is harder because its layers cannot slide as easily."),
+        ],
+        why: "In an alloy, atoms of a different size disrupt the regular layers. The layers cannot slide past one another as easily, so the material is harder.",
+        rule: "An alloy is a mixture whose different-sized atoms distort the layers and make sliding harder.",
+        quickGo: q("What is brass?", [
+          c("A mixture of mainly copper and zinc", true, "Brass is an alloy of mainly copper and zinc. Its composition can vary, so it is a mixture, not a compound with a fixed formula."),
+          c("A compound with the formula CuZn", false, "An alloy is a mixture with variable composition, not a compound with a fixed formula."),
+          c("A pure metal", false, "Brass contains more than one element. It is an alloy, not a pure metal."),
+          c("A mixture of iron and carbon", false, "That describes steel. Brass is mainly copper and zinc."),
+        ]),
+      },
+      {
+        heading: "A material choice is a compromise, not a league table",
+        paragraphs: [
+          "Copper is used for electrical wiring because it conducts well and can be drawn into flexible wire. Aluminium also conducts, and it has a much lower density, which is why it is used in overhead power lines and aircraft structures.",
+          "Steel is strong and relatively cheap, which is why it is used in bridges and building frames. Stainless steel contains chromium, which helps form a protective oxide layer and improves corrosion resistance.",
+          "Material choice is a compromise, not a league table. A good answer names the property required by the use, explains it with the structure, and then names a trade-off. 'Copper conducts' is not enough for a wire; copper conducts well and is ductile, but it is denser and more expensive than aluminium.",
+        ],
+        keyTerms: ["corrosion", "density", "compromise"],
+        question: "Why is aluminium used for overhead power lines?",
+        choices: [
+          c("It conducts and is much less dense than copper", true, "Aluminium conducts electricity and has a low density, so the cables are lighter. Copper conducts better, but it is denser and more expensive."),
+          c("It is the best conductor and the cheapest metal", false, "Copper conducts better than aluminium. Aluminium is chosen for its low density as well as its conductivity."),
+          c("It does not conduct electricity", false, "Aluminium does conduct electricity. It is used for power lines because it conducts and is light."),
+          c("It has a higher melting point than steel", false, "Aluminium's advantage for overhead lines is its low density and good conductivity, not a higher melting point than steel."),
+        ],
+        why: "Aluminium conducts electricity and has a low density, so the cables are lighter. Copper conducts better, but it is denser and more expensive.",
+        rule: "A material choice balances the properties needed for the job against trade-offs such as density, cost and corrosion.",
+        quickGo: q("Why is stainless steel used instead of pure iron in some environments?", [
+          c("Chromium helps form a protective oxide layer that resists corrosion", true, "Stainless steel contains chromium, which helps form a protective oxide layer. That improves corrosion resistance while keeping the strength of steel."),
+          c("It is a pure metal", false, "Stainless steel is an alloy, not a pure metal."),
+          c("It has no metallic bonds", false, "Stainless steel is still metallic. Chromium improves its corrosion resistance."),
+          c("It cannot conduct heat", false, "Stainless steel still conducts heat. It is chosen for its corrosion resistance and strength."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you describe metallic bonding as ions in a sea of electrons?",
+      "Can you explain why metals conduct electricity?",
+      "Can you explain why metals are malleable and ductile?",
+      "Can you explain why an alloy is harder than a pure metal?",
+      "Can you compare materials by their properties and trade-offs?",
+    ],
+  },
+
+  "moles-calcs": {
+    hook:
+      "You cannot count 6.02 × 10²³ particles one at a time. You can weigh a sample. The mole joins those two actions. It is a fixed number of particles. The mass of one mole in grams equals the relative formula mass of the substance. That mass is the molar mass, in grams per mole. So a chemist can turn a reading on a balance into a count of particles, then turn the count back into a mass of product.",
+    why:
+      "Every chemistry calculation makes the same move. Get the amount in moles first. Then use a ratio. A mass, a solution volume and a balanced equation cannot be compared as they are. The mole gives them one common unit. It also decides what a reaction can make: the reactant that runs out first caps the product.",
+    sections: [
+      {
+        heading: "A mole is a count that can be weighed",
+        paragraphs: [
+          "A mole is an amount of substance. It holds 6.02 × 10²³ particles. That number is Avogadro's constant. A mole is not a mass or a volume; it is a count.",
+          "The mass of one mole in grams equals the relative formula mass. One mole of carbon-12 is 12 g, one mole of water is about 18 g, and one mole of sodium hydroxide is 40 g. Each sample holds the same number of formula units.",
+          "The relative formula mass, Mr, is found by adding the relative atomic masses of every atom in the formula. For NaOH, Mr = 23 + 16 + 1 = 40. For CO₂, Mr = 12 + 2 × 16 = 44. The molar mass M is the mass of one mole in g/mol, and n = m ÷ M.",
+        ],
+        keyTerms: ["mole", "Avogadro's constant", "relative formula mass", "molar mass"],
+        question: "What is the molar mass of CO₂? (C = 12, O = 16)",
+        choices: [
+          c("44 g/mol", true, "Mr = 12 + 2 × 16 = 44. The molar mass has the same number but the unit g/mol."),
+          c("12 g/mol", false, "12 is only the carbon contribution. Add two oxygen atoms: 12 + 32 = 44."),
+          c("32 g/mol", false, "32 is only the two oxygen atoms. Add the carbon: 12 + 32 = 44."),
+          c("28 g/mol", false, "28 is the molar mass of carbon monoxide, CO. Carbon dioxide has two oxygens: 44."),
+        ],
+        why: "Mr = 12 + 2 × 16 = 44. The molar mass has the same number but the unit g/mol.",
+        rule: "One mole is 6.02 × 10²³ particles, and its mass in grams equals the relative formula mass; n = m ÷ M.",
+        quickGo: q("How many moles are in 10.0 g of CaCO₃? (M = 100 g/mol)", [
+          c("0.100 mol", true, "n = m ÷ M = 10.0 ÷ 100 = 0.100 mol."),
+          c("0.0100 mol", false, "That divides by 1000 instead of 100. n = 10.0 ÷ 100 = 0.100 mol."),
+          c("1.00 mol", false, "One mole of CaCO₃ is 100 g. 10.0 g is one tenth of that, 0.100 mol."),
+          c("10.0 mol", false, "That treats grams as moles. Divide by the molar mass 100 g/mol: 0.100 mol."),
+        ]),
+        formula: {
+          notation: "n = m ÷ M",
+          meaning: "n is moles, m is mass in grams and M is molar mass in g/mol. Relative formula mass Mr has no unit; M has the unit g/mol.",
+          example: "NaOH: 8.0 g ÷ 40 g/mol = 0.20 mol. Check: 0.20 mol × 40 g/mol = 8.0 g.",
+        },
+      },
+      {
+        heading: "Work in moles, then convert back to the unit asked for",
+        paragraphs: [
+          "Most questions give one quantity and ask for another. Change the given quantity into moles first. Then use the chemical link. Then change the answer into the unit asked for.",
+          "Take 8.0 g of sodium hydroxide. Mr = 40, so its molar mass M = 40 g/mol. Then n = 8.0 ÷ 40 = 0.20 mol. Go back the other way: m = 0.20 × 40 = 8.0 g. The reverse step is the check.",
+          "A solution question gives concentration and volume instead of mass. Concentration is the amount of solute in one cubic decimetre of solution, in mol/dm³. One cubic decimetre is 1000 cm³, so divide a volume in cm³ by 1000 first. Then use n = c × V.",
+        ],
+        keyTerms: ["concentration", "cubic decimetre", "molar mass"],
+        question: "What is the amount in 25.0 cm³ of 0.100 mol/dm³ sodium hydroxide?",
+        choices: [
+          c("0.00250 mol", true, "V = 25.0 ÷ 1000 = 0.0250 dm³. Then n = c × V = 0.100 × 0.0250 = 0.00250 mol."),
+          c("2.50 mol", false, "That uses 25 dm³ instead of 0.0250 dm³. Divide cm³ by 1000 first. n = 0.00250 mol."),
+          c("0.250 mol", false, "That divides by 100 instead of 1000. 25.0 cm³ is 0.0250 dm³, so n = 0.00250 mol."),
+          c("0.0250 mol", false, "0.0250 is the volume in dm³, not the amount. Multiply by 0.100 mol/dm³ to get 0.00250 mol."),
+        ],
+        why: "V = 25.0 ÷ 1000 = 0.0250 dm³. Then n = c × V = 0.100 × 0.0250 = 0.00250 mol.",
+        rule: "Convert the given quantity to moles first, then apply the chemical link, then convert to the unit asked for.",
+        quickGo: q("What is the mass of 0.250 mol of CaCO₃? (M = 100 g/mol)", [
+          c("25.0 g", true, "m = n × M = 0.250 × 100 = 25.0 g."),
+          c("0.00250 g", false, "That divides by 100 instead of multiplying. m = 0.250 × 100 = 25.0 g."),
+          c("250 g", false, "That is ten times too large. m = 0.250 × 100 = 25.0 g."),
+          c("100 g", false, "100 g is one mole. 0.250 mol is a quarter of that, 25.0 g."),
+        ]),
+        formula: {
+          notation: "n = c × V",
+          meaning: "n is moles, c is concentration in mol/dm³ and V is volume in dm³. Convert cm³ to dm³ by dividing by 1000.",
+          example: "25.0 cm³ = 0.0250 dm³. 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol.",
+        },
+      },
+      {
+        heading: "The balanced equation gives a mole ratio",
+        paragraphs: [
+          "The coefficients of a balanced equation give the mole ratio in which particles react. In 2H₂ + O₂ → 2H₂O, two moles of hydrogen react with one mole of oxygen to make two moles of water.",
+          "The coefficients are not masses. Two moles of H₂ has a mass of about 4 g, and one mole of O₂ has a mass of about 32 g. Change each mass to moles first.",
+          "Burning propane is a full example. C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Take 4.4 g of propane, with M = 44 g/mol. Then n = 4.4 ÷ 44 = 0.10 mol. The ratio gives 0.40 mol of water. Its mass is 0.40 × 18 = 7.2 g.",
+        ],
+        keyTerms: ["mole ratio", "coefficient", "balanced equation"],
+        question: "In C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, how many moles of water form from 0.10 mol of propane?",
+        choices: [
+          c("0.40 mol", true, "The mole ratio is 1 propane : 4 water. 0.10 mol × 4 = 0.40 mol of water."),
+          c("0.10 mol", false, "That is the amount of propane. The equation gives 4 water for each 1 propane, so it is 0.40 mol."),
+          c("0.30 mol", false, "The coefficient of water is 4, not 3. 0.10 × 4 = 0.40 mol."),
+          c("0.020 mol", false, "That divides by the ratio instead of multiplying. 0.10 × 4 = 0.40 mol."),
+        ],
+        why: "The mole ratio is 1 propane : 4 water. 0.10 mol × 4 = 0.40 mol of water.",
+        rule: "Use the coefficients of the balanced equation as a mole ratio, never as a mass ratio.",
+        quickGo: q("What mass of carbon dioxide forms from 0.30 mol? (M = 44 g/mol)", [
+          c("13.2 g", true, "m = n × M = 0.30 × 44 = 13.2 g."),
+          c("0.0068 g", false, "That divides by 44 instead of multiplying. m = 0.30 × 44 = 13.2 g."),
+          c("1.32 g", false, "That multiplies by 4.4 instead of 44. m = 0.30 × 44 = 13.2 g."),
+          c("44 g", false, "44 g is one mole. 0.30 mol is less than one mole, so the mass is 13.2 g."),
+        ]),
+        formula: {
+          notation: "C₃H₈ + 5O₂ → 3CO₂ + 4H₂O",
+          meaning: "The coefficients give the mole ratio: 1 mol propane : 5 mol oxygen : 3 mol carbon dioxide : 4 mol water.",
+          example: "4.4 g C₃H₈ ÷ 44 g/mol = 0.10 mol. 0.10 × 4 = 0.40 mol H₂O. 0.40 × 18 = 7.2 g.",
+        },
+      },
+      {
+        heading: "The limiting reactant runs out first",
+        paragraphs: [
+          "Reactants are often not supplied in the exact ratio. One of them is used up first. That reactant is the limiting reactant. It caps the amount of product. The other reactant is in excess.",
+          "Divide each reactant's amount by its coefficient. The smallest quotient marks the limiting reactant. For 2H₂ + O₂ → 2H₂O with 4.0 mol H₂ and 1.0 mol O₂, hydrogen gives 4.0 ÷ 2 = 2.0 and oxygen gives 1.0 ÷ 1 = 1.0. Oxygen has the smaller quotient, so it limits the reaction.",
+          "The product is 2.0 mol of water, and 2.0 mol of hydrogen is left. Once you have the limiting reactant, use its amount with the ratio. Do not use the excess amount as if all of it reacted.",
+        ],
+        keyTerms: ["limiting reactant", "excess", "quotient"],
+        question: "In 2H₂ + O₂ → 2H₂O with 4.0 mol H₂ and 1.0 mol O₂, which reactant is limiting?",
+        choices: [
+          c("Oxygen", true, "Divide each amount by its coefficient: H₂ gives 4.0 ÷ 2 = 2.0, O₂ gives 1.0 ÷ 1 = 1.0. The smallest quotient is oxygen, so oxygen limits the reaction."),
+          c("Hydrogen", false, "Hydrogen gives 4.0 ÷ 2 = 2.0 and oxygen gives 1.0 ÷ 1 = 1.0. Oxygen has the smaller quotient, so oxygen is limiting."),
+          c("Water", false, "Water is a product, not a reactant. The limiting reactant is oxygen."),
+          c("Neither is limiting", false, "The amounts are not in the 2:1 ratio. Oxygen runs out first, so it is limiting."),
+        ],
+        why: "Divide each amount by its coefficient: H₂ gives 4.0 ÷ 2 = 2.0, O₂ gives 1.0 ÷ 1 = 1.0. The smallest quotient is oxygen, so oxygen limits the reaction.",
+        rule: "The limiting reactant has the smallest amount divided by its coefficient, and it caps the product.",
+        quickGo: q("How many moles of water form from 2.0 mol H₂ and 2.0 mol O₂?", [
+          c("2.0 mol", true, "H₂ gives 2.0 ÷ 2 = 1.0 and O₂ gives 2.0 ÷ 1 = 2.0. Hydrogen is limiting. The ratio gives 2.0 ÷ 2 × 2 = 2.0 mol of water."),
+          c("4.0 mol", false, "That assumes all the oxygen reacts. Hydrogen is limiting: 2.0 mol H₂ makes 2.0 mol H₂O."),
+          c("1.0 mol", false, "That uses only one hydrogen per water. The equation needs two H₂ per O₂, giving 2.0 mol water."),
+          c("3.0 mol", false, "That adds the reactants instead of using the limiting reactant. 2.0 mol H₂ gives 2.0 mol water."),
+        ]),
+        formula: {
+          notation: "limiting = smallest (moles ÷ coefficient)",
+          meaning: "Divide each reactant's moles by its coefficient in the balanced equation. The smallest quotient identifies the limiting reactant.",
+          example: "H₂: 4.0 ÷ 2 = 2.0; O₂: 1.0 ÷ 1 = 1.0. Oxygen is limiting.",
+        },
+      },
+      {
+        heading: "Check the unit, the magnitude and the reverse calculation",
+        paragraphs: [
+          "Three checks catch most mole errors. First, the unit: grams ÷ molar mass gives moles, concentration × volume in dm³ gives moles, and moles × molar mass gives grams. Second, the size: a few grams of a compound is usually a fraction of a mole. Third, the reverse: multiply your answer back and see if the starting value returns.",
+          "Keep the volume conversion outside the ratio. Changing 25.0 cm³ to 0.0250 dm³ is a measurement step. Applying the coefficients is a chemical step.",
+          "Round only at the end, and give the unit the question asks for. A concentration answer needs mol/dm³, a mass answer needs grams, and an amount answer needs moles. Last, ask if the answer makes chemical sense: a reaction cannot make more product than the limiting reactant allows.",
+        ],
+        keyTerms: ["molar mass", "concentration", "limiting reactant"],
+        question: "A student calculates 0.0025 for an amount in moles but writes no unit. Why is the unit needed?",
+        choices: [
+          c("Without a unit, the number could be a mass, a volume or an amount", true, "The unit tells you what the number measures. 0.0025 mol is an amount, while 0.0025 g is a mass and 0.0025 dm³ is a volume."),
+          c("Units do not matter in chemistry", false, "Units matter because they show what quantity was measured. Without them, the number is ambiguous."),
+          c("The unit changes the number", false, "The unit does not change the number; it labels what the number measures."),
+          c("A unit makes the answer a ratio", false, "A ratio has no unit. Moles, grams and dm³ are units of amount, mass and volume."),
+        ],
+        why: "The unit tells you what the number measures. 0.0025 mol is an amount, while 0.0025 g is a mass and 0.0025 dm³ is a volume.",
+        rule: "Check the unit, the size and the reverse calculation, and round only at the end.",
+        quickGo: q("Which calculation gives moles from a mass?", [
+          c("Grams ÷ molar mass", true, "n = m ÷ M. Grams divided by grams per mole leaves moles."),
+          c("Grams × molar mass", false, "Multiplying gives grams squared per mole, not moles. Divide mass by molar mass."),
+          c("Moles × molar mass", false, "That gives mass in grams. To get moles from mass, divide by molar mass."),
+          c("Concentration ÷ volume", false, "That gives mol/dm⁶, not moles. Moles = concentration × volume."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you convert mass to moles and back?",
+      "Can you convert concentration and volume to moles?",
+      "Can you use a balanced equation as a mole ratio and show the working?",
+      "Can you identify the limiting reactant?",
+    ],
+  },
+
+  "organic-intro": {
+    hook:
+      "A candle burns, a plastic bottle holds water, and a car travels on petrol. All three depend on compounds of carbon, and the carbon atoms in them can join into chains of almost any length. The same element that makes diamond also makes the gas methane and the polymer in a shopping bag. What changes is not the element but the arrangement.",
+    why:
+      "Organic chemistry is not a separate kind of chemistry with a new periodic table. It is the chemistry of carbon's four bonds. Once a learner can see a carbon skeleton and count its bonds, the formulas, the fractions of crude oil, the cracking equations and the polymer repeat units stop being separate facts. They become the same structural idea at different scales.",
+    sections: [
+      {
+        heading: "Four bonds let carbon build chains, branches and rings",
+        paragraphs: [
+          "A carbon atom has four outer electrons and needs four more to complete its outer shell. In an organic compound it usually forms four covalent bonds. That is why carbon can sit in the middle of a chain and continue in two directions, while hydrogen can only sit at an end with one bond.",
+          "The simplest hydrocarbon is methane, CH₄. Ethane, C₂H₆, has a carbon–carbon bond and three hydrogens on each carbon. Propane, C₃H₈, adds another carbon to the chain, and butane, C₄H₁₀, adds a fourth.",
+          "Carbon can also branch. Butane and 2-methylpropane both have the molecular formula C₄H₁₀, but their atoms are connected differently. These are structural isomers. They have the same formula and different properties because the arrangement, not the count, is different.",
+        ],
+        keyTerms: ["hydrocarbon", "structural isomers", "covalent bond"],
+        question: "Why can carbon form chains with many atoms?",
+        choices: [
+          c("It forms four covalent bonds, so it can bond in several directions", true, "Carbon has four outer electrons and forms four covalent bonds. That lets it link to several atoms and continue a chain, branch or ring."),
+          c("It forms only one bond", false, "Carbon forms four covalent bonds, not one. That is why it can build chains."),
+          c("It is a metal", false, "Carbon is a non-metal. It forms covalent bonds."),
+          c("It has no outer electrons", false, "Carbon has four outer electrons and shares them in four covalent bonds."),
+        ],
+        why: "Carbon has four outer electrons and forms four covalent bonds. That lets it link to several atoms and continue a chain, branch or ring.",
+        rule: "Carbon forms four covalent bonds, which lets it build chains, branches and rings.",
+        quickGo: q("Butane and 2-methylpropane both have the formula C₄H₁₀. What are they?", [
+          c("Structural isomers", true, "They have the same molecular formula but different connections between the atoms. That makes them structural isomers."),
+          c("The same compound", false, "They have the same formula but different arrangements, so they are different compounds: structural isomers."),
+          c("Elements", false, "Both contain carbon and hydrogen. They are compounds, not elements."),
+          c("Ionic compounds", false, "They are hydrocarbons held by covalent bonds, not ionic compounds."),
+        ]),
+      },
+      {
+        heading: "Alkanes are saturated; alkenes contain a C=C bond",
+        paragraphs: [
+          "A hydrocarbon contains only carbon and hydrogen. An alkane is a hydrocarbon in which every carbon–carbon bond is a single bond. Its carbon atoms are saturated. The general formula of a non-cyclic alkane is CₙH₂ₙ₊₂.",
+          "An alkene contains at least one carbon–carbon double bond. The two carbons share two pairs of electrons, so the bond is one bond of order two. An alkene is unsaturated because its double bond can accept more atoms. The general formula of a non-cyclic alkene with one double bond is CₙH₂ₙ, with n at least 2. Ethene is C₂H₄ and propene is C₃H₆.",
+          "Bromine water is a simple test that separates the two families. Bromine water is orange-brown. An alkane does not react with it under ordinary conditions, so the colour remains. An alkene reacts by addition across the C=C bond, and the orange-brown colour is decolourised.",
+        ],
+        keyTerms: ["alkane", "alkene", "saturated", "unsaturated"],
+        question: "Which statement describes an alkene?",
+        choices: [
+          c("It contains a C=C double bond and is unsaturated", true, "An alkene has at least one carbon–carbon double bond. That double bond can open to add atoms, so the alkene is unsaturated."),
+          c("It contains only single bonds and is saturated", false, "That describes an alkane. An alkene has a C=C double bond and is unsaturated."),
+          c("It contains no hydrogen", false, "Alkenes are hydrocarbons, so they contain hydrogen as well as carbon."),
+          c("It is an ionic compound", false, "Alkenes are covalent molecules, not ionic compounds."),
+        ],
+        why: "An alkene has at least one carbon–carbon double bond. That double bond can open to add atoms, so the alkene is unsaturated.",
+        rule: "Alkanes are saturated hydrocarbons with only single bonds; alkenes contain a C=C double bond and are unsaturated.",
+        quickGo: q("What happens when ethene is shaken with bromine water?", [
+          c("The orange-brown colour is decolourised", true, "Ethene has a C=C double bond. It reacts by addition across the double bond and decolourises the orange-brown bromine water."),
+          c("The colour stays orange-brown", false, "That happens with an alkane. Ethene has a C=C bond and decolourises bromine water."),
+          c("A white precipitate forms", false, "Bromine water is decolourised by an alkene. It does not form a white precipitate here."),
+          c("The water turns blue", false, "The orange-brown bromine water loses its colour. It does not turn blue."),
+        ]),
+        formula: {
+          notation: "alkane: CₙH₂ₙ₊₂ · alkene: CₙH₂ₙ (n ≥ 2)",
+          meaning: "n is the number of carbon atoms, with no unit. A non-cyclic alkane has 2n + 2 hydrogens; a non-cyclic alkene with one double bond has 2n hydrogens.",
+          example: "Propane C₃H₈ is an alkane; propene C₃H₆ is an alkene.",
+        },
+      },
+      {
+        heading: "Crude oil is separated by boiling point, not by a chemical reaction",
+        paragraphs: [
+          "Crude oil is a mixture of hydrocarbons with different chain lengths. It is heated until most of it vaporises, and the vapour passes up a fractionating column. This is fractional distillation. The column is hotter at the bottom and cooler at the top.",
+          "A fraction condenses at the height where the temperature matches its boiling range, so the mixture is separated without changing any molecule into a different compound. Longer chains have stronger intermolecular forces and higher boiling points, so they condense lower down where it is hotter. Shorter chains rise further before condensing.",
+          "The fractions have different uses because their properties differ. Refinery gas and gasoline contain short chains and burn easily. Kerosene and diesel contain medium chains and are used as fuels. Fuel oil and bitumen contain long chains and are used for lubrication or surfacing roads.",
+        ],
+        keyTerms: ["fractional distillation", "fraction", "intermolecular forces"],
+        question: "Why do longer hydrocarbons condense near the bottom of the fractionating column?",
+        choices: [
+          c("They have stronger intermolecular forces and higher boiling points", true, "Longer chains have stronger intermolecular forces, so they need more energy to separate and have higher boiling points. They condense lower down, where the column is hotter."),
+          c("They are lighter and rise faster", false, "Longer chains are not lighter. They have higher boiling points and condense lower down."),
+          c("They react with the column", false, "Fractional distillation is a physical separation. The molecules do not react with the column."),
+          c("They have lower boiling points", false, "Longer chains have stronger intermolecular forces and higher boiling points, not lower."),
+        ],
+        why: "Longer chains have stronger intermolecular forces, so they need more energy to separate and have higher boiling points. They condense lower down, where the column is hotter.",
+        rule: "Fractional distillation separates crude oil by boiling point; longer chains condense lower and shorter chains rise higher.",
+        quickGo: q("Which fraction contains the shortest hydrocarbon chains?", [
+          c("Refinery gas", true, "Short chains have weaker intermolecular forces and lower boiling points, so they rise to the top and leave as refinery gas."),
+          c("Kerosene", false, "Kerosene contains medium chains. Refinery gas contains the shortest chains."),
+          c("Diesel", false, "Diesel contains medium chains. Refinery gas contains the shortest chains."),
+          c("Bitumen", false, "Bitumen contains very long chains and stays at the bottom. Refinery gas contains the shortest chains."),
+        ]),
+      },
+      {
+        heading: "Cracking and combustion rearrange the same atoms",
+        paragraphs: [
+          "Cracking breaks a large hydrocarbon molecule into smaller ones. The atoms in the products are the same atoms that were in the reactant, rearranged into shorter chains and a double bond. A balanced cracking equation has the same number of carbon and hydrogen atoms on both sides.",
+          "For example, decane can crack into octane and ethene: C₁₀H₂₂ → C₈H₁₈ + C₂H₄. The octane is a shorter alkane, and the ethene is an alkene. The ethene is valuable because its C=C bond can undergo addition reactions, including polymerisation.",
+          "Combustion is a different reaction. A hydrocarbon burns in oxygen to produce carbon dioxide and water when the supply of oxygen is sufficient. For propane: C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. When oxygen is limited, incomplete combustion produces carbon monoxide and/or carbon instead of all the carbon dioxide.",
+        ],
+        keyTerms: ["cracking", "combustion", "incomplete combustion"],
+        question: "What is cracking?",
+        choices: [
+          c("Breaking a long hydrocarbon into shorter hydrocarbons, including an alkene", true, "Cracking breaks a large hydrocarbon molecule into smaller ones, such as a shorter alkane and an alkene. It is a chemical reaction, not fractional distillation."),
+          c("Separating crude oil by boiling point", false, "That is fractional distillation. Cracking is a chemical reaction that breaks long chains into shorter ones."),
+          c("Burning a hydrocarbon in oxygen", false, "That is combustion. Cracking breaks long chains into shorter alkanes and alkenes."),
+          c("Joining monomers into a polymer", false, "That is polymerisation. Cracking breaks large molecules into smaller ones."),
+        ],
+        why: "Cracking breaks a large hydrocarbon molecule into smaller ones, such as a shorter alkane and an alkene. It is a chemical reaction, not fractional distillation.",
+        rule: "Cracking breaks long hydrocarbons into shorter alkanes and alkenes; combustion burns hydrocarbons in oxygen.",
+        quickGo: q("What extra product forms in incomplete combustion of a hydrocarbon?", [
+          c("Carbon monoxide and/or carbon", true, "When oxygen is limited, some carbon is not fully oxidised. Carbon monoxide and/or carbon forms instead of all the carbon dioxide."),
+          c("Carbon dioxide only", false, "Carbon dioxide is the product of complete combustion. Incomplete combustion also makes carbon monoxide and/or carbon."),
+          c("Oxygen only", false, "Oxygen is a reactant, not a product. Incomplete combustion produces carbon monoxide and/or carbon."),
+          c("Water only", false, "Water also forms, but the extra product of incomplete combustion is carbon monoxide and/or carbon."),
+        ]),
+      },
+      {
+        heading: "Addition polymerisation joins alkenes without eliminating anything",
+        paragraphs: [
+          "An addition polymer is formed when many alkene monomers join through their double bonds. The C=C bond opens, and each monomer forms new single bonds to the monomers on either side. No small molecule is eliminated in this addition reaction.",
+          "Ethene, C₂H₄, polymerises to poly(ethene). The repeat unit is written with continuation bonds on both sides: –CH₂–CH₂–. The double bond is gone, and each carbon now has four single bonds.",
+          "Propene, C₃H₆, gives poly(propene). Its repeat unit is –CH₂–CH(CH₃)–, with the methyl group attached to one of the two carbons of the original double bond. The repeat unit must preserve the connectivity of the monomer: only the double bond is opened.",
+        ],
+        keyTerms: ["addition polymer", "monomer", "repeat unit"],
+        question: "What happens to the C=C bond when ethene polymerises?",
+        choices: [
+          c("It opens and forms new single bonds between monomers", true, "In addition polymerisation the C=C double bond opens. Each carbon forms new single bonds to the neighbouring monomers, giving the repeat unit –CH₂–CH₂–."),
+          c("It stays unchanged", false, "The C=C bond opens. The polymer repeat unit has only single bonds between carbons."),
+          c("It breaks into separate carbon atoms", false, "The carbon atoms stay joined in the chain. The double bond opens and forms new single bonds."),
+          c("It forms an ionic bond", false, "Addition polymerisation forms covalent bonds, not ionic bonds."),
+        ],
+        why: "In addition polymerisation the C=C double bond opens. Each carbon forms new single bonds to the neighbouring monomers, giving the repeat unit –CH₂–CH₂–.",
+        rule: "Addition polymerisation opens the C=C bond and joins monomers into a chain without eliminating a small molecule.",
+        quickGo: q("What is the repeat unit of poly(ethene)?", [
+          c("–CH₂–CH₂–", true, "Ethene is CH₂=CH₂. When the double bond opens, the repeat unit is –CH₂–CH₂–. –CH₂–CH(CH₃)– is poly(propene)."),
+          c("–CH₂=CH₂–", false, "The double bond opens during polymerisation. The repeat unit has single bonds: –CH₂–CH₂–."),
+          c("–CH₃–CH₃–", false, "Each carbon has two hydrogens in the repeat unit, not three: –CH₂–CH₂–."),
+          c("–CH₂–CH(CH₃)–", false, "That is the repeat unit of poly(propene). Poly(ethene) is –CH₂–CH₂–."),
+        ]),
+        formula: {
+          notation: "n CH₂=CH₂ → –(CH₂–CH₂)ₙ–",
+          meaning: "n ethene monomers join into poly(ethene). The repeat unit is –CH₂–CH₂– and no small molecule is lost.",
+          example: "Ethene C₂H₄ has a C=C bond; the polymer repeat unit has only C–C single bonds.",
+        },
+      },
+    ],
+    summary: [
+      "Can you explain why carbon forms chains, branches and rings?",
+      "Can you tell alkanes from alkenes and describe the bromine water test?",
+      "Can you explain how crude oil is separated by fractional distillation?",
+      "Can you describe cracking and complete versus incomplete combustion?",
+      "Can you describe addition polymerisation and draw a repeat unit?",
+    ],
+  },
+
+  "equilibria": {
+    hook:
+      "Seal nitrogen dioxide in a tube and it fades towards a pale brown. Leave it, and the colour stops changing — but it has not stopped. The forward reaction is still making N₂O₄ and the reverse reaction is still breaking it apart, at the same rate. That is dynamic equilibrium: a balance of rates, not a lack of activity.",
+    why:
+      "Equilibrium is where chemistry stops asking only 'how fast?' and starts asking 'how much?'. The answer depends on conditions, which is why an industrial plant chooses a pressure and a temperature rather than accepting whatever a reaction gives. The same ideas explain why a fizzy drink goes flat when opened and why a catalyst does not improve a yield.",
+    sections: [
+      {
+        heading: "At equilibrium the rates are equal, so the amounts stop changing",
+        paragraphs: [
+          "A reversible reaction can proceed in both directions. When the forward rate and the reverse rate become equal, the concentrations of reactants and products stop changing.",
+          "Nothing has switched off: at the molecular level, reactant molecules are still becoming products and product molecules are still becoming reactants. The two changes cancel, so a measurement of concentration sees a still mixture.",
+          "This is why equilibrium is described as dynamic. If the reaction had truly stopped, adding more reactant would not restart it; in a dynamic equilibrium it does. The position of equilibrium says how much product is present at that balance, not how quickly the balance was reached.",
+        ],
+        keyTerms: ["reversible reaction", "dynamic equilibrium", "concentration"],
+        question: "What is true at dynamic equilibrium?",
+        choices: [
+          c("The forward and reverse rates are equal, so amounts stay constant", true, "At dynamic equilibrium the two rates are equal. Reactant molecules still become products and product molecules still become reactants, but the amounts do not change."),
+          c("Both reactions have stopped", false, "Both reactions continue. The forward and reverse rates are equal."),
+          c("The forward reaction is faster", false, "At equilibrium the forward and reverse rates are equal, not one faster than the other."),
+          c("The concentrations are zero", false, "The concentrations are constant, not zero. Both reactants and products are present."),
+        ],
+        why: "At dynamic equilibrium the two rates are equal. Reactant molecules still become products and product molecules still become reactants, but the amounts do not change.",
+        rule: "Dynamic equilibrium means the forward and reverse rates are equal; amounts are constant while both reactions continue.",
+        quickGo: q("At equilibrium, what happens if more reactant is added?", [
+          c("The reaction shifts towards products until equilibrium is reached again", true, "The system was at dynamic equilibrium, not stopped. Adding reactant disturbs the balance and the reaction shifts towards products until rates are equal again."),
+          c("The reaction stays stopped", false, "The reaction was never stopped; it was at dynamic equilibrium. Adding reactant shifts it towards products."),
+          c("The reverse reaction stops", false, "Both reactions continue. Adding reactant shifts the position towards products."),
+          c("Nothing changes at all", false, "Adding reactant disturbs the equilibrium, so the position shifts towards products."),
+        ]),
+      },
+      {
+        heading: "Le Chatelier: a change is opposed, not reversed",
+        paragraphs: [
+          "Le Chatelier's principle says that when a system at equilibrium is disturbed, the position of equilibrium moves in the direction that opposes the disturbance. Adding a reactant pushes the reaction towards products; removing a product also pulls it towards products.",
+          "For a pressure change, count gas molecules rather than looking at coefficients of solids or liquids. N₂ + 3H₂ ⇌ 2NH₃ has four gas molecules on the left and two on the right. Increasing pressure favours the side with fewer gas molecules, because that reduces the pressure.",
+          "For a temperature change, identify the endothermic direction. Increasing temperature favours the endothermic direction, because that absorbs the added thermal energy. In the Haber process the forward reaction is exothermic, so a higher temperature lowers the equilibrium yield.",
+        ],
+        keyTerms: ["Le Chatelier's principle", "pressure", "endothermic"],
+        question: "What happens to the equilibrium N₂ + 3H₂ ⇌ 2NH₃ when pressure is increased?",
+        choices: [
+          c("It shifts towards ammonia, the side with fewer gas molecules", true, "There are four gas molecules on the left and two on the right. Increasing pressure favours the side with fewer gas molecules, so the equilibrium shifts towards ammonia."),
+          c("It shifts towards nitrogen and hydrogen, the side with more gas molecules", false, "Increasing pressure favours the side with fewer gas molecules, not more. That is ammonia."),
+          c("It does not change", false, "The two sides have different numbers of gas molecules, so pressure does shift the equilibrium."),
+          c("The equilibrium constant increases", false, "Pressure changes the position but not Kc at constant temperature. Kc changes only with temperature."),
+        ],
+        why: "There are four gas molecules on the left and two on the right. Increasing pressure favours the side with fewer gas molecules, so the equilibrium shifts towards ammonia.",
+        rule: "Le Chatelier predicts the direction of a shift: more pressure favours fewer gas molecules, more heat favours the endothermic direction.",
+        quickGo: q("In an exothermic forward reaction, what happens when temperature is increased?", [
+          c("The equilibrium shifts towards reactants", true, "Increasing temperature favours the endothermic direction. If the forward reaction is exothermic, the reverse reaction is endothermic, so the equilibrium shifts towards reactants."),
+          c("The equilibrium shifts towards products", false, "Increasing temperature favours the endothermic direction. For an exothermic forward reaction, that is the reverse direction."),
+          c("The equilibrium does not change", false, "Temperature changes the equilibrium position. It shifts towards the endothermic direction."),
+          c("The reaction stops", false, "The reaction does not stop. The equilibrium shifts towards reactants."),
+        ]),
+      },
+      {
+        heading: "Kc measures the balance; the position says where it sits",
+        paragraphs: [
+          "For a general equilibrium, the equilibrium constant is the product concentrations multiplied together, each raised to its coefficient, divided by the reactant concentrations treated the same way. Concentrations are equilibrium values in mol/dm³. Solids and pure liquids are omitted because their concentration is effectively constant.",
+          "Kc depends only on temperature: changing concentration or pressure moves the position but leaves Kc unchanged at that temperature. A large Kc means the equilibrium mixture is product-rich; a small Kc means it is reactant-rich.",
+          "The value does not say how fast equilibrium is reached. A reaction can have a very favourable Kc and still be too slow to be useful without a catalyst. A catalyst lowers the activation energy of both directions equally, so the system reaches the same position sooner.",
+        ],
+        keyTerms: ["equilibrium constant", "Kc", "catalyst"],
+        question: "For N₂ + 3H₂ ⇌ 2NH₃, which expression is Kc?",
+        choices: [
+          c("[NH₃]² ÷ ([N₂][H₂]³)", true, "Kc is products over reactants, each raised to its coefficient. Ammonia has coefficient 2, nitrogen 1 and hydrogen 3."),
+          c("[N₂][H₂]³ ÷ [NH₃]²", false, "That is upside down. Kc puts products on top and reactants on the bottom."),
+          c("[NH₃] ÷ ([N₂][H₂])", false, "The coefficients are missing as powers. Ammonia is squared and hydrogen is cubed."),
+          c("[NH₃]² ÷ ([N₂] + [H₂]³)", false, "The reactants are multiplied, not added. Kc is [NH₃]² ÷ ([N₂][H₂]³)."),
+        ],
+        why: "Kc is products over reactants, each raised to its coefficient. Ammonia has coefficient 2, nitrogen 1 and hydrogen 3.",
+        rule: "Kc is products over reactants with each concentration raised to its coefficient; it changes only with temperature.",
+        quickGo: q("What does a catalyst do to Kc and the equilibrium position?", [
+          c("It leaves both unchanged and reaches equilibrium sooner", true, "A catalyst lowers the activation energy of both directions equally. It changes the rate, not the position or Kc."),
+          c("It increases Kc", false, "A catalyst does not change Kc. Kc changes only with temperature."),
+          c("It shifts the position towards products", false, "A catalyst speeds up both directions equally, so it does not shift the position."),
+          c("It decreases the yield", false, "A catalyst does not change the equilibrium yield. It only reaches equilibrium sooner."),
+        ]),
+        formula: {
+          notation: "Kc = [NH₃]² ÷ ([N₂][H₂]³)",
+          meaning: "Kc is the equilibrium constant. The square brackets mean concentration in mol/dm³; each concentration is raised to the coefficient from the balanced equation.",
+          example: "If [NH₃] = 1.60, [N₂] = 0.20 and [H₂] = 0.20 mol/dm³, then Kc = 1.60² ÷ (0.20 × 0.20³) = 2.56 ÷ 0.0016 = 1,600.",
+        },
+      },
+      {
+        heading: "The Haber process chooses a compromise, not a perfect yield",
+        paragraphs: [
+          "The Haber process makes ammonia from nitrogen and hydrogen: N₂(g) + 3H₂(g) ⇌ 2NH₃(g), with ΔH negative in the forward direction. High pressure favours ammonia because four gas molecules become two.",
+          "Low temperature also favours ammonia because the forward reaction is exothermic, but at low temperature the rate is too slow for an economical plant.",
+          "The industrial compromise is about 450 °C and 200 atm with an iron catalyst. The temperature is higher than the yield alone would suggest because it gives a useful rate. Ammonia is removed by cooling and condensing it, which pulls the equilibrium forward as it is used up, and the unreacted gases are recycled.",
+        ],
+        keyTerms: ["Haber process", "compromise", "catalyst"],
+        question: "Why is the Haber process run at about 450 °C rather than a lower temperature?",
+        choices: [
+          c("A higher temperature gives a useful rate, even though it lowers the equilibrium yield", true, "The forward reaction is exothermic, so high temperature lowers the yield. But low temperature makes the rate too slow, so the plant compromises at about 450 °C for a useful rate."),
+          c("A higher temperature increases the equilibrium yield", false, "The forward reaction is exothermic, so higher temperature lowers the yield. It is used for a faster rate."),
+          c("The catalyst only works at 450 °C", false, "The iron catalyst works over a range of temperatures. The compromise is about rate versus yield."),
+          c("Low temperature stops the reaction", false, "Low temperature slows the reaction, but it does not stop it. The rate is too slow to be economical."),
+        ],
+        why: "The forward reaction is exothermic, so high temperature lowers the yield. But low temperature makes the rate too slow, so the plant compromises at about 450 °C for a useful rate.",
+        rule: "The Haber process uses a compromise temperature for a useful rate and high pressure for a higher ammonia yield.",
+        quickGo: q("Why is ammonia removed and unreacted gases recycled in the Haber process?", [
+          c("Removing ammonia pulls the equilibrium towards more ammonia", true, "Removing a product shifts the equilibrium towards products. Recycling the unreacted nitrogen and hydrogen makes better use of the reactants."),
+          c("It changes Kc", false, "Removing ammonia shifts the position but does not change Kc. Kc changes only with temperature."),
+          c("It lowers the pressure", false, "Removing ammonia does not lower the pressure in the way described. It pulls the equilibrium towards more ammonia."),
+          c("It stops the catalyst working", false, "Removing ammonia does not stop the catalyst. It shifts the equilibrium forward."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain dynamic equilibrium?",
+      "Can you use Le Chatelier's principle for pressure and temperature changes?",
+      "Can you write and use a Kc expression?",
+      "Can you explain the Haber process compromise?",
+    ],
+  },
+
+  "rates-reaction": {
+    hook:
+      "A glow stick is brightest in the first minute and dim after an hour. The same amount of chemical is in the tube at both times, but the light-producing reaction is faster at the start. A marble chip dropped into acid fizzes slowly; the same mass of powdered marble in the same acid fizzes vigorously. Neither change is a change in what the products are. Both are changes in how quickly the reactants become products.",
+    why:
+      "Rates matter outside the laboratory. A medicine has to act quickly enough to help and slowly enough to last; a fuel has to burn at a controlled speed; food spoils faster in warmth because the reactions that break it down speed up. Collision theory explains all of those cases with one picture: particles must meet, and the meeting must have enough energy.",
+    sections: [
+      {
+        heading: "A rate is a change divided by the time it took",
+        paragraphs: [
+          "Rate answers the question 'how much change in how long?'. If 72 cm³ of gas is collected in 3.0 minutes, the mean rate is 72 cm³ ÷ 180 s = 0.40 cm³/s. The unit is part of the answer because it says what changed and what the change was measured against.",
+          "A mean rate over a long interval hides the shape of the reaction. Most reactions are fastest at the beginning, when the reactants are most concentrated, and slow down as they are used up. The initial rate is the gradient at the very start of the graph.",
+          "A rate graph also shows when a reaction has stopped. The curve flattens when a reactant is used up, not because the particles have stopped moving. The plateau is evidence about amount, while the slope before it is evidence about speed.",
+        ],
+        keyTerms: ["rate", "mean rate", "initial rate"],
+        question: "72 cm³ of gas is collected in 3.0 minutes. What is the mean rate in cm³/s?",
+        choices: [
+          c("0.40 cm³/s", true, "Convert 3.0 minutes to 180 s. Mean rate = 72 cm³ ÷ 180 s = 0.40 cm³/s."),
+          c("24 cm³/s", false, "That divides by 3.0 instead of 180. Convert minutes to seconds first."),
+          c("216 cm³/s", false, "That multiplies by 3.0 instead of dividing by 180."),
+          c("0.0040 cm³/s", false, "That divides by 18,000 instead of 180. 72 ÷ 180 = 0.40 cm³/s."),
+        ],
+        why: "Convert 3.0 minutes to 180 s. Mean rate = 72 cm³ ÷ 180 s = 0.40 cm³/s.",
+        rule: "Rate is a change in amount divided by the time it took, and the unit is part of the answer.",
+        quickGo: q("A reaction collects 48 cm³ of gas in 120 s. What is the mean rate?", [
+          c("0.40 cm³/s", true, "Mean rate = 48 cm³ ÷ 120 s = 0.40 cm³/s."),
+          c("2.5 cm³/s", false, "That divides 120 by 48. Rate = change in amount ÷ time = 48 ÷ 120 = 0.40."),
+          c("0.0040 cm³/s", false, "That divides by 12,000 instead of 120. 48 ÷ 120 = 0.40."),
+          c("5,760 cm³/s", false, "That multiplies the numbers. Rate = 48 ÷ 120 = 0.40."),
+        ]),
+        formula: {
+          notation: "mean rate = change in amount ÷ time taken",
+          meaning: "Rate is the change in amount (for example, cm³ of gas) divided by the time in seconds. The unit is cm³/s.",
+          example: "72 cm³ ÷ 180 s = 0.40 cm³/s.",
+        },
+      },
+      {
+        heading: "Collisions must happen, and they must be energetic enough",
+        paragraphs: [
+          "For a reaction to occur, reactant particles must collide. Not every collision produces products: the particles must be oriented so that the reacting parts meet, and together they must have at least the activation energy needed to break the bonds that must break.",
+          "Collision theory separates the rate into two factors: how often collisions occur, and what fraction of those collisions has enough energy. Anything that raises either factor raises the rate.",
+          "A more concentrated solution has more reactant particles in the same space, so collisions are more frequent and the rate is higher. Breaking a solid into smaller pieces exposes more surface area for the same mass, so collisions between the solid and the other reactant are more frequent. The activation energy has not changed.",
+        ],
+        keyTerms: ["collision theory", "activation energy", "surface area"],
+        question: "Powdered marble reacts faster with acid than the same mass of marble chips. Why?",
+        choices: [
+          c("The powder has more surface area, so collisions are more frequent", true, "Breaking the solid into smaller pieces exposes more surface area for the same mass. More frequent collisions between the solid and the acid raise the rate, without changing the activation energy."),
+          c("The powder has a lower activation energy", false, "Surface area does not change the activation energy. It increases collision frequency."),
+          c("The powder is a different chemical", false, "The powder and the chips are the same chemical. The powder exposes more surface area."),
+          c("The powder has more energy per particle", false, "The particles have the same average energy. The powder exposes more surface area."),
+        ],
+        why: "Breaking the solid into smaller pieces exposes more surface area for the same mass. More frequent collisions between the solid and the acid raise the rate, without changing the activation energy.",
+        rule: "Collision theory requires collisions with enough energy and the right orientation; concentration and surface area increase collision frequency.",
+        quickGo: q("Why does increasing the concentration of a solution increase the rate?", [
+          c("There are more reactant particles in the same volume, so collisions are more frequent", true, "A more concentrated solution has more reactant particles in the same space. They collide more often, so the rate is higher."),
+          c("It lowers the activation energy", false, "Concentration does not lower the activation energy. It increases collision frequency."),
+          c("It raises the temperature", false, "Concentration changes the number of particles, not the temperature."),
+          c("It changes the products", false, "Concentration changes the rate, not the products. The reaction is the same."),
+        ]),
+        formula: {
+          notation: "rate = collision frequency × fraction of collisions with energy ≥ Eₐ",
+          meaning: "Eₐ is the activation energy, the minimum energy a collision needs to react. Rate rises if collisions are more frequent or if more collisions clear Eₐ.",
+          example: "More concentration raises collision frequency; a catalyst lowers Eₐ, so more collisions succeed.",
+        },
+      },
+      {
+        heading: "Temperature changes both the frequency and the success fraction",
+        paragraphs: [
+          "Heating a reaction makes the particles move faster on average. Faster particles collide more often, which raises the collision frequency. Temperature also changes the distribution of kinetic energy: a larger fraction of collisions now has at least the activation energy, so a larger fraction of meetings succeeds.",
+          "It is not accurate to say that heat 'makes the particles expand' or 'gives the reaction more energy' in a vague sense. The particles have a distribution of energies at any temperature; heating shifts that distribution toward higher energies. The activation barrier stays where it is.",
+          "Temperature changes the rate and, in a reversible reaction, the equilibrium position. Heating shifts the position in the endothermic direction and cooling shifts it in the exothermic direction; temperature is also the only one of these levers that changes Kc. Surface area changes only the rate, not where equilibrium lies.",
+        ],
+        keyTerms: ["kinetic energy", "activation energy", "Kc"],
+        question: "Why does heating usually increase the rate of a reaction?",
+        choices: [
+          c("Particles collide more often and more collisions have enough energy", true, "Heating makes particles move faster, so they collide more often. It also increases the fraction of collisions with at least the activation energy. Both effects raise the rate."),
+          c("The activation energy decreases", false, "Heating does not lower the activation barrier. It increases collision frequency and the fraction of collisions that clear it."),
+          c("The particles expand", false, "Particles do not expand in the way this suggests. Heating increases their kinetic energy."),
+          c("The products have more energy", false, "The products' energy is set by the reaction, not by heating. Heating raises the rate."),
+        ],
+        why: "Heating makes particles move faster, so they collide more often. It also increases the fraction of collisions with at least the activation energy. Both effects raise the rate.",
+        rule: "Heating raises the rate by increasing collision frequency and the fraction of collisions that clear the activation barrier.",
+        quickGo: q("Which change alters Kc for a reversible reaction?", [
+          c("Changing the temperature", true, "Kc depends only on temperature. A catalyst, concentration and surface area change the rate or the position, but they do not change Kc at a fixed temperature."),
+          c("Adding a catalyst", false, "A catalyst lowers the activation energy of both directions equally. It does not change Kc."),
+          c("Increasing concentration", false, "Changing concentration moves the position but leaves Kc unchanged at a fixed temperature."),
+          c("Increasing surface area", false, "Surface area changes only the rate. It does not change Kc."),
+        ]),
+      },
+      {
+        heading: "A catalyst lowers the barrier without being used up",
+        paragraphs: [
+          "A catalyst provides an alternative pathway with a lower activation energy. With a lower hill to climb, a larger fraction of collisions has enough energy to react, so the rate increases.",
+          "The catalyst is not consumed by the overall reaction: it takes part in one step and is regenerated in another, so a small amount can catalyse a large amount of reaction. It does not become a product, and it does not change the balanced equation.",
+          "In a reversible reaction it lowers the barrier for both the forward and reverse directions, so equilibrium is reached sooner but is not pushed to one side. Enzymes are biological catalysts: their specificity comes from shape, and high temperature or the wrong pH can change that shape and stop the catalysis.",
+        ],
+        keyTerms: ["catalyst", "activation energy", "enzyme"],
+        question: "Why does a catalyst increase the rate?",
+        choices: [
+          c("It provides a lower-activation-energy pathway", true, "A catalyst gives an alternative route with a lower activation energy. More collisions have enough energy to react, so the rate is higher."),
+          c("It increases the temperature", false, "A catalyst does not increase the temperature. It lowers the activation energy."),
+          c("It changes the products", false, "A catalyst does not change the products. It speeds up the same reaction."),
+          c("It raises the activation energy", false, "A catalyst lowers the activation energy, not raises it."),
+        ],
+        why: "A catalyst gives an alternative route with a lower activation energy. More collisions have enough energy to react, so the rate is higher.",
+        rule: "A catalyst lowers the activation energy without being used up, so more collisions succeed and the rate rises.",
+        quickGo: q("Why does a catalyst not change the equilibrium yield of a reversible reaction?", [
+          c("It lowers the activation energy for both directions equally", true, "A catalyst speeds up both the forward and reverse reactions by the same amount. Equilibrium is reached sooner, but the position and Kc are unchanged."),
+          c("It is used up in the reaction", false, "A catalyst is not used up. It is regenerated, so it does not change the equilibrium yield."),
+          c("It changes Kc", false, "A catalyst does not change Kc. It lowers the activation energy of both directions equally."),
+          c("It stops the reverse reaction", false, "A catalyst speeds up both directions. It does not stop the reverse reaction."),
+        ]),
+      },
+      {
+        heading: "Read the gradient, then read the plateau",
+        paragraphs: [
+          "A rate graph is a record of amount against time. Its gradient at any point is the rate at that moment. The gradient is steepest at the beginning, when the reactant concentration is highest, and becomes shallower as the reactant is consumed.",
+          "The end of the graph is just as informative. When the curve becomes flat, the amount of product is no longer changing, so the rate has fallen to an unmeasurably small value. In a closed system with a limiting reactant, this usually means that reactant has been used up.",
+          "If the same reaction is repeated with twice as much of the limiting reactant, the plateau will generally be higher because more product can form; if the other reactant is in excess, adding more of it may not change the final amount. The choice of measurement is part of the method: gas volume, mass loss, or colour change, whichever changes clearly over the interval.",
+        ],
+        keyTerms: ["gradient", "plateau", "limiting reactant"],
+        question: "What does a flat plateau on an amount-against-time graph usually mean?",
+        choices: [
+          c("A limiting reactant has been used up", true, "A flat line means the amount of product is no longer changing. In a closed system, that usually means the limiting reactant has been used up."),
+          c("The particles have stopped moving", false, "Particles never stop moving. The plateau means the reaction has gone as far as the limiting reactant allows."),
+          c("The rate is at its highest", false, "The rate is zero at a flat plateau. The highest rate is at the steepest part at the start."),
+          c("The reaction has not started", false, "A plateau comes after the reaction has run. It is not the start."),
+        ],
+        why: "A flat line means the amount of product is no longer changing. In a closed system, that usually means the limiting reactant has been used up.",
+        rule: "The gradient of a rate graph is the rate at any moment, and a plateau means a limiting reactant has been used up.",
+        quickGo: q("Why is the gradient steepest at the start of a rate graph?", [
+          c("The reactant concentration is highest then, so collisions are most frequent", true, "At the start the reactants are most concentrated. More frequent collisions give the highest rate, so the gradient is steepest."),
+          c("The temperature is highest then", false, "Temperature is usually held constant. The steep start is because reactant concentration is highest."),
+          c("The catalyst is fresh", false, "A catalyst is not used up. The steep start is because reactant concentration is highest."),
+          c("The product concentration is highest", false, "At the start there is little or no product. The reactant concentration is highest."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you calculate a mean rate and give its unit?",
+      "Can you explain concentration and surface area with collision theory?",
+      "Can you explain how temperature affects rate and Kc?",
+      "Can you explain why a catalyst does not change equilibrium yield?",
+      "Can you read a rate graph's gradient and plateau?",
     ],
   },
 };

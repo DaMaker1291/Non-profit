@@ -146866,7 +146866,7 @@
     "concepts": [
       "breathing-gas"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -147384,7 +147384,7 @@
     "concepts": [
       "breathing-gas"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -147640,7 +147640,7 @@
     "concepts": [
       "breathing-gas"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -147768,7 +147768,7 @@
     "concepts": [
       "breathing-gas"
     ],
-    "durationMinutes": 40,
+    "durationMinutes": 35,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -157461,7 +157461,7 @@
     "concepts": [
       "biodiversity"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -157979,7 +157979,7 @@
     "concepts": [
       "biodiversity"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": false,
@@ -158235,7 +158235,7 @@
     "concepts": [
       "biodiversity"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,
@@ -158363,7 +158363,7 @@
     "concepts": [
       "biodiversity"
     ],
-    "durationMinutes": 35,
+    "durationMinutes": 30,
     "access": {
       "internetRequired": true,
       "accountRequired": true,

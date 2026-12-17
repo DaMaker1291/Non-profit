@@ -284,8 +284,8 @@ if (molesCalcs) {
   ok(/25\.0 cm³/.test(text) && /0\.0250 dm³/.test(text) && /0\.00250 mol/.test(text), "moles-calcs: the cm³ conversion is carried through to 0.00250 mol");
   ok(/C₃H₈ \+ 5O₂/.test(text) && /0\.40 mol/.test(text), "moles-calcs: the equation ratio produces 0.40 mol of water");
   ok(/limiting/i.test(text) && /divide .*coefficient|amount divided by its coefficient/i.test(text), "moles-calcs: limiting reactant uses amount divided by coefficient");
-  ok(a2?.modelAnswer === "0.00250 mol", "moles-calcs: a2's model answer is 0.00250 mol");
-  ok(a2?.check?.accepted?.includes("0.0025"), "moles-calcs: a2 accepts the visible short form 0.0025");
+  ok(a2?.modelAnswer === "0.0100 mol", "moles-calcs: a2's model answer is 0.0100 mol");
+  ok(a2?.check?.accepted?.includes("0.0100"), "moles-calcs: a2 accepts the visible short form 0.0100");
   ok(molesCalcs.retrieval.some((item) => item.when === "month-later"), "moles-calcs: retrieval is spaced to a month");
 }
 
@@ -354,7 +354,8 @@ if (equilibria) {
   ok(equilibria.assessment.length >= 3, "equilibria: three assessment items");
   ok(/dynamic/i.test(text) && /equal rates|rates are equal|forward and reverse rates/i.test(text), "equilibria: dynamic equilibrium is defined by equal rates");
   ok(/four gas molecules/i.test(text) && /fewer gas molecules/i.test(text), "equilibria: the pressure rule counts gas molecules");
-  ok(/Kc = \(1\.60\)²/.test(text) && /64/.test(text), "equilibria: the Kc worked example reaches 64");
+  ok(text.includes("Kc = (1.60)² / (0.20 × 0.20³) = 1,600"), "equilibria: the Haber Kc worked example cubes the hydrogen concentration and reaches 1,600");
+  ok(/Kc = 64, with no units for this reaction/.test(text), "equilibria: the HI worked example reaches 64 with no units");
   ok(/450 °C/.test(text) && /200 atm/.test(text) && /iron catalyst/i.test(text), "equilibria: the Haber compromise names its conditions");
   ok(/does not change the position|unchanged/i.test(text) && /catalyst/i.test(text), "equilibria: a catalyst is separated from the equilibrium position");
   ok(a2?.modelAnswer === "Kc = 0.020 mol/dm³", "equilibria: a2's model answer is 0.020 mol/dm³");
@@ -372,6 +373,7 @@ if (ratesReaction) {
   const text = JSON.stringify(ratesReaction);
   const a1 = ratesReaction.assessment.find((item) => item.id === "a1");
   const a2 = ratesReaction.assessment.find((item) => item.id === "a2");
+  const a5 = ratesReaction.assessment.find((item) => item.id === "a5");
   ok(ratesReaction.explanation.length >= 5, "rates-reaction: five teaching sections, including the graph");
   ok(ratesReaction.objectives.length >= 4, "rates-reaction: rate, collision theory, catalysts and graphs are objectives");
   ok(ratesReaction.workedExamples.length >= 2, "rates-reaction: two worked examples with reasons");
@@ -384,8 +386,8 @@ if (ratesReaction) {
   ok(/plateau/i.test(text) && /gradient/i.test(text), "rates-reaction: the graph is read by gradient and plateau");
   ok(a1?.modelAnswer === "0.0040 g/s", "rates-reaction: a1's model answer is 0.0040 g/s");
   ok(a1?.check?.accepted?.includes("0.0040"), "rates-reaction: a1 accepts the visible short form 0.0040");
-  ok(a2?.modelAnswer === "0.40 cm³/s", "rates-reaction: a2's model answer is 0.40 cm³/s");
-  ok(a2?.check?.accepted?.includes("0.4 cm³/s"), "rates-reaction: a2 accepts the short decimal form");
+  ok(a2?.modelAnswer?.includes("0.0080 g/s"), "rates-reaction: a2's model answer includes the mass-loss rate 0.0080 g/s");
+  ok(a5?.modelAnswer?.includes("2 cm³/s") && a5?.modelAnswer?.includes("0.89 cm³/s"), "rates-reaction: a5's model answer gives the initial and mean rates");
   ok(ratesReaction.retrieval.some((item) => item.when === "month-later"), "rates-reaction: retrieval is spaced to a month");
 }
 

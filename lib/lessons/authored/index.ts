@@ -530,28 +530,19 @@ function applyTaughtPath(lesson: AuthoredLesson): AuthoredLesson {
           : null;
   const taught = taughtBySubject?.[lesson.conceptId];
   if (!taught) return lesson;
+  if (taught.sections.length > lesson.explanation.length) {
+    throw new Error(
+      `taught path for ${lesson.conceptId} has ${taught.sections.length} sections but the lesson has ${lesson.explanation.length}`,
+    );
+  }
   return {
     ...lesson,
     introduction: { hook: taught.hook, why: taught.why },
     explanation: lesson.explanation.map((original, index) => {
       const section = taught.sections[index];
       if (!section) return original;
-      return {
-        ...original,
-        heading: section.heading,
-        taught: {
-          paragraphs: section.paragraphs,
-          question: section.question,
-          ...(section.choices ? { choices: section.choices } : {}),
-          ...(section.accepted ? { accepted: section.accepted } : {}),
-          ...(section.answer ? { answer: section.answer } : {}),
-          why: section.why,
-          rule: section.rule,
-          quickGo: section.quickGo,
-          ...(section.keyTerms ? { keyTerms: section.keyTerms } : {}),
-          ...(section.formula ? { formula: section.formula } : {}),
-        },
-      };
+      const { heading, ...taughtIdea } = section;
+      return { ...original, heading, taught: taughtIdea };
     }),
     summary: taught.summary ?? lesson.summary,
   };

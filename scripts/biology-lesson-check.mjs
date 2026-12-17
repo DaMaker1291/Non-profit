@@ -38,7 +38,12 @@ function textOf(lesson) {
   return [
     lesson.introduction.hook,
     lesson.introduction.why,
-    ...lesson.explanation.flatMap((section) => [section.heading, ...section.paragraphs]),
+    ...lesson.explanation.flatMap((section) => [
+      section.heading,
+      ...section.paragraphs,
+      ...(section.taught?.paragraphs ?? []),
+      section.taught?.rule ?? "",
+    ]),
     ...lesson.representations.flatMap((block) => [block.body, block.notation ?? "", block.caption ?? ""]),
     ...lesson.workedExamples.flatMap((example) => [
       example.prompt,
@@ -65,8 +70,8 @@ function normalized(value) {
 // existed. Pinning the count keeps the guarantee (an item cannot disappear
 // silently) without forcing the two lessons to have the same length.
 for (const [id, lesson, expected] of [
-  ["digestion", digest, { misconceptions: 4, minParagraphs: 15, assessments: 5 }],
-  ["microscopy", microscopy, { misconceptions: 3, minParagraphs: 11, assessments: 4 }],
+  ["digestion", digest, { misconceptions: 4, minParagraphs: 15, assessments: 7 }],
+  ["microscopy", microscopy, { misconceptions: 3, minParagraphs: 11, assessments: 6 }],
 ]) {
   ok(Boolean(lesson), `${id}: an authored lesson exists`);
   if (!lesson) continue;

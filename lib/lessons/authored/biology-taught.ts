@@ -1,8 +1,5 @@
-import type { TaughtChoice, TaughtQuickGo } from "../../lesson-contract";
-import type { TaughtLesson } from "./physics-taught";
-
-const c = (text: string, correct: boolean, why: string): TaughtChoice => ({ text, correct, why });
-const q = (prompt: string, choices: readonly TaughtChoice[], why = ""): TaughtQuickGo => ({ prompt, choices, why });
+import { c, q } from "./taught";
+import type { TaughtLesson } from "./taught";
 
 export const BIOLOGY_TAUGHT: Record<string, TaughtLesson> = {
   photosynthesis: {
@@ -451,6 +448,1454 @@ export const BIOLOGY_TAUGHT: Record<string, TaughtLesson> = {
       "Can you describe the factors that affect the rate of diffusion?",
       "Can you explain osmosis in plant and animal cells?",
       "Can you explain how active transport differs from diffusion?",
+    ],
+  },
+
+  respiration: {
+    hook:
+      "A runner finishes a 400-metre race and stands with hands on knees. She is breathing hard, and she stays that way for minutes. The race is over, so why does her body still demand oxygen? Her leg muscles worked faster than her blood could supply oxygen. They kept releasing energy anyway, using a route that needs no oxygen. That route left a substance behind, and the substance must now be cleared.",
+    why:
+      "Respiration is the set of reactions that releases energy from glucose inside a cell. Aerobic respiration uses oxygen and releases a large amount of energy. It produces carbon dioxide and water. Anaerobic respiration works without oxygen and releases much less energy. Breathing is the movement of air, and it is not respiration.",
+    sections: [
+      {
+        heading: "Respiration is a chemical process inside cells, not the movement of air",
+        paragraphs: [
+          "Breathing moves air in and out of the lungs. It brings oxygen to the alveoli and takes carbon dioxide away. Respiration is the next step, and it happens inside cells.",
+          "Oxygen reaches a cell and helps release energy from glucose. That release needs many enzymes, and each step is controlled. A plant, a yeast cell and a bacterium respire without lungs.",
+          "The energy is not used straight away to move a muscle. It is passed to ATP, the cell's short-term energy store. ATP breaks down quickly wherever a cell needs energy, and some energy always escapes as heat.",
+        ],
+        keyTerms: ["breathing", "respiration", "ATP"],
+        question: "What is the difference between breathing and respiration?",
+        choices: [
+          c("Breathing moves air; respiration releases energy from glucose in cells", true, "Breathing moves air into and out of the lungs. Respiration is the enzyme-controlled release of energy from glucose inside cells."),
+          c("Breathing releases energy; respiration moves air", false, "That reverses the two. Breathing moves air; respiration releases energy inside cells."),
+          c("They are the same process", false, "They are different. Breathing moves air, while respiration is a chemical pathway inside cells."),
+          c("Respiration only happens in the lungs", false, "Respiration happens in every living cell. A plant or a yeast cell respires without lungs."),
+        ],
+        why: "Breathing moves air into and out of the lungs. Respiration is the enzyme-controlled release of energy from glucose inside cells.",
+        rule: "Breathing moves air; respiration releases energy from glucose inside cells.",
+        quickGo: q("Why can a plant respire without lungs?", [
+          c("Respiration happens in every living cell, not in lungs", true, "Respiration is a chemical pathway inside cells. A plant, a yeast cell and a bacterium all respire without lungs."),
+          c("Plants do not need energy", false, "Plants need energy for life processes. They respire in every cell."),
+          c("Plants breathe through roots", false, "Plants do not have lungs or a breathing system. They respire inside their cells."),
+          c("Plants only photosynthesise", false, "Plants photosynthesise and respire. Respiration happens all the time."),
+        ]),
+      },
+      {
+        heading: "Aerobic respiration uses oxygen and releases energy in stages",
+        paragraphs: [
+          "Aerobic respiration breaks glucose down in two places. The first stage happens in the cytoplasm. The later stages happen inside the mitochondria. Oxygen is used at the very end of the chain.",
+          "Carbon dioxide is released earlier, as the carbon skeleton of glucose is taken apart. The word equation shows the inputs and outputs, but it hides the stages: glucose + oxygen → carbon dioxide + water.",
+          "Glucose is not burned in one go. The energy is released in small amounts, so the cell can capture it. The inner membrane of a mitochondrion is folded into cristae, giving a much larger surface area for the enzymes and electron carriers.",
+        ],
+        keyTerms: ["aerobic respiration", "mitochondria", "cristae"],
+        question: "Where do the later stages of aerobic respiration happen?",
+        choices: [
+          c("Inside the mitochondria", true, "The first stage happens in the cytoplasm. The later stages happen inside the mitochondria, where oxygen is used at the end of the chain."),
+          c("In the cytoplasm only", false, "The first stage happens in the cytoplasm. The later stages happen in the mitochondria."),
+          c("In the lungs", false, "The lungs exchange gases. Aerobic respiration happens inside cells, in the cytoplasm and mitochondria."),
+          c("In the nucleus", false, "The nucleus holds genetic instructions. Respiration happens in the cytoplasm and mitochondria."),
+        ],
+        why: "The first stage happens in the cytoplasm. The later stages happen inside the mitochondria, where oxygen is used at the end of the chain.",
+        rule: "Aerobic respiration uses oxygen to break glucose down completely, releasing more energy and producing carbon dioxide and water.",
+        quickGo: q("Why is the inner membrane of a mitochondrion folded into cristae?", [
+          c("To give a larger surface area for the enzymes and carriers of respiration", true, "The folds increase the surface area. More surface gives more room for the enzymes and electron carriers that release energy."),
+          c("To store glucose", false, "Glucose is broken down, not stored there. The folds increase surface area for respiration enzymes."),
+          c("To make the mitochondrion heavier", false, "The folds increase surface area. They do not make the mitochondrion heavier."),
+          c("To stop oxygen entering", false, "Oxygen is used at the end of the chain. The folds give more surface area for the respiration machinery."),
+        ]),
+        formula: {
+          notation: "glucose + oxygen → carbon dioxide + water",
+          meaning: "Aerobic respiration uses oxygen to break glucose down completely. Energy is released and stored in ATP; carbon dioxide and water are waste products.",
+          example: "In symbols: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O.",
+        },
+      },
+      {
+        heading: "Anaerobic respiration is a short-term route with a smaller yield",
+        paragraphs: [
+          "Sometimes oxygen cannot reach a cell fast enough. Aerobic respiration then cannot keep up with demand. An animal cell can still carry out anaerobic respiration without oxygen by turning glucose into lactic acid.",
+          "This route releases far less energy from each glucose molecule. The breakdown stops early, so the lactic acid still holds chemical energy. The route is fast, and that is its advantage: it keeps a muscle working through a short burst.",
+          "Yeast and some plant cells take a different anaerobic route. They turn glucose into ethanol and carbon dioxide. This is fermentation, and it is how bread rises and how beer is brewed. With oxygen present, yeast respires aerobically and releases more energy.",
+        ],
+        keyTerms: ["anaerobic respiration", "lactic acid", "fermentation"],
+        question: "What does anaerobic respiration in animal muscle produce?",
+        choices: [
+          c("Lactic acid", true, "In animal muscle, anaerobic respiration turns glucose into lactic acid. It releases a small amount of energy quickly without oxygen."),
+          c("Ethanol and carbon dioxide", false, "That is the anaerobic route in yeast and some plant cells. Animal muscle makes lactic acid."),
+          c("Carbon dioxide and water", false, "That is aerobic respiration. Anaerobic respiration in muscle makes lactic acid."),
+          c("Glucose and oxygen", false, "Glucose is the reactant, not the product. Anaerobic respiration makes lactic acid."),
+        ],
+        why: "In animal muscle, anaerobic respiration turns glucose into lactic acid. It releases a small amount of energy quickly without oxygen.",
+        rule: "Anaerobic respiration works without oxygen, releases less energy, and makes lactic acid in muscle or ethanol and carbon dioxide in yeast.",
+        quickGo: q("What does yeast produce when it respires anaerobically?", [
+          c("Ethanol and carbon dioxide", true, "Yeast uses fermentation when oxygen is absent. It turns glucose into ethanol and carbon dioxide, which is how bread rises and beer is brewed."),
+          c("Lactic acid only", false, "Lactic acid is the product in animal muscle. Yeast makes ethanol and carbon dioxide."),
+          c("Carbon dioxide and water", false, "That is aerobic respiration. Yeast without oxygen makes ethanol and carbon dioxide."),
+          c("Oxygen and glucose", false, "Glucose is the reactant. Yeast makes ethanol and carbon dioxide."),
+        ]),
+      },
+      {
+        heading: "The oxygen debt is the cost of clearing the anaerobic products",
+        paragraphs: [
+          "After hard exercise, lactic acid has built up in the muscle. Blood carries it to the liver. The body keeps taking in oxygen at a high rate.",
+          "Oxygen is needed to turn the lactic acid back into glucose. Some of it is oxidised completely instead. The extra oxygen used after exercise is called the oxygen debt. Breathing and heart rate stay high to supply it.",
+          "The debt is repaid, not erased. The lactic acid does not vanish when the exercise stops; it is processed with oxygen that arrives afterwards. A better answer names the substance that built up, the organ that processes it and the oxygen the process needs.",
+        ],
+        keyTerms: ["oxygen debt", "lactic acid", "liver"],
+        question: "Why does breathing stay fast after hard exercise?",
+        choices: [
+          c("Oxygen is needed to process the lactic acid that built up", true, "Lactic acid built up during anaerobic respiration. The extra oxygen taken in after exercise is used to process it in the liver, so breathing stays fast to repay the oxygen debt."),
+          c("The muscles are still running", false, "The race is over. Breathing stays fast to supply oxygen for processing lactic acid."),
+          c("The lungs are refilling with air", false, "The lungs are not a tank that refills. Breathing stays fast to repay the oxygen debt."),
+          c("Carbon dioxide is still being made by photosynthesis", false, "Photosynthesis uses carbon dioxide and makes oxygen. It does not explain the oxygen debt."),
+        ],
+        why: "Lactic acid built up during anaerobic respiration. The extra oxygen taken in after exercise is used to process it in the liver, so breathing stays fast to repay the oxygen debt.",
+        rule: "The oxygen debt is the extra oxygen taken in after exercise to process lactic acid.",
+        quickGo: q("Where is lactic acid processed after exercise?", [
+          c("In the liver", true, "Blood carries lactic acid from the muscle to the liver. There, with oxygen, it is converted back into glucose or oxidised completely."),
+          c("In the lungs", false, "The lungs exchange gases. The liver processes lactic acid."),
+          c("In the stomach", false, "The stomach digests food. The liver processes lactic acid."),
+          c("In the bone marrow", false, "Bone marrow makes blood cells. The liver processes lactic acid."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain why breathing is not respiration?",
+      "Can you describe aerobic respiration and where it happens?",
+      "Can you compare anaerobic respiration in muscle and yeast?",
+      "Can you explain the oxygen debt?",
+    ],
+  },
+
+  "breathing-gas": {
+    hook:
+      "A person at rest breathes about twelve times a minute. During a hard run the rate can rise to thirty or forty, and each breath can be several times larger. The air still contains about 21% oxygen in both cases, so the runner is not breathing a richer mixture. What has changed is how often the air inside the lungs is replaced, and how hard the blood is being driven past it.",
+    why:
+      "Ventilation is the movement of air into and out of the lungs. Gas exchange is the diffusion of oxygen from the alveolar air into the blood, and of carbon dioxide from the blood into the alveolar air. Cellular respiration is the release of energy from glucose inside cells. Breathing supports respiration by maintaining the gradients that make diffusion continue.",
+    sections: [
+      {
+        heading: "Ventilation, gas exchange and respiration are three different jobs",
+        paragraphs: [
+          "Ventilation is the bulk movement of air from the atmosphere to the alveoli and back. It is mechanical: muscles change the volume of the thorax, which changes the pressure, which moves air.",
+          "Gas exchange is a separate step that happens at the alveolar surface, where oxygen diffuses into the blood and carbon dioxide diffuses out. Cellular respiration is a third step, inside the mitochondria of every living cell, where glucose is broken down and energy is transferred to ATP.",
+          "The three are linked but not interchangeable. A person can ventilate normally and still have poor gas exchange if the alveolar wall is thickened or the surface area is destroyed. A cell can respire without lungs at all.",
+        ],
+        keyTerms: ["ventilation", "gas exchange", "cellular respiration"],
+        question: "Which process moves air into and out of the lungs?",
+        choices: [
+          c("Ventilation", true, "Ventilation is the bulk movement of air. Gas exchange is the diffusion of gases at the alveoli, and cellular respiration releases energy inside cells."),
+          c("Gas exchange", false, "Gas exchange is the diffusion of oxygen and carbon dioxide at the alveolar surface, not the movement of air into the lungs."),
+          c("Cellular respiration", false, "Cellular respiration releases energy from glucose inside cells. It is not the movement of air."),
+          c("Diffusion", false, "Diffusion is part of gas exchange. Ventilation is the bulk movement of air."),
+        ],
+        why: "Ventilation is the bulk movement of air. Gas exchange is the diffusion of gases at the alveoli, and cellular respiration releases energy inside cells.",
+        rule: "Ventilation moves air, gas exchange diffuses gases at the alveoli, and cellular respiration releases energy inside cells.",
+        quickGo: q("Where does gas exchange happen?", [
+          c("At the alveolar surface in the lungs", true, "Gas exchange is the diffusion of oxygen into the blood and carbon dioxide out of the blood at the alveolar surface."),
+          c("Inside the mitochondria", false, "That is where cellular respiration happens. Gas exchange happens at the alveolar surface."),
+          c("In the diaphragm", false, "The diaphragm is a muscle that helps move air. Gas exchange happens at the alveoli."),
+          c("In the red blood cells only", false, "Red blood cells carry oxygen. Gas exchange happens across the alveolar wall."),
+        ]),
+      },
+      {
+        heading: "Ventilation is a pressure pump, not suction",
+        paragraphs: [
+          "During inhalation, the diaphragm contracts and flattens, and the external intercostal muscles contract to raise the ribs and sternum. Both movements increase the volume of the thoracic cavity.",
+          "Because the same amount of gas now occupies a larger volume, the pressure inside the lungs falls below atmospheric pressure. Air flows from the higher-pressure atmosphere into the lower-pressure lungs. The lungs themselves have no muscle to pull air in.",
+          "At rest, exhalation is mostly passive. The diaphragm relaxes, the ribs move down and in, and the elastic recoil of the lungs and chest wall reduces the thoracic volume. The pressure inside rises above atmospheric pressure, so air flows out.",
+        ],
+        keyTerms: ["diaphragm", "thoracic cavity", "pressure"],
+        question: "Why does air flow into the lungs during inhalation?",
+        choices: [
+          c("The thoracic volume increases, so lung pressure falls below atmospheric pressure", true, "The diaphragm and external intercostal muscles increase the thoracic volume. The pressure inside the lungs falls, so air flows in from the higher-pressure atmosphere."),
+          c("The lungs pull the air in with muscles", false, "The lungs have no muscle to pull air in. They are inflated by the pressure difference created around them."),
+          c("The diaphragm pushes air in", false, "The diaphragm flattens and increases thoracic volume. That lowers the pressure, and air flows in."),
+          c("The blood pumps air into the lungs", false, "Blood carries gases, but it does not pump air into the lungs. Ventilation is a pressure pump."),
+        ],
+        why: "The diaphragm and external intercostal muscles increase the thoracic volume. The pressure inside the lungs falls, so air flows in from the higher-pressure atmosphere.",
+        rule: "Inhalation happens when the diaphragm and external intercostal muscles increase thoracic volume, lowering lung pressure.",
+        quickGo: q("What happens during resting exhalation?", [
+          c("The diaphragm relaxes and the lungs recoil, raising pressure and pushing air out", true, "At rest, exhalation is mostly passive. The diaphragm relaxes, the chest wall and lungs recoil, volume falls, pressure rises and air flows out."),
+          c("The diaphragm contracts and flattens", false, "That happens during inhalation. At rest, exhalation happens when the diaphragm relaxes."),
+          c("The intercostal muscles lift the ribs", false, "That happens during inhalation. During resting exhalation, the ribs move down and in."),
+          c("The lungs pull the air out with new muscles", false, "The lungs have no muscles. Resting exhalation is mostly elastic recoil."),
+        ]),
+      },
+      {
+        heading: "The alveolus is a surface built for diffusion",
+        paragraphs: [
+          "The lungs contain roughly 300 million alveoli, giving an internal surface area of about 70 square metres in an adult. Gas exchange depends on area: more membrane exposed to the gradient means more gas can cross each second.",
+          "The alveolar wall and the capillary wall are each about one cell thick, so the diffusion distance is extremely short. The surface is moist, because the gases must dissolve before they can diffuse, and it is surrounded by a dense network of capillaries.",
+          "Oxygen moves from the alveolar air, where its partial pressure is higher, into the blood. Carbon dioxide moves in the opposite direction, from the blood to the alveolar air. The direction is set by the gradient, not by the lungs pushing one gas in and the other out.",
+        ],
+        keyTerms: ["alveoli", "diffusion", "partial pressure"],
+        question: "Why is the alveolar wall only one cell thick?",
+        choices: [
+          c("To give a short diffusion distance for gases", true, "A short diffusion distance makes gas exchange faster. The one-cell-thick wall lets oxygen and carbon dioxide cross quickly."),
+          c("To make the lungs heavier", false, "A thin wall does not make the lungs heavier. It shortens the diffusion distance."),
+          c("To stop oxygen diffusing", false, "The thin wall speeds up diffusion. It does not stop it."),
+          c("To reduce the surface area", false, "The alveoli have a very large surface area. The thin wall is about distance."),
+        ],
+        why: "A short diffusion distance makes gas exchange faster. The one-cell-thick wall lets oxygen and carbon dioxide cross quickly.",
+        rule: "Alveoli have a large surface area, a thin moist wall and a dense capillary network for fast diffusion.",
+        quickGo: q("Which way does carbon dioxide move at the alveolus?", [
+          c("From the blood into the alveolar air", true, "Respiration makes carbon dioxide higher in the blood arriving at the lungs. It diffuses down its gradient from the blood into the alveolar air."),
+          c("From the alveolar air into the blood", false, "That is the direction for oxygen. Carbon dioxide moves from blood into the alveolar air."),
+          c("From the blood into the mitochondria", false, "Carbon dioxide is made in the mitochondria. At the alveolus, it moves from blood into the air."),
+          c("From the alveoli into the red blood cells", false, "Oxygen moves into red blood cells. Carbon dioxide moves out of the blood into the alveolar air."),
+        ]),
+      },
+      {
+        heading: "Blood, control and disease",
+        paragraphs: [
+          "Most oxygen is carried by haemoglobin inside red blood cells, with a small amount dissolved in plasma. Haemoglobin binds oxygen in the lungs and releases it in tissues where the partial pressure is lower. Carbon dioxide is carried mostly as hydrogencarbonate ions in plasma.",
+          "Breathing is controlled mainly by the medulla oblongata in the brainstem. Central chemoreceptors detect a rise in carbon dioxide and the corresponding fall in pH, and the medulla increases the rate and depth of breathing.",
+          "Disease can break the chain at different points. In asthma, the bronchioles narrow and mucus can block them. In emphysema, the walls between alveoli are destroyed, reducing the surface area. In pulmonary fibrosis, the alveolar wall becomes thicker, increasing the diffusion distance.",
+        ],
+        keyTerms: ["haemoglobin", "medulla oblongata", "emphysema"],
+        question: "What does emphysema reduce?",
+        choices: [
+          c("The surface area for gas exchange", true, "In emphysema, the walls between alveoli are destroyed and many small air sacs merge into larger spaces. That reduces the total surface area for diffusion."),
+          c("The diffusion distance", false, "Emphysema reduces surface area. Pulmonary fibrosis increases the diffusion distance."),
+          c("The number of red blood cells", false, "Emphysema damages the alveoli. It reduces the surface area for gas exchange."),
+          c("The heart rate", false, "Emphysema does not directly reduce heart rate. It reduces the surface area for gas exchange."),
+        ],
+        why: "In emphysema, the walls between alveoli are destroyed and many small air sacs merge into larger spaces. That reduces the total surface area for diffusion.",
+        rule: "Gas exchange depends on surface area, a thin moist wall and a maintained gradient; disease can damage any of them.",
+        quickGo: q("Why does the medulla increase breathing during exercise?", [
+          c("Carbon dioxide rises and pH falls, so the medulla increases rate and depth", true, "Central chemoreceptors detect a rise in carbon dioxide and a fall in pH. The medulla responds by increasing the rate and depth of breathing to remove carbon dioxide."),
+          c("Oxygen in the air drops suddenly", false, "The air still has about 21% oxygen. The main trigger is rising carbon dioxide and falling pH."),
+          c("The lungs demand more oxygen directly", false, "The lungs do not send the signal. The medulla detects carbon dioxide and pH in the blood."),
+          c("The heart sends a signal to the lungs", false, "Breathing is controlled mainly by the medulla oblongata, not by a signal from the heart."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain the difference between ventilation, gas exchange and cellular respiration?",
+      "Can you explain how inhalation and exhalation happen?",
+      "Can you describe how an alveolus is adapted for diffusion?",
+      "Can you explain how breathing is controlled and how disease affects gas exchange?",
+    ],
+  },
+
+  digestion: {
+    hook:
+      "A slice of bread contains starch, a polymer built from hundreds or thousands of glucose units. A villus in the small intestine is covered by a layer of cells only one cell thick. If a starch molecule touched that surface, it could not walk through: it is too large to cross the membrane and not soluble enough to pass through in solution. The body therefore has to dismantle the bread before it can absorb it.",
+    why:
+      "Digestion is the breakdown of large, insoluble food molecules into small, soluble molecules that can be absorbed into the blood. Mechanical digestion increases the surface area exposed to enzymes but does not change the molecules. Chemical digestion uses enzymes to hydrolyse bonds. Bile is not an enzyme; it emulsifies fat and neutralises acidic chyme.",
+    sections: [
+      {
+        heading: "Digestion changes molecules, not just pieces",
+        paragraphs: [
+          "Food contains three main large nutrients: carbohydrates such as starch, proteins, and lipids such as fats and oils. Starch is a chain of glucose units, a protein is a chain of amino acids, and a fat is a glycerol molecule joined to three fatty acids.",
+          "A cell membrane is a lipid bilayer with proteins embedded in it; a large polymer cannot simply diffuse through it. Absorption therefore depends on two things: the molecule must be small enough to cross the membrane, and it must be soluble enough to reach the membrane.",
+          "Mechanical digestion is the physical reduction of food into smaller pieces. Teeth cut and grind, the stomach churns, and the small intestine mixes its contents. These movements increase the surface area of food, but a small piece of bread is still starch. Chemical digestion is the enzyme-controlled hydrolysis of those bonds.",
+        ],
+        keyTerms: ["mechanical digestion", "chemical digestion", "hydrolysis"],
+        question: "What does chewing do to food?",
+        choices: [
+          c("It increases the surface area but does not change the molecules", true, "Chewing is mechanical digestion. It breaks food into smaller pieces and increases the surface area for enzymes, but the chemical bonds are not broken."),
+          c("It hydrolyses starch into glucose", false, "Chewing is mechanical digestion. Salivary amylase starts starch hydrolysis but does not complete it to glucose."),
+          c("It breaks proteins into amino acids", false, "Mechanical digestion does not break chemical bonds. Proteins are broken down by proteases."),
+          c("It absorbs nutrients into the blood", false, "Absorption happens in the small intestine. Chewing is mechanical digestion."),
+        ],
+        why: "Chewing is mechanical digestion. It breaks food into smaller pieces and increases the surface area for enzymes, but the chemical bonds are not broken.",
+        rule: "Mechanical digestion increases surface area; chemical digestion uses enzymes to hydrolyse large molecules into small soluble ones.",
+        quickGo: q("What is chemical digestion?", [
+          c("Enzyme-controlled hydrolysis of large molecules into smaller soluble ones", true, "Chemical digestion uses enzymes to break bonds by hydrolysis. The products are smaller and more soluble, so they can be absorbed."),
+          c("Chewing food into smaller pieces", false, "That is mechanical digestion. It increases surface area but does not change the molecules."),
+          c("Absorption of nutrients into the blood", false, "Absorption is the movement of digested molecules across the gut wall. Chemical digestion is their breakdown."),
+          c("Churning food in the stomach", false, "Churning is mechanical digestion. Chemical digestion uses enzymes to hydrolyse bonds."),
+        ]),
+      },
+      {
+        heading: "The gut is a production line with different conditions in each part",
+        paragraphs: [
+          "Digestion begins in the mouth. Teeth break food into smaller pieces, saliva moistens it and contains salivary amylase, which begins the hydrolysis of starch to maltose. The tongue rolls the food into a bolus and starts swallowing.",
+          "The oesophagus is a muscular tube. Waves of contraction called peristalsis push the bolus towards the stomach. Circular muscles contract behind the bolus, narrowing the tube and pushing the food forward, while the longitudinal muscles ahead contract and the circular muscles ahead relax to open the lumen.",
+          "The stomach is a muscular bag with very acidic contents, roughly pH 1.5 to 3.5. The acid kills many microbes, denatures proteins and converts inactive pepsinogen into active pepsin. The stomach also churns food with gastric juice to form chyme.",
+        ],
+        keyTerms: ["peristalsis", "pepsin", "chyme"],
+        question: "What does peristalsis do?",
+        choices: [
+          c("It pushes food along the gut by waves of muscle contraction", true, "Peristalsis is a wave of circular and longitudinal muscle contraction. Circular muscles behind the bolus contract and push it forward, while muscles ahead relax."),
+          c("It digests starch into glucose", false, "Peristalsis is movement, not digestion. Amylase and maltase digest starch."),
+          c("It absorbs water in the colon", false, "The colon absorbs water, but peristalsis is the muscle movement that pushes food along."),
+          c("It neutralises stomach acid", false, "Bile and pancreatic hydrogencarbonate neutralise stomach acid. Peristalsis moves food."),
+        ],
+        why: "Peristalsis is a wave of circular and longitudinal muscle contraction. Circular muscles behind the bolus contract and push it forward, while muscles ahead relax.",
+        rule: "Peristalsis pushes food along the gut by waves of muscle contraction.",
+        quickGo: q("Why is the stomach acidic?", [
+          c("It kills microbes, denatures proteins and activates pepsin", true, "The acid kills many ingested microbes, denatures proteins so enzymes can reach the bonds, and converts pepsinogen into active pepsin."),
+          c("It neutralises bile", false, "Bile is alkaline and neutralises chyme in the duodenum. The stomach is acidic."),
+          c("It helps saliva digest starch", false, "Salivary amylase works in the near-neutral mouth. Stomach acid stops it."),
+          c("It absorbs most nutrients", false, "The stomach absorbs little. Its acid and enzymes start digestion."),
+        ]),
+      },
+      {
+        heading: "Enzymes are specific, and their environment decides whether they work",
+        paragraphs: [
+          "Amylase is a carbohydrase. It hydrolyses the glycosidic bonds in starch, producing maltose. Maltase, on the membranes of the intestinal epithelium, then hydrolyses maltose to glucose. Salivary amylase starts the process in the mouth; pancreatic amylase continues it in the small intestine.",
+          "Proteases hydrolyse peptide bonds between amino acids. Pepsin works in the stomach at low pH, while trypsin and other pancreatic proteases work in the small intestine at a higher pH. Lipase hydrolyses the ester bonds in triglycerides, releasing fatty acids and glycerol.",
+          "Each enzyme has an active site complementary to its substrate, which is why amylase does not digest protein and protease does not digest starch. The pH of the surroundings changes which amino-acid side chains are ionised, and those charges help hold the active site in its working shape.",
+        ],
+        keyTerms: ["amylase", "protease", "lipase", "active site"],
+        question: "Which enzyme breaks starch into maltose?",
+        choices: [
+          c("Amylase", true, "Amylase hydrolyses starch to maltose. Maltase then breaks maltose down to glucose."),
+          c("Maltase", false, "Maltase breaks maltose into glucose. Amylase breaks starch into maltose."),
+          c("Protease", false, "Proteases break proteins into amino acids. Amylase acts on starch."),
+          c("Lipase", false, "Lipase breaks fats into fatty acids and glycerol. Amylase acts on starch."),
+        ],
+        why: "Amylase hydrolyses starch to maltose. Maltase then breaks maltose down to glucose.",
+        rule: "Digestion enzymes are specific: amylase breaks starch to maltose, maltase breaks maltose to glucose, proteases break proteins to amino acids, and lipase breaks fats to fatty acids and glycerol.",
+        quickGo: q("Which enzyme works best in the acidic stomach?", [
+          c("Pepsin", true, "Pepsin is adapted to the acidic stomach, where the pH is about 1.5 to 3.5. Trypsin and pancreatic enzymes work in the higher pH of the small intestine."),
+          c("Trypsin", false, "Trypsin works in the small intestine at a higher pH. Pepsin works in the acidic stomach."),
+          c("Pancreatic amylase", false, "Pancreatic amylase works in the small intestine. Pepsin works in the acidic stomach."),
+          c("Lipase", false, "Lipase works in the small intestine. Pepsin works in the acidic stomach."),
+        ]),
+        formula: {
+          notation: "starch → maltose → glucose · protein → amino acids · fat → fatty acids + glycerol",
+          meaning: "Amylase breaks starch to maltose, maltase breaks maltose to glucose, proteases break proteins to amino acids, and lipase breaks fats to fatty acids and glycerol. The arrows show enzyme-controlled hydrolysis.",
+          example: "Starch --amylase--> maltose --maltase--> glucose.",
+        },
+      },
+      {
+        heading: "Bile emulsifies fat; it does not digest it",
+        paragraphs: [
+          "Bile is produced by the liver, stored in the gall bladder, and released into the duodenum through the bile duct. It contains bile salts, bile pigments, cholesterol and hydrogencarbonate ions, but it contains no digestive enzymes.",
+          "Its first job is emulsification: bile salts reduce the size of large fat droplets and keep the smaller droplets dispersed in the watery contents of the gut. This increases the total surface area of fat exposed to lipase, so lipase can hydrolyse the fat faster.",
+          "Bile's second job is to neutralise the acidic chyme entering the duodenum. The hydrogencarbonate ions in bile raise the pH, which helps pancreatic lipase and pancreatic proteases work at their optimum. The fat molecules are not chemically changed by emulsification; the droplets are simply smaller.",
+        ],
+        keyTerms: ["bile", "emulsification", "gall bladder"],
+        question: "What does bile do to fat?",
+        choices: [
+          c("It emulsifies it into smaller droplets, increasing surface area for lipase", true, "Bile contains no digestive enzymes. It emulsifies fat into smaller droplets, which increases the surface area for lipase. Lipase is the enzyme that digests fat."),
+          c("It hydrolyses fat into fatty acids and glycerol", false, "Lipase hydrolyses fat. Bile has no digestive enzymes; it only emulsifies fat."),
+          c("It turns fat into glucose", false, "Fat is not turned into glucose by bile. Bile emulsifies fat droplets."),
+          c("It stops lipase from working", false, "Bile helps lipase by increasing the surface area of fat. It does not stop lipase."),
+        ],
+        why: "Bile contains no digestive enzymes. It emulsifies fat into smaller droplets, which increases the surface area for lipase. Lipase is the enzyme that digests fat.",
+        rule: "Bile emulsifies fat and neutralises acidic chyme, but it contains no digestive enzymes.",
+        quickGo: q("Why can a blocked bile duct cause fatty stools?", [
+          c("Less emulsification and less neutralisation mean fat is digested less efficiently", true, "Without bile, fat is not emulsified into small droplets and the chyme is not neutralised. Lipase works less well, so undigested fat passes into the faeces."),
+          c("Bile contains the enzyme lipase", false, "Bile contains no digestive enzymes. It emulsifies fat and neutralises chyme."),
+          c("Fat is absorbed in the stomach", false, "Most absorption happens in the small intestine. A blocked bile duct reduces fat digestion there."),
+          c("Without bile, protein cannot be digested", false, "Proteins are broken down by proteases. Bile is mainly about fat emulsification and neutralisation."),
+        ]),
+      },
+      {
+        heading: "Absorption is solved by a very large, very thin surface",
+        paragraphs: [
+          "The small intestine is several metres long, and its inner wall is folded into circular folds. The surface is covered with finger-like projections called villi, and the epithelial cells covering each villus have microscopic projections called microvilli.",
+          "A villus contains a network of blood capillaries close to the surface and a central lacteal, which is a vessel of the lymphatic system. The epithelium is only one cell thick, so the distance from the gut contents to the blood or lacteal is very short.",
+          "These features map directly onto the factors that affect diffusion: a large surface area gives more space for molecules to cross, a short distance gives a steeper gradient over the barrier, and a good blood supply removes absorbed molecules so the concentration gradient is maintained.",
+        ],
+        keyTerms: ["villi", "microvilli", "lacteal"],
+        question: "Why are the inner walls of the small intestine folded into villi?",
+        choices: [
+          c("To increase the surface area for absorption", true, "Villi and microvilli multiply the surface area. A larger surface gives more space for digested molecules to cross into the blood or lacteal."),
+          c("To slow down digestion", false, "Villi increase the surface area for absorption. They do not slow digestion."),
+          c("To store water", false, "The colon absorbs water. Villi are for absorbing digested nutrients."),
+          c("To produce bile", false, "The liver produces bile. Villi absorb digested nutrients."),
+        ],
+        why: "Villi and microvilli multiply the surface area. A larger surface gives more space for digested molecules to cross into the blood or lacteal.",
+        rule: "Villi and microvilli give a large surface area, a one-cell-thick epithelium and a good transport system for absorption.",
+        quickGo: q("Why does a villus need capillaries and a lacteal?", [
+          c("They carry absorbed molecules away and keep the concentration gradient steep", true, "A good blood and lymph supply removes absorbed molecules from the surface. That keeps the concentration gradient steep, so diffusion continues."),
+          c("They produce digestive enzymes", false, "Enzymes are produced in the mouth, stomach and pancreas. Capillaries and lacteals transport absorbed molecules."),
+          c("They neutralise stomach acid", false, "Bile and pancreatic hydrogencarbonate neutralise stomach acid. Capillaries and lacteals transport nutrients."),
+          c("They make the villus larger", false, "The villus is already a projection. Capillaries and the lacteal transport absorbed molecules away."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain mechanical and chemical digestion?",
+      "Can you describe peristalsis and the stomach's role?",
+      "Can you name the enzyme that breaks each main nutrient?",
+      "Can you explain what bile does and what it does not do?",
+      "Can you explain how villi and microvilli are adapted for absorption?",
+    ],
+  },
+
+  microscopy: {
+    hook:
+      "Two photographs of the same cell are printed at the same size. One was taken with a light microscope at ×1,500; the other with an electron microscope at ×50,000. The second image is not simply a larger version of the first. It shows folds and particles that are absent from the first image altogether.",
+    why:
+      "A microscope produces a magnified image, but magnification is only one of its properties. Resolution is the ability to distinguish two points that are close together. A light microscope is limited by the wavelength of visible light, so beyond about 0.2 µm two points merge into one blur no matter how much the image is enlarged. An electron microscope uses a beam of electrons with a much shorter wavelength.",
+    sections: [
+      {
+        heading: "Magnification and resolution answer different questions",
+        paragraphs: [
+          "Magnification tells you how many times larger the image is than the object. If a 20 µm cell produces an image 40 mm across, the image is 2,000 times wider than the cell. Magnification is a ratio of two lengths, so it has no unit.",
+          "Resolution tells you the smallest distance between two points at which they can still be seen as separate. Two mitochondria 0.3 µm apart may be distinguishable with a light microscope, while two ribosomes 0.02 µm apart are not.",
+          "If the separation is below the resolving limit, the two points contribute to the same blurred spot. Increasing the magnification after that point makes the spot larger, but it does not separate the points. This is why the phrase 'empty magnification' exists.",
+        ],
+        keyTerms: ["magnification", "resolution", "empty magnification"],
+        question: "What is resolution?",
+        choices: [
+          c("The smallest distance at which two points can still be seen as separate", true, "Resolution is the ability to distinguish two points that are close together. Magnification is how many times larger the image is."),
+          c("How many times larger the image is", false, "That is magnification. Resolution is the smallest distance two points can be separated."),
+          c("The number of lenses in the microscope", false, "The lenses affect magnification. Resolution is the smallest distance two points can be separated."),
+          c("The colour of the image", false, "Colour is separate from resolution. Resolution is the smallest separation that can be seen."),
+        ],
+        why: "Resolution is the ability to distinguish two points that are close together. Magnification is how many times larger the image is.",
+        rule: "Magnification enlarges an image; resolution sets the smallest separation at which two points can still be distinguished.",
+        quickGo: q("Why can a very large image still be blurry?", [
+          c("Increasing magnification beyond the resolving limit only enlarges the blur", true, "Once two points are below the resolving limit, they merge into one spot. Extra magnification makes that spot bigger but does not separate the points."),
+          c("The microscope is too cheap", false, "Cost is not the cause. The limit is set by resolution and the wavelength used."),
+          c("The specimen is too colourful", false, "Colour does not cause blur. Resolution is the limit."),
+          c("The light is too bright", false, "Brightness can be adjusted. The blur comes from the resolving limit."),
+        ]),
+      },
+      {
+        heading: "The magnification equation is a ratio, and the units must match",
+        paragraphs: [
+          "The relationship is magnification = image size ÷ actual size. Rearranged, image size = magnification × actual size, and actual size = image size ÷ magnification.",
+          "The image and actual lengths must be measured in the same unit before dividing, because the units cancel and leave a pure number. Dividing 60 mm by 30 µm without converting gives a meaningless value 1,000 times too large.",
+          "The common units are millimetres, micrometres and nanometres. One millimetre is 1,000 micrometres, and one micrometre is 1,000 nanometres. A cell 30 µm wide is 0.03 mm or 30,000 nm.",
+        ],
+        keyTerms: ["image size", "actual size", "micrometre"],
+        question: "A cell is 30 µm wide and its image is 60 mm wide. What is the magnification?",
+        choices: [
+          c("×2,000", true, "Convert 60 mm to µm: 60 × 1,000 = 60,000 µm. Magnification = image ÷ actual = 60,000 ÷ 30 = 2,000."),
+          c("×2", false, "That divides 60 by 30 without converting mm to µm. Convert both lengths to the same unit."),
+          c("×200", false, "Check the conversion: 60 mm = 60,000 µm, so 60,000 ÷ 30 = 2,000."),
+          c("×20,000", false, "That is ten times too large. 60 mm = 60,000 µm, and 60,000 ÷ 30 = 2,000."),
+        ],
+        why: "Convert 60 mm to µm: 60 × 1,000 = 60,000 µm. Magnification = image ÷ actual = 60,000 ÷ 30 = 2,000.",
+        rule: "Magnification = image size ÷ actual size; convert both lengths to the same unit before dividing.",
+        quickGo: q("How many micrometres are in 1 millimetre?", [
+          c("1,000", true, "One millimetre is 1,000 micrometres. One micrometre is 1,000 nanometres."),
+          c("100", false, "There are 1,000 micrometres in a millimetre, not 100."),
+          c("10", false, "There are 1,000 micrometres in a millimetre, not 10."),
+          c("10,000", false, "There are 1,000 micrometres in a millimetre, not 10,000."),
+        ]),
+        formula: {
+          notation: "magnification = image size ÷ actual size",
+          meaning: "Image size and actual size must be in the same unit. The units cancel, so magnification has no unit.",
+          example: "30 µm cell, 60 mm image: 60 mm = 60,000 µm; 60,000 ÷ 30 = ×2,000.",
+        },
+      },
+      {
+        heading: "The light microscope uses lenses and visible light",
+        paragraphs: [
+          "A light microscope passes visible light through a thin specimen. The objective lens, close to the specimen, forms a magnified image, and the eyepiece lens magnifies that image again. The total magnification is the objective magnification multiplied by the eyepiece magnification.",
+          "Visible light has a wavelength of roughly 0.4 to 0.7 µm, which sets a practical resolution limit near 0.2 µm. That is enough to see a cell, its nucleus, chloroplasts and some vacuoles, but not ribosomes or the internal membranes of mitochondria.",
+          "The maximum useful magnification is usually quoted as about ×1,500; beyond that, the image grows but no new detail appears. The great advantage of the light microscope is that it can view living specimens in colour, often with relatively simple preparation and stains.",
+        ],
+        keyTerms: ["light microscope", "objective lens", "eyepiece lens"],
+        question: "A microscope has a ×40 objective and a ×10 eyepiece. What is the total magnification?",
+        choices: [
+          c("×400", true, "Total magnification = objective × eyepiece = 40 × 10 = 400."),
+          c("×50", false, "That adds 40 and 10. The magnifications multiply: 40 × 10 = 400."),
+          c("×30", false, "That subtracts 10 from 40. The magnifications multiply: 40 × 10 = 400."),
+          c("×4,000", false, "That is ten times too large. 40 × 10 = 400."),
+        ],
+        why: "Total magnification = objective × eyepiece = 40 × 10 = 400.",
+        rule: "A light microscope uses glass lenses and visible light, resolves to about 0.2 µm, and can view living, coloured specimens.",
+        quickGo: q("Why can a light microscope not see ribosomes?", [
+          c("Ribosomes are below the light microscope's resolution limit of about 0.2 µm", true, "Ribosomes are about 20 nm across, far below the resolution limit set by visible light. Extra magnification cannot separate them."),
+          c("Ribosomes are too colourful", false, "Colour is not the problem. Ribosomes are below the resolution limit."),
+          c("Ribosomes are too large", false, "Ribosomes are very small, about 20 nm across. They are below the resolution limit."),
+          c("Ribosomes are not in cells", false, "Ribosomes are in cells. They are too small for a light microscope to resolve."),
+        ]),
+      },
+      {
+        heading: "The electron microscope uses a beam, electromagnets and a vacuum",
+        paragraphs: [
+          "An electron microscope uses a beam of electrons instead of light. Glass lenses would absorb or scatter electrons, so the beam is focused by electromagnets. The whole column must be evacuated because electrons collide with gas molecules in air.",
+          "Electrons have a much shorter wavelength than visible light, so the resolving power is far greater: a transmission electron microscope can resolve structures on the order of 0.1 nm, and a scanning electron microscope resolves surface detail at a few nanometres.",
+          "Both require extensive preparation: the specimen is fixed, dehydrated, embedded and often stained with heavy metals, and it is placed in a vacuum. Living cells cannot survive this process, and the preparation can introduce artefacts that were not present in the living specimen.",
+        ],
+        keyTerms: ["electron microscope", "electromagnets", "vacuum"],
+        question: "Why must an electron microscope operate in a vacuum?",
+        choices: [
+          c("Electrons collide with gas molecules in air and the beam would spread", true, "Electrons collide with gas molecules in air, which would scatter the beam. The column must be evacuated so the electrons can travel to the specimen."),
+          c("To keep the specimen alive", false, "The specimen is fixed and dehydrated, not alive. The vacuum is needed so electrons do not collide with air molecules."),
+          c("To make the image colourful", false, "Electron micrographs are usually black and white. The vacuum is for the electron beam."),
+          c("To magnify the beam", false, "Electromagnets focus the beam. The vacuum stops electrons colliding with air."),
+        ],
+        why: "Electrons collide with gas molecules in air, which would scatter the beam. The column must be evacuated so the electrons can travel to the specimen.",
+        rule: "An electron microscope uses a beam of electrons focused by electromagnets in a vacuum; it resolves much smaller structures but requires fixed, non-living specimens.",
+        quickGo: q("Why can an electron microscope not watch living cells?", [
+          c("The specimen must be fixed, dehydrated and placed in a vacuum", true, "Electron microscopy requires fixed, dehydrated, heavy-metal-stained specimens in a vacuum. Living cells cannot survive that preparation."),
+          c("It uses visible light", false, "It uses a beam of electrons, not visible light. The vacuum and preparation prevent living cells."),
+          c("It has no detector", false, "It has a detector. Living cells cannot survive the vacuum and preparation."),
+          c("It cannot magnify enough", false, "It magnifies and resolves far more than a light microscope. The problem is the vacuum and preparation."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain the difference between magnification and resolution?",
+      "Can you use the magnification equation with matching units?",
+      "Can you describe the light microscope and its limits?",
+      "Can you describe the electron microscope and why it needs a vacuum?",
+    ],
+  },
+
+  biodiversity: {
+    hook:
+      "A mown lawn may contain a dozen kinds of plant and still support far less life than a nearby hedgerow. The lawn's plants are mostly the same few grasses, cut to the same height, with little shelter and few flowers. The hedgerow has more layers, more variation within each species and many more places to feed, nest and hide.",
+    why:
+      "Biological diversity is usually described at three connected levels. Genetic diversity is the variation in inherited information within a species. Species diversity is the number of species in a community together with their relative abundance. Ecosystem diversity is the range of habitats and the interactions among them across a landscape.",
+    sections: [
+      {
+        heading: "Variety exists at three connected levels",
+        paragraphs: [
+          "Genetic diversity is the variety of alleles within a population. It is the raw material on which natural selection acts, and it can differ greatly between two populations that look alike.",
+          "Species diversity combines two measurements: species richness and evenness. Species richness is the number of different species present. Evenness describes how individuals are divided among those species.",
+          "Ecosystem diversity adds a larger scale: a landscape with a river, reedbed, woodland and dry meadow contains more kinds of habitat, and more ways of life, than a landscape of the same area given over to one uniform field.",
+        ],
+        keyTerms: ["genetic diversity", "species richness", "evenness", "ecosystem diversity"],
+        question: "What is species richness?",
+        choices: [
+          c("The number of different species present", true, "Species richness is the number of different species present. Evenness describes how individuals are divided among them, and together they make species diversity."),
+          c("How evenly individuals are divided among species", false, "That is evenness. Species richness is the number of different species present."),
+          c("The variety of alleles within a population", false, "That is genetic diversity. Species richness is the number of species present."),
+          c("The range of habitats in a landscape", false, "That is ecosystem diversity. Species richness is the number of species in a community."),
+        ],
+        why: "Species richness is the number of different species present. Evenness describes how individuals are divided among them, and together they make species diversity.",
+        rule: "Biodiversity has three levels: genetic diversity within a species, species diversity in a community, and ecosystem diversity across a landscape.",
+        quickGo: q("Two ponds both contain five species. Pond A has roughly equal numbers of each; Pond B is 90% one species. Which is more diverse?", [
+          c("Pond A, because its species are more evenly represented", true, "Species diversity depends on both richness and evenness. Both ponds have the same richness, but Pond A has higher evenness."),
+          c("Pond B, because one species dominates", false, "Dominance lowers evenness. Pond A has a more even distribution, so it is more diverse."),
+          c("They are equally diverse because both have five species", false, "Species richness is the same, but evenness differs. Pond A is more diverse."),
+          c("Neither, because diversity is only genetic", false, "Species diversity is one level of biodiversity. Pond A is more diverse in species evenness."),
+        ]),
+      },
+      {
+        heading: "Variety provides insurance, not a guarantee",
+        paragraphs: [
+          "A community with many species is not automatically stable, but it often has more capacity to absorb a disturbance. Different species respond to heat, drought, disease or a change in water level in different ways, so a community with a wider range of responses is less likely to lose all of its functions at once. Ecologists call this response diversity.",
+          "Functional redundancy adds another layer: several species may perform a similar role, such as pollination or decomposition, so the loss of one does not immediately remove the process entirely. The protection is partial, and a community can still cross a threshold if the disturbance is severe or sustained.",
+          "The same argument applies within a species. Genetic variation allows some individuals to tolerate a new disease, a warmer period or a change in food supply. Diversity also underpins ecosystem services such as pollination, pest control, soil formation, flood regulation, carbon storage and the provisioning of food, timber and medicines.",
+        ],
+        keyTerms: ["response diversity", "functional redundancy", "ecosystem services"],
+        question: "Why can genetic diversity help a population survive a new disease?",
+        choices: [
+          c("Some individuals may carry alleles that tolerate the disease", true, "Genetic diversity means individuals differ in their alleles. Some may tolerate a new disease, and their offspring can carry those alleles forward."),
+          c("It makes every individual immune", false, "Genetic diversity does not make every individual immune. It means some variants may tolerate the disease."),
+          c("It increases the population size", false, "Genetic diversity is about variation in alleles, not population size."),
+          c("It stops mutations from happening", false, "Mutations still happen. Genetic diversity provides variants that may help the population respond."),
+        ],
+        why: "Genetic diversity means individuals differ in their alleles. Some may tolerate a new disease, and their offspring can carry those alleles forward.",
+        rule: "Diversity gives communities and populations more ways to respond to change, but it is not an absolute guarantee of stability.",
+        quickGo: q("What are ecosystem services?", [
+          c("Practical benefits from nature such as pollination, flood regulation and food", true, "Ecosystem services are the practical benefits ecosystems provide, such as pollination, pest control, soil formation, flood regulation, carbon storage, food, timber and medicines."),
+          c("The number of species in a habitat", false, "That is species richness. Ecosystem services are the benefits nature provides."),
+          c("The genetic variation in a population", false, "That is genetic diversity. Ecosystem services are practical benefits from ecosystems."),
+          c("The variety of habitats in a landscape", false, "That is ecosystem diversity. Ecosystem services are the benefits those habitats provide."),
+        ]),
+      },
+      {
+        heading: "A survey is evidence only when its method is stated",
+        paragraphs: [
+          "Species richness can be estimated by recording the species present in a sample, but the result depends on the area sampled, the time of year, the effort spent looking and the skill of the observer.",
+          "Quadrats make sampling more comparable when they are placed randomly, used repeatedly and applied to the same area at the same time of year. Random sampling matters because an observer who chooses a frame position may unconsciously choose a flower-rich patch or avoid a nettle bed.",
+          "A quadrat can be used to count individuals or estimate percentage cover. If the quadrats are each half a square metre, the mean count per quadrat is not yet a density per square metre; it must be divided by the quadrat's area. For example, a mean of fifteen daisies in a half-square-metre quadrat gives thirty daisies per square metre.",
+        ],
+        keyTerms: ["quadrat", "random sampling", "density"],
+        question: "Mean count is 15 daisies per 0.5 m² quadrat. What is the density per m²?",
+        choices: [
+          c("30 per m²", true, "Density = mean count ÷ quadrat area = 15 ÷ 0.5 = 30 per m²."),
+          c("15 per m²", false, "That is the mean per quadrat, not per square metre. Divide by 0.5 to get 30 per m²."),
+          c("7.5 per m²", false, "That multiplies by 0.5 instead of dividing. Density = 15 ÷ 0.5 = 30 per m²."),
+          c("0.033 per m²", false, "That divides the area by the count. Density = count ÷ area = 30 per m²."),
+        ],
+        why: "Density = mean count ÷ quadrat area = 15 ÷ 0.5 = 30 per m².",
+        rule: "A survey is evidence only when its area, season, effort and method are stated, and quadrats are placed randomly.",
+        quickGo: q("Why should quadrats be placed randomly?", [
+          c("To avoid the observer choosing patches that bias the estimate", true, "An observer who chooses the frame position may unconsciously choose a flower-rich patch or avoid a nettle bed. Random placement reduces this bias."),
+          c("To make the survey faster", false, "Random placement is about reducing bias, not speed."),
+          c("To increase the number of species", false, "Placing quadrats does not create species. Random placement makes the estimate more representative."),
+          c("To change the quadrat area", false, "Random placement does not change the area. It reduces bias in where samples are taken."),
+        ]),
+        formula: {
+          notation: "density = mean count per quadrat ÷ quadrat area",
+          meaning: "Density is the number of individuals per square metre. Divide the mean count in each quadrat by the area of the quadrat in m².",
+          example: "15 daisies ÷ 0.5 m² = 30 daisies per m².",
+        },
+      },
+      {
+        heading: "Conservation has to act on the pressure",
+        paragraphs: [
+          "Habitat loss is often the largest pressure, but it is not the only one. Fragmentation leaves small patches that may hold small populations and offer little movement between them. Overexploitation removes adults faster than a population can replace them.",
+          "Nutrient pollution can trigger eutrophication, in which an algal bloom dies, decomposers consume oxygen and fish suffocate. Invasive species can compete with, prey on or infect native organisms, and climate change can shift the conditions to which a species is adapted.",
+          "Protected areas can be valuable, especially when they are large, well managed and connected to other habitat. A corridor can allow movement between patches, a quota can limit the number of adults removed, and a biosecurity rule can stop an invasive species from arriving. Conservation also has to be monitored.",
+        ],
+        keyTerms: ["habitat loss", "eutrophication", "invasive species", "corridor"],
+        question: "What causes eutrophication?",
+        choices: [
+          c("Nutrient pollution leads to an algal bloom, then decomposers use up oxygen", true, "Fertiliser runoff adds nitrate and phosphate to water. This causes an algal bloom; when the algae die, decomposers consume oxygen and fish may suffocate."),
+          c("Too many predators eat the plants", false, "Eutrophication is caused by nutrient pollution, not by predators."),
+          c("A dam slows the river", false, "A dam changes flow and sediment, but eutrophication is caused by excess nutrients."),
+          c("An invasive species arrives", false, "Invasive species are a separate pressure. Eutrophication is caused by nutrient pollution."),
+        ],
+        why: "Fertiliser runoff adds nitrate and phosphate to water. This causes an algal bloom; when the algae die, decomposers consume oxygen and fish may suffocate.",
+        rule: "Conservation has to identify the pressure and act on it; a reserve, seed bank or tree-planting scheme helps only when it addresses the cause of the decline.",
+        quickGo: q("Why is a protected reserve not always enough to save a species?", [
+          c("The pressure may operate outside the boundary", true, "A reserve protects only the area inside its boundary. Pollution, hunting, invasive species or climate change may cross the boundary or act elsewhere."),
+          c("Reserves never protect anything", false, "Reserves can protect habitat. They are not always enough when the pressure operates outside."),
+          c("Species cannot live inside reserves", false, "Species can live in reserves. The problem is pressures that cross the boundary."),
+          c("Reserves always increase pollution", false, "Reserves do not create pollution. They may not stop pollution from outside."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you describe the three levels of biodiversity?",
+      "Can you explain how diversity supports stability and ecosystem services?",
+      "Can you describe how to sample a population with quadrats?",
+      "Can you explain how conservation acts on the pressure?",
+    ],
+  },
+
+  circulation: {
+    hook:
+      "A heart can be full of blood and still be failing. In a myocardial infarction, the chambers may contain enough blood to pump, but the muscular wall itself is being starved of oxygen because one of the coronary arteries is blocked. The heart is not a bag that pushes whatever happens to be inside it; it is a muscular pump that needs its own blood supply, its own valves and a coordinated electrical signal.",
+    why:
+      "The circulatory system is a transport network organised around a pressure difference. The right side of the heart receives deoxygenated blood from the body and pumps it to the lungs, where oxygen enters and carbon dioxide leaves. The left side receives oxygenated blood from the lungs and pumps it to the body. Because the blood passes through the heart on the way to the lungs and again on the way to the body, this is called double circulation.",
+    sections: [
+      {
+        heading: "Double circulation is two circuits in series",
+        paragraphs: [
+          "The heart has four chambers. The right atrium receives deoxygenated blood from the body through the superior and inferior vena cavae. It contracts and pushes blood through the tricuspid valve into the right ventricle. The right ventricle contracts and pushes blood through the pulmonary valve into the pulmonary artery, which carries it to the lungs.",
+          "In the lungs, blood picks up oxygen and releases carbon dioxide across the alveolar-capillary membrane. Oxygenated blood returns through the pulmonary veins to the left atrium. It passes through the bicuspid valve into the left ventricle, which contracts and ejects it through the aortic valve into the aorta and around the body.",
+          "This is double circulation because the blood passes through the heart twice in one complete circuit: once on the pulmonary side and once on the systemic side. The two circuits are in series, so the two sides must pump the same volume over time. The left ventricle has a much thicker muscular wall because the systemic circulation is long and must overcome greater resistance.",
+        ],
+        keyTerms: ["double circulation", "atrium", "ventricle", "pulmonary artery"],
+        question: "Why is the left ventricle wall thicker than the right ventricle wall?",
+        choices: [
+          c("It must pump blood around the whole body at higher pressure", true, "The left ventricle pumps blood through the long systemic circulation, which has greater resistance. The right ventricle pumps to the nearby lungs at lower pressure."),
+          c("It pumps blood to the lungs at lower pressure", false, "The right ventricle pumps blood to the lungs at lower pressure. The left ventricle pumps to the body at higher pressure."),
+          c("It holds more blood", false, "The wall is thicker because the systemic circulation has greater resistance, not because it holds more blood."),
+          c("It contains more valves", false, "Both sides have valves. The thicker wall is about pressure and resistance."),
+        ],
+        why: "The left ventricle pumps blood through the long systemic circulation, which has greater resistance. The right ventricle pumps to the nearby lungs at lower pressure.",
+        rule: "Double circulation means blood passes through the heart twice: the right side pumps it to the lungs and the left side pumps it to the body.",
+        quickGo: q("Which vessel carries oxygenated blood from the lungs to the heart?", [
+          c("Pulmonary vein", true, "The pulmonary vein carries oxygenated blood from the lungs to the left atrium. The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs."),
+          c("Pulmonary artery", false, "The pulmonary artery carries deoxygenated blood from the heart to the lungs. The pulmonary vein returns oxygenated blood."),
+          c("Aorta", false, "The aorta carries oxygenated blood from the left ventricle to the body."),
+          c("Vena cava", false, "The vena cava carries deoxygenated blood from the body to the right atrium."),
+        ]),
+      },
+      {
+        heading: "Vessel structure follows pressure and exchange",
+        paragraphs: [
+          "An artery receives blood directly from the heart during systole, so it must withstand a pressure wave without bursting. Its wall has a thick tunica media containing elastic fibres and smooth muscle, and its lumen is relatively narrow.",
+          "Veins carry blood back at low pressure. Their walls are thinner and less elastic, and their lumens are wider, so they offer less resistance and can hold a large volume of blood. Many veins contain pocket valves that prevent backflow when the pressure falls.",
+          "A capillary is an exchange vessel. Its wall is one cell thick, so the diffusion distance between blood and tissue fluid is very short. The total cross-sectional area of all capillaries is much larger than that of the aorta, so blood velocity falls, giving more time for diffusion.",
+        ],
+        keyTerms: ["artery", "vein", "capillary", "lumen"],
+        question: "Why are capillary walls one cell thick?",
+        choices: [
+          c("To give a short diffusion distance for exchange", true, "Capillaries are exchange vessels. A one-cell-thick wall shortens the diffusion distance between blood and tissue fluid."),
+          c("To withstand high pressure", false, "Arteries have thick walls for high pressure. Capillaries have thin walls for exchange."),
+          c("To carry blood back to the heart", false, "Veins return blood to the heart. Capillaries are exchange vessels."),
+          c("To contain valves", false, "Veins often contain valves. Capillaries have one-cell-thick walls for exchange."),
+        ],
+        why: "Capillaries are exchange vessels. A one-cell-thick wall shortens the diffusion distance between blood and tissue fluid.",
+        rule: "Arteries carry blood away from the heart under high pressure, veins return it at low pressure with valves, and capillaries provide a thin exchange surface with slow flow.",
+        quickGo: q("Why do veins have valves?", [
+          c("To prevent backflow when pressure falls", true, "Veins carry blood at low pressure. Pocket valves prevent backflow, especially in the legs, and work with the squeezing of skeletal muscles."),
+          c("To increase pressure from the heart", false, "Veins return blood at low pressure. Valves prevent backflow."),
+          c("To make blood flow faster", false, "Valves prevent backflow. They do not pump blood or make it flow faster."),
+          c("To exchange gases", false, "Capillaries exchange gases. Vein valves prevent backflow."),
+        ]),
+      },
+      {
+        heading: "The cardiac cycle is a coordinated sequence of pressure changes",
+        paragraphs: [
+          "In diastole, the atria and ventricles relax. Pressure in the ventricles falls below atrial pressure, so the atrioventricular valves open and blood flows passively from the atria into the ventricles. Near the end of diastole, the atria contract and complete ventricular filling.",
+          "In ventricular systole, the ventricles contract. Pressure rises rapidly, the atrioventricular valves close, and the first heart sound is produced. When ventricular pressure exceeds the pressure in the aorta and pulmonary artery, the semilunar valves open and blood is ejected.",
+          "As the ventricles relax, pressure falls, the semilunar valves close to prevent backflow, and the second heart sound is produced. The rhythm is initiated by the sinoatrial node, the pacemaker, in the wall of the right atrium. Cardiac output is stroke volume multiplied by heart rate.",
+        ],
+        keyTerms: ["diastole", "systole", "sinoatrial node", "valves"],
+        question: "What happens during ventricular systole?",
+        choices: [
+          c("The ventricles contract and eject blood through the semilunar valves", true, "During ventricular systole, the ventricles contract. Pressure rises, the atrioventricular valves close, and when ventricular pressure exceeds arterial pressure the semilunar valves open and blood is ejected."),
+          c("The ventricles relax and fill with blood", false, "That is diastole. During systole the ventricles contract and eject blood."),
+          c("The atria contract only", false, "Atrial systole happens near the end of diastole. Ventricular systole is the contraction of the ventricles."),
+          c("The semilunar valves close and prevent ejection", false, "The semilunar valves open during ventricular systole. They close when the ventricles relax."),
+        ],
+        why: "During ventricular systole, the ventricles contract. Pressure rises, the atrioventricular valves close, and when ventricular pressure exceeds arterial pressure the semilunar valves open and blood is ejected.",
+        rule: "The cardiac cycle is a pressure sequence in which valves open and close passively, while the sinoatrial node sets the rhythm.",
+        quickGo: q("What is cardiac output if stroke volume is 70 mL and heart rate is 70 bpm?", [
+          c("4.9 L/min", true, "Cardiac output = stroke volume × heart rate = 70 mL × 70 bpm = 4,900 mL/min = 4.9 L/min."),
+          c("1.0 L/min", false, "That adds the numbers. Cardiac output is stroke volume × heart rate = 4.9 L/min."),
+          c("140 mL/min", false, "That adds 70 and 70. Multiply them: 70 × 70 = 4,900 mL/min."),
+          c("0.49 L/min", false, "That is ten times too small. 70 × 70 = 4,900 mL/min = 4.9 L/min."),
+        ]),
+        formula: {
+          notation: "cardiac output = stroke volume × heart rate",
+          meaning: "Stroke volume is the volume ejected in one beat, in mL. Heart rate is the number of beats per minute. Cardiac output is the volume pumped per minute.",
+          example: "70 mL × 70 bpm = 4,900 mL/min = 4.9 L/min.",
+        },
+      },
+      {
+        heading: "The heart muscle needs its own blood supply",
+        paragraphs: [
+          "The blood inside the ventricles does not nourish the ventricular muscle. The myocardium is too thick for oxygen to diffuse from the chamber to every muscle cell, so it is supplied by the coronary arteries, which branch from the aorta just above the aortic valve.",
+          "If a coronary artery is narrowed by atherosclerosis, the muscle downstream receives less oxygen, especially when demand rises. This can cause angina, a chest pain brought on by exertion and relieved by rest.",
+          "If the plaque ruptures and a blood clot completely blocks the artery, the muscle cells beyond the blockage are deprived of oxygen and may die. This is a myocardial infarction, commonly called a heart attack. The damage is to the heart muscle, not to the blood inside the chambers.",
+        ],
+        keyTerms: ["coronary arteries", "myocardial infarction", "atherosclerosis"],
+        question: "What causes a myocardial infarction?",
+        choices: [
+          c("A coronary artery is blocked and the heart muscle is starved of oxygen", true, "The heart muscle is supplied by the coronary arteries. If one is blocked by a clot, the muscle downstream is deprived of oxygen and may die, even though the chambers still contain blood."),
+          c("The heart chambers run out of blood", false, "The chambers can be full. The problem is the blood supply to the heart muscle through the coronary arteries."),
+          c("The lungs stop exchanging gases", false, "The lungs exchange gases. A myocardial infarction is caused by a blocked coronary artery."),
+          c("The valves stop opening", false, "Valve problems are different. A myocardial infarction is caused by a blocked coronary artery."),
+        ],
+        why: "The heart muscle is supplied by the coronary arteries. If one is blocked by a clot, the muscle downstream is deprived of oxygen and may die, even though the chambers still contain blood.",
+        rule: "The heart muscle is supplied by the coronary arteries, so a blockage can cause a heart attack even when the chambers are full of blood.",
+        quickGo: q("Why does angina happen during exercise but not at rest?", [
+          c("The narrowed coronary artery can supply enough blood at rest but not during exertion", true, "A narrowed coronary artery can deliver enough oxygen at rest. During exercise the heart muscle needs more oxygen, and the narrowed vessel cannot supply it."),
+          c("The heart stops beating during exercise", false, "The heart beats faster during exercise. Angina is chest pain from reduced blood supply to the heart muscle."),
+          c("The blood inside the heart runs out", false, "The chambers still contain blood. Angina is caused by a narrowed coronary artery."),
+          c("The lungs stop working", false, "The lungs still exchange gases. Angina is caused by reduced blood flow to the heart muscle."),
+        ]),
+      },
+      {
+        heading: "Blood is a transport medium with several jobs",
+        paragraphs: [
+          "Blood is a liquid tissue. Plasma is the straw-coloured liquid that carries dissolved glucose, amino acids, ions, hormones, urea, carbon dioxide and plasma proteins.",
+          "Red blood cells are packed with haemoglobin, which picks up oxygen in the lungs and gives it up in tissues where the oxygen concentration is lower. The biconcave shape gives a large surface area for diffusion and allows the cell to squeeze through capillaries.",
+          "White blood cells defend the body. Some engulf pathogens by phagocytosis, while lymphocytes produce antibodies or coordinate other immune responses. Platelets are cell fragments that help form clots when a vessel is damaged.",
+        ],
+        keyTerms: ["plasma", "haemoglobin", "platelets"],
+        question: "What is the main job of red blood cells?",
+        choices: [
+          c("To carry oxygen using haemoglobin", true, "Red blood cells are packed with haemoglobin, which binds oxygen in the lungs and releases it in tissues. White blood cells produce antibodies, and platelets help clotting."),
+          c("To produce antibodies", false, "Lymphocytes, a type of white blood cell, produce antibodies. Red blood cells carry oxygen."),
+          c("To form blood clots", false, "Platelets help form clots. Red blood cells carry oxygen."),
+          c("To carry urea only", false, "Plasma carries urea and many other substances. Red blood cells carry oxygen."),
+        ],
+        why: "Red blood cells are packed with haemoglobin, which binds oxygen in the lungs and releases it in tissues. White blood cells produce antibodies, and platelets help clotting.",
+        rule: "Blood transports oxygen, nutrients, carbon dioxide, hormones, heat and waste; it also defends the body and helps it clot.",
+        quickGo: q("What do platelets do?", [
+          c("Help form clots when a vessel is damaged", true, "Platelets are cell fragments that help form clots when a vessel is damaged. Red blood cells carry oxygen, and white blood cells defend the body."),
+          c("Carry oxygen", false, "Red blood cells carry oxygen. Platelets help clotting."),
+          c("Produce antibodies", false, "Lymphocytes produce antibodies. Platelets help clotting."),
+          c("Carry glucose", false, "Plasma carries glucose. Platelets help clotting."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain double circulation?",
+      "Can you compare arteries, veins and capillaries?",
+      "Can you describe the cardiac cycle and calculate cardiac output?",
+      "Can you explain why the heart muscle needs coronary arteries?",
+      "Can you describe the jobs of plasma, red blood cells, white blood cells and platelets?",
+    ],
+  },
+
+  ecosystems: {
+    hook:
+      "A fallen oak trunk can look like the end of a life, but it is also a crowded nursery. Beetle larvae tunnel through the wood, fungi spread threads through the damp fibres, bacteria break the remains into simpler compounds, and birds visit to hunt the insects. The carbon that the tree once took from the air is slowly returning to the atmosphere, while mineral ions that were locked in its tissues are entering the soil where another plant can use them.",
+    why:
+      "An ecosystem is a community of organisms together with the non-living conditions around it. Its living parts are linked by feeding relationships, and its non-living parts supply water, oxygen, minerals and a place to live. Energy and matter behave differently inside that system: energy is captured, transferred and eventually lost as heat, while the atoms of matter are reused.",
+    sections: [
+      {
+        heading: "An ecosystem is a community and its non-living surroundings",
+        paragraphs: [
+          "Ecologists use a series of nested terms. A population is all the individuals of one species living in a defined area. A community is all the populations of different species that live and interact there. A habitat is the particular place where an organism lives.",
+          "An ecosystem is the community together with the non-living environment with which it exchanges energy and matter. The non-living, or abiotic, factors include light intensity, temperature, water availability, oxygen concentration, pH, mineral ion concentration and soil structure.",
+          "The living, or biotic, factors include predation, competition, disease, grazing and the availability of mates. The living and non-living parts are connected by exchanges: producers take in carbon dioxide and mineral ions, consumers eat other organisms, and decomposers break down dead tissue and waste.",
+        ],
+        keyTerms: ["population", "community", "ecosystem", "abiotic"],
+        question: "What is an ecosystem?",
+        choices: [
+          c("A community of organisms together with its non-living surroundings", true, "An ecosystem includes the community of organisms and the non-living environment with which it exchanges energy and matter. A population is one species; a community is all the species."),
+          c("All the individuals of one species in an area", false, "That is a population. An ecosystem includes all species and the non-living environment."),
+          c("Only the living organisms in an area", false, "That is a community. An ecosystem also includes the non-living environment."),
+          c("The place where one organism lives", false, "That is a habitat. An ecosystem includes the community and its non-living surroundings."),
+        ],
+        why: "An ecosystem includes the community of organisms and the non-living environment with which it exchanges energy and matter. A population is one species; a community is all the species.",
+        rule: "An ecosystem is a community of organisms together with the non-living conditions around it.",
+        quickGo: q("Which is an abiotic factor?", [
+          c("Water availability", true, "Abiotic factors are non-living conditions such as water availability, light, temperature and pH. Predation, competition and disease are biotic factors."),
+          c("Predation", false, "Predation is a biotic factor because it involves living organisms."),
+          c("Competition", false, "Competition is a biotic factor because it involves living organisms."),
+          c("Disease", false, "Disease is caused by living pathogens, so it is a biotic factor."),
+        ]),
+      },
+      {
+        heading: "Feeding links move energy in one direction",
+        paragraphs: [
+          "Producers, also called autotrophs, capture energy from sunlight and store it in organic compounds through photosynthesis. Consumers are heterotrophs: they cannot make their own organic food, so they obtain energy by eating other organisms.",
+          "The arrow in a food chain shows the direction in which energy moves, not the direction in which an animal looks. Grass → grasshopper → frog → snake means that energy passes from the grass to the grasshopper, then to the frog, then to the snake.",
+          "At each transfer, only a fraction of the energy becomes new biomass in the next trophic level. A commonly used working figure is about ten per cent. The rest is lost from the food chain as heat during respiration, in movement, growth and repair, and in uneaten parts, faeces and waste.",
+        ],
+        keyTerms: ["producer", "consumer", "trophic level", "food chain"],
+        question: "What does the arrow in a food chain show?",
+        choices: [
+          c("The direction in which energy moves", true, "The arrow shows the direction of energy transfer. Grass → grasshopper means energy passes from grass to grasshopper."),
+          c("The direction the animal is facing", false, "The arrow shows energy transfer, not the direction an animal faces."),
+          c("The direction of energy loss as heat", false, "Energy is lost as heat at every transfer, but the arrow shows the transfer itself."),
+          c("The size of the organism", false, "The arrow shows energy transfer, not size."),
+        ],
+        why: "The arrow shows the direction of energy transfer. Grass → grasshopper means energy passes from grass to grasshopper.",
+        rule: "Energy moves in one direction along feeding links, and only a fraction passes to the next trophic level.",
+        quickGo: q("Why are food chains usually short?", [
+          c("Most energy is lost at each transfer, so little reaches the top", true, "At each transfer only about ten per cent of the energy becomes new biomass. After several transfers, little energy remains for a top predator, so food chains are usually short."),
+          c("Top predators are too large", false, "Food chains are short because energy is lost at each transfer, not because predators are large."),
+          c("There are not enough plants", false, "Plants capture energy, but most of it is lost at each transfer. That is why food chains are short."),
+          c("Energy is recycled back to producers", false, "Energy is not recycled. It is lost as heat and must be replaced by the sun."),
+        ]),
+        formula: {
+          notation: "producers 20,000 kJ → primary consumers 2,000 kJ → secondary consumers 200 kJ",
+          meaning: "About ten per cent of the energy available at one trophic level becomes biomass at the next. Energy is lost as heat, movement and waste.",
+          example: "20,000 kJ → 2,000 kJ → 200 kJ → 20 kJ.",
+        },
+      },
+      {
+        heading: "Matter is recycled through living and non-living reservoirs",
+        paragraphs: [
+          "The carbon cycle moves carbon between the atmosphere, the ocean, living organisms, soil and fossil fuel deposits. Photosynthesis removes carbon dioxide from the atmosphere or water and fixes it into glucose. Respiration in plants, animals and decomposers releases carbon dioxide back to the environment.",
+          "The water cycle is driven by energy from the sun and by gravity. Heat evaporates water, plants lose water vapour through transpiration, vapour rises and condenses into clouds, and precipitation returns water to the surface.",
+          "The nitrogen cycle is more chemically varied because atmospheric nitrogen gas is very unreactive. Nitrogen-fixing bacteria convert nitrogen gas into ammonia or ammonium. Nitrifying bacteria convert ammonium into nitrite and nitrate, which plants can absorb. Denitrifying bacteria convert nitrate back to nitrogen gas in waterlogged, low-oxygen conditions.",
+        ],
+        keyTerms: ["carbon cycle", "nitrogen cycle", "nitrogen-fixing bacteria"],
+        question: "Which process removes carbon dioxide from the atmosphere and fixes it into glucose?",
+        choices: [
+          c("Photosynthesis", true, "Photosynthesis takes carbon dioxide from the atmosphere or water and fixes it into glucose. Respiration, decomposition and combustion release carbon dioxide back to the atmosphere."),
+          c("Respiration", false, "Respiration releases carbon dioxide. Photosynthesis removes it."),
+          c("Decomposition", false, "Decomposition releases carbon dioxide. Photosynthesis removes it."),
+          c("Combustion", false, "Combustion releases carbon dioxide. Photosynthesis removes it."),
+        ],
+        why: "Photosynthesis takes carbon dioxide from the atmosphere or water and fixes it into glucose. Respiration, decomposition and combustion release carbon dioxide back to the atmosphere.",
+        rule: "Carbon, water and nitrogen move between organisms and non-living reservoirs; decomposers release mineral ions and carbon dioxide that keep the cycles going.",
+        quickGo: q("Why do decomposers matter to producers?", [
+          c("They release mineral ions from dead matter that producers can use", true, "Decomposers break down dead tissue and waste, releasing carbon dioxide and mineral ions such as nitrate and phosphate. Producers need those ions to grow."),
+          c("They produce oxygen for plants", false, "Plants and algae produce oxygen. Decomposers release mineral ions and carbon dioxide."),
+          c("They fix nitrogen gas into nitrate", false, "Nitrogen-fixing bacteria fix nitrogen gas. Decomposers release ammonium and other ions from dead matter."),
+          c("They stop respiration", false, "Decomposers respire. They release carbon dioxide and mineral ions from dead matter."),
+        ]),
+      },
+      {
+        heading: "Interdependence makes disturbance travel",
+        paragraphs: [
+          "A food web is a map of dependence. This interdependence means a change at one point can reach organisms that are not directly connected to it. If a predator is removed, its prey may increase, and the plants or animals that the prey eats may decline.",
+          "Some species have an effect on the community that is much larger than their abundance would suggest; these are often called keystone species. Other species may be functionally redundant, meaning that several of them perform a similar role, so the loss of one does not immediately remove the process.",
+          "Disturbance can be natural or human. A storm, a drought, a disease, a fire, a dam, a fertiliser spill or the removal of dead wood can all alter the flows of energy and matter. Monitoring before and after a change is therefore part of understanding the ecosystem.",
+        ],
+        keyTerms: ["food web", "keystone species", "interdependence"],
+        question: "What is a keystone species?",
+        choices: [
+          c("A species with an effect on the community much larger than its abundance suggests", true, "A keystone species has an effect on the community that is much larger than its abundance would suggest. The term describes its role, not its size."),
+          c("The largest species in the ecosystem", false, "A keystone species is defined by its role, not its size. It can be small."),
+          c("The most abundant species", false, "Abundance is not the definition. A keystone species has a large effect relative to its abundance."),
+          c("A species that does not affect others", false, "A keystone species has a large effect on others in the community."),
+        ],
+        why: "A keystone species has an effect on the community that is much larger than its abundance would suggest. The term describes its role, not its size.",
+        rule: "Feeding webs are interdependent, so a disturbance can have direct and indirect effects that must be monitored.",
+        quickGo: q("Why can removing a predator change a whole community?", [
+          c("Its prey may increase and overeat the plants or animals below them", true, "Removing a predator can let its prey increase. The larger prey population may then reduce the plants or animals it eats, so the effect travels through the food web."),
+          c("The predator's prey always die out", false, "The prey may increase when the predator is removed, not die out."),
+          c("Decomposers stop working", false, "Decomposers still break down dead matter. The effect travels through feeding links."),
+          c("Energy stops entering the ecosystem", false, "Light still enters and producers still photosynthesise. Removing a predator changes feeding links."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you describe the levels of organisation in an ecosystem?",
+      "Can you explain how energy moves through a food chain?",
+      "Can you describe the carbon, water and nitrogen cycles?",
+      "Can you explain interdependence and keystone species?",
+    ],
+  },
+
+  evolution: {
+    hook:
+      "A hospital patient is given an antibiotic for a chest infection. Most of the bacteria in the patient's lungs are killed, and the patient begins to feel better. A few bacteria survive because they already carry a variant that the drug does not affect. Those survivors reproduce, and the population that remains is dominated by their descendants. The antibiotic did not teach the bacteria anything, and the patient's body did not become resistant.",
+    why:
+      "Evolution is a change in the inherited characteristics of a population over generations. At the level of genetics, it is a change in allele frequencies: the relative abundance of different versions of genes in a population's gene pool. Natural selection is one mechanism that can cause that change. Individuals vary, some variants leave more surviving offspring in a particular environment, and the alleles associated with those variants become more common.",
+    sections: [
+      {
+        heading: "Variation is inherited, and mutation is not a response to need",
+        paragraphs: [
+          "A population is a group of individuals of the same species living in the same area and able to interbreed. Its gene pool is the sum of the alleles carried by those individuals. Evolution occurs when the frequencies of alleles in that gene pool change across generations.",
+          "Heritable variation has several sources. Mutation changes the DNA sequence and can create a new allele. Meiosis produces gametes with different combinations of alleles through crossing over and independent assortment, and fertilisation combines two gametes at random.",
+          "A mutation is random with respect to whether it will be useful: most mutations are neutral or harmful, and a small minority happen to improve survival or reproduction in a particular environment. The environment does not cause the mutation that solves the problem; it determines whether the variant that already exists is favoured.",
+        ],
+        keyTerms: ["population", "gene pool", "mutation", "allele"],
+        question: "Why does a mutation not happen because an organism needs it?",
+        choices: [
+          c("Mutations are random and are not directed by the environment", true, "Mutations arise randomly when DNA changes. Most are neutral or harmful. The environment selects among variants that already exist; it does not cause the helpful one to appear."),
+          c("Organisms choose helpful mutations", false, "Organisms do not choose mutations. Mutations happen randomly."),
+          c("Mutations only happen in harmful conditions", false, "Mutations can happen in any condition. They are random, not a response to need."),
+          c("The environment writes new DNA", false, "The environment does not write DNA. It selects among variants that already exist."),
+        ],
+        why: "Mutations arise randomly when DNA changes. Most are neutral or harmful. The environment selects among variants that already exist; it does not cause the helpful one to appear.",
+        rule: "Evolution is a change in allele frequencies in a population's gene pool, caused by mechanisms such as natural selection and genetic drift.",
+        quickGo: q("What is a gene pool?", [
+          c("The sum of the alleles carried by all individuals in a population", true, "A population is a group of individuals of the same species. Its gene pool is the sum of the alleles carried by those individuals."),
+          c("All the individuals of one species in an area", false, "That is a population. The gene pool is the sum of its alleles."),
+          c("The DNA of one individual", false, "A gene pool is the sum of alleles across a population, not one individual."),
+          c("The physical traits of an organism", false, "Physical traits are the phenotype. The gene pool is the sum of alleles in a population."),
+        ]),
+      },
+      {
+        heading: "Natural selection changes the frequencies of alleles",
+        paragraphs: [
+          "Natural selection is the process in which a selection pressure makes some variants more likely than others to survive and reproduce. Predators, disease, competition for food, extremes of temperature and a drug used to treat an infection can all act as pressures.",
+          "The individuals that survive are not necessarily the strongest or the fastest; they are the ones that leave more surviving offspring in that environment. Fitness is a measure of reproductive success in a particular context, not a general score of physical power.",
+          "The sequence is variation, selection, inheritance and repetition. Variation already exists in the population. A selection pressure makes some variants more likely to survive and reproduce. The survivors pass their alleles to the next generation, so the frequencies of those alleles rise. The next generation still varies, and the process can continue.",
+          "Genetic drift is a different mechanism: a random change in allele frequencies, especially in small populations. It can make an allele more common or remove it entirely by chance, without the allele being better or worse.",
+        ],
+        keyTerms: ["natural selection", "selection pressure", "fitness", "genetic drift"],
+        question: "What does fitness mean in natural selection?",
+        choices: [
+          c("Reproductive success in a particular environment", true, "Fitness is a measure of how many surviving offspring an individual leaves in a particular environment. It is not a general score of physical power."),
+          c("Physical strength", false, "Fitness is not physical strength. It is reproductive success in a particular environment."),
+          c("Body size", false, "Body size can help or hurt depending on the environment. Fitness is reproductive success."),
+          c("The ability to run fast", false, "Speed can help in some environments, but fitness is measured by surviving offspring."),
+        ],
+        why: "Fitness is a measure of how many surviving offspring an individual leaves in a particular environment. It is not a general score of physical power.",
+        rule: "Natural selection changes allele frequencies when inherited variants that leave more surviving offspring become more common.",
+        quickGo: q("What is genetic drift?", [
+          c("A random change in allele frequencies, especially in small populations", true, "Genetic drift is a random change in allele frequencies, often caused by chance events in small populations. It does not require the allele to be better or worse."),
+          c("Selection for the strongest individuals", false, "That is not genetic drift. Drift is random and does not depend on the allele being better."),
+          c("A mutation caused by the environment", false, "Mutations arise randomly. Genetic drift is a random change in allele frequencies."),
+          c("The movement of alleles between species", false, "Genetic drift happens within a population. It is not movement between species."),
+        ]),
+      },
+      {
+        heading: "Antibiotic resistance is evolution in action",
+        paragraphs: [
+          "A population of bacteria usually contains variation in its genes, including genes involved in the cell wall, drug uptake, drug efflux or the target of an antibiotic. When an antibiotic is used, it kills or inhibits the bacteria that are susceptible.",
+          "Bacteria that already carry a variant that reduces the drug's effect are more likely to survive and reproduce. Their descendants inherit the resistance allele, and the frequency of that allele in the population rises. This is antibiotic resistance. The antibiotic is a selection pressure; it does not create the resistance allele.",
+          "Resistance can spread quickly because bacteria reproduce rapidly and can pass resistance genes between cells, sometimes on plasmids. Incomplete courses, unnecessary prescriptions and widespread use in agriculture can all increase the opportunity for resistant variants to survive and multiply.",
+        ],
+        keyTerms: ["antibiotic resistance", "plasmid", "selection pressure"],
+        question: "Why do resistant bacteria become more common after antibiotic use?",
+        choices: [
+          c("The antibiotic kills susceptible bacteria, leaving resistant ones to reproduce", true, "The antibiotic is a selection pressure. It kills susceptible bacteria, while bacteria that already carry a resistance variant survive and reproduce, so the resistance allele becomes more common."),
+          c("The antibiotic teaches bacteria to resist", false, "The antibiotic does not teach bacteria. It selects among variants that already exist."),
+          c("The patient's body makes resistant bacteria", false, "The patient's body does not make resistant bacteria. The bacteria already carry resistance variants that are selected."),
+          c("The antibiotic causes helpful mutations", false, "Mutations arise randomly. The antibiotic selects among existing variants; it does not cause helpful mutations."),
+        ],
+        why: "The antibiotic is a selection pressure. It kills susceptible bacteria, while bacteria that already carry a resistance variant survive and reproduce, so the resistance allele becomes more common.",
+        rule: "Antibiotic resistance evolves by natural selection: the drug removes susceptible bacteria and leaves resistant variants to multiply.",
+        quickGo: q("How can resistance genes spread between bacteria?", [
+          c("On plasmids passed between cells", true, "Bacteria reproduce rapidly and can pass resistance genes between cells, sometimes on plasmids. That horizontal transfer can move a resistance gene between species."),
+          c("Through the patient's immune system", false, "The immune system does not spread resistance genes between bacteria."),
+          c("By the antibiotic changing DNA", false, "The antibiotic does not change DNA. It selects bacteria that already carry resistance."),
+          c("Only from parent to daughter cell", false, "Resistance can also pass between cells on plasmids, not only from parent to daughter cell."),
+        ]),
+      },
+      {
+        heading: "Speciation follows isolation and reproductive separation",
+        paragraphs: [
+          "A species is often defined as a group of organisms that can interbreed to produce fertile offspring under natural conditions. Members of the same species usually share a gene pool, so alleles can move between populations when individuals mate.",
+          "If a population is divided by a physical barrier such as a mountain range, a river, a new road or a stretch of sea, the two groups can no longer exchange genes easily. This is geographic isolation. Each group then has its own gene pool and its own supply of new mutations.",
+          "Separated populations can diverge because they experience different selection pressures, because chance events affect their allele frequencies differently, and because new mutations arise independently. Reproductive isolation develops when the two groups can no longer interbreed successfully, and then they are separate species.",
+        ],
+        keyTerms: ["species", "reproductive isolation", "geographic isolation"],
+        question: "How does geographic isolation lead to speciation?",
+        choices: [
+          c("Separate gene pools diverge under different selection pressures and mutations until reproductive isolation", true, "A physical barrier stops gene flow. The separated populations have different selection pressures and mutations, so their gene pools diverge. When they can no longer interbreed successfully, they are separate species."),
+          c("The two groups immediately become different species", false, "Speciation takes many generations. Isolation starts the divergence; reproductive isolation comes later."),
+          c("Isolation prevents all mutations", false, "Mutations still happen independently in each population. They help the gene pools diverge."),
+          c("The groups share the same gene pool", false, "Isolation stops gene flow, so the groups have separate gene pools."),
+        ],
+        why: "A physical barrier stops gene flow. The separated populations have different selection pressures and mutations, so their gene pools diverge. When they can no longer interbreed successfully, they are separate species.",
+        rule: "Speciation follows isolation and divergence: separate gene pools accumulate differences until reproductive isolation.",
+        quickGo: q("What is reproductive isolation?", [
+          c("The two groups can no longer interbreed successfully", true, "Reproductive isolation means the groups can no longer interbreed successfully, for example because they breed at different times or produce infertile offspring. At that point they are separate species."),
+          c("The two groups live in different places", false, "That is geographic isolation. Reproductive isolation means they can no longer interbreed successfully."),
+          c("The two groups look different", false, "Looking different is not the definition. Reproductive isolation means they cannot interbreed successfully."),
+          c("The two groups have the same gene pool", false, "Reproductive isolation means separate gene pools. They no longer interbreed successfully."),
+        ]),
+      },
+      {
+        heading: "Several independent kinds of evidence support common ancestry",
+        paragraphs: [
+          "The fossil record provides evidence of organisms that lived in the past and of changes in form over time. Fossils can show transitional features, and their positions in rock layers give relative ages; radioactive dating can provide absolute ages.",
+          "Comparative anatomy provides another line of evidence. Homologous structures have the same underlying origin but may have different functions in different species, such as the bones in a human arm, a bat wing and a whale flipper.",
+          "Analogous structures, such as the wings of insects and birds, have similar functions but different origins; they are evidence of similar selection pressures, not of close ancestry. Embryonic development and the sequences of DNA and proteins add independent comparisons.",
+        ],
+        keyTerms: ["fossil record", "homologous structures", "analogous structures"],
+        question: "What do homologous structures such as a human arm and a bat wing show?",
+        choices: [
+          c("Shared ancestry with adaptation to different functions", true, "Homologous structures have the same underlying origin but may have different functions. Their similarities are evidence of shared ancestry; their differences reflect adaptation."),
+          c("Similar selection pressures with no shared ancestry", false, "That describes analogous structures. Homologous structures show shared ancestry."),
+          c("They are identical in function", false, "Homologous structures can have different functions. A bat wing and a human arm both have the same underlying bone pattern."),
+          c("They are made of different materials", false, "Homologous structures have the same underlying origin. Similarities are evidence of shared ancestry."),
+        ],
+        why: "Homologous structures have the same underlying origin but may have different functions. Their similarities are evidence of shared ancestry; their differences reflect adaptation.",
+        rule: "Fossils, homologous structures, embryos and DNA sequences give independent evidence for common ancestry.",
+        quickGo: q("What do analogous structures such as insect and bird wings show?", [
+          c("Similar selection pressures, not close ancestry", true, "Analogous structures have similar functions but different origins. They are evidence of similar selection pressures, not of close ancestry."),
+          c("Shared recent ancestry", false, "Analogous structures have different origins. They are not evidence of close ancestry."),
+          c("They are homologous", false, "Analogous structures have different origins. Homologous structures have the same underlying origin."),
+          c("They have no function", false, "Analogous structures have a similar function, such as flight, but different origins."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain why mutations are random and not driven by need?",
+      "Can you explain how natural selection changes allele frequencies?",
+      "Can you explain antibiotic resistance as natural selection?",
+      "Can you explain how isolation leads to speciation?",
+      "Can you describe the evidence for evolution?",
+    ],
+  },
+
+  genetics: {
+    hook:
+      "Two purple-flowered pea plants are crossed, and one of their offspring has white flowers. The white allele was present in both parents, but neither parent showed it. Nothing was blended away and nothing was lost: each parent carried one white allele alongside one purple allele, and the offspring happened to receive the white allele from both.",
+    why:
+      "DNA carries the instructions a cell uses to build and operate. A gene is a section of that DNA that specifies a product, usually a protein or a functional RNA. An allele is one version of a gene, and a diploid organism carries two alleles of each gene, one on each homologous chromosome. The pair of alleles is the genotype; the observable characteristic is the phenotype.",
+    sections: [
+      {
+        heading: "DNA, genes and alleles are different things",
+        paragraphs: [
+          "DNA is a double-stranded molecule whose sequence of bases stores information. In a eukaryotic cell, most of it is in the nucleus, packaged with proteins into chromosomes. A gene is a section of DNA that contains the instructions for a product, usually a protein; the position of that section on a chromosome is its locus.",
+          "An allele is one version of a gene. If the two alleles are identical, the organism is homozygous for that gene; if they differ, it is heterozygous. The combination of alleles is the genotype, while the phenotype is the observable or measurable characteristic that results.",
+          "A dominant allele is expressed in the phenotype when at least one copy is present. A recessive allele is expressed only when both copies are the recessive version. A heterozygous organism carrying one recessive allele is often called a carrier: it has the allele but does not show the recessive phenotype.",
+        ],
+        keyTerms: ["gene", "allele", "genotype", "phenotype", "homozygous", "heterozygous"],
+        question: "What is an allele?",
+        choices: [
+          c("One version of a gene", true, "A gene is a section of DNA that specifies a product. An allele is one version of that gene."),
+          c("A section of DNA that codes for a protein", false, "That is a gene. An allele is one version of a gene."),
+          c("The observable characteristic of an organism", false, "That is the phenotype. An allele is one version of a gene."),
+          c("A chromosome", false, "A chromosome carries many genes. An allele is one version of a single gene."),
+        ],
+        why: "A gene is a section of DNA that specifies a product. An allele is one version of that gene.",
+        rule: "DNA stores instructions, a gene is a section that specifies a product, and an allele is one version of that gene.",
+        quickGo: q("An organism carries one dominant and one recessive allele for a gene. What is its phenotype?", [
+          c("The dominant phenotype, because the dominant allele is expressed", true, "A dominant allele is expressed when at least one copy is present. The organism is heterozygous and shows the dominant phenotype, but it can pass the recessive allele on."),
+          c("The recessive phenotype, because the recessive allele is hidden", false, "The recessive allele is hidden in the phenotype. The organism shows the dominant phenotype."),
+          c("A blend of both phenotypes", false, "In simple dominance the heterozygote shows the dominant phenotype. Blending is incomplete dominance, not ordinary recessiveness."),
+          c("Neither, because the alleles cancel", false, "Alleles do not cancel. The dominant allele is expressed in the heterozygote."),
+        ]),
+      },
+      {
+        heading: "Meiosis halves the chromosome number and shuffles the alleles",
+        paragraphs: [
+          "A diploid cell has two sets of chromosomes. In humans, a body cell has 46 chromosomes arranged as 23 pairs. Meiosis is a cell division that produces gametes with one set of chromosomes, so a human gamete has 23 chromosomes rather than 46.",
+          "In the first division, the homologous chromosomes pair up and then separate, so each daughter cell receives one chromosome from each pair. In the second division, the sister chromatids separate, producing four haploid cells. Each gamete therefore carries one allele of each gene, not both.",
+          "Meiosis generates variation in two main ways. During crossing over, homologous chromosomes exchange sections before they separate, so the alleles on a chromosome can be recombined. During independent assortment, the pairs of homologous chromosomes line up and separate independently of one another.",
+        ],
+        keyTerms: ["diploid", "haploid", "meiosis", "crossing over"],
+        question: "How many chromosomes does a human gamete have?",
+        choices: [
+          c("23", true, "A human body cell is diploid with 46 chromosomes. Meiosis halves the chromosome number, so a gamete has 23 chromosomes."),
+          c("46", false, "46 is the diploid number in a body cell. A gamete has half of that: 23."),
+          c("92", false, "92 is double the diploid number. Meiosis halves it to 23."),
+          c("22", false, "22 is the number of pairs of autosomes, not the total in a gamete. A gamete has 23 chromosomes."),
+        ],
+        why: "A human body cell is diploid with 46 chromosomes. Meiosis halves the chromosome number, so a gamete has 23 chromosomes.",
+        rule: "Meiosis halves the chromosome number and shuffles alleles through crossing over and independent assortment.",
+        quickGo: q("Why does meiosis produce gametes with new combinations of alleles?", [
+          c("Crossing over and independent assortment rearrange alleles", true, "Crossing over exchanges sections between homologous chromosomes, and independent assortment mixes which chromosomes go into each gamete. Together they produce new combinations."),
+          c("Mitosis copies the cell exactly", false, "Mitosis produces identical cells. Meiosis shuffles alleles through crossing over and independent assortment."),
+          c("Fertilisation halves the chromosome number", false, "Fertilisation restores the diploid number. Meiosis halves it."),
+          c("Mutations double the chromosomes", false, "Mutations change DNA sequence. Crossing over and independent assortment shuffle existing alleles."),
+        ]),
+      },
+      {
+        heading: "Monohybrid crosses predict probabilities, not guarantees",
+        paragraphs: [
+          "A monohybrid cross follows one gene with two alleles. The first step is to write the parental genotypes, using a capital letter for the dominant allele and a lower-case letter for the recessive allele. A plant that is heterozygous for purple flowers is written Pp, while a white-flowered plant with two recessive alleles is pp.",
+          "For a cross between two heterozygous purple plants, both parents produce P and p gametes. A Punnett square places these gametes along the top and side and fills each box with the combination that results. The four boxes are PP, Pp, Pp and pp, so the genotype ratio is one PP to two Pp to one pp and the phenotype ratio is three purple to one white.",
+          "The probability that a particular offspring receives pp is one quarter, or 0.25. That is a statement about the chance for each offspring, not a rule that every family of four will contain exactly one white plant. Each fertilisation is an independent event, so a run of purple offspring does not make a white one more likely.",
+        ],
+        keyTerms: ["monohybrid cross", "Punnett square", "probability"],
+        question: "In a cross Pp × Pp, what is the probability of a pp offspring?",
+        choices: [
+          c("1/4", true, "The Punnett square gives PP, Pp, Pp and pp. One of the four combinations is pp, so the probability is 1/4."),
+          c("1/2", false, "Half would be two of the four boxes. Only one box, pp, is recessive."),
+          c("3/4", false, "Three of the four boxes show the dominant purple phenotype. Only one box is pp."),
+          c("1/3", false, "The ratio is out of four equally likely boxes, not three. The probability of pp is 1/4."),
+        ],
+        why: "The Punnett square gives PP, Pp, Pp and pp. One of the four combinations is pp, so the probability is 1/4.",
+        rule: "A Punnett square gives the probability for each offspring, not a guarantee for a small family.",
+        quickGo: q("What is the expected phenotype ratio from Pp × Pp?", [
+          c("3 purple : 1 white", true, "PP and the two Pp plants show the dominant purple phenotype, while pp shows white. That is three purple to one white."),
+          c("1 purple : 1 white", false, "That would be a test cross with pp. Pp × Pp gives three purple to one white."),
+          c("1 purple : 3 white", false, "Purple is dominant, so three of the four boxes are purple."),
+          c("All purple", false, "One of the four boxes is pp, which is white. The ratio is three purple to one white."),
+        ]),
+        formula: {
+          notation: "Pp × Pp → PP, Pp, Pp, pp",
+          meaning: "A monohybrid cross follows one gene. Each gamete carries one allele. The four boxes give the expected probabilities for each offspring.",
+          example: "1 PP : 2 Pp : 1 pp = 3 purple : 1 white; probability of pp = 1/4.",
+        },
+      },
+      {
+        heading: "Sex determination is a chromosome story",
+        paragraphs: [
+          "Human body cells usually contain 22 pairs of autosomes and one pair of sex chromosomes. A female usually has two X chromosomes, written XX, while a male usually has one X and one Y, written XY. The Y chromosome carries the gene that triggers male development.",
+          "Eggs carry an X chromosome, while sperm can carry either an X or a Y. If an X-bearing sperm fertilises the egg, the zygote is XX; if a Y-bearing sperm fertilises it, the zygote is XY. The father therefore determines the chromosomal sex of the child.",
+          "Some genes are carried on the X chromosome and are described as X-linked. A male has only one X, so a recessive allele on that X can be expressed even though a female with the same allele on one of her two X chromosomes might be a carrier.",
+        ],
+        keyTerms: ["sex chromosomes", "autosomes", "X-linked"],
+        question: "Whose gamete determines the chromosomal sex of a baby?",
+        choices: [
+          c("The father's sperm, which can carry X or Y", true, "Eggs carry an X. Sperm can carry either X or Y, so the father's sperm determines whether the zygote is XX or XY."),
+          c("The mother's egg, which can carry X or Y", false, "Eggs carry only an X. Sperm can carry either X or Y."),
+          c("Both gametes carry Y", false, "Eggs carry X, not Y. Sperm can carry X or Y."),
+          c("The mother's egg, which carries only Y", false, "Eggs carry X. It is the sperm that can carry X or Y."),
+        ],
+        why: "Eggs carry an X. Sperm can carry either X or Y, so the father's sperm determines whether the zygote is XX or XY.",
+        rule: "The father determines chromosomal sex because his sperm carries either an X or a Y chromosome.",
+        quickGo: q("Why are some X-linked recessive conditions more common in males?", [
+          c("Males have only one X, so a recessive allele on it is expressed", true, "A male has one X and one Y. With only one X, a recessive allele on that X can be expressed, while a female with two X chromosomes may be a carrier."),
+          c("Males have two X chromosomes", false, "Males have one X and one Y. Females have two X chromosomes."),
+          c("The Y chromosome carries the dominant allele", false, "X-linked genes are on the X chromosome. The male has only one X, so a recessive allele is expressed."),
+          c("Females have no X chromosomes", false, "Females have two X chromosomes. A recessive allele on one X can be hidden by the other."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain the difference between DNA, a gene and an allele?",
+      "Can you describe how meiosis halves the chromosome number and shuffles alleles?",
+      "Can you use a Punnett square to predict genotype and phenotype ratios?",
+      "Can you explain sex determination and X-linked inheritance?",
+    ],
+  },
+
+  hormones: {
+    hook:
+      "After a meal, blood glucose rises. The pancreas releases insulin, cells take up more glucose and the liver stores some as glycogen, and the concentration falls back towards its set point. Hours later, glucose begins to fall too far. The pancreas releases glucagon instead, the liver breaks glycogen down, and glucose rises again.",
+    why:
+      "The endocrine system is a set of glands that release hormones into the blood. A hormone is a chemical messenger that binds to a specific receptor on a target cell and changes that cell's activity. Because the blood reaches almost every tissue, specificity comes from the receptor, not from the hormone knowing where to go.",
+    sections: [
+      {
+        heading: "The endocrine system uses blood-borne signals",
+        paragraphs: [
+          "An endocrine gland is a group of cells that secretes a hormone directly into the blood. The hormone travels dissolved in plasma and can reach almost every cell in the body, but only cells with the matching receptor respond. A receptor is a protein that binds the hormone and triggers a response.",
+          "Hormones and nerves are two coordination systems with different strengths. A nerve impulse travels along a neurone and releases a neurotransmitter at a synapse, producing a rapid response that usually stops quickly. A hormone is secreted into the blood, carried around the body, and often acts for minutes or hours.",
+          "The hypothalamus links the nervous and endocrine systems, the pituitary gland releases several hormones that control other glands, and the pancreas, adrenal glands, thyroid and gonads respond to the body's needs. A hormone's effect depends on its concentration, the number of receptors on the target cell, and the presence of other hormones.",
+        ],
+        keyTerms: ["endocrine gland", "hormone", "receptor", "target cell"],
+        question: "Why does insulin affect liver cells but not all body cells?",
+        choices: [
+          c("Liver cells have receptors that bind insulin", true, "A hormone travels in the blood and reaches almost every cell, but only cells with the matching receptor respond. Liver cells have insulin receptors."),
+          c("Insulin travels only to the liver", false, "Insulin travels in the blood to almost every cell. Only cells with the matching receptor respond."),
+          c("Liver cells have no receptors", false, "Liver cells do have insulin receptors, which is why they respond."),
+          c("Insulin is a neurotransmitter", false, "Insulin is a hormone. It acts on cells that have insulin receptors."),
+        ],
+        why: "A hormone travels in the blood and reaches almost every cell, but only cells with the matching receptor respond. Liver cells have insulin receptors.",
+        rule: "The endocrine system releases hormones into the blood; a target cell responds only if it has the matching receptor.",
+        quickGo: q("Which correctly compares nervous and hormonal coordination?", [
+          c("Nerves are fast and short-lived; hormones are slower and longer-lasting", true, "Nerve impulses travel along neurones and act quickly and briefly. Hormones travel in the blood, so they act more slowly and last longer."),
+          c("Nerves are slower and longer-lasting", false, "That describes hormones. Nerve impulses are fast and brief."),
+          c("Hormones are faster than nerves", false, "Hormones travel in the blood and act more slowly than nerve impulses."),
+          c("Both act only through synapses", false, "Hormones travel in the blood and bind receptors on target cells. They do not act through synapses."),
+        ]),
+      },
+      {
+        heading: "Negative feedback reverses a deviation",
+        paragraphs: [
+          "Homeostasis is the maintenance of a relatively stable internal environment despite changes outside the body. A set point is the value the body is trying to keep near, such as a blood glucose concentration, a core temperature or a water potential.",
+          "A receptor detects the actual value and sends information to a coordination centre. The coordination centre compares the value with the set point and signals an effector to respond. The response reduces the deviation, so the stimulus for the response becomes weaker.",
+          "This loop is called negative feedback because the response opposes the change. If glucose rises, the response lowers it; if glucose falls, the response raises it. Positive feedback is different: the response increases the original change, as oxytocin intensifies contractions during childbirth.",
+        ],
+        keyTerms: ["homeostasis", "negative feedback", "set point", "effector"],
+        question: "Why is the glucose control loop called negative feedback?",
+        choices: [
+          c("The response opposes the original change", true, "Negative feedback means the response opposes the deviation. If glucose rises, insulin lowers it; if glucose falls, glucagon raises it."),
+          c("The outcome is harmful", false, "Negative feedback is corrective, not harmful. Negative means opposite in direction."),
+          c("The response increases the change", false, "That is positive feedback. Negative feedback opposes the change."),
+          c("It stops insulin release", false, "Insulin release is triggered by a rise in glucose. Negative feedback then lowers glucose back towards the set point."),
+        ],
+        why: "Negative feedback means the response opposes the deviation. If glucose rises, insulin lowers it; if glucose falls, glucagon raises it.",
+        rule: "Negative feedback uses a receptor, a coordination centre and an effector to reverse a deviation from the set point.",
+        quickGo: q("Which is an example of positive feedback?", [
+          c("Oxytocin increasing contractions during childbirth", true, "In positive feedback the response increases the original change. Oxytocin intensifies contractions, and stronger contractions release more oxytocin."),
+          c("Insulin lowering blood glucose", false, "That is negative feedback because the response opposes the rise in glucose."),
+          c("Glucagon raising blood glucose", false, "That is negative feedback because the response opposes the fall in glucose."),
+          c("ADH increasing water reabsorption", false, "That is negative feedback because the response opposes the fall in blood water potential."),
+        ]),
+      },
+      {
+        heading: "Insulin and glucagon keep blood glucose in range",
+        paragraphs: [
+          "After a meal containing carbohydrate, glucose is absorbed into the blood and the concentration rises. The pancreas detects the rise and the beta cells of the islets of Langerhans secrete insulin. Insulin binds to receptors on liver, muscle and fat cells and increases their uptake of glucose.",
+          "Insulin also stimulates the liver and muscle to convert glucose into glycogen and promotes the storage of excess energy as fat. The result is that glucose leaves the blood and enters cells, so the concentration falls back towards the set point.",
+          "When blood glucose falls below the set point, the alpha cells of the pancreas secrete glucagon. Glucagon binds to liver cells and stimulates the breakdown of glycogen into glucose, which is released into the blood. Insulin and glucagon are antagonistic hormones.",
+        ],
+        keyTerms: ["insulin", "glucagon", "glycogen", "antagonistic"],
+        question: "What does insulin do to blood glucose?",
+        choices: [
+          c("Lowers it by increasing uptake and glycogen storage", true, "Insulin is released when glucose rises. It increases glucose uptake by cells and stimulates the liver and muscle to store glucose as glycogen, so blood glucose falls."),
+          c("Raises it by breaking down glycogen", false, "Glucagon raises blood glucose by breaking down glycogen. Insulin lowers it."),
+          c("Raises it by increasing glucose absorption", false, "Insulin is released after glucose rises, and its effect is to lower it."),
+          c("Has no effect on blood glucose", false, "Insulin lowers blood glucose by increasing uptake and glycogen storage."),
+        ],
+        why: "Insulin is released when glucose rises. It increases glucose uptake by cells and stimulates the liver and muscle to store glucose as glycogen, so blood glucose falls.",
+        rule: "Insulin lowers blood glucose and glucagon raises it; they are antagonistic hormones.",
+        quickGo: q("Which hormone raises blood glucose when it falls below the set point?", [
+          c("Glucagon", true, "When blood glucose falls, alpha cells in the pancreas secrete glucagon. It stimulates the liver to break glycogen down into glucose and release it into the blood."),
+          c("Insulin", false, "Insulin lowers blood glucose. Glucagon raises it."),
+          c("ADH", false, "ADH controls water reabsorption in the kidneys. Glucagon raises blood glucose."),
+          c("Oxytocin", false, "Oxytocin is involved in childbirth and other functions. Glucagon raises blood glucose."),
+        ]),
+      },
+      {
+        heading: "ADH, temperature and the limits of the loop",
+        paragraphs: [
+          "Water balance is controlled partly by ADH, antidiuretic hormone, made in the hypothalamus and released from the posterior pituitary gland. If the water potential of the blood falls, osmoreceptors in the hypothalamus detect the change and stimulate the release of ADH.",
+          "ADH travels to the kidneys and increases the reabsorption of water from the collecting ducts, so less water is lost in urine and the urine becomes more concentrated. The blood water potential rises back towards the set point.",
+          "Temperature control uses both nervous and endocrine signalling. The hypothalamus receives information from thermoreceptors in the skin and blood. If the core temperature rises, the body increases heat loss through sweating and vasodilation. If it falls, the body reduces heat loss through vasoconstriction and increases heat production through shivering.",
+        ],
+        keyTerms: ["ADH", "osmoreceptors", "vasodilation", "vasoconstriction"],
+        question: "What does ADH do when blood water potential falls?",
+        choices: [
+          c("Increases water reabsorption in the kidneys, producing more concentrated urine", true, "ADH increases water reabsorption from the collecting ducts, so less water is lost in urine and the urine becomes more concentrated."),
+          c("Increases water loss in urine", false, "ADH reduces water loss in urine by increasing reabsorption."),
+          c("Lowers water reabsorption", false, "ADH increases water reabsorption, so more water returns to the blood."),
+          c("Stops urine production completely", false, "ADH reduces water loss and concentrates urine. It does not stop urine production completely."),
+        ],
+        why: "ADH increases water reabsorption from the collecting ducts, so less water is lost in urine and the urine becomes more concentrated.",
+        rule: "ADH increases water reabsorption in the kidneys, and the hypothalamus coordinates temperature control through sweating, vasodilation, vasoconstriction and shivering.",
+        quickGo: q("When core temperature rises, what does the body do?", [
+          c("Sweating and vasodilation increase heat loss", true, "When core temperature rises, the body increases heat loss through sweating and vasodilation, and reduces heat production."),
+          c("Shivering increases heat production", false, "Shivering increases heat production when the body is cold. When too warm, the body increases heat loss."),
+          c("Vasoconstriction reduces heat loss", false, "Vasoconstriction reduces heat loss when the body is cold. When too warm, vasodilation increases heat loss."),
+          c("Metabolic rate increases to warm the body", false, "That happens when the body is cold. When too warm, the body reduces heat production."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain how hormones act on target cells?",
+      "Can you describe negative feedback and compare it with positive feedback?",
+      "Can you explain how insulin and glucagon control blood glucose?",
+      "Can you explain how ADH and temperature control work?",
+    ],
+  },
+
+  "immune-health": {
+    hook:
+      "A child catches measles once and is usually protected for life. The first infection takes days to control: the immune system must recognise the virus, select the right lymphocytes and build an antibody response while the virus is replicating. The second exposure is different. Memory cells are already present, so the response begins sooner and clears the virus before it causes the same illness.",
+    why:
+      "A pathogen is an organism or virus that causes disease. Bacteria, fungi and protists are cellular; viruses are not cells and must replicate inside a host cell. The body has non-specific defences that act against many pathogens, such as skin, mucus, cilia and stomach acid. If a pathogen gets past them, phagocytes can engulf it, and lymphocytes can recognise a specific antigen.",
+    sections: [
+      {
+        heading: "Pathogens cause disease by damaging cells and using resources",
+        paragraphs: [
+          "A pathogen is a microorganism or virus that causes disease. Bacteria are single-celled prokaryotes with their own DNA, ribosomes and cell wall; some release toxins, some damage tissue directly, and some invade cells.",
+          "Fungi can grow on skin or in tissue, and protists are eukaryotic pathogens that may enter the blood or intestines. Viruses are not cells: they contain genetic material inside a protein coat and must use a host cell's machinery to replicate.",
+          "A pathogen causes symptoms by damaging cells, releasing toxins or provoking an immune response that itself causes inflammation. Pathogens spread by different routes: respiratory droplets, contaminated water or food, direct contact, body fluids, insect bites and contaminated surfaces. Knowing the route of transmission matters because a defence that blocks one route may not block another.",
+        ],
+        keyTerms: ["pathogen", "toxins", "viruses", "transmission"],
+        question: "Why can't antibiotics treat a viral infection?",
+        choices: [
+          c("Viruses are not cells and use host-cell machinery to replicate", true, "Antibiotics act on bacterial structures or processes. Viruses are not cells, lack those targets, and replicate using host-cell machinery, so antibiotics do not affect them."),
+          c("Viruses have a thicker cell wall", false, "Viruses do not have a cell wall. Antibiotics target bacterial structures that viruses lack."),
+          c("Viruses are too large for antibiotics", false, "Size is not the reason. Viruses lack the bacterial targets that antibiotics act on."),
+          c("Viruses do not cause disease", false, "Viruses do cause diseases such as measles and influenza. Antibiotics do not treat them."),
+        ],
+        why: "Antibiotics act on bacterial structures or processes. Viruses are not cells, lack those targets, and replicate using host-cell machinery, so antibiotics do not affect them.",
+        rule: "Pathogens cause disease by damaging cells, releasing toxins or provoking inflammation, and they spread by different transmission routes.",
+        quickGo: q("Which of these is a virus?", [
+          c("A particle with genetic material in a protein coat that must replicate inside a host cell", true, "Viruses are not cells. They contain genetic material inside a protein coat and must use a host cell's machinery to replicate."),
+          c("A single-celled prokaryote with a cell wall", false, "That describes a bacterium. Viruses are not cells."),
+          c("A eukaryotic organism that may enter the blood", false, "That describes a protist. Viruses are not cells and must replicate inside a host cell."),
+          c("A fungus that grows on skin", false, "That describes a fungus. Viruses are not cells and must replicate inside a host cell."),
+        ]),
+      },
+      {
+        heading: "Non-specific defences act before the pathogen is identified",
+        paragraphs: [
+          "The first line of defence is a set of barriers that stop pathogens entering or remove them before they establish an infection. The skin is a physical barrier, and its dry, slightly acidic surface discourages many microbes.",
+          "Mucus traps particles in the airways, and cilia sweep the mucus upwards so it can be swallowed or coughed out. Tears contain lysozyme, which damages bacterial cell walls, and stomach acid kills many microbes in food. These non-specific defences do not distinguish one pathogen from another.",
+          "If a pathogen crosses a barrier, phagocytes can engulf it. A phagocyte recognises foreign material, extends its membrane around the particle and takes it into a vesicle. Lysosomes fuse with the vesicle and release digestive enzymes, breaking the pathogen down. Inflammation is another non-specific response: damaged cells release signals that widen blood vessels and bring more phagocytes to the site.",
+        ],
+        keyTerms: ["non-specific defences", "phagocytes", "lysozyme", "inflammation"],
+        question: "How does a phagocyte destroy a pathogen?",
+        choices: [
+          c("It engulfs the pathogen and lysosomes digest it", true, "A phagocyte engulfs the pathogen into a vesicle. Lysosomes fuse with the vesicle and release digestive enzymes that break the pathogen down."),
+          c("It produces antibodies specific to the antigen", false, "Plasma cells produce antibodies. A phagocyte engulfs and digests the pathogen."),
+          c("It releases histamine to widen blood vessels", false, "Inflammation widens blood vessels. A phagocyte engulfs and digests the pathogen."),
+          c("It forms a protein coat around the pathogen", false, "Phagocytes engulf pathogens into vesicles and digest them with lysosomal enzymes."),
+        ],
+        why: "A phagocyte engulfs the pathogen into a vesicle. Lysosomes fuse with the vesicle and release digestive enzymes that break the pathogen down.",
+        rule: "Non-specific defences such as skin, mucus, stomach acid and phagocytosis act before a specific antigen response.",
+        quickGo: q("Which is a non-specific defence?", [
+          c("Stomach acid killing microbes in food", true, "Stomach acid kills many microbes without distinguishing one pathogen from another, so it is a non-specific defence. Antibodies and memory cells are part of the specific response."),
+          c("Antibodies binding one specific antigen", false, "Antibodies are part of the specific immune response."),
+          c("Memory cells responding on second exposure", false, "Memory cells are part of the specific immune response."),
+          c("Plasma cells secreting antibodies", false, "Plasma cells are part of the specific immune response."),
+        ]),
+      },
+      {
+        heading: "The specific response makes antibodies and memory",
+        paragraphs: [
+          "An antigen is a molecule, often a protein or polysaccharide on the surface of a pathogen, that the immune system recognises as foreign. A lymphocyte carries receptors that fit one antigen. When a lymphocyte meets its matching antigen, it is selected and divides to produce a clone of cells with the same specificity.",
+          "Some of the clone become plasma cells, which secrete antibodies; others become memory cells, which remain in the body and can respond quickly if the same antigen returns. An antibody is a protein with a variable region shaped to bind one antigen.",
+          "Antibodies do not usually kill a pathogen directly. They can neutralise a toxin or block a virus from entering a cell, cause bacteria to clump together so phagocytes can engulf them more easily, or mark the pathogen for destruction. On a second exposure, memory cells divide rapidly and produce a larger antibody response sooner.",
+        ],
+        keyTerms: ["antigen", "antibody", "lymphocyte", "memory cells"],
+        question: "Why is the second exposure to a pathogen cleared faster?",
+        choices: [
+          c("Memory cells respond sooner and produce a larger antibody response", true, "After the first exposure, memory cells remain. On a second exposure they divide rapidly and produce a larger antibody response sooner, often before symptoms develop."),
+          c("The pathogen is weaker the second time", false, "The pathogen is not weaker. Memory cells make the second response faster and stronger."),
+          c("Antibodies are produced before exposure", false, "Antibodies are produced after exposure. Memory cells remain from the first exposure and respond quickly."),
+          c("Phagocytes stop working", false, "Phagocytes still work. Memory cells are the reason the second response is faster."),
+        ],
+        why: "After the first exposure, memory cells remain. On a second exposure they divide rapidly and produce a larger antibody response sooner, often before symptoms develop.",
+        rule: "B lymphocytes selected by their matching antigen produce plasma cells and memory cells; antibodies are specific and help neutralise or mark pathogens.",
+        quickGo: q("What do plasma cells do?", [
+          c("Secrete antibodies", true, "Some of the selected lymphocyte clone become plasma cells, which secrete antibodies. Memory cells remain to respond quickly on a second exposure."),
+          c("Engulf pathogens", false, "Phagocytes engulf pathogens. Plasma cells secrete antibodies."),
+          c("Present antigens", false, "Phagocytes can present antigen fragments. Plasma cells secrete antibodies."),
+          c("Store neurotransmitter", false, "Neurotransmitter is stored in vesicles at synapses. Plasma cells secrete antibodies."),
+        ]),
+      },
+      {
+        heading: "Vaccination, antibiotics and the evolution of resistance",
+        paragraphs: [
+          "A vaccine exposes the immune system to an antigen without causing the disease. The antigen may be an inactivated pathogen, a fragment of it, a weakened form that cannot replicate dangerously, or genetic material that instructs cells to make a harmless antigen.",
+          "The immune system responds as it would to an infection, producing antibodies and memory cells. If the real pathogen later enters, the secondary response is faster and stronger, so the person is less likely to become ill. Vaccination also protects others through herd immunity.",
+          "Antibiotics treat bacterial infections by damaging bacterial structures or processes, such as the cell wall, protein synthesis or DNA replication. They do not work on viruses because viruses do not have those bacterial targets. Antibiotic resistance is a change in a bacterial population, not in a person's body.",
+        ],
+        keyTerms: ["vaccine", "herd immunity", "antibiotics", "antibiotic resistance"],
+        question: "How does a vaccine protect without causing the disease?",
+        choices: [
+          c("It presents an antigen that cannot cause the disease, so memory cells form", true, "A vaccine presents an antigen in a safe form that cannot cause the disease. The immune system makes antibodies and memory cells, so a real infection is cleared faster."),
+          c("It gives the immune system a live pathogen that causes disease", false, "A vaccine antigen is in a form that cannot cause the disease. The immune system still makes memory cells."),
+          c("It kills all bacteria in the body", false, "That describes antibiotics, not vaccines. Vaccines train the immune system with an antigen."),
+          c("It replaces antibodies with antibiotics", false, "Vaccines produce memory cells and antibodies. Antibiotics treat bacterial infections."),
+        ],
+        why: "A vaccine presents an antigen in a safe form that cannot cause the disease. The immune system makes antibodies and memory cells, so a real infection is cleared faster.",
+        rule: "Vaccination creates memory without the disease, while antibiotics treat bacteria and select resistant bacteria when used unnecessarily.",
+        quickGo: q("What is antibiotic resistance?", [
+          c("A change in a bacterial population selected by antibiotic use", true, "Antibiotic resistance is a change in a bacterial population. Bacteria that carry resistance alleles survive an antibiotic and reproduce, while susceptible bacteria die."),
+          c("A change in a person's body that stops antibiotics working", false, "The person's body does not become resistant. The bacterial population changes."),
+          c("A virus that becomes stronger than bacteria", false, "Antibiotic resistance is about bacteria, not viruses."),
+          c("An allergic reaction to antibiotics", false, "An allergy is an immune response. Antibiotic resistance is a change in a bacterial population."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you describe the different types of pathogen and how they spread?",
+      "Can you describe non-specific defences and phagocytosis?",
+      "Can you explain how lymphocytes make antibodies and memory cells?",
+      "Can you explain how vaccines work and why antibiotic resistance evolves?",
+    ],
+  },
+
+  "nervous-system": {
+    hook:
+      "A goalkeeper sees a penalty taken and moves before there is time to think about it. A hand touches a hot pan and pulls away before the person feels the burn. Neither response is magic and neither is a single wire running from the skin to the brain and back. The body detects a change, carries an electrical signal along a chain of specialised cells, crosses chemical junctions, and activates a muscle or gland.",
+    why:
+      "The nervous system is a fast coordination system. A receptor detects a stimulus such as pressure, light, temperature or a chemical. A sensory neurone carries the resulting impulse towards the central nervous system, which consists of the brain and spinal cord. In a reflex, a relay neurone in the spinal cord can connect the sensory input to a motor neurone without waiting for the brain.",
+    sections: [
+      {
+        heading: "A stimulus is detected, carried and answered",
+        paragraphs: [
+          "A stimulus is a change in the internal or external environment that a receptor can detect. The receptor does not decide what to do. It produces an electrical change that can start an impulse in a sensory neurone, and the information travels towards the central nervous system.",
+          "The central nervous system is the brain and spinal cord. The peripheral nervous system is the network of nerves that carries signals between the central nervous system and the rest of the body. A nerve is a bundle of many neurones, not one long cell.",
+          "A neurone has a cell body containing the nucleus, dendrites that receive signals from other cells, and an axon that carries the impulse away. The axon may be covered by a myelin sheath made by specialised cells. Myelin increases the speed of conduction because it insulates the axon and restricts ion exchange to small gaps called nodes of Ranvier.",
+        ],
+        keyTerms: ["stimulus", "receptor", "neurone", "myelin sheath"],
+        question: "What is the job of the myelin sheath?",
+        choices: [
+          c("To insulate the axon and increase conduction speed", true, "Myelin insulates the axon and restricts ion exchange to small gaps called nodes of Ranvier. The impulse appears to jump from node to node, so conduction is faster."),
+          c("To release neurotransmitter into the synapse", false, "Vesicles at the axon terminal release neurotransmitter. Myelin insulates the axon."),
+          c("To hold the nucleus", false, "The cell body holds the nucleus. Myelin insulates the axon."),
+          c("To detect light", false, "Light-sensitive cells in the retina detect light. Myelin insulates the axon."),
+        ],
+        why: "Myelin insulates the axon and restricts ion exchange to small gaps called nodes of Ranvier. The impulse appears to jump from node to node, so conduction is faster.",
+        rule: "A receptor detects a stimulus, a sensory neurone carries the impulse to the central nervous system, and a motor neurone carries it to an effector.",
+        quickGo: q("What is a synapse?", [
+          c("A small gap between two neurones or between a neurone and an effector", true, "A synapse is a small gap between two neurones, or between a neurone and an effector such as a muscle. The signal crosses it by neurotransmitter."),
+          c("A bundle of many neurones", false, "A bundle of many neurones is a nerve. A synapse is a small gap between cells."),
+          c("A gap in the myelin sheath", false, "A gap in the myelin sheath is a node of Ranvier. A synapse is a junction between two cells."),
+          c("The cell body of a neurone", false, "The cell body contains the nucleus. A synapse is a junction between two cells."),
+        ]),
+      },
+      {
+        heading: "A synapse converts the signal from electricity to chemistry",
+        paragraphs: [
+          "A synapse is a small gap between two neurones, or between a neurone and an effector such as a muscle. The sending side is the presynaptic neurone, and its terminal contains vesicles filled with neurotransmitter. The receiving side is the postsynaptic membrane, which carries receptor proteins.",
+          "When an impulse reaches the presynaptic terminal, it causes calcium ions to enter. The rise in calcium causes vesicles to fuse with the membrane and release neurotransmitter into the synaptic cleft. The molecules diffuse across the short gap and bind to receptors on the postsynaptic membrane.",
+          "The synapse is one-way because vesicles are found only at the presynaptic terminal and the matching receptors are found only on the postsynaptic membrane. Every synapse introduces a short delay because the signal must be released, diffuse and bind before the next cell responds. Neurotransmitter must be removed after it has acted, before the postsynaptic cell stays stimulated.",
+        ],
+        keyTerms: ["synapse", "neurotransmitter", "synaptic cleft", "vesicles"],
+        question: "Why can a synapse only pass signals in one direction?",
+        choices: [
+          c("Vesicles are only on the presynaptic side and receptors only on the postsynaptic side", true, "The synapse is one-way because vesicles are found only at the presynaptic terminal and the matching receptors are found only on the postsynaptic membrane."),
+          c("Neurotransmitter is too large to cross the gap", false, "Neurotransmitter molecules diffuse across the synaptic cleft. The one-way direction comes from where vesicles and receptors are placed."),
+          c("The impulse cannot enter a synapse", false, "The impulse reaches the presynaptic terminal and triggers neurotransmitter release. The synapse is one-way because of receptor placement."),
+          c("Calcium ions block the postsynaptic membrane", false, "Calcium ions trigger vesicle fusion in the presynaptic terminal. They do not block the postsynaptic membrane."),
+        ],
+        why: "The synapse is one-way because vesicles are found only at the presynaptic terminal and the matching receptors are found only on the postsynaptic membrane.",
+        rule: "At a synapse, an electrical impulse triggers neurotransmitter release, and the signal crosses the gap as a chemical before starting a new impulse.",
+        quickGo: q("What causes vesicles to release neurotransmitter?", [
+          c("Calcium ions entering the presynaptic terminal", true, "When an impulse reaches the presynaptic terminal, calcium ions enter. The rise in calcium causes vesicles to fuse with the membrane and release neurotransmitter into the synaptic cleft."),
+          c("Sodium ions leaving the postsynaptic membrane", false, "Sodium movement is part of the postsynaptic response. Calcium entry into the presynaptic terminal triggers vesicle release."),
+          c("Receptor binding on the presynaptic side", false, "Receptors are on the postsynaptic membrane. Calcium entry triggers neurotransmitter release."),
+          c("Myelin gaps opening", false, "Nodes of Ranvier are gaps in the myelin sheath. Calcium entry triggers vesicle release."),
+        ]),
+      },
+      {
+        heading: "A reflex arc takes the shortest protective route",
+        paragraphs: [
+          "A reflex is an automatic, involuntary response to a stimulus. A reflex arc is the pathway that produces it: receptor, sensory neurone, relay neurone, motor neurone and effector. In a spinal reflex, the relay neurone is in the spinal cord rather than the brain.",
+          "When a hand touches a hot pan, temperature and pain receptors in the skin are stimulated. A sensory neurone carries impulses to the spinal cord. A relay neurone connects to a motor neurone, which carries impulses to a muscle in the arm. The muscle contracts and the hand moves away.",
+          "The knee-jerk reflex is a useful exception. A tap on the patellar tendon stretches a receptor in the thigh muscle. The sensory neurone synapses almost directly onto a motor neurone that causes the same muscle to contract. There is no relay neurone in the spinal cord for this monosynaptic reflex, so it is especially fast.",
+        ],
+        keyTerms: ["reflex", "reflex arc", "relay neurone", "effector"],
+        question: "Why is a reflex faster than a voluntary response?",
+        choices: [
+          c("It uses fewer synapses and does not wait for the brain", true, "A spinal reflex arc uses a short route through the spinal cord with few synapses. A voluntary response goes to the brain for more processing, which takes longer."),
+          c("It has more synapses in the brain", false, "That would make it slower. A reflex uses fewer synapses and does not wait for the brain."),
+          c("It does not use motor neurones", false, "A reflex arc still uses a motor neurone to carry the impulse to the effector."),
+          c("It uses hormones instead of impulses", false, "A reflex uses nerve impulses. Hormonal responses are generally slower."),
+        ],
+        why: "A spinal reflex arc uses a short route through the spinal cord with few synapses. A voluntary response goes to the brain for more processing, which takes longer.",
+        rule: "A reflex arc takes the shortest route through the spinal cord, so the response starts before the brain has interpreted the stimulus.",
+        quickGo: q("Which part of a reflex arc carries the impulse to the muscle?", [
+          c("Motor neurone", true, "The motor neurone carries the impulse from the central nervous system to the effector, usually a muscle or gland, which produces the response."),
+          c("Sensory neurone", false, "The sensory neurone carries the impulse towards the central nervous system. The motor neurone carries it to the effector."),
+          c("Relay neurone", false, "The relay neurone connects sensory and motor neurones inside the central nervous system. The motor neurone carries the impulse to the muscle."),
+          c("Receptor", false, "The receptor detects the stimulus. The motor neurone carries the impulse to the muscle."),
+        ]),
+      },
+      {
+        heading: "Reaction time is measured under conditions",
+        paragraphs: [
+          "Reaction time is the time between a stimulus and the response to it. It includes detection by the sense organ, transmission to the central nervous system, processing, transmission to the effector and the movement itself.",
+          "A simple ruler-drop test uses the distance the ruler falls before it is caught. The distance is related to time by the equation d = ½gt², where g is about 9.8 m/s². A fall of 20 cm gives a time of about 0.20 s.",
+          "A fair comparison changes one factor at a time. The same participant, hand, starting position, ruler and instruction should be used, and trials should be repeated in a randomised order. A mean of several trials is more reliable than one attempt.",
+        ],
+        keyTerms: ["reaction time", "ruler-drop test", "mean"],
+        question: "What does a ruler-drop test measure?",
+        choices: [
+          c("The whole reaction pathway from detection to movement", true, "Reaction time measures the whole pathway: detection, transmission, processing, transmission to the effector and movement. It is not a direct measurement of one synapse or one neurone."),
+          c("The speed of one synapse only", false, "The test measures the whole pathway, not one synapse."),
+          c("The length of one neurone", false, "The ruler measures fall distance, which is converted to reaction time. It does not measure neurone length."),
+          c("The number of synapses in the brain", false, "The test measures reaction time, not synapse number."),
+        ],
+        why: "Reaction time measures the whole pathway: detection, transmission, processing, transmission to the effector and movement. It is not a direct measurement of one synapse or one neurone.",
+        rule: "Reaction time measures the whole pathway, so a fair test keeps conditions the same, repeats trials and uses a control.",
+        quickGo: q("Why should trials be repeated and averaged?", [
+          c("To reduce the effect of random variation", true, "A single attempt can be unusually fast or slow. A mean of several trials is more reliable because random variation partly cancels."),
+          c("To make the ruler fall faster", false, "Repeating trials does not change how fast the ruler falls. It reduces random variation in the results."),
+          c("To increase the number of synapses", false, "Repeating trials does not change the nervous system. It improves the reliability of the measurement."),
+          c("To change the reaction pathway", false, "The pathway stays the same. Repeating trials reduces the effect of random variation."),
+        ]),
+        formula: {
+          notation: "d = ½ g t²",
+          meaning: "d is the distance the ruler falls in metres, g is about 9.8 m/s², and t is the reaction time in seconds.",
+          example: "A 20 cm fall: t = √(2d ÷ g) = √(0.40 ÷ 9.8) ≈ 0.20 s.",
+        },
+      },
+    ],
+    summary: [
+      "Can you describe the parts of a neurone and how an impulse travels?",
+      "Can you explain how a synapse passes a signal in one direction?",
+      "Can you describe a reflex arc and why it is fast?",
+      "Can you describe how to measure reaction time fairly?",
     ],
   },
 };

@@ -133,10 +133,10 @@ export const CHEMISTRY_EQUILIBRIA: AuthoredLesson = {
       id: "r3",
       kind: "chemistry.calculation",
       body:
-        "K is the equilibrium constant with no unit; c is the concentration subscript, with no unit. The calculation says Kc is 1.60 squared divided by 0.20 × 0.20, which gives 64.",
-      notation: "Kc = (1.60)² / (0.20 × 0.20) = 64",
+        "K is the equilibrium constant, with units of dm⁶/mol² here; c is the concentration subscript; N is nitrogen; H is hydrogen. The calculation says Kc is 1.60 squared divided by 0.20 × 0.20 cubed, which gives 1,600.",
+      notation: "Kc = (1.60)² / (0.20 × 0.20³) = 1,600",
       caption:
-        "Kc has no unit here because the concentration units on the top and bottom cancel. The numerator is squared because the balanced equation produces two product molecules.",
+        "The denominator has four powers of concentration in total, so the units are dm⁶/mol²; the large value means the mixture is product-rich.",
     },
     {
       id: "r4",
@@ -329,6 +329,7 @@ export const CHEMISTRY_EQUILIBRIA: AuthoredLesson = {
         accepted: [
           "Kc = 0.020 mol/dm³",
           "0.020 mol/dm³",
+          "0.020",
           "0.02 mol/dm³",
           "0.020 mol dm-3",
           "0.02 mol dm-3",

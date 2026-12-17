@@ -5,10 +5,10 @@ Date: 17 December 2026
 ## Summary
 
 - Total authored lessons: **136**
-- Rewritten as a question-first taught path: **30** (18 Physics, 8 Chemistry, 4 Biology)
-- Still using the tell-only pattern: **106** (68 Maths, 8 Chemistry, 12 Biology, 18 Computing)
+- Rewritten as a question-first taught path: **50** (18 Physics, 16 Chemistry, 16 Biology)
+- Still using the tell-only pattern: **86** (68 Maths, 18 Computing)
 
-The 30 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 106 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
+The 50 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 86 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
 
 ## Physics lessons rewritten (18)
 
@@ -33,7 +33,7 @@ The 30 taught lessons now open each idea with a question or prediction, then giv
 | 17 | Atomic structure | `atoms-nucleus` | 3 |
 | 18 | Gravity & orbits | `gravity-fields` | 3 |
 
-## Chemistry lessons rewritten (8)
+## Chemistry lessons rewritten (16)
 
 | # | Lesson | Concept id | Sections |
 |---:|---|---|---:|
@@ -45,8 +45,16 @@ The 30 taught lessons now open each idea with a question or prediction, then giv
 | 6 | Acids, bases & salts | `acids-bases` | 4 |
 | 7 | Covalent bonding | `covalent-bonding` | 5 |
 | 8 | Electrolysis | `electrolysis` | 5 |
+| 9 | Energy changes & bonding | `energy-changes` | 4 |
+| 10 | Chemical analysis | `analysis-tests` | 5 |
+| 11 | Ionic bonding | `ionic-bonding` | 4 |
+| 12 | Metals & alloys | `metallic-bonding` | 5 |
+| 13 | The mole & calculations | `moles-calcs` | 5 |
+| 14 | Organic chemistry | `organic-intro` | 5 |
+| 15 | Reversible reactions & equilibrium | `equilibria` | 4 |
+| 16 | Rates of reaction | `rates-reaction` | 5 |
 
-## Biology lessons rewritten (4)
+## Biology lessons rewritten (16)
 
 | # | Lesson | Concept id | Sections |
 |---:|---|---|---:|
@@ -54,14 +62,26 @@ The 30 taught lessons now open each idea with a question or prediction, then giv
 | 2 | Cells | `cells` | 4 |
 | 3 | Enzymes | `enzymes` | 4 |
 | 4 | Diffusion, osmosis & transport | `diffusion` | 4 |
+| 5 | Respiration | `respiration` | 4 |
+| 6 | Gas exchange | `breathing-gas` | 4 |
+| 7 | Digestion | `digestion` | 5 |
+| 8 | Microscopy | `microscopy` | 4 |
+| 9 | Biodiversity & human impact | `biodiversity` | 4 |
+| 10 | Circulatory system | `circulation` | 5 |
+| 11 | Ecosystems & cycles | `ecosystems` | 4 |
+| 12 | Evolution & selection | `evolution` | 5 |
+| 13 | Genetics & inheritance | `genetics` | 4 |
+| 14 | Hormones & homeostasis | `hormones` | 4 |
+| 15 | Health, disease & immunity | `immune-health` | 4 |
+| 16 | Nervous system | `nervous-system` | 4 |
 
-## Remaining lessons still tell-only (106)
+## Remaining lessons still tell-only (86)
 
 | Subject | Lessons | Still tell-only |
 |---|---:|---:|
 | Maths | 68 | 68 |
-| Chemistry | 16 | 8 |
-| Biology | 16 | 12 |
+| Chemistry | 16 | 0 |
+| Biology | 16 | 0 |
 | Computing | 18 | 18 |
 
 ### Maths (68)
@@ -135,32 +155,6 @@ The 30 taught lessons now open each idea with a question or prediction, then giv
 - Number bases & binary — `number-bases`
 - Logic & truth tables — `logic-maths`
 
-### Chemistry (8)
-
-- Energy changes & bonding — `energy-changes`
-- Chemical analysis — `analysis-tests`
-- Ionic bonding — `ionic-bonding`
-- Metals & alloys — `metallic-bonding`
-- The mole & calculations — `moles-calcs`
-- Organic chemistry — `organic-intro`
-- Reversible reactions & equilibrium — `equilibria`
-- Rates of reaction — `rates-reaction`
-
-### Biology (12)
-
-- Respiration — `respiration`
-- Gas exchange — `breathing-gas`
-- Digestion — `digestion`
-- Microscopy — `microscopy`
-- Biodiversity & human impact — `biodiversity`
-- Circulatory system — `circulation`
-- Ecosystems & cycles — `ecosystems`
-- Evolution & selection — `evolution`
-- Genetics & inheritance — `genetics`
-- Hormones & homeostasis — `hormones`
-- Health, disease & immunity — `immune-health`
-- Nervous system — `nervous-system`
-
 ### Computing (18)
 
 - What is code? — `what-is-code`
@@ -184,6 +178,6 @@ The 30 taught lessons now open each idea with a question or prediction, then giv
 
 ## What is not claimed
 
-- The 106 remaining lessons are not fixed. They still use the tell-only pattern.
+- The 86 remaining lessons are not fixed. They still use the tell-only pattern.
 - This audit counts the authored lesson data. It is not a visual review of every page.
 - Translated versions of the taught lessons keep their existing translation status; the taught path is authored in English.
