@@ -5955,6 +5955,7 @@ h1 { overflow-wrap: break-word; }
   overflow-x: auto;
   padding: 2px 0;
   color: var(--text);
+  white-space: pre-wrap;
 }
 .taught-formula-meaning {
   margin: 8px 0 0;
