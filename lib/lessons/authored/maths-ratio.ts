@@ -83,7 +83,7 @@ export const MATHS_RATIO: AuthoredLesson = {
 
   introduction: {
     hook:
-      "A squash bottle says one part juice to four parts water. Read that as one quarter and the drink is far too weak. The bottle means five parts in all, not four. The juice and the water are both parts of the drink. The colon is not a fraction bar. It says two amounts are compared, part against part.",
+      "A squash bottle says one part juice to four parts water. Read that as one quarter and the drink is far too strong. The bottle means five parts in all, not four. The juice and the water are both parts of the drink. The colon is not a fraction bar. It says two amounts are compared, part against part.",
     why:
       "This lesson makes the parts visible. A ratio compares a part with another part. A fraction compares a part with the whole. Mixing these two up turns 3 : 2 into 3/2 of a mixture. So the lesson finds the whole first. The same bar model then simplifies, shares and converts units. Sharing uses division and multiplication, so the opening checks test both.",
   },

@@ -86,7 +86,7 @@ export const MATHS_DATA_CHARTS: AuthoredLesson = {
       heading: "A scale is part of the argument",
       paragraphs: [
         "In a bar chart the bar length carries the value. So the baseline is part of the measurement. Start the axis at 0. Then 36 out of a full 40 is 90%, and 32 is 80%. Those are the real numbers. Start at 30 instead. The same two values become bars of 6 and 2. Now the second looks three times the first. The labels are still correct. The lengths are not in proportion, so the picture is false. A cut bar chart lies with its lengths.",
-        "A line graph shows value by position, not by length. A cut vertical axis makes a change look bigger. It does not change the line's shape. That can be fair when the change is small and the axis is labelled. It misleads when the picture is the whole story. Space the intervals equally on both axes. A gap of 10 must look the same everywhere. Name both axes and give their units. A number with no unit cannot be checked.",
+        "A line graph shows value by vertical position. A cut vertical axis makes a change look steeper because the same rise is drawn over a shorter range. The plotted values stay true, but the apparent shape exaggerates the change. That can be fair when the change is small and the axis is clearly labelled. It misleads when the picture is the whole story. Space the intervals equally on both axes. A gap of 10 must look the same everywhere. Name both axes and give their units. A number with no unit cannot be checked.",
       ],
     },
     {

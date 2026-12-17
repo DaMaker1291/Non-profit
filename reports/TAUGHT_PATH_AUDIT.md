@@ -5,10 +5,10 @@ Date: 17 December 2026
 ## Summary
 
 - Total authored lessons: **136**
-- Rewritten as a question-first taught path: **85** (18 Physics, 16 Chemistry, 16 Biology, 18 Computing, 17 Maths)
-- Still using the tell-only pattern: **51** (Maths only)
+- Rewritten as a question-first taught path: **102** (18 Physics, 16 Chemistry, 16 Biology, 18 Computing, 34 Maths)
+- Still using the tell-only pattern: **34** (Maths only)
 
-The 85 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 51 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
+The 102 taught lessons now open each idea with a question or prediction, then give a short explanation, a one-sentence rule, and a quick go with instant feedback. The other 34 lessons have **not** been rewritten. They still use the tell-only pattern: the idea is stated first and the learner is not asked to try anything until the practice section.
 
 ## Physics lessons rewritten (18)
 
@@ -98,7 +98,7 @@ The 85 taught lessons now open each idea with a question or prediction, then giv
 | 17 | Data analysis & statistics | `statistics-data` | 3 |
 | 18 | How the web works | `web-stack` | 3 |
 
-## Maths lessons rewritten (17)
+## Maths lessons rewritten (34)
 
 | # | Lesson | Concept id | Sections |
 |---:|---|---|---:|
@@ -119,35 +119,35 @@ The 85 taught lessons now open each idea with a question or prediction, then giv
 | 15 | Completing the square | `completing-square` | 4 |
 | 16 | Algebraic expressions | `algebra-expressions` | 4 |
 | 17 | Linear equations | `linear-equations` | 4 |
+| 18 | Angles & polygons | `angles-lines` | 4 |
+| 19 | Area & perimeter | `area-perimeter` | 4 |
+| 20 | Averages & spread | `averages` | 4 |
+| 21 | Coordinates & graphs | `coordinates` | 4 |
+| 22 | Data representation | `data-charts` | 4 |
+| 23 | Index laws | `indices-intro` | 4 |
+| 24 | Probability | `probability-basics` | 5 |
+| 25 | Ratio | `ratio` | 3 |
+| 26 | Proportion | `proportion` | 3 |
+| 27 | Sequences | `sequences` | 3 |
+| 28 | Standard form | `standard-form` | 4 |
+| 29 | Expanding & factorising | `algebra-expand` | 4 |
+| 30 | Straight line graphs | `straight-lines` | 4 |
+| 31 | Inequalities | `inequalities` | 4 |
+| 32 | Surds | `surds` | 4 |
+| 33 | Simultaneous equations | `simultaneous` | 4 |
+| 34 | Simultaneous with quadratics | `sim-equations-quad` | 5 |
 
-## Remaining lessons still tell-only (51)
+## Remaining lessons still tell-only (34)
 
 | Subject | Lessons | Still tell-only |
 |---|---:|---:|
-| Maths | 68 | 51 |
+| Maths | 68 | 34 |
 | Chemistry | 16 | 0 |
 | Biology | 16 | 0 |
 | Computing | 18 | 0 |
 
-### Maths (51)
+### Maths (34)
 
-- Angles & polygons — `angles-lines`
-- Area & perimeter — `area-perimeter`
-- Averages & spread — `averages`
-- Coordinates & graphs — `coordinates`
-- Data representation — `data-charts`
-- Index laws — `indices-intro`
-- Probability — `probability-basics`
-- Ratio — `ratio`
-- Proportion — `proportion`
-- Sequences — `sequences`
-- Standard form — `standard-form`
-- Expanding & factorising — `algebra-expand`
-- Straight line graphs — `straight-lines`
-- Inequalities — `inequalities`
-- Surds — `surds`
-- Simultaneous equations — `simultaneous`
-- Simultaneous with quadratics — `sim-equations-quad`
 - Functions & notation — `functions`
 - Trigonometry — `trig-ratios`
 - Trig identities & graphs — `trig-identity`
@@ -185,6 +185,6 @@ The 85 taught lessons now open each idea with a question or prediction, then giv
 
 ## What is not claimed
 
-- The 51 remaining Maths lessons are not fixed. They still use the tell-only pattern.
+- The 34 remaining Maths lessons are not fixed. They still use the tell-only pattern.
 - This audit counts the authored lesson data. It is not a visual review of every page.
 - Translated versions of the taught lessons keep their existing translation status; the taught path is authored in English.

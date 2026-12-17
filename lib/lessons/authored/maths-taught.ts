@@ -1965,4 +1965,2150 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
       "Can you substitute the answer back to check it?",
     ],
   },
+
+  "angles-lines": {
+    hook:
+      "Two parallel rails need a diagonal brace. The brace meets the top rail at 68°. The drawing is not to scale. Can you find the other angles without measuring them?",
+    why:
+      "An angle measures the turn between two lines. Angle facts describe how turns fit into a half-turn or a full turn. They let you find an angle that cannot be measured and check a value someone else reports.",
+    sections: [
+      {
+        heading: "A straight line is a half-turn, and a point is a full turn",
+        paragraphs: [
+          "Angles on one side of a straight line make a half-turn, so they total 180°. Subtract the known angles from 180° to find the missing one. Angles around a point make a full turn, so they total 360°.",
+          "Two straight lines that cross make four angles. The angles opposite each other are called vertically opposite, and they are equal because each makes a half-turn with the same neighbour. An angle larger than 180° is called reflex; it is the rest of the full turn left over.",
+        ],
+        keyTerms: ["straight line", "vertically opposite", "reflex"],
+        question: "Two angles on a straight line are 47° and 63°. What is the third angle?",
+        choices: [
+          c("70°", true, "The two known angles add to 110°. The third angle is 180° − 110° = 70°."),
+          c("110°", false, "This is the sum of the two known angles, not the angle left from the half-turn."),
+          c("250°", false, "This subtracts the known angles from 360°; angles on a straight line total 180°, not 360°."),
+          c("63°", false, "This copies one known angle. Two angles on a straight line need not match; together they total 180°."),
+        ],
+        why: "A straight line is a half-turn of 180°, so subtract the two known angles from 180°.",
+        rule: "Angles on a straight line total 180°, angles around a point total 360°, and vertically opposite angles are equal.",
+        formula: {
+          notation: "52° + 63° + x = 180°\nx = 180° − 115° = 65°\n60° + 95° + 105° + y = 360°\ny = 360° − 260° = 100°",
+          meaning: "The first pair fills a half-turn, so the missing angle is 180° minus the known parts. The second set fills a full turn, so the missing angle is 360° minus the known parts.",
+          example: "When two lines cross and one angle is 30°, its vertically opposite angle is also 30°. Each neighbour is 180° − 30° = 150°, and the reflex angle at the crossing is 360° − 150° = 210°.",
+        },
+        quickGo: q("Angles around a point are 130°, 75° and 95°. What is the fourth angle?", [
+          c("60°", true, "The three known angles add to 300°. The fourth is 360° − 300° = 60°."),
+          c("300°", false, "This is the sum of the three known angles, not the missing part of the full turn."),
+          c("120°", false, "This uses 180° as the whole. Angles around a point fill 360°."),
+          c("70°", false, "Subtracting the three angles from 360° gives 60°, not 70°."),
+        ]),
+      },
+      {
+        heading: "Parallel lines make the angle pairs equal or supplementary",
+        paragraphs: [
+          "A transversal is a line that crosses two other lines. When those lines are parallel, corresponding angles are equal because they sit in the same position at each crossing. Alternate angles are also equal; they sit on opposite sides of the transversal between the parallel lines.",
+          "Co-interior angles sit on the same side of the transversal between the parallel lines. They are not equal: they add to 180°. A letter such as F or Z only helps you spot a pair. The parallel lines are the reason the relationship holds.",
+        ],
+        keyTerms: ["transversal", "corresponding angles", "alternate angles", "co-interior angles"],
+        question: "A transversal crosses two parallel lines. One angle is 68°. What is the size of the co-interior angle?",
+        choices: [
+          c("112°", true, "Co-interior angles add to 180°, so the partner is 180° − 68° = 112°."),
+          c("68°", false, "An equal angle here would be an alternate or corresponding angle, not the co-interior partner."),
+          c("22°", false, "This makes the pair add to 90°, but co-interior angles add to 180°."),
+          c("292°", false, "This subtracts 68° from 360°, a full turn, instead of from 180°."),
+        ],
+        why: "Co-interior angles sit on the same side and add to 180°, so subtract the known angle from 180°.",
+        rule: "When two parallel lines are crossed by a transversal, corresponding and alternate angles are equal, while co-interior angles total 180°.",
+        formula: {
+          notation: "alternate: x = 68°\nco-interior: x + y = 180°\ny = 180° − 68° = 112°\ncorresponding: z = 68°",
+          meaning: "The alternate and corresponding angles copy the 68° because the lines are parallel. The co-interior angle makes a half-turn with the alternate angle.",
+          example: "The 112° co-interior angle and the 68° alternate angle on the same straight line add to 180°. Writing 'co-interior angles on parallel lines' justifies the step.",
+        },
+        quickGo: q("Two parallel lines are crossed by a transversal. One angle is 74°. What is the co-interior angle on the same side?", [
+          c("106°", true, "Co-interior angles add to 180°, so 180° − 74° = 106°."),
+          c("74°", false, "This copies the angle. The co-interior partner is supplementary, not equal."),
+          c("16°", false, "This subtracts from 90°, but co-interior angles total 180°."),
+          c("286°", false, "This subtracts from 360° instead of from 180°."),
+        ]),
+      },
+      {
+        heading: "A triangle is half a parallelogram, and a polygon is made of triangles",
+        paragraphs: [
+          "The angles in any triangle total 180°. A quadrilateral splits into two triangles along a diagonal, so its angles total 360°. A polygon with n sides splits into n − 2 triangles drawn from one vertex, so its interior angles total (n − 2) × 180°.",
+          "In a regular polygon every interior angle is equal, so divide the total by the number of sides. The exterior angles of any convex polygon total 360°, one full turn as you walk round. Each exterior angle of a regular polygon is 360° ÷ n, and at each vertex the interior and exterior angles make a straight angle.",
+        ],
+        keyTerms: ["interior angle", "exterior angle", "regular polygon"],
+        question: "A regular pentagon has five equal interior angles. What is each interior angle?",
+        choices: [
+          c("108°", true, "A pentagon has (5 − 2) × 180° = 540° in total. Sharing 540° equally among five angles gives 108°."),
+          c("540°", false, "This is the total of all five interior angles, not the size of one angle."),
+          c("72°", false, "This is the exterior angle, 360° ÷ 5, not the interior angle."),
+          c("90°", false, "A regular pentagon's angles are not right angles; 540° ÷ 5 = 108°."),
+        ],
+        why: "The pentagon's interior angles total 540°, and regular means five equal angles share that total.",
+        rule: "A polygon with n sides has interior angles totalling (n − 2) × 180°, and a regular polygon divides that total equally.",
+        formula: {
+          notation: "n = 5\n(5 − 2) × 180° = 3 × 180° = 540°\ninterior angle = 540° ÷ 5 = 108°\nexterior angle = 360° ÷ 5 = 72°\ncheck: 108° + 72° = 180°",
+          meaning: "Three triangles fill a pentagon, giving 540° in total. A regular pentagon shares that total equally, and the five exterior turns share 360°.",
+          example: "For a regular octagon, (8 − 2) × 180° = 1,080°, so each interior angle is 1,080° ÷ 8 = 135°. Each exterior angle is 360° ÷ 8 = 45°, and 135° + 45° = 180°.",
+        },
+        quickGo: q("A regular hexagon has six equal interior angles. What is each exterior angle?", [
+          c("60°", true, "The exterior angles total 360° and are equal, so 360° ÷ 6 = 60°."),
+          c("120°", false, "This is the interior angle of a regular hexagon, not the exterior angle."),
+          c("720°", false, "This is the total of the six interior angles, not an exterior angle."),
+          c("45°", false, "This divides 360° by 8, but a hexagon has 6 sides."),
+        ]),
+      },
+      {
+        heading: "Write the reason with the number, then check that the answer is possible",
+        paragraphs: [
+          "A complete angle calculation names the fact and shows the arithmetic. A straight angle is 180°; write x = 180° − 52° − 63° = 65°, then state 'angles on a straight line total 180°'. In a multi-step problem, carry the reason forward at each step and say which fact you used.",
+          "A diagram that is not to scale is normal; the constraints decide the answer, not the apparent size. Always check the result against the straight angle or the full turn and against the shape. An angle on a straight line must lie between 0° and 180°, and the angles of a triangle must total exactly 180°.",
+        ],
+        keyTerms: ["not to scale", "straight angle", "full turn"],
+        question: "A student says the angles of a triangle are 70°, 80° and 45°. What is wrong?",
+        choices: [
+          c("They total 195°, not 180°.", true, "The three angles add to 195°. A triangle's interior angles must total 180°, so the working or the values are wrong."),
+          c("Nothing is wrong.", false, "A triangle's angles must total 180°, and 70° + 80° + 45° = 195°."),
+          c("They total 185°.", false, "Adding 70, 80 and 45 gives 195°, not 185°."),
+          c("One angle is reflex.", false, "All three angles are below 180°, so none is reflex; the fault is the total."),
+        ],
+        why: "Check the total: these three angles make 195°, which is more than the 180° in a triangle.",
+        rule: "Write the angle fact beside each calculation and check the result against the 180° or 360° total.",
+        formula: {
+          notation: "x = 180° − 52° − 63° = 65°   (angles on a straight line)\ncheck: 52° + 63° + 65° = 180°\n195° > 180°   so a triangle total of 195° is impossible",
+          meaning: "The reason justifies the subtraction, and the check adds the parts back to the whole. A total above 180° signals an error in a triangle problem.",
+          example: "If a multi-step solution gives 195° for an angle in a triangle, check the arithmetic and the angle fact chosen. Do not accept a value just because it fits the drawing.",
+        },
+        quickGo: q("A calculation gives an angle of 195° inside a triangle. What does this tell you?", [
+          c("The working or the chosen fact is wrong.", true, "A triangle's angles total 180°, so no interior angle or total of 195° can be right. Check the arithmetic and the reason used."),
+          c("The triangle is reflex.", false, "A triangle cannot have a reflex interior angle, and its three angles total 180°."),
+          c("195° is correct because triangles total 360°.", false, "Triangles total 180°. Quadrilaterals total 360°."),
+          c("The angle must be vertically opposite.", false, "Vertically opposite angles come from crossing lines; they do not make 195° valid inside a triangle."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you find missing angles on a straight line, around a point and vertically opposite?",
+      "Can you use corresponding, alternate and co-interior angles on parallel lines and name the reason?",
+      "Can you find the interior and exterior angles of a regular polygon?",
+      "Can you write the angle fact beside each step and check that the answer is possible?",
+    ],
+  },
+
+  "area-perimeter": {
+    hook:
+      "A gardener has a 7.5 m by 4 m lawn. Edging goes around the outside and turf covers the inside. Both measures come from the same rectangle. Are they the same number or different quantities?",
+    why:
+      "Perimeter and area measure a flat shape in two different ways. Perimeter is a length around the boundary, while area is a surface counted in square units. They obey different formulas and scale differently when a shape grows.",
+    sections: [
+      {
+        heading: "Perimeter is a length; area is a count of square units",
+        paragraphs: [
+          "The perimeter is the distance all the way round a shape. For a 6 cm by 4 cm rectangle, add the four sides: 6 + 4 + 6 + 4 = 20 cm. The answer is a length, so its unit is centimetres.",
+          "The area is the surface inside. A grid of unit squares covers a 6 cm by 4 cm rectangle with six columns of four squares, so the area is 6 × 4 = 24 cm². For a rectangle, area is one side times the other and perimeter is twice the sum of the two side lengths. The unit cm² is called a square unit because it measures squares, not length.",
+        ],
+        keyTerms: ["perimeter", "area", "square unit"],
+        question: "A rectangle is 9 cm by 4 cm. Which statement is correct?",
+        choices: [
+          c("Area 36 cm² and perimeter 26 cm.", true, "Area is 9 × 4 = 36 cm², and perimeter is 2(9 + 4) = 26 cm."),
+          c("Area 26 cm² and perimeter 36 cm.", false, "The numbers are swapped. The area is 36 cm² and the perimeter is 26 cm."),
+          c("Area 36 cm and perimeter 26 cm².", false, "The numbers are right but the units are swapped. Area uses cm² and perimeter uses cm."),
+          c("Area 13 cm² and perimeter 13 cm.", false, "This adds 9 and 4 once. Area multiplies to get 36 cm² and perimeter doubles the sum to get 26 cm."),
+        ],
+        why: "Area multiplies the two perpendicular sides, while perimeter adds all four sides.",
+        rule: "Perimeter measures the boundary in length units, while area measures the surface inside in square units.",
+        formula: {
+          notation: "rectangle 6 cm × 4 cm:\nP = 6 + 4 + 6 + 4 = 20 cm\nA = 6 × 4 = 24 cm²\nsquare 5 cm: P = 4 × 5 = 20 cm, A = 5 × 5 = 25 cm²",
+          meaning: "The perimeter adds lengths around the edge. The area multiplies two perpendicular lengths and counts square units inside.",
+          example: "A 6 by 4 rectangle holds 24 unit squares of 1 cm², so its area is 24 cm². Its boundary is 20 cm long, so the two answers differ in number and in unit.",
+        },
+        quickGo: q("A square has sides of 7 cm. What are its area and perimeter?", [
+          c("49 cm² and 28 cm", true, "Area is 7 × 7 = 49 cm², and perimeter is 4 × 7 = 28 cm."),
+          c("28 cm² and 49 cm", false, "This swaps the values. Area is the surface, 49 cm², and perimeter is the distance round, 28 cm."),
+          c("49 cm and 28 cm²", false, "The numbers are right but the units are swapped. Area is in cm² and perimeter is in cm."),
+          c("14 cm² and 14 cm", false, "This adds 7 and 7 once. Area is 7 × 7 = 49 cm² and perimeter is 4 × 7 = 28 cm."),
+        ]),
+      },
+      {
+        heading: "Triangles, parallelograms and trapezia are made from rectangles",
+        paragraphs: [
+          "Two identical triangles fit together to make a parallelogram with the same base and height. So a triangle's area is half base times perpendicular height, ½bh. A parallelogram is a rectangle with its top shifted, so its area is base times perpendicular height; a sloping side is longer than the height and overcounts.",
+          "A trapezium has two parallel sides. Average the parallel sides, then multiply by the height. This links the shapes: equal parallel sides make a rectangle, and a side shrinking to zero makes a triangle. Always use the perpendicular height, not a slant edge.",
+        ],
+        keyTerms: ["perpendicular height", "parallelogram", "trapezium"],
+        question: "A triangle has base 10 cm and perpendicular height 6 cm. What is its area?",
+        choices: [
+          c("30 cm²", true, "Area is ½ × base × height = ½ × 10 × 6 = 30 cm²."),
+          c("60 cm²", false, "This is base × height, which is the parallelogram made from two copies of the triangle."),
+          c("15 cm²", false, "This halves the answer twice. ½ × 10 × 6 = 30 cm²."),
+          c("16 cm²", false, "This adds the base and height. Area multiplies them and halves the result."),
+        ],
+        why: "Two copies of the triangle make a parallelogram of base 10 and height 6, so the triangle is half of 60 cm².",
+        rule: "A triangle's area is half base times perpendicular height, a parallelogram's is base times height, and a trapezium's is the average of its parallel sides times height.",
+        formula: {
+          notation: "triangle: ½ × 12 × 9 = 54 cm²\nparallelogram: 12 × 9 = 108 cm²\ntrapezium: ½(6 + 10) × 5 = 8 × 5 = 40 cm²",
+          meaning: "The triangle is half the parallelogram with the same base and height. The trapezium matches a rectangle whose width is the average of its parallel sides.",
+          example: "With base 12 cm and height 9 cm, the parallelogram has area 108 cm² and the triangle has area 54 cm². The slant side is not used in either calculation.",
+        },
+        quickGo: q("A trapezium has parallel sides 4 cm and 8 cm, and height 3 cm. What is its area?", [
+          c("18 cm²", true, "Average the parallel sides: (4 + 8) ÷ 2 = 6 cm. Multiply by height: 6 × 3 = 18 cm²."),
+          c("36 cm²", false, "This multiplies the sum of the parallel sides by the height without halving. (4 + 8) × 3 ÷ 2 = 18 cm²."),
+          c("12 cm²", false, "This uses only the shorter parallel side: 4 × 3 = 12 cm². Both parallel sides must be averaged."),
+          c("24 cm²", false, "This uses only the longer parallel side: 8 × 3 = 24 cm². Average the two parallel sides first."),
+        ]),
+      },
+      {
+        heading: "Compound shapes are split, completed or subtracted",
+        paragraphs: [
+          "A compound shape is built from simple shapes. Split it into rectangles and triangles and add the parts, or subtract a removed piece from a larger rectangle. Splitting and subtracting must give the same area; if they differ, a side is mislabelled or a region is counted twice.",
+          "For perimeter, walk the outside and count each outer edge once. When a rectangular corner is cut from a rectangle, two inner cut edges replace two outer edges of the same lengths, so the perimeter does not change. The outer rectangle is not the compound shape, so rebuild missing sides before adding.",
+        ],
+        keyTerms: ["compound shape", "perimeter", "area"],
+        question: "A 10 m by 6 m rectangle has a 3 m by 2 m corner cut out. What is the remaining area?",
+        choices: [
+          c("54 m²", true, "Whole area is 10 × 6 = 60 m². The cut is 3 × 2 = 6 m², so 60 − 6 = 54 m²."),
+          c("60 m²", false, "This is the area before the corner is removed. Subtract the 6 m² cut."),
+          c("6 m²", false, "This is only the area of the removed corner, not the area left."),
+          c("32 m²", false, "32 m is the perimeter of the remaining shape, not its area."),
+        ],
+        why: "Subtract the corner's area from the whole rectangle: 60 − 6 = 54 m².",
+        rule: "For a compound shape, split or subtract regions to find area, but walk the outside boundary to find perimeter.",
+        formula: {
+          notation: "whole rectangle: 10 × 6 = 60 m²\ncorner cut: 3 × 2 = 6 m²\nremaining area: 60 − 6 = 54 m²\nperimeter: 2(10 + 6) = 32 m",
+          meaning: "Area subtracts the removed region. The perimeter stays at the outer rectangle's boundary length because the corner cut swaps matching pairs of edges.",
+          example: "Split the L-shape into 7 by 6 and 3 by 4 rectangles: 42 + 12 = 54 m². The split and the subtraction agree, which checks the answer.",
+        },
+        quickGo: q("An 8 m by 5 m rectangle has a 2 m by 3 m corner removed. What is the perimeter of the L-shape?", [
+          c("26 m", true, "A corner cut replaces two outer edges with two inner edges of the same total length, so the perimeter is still 2(8 + 5) = 26 m."),
+          c("36 m", false, "This adds the cut edges instead of replacing the outer edges. The perimeter stays 26 m."),
+          c("34 m²", false, "34 m² is the remaining area (40 − 6), not the perimeter."),
+          c("16 m", false, "This adds 8 and 8 only, leaving out the other two sides of the boundary."),
+        ]),
+      },
+      {
+        heading: "A square unit is the length unit squared, and area scales by the square",
+        paragraphs: [
+          "One metre is 100 centimetres, so a square metre is a square 100 cm by 100 cm. Its area is 100 × 100 = 10,000 cm², not 100 cm². The same square unit conversion applies elsewhere: 1 cm² = 100 mm² and 1 km² = 1,000,000 m². Convert the lengths to one unit first, then multiply.",
+          "Area and perimeter scale differently. When every length is multiplied by a scale factor k, the perimeter grows by k but the area grows by k². Doubling every side doubles the perimeter and quadruples the area, so a shape drawn twice as wide covers four times the surface.",
+        ],
+        keyTerms: ["square unit", "scale factor", "convert"],
+        question: "How many square centimetres are in 1 square metre?",
+        choices: [
+          c("10,000 cm²", true, "A square metre is 100 cm by 100 cm, so its area is 100 × 100 = 10,000 cm²."),
+          c("100 cm²", false, "This uses the length conversion once. Area needs the factor twice: 100 × 100."),
+          c("1,000 cm²", false, "This multiplies 100 by 10. A square metre is 10,000 cm²."),
+          c("200 cm²", false, "This doubles 100. A square metre is 100 cm by 100 cm, giving 10,000 cm²."),
+        ],
+        why: "A square metre has sides of 100 cm, so its area is 100 × 100 = 10,000 cm².",
+        rule: "A square unit is the length unit squared, and multiplying every length by k multiplies area by k².",
+        formula: {
+          notation: "1 m = 100 cm\n1 m² = 100 × 100 = 10,000 cm²\n3 m × 2 m = 6 m²\n300 cm × 200 cm = 60,000 cm²",
+          meaning: "Squaring the length conversion gives the area conversion. Converting both lengths before multiplying must give the same area.",
+          example: "A 2 m by 50 cm rectangle is 2 × 0.5 = 1 m². In centimetres it is 200 × 50 = 10,000 cm², the same surface.",
+        },
+        quickGo: q("A rectangle is 3 m by 2 m. Every length is doubled. What happens to its area?", [
+          c("It becomes 4 times larger.", true, "Both length and width double, so the area is multiplied by 2 × 2 = 4."),
+          c("It becomes 2 times larger.", false, "This is what happens to the perimeter. Area uses the square of the scale factor, 2² = 4."),
+          c("It becomes 6 times larger.", false, "Multiplying the two side lengths by 2 each gives a factor of 4, not 6."),
+          c("It stays the same.", false, "Doubling both sides multiplies the area by 4, so it does not stay the same."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you tell perimeter from area and give the correct unit for each?",
+      "Can you find the area of a triangle, parallelogram and trapezium using perpendicular height?",
+      "Can you find the area and perimeter of a compound shape?",
+      "Can you convert between square units and describe how area scales when lengths double?",
+    ],
+  },
+
+  averages: {
+    hook:
+      "Five weekly pay packets are £180, £220, £250, £270 and £1,080. One average is £400 and another is £250. Both are correct. Which one describes a typical worker better?",
+    why:
+      "An average replaces a list of values with one number. The mean, median and mode answer different questions, and an outlier can pull one of them far from the rest. The range measures spread rather than a typical value.",
+    sections: [
+      {
+        heading: "The mean is a total shared out, not the middle value",
+        paragraphs: [
+          "The mean is the total of the values divided by how many values there are. For 4, 7, 7, 9 and 13, the total is 40 and there are five values, so the mean is 40 ÷ 5 = 8. The mean need not be one of the values in the list, but it must lie between the smallest and largest.",
+          "If the total is missing, rebuild it by multiplying the mean by the count. A mean of 8 over five values means a total of 40. An outlier is an extreme value that moves the mean because the mean uses every value in full; for 3, 4, 4, 5 and 30, the mean is 9.2 while four of the five values are 5 or less.",
+        ],
+        keyTerms: ["mean", "outlier", "total"],
+        question: "Five values are 4, 7, 7, 9 and 13. What is their mean?",
+        choices: [
+          c("8", true, "The total is 40, and 40 ÷ 5 = 8."),
+          c("7", false, "7 is the median and the mode here. The mean needs the total divided by the count."),
+          c("40", false, "This is the total of the values. Divide by the five values to get the mean."),
+          c("10", false, "Adding gives 40, and 40 ÷ 5 = 8, not 10."),
+        ],
+        why: "Add all five values to get 40, then divide by 5 to get 8.",
+        rule: "The mean is the total of the values divided by how many values there are.",
+        formula: {
+          notation: "4 + 7 + 7 + 9 + 13 = 40\nmean = 40 ÷ 5 = 8\nreverse: mean 8 × count 5 = total 40",
+          meaning: "The mean shares the total equally among the values. Multiplying the mean by the count rebuilds the total when it is missing.",
+          example: "In 3, 4, 4, 5 and 30, the total is 46 and the mean is 46 ÷ 5 = 9.2. The outlier 30 pulls the mean above four of the five values.",
+        },
+        quickGo: q("Four values are 5, 8, 9 and 14. What is their mean?", [
+          c("9", true, "The total is 36, and 36 ÷ 4 = 9."),
+          c("36", false, "This is the total. Divide by 4 to get the mean."),
+          c("8.5", false, "8.5 is the median, the mean of the middle pair 8 and 9, not the mean of all four values."),
+          c("10", false, "5 + 8 + 9 + 14 = 36, and 36 ÷ 4 = 9, not 10."),
+        ]),
+      },
+      {
+        heading: "The median uses position, the mode uses frequency, the range uses spread",
+        paragraphs: [
+          "The median is the middle value after sorting. For 3, 4, 4, 5 and 30, the middle is 4. With an even count, average the two middle values: for 2, 4, 5, 7, 8 and 9, the median is (5 + 7) ÷ 2 = 6. Sorting is not optional, and an outlier barely moves the median.",
+          "The mode is the value that occurs most often; it is the only average that works for categories such as colours. A set may have no mode or several modes. The range is largest minus smallest, so it measures spread rather than a typical value and is sensitive to an outlier.",
+        ],
+        keyTerms: ["median", "mode", "range"],
+        question: "What is the median of 9, 2, 8, 4 and 7?",
+        choices: [
+          c("7", true, "Sorted into 2, 4, 7, 8, 9, the middle value is 7."),
+          c("8", false, "8 is the unsorted middle value. The median must be read after sorting the list."),
+          c("6", false, "6 is the mean: the total 30 divided by 5. The median is the middle value, 7."),
+          c("4", false, "4 is the second value after sorting, not the middle one."),
+        ],
+        why: "Sort the list first: 2, 4, 7, 8, 9. The middle value is 7.",
+        rule: "The median is the middle value after sorting, the mode is the most frequent value, and the range is largest minus smallest.",
+        formula: {
+          notation: "3, 4, 4, 5, 30\nmedian = 4\nmode = 4 (appears twice)\nrange = 30 − 3 = 27\neven count 2, 4, 5, 7, 8, 9: median = (5 + 7) ÷ 2 = 6",
+          meaning: "The median uses position after sorting. The mode uses the highest frequency, and the range subtracts the smallest value from the largest.",
+          example: "Raising 30 to 3,000 leaves the median at 4, because the middle position does not change. The mean and the range both change.",
+        },
+        quickGo: q("What is the range of 6, 10, 13, 15 and 21?", [
+          c("15", true, "Largest minus smallest is 21 − 6 = 15."),
+          c("13", false, "13 is the median and the mean here. The range measures the spread from smallest to largest."),
+          c("21", false, "This is only the largest value. Subtract the smallest value, 6, to get the range."),
+          c("9", false, "The range is 21 − 6 = 15, not 15 − 6."),
+        ]),
+      },
+      {
+        heading: "Frequency tables and combined groups use totals, not shortcuts",
+        paragraphs: [
+          "A frequency table records how many times each value occurs. Multiply each value by its frequency and add to rebuild the total; the total frequency is the count. For values 0, 1, 2, 3 with frequencies 2, 5, 2, 1, the total is 12 and the count is 10, so the mean is 1.2. The median comes from cumulative frequencies, and the mode is the value with the largest frequency.",
+          "A combined mean is a weighted mean that needs both group totals. Multiply each group's mean by its size, add the totals, then divide by the total count. Do not simply average the two means: that gives both groups equal weight even when one group has more members. Averaging two means works only when the group sizes are equal.",
+        ],
+        keyTerms: ["frequency", "combined mean", "weighted"],
+        question: "A frequency table has values 0, 1, 2, 3 with frequencies 2, 5, 2 and 1. What is the mean?",
+        choices: [
+          c("1.2", true, "The total is 0×2 + 1×5 + 2×2 + 3×1 = 12. There are 10 values, so 12 ÷ 10 = 1.2."),
+          c("12", false, "This is the total value. Divide by the total frequency, 10, to get the mean."),
+          c("1", false, "1 is the median and the mode here. The mean is 12 ÷ 10 = 1.2."),
+          c("3", false, "3 is the largest value and the range, not the mean."),
+        ],
+        why: "Rebuild the total as 12, then divide by the total frequency of 10 to get 1.2.",
+        rule: "A frequency table rebuilds a total as value × frequency, and a combined mean uses both group totals, not the average of the means.",
+        formula: {
+          notation: "freq table: 0×2 + 1×5 + 2×2 + 3×1 = 12, n = 10\nmean = 12 ÷ 10 = 1.2, median = 1, mode = 1, range = 3\nclass A: 10 × 60 = 600\nclass B: 20 × 75 = 1,500\ncombined mean = 2,100 ÷ 30 = 70",
+          meaning: "Frequencies rebuild the total without listing every value. A combined mean weights each group by its size, so the larger class has more influence.",
+          example: "Class A has 10 students with mean 60 and Class B has 20 with mean 75. The combined mean is 70, not the unweighted average 67.5.",
+        },
+        quickGo: q("Class A has 4 students with mean 50. Class B has 6 students with mean 70. What is the combined mean?", [
+          c("62", true, "Class A total is 4 × 50 = 200 and Class B total is 6 × 70 = 420. Together, 620 ÷ 10 = 62."),
+          c("60", false, "60 is the unweighted average of 50 and 70. Class B has more students, so its mean carries more weight."),
+          c("70", false, "This is only Class B's mean. The combined mean must include both classes and will lie between 50 and 70."),
+          c("120", false, "This adds the two means. Convert each mean to a total first, then divide by 10 students."),
+        ]),
+      },
+      {
+        heading: "Choosing a summary is part of the answer",
+        paragraphs: [
+          "Use the mean for a balanced number set where every value counts. Use the median when outliers or skew pull the data to one side, use the mode for categories, and report the range beside the centre when spread matters. Two classes can share a mean and differ widely in spread.",
+          "A new value changes the mean by changing both the total and the count. A value equal to the old mean leaves the mean unchanged, a value above raises it, and a value below lowers it; the median may not move at all. Check that the mean lies between the smallest and largest values, the range is not negative, and every summary carries the unit of the data.",
+        ],
+        keyTerms: ["mean", "median", "skew", "range"],
+        question: "House prices are 120, 140, 140, 160 and 940 (in thousands). Which average best describes a typical price?",
+        choices: [
+          c("Median, 140 thousand", true, "The middle value after sorting is 140 thousand. The extreme 940 does not pull the median."),
+          c("Mean, 300 thousand", false, "The mean is (120 + 140 + 140 + 160 + 940) ÷ 5 = 300 thousand, pulled up by the 940 outlier."),
+          c("Mode, 940 thousand", false, "940 appears once. The mode is 140 thousand, and the median is the better typical value here."),
+          c("Range, 820 thousand", false, "The range is 940 − 120 = 820 thousand. It measures spread, not a typical price."),
+        ],
+        why: "The data are skewed by the 940 thousand outlier, so the median describes a typical price better than the mean.",
+        rule: "Choose the mean for balanced numerical data, the median when outliers skew the data, and the mode for categories, and report the range beside it.",
+        formula: {
+          notation: "120, 140, 140, 160, 940 (thousands)\ntotal = 120 + 140 + 140 + 160 + 940 = 1,500\nmean = 1,500 ÷ 5 = 300\nmedian = 140\nrange = 940 − 120 = 820",
+          meaning: "The mean shares the total equally and is pulled up by the outlier. The median stays at the middle value, and the range shows how wide the data spread.",
+          example: "Adding 100 to a group with mean 62 raises the mean because 100 is above 62. Adding 20 lowers it because 20 is below 62. The median may not move.",
+        },
+        quickGo: q("A balanced set of test scores has mean 62. One new score of 62 is added. What happens to the mean?", [
+          c("It stays 62.", true, "A value equal to the old mean adds the same amount to the total as it adds to the count, so the mean does not change."),
+          c("It rises.", false, "The new score 62 equals the old mean, so it does not pull the mean up."),
+          c("It falls.", false, "The new score 62 equals the old mean, so it does not pull the mean down."),
+          c("It doubles.", false, "Adding one value cannot double the mean. The mean stays at 62."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you calculate the mean from a total and a count, and reverse that to find a missing total?",
+      "Can you find the median, mode and range, and say what each measures?",
+      "Can you rebuild totals from a frequency table?",
+      "Can you combine two means using each group's size?",
+      "Can you choose and justify an average for a context and report the spread beside it?",
+    ],
+  },
+
+  coordinates: {
+    hook:
+      "A city is laid out on a grid. The station is at the centre. One friend texts 'meet at (3, 2)' and another sends (2, 3). Are these the same place?",
+    why:
+      "A grid turns a pair of numbers into a place and turns an equation into a set of places. Coordinates let you plot points, test whether a point lies on a line, and read where two lines cross.",
+    sections: [
+      {
+        heading: "A pair is a journey: along first, then up",
+        paragraphs: [
+          "A coordinate pair (x, y) is a journey from the origin (0, 0). The first number, x, moves horizontally; the second, y, moves vertically. So (3, −2) means three places right and two places down, while (−3, 2) means three left and two up.",
+          "The two axes divide the plane into four quadrants. Signs give the direction: positive x is right, negative x is left, positive y is up and negative y is down. A zero coordinate means no movement along that axis, so (0, 3) lies on the vertical axis and (4, 0) lies on the horizontal axis. Swapping the pair reflects the point in the line y = x.",
+        ],
+        keyTerms: ["origin", "quadrant", "coordinate"],
+        question: "Which point is 3 places left and 2 places down from the origin?",
+        choices: [
+          c("(−3, −2)", true, "Left makes x negative, −3. Down makes y negative, −2. The horizontal move comes first."),
+          c("(−2, −3)", false, "This swaps the moves: 2 left and 3 down. The horizontal coordinate must come first."),
+          c("(3, −2)", false, "This moves right, not left. Left makes the x coordinate negative."),
+          c("(−3, 2)", false, "This moves up, not down. Down makes the y coordinate negative."),
+        ],
+        why: "Left means negative x and down means negative y, with the horizontal coordinate written first.",
+        rule: "An ordered pair (x, y) moves horizontally first and then vertically from the origin, so the order is the address.",
+        formula: {
+          notation: "(3, −2) = 3 right, 2 down\n(−3, 2) = 3 left, 2 up\n(0, −4) = 0 horizontal, 4 down",
+          meaning: "The sign of each coordinate gives its direction from the origin. A zero coordinate means the point stays on the other axis.",
+          example: "(3, −2) is in the bottom-right quadrant because x is positive and y is negative. (0, −4) sits on the vertical axis because there is no horizontal movement.",
+        },
+        quickGo: q("Which point lies on the y-axis?", [
+          c("(0, 5)", true, "With x = 0 there is no horizontal movement, so the point stays on the vertical y-axis, five places up."),
+          c("(5, 0)", false, "With y = 0 there is no vertical movement, so this point lies on the horizontal x-axis."),
+          c("(2, 5)", false, "Both coordinates are non-zero, so this point lies in the top-right quadrant."),
+          c("(−3, −5)", false, "Both coordinates are non-zero, so this point lies in the bottom-left quadrant."),
+        ]),
+      },
+      {
+        heading: "An equation is a rule for which points belong",
+        paragraphs: [
+          "An equation such as y = 2x + 1 is a rule. Choose an x, double it and add one to get the matching y. A table of values records the pairs; plotting them and joining them gives a straight line because each step of 1 in x adds the same amount to y.",
+          "A point lies on the line only when its coordinates satisfy the equation. Substitute the x value and compare the result with the point's y. The intercept where the line crosses the vertical axis is found by putting x = 0; the crossing of the horizontal axis is found by solving y = 0.",
+        ],
+        keyTerms: ["equation", "table of values", "straight line"],
+        question: "For y = 2x + 1, what is y when x = 2?",
+        choices: [
+          c("5", true, "Substitute x = 2: 2 × 2 + 1 = 4 + 1 = 5."),
+          c("4", false, "This doubles 2 and forgets to add 1. The rule is 2x + 1, giving 5."),
+          c("3", false, "This adds 2 and 1 without doubling 2. The rule says 2 × 2 + 1 = 5."),
+          c("6", false, "This adds 2 instead of 1 after doubling. 2 × 2 + 1 = 5."),
+        ],
+        why: "Substitute x = 2 into y = 2x + 1 to get y = 4 + 1 = 5.",
+        rule: "An equation is a rule for the points on its line, and a point belongs only when its coordinates satisfy the equation.",
+        formula: {
+          notation: "y = 2x + 1\nx = −1, 0, 1, 2\ny = −1, 1, 3, 5\ntest (2, 4): 2(2) + 1 = 5 ≠ 4",
+          meaning: "Substituting each x gives its paired y and builds the table of values. The same substitution tests whether a point lies on the line.",
+          example: "(2, 5) lies on y = 2x + 1 because 2(2) + 1 = 5. The point (2, 4) is one unit below the line, and the intercept is (0, 1).",
+        },
+        quickGo: q("Does (3, 4) lie on the line y = 2x − 1?", [
+          c("No, because 2(3) − 1 = 5, not 4.", true, "Substituting x = 3 gives y = 5, so the point (3, 4) is one unit below the line."),
+          c("Yes, because 2(3) − 1 = 4.", false, "2 × 3 = 6 and 6 − 1 = 5, not 4. The point does not satisfy the equation."),
+          c("Yes, because x and y differ by 1.", false, "The rule y = 2x − 1 is not the rule y = x + 1. Substitution gives 5, not 4."),
+          c("No, because the rule gives y = 3 when x = 3.", false, "The rule gives 2(3) − 1 = 5. It is still true that (3, 4) is not on the line, but for the wrong reason."),
+        ]),
+      },
+      {
+        heading: "Horizontal and vertical lines fix one coordinate",
+        paragraphs: [
+          "A line whose equation contains only y fixes the height. Every point on y = 3 has y = 3 whatever its x, so the line is a horizontal line. A line whose equation contains only x fixes the horizontal position, so x = −2 is a vertical line.",
+          "The axes are the same idea: the horizontal x-axis is y = 0 and the vertical y-axis is x = 0, so each axis is where one coordinate is always zero. A line such as y = 2x passes through the origin because x = 0 gives y = 0; y = 2x + 1 does not, and its intercept is 1.",
+        ],
+        keyTerms: ["horizontal line", "vertical line", "axis"],
+        question: "Which line is vertical?",
+        choices: [
+          c("x = 4", true, "Every point on x = 4 has horizontal position 4, so the line runs straight up and down."),
+          c("y = 4", false, "Every point on y = 4 has height 4, so this line runs left to right and is horizontal."),
+          c("y = 2x", false, "This rule pairs each x with double its value, so it draws a sloping line through the origin."),
+          c("x + y = 0", false, "This can be rearranged to y = −x, which is a sloping line through the origin, not vertical."),
+        ],
+        why: "A line with a fixed x and free y runs vertically, so x = 4 is vertical.",
+        rule: "An equation that fixes y gives a horizontal line, and an equation that fixes x gives a vertical line.",
+        formula: {
+          notation: "y = 3: (0, 3), (2, 3), (−1, 3)   horizontal\nx = −2: (−2, 0), (−2, 3), (−2, −1)   vertical\ncrossing: (−2, 3)",
+          meaning: "The coordinate named in the equation is pinned and the other is free. A pinned y gives a horizontal line; a pinned x gives a vertical line.",
+          example: "The horizontal line y = 3 and the vertical line x = −2 meet at (−2, 3), the one point that has both pinned values.",
+        },
+        quickGo: q("Where do the lines y = −1 and x = 4 meet?", [
+          c("(4, −1)", true, "Every point on the crossing has x = 4 and y = −1, so the point is (4, −1)."),
+          c("(−1, 4)", false, "This swaps the coordinates. x is 4 and y is −1, written (4, −1)."),
+          c("(4, 1)", false, "This uses +1 instead of −1 for y. The line is y = −1."),
+          c("(−4, 1)", false, "This changes the sign of both coordinates. The equations fix x = 4 and y = −1."),
+        ]),
+      },
+      {
+        heading: "A crossing is a pair that satisfies both rules",
+        paragraphs: [
+          "Where two lines cross, the same point lies on both, so its coordinates satisfy both equations at once. Set the two rules equal to find the intersection. For y = x + 3 and y = 2x + 1, x + 3 = 2x + 1 gives x = 2, and then y = 5. Substituting back confirms that both rules give the same y.",
+          "This crossing is the solution of two simultaneous equations, and the graph is a picture of that answer. A graph is only as honest as its axes: if the horizontal and vertical scales differ, steepness can look misleading. Name the axes, check the intervals, and use substitution to settle any claim.",
+        ],
+        keyTerms: ["intersection", "simultaneous equations", "axes"],
+        question: "Where do the lines y = x + 3 and y = 2x + 1 cross?",
+        choices: [
+          c("(2, 5)", true, "At the crossing, x + 3 = 2x + 1, so x = 2. Both rules then give y = 5."),
+          c("(5, 2)", false, "This swaps the coordinates. The crossing has x = 2 and y = 5."),
+          c("(1, 4)", false, "At x = 1 the first rule gives 4 but the second gives 3, so the lines have not met."),
+          c("(2, 4)", false, "At x = 2 the first rule gives 5 and the second gives 5, so the crossing is (2, 5), not (2, 4)."),
+        ],
+        why: "Set the two rules equal to get x + 3 = 2x + 1, which gives x = 2 and then y = 5.",
+        rule: "At the intersection of two lines, the coordinates satisfy both equations at the same time.",
+        formula: {
+          notation: "y = x + 3 and y = 2x + 1\nx + 3 = 2x + 1\nx = 2, y = 5\ncheck: 5 = 2 + 3 and 5 = 2(2) + 1",
+          meaning: "Setting the expressions equal finds the x where both lines share the same y. Substituting into both equations checks the crossing.",
+          example: "The lines y = x + 3 and y = 2x + 1 meet at (2, 5). Different horizontal and vertical scales can make one line look steeper, but the coordinates still obey the equations.",
+        },
+        quickGo: q("Where do the lines y = x + 1 and y = 3x − 3 cross?", [
+          c("(2, 3)", true, "Set x + 1 = 3x − 3, which gives 4 = 2x and x = 2. Then y = 2 + 1 = 3."),
+          c("(3, 2)", false, "This swaps the coordinates. At x = 2 both rules give y = 3, so the crossing is (2, 3)."),
+          c("(1, 2)", false, "At x = 1 the first rule gives 2 but the second gives 0, so the lines have not met there."),
+          c("(2, 1)", false, "At x = 2 both rules give 3, not 1. The crossing is (2, 3)."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you plot an ordered pair, name its quadrant and explain why order matters?",
+      "Can you build a table from an equation and test whether a point lies on its line?",
+      "Can you tell a horizontal line from a vertical line using its equation?",
+      "Can you find where two lines cross and check the point in both equations?",
+      "Can you explain why unequal axis scales can mislead and how substitution checks a claim?",
+    ],
+  },
+
+  "data-charts": {
+    hook:
+      "A newspaper says cycling to a school has tripled. The chart shows bars of 32 and 36, but its vertical axis starts at 30. Every label is true. Does the picture match the data?",
+    why:
+      "A chart is not a photograph of data; it makes an argument about which comparison matters. The chart type decides what is easy to see, and the scale decides how big a difference looks.",
+    sections: [
+      {
+        heading: "The question decides the chart",
+        paragraphs: [
+          "A bar chart compares counts across separate groups. Its bars are separate because the groups have no order. A line graph needs an ordered horizontal axis, usually time, because the line claims that values between the points mean something.",
+          "A pie chart shows parts of one whole, with every group a share of the same total and angles adding to 360°. A scatter graph shows two measured amounts on each item, such as height and shoe size, to see whether they move together. Choose the chart that makes the question easy to answer.",
+        ],
+        keyTerms: ["bar chart", "line graph", "pie chart", "scatter graph"],
+        question: "A survey records learners' favourite fruits. Which chart best compares the counts?",
+        choices: [
+          c("Bar chart, because the categories have no order.", true, "Fruits are separate unordered categories and the question asks about counts, so separate bars fit."),
+          c("Line graph, because joining the points shows the trend.", false, "A line claims an ordered sequence and values in between. Fruits have no such order, so it invents a trend."),
+          c("Scatter graph, because it shows two measured variables.", false, "A scatter graph needs two numbers for each item, such as height and shoe size. Here there is one count per fruit."),
+          c("Pie chart, because angles show the counts directly.", false, "A pie angle shows a share of the total, not a count on its own. The question compares counts, so bars are clearer."),
+        ],
+        why: "Unordered categories compared by count belong on separate bars; a line would invent an order.",
+        rule: "Choose bars for unordered categories, a line for an ordered sequence, a pie for parts of one whole, and a scatter graph for two measured variables.",
+        formula: {
+          notation: "categories: apples 12, bananas 8, oranges 5, grapes 3\ntotal = 12 + 8 + 5 + 3 = 28\npie angle = (count ÷ total) × 360°",
+          meaning: "Separate bars compare counts directly. A pie turns each count into a share of the whole circle, so it answers a question about proportions.",
+          example: "If 15 of 60 learners walk, the share is 15/60 = 0.25 and the pie angle is 0.25 × 360° = 90°. The same angle could represent 15 learners out of 60 or 150 out of 600.",
+        },
+        quickGo: q("A table shows learners' exercise minutes for each day of one week. Which chart best shows how the amount changes over the week?", [
+          c("Line graph", true, "Days form an ordered time sequence, and the question asks about change over that sequence, so a line graph fits."),
+          c("Pie chart", false, "A pie shows shares of one total, not how a value changes from day to day."),
+          c("Scatter graph", false, "A scatter graph compares two measured variables on each item; here the days are an ordered sequence of one measure."),
+          c("Bar chart", false, "Bars can compare each day's minutes, but they do not draw a trend across the ordered days; a line graph shows the change over the week more directly."),
+        ]),
+      },
+      {
+        heading: "A scale is part of the argument",
+        paragraphs: [
+          "In a bar chart the bar length carries the value, so the baseline is part of the measurement. Start the value axis at 0. If the axis starts at 30, values 32 and 36 become bars of 2 and 6: every label is true, but the drawn lengths show a three-times picture instead of a 12.5% rise. A truncated axis distorts a bar chart in this way.",
+          "A line graph shows value by vertical position. Cutting the vertical axis makes the same rise look steeper because it is drawn over a shorter range; the plotted values remain true, but the picture exaggerates the change unless the axis is labelled and read carefully. Keep the interval equal on each axis, name both axes and give their units.",
+        ],
+        keyTerms: ["baseline", "truncated axis", "interval"],
+        question: "A bar chart starts its vertical axis at 30. Bars labelled 32 and 36 are drawn 2 and 6 units tall. What is the true rise?",
+        choices: [
+          c("4, a rise of 12.5%.", true, "The true change is 36 − 32 = 4, and 4 ÷ 32 × 100 = 12.5%."),
+          c("6, a rise of 18.75%.", false, "6 is the second drawn bar height (36 − 30), not the true change of 4."),
+          c("2, a rise of 6.25%.", false, "2 is the first drawn bar height (32 − 30), not the change from 32 to 36."),
+          c("3, a rise of 9.375%.", false, "3 is how many times taller the second drawn bar looks (6 ÷ 2), not the rise. The values rose by 4."),
+        ],
+        why: "Subtract the actual values: 36 − 32 = 4, and 4 ÷ 32 = 12.5%. The cut axis only changes how tall the bars look.",
+        rule: "A bar chart must start its value axis at zero because the bar length is the claim, while a line graph's cut axis must be labelled and read with its scale.",
+        formula: {
+          notation: "32 → 36: change = 36 − 32 = 4\n4 ÷ 32 = 0.125 = 12.5%\naxis from 30: heights 32 − 30 = 2 and 36 − 30 = 6\n6 ÷ 2 = 3   (looks tripled)",
+          meaning: "The true change uses the labelled values. The drawn heights use the distance above the baseline, so a cut axis can turn a small percentage rise into an apparent tripling.",
+          example: "Starting the axis at 0 draws bars of 32 and 36, so the rise of 4 looks like one eighth of the first bar. That is the honest comparison.",
+        },
+        quickGo: q("A bar chart starts at 50. Bars labelled 52 and 58 are drawn 2 and 8 units tall. What does the picture exaggerate?", [
+          c("A rise of 6, about 11.5%, looks four times as tall.", true, "The true change is 58 − 52 = 6, and 6 ÷ 52 ≈ 11.5%. Drawn heights 2 and 8 give a ratio of 4."),
+          c("A rise of 6 looks two times as tall.", false, "The drawn ratio is 8 ÷ 2 = 4, not 2, while the true change is about 11.5%."),
+          c("The true rise is 8.", false, "The true rise is 58 − 52 = 6. 8 is the drawn height of the second bar."),
+          c("The chart is honest because the labels are right.", false, "The labels are true, but readers compare bar lengths. The 2 and 8 heights exaggerate the change."),
+        ]),
+      },
+      {
+        heading: "Pie charts encode shares, not counts",
+        paragraphs: [
+          "A pie chart turns each group's share into a sector angle. Divide the group count by the total, then multiply by 360°. For 60 learners with 15 walking, 24 by bus, 12 by car and 9 cycling, the angles are 90°, 144°, 72° and 54°; they must add to 360°.",
+          "An angle gives a share, not a count, unless you know the total. Half of 40 is 20, while a quarter of 200 is 50: the smaller slice holds more people. Compare angles only within one chart, and print the total and counts beside a pie so readers can recover the numbers.",
+        ],
+        keyTerms: ["sector", "pie chart", "share"],
+        question: "A pie chart covers 60 learners. 15 walk, 24 take the bus, 12 come by car and 9 cycle. What angle is the bus sector?",
+        choices: [
+          c("144°", true, "The bus share is 24/60 = 0.4, so the angle is 0.4 × 360° = 144°."),
+          c("90°", false, "90° is the walking sector: 15/60 × 360° = 90°. The bus count is 24."),
+          c("40°", false, "40 is the percentage of bus users, not the angle. Multiply the share by 360° to get 144°."),
+          c("24°", false, "24 is the count of bus users. A count must be turned into a share before finding the angle."),
+        ],
+        why: "The bus share is 24 out of 60, so its angle is 24/60 × 360° = 144°.",
+        rule: "A pie chart turns each share into an angle by multiplying its fraction of the total by 360°, so it shows shares rather than counts.",
+        formula: {
+          notation: "total = 60 learners\nbus = 24/60 × 360° = 0.4 × 360° = 144°\nangles: 90° + 144° + 72° + 54° = 360°",
+          meaning: "Each sector is the group's fraction of the total multiplied by the full turn. The angles must add to 360° to account for the whole circle.",
+          example: "The bus sector is 40% of the learners, which is 24 people. A pie shows that 40% share but hides the total, so the same angles could fit 6 learners or 600.",
+        },
+        quickGo: q("Pie chart A has 40 learners; pie chart B has 200 learners. A sector is 50% of chart A and another sector is 25% of chart B. Which sector has more learners?", [
+          c("Chart B: 25% of 200 is 50, more than 50% of 40, which is 20.", true, "The counts are 0.25 × 200 = 50 and 0.5 × 40 = 20. The smaller share of the larger total has more learners."),
+          c("Chart A, because 50% is the larger percentage.", false, "A larger percentage of a smaller total can be a smaller count. 50% of 40 is 20, while 25% of 200 is 50."),
+          c("They have the same count because 50% is twice 25%.", false, "The totals differ, so equal-looking shares do not give equal counts. Chart A gives 20 and Chart B gives 50."),
+          c("Chart B, because 25% is larger than 50%.", false, "25% is smaller than 50%, and Chart B wins because its total is much larger, not because its percentage is larger."),
+        ]),
+      },
+      {
+        heading: "Reading critically: total, scale, missing",
+        paragraphs: [
+          "Three questions catch most misleading charts. What is the total? A percentage without a base cannot be turned into a count. What does each axis do? Check the baseline, the intervals and the units. What is missing? Non-responses, merged groups or a handy starting year can change the story more than any bar.",
+          "Defend yourself with arithmetic: read the values, recompute a share or a difference, and compare the result with what the picture claims. A pattern in a scatter graph is not proof of cause; two quantities may rise together because a third drives both. When you make a chart, state the total, the scale and the units, and start bars at zero. The link between two variables is called correlation.",
+        ],
+        keyTerms: ["total", "percentage", "correlation"],
+        question: "A chart reports that 20% of a school cycle, but gives no total. What can you not tell?",
+        choices: [
+          c("How many learners cycle, because 20% needs the total.", true, "20% gives the share, but the count is 0.2 × total. Without the total the number of cyclists is unknown."),
+          c("The share of the school that cycles.", false, "20% does tell you the share. What is missing is the count, which needs the total."),
+          c("That the value is a percentage.", false, "The value 20% is stated. The missing total is what stops you finding a count."),
+          c("Nothing is missing; a percentage is a count.", false, "A percentage is a share, not a count. You need the total to find how many learners cycle."),
+        ],
+        why: "A percentage gives a share, so without the total you cannot calculate the count.",
+        rule: "Read every chart by checking its total, its scale and what is missing, then recompute the numbers before trusting the picture.",
+        formula: {
+          notation: "cycling: 32 → 36\ntrue change: (36 − 32) ÷ 32 = 4 ÷ 32 = 12.5%\ncut axis heights: 2 and 6 → 6 ÷ 2 = 3\nrecheck from labels: 36 ÷ 32 = 1.125",
+          meaning: "Recomputing from the printed values exposes what a cut axis does. The charts' drawn lengths and the true ratio disagree, and arithmetic settles the difference.",
+          example: "The labels say a rise of 12.5%, while the drawn bars claim a tripling. Checking the labels and the heights catches the mismatch before you believe the headline.",
+        },
+        quickGo: q("A chart says a value rose by 10% but does not show its starting value. What is the best response?", [
+          c("Ask for the starting value and recalculate the change.", true, "A percentage change needs the starting amount to become a count. Without it you cannot check the claim."),
+          c("Accept 10% because percentages are always complete.", false, "A percentage gives a share of a change, not the starting amount. Ask for the missing value."),
+          c("Assume the rise was 10 items.", false, "10% is a share, not a count of items. The actual rise depends on the starting value."),
+          c("Read the bar heights and ignore the labels.", false, "Drawn heights can be distorted by a cut axis. The printed values and the starting amount are the evidence."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you choose a chart from the data type and the question?",
+      "Can you explain why a bar chart baseline starts at zero and how a cut axis changes the picture?",
+      "Can you calculate pie chart angles from counts and check they total 360°?",
+      "Can you compare counts across two pie charts with different totals?",
+      "Can you read a chart critically by checking total, scale and missing information?",
+    ],
+  },
+
+  "indices-intro": {
+    hook:
+      "A sheet of paper is about 0.1 mm thick. Fold it in half ten times. Would the stack be 10 × 2 = 20 layers thick, or much more?",
+    why:
+      "An index is shorthand for repeated multiplication, not a new operation. The index laws follow by counting copies of the same base, and they extend to zero, negative and fractional indices.",
+    sections: [
+      {
+        heading: "The index counts copies. It does not multiply.",
+        paragraphs: [
+          "The symbol aⁿ means n copies of a multiplied together. In a⁵ = a × a × a × a × a, a is the base, the number being multiplied, and 5 is the index, also called the exponent. The index counts copies; it is not a multiplier, so 3⁴ = 3 × 3 × 3 × 3 = 81, not 3 × 4 = 12.",
+          "Powers grow quickly: 2¹⁰ = 1024, not 20, and doubling the index squares the value. The notation appears in units such as 5² = 25 cm² for area and 5³ = 125 cm³ for volume. In algebra, x · x · x = x³. A coefficient is the number multiplying the letter part, so 2x³ means 2 × x³, while (2x)³ = 8x³ because the bracket includes the 2 in the power.",
+        ],
+        keyTerms: ["base", "index", "coefficient"],
+        question: "What is 3⁴?",
+        choices: [
+          c("81", true, "3⁴ = 3 × 3 × 3 × 3 = 81. The index counts four copies of the base 3."),
+          c("12", false, "This multiplies the base by the index: 3 × 4. The index counts copies, so the answer is 81."),
+          c("64", false, "64 is 4³, not 3⁴. The base is 3 and the index is 4."),
+          c("27", false, "27 is 3³, one fewer copy of 3. 3⁴ needs four copies, giving 81."),
+        ],
+        why: "3⁴ means four copies of 3 multiplied, and 3 × 3 × 3 × 3 = 81.",
+        rule: "An index counts how many copies of the base are multiplied together, not what the base is multiplied by.",
+        formula: {
+          notation: "3⁴ = 3 × 3 × 3 × 3 = 81\n2x³ = 2 × x³\n(2x)³ = 2³ × x³ = 8x³\n5² = 25 cm² and 5³ = 125 cm³",
+          meaning: "The raised number counts copies of the base. A coefficient outside the power multiplies the power; a bracket puts the coefficient inside the power.",
+          example: "With x = 2, 2x³ = 2 × 8 = 16, while (2x)³ = 4³ = 64. The bracket changes which number is cubed.",
+        },
+        quickGo: q("What is 2⁵?", [
+          c("32", true, "2⁵ = 2 × 2 × 2 × 2 × 2 = 32, five copies of 2 multiplied."),
+          c("10", false, "This multiplies 2 by 5. The index counts five copies of 2, giving 32."),
+          c("25", false, "25 is 5², not 2⁵. The base is 2 and it is multiplied five times."),
+          c("64", false, "64 is 2⁶, six copies of 2. 2⁵ has five copies, giving 32."),
+        ]),
+      },
+      {
+        heading: "Multiplying adds the counts. Dividing subtracts them.",
+        paragraphs: [
+          "Writing a² × a³ as (a × a)(a × a × a) shows five copies of a, so a² × a³ = a⁵. This index law for multiplication adds the indices and works only for powers with the same base: 2³ × 2² = 2⁵, but 2³ × 3² cannot become one power because the copies are of different numbers.",
+          "Division cancels copies: a⁵ ÷ a² = a³, so aᵐ ÷ aⁿ = aᵐ⁻ⁿ for a non-zero base. Coefficients are handled separately from the powers: 3a² × 4a³ = 12a⁵ and 8x⁵ ÷ 2x² = 4x³. A power of a power is a different law: (a²)³ means three groups of two copies, so (aᵐ)ⁿ = aᵐⁿ.",
+        ],
+        keyTerms: ["index law", "power", "same base"],
+        question: "What is a² × a³?",
+        choices: [
+          c("a⁵", true, "Multiplying powers of the same base adds the indices: 2 + 3 = 5."),
+          c("a⁶", false, "This multiplies the indices. That is the rule for a power of a power, not for multiplication."),
+          c("a¹", false, "This subtracts the indices, which is the law for division, not multiplication."),
+          c("2a⁵", false, "No coefficient appears in the product. a² × a³ is simply a⁵."),
+        ],
+        why: "Write out the copies: two copies followed by three copies makes five copies, so the indices add.",
+        rule: "Multiply powers of the same base by adding the indices, divide by subtracting them, and raise a power to a power by multiplying the indices.",
+        formula: {
+          notation: "a² × a³ = (a × a)(a × a × a) = a⁵\na⁵ ÷ a² = a³\n(a²)³ = a⁶\n3a² × 4a³ = 12a⁵\n8x⁵ ÷ 2x² = 4x³",
+          meaning: "Multiplication joins groups of copies, so the counts add. Division cancels copies, so the counts subtract. A power of a power makes multiple groups, so the counts multiply.",
+          example: "With a = 2, a² × a³ = 4 × 8 = 32 = 2⁵, not 2⁶ = 64. Substitution shows that adding the indices is correct for multiplication.",
+        },
+        quickGo: q("Simplify 5⁴ × 5³ as a single power.", [
+          c("5⁷", true, "The base 5 is the same, so add the indices: 4 + 3 = 7."),
+          c("5¹²", false, "This multiplies the indices. Multiplication adds the counts of copies, giving 5⁷."),
+          c("5¹", false, "This subtracts the indices, the rule for division. Multiplication gives 5⁷."),
+          c("10⁷", false, "The base stays 5 when multiplying powers of 5. Only the index changes."),
+        ]),
+      },
+      {
+        heading: "Zero and negative indices carry on the pattern.",
+        paragraphs: [
+          "For any non-zero base, a⁰ = 1. Divide aⁿ by aⁿ: the division law gives a⁰, while the value is the same number divided by itself, which is 1. For example 5³ ÷ 5³ = 125 ÷ 125 = 1, so 5⁰ = 1. Zero to the power zero is undefined, because dividing by zero has no meaning.",
+          "A negative index means a reciprocal: a⁻ⁿ = 1/aⁿ for a non-zero base. The division law gives 2² ÷ 2⁵ = 2⁻³, and the same division is 4 ÷ 32 = 1/8, so 2⁻³ = 1/8. The descending powers 32, 16, 8, 4, 2, 1, 1/2, 1/4 show each term halving. A negative index moves the power below the fraction bar; it does not make the value negative.",
+        ],
+        keyTerms: ["undefined", "reciprocal", "negative index"],
+        question: "What is 2⁻³?",
+        choices: [
+          c("1/8", true, "A negative index means the reciprocal: 2⁻³ = 1/2³ = 1/8."),
+          c("−8", false, "The negative index records a division, not a negative sign. 2⁻³ = 1/8."),
+          c("−6", false, "This multiplies 2 by −3. A negative index means reciprocal, so the answer is 1/8."),
+          c("6", false, "This multiplies 2 by 3 and ignores the negative index. 2⁻³ = 1/8."),
+        ],
+        why: "A negative index means 1 over the positive power: 1/2³ = 1/8.",
+        rule: "For any non-zero base, a⁰ = 1 and a⁻ⁿ = 1/aⁿ, so a negative index means a reciprocal rather than a negative value.",
+        formula: {
+          notation: "aⁿ ÷ aⁿ = a⁰ = 1\n5³ ÷ 5³ = 125 ÷ 125 = 1\n2² ÷ 2⁵ = 2⁻³ = 4 ÷ 32 = 1/8\n2⁻³ = 1/2³ = 1/8",
+          meaning: "Dividing equal powers gives zero index, which must equal 1. Continuing the subtraction below zero gives a negative index, which means a reciprocal.",
+          example: "The powers of 2 descend: 32, 16, 8, 4, 2, 1, 1/2, 1/4. Each step divides by 2, so 2⁻¹ = 1/2 and 2⁻² = 1/4; the values stay positive.",
+        },
+        quickGo: q("What is 4⁻²?", [
+          c("1/16", true, "4⁻² = 1/4² = 1/16. The negative index takes the reciprocal of the square."),
+          c("−16", false, "The index is negative, but the value is positive: 1/4² = 1/16."),
+          c("−8", false, "This multiplies 4 by −2. A negative index means reciprocal, not multiplication."),
+          c("1/8", false, "8 is 2³, not 4². 4² = 16, so 4⁻² = 1/16."),
+        ]),
+      },
+      {
+        heading: "A fractional index is a root. Two traps remain.",
+        paragraphs: [
+          "A fractional index means a root. If a¹⁄² × a¹⁄² = a¹, then a¹⁄² multiplied by itself gives a, so a¹⁄² = √a for a ≥ 0. In general aᵐ⁄ⁿ = (ⁿ√a)ᵐ: the denominator of the fractional index gives the root and the numerator gives the power. For example 16³⁄⁴ = (⁴√16)³ = 2³ = 8 and 27²⁄³ = (³√27)² = 3² = 9. A fractional index does not mean multiply by the fraction.",
+          "Two traps remain. First, a power belongs only to its base: 2x³ means 2 × x³, while (2x)³ = 8x³. Second, do not use a multiplication law on addition: a² × a³ = a⁵, but a² + a³ is not a⁵. To substitute means to put a small number in place of the letter and work out both sides; a rule that fails at a = 2 is not a rule.",
+        ],
+        keyTerms: ["root", "fractional index", "substitute"],
+        question: "What is 16¹⁄²?",
+        choices: [
+          c("4", true, "A half index means the square root, and √16 = 4 because 4 × 4 = 16."),
+          c("8", false, "This halves 16. A half index means the square root, not half the number."),
+          c("256", false, "This squares 16. Raising to the power 2 is different from the index 1/2; √16 = 4."),
+          c("32", false, "This doubles 16. The index 1/2 asks for the square root, which is 4."),
+        ],
+        why: "The index 1/2 means the square root, and 4 × 4 = 16, so 16¹⁄² = 4.",
+        rule: "A fractional index takes a root (the denominator) and a power (the numerator), and substituting a small number checks any index claim.",
+        formula: {
+          notation: "a¹⁄² = √a\naᵐ⁄ⁿ = (ⁿ√a)ᵐ\n16³⁄⁴ = (⁴√16)³ = 2³ = 8\n27²⁄³ = (³√27)² = 3² = 9",
+          meaning: "The denominator of the fractional index tells which root to take, and the numerator tells which power to apply. Taking the root first keeps the numbers small.",
+          example: "16³⁄⁴ is 8, not 16 × 3/4 = 12. Take the fourth root of 16 to get 2, then cube 2 to get 8.",
+        },
+        quickGo: q("What is 81¹⁄²?", [
+          c("9", true, "A half index means the square root, and 9 × 9 = 81, so 81¹⁄² = 9."),
+          c("40.5", false, "This halves 81. A fractional index means a root, not multiplying by the fraction."),
+          c("162", false, "This doubles 81. The index 1/2 asks for the square root, which is 9."),
+          c("6,561", false, "This squares 81. The index 1/2 takes the square root, giving 9."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain an index as a count of repeated factors and evaluate a power?",
+      "Can you use the multiplication, division and power laws for the same base and say why they work?",
+      "Can you explain why a⁰ = 1 and why a negative index gives a reciprocal?",
+      "Can you work out a fractional index as a root and a power?",
+      "Can you spot a misplaced power or a wrongly applied law and check by substituting?",
+    ],
+  },
+
+  "probability-basics": {
+    hook:
+      "In a group of 30 students, 18 like football, 12 like tennis and 6 like both. How many like at least one of the two sports?",
+    why:
+      "Probability measures a set of outcomes. Build the sample space first, then choose the rule: count equally likely outcomes, subtract an overlap, or multiply chances when events are independent.",
+    sections: [
+      {
+        heading: "Outcomes, events and the sample space",
+        paragraphs: [
+          "An outcome is one result of a trial, and an event is a set of outcomes. The sample space lists every possible outcome once. For one fair die that is 1, 2, 3, 4, 5 and 6; for two dice it is the 36 ordered pairs, because a 3 then a 5 differs from a 5 then a 3.",
+          "When outcomes are equally likely, count the favourable outcomes and divide by the total. Every probability lies from 0 to 1, and all outcomes together add to 1. Equal likelihood is an assumption about the mechanism, not a fact about the word random: a bag with 3 red and 2 blue counters has P(red) = 3/5, not 1/2.",
+        ],
+        keyTerms: ["outcome", "event", "sample space"],
+        question: "A fair six-sided die is rolled once. What is P(an even number)?",
+        choices: [
+          c("1/2", true, "The even outcomes are 2, 4 and 6, so the probability is 3/6 = 1/2."),
+          c("1/3", false, "Three outcomes out of six give 3/6 = 1/2, not 1/3."),
+          c("1/6", false, "This is the probability of one specific outcome, not any even number."),
+          c("3", false, "3 is the number of favourable outcomes, not a probability. Divide by 6 to get 1/2."),
+        ],
+        why: "There are three even outcomes out of six equally likely outcomes, so 3/6 = 1/2.",
+        rule: "When outcomes are equally likely, the probability of an event is the number of favourable outcomes divided by the total number of outcomes in the sample space.",
+        formula: {
+          notation: "one fair die: 1, 2, 3, 4, 5, 6\nP(even) = 3/6 = 1/2\ntwo dice: 6 × 6 = 36 ordered pairs\nP(total 7) = 6/36 = 1/6",
+          meaning: "Count the outcomes that fit the event and divide by the total number of equally likely outcomes in the sample space.",
+          example: "A bag with 4 red and 1 blue counter has P(red) = 4/5, because the five counters are equally likely, not the two colours.",
+        },
+        quickGo: q("A bag has 5 red and 3 blue counters. One counter is drawn at random. What is P(red)?", [
+          c("5/8", true, "There are 5 red counters out of 8 equally likely counters, so P(red) = 5/8."),
+          c("1/2", false, "There are two colours, but the red and blue chances are not equal. Five of the eight counters are red."),
+          c("5/3", false, "A probability cannot be greater than 1. Divide 5 by the total of 8 to get 5/8."),
+          c("3/8", false, "This is P(blue), the three blue counters out of eight. Red is 5/8."),
+        ]),
+      },
+      {
+        heading: "Theoretical probability and relative frequency",
+        paragraphs: [
+          "Theoretical probability comes from the structure of the situation: a fair coin has P(heads) = 1/2 because one of two equal outcomes is heads. Relative frequency comes from what happened: 47 heads in 100 tosses gives 47/100 = 0.47. The two need not match in a short experiment.",
+          "A fair coin can give 47 or 55 heads in 100 tosses; that variation does not prove bias. With many trials the relative frequency settles near 1/2, though it never has to equal 1/2 exactly. A simulation tests the model rather than the physical coin in your hand.",
+        ],
+        keyTerms: ["theoretical probability", "relative frequency", "simulation"],
+        question: "A fair coin is tossed 100 times and lands heads 47 times. Which statement is true?",
+        choices: [
+          c("Relative frequency 0.47 is not proof of bias.", true, "47 heads in 100 tosses is ordinary variation for a fair coin. Relative frequency estimates the true chance and varies in short runs."),
+          c("The coin must be biased because 47 is not 50.", false, "A fair coin need not give exactly 50 heads in 100 tosses. Short-run variation is normal."),
+          c("The true probability is 0.47.", false, "0.47 is the relative frequency observed in this experiment, not the theoretical probability. A fair coin's true chance is 1/2."),
+          c("The next toss must be tails.", false, "Coins have no memory. A fair coin still has probability 1/2 for heads on the next toss."),
+        ],
+        why: "Relative frequency 47/100 is an experimental estimate; a fair coin can easily show 47 heads in 100 tosses.",
+        rule: "Theoretical probability comes from the structure of the situation, while relative frequency comes from what happened and only estimates the true chance.",
+        formula: {
+          notation: "fair coin: P(heads) = 1/2\nexperiment: 47 heads in 100 tosses\nrelative frequency = 47/100 = 0.47\nlong run of a fair coin settles near 0.5",
+          meaning: "The theoretical probability comes from counting equally likely outcomes. Relative frequency divides the observed count by the number of trials and varies around the true chance.",
+          example: "Seven heads in ten tosses is ordinary for a fair coin, while seven hundred in a thousand would be surprising. More trials narrow the variation but never guarantee an exact match.",
+        },
+        quickGo: q("A fair coin is tossed 20 times and shows 12 heads. What is the best conclusion?", [
+          c("12 heads is ordinary variation, not proof of bias.", true, "A fair coin can show 12 heads in 20 tosses. Twenty trials are too few to prove bias."),
+          c("The coin is certainly biased.", false, "12 heads in 20 tosses is a normal short-run result for a fair coin, not proof of bias."),
+          c("The chance of heads is now 12/20 = 0.6.", false, "0.6 is the relative frequency in this sample, not the coin's true probability. For a fair coin it remains 1/2."),
+          c("Heads is more likely than tails on the next toss.", false, "Independent tosses do not remember earlier results. The next toss is still 1/2 for heads."),
+        ]),
+      },
+      {
+        heading: "The complement, and the two meanings of 'one'",
+        paragraphs: [
+          "The complement of an event A is 'A does not happen', written not A. Since A either happens or does not, P(not A) = 1 − P(A). This helps when the opposite is easier to count: for at least one head in three tosses, the complement is no head at all, TTT with probability 1/8, so P(at least one head) = 1 − 1/8 = 7/8.",
+          "'At least one' and 'exactly one' are different events. Exactly one head in three tosses is HTT, THT or TTH, giving 3/8. For independent trials with success probability p, the failures multiply: P(at least one success) = 1 − (1 − p)ⁿ. Four rolls of a fair die give P(at least one six) = 1 − (5/6)⁴ = 671/1296, while exactly one six is 4 × (1/6) × (5/6)³ = 500/1296.",
+        ],
+        keyTerms: ["complement", "independent trials", "at least one"],
+        question: "A fair coin is tossed three times. What is P(at least one head)?",
+        choices: [
+          c("7/8", true, "Only TTT has no head, with probability 1/8. The complement gives 1 − 1/8 = 7/8."),
+          c("3/8", false, "3/8 is the probability of exactly one head (HTT, THT, TTH), not at least one."),
+          c("1/8", false, "1/8 is the probability of no heads at all (TTT). At least one is the complement, 7/8."),
+          c("1/2", false, "More than one of the eight lists has a head. P(at least one head) = 7/8."),
+        ],
+        why: "Use the complement: no heads is TTT at 1/8, so at least one head is 1 − 1/8 = 7/8.",
+        rule: "For an event A, P(not A) = 1 − P(A), and 'at least one' counts every outcome with one or more successes while 'exactly one' counts only one.",
+        formula: {
+          notation: "P(not A) = 1 − P(A)\nthree coins: P(no head) = 1/8\nP(at least one head) = 1 − 1/8 = 7/8\nP(exactly one head) = 3/8\nfour rolls: P(at least one six) = 1 − (5/6)⁴ = 671/1296",
+          meaning: "The complement subtracts the chance of none from 1. Exactly one counts only outcomes with a single success, not two or more.",
+          example: "With four fair die rolls, P(exactly one six) = 4 × (1/6) × (5/6)³ = 500/1296. At least one six includes two, three or four sixes and equals 671/1296.",
+        },
+        quickGo: q("A fair coin is tossed twice. What is P(at least one head)?", [
+          c("3/4", true, "Only TT has no head, with probability 1/4. The complement gives 1 − 1/4 = 3/4."),
+          c("1/2", false, "1/2 is the probability of exactly one head (HT or TH), not at least one."),
+          c("1/4", false, "1/4 is the probability of no heads (TT). At least one is 1 − 1/4 = 3/4."),
+          c("3/8", false, "3/8 does not come from two tosses with four equally likely outcomes. The answer is 3/4."),
+        ]),
+      },
+      {
+        heading: "Mutually exclusive is not independent",
+        paragraphs: [
+          "Two events are mutually exclusive when both cannot happen in one trial. A card cannot be a heart and a spade, so for such events P(A ∩ B) = 0 and P(A ∪ B) = P(A) + P(B). Two events are independent when one does not change the chance of the other; then the joint probability is the product P(A ∩ B) = P(A) × P(B).",
+          "Exclusivity is about one trial and forbids overlap; independence is about information and allows overlap. A heart and a king can both happen, and P(heart and king) = 1/52 = (13/52)(4/52), so they are independent. A heart and a spade are mutually exclusive and dependent: if the card is a heart, it cannot be a spade. Two events with non-zero probability cannot be both exclusive and independent.",
+        ],
+        keyTerms: ["mutually exclusive", "independent", "joint probability"],
+        question: "A card is drawn from a standard 52-card pack. Are 'heart' and 'king' mutually exclusive, independent, both, or neither?",
+        choices: [
+          c("Independent but not mutually exclusive.", true, "The king of hearts can be drawn, so they are not exclusive. P(heart and king) = 1/52 = 13/52 × 4/52, so they are independent."),
+          c("Mutually exclusive, because a card cannot be both.", false, "A card can be both a heart and a king: the king of hearts. So the events can happen together."),
+          c("Both mutually exclusive and independent.", false, "The events overlap, so they are not mutually exclusive. Two events with non-zero chance cannot be both."),
+          c("Neither, because every suit has a king.", false, "Every suit has a king, but that does not stop the events being independent. Drawing a heart does not change the chance of a king."),
+        ],
+        why: "The king of hearts makes the events overlap, and P(heart and king) equals the product, so they are independent but not exclusive.",
+        rule: "Mutually exclusive events cannot both happen in one trial, while independent events do not change each other's probability.",
+        formula: {
+          notation: "mutually exclusive: P(A ∩ B) = 0, so P(A ∪ B) = P(A) + P(B)\nindependent: P(A ∩ B) = P(A) × P(B)\nheart and king: 13/52 × 4/52 = 1/52\nheart and spade: P(heart and spade) = 0 ≠ 13/52 × 13/52",
+          meaning: "Mutually exclusive events share no outcomes. Independent events overlap in proportion to their chances, so the joint probability is the product.",
+          example: "Drawing a heart and drawing a spade are mutually exclusive and dependent, because knowing the card is a heart rules out a spade. A heart and a king are independent.",
+        },
+        quickGo: q("A fair die is rolled once. Event A is rolling an even number; event B is rolling a 1. Which is true?", [
+          c("They are mutually exclusive, because both cannot happen on one roll.", true, "A single roll cannot be both even and 1, so the events share no outcome."),
+          c("They are independent, because P(A and B) = P(A)P(B).", false, "P(even and 1) = 0, while P(even) × P(1) = 1/2 × 1/6 = 1/12. They are not independent."),
+          c("They are both mutually exclusive and independent.", false, "Two events with non-zero probability cannot be both. Knowing the roll is even makes 1 impossible, so they are dependent."),
+          c("They are neither mutually exclusive nor independent.", false, "They share no outcome, so they are mutually exclusive. They are not independent."),
+        ]),
+      },
+      {
+        heading: "The addition rule, the Venn diagram and the tree",
+        paragraphs: [
+          "For any two events, the addition rule is P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Subtracting the intersection removes the outcomes counted twice. In a group of 30 students, 18 like football, 12 like tennis and 6 like both, giving P(football or tennis) = 18/30 + 12/30 − 6/30 = 24/30 = 4/5. A Venn diagram shows the four regions: 12 football only, 6 tennis only, 6 both and 6 neither.",
+          "A tree diagram helps when chances change from one draw to the next. A bag holds 3 red and 2 blue counters; draw two without replacement. The paths are RR = 3/5 × 2/4 = 6/20, RB = 6/20, BR = 6/20 and BB = 2/5 × 1/4 = 2/20. The paths sum to 1, so P(at least one red) = 1 − 2/20 = 9/10. With replacement the draws are independent and P(at least one red) = 1 − (2/5)² = 21/25.",
+        ],
+        keyTerms: ["addition rule", "Venn diagram", "tree diagram"],
+        question: "In a group of 30 students, 18 like football, 12 like tennis and 6 like both. How many like at least one?",
+        choices: [
+          c("24", true, "Subtract the overlap once: 18 + 12 − 6 = 24 students like at least one sport."),
+          c("30", false, "Adding 18 and 12 counts the 6 who like both twice. Subtract 6 to get 24."),
+          c("36", false, "This adds the overlap instead of subtracting it. The union is 18 + 12 − 6 = 24."),
+          c("6", false, "6 is the number who like neither sport, not the number who like at least one."),
+        ],
+        why: "Add the two groups and subtract the 6 counted twice: 18 + 12 − 6 = 24.",
+        rule: "For overlapping events, P(A ∪ B) = P(A) + P(B) − P(A ∩ B), and a tree diagram multiplies along branches when chances change without replacement.",
+        formula: {
+          notation: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)\n18/30 + 12/30 − 6/30 = 24/30 = 4/5\nregions: 12, 6, 6, 6   (sum 30)\ntree: RR = 3/5 × 2/4 = 6/20, BB = 2/5 × 1/4 = 2/20\nP(at least one red) = 1 − 2/20 = 9/10",
+          meaning: "The addition rule removes the overlap once. The tree diagram multiplies probabilities along each path and adds the paths that fit the event.",
+          example: "The 30 students split into 12 football-only, 6 tennis-only, 6 both and 6 neither. P(football or tennis) = 24/30 = 4/5, and P(neither) = 6/30 = 1/5.",
+        },
+        quickGo: q("In a group of 40 students, 25 like tea, 15 like coffee and 8 like both. How many like neither?", [
+          c("8", true, "The union is 25 + 15 − 8 = 32, so 40 − 32 = 8 like neither."),
+          c("32", false, "32 is the number who like at least one, not the number who like neither."),
+          c("0", false, "Adding 25 and 15 gives 40, but those 8 who like both were counted twice. The union is 32, leaving 8."),
+          c("16", false, "The union is 32, leaving 40 − 32 = 8 students who like neither."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you build a sample space and calculate probability when outcomes are equally likely?",
+      "Can you tell theoretical probability from relative frequency?",
+      "Can you use the complement and tell 'at least one' from 'exactly one'?",
+      "Can you tell mutually exclusive events from independent events?",
+      "Can you use the addition rule and a tree diagram for overlapping or changing chances?",
+    ],
+  },
+
+  ratio: {
+    hook:
+      "A squash bottle says one part juice to four parts water. If you read that as one quarter juice, would the drink be stronger or weaker than intended?",
+    why:
+      "A ratio compares a part with another part, while a fraction compares a part with the whole. Adding the parts first shows the whole, and the same model simplifies, shares and converts units.",
+    sections: [
+      {
+        heading: "A ratio compares parts with parts",
+        paragraphs: [
+          "A ratio places two amounts side by side, such as 3 : 2. It means three parts of one kind and two parts of the other. The colon compares the amounts; it does not mean divide or mean a fraction. So 3 : 2, 6 : 4 and 30 : 20 all name the same mix.",
+          "To write a share of the whole, add the parts first. A 3 : 2 mix has five parts in total, so the first amount is 3/5 of the whole and the second is 2/5. Writing 3/2 compares one part with the other part, not with the whole. The two shares must add to 1.",
+        ],
+        keyTerms: ["ratio", "part", "whole"],
+        question: "A drink is mixed in the ratio 1 : 4 (juice : water). What fraction of the drink is juice?",
+        choices: [
+          c("1/5", true, "The ratio has 1 + 4 = 5 parts in total, so juice is 1 of those 5 parts: 1/5."),
+          c("1/4", false, "This compares juice with water only. The whole drink includes both parts, making 1/5 juice."),
+          c("4/5", false, "This is the water share. Juice is 1 part out of 5, so 1/5."),
+          c("1/2", false, "The two amounts are in ratio 1 : 4, not equal. Juice is 1/5 of the drink."),
+        ],
+        why: "Add the parts: 1 + 4 = 5. Juice is one part out of five, so its fraction is 1/5.",
+        rule: "A ratio compares parts with parts, so add the parts to find the whole before writing a share as a fraction.",
+        formula: {
+          notation: "1 : 4 juice : water\nparts = 1 + 4 = 5\njuice share = 1/5\nwater share = 4/5\ncheck: 1/5 + 4/5 = 1",
+          meaning: "The ratio counts parts, so the whole is the sum of the parts. Each share is its part count over the total number of parts.",
+          example: "A 3 : 2 mix has five parts, so its shares are 3/5 and 2/5, not 3/2 and 2/3. Those fractions add to 1.",
+        },
+        quickGo: q("A paint mix uses red and white in the ratio 3 : 5. What fraction of the mixture is red?", [
+          c("3/8", true, "The mixture has 3 + 5 = 8 parts, and 3 of them are red, so red is 3/8."),
+          c("3/5", false, "This compares red with white only. The whole mixture has 8 parts, so red is 3/8."),
+          c("5/8", false, "This is the white share. Red is 3 of the 8 parts, so 3/8."),
+          c("5/3", false, "This compares white with red and is more than one whole. Red is 3/8 of the mixture."),
+        ]),
+      },
+      {
+        heading: "Equivalent ratios are made by scaling every part",
+        paragraphs: [
+          "Multiplying every part of a ratio by the same number keeps the comparison. Starting from 3 : 2, multiplying both parts by 4 gives 12 : 8: the batch is bigger but the mix is the same. To simplify a ratio, divide every part by a common factor, such as 18 : 24 dividing by 6 to give 3 : 4. A ratio in its simplest form has no whole number above 1 dividing every part.",
+          "Adding or subtracting the same amount from each part does not keep the ratio. From 3 : 2, adding 1 to both parts gives 4 : 3, a different mix; from 6 : 4, subtracting 2 from each gives 4 : 2 = 2 : 1, also different. Only multiplying or dividing every part by the same non-zero number gives an equivalent ratio.",
+        ],
+        keyTerms: ["equivalent ratio", "simplify", "simplest form"],
+        question: "Which ratio is equivalent to 3 : 2?",
+        choices: [
+          c("12 : 8", true, "Multiplying both 3 and 2 by 4 gives 12 : 8, which is the same 3 to 2 comparison."),
+          c("4 : 3", false, "This adds 1 to each part. Adding changes the comparison; 3 : 2 scaled by 4 is 12 : 8."),
+          c("9 : 4", false, "This squares each part. Squaring is not scaling by the same factor: 3 : 2 becomes 9 : 6 if multiplied by 3."),
+          c("6 : 5", false, "This adds 3 to each part. Only multiplying or dividing every part keeps the ratio equivalent."),
+        ],
+        why: "Multiplying both parts of 3 : 2 by 4 gives 12 : 8, so the comparison stays the same.",
+        rule: "Multiplying or dividing every part of a ratio by the same non-zero number gives an equivalent ratio, but adding or subtracting the same amount changes it.",
+        formula: {
+          notation: "3 : 2 × 4 = 12 : 8\n18 : 24 ÷ 6 = 3 : 4\n3 : 2 add 1 to each part = 4 : 3   (different mix)\n6 : 4 subtract 2 = 4 : 2 = 2 : 1   (different mix)",
+          meaning: "Scaling every part by the same factor keeps the same comparison. Adding or subtracting changes the relative sizes, so the mix changes.",
+          example: "18 : 24 simplifies to 3 : 4 by dividing both parts by 6. The simplest form has no common whole-number factor left.",
+        },
+        quickGo: q("Which is the simplest form of 24 : 36?", [
+          c("2 : 3", true, "Divide both parts by their highest common factor, 12: 24 ÷ 12 = 2 and 36 ÷ 12 = 3."),
+          c("4 : 6", false, "Both parts still divide by 2, so this is not in simplest form. Dividing by 12 gives 2 : 3."),
+          c("3 : 2", false, "This reverses the order of the comparison. 24 : 36 simplifies to 2 : 3."),
+          c("12 : 18", false, "Both parts still divide by 6, so this is not in simplest form. Dividing by 12 gives 2 : 3."),
+        ]),
+      },
+      {
+        heading: "Sharing a quantity means giving each part its value",
+        paragraphs: [
+          "To share an amount in a ratio, add the parts to find the total number of parts, divide the amount by that total to value one part, then multiply by each part count. For 3 : 5, the total is 8 parts; sharing £80 gives one part £10, then £30 and £50. Check that the shares add back to £80.",
+          "A bar model shows the same reasoning with equal boxes, drawn total boxes and shaded for each share. Convert units before comparing or sharing: 1.5 m : 50 cm becomes 150 cm : 50 cm, giving 150 : 50 = 3 : 1. Leaving metres against centimetres compares unlike units. The method assumes every part has the same unit value.",
+        ],
+        keyTerms: ["share", "bar model", "unit"],
+        question: "Share £80 in the ratio 3 : 5. What are the shares?",
+        choices: [
+          c("£30 and £50", true, "There are 3 + 5 = 8 parts, so one part is £80 ÷ 8 = £10. The shares are 3 × £10 = £30 and 5 × £10 = £50."),
+          c("£50 and £30", false, "This reverses the shares. The 3 parts come first: £30, then 5 parts: £50."),
+          c("£3 and £5", false, "These are the part counts, not the money values. One part is £10, giving £30 and £50."),
+          c("£15 and £25", false, "These use a part value of £5. The eight parts share £80, so one part is £10."),
+        ],
+        why: "There are 8 parts altogether, so one part is £80 ÷ 8 = £10, giving 3 parts = £30 and 5 parts = £50.",
+        rule: "To share an amount, add the parts, divide the amount by the total number of parts, then multiply by each share.",
+        formula: {
+          notation: "£80 in 3 : 5\nparts = 3 + 5 = 8\none part = £80 ÷ 8 = £10\nshares = 3 × £10 = £30 and 5 × £10 = £50\ncheck: £30 + £50 = £80\n1.5 m : 50 cm = 150 : 50 = 3 : 1",
+          meaning: "The amount is shared equally among the total number of parts. Each share is built from its part count.",
+          example: "A bar model with eight equal boxes shows three boxes for £30 and five boxes for £50. Each box is worth £10.",
+        },
+        quickGo: q("Share 45 in the ratio 4 : 5.", [
+          c("20 and 25", true, "There are 4 + 5 = 9 parts, so one part is 45 ÷ 9 = 5. The shares are 4 × 5 = 20 and 5 × 5 = 25."),
+          c("25 and 20", false, "This reverses the shares. The 4 parts come first: 20, then the 5 parts: 25."),
+          c("4 and 5", false, "These are the part counts, not the shares. One part is worth 5, giving 20 and 25."),
+          c("22 and 23", false, "This splits 45 almost equally and ignores the 4 : 5 ratio. One part is 5, giving 20 and 25."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain a ratio as a comparison of parts and find the whole?",
+      "Can you write each part as a fraction of the whole?",
+      "Can you simplify a ratio and make an equivalent ratio by scaling?",
+      "Can you share an amount in a given ratio and check the shares?",
+      "Can you convert units before simplifying a ratio such as 1.5 m : 50 cm?",
+    ],
+  },
+
+  proportion: {
+    hook:
+      "One shop sells potatoes at £2.50 a kilogram. Another charges £5 delivery plus £2 a kilogram. Both prices rise with weight, but only one is proportional. Which one, and how can you tell?",
+    why:
+      "Proportion is the maths of a fixed rate. Direct proportion keeps a quotient constant, while inverse proportion keeps a product constant. Test the invariant before writing any equation.",
+    sections: [
+      {
+        heading: "Direct proportion has a constant quotient",
+        paragraphs: [
+          "Two amounts are in direct proportion when each is a fixed multiple of the other, written y = kx where k is the constant of proportionality. Divide y by x for any matching pair to get k. At £2.50 a kilogram, every weight gives the quotient 2.50; doubling the weight doubles the cost. The points lie on a straight line through the origin.",
+          "A straight line alone does not prove direct proportion. A taxi charges £3 to start plus £2 per kilometre, so C = 2d + 3; at d = 4 the quotient is 11/4 = 2.75, and at d = 9 it is 21/9 ≈ 2.33. The fixed starting fee does not grow with distance, so the quotient changes and the line misses the origin.",
+        ],
+        keyTerms: ["direct proportion", "constant of proportionality", "origin"],
+        question: "The table shows mass 2 kg → £5, 4 kg → £10 and 6 kg → £15. Is cost directly proportional to mass?",
+        choices: [
+          c("Yes, because every pair gives 2.5 when cost is divided by mass.", true, "5 ÷ 2 = 2.5, 10 ÷ 4 = 2.5 and 15 ÷ 6 = 2.5. The quotient is constant, so the cost is directly proportional."),
+          c("No, because the cost rises with the mass.", false, "Direct proportion does rise as the other quantity rises. The test is a constant quotient, and here it is 2.5."),
+          c("Yes, because any straight line is proportional.", false, "A straight line with a fixed charge is not proportional. The line must pass through the origin, and constant quotient gives 2.5 here."),
+          c("No, because 2, 4 and 6 are not in proportion.", false, "The masses are in the ratio 1 : 2 : 3, and the costs are in the same ratio. The quotient is 2.5 every time."),
+        ],
+        why: "Divide each cost by its mass: 5/2 = 10/4 = 15/6 = 2.5, so the quotient is constant and the relationship is direct proportion.",
+        rule: "Two quantities are directly proportional when their quotient is constant, so y = kx and the graph passes through the origin.",
+        formula: {
+          notation: "y = kx, k = y ÷ x\n2 kg → £5: k = 5 ÷ 2 = 2.5\n4 kg → £10: k = 10 ÷ 4 = 2.5\n6 kg → £15: k = 15 ÷ 6 = 2.5\ntaxi: £11 ÷ 4 = 2.75, £21 ÷ 9 ≈ 2.33   (not constant)",
+          meaning: "A constant quotient is the test for direct proportion. A fixed fee added to a rate changes the quotient, so the relationship is linear but not proportional.",
+          example: "At £2.50 a kilogram, 5 kg costs £12.50 and 8 kg costs £20. Both quotients are 2.50, and the graph is a straight line through (0, 0).",
+        },
+        quickGo: q("Five kilograms of apples cost £16 and eight kilograms cost £25.60. Does this show direct proportion, and what is k?", [
+          c("Yes, k = £3.20 per kg.", true, "16 ÷ 5 = 3.20 and 25.60 ÷ 8 = 3.20. The quotient is constant, so cost is directly proportional to mass with k = 3.20."),
+          c("No, because the total price changes with weight.", false, "Direct proportion allows the total to change. The test is whether the quotient stays constant, and both divide to 3.20."),
+          c("Yes, k = £16 per kg.", false, "£16 is the total cost for 5 kg. The constant is the cost of 1 kg: 16 ÷ 5 = £3.20."),
+          c("No, because the quotient changes.", false, "16 ÷ 5 = 3.20 and 25.60 ÷ 8 = 3.20, so the quotient is the same."),
+        ]),
+      },
+      {
+        heading: "Find the constant, then use it",
+        paragraphs: [
+          "The constant is the value for one unit. If 3 pens cost £1.20, divide 1.20 by 3 to get £0.40 per pen, so k = 0.4 and C = 0.4n. Then 7 pens cost 7 × 0.40 = £2.80 and 12 pens cost 12 × 0.40 = £4.80. A recipe works the same way: 400 g of flour serving five people is 80 g per person, so seven people need 560 g.",
+          "In a table, divide each output by its matching input and record the quotient next to the row. When every quotient matches, the pairs are directly proportional and that shared value is the constant. Keep the unit with the constant and check the new pair by dividing again. A steady unit rate, such as miles per hour, is a constant quotient too.",
+        ],
+        keyTerms: ["constant", "unit rate", "quotient"],
+        question: "Three pens cost £1.20. What is the cost of seven pens at the same rate?",
+        choices: [
+          c("£2.80", true, "One pen costs £1.20 ÷ 3 = £0.40, so seven pens cost 7 × £0.40 = £2.80."),
+          c("£1.20", false, "This is the price of three pens, not seven. One pen costs £0.40, so seven cost £2.80."),
+          c("£8.40", false, "This multiplies £1.20 by 7, treating £1.20 as the cost of one pen. The unit price is £0.40."),
+          c("£1.60", false, "£1.60 is the cost of four pens at £0.40 each. Seven pens cost £2.80."),
+        ],
+        why: "Find one pen's price: £1.20 ÷ 3 = £0.40. Then multiply by 7 to get £2.80.",
+        rule: "Find the constant by dividing one quantity by its matching quantity, then multiply the new amount by that constant.",
+        formula: {
+          notation: "3 pens cost £1.20\none pen = £1.20 ÷ 3 = £0.40\nC = 0.4n\n7 pens: 7 × 0.40 = £2.80\n12 pens: 12 × 0.40 = £4.80",
+          meaning: "Dividing by the count gives the value for one unit, which is the constant. Multiplying by a new count applies the same rate.",
+          example: "If 400 g of flour serves 5 people, one person needs 80 g. Seven people need 7 × 80 = 560 g, which works even when the new number is not a simple double.",
+        },
+        quickGo: q("Four pens cost £6. At the same rate, how much do ten pens cost?", [
+          c("£15", true, "One pen costs £6 ÷ 4 = £1.50, so ten pens cost 10 × £1.50 = £15."),
+          c("£12", false, "£12 is the cost of eight pens at £1.50 each. Ten pens cost £15."),
+          c("£10", false, "This assumes £1 per pen. The unit rate is £6 ÷ 4 = £1.50, giving £15 for ten pens."),
+          c("£24", false, "This multiplies £6 by 4 instead of scaling to ten pens. Ten pens cost £15."),
+        ]),
+      },
+      {
+        heading: "Inverse proportion has a constant product",
+        paragraphs: [
+          "Two amounts are inversely proportional when their product stays fixed, so xy = k and y = k/x. Four workers taking 6 days use 4 × 6 = 24 worker-days; three workers take 24 ÷ 3 = 8 days. Doubling the workers halves the time when the total job is fixed. Six machines taking 10 minutes use 60 machine-minutes, so twelve machines take 5 minutes.",
+          "A graph that slopes down does not prove inverse proportion. A bath holds 100 litres and drains at 2 litres a minute, leaving 100 − 2t litres. At t = 5 the product is 5 × 90 = 450, and at t = 10 it is 10 × 80 = 800; the products differ, so it is not inverse proportion. Multiply the pair to test the constant product, and check that the rate stays constant over the range.",
+        ],
+        keyTerms: ["inverse proportion", "constant product", "worker-days"],
+        question: "Four workers take 6 days to finish a job. How long do three workers take at the same rate?",
+        choices: [
+          c("8 days", true, "The fixed work is 4 × 6 = 24 worker-days. Three workers take 24 ÷ 3 = 8 days."),
+          c("4.5 days", false, "This scales 6 days down by 3/4 as direct proportion. Fewer workers take longer, so the answer is 8 days."),
+          c("7 days", false, "This adds one day for one fewer worker. The fixed work is 24 worker-days, so three workers need 8 days."),
+          c("24 days", false, "24 is the total worker-days, not the number of days for three workers. Divide by 3 to get 8 days."),
+        ],
+        why: "The job is 4 × 6 = 24 worker-days, so three workers need 24 ÷ 3 = 8 days.",
+        rule: "Two quantities are inversely proportional when their product is constant, so y = k/x and increasing one decreases the other when the total stays fixed.",
+        formula: {
+          notation: "xy = k, y = k/x\n4 workers × 6 days = 24 worker-days\n3 workers: 24 ÷ 3 = 8 days\ncheck: 3 × 8 = 24\n8 machines × 3 hours = 24 machine-hours\n6 machines: 24 ÷ 6 = 4 hours",
+          meaning: "The total work is the constant product. Dividing it by the new number of workers or machines gives the new time.",
+          example: "A bath that drains at a steady rate has falling volume, but the product time × volume changes: 5 × 90 = 450 and 10 × 80 = 800. Falling alone is not inverse proportion.",
+        },
+        quickGo: q("Five machines take 12 hours to finish a job. How long do six machines take at the same rate?", [
+          c("10 hours", true, "The fixed work is 5 × 12 = 60 machine-hours. Six machines take 60 ÷ 6 = 10 hours."),
+          c("14.4 hours", false, "This uses direct proportion, 12 × 6/5 = 14.4. More machines finish sooner, so the product 60 is fixed and the time is 10 hours."),
+          c("13 hours", false, "More machines reduce the time, not increase it. 60 machine-hours ÷ 6 = 10 hours."),
+          c("2 hours", false, "This divides 12 by 6 directly instead of using the fixed 60 machine-hours. 60 ÷ 6 = 10 hours."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you test direct proportion by checking a constant quotient and the origin?",
+      "Can you find the constant of proportionality and use it to scale a quantity?",
+      "Can you recognise inverse proportion from a constant product and use y = k/x?",
+      "Can you distinguish proportional relationships from lines that merely rise or fall?",
+    ],
+  },
+
+  sequences: {
+    hook:
+      "A theatre has 20 seats in row one, 23 in row two, 26 in row three and 29 in row four. How many seats are in row 30 without adding row by row?",
+    why:
+      "A sequence is an ordered list of terms. A term-to-term rule tells you what comes next, while a position-to-term rule gives any term directly from its position number.",
+    sections: [
+      {
+        heading: "A sequence is ordered, and a rule explains the order",
+        paragraphs: [
+          "A sequence is a list of numbers in a fixed order, and each number is a term. The order matters: 2, 5, 8 is different from 8, 5, 2. A term-to-term rule says how to get from one term to the next.",
+          "In 4, 7, 10, 13 the rule is add 3, so the next terms are 16 and 19; this is an arithmetic sequence with a common difference. In 3, 6, 12, 24 the rule is multiply by 2, so the next terms are 48 and 96; this is a geometric sequence with a common ratio. In 1, 4, 9, 16 the differences are 3, 5 and 7, so neither rule fits.",
+        ],
+        keyTerms: ["term", "common difference", "common ratio"],
+        question: "What is the next term in 4, 7, 10, 13?",
+        choices: [
+          c("16", true, "Each term adds 3, so 13 + 3 = 16."),
+          c("17", false, "This adds 4, not 3. The common difference is 7 − 4 = 3, giving 16."),
+          c("19", false, "This adds 6 to 13. Each step adds 3, so the next term is 16."),
+          c("15", false, "This adds 2 to 13. The terms go up by 3 each time, giving 16."),
+        ],
+        why: "Subtract consecutive terms to see the rule is add 3, so the next term after 13 is 16.",
+        rule: "A sequence is an ordered list of terms, described by a term-to-term rule that gives the next term or a position-to-term rule that gives any term.",
+        formula: {
+          notation: "4, 7, 10, 13: +3 → next 16, 19   (arithmetic)\n3, 6, 12, 24: ×2 → next 48, 96   (geometric)\n1, 4, 9, 16: differences 3, 5, 7   (neither)",
+          meaning: "An arithmetic sequence has a constant difference between terms. A geometric sequence has a constant ratio between terms.",
+          example: "In 4, 7, 10, 13 the difference is always 3, so adding 3 twice gives 16 and 19. In 3, 6, 12, 24 dividing each term by the one before gives 2 every time.",
+        },
+        quickGo: q("What is the next term in 2, 6, 18, 54?", [
+          c("162", true, "Each term is multiplied by 3: 54 × 3 = 162."),
+          c("58", false, "This adds 4 to 54. The sequence multiplies by 3 each time, giving 162."),
+          c("108", false, "This doubles 54. The common ratio is 18 ÷ 6 = 3, so 54 × 3 = 162."),
+          c("62", false, "This adds 8. The terms do not add a constant amount; they multiply by 3, giving 162."),
+        ]),
+      },
+      {
+        heading: "The nth term turns a position into a term",
+        paragraphs: [
+          "The position of a term is its term number: the first term sits at position 1, the second at position 2, and the general position is n. A position-to-term rule, or nth term, gives the term directly from n.",
+          "For 5, 9, 13, 17 the common difference is 4, so the rule starts with 4n. At n = 1, 4n gives 4 but the first term is 5, so add 1: the nth term is 4n + 1. The coefficient of n is the common difference because each step in position adds one more copy of that difference; the constant adjusts the first term.",
+        ],
+        keyTerms: ["position", "nth term", "coefficient"],
+        question: "Find the nth term of 5, 9, 13, 17.",
+        choices: [
+          c("4n + 1", true, "The difference is 4, so start with 4n. At n = 1 that gives 4, so add 1 to reach 5; check n = 2 gives 9."),
+          c("4n", false, "This gives 4, 8, 12, 16, one less than each term. Add 1 to match the first term 5."),
+          c("4n − 1", false, "This gives 3 at n = 1, not 5. The adjustment must add 1, giving 4n + 1."),
+          c("n + 4", false, "At n = 1 this gives 5, but at n = 2 it gives 6 instead of 9. The step must be 4, not 1."),
+        ],
+        why: "The common difference 4 gives 4n, and adding 1 matches the first term: 4(1) + 1 = 5.",
+        rule: "For an arithmetic sequence, the coefficient of n in the nth term is the common difference, and the constant adjusts it to match the first term.",
+        formula: {
+          notation: "5, 9, 13, 17: difference = 4 → start 4n\nn = 1: 4(1) = 4, need 5, so +1\nnth term = 4n + 1\ncheck n = 4: 4(4) + 1 = 17",
+          meaning: "The coefficient of n gives the amount added at each position. The constant shifts the whole sequence so the first term is correct.",
+          example: "For the sequence 5, 9, 13, 17, the fourth position gives 4 × 4 + 1 = 17, matching the fourth term and confirming the rule.",
+        },
+        quickGo: q("Find the nth term of 6, 10, 14, 18.", [
+          c("4n + 2", true, "The difference is 4, so start with 4n. At n = 1, 4n gives 4, so add 2 to get 6."),
+          c("4n", false, "This gives 4, 8, 12, 16, which is two less than each term. The rule is 4n + 2."),
+          c("4n − 2", false, "This gives 2 at n = 1, not 6. Add 2 instead to get 4n + 2."),
+          c("4n + 6", false, "At n = 1 this gives 10, not 6. The adjustment needed is +2, giving 4n + 2."),
+        ]),
+      },
+      {
+        heading: "Not every sequence is arithmetic",
+        paragraphs: [
+          "A geometric sequence multiplies by a fixed ratio. In 3, 6, 12, 24 the ratio is 2, so the nth term is 3 × 2ⁿ⁻¹. The exponent is n − 1 because the first term has not been doubled yet; checking n = 4 gives 3 × 2³ = 24.",
+          "A quadratic sequence has a constant second difference. For 1, 4, 9, 16 the first differences are 3, 5, 7, and the second differences are 2, 2, so the rule contains an n² term. Inspect the differences and ratios first: a constant first difference means arithmetic, a constant second difference means quadratic, and a constant ratio means geometric.",
+        ],
+        keyTerms: ["geometric sequence", "quadratic sequence", "second difference"],
+        question: "The sequence 3, 6, 12, 24 is which kind?",
+        choices: [
+          c("Geometric with ratio 2.", true, "Each term is multiplied by 2: 6 ÷ 3 = 12 ÷ 6 = 24 ÷ 12 = 2, so the ratio is constant."),
+          c("Arithmetic with difference 3.", false, "The differences are 3, 6 and 12, not constant. The constant factor is the ratio 2."),
+          c("Quadratic with second difference 2.", false, "The first differences are 3, 6 and 12, which are not constant, and the second differences 3 and 6 are not constant either. The sequence multiplies by 2."),
+          c("Neither arithmetic nor geometric.", false, "The sequence has a constant ratio of 2, so it is geometric."),
+        ],
+        why: "Divide each term by the one before: 6/3 = 12/6 = 24/12 = 2, so the sequence is geometric with ratio 2.",
+        rule: "An arithmetic sequence has a constant first difference, a geometric sequence has a constant ratio, and a quadratic sequence has a constant second difference.",
+        formula: {
+          notation: "3, 6, 12, 24: ratio 2 → nth term 3 × 2ⁿ⁻¹\ncheck n = 4: 3 × 2³ = 24\n1, 4, 9, 16: first differences 3, 5, 7; second differences 2, 2 → n²",
+          meaning: "A geometric rule uses a power of the common ratio. A quadratic sequence is spotted by the constant second difference rather than a constant first difference.",
+          example: "For the square numbers 1, 4, 9, 16, the first differences grow by 2 each time. That constant second difference of 2 is the signature of an n² term.",
+        },
+        quickGo: q("What is the common ratio of the geometric sequence 2, 6, 18, 54?", [
+          c("3", true, "Divide each term by the previous one: 6 ÷ 2 = 3, 18 ÷ 6 = 3 and 54 ÷ 18 = 3."),
+          c("4", false, "4 is the first difference, 6 − 2. A geometric ratio is found by dividing, and 6 ÷ 2 = 3."),
+          c("2", false, "2 is the first term, not the ratio. Each term is 3 times the one before."),
+          c("9", false, "18 ÷ 2 = 9 does not compare consecutive terms. Consecutive terms divide to 3."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you describe a sequence by a term-to-term rule and find the next terms?",
+      "Can you find the nth term of an arithmetic sequence and explain the coefficient of n?",
+      "Can you use an nth term to find a distant term and check it against the sequence?",
+      "Can you recognise a geometric sequence from a constant ratio and write its nth term?",
+      "Can you spot a quadratic sequence from a constant second difference?",
+    ],
+  },
+
+  "standard-form": {
+    hook:
+      "The Sun is about 150,000,000 km from Earth. A human hair is about 0.00007 m wide. How can you write both with a short coefficient and a power of ten?",
+    why:
+      "Science uses sizes that differ by many powers of ten, where one missing zero changes the answer by a factor of ten. Standard form keeps the digits in a coefficient and records the scale as a power of ten.",
+    sections: [
+      {
+        heading: "The coefficient holds the digits; the power holds the scale",
+        paragraphs: [
+          "A number is in standard form when it is written as A × 10ⁿ, where A is at least 1 and less than 10 and n is a whole number. The coefficient A carries the digits and 10ⁿ carries the size. The digits of 3,600,000 are 3 and 6, so A is 3.6; the point moves six places left, giving 3.6 × 10⁶. The exponent is positive because the number is bigger than 3.6.",
+          "A number smaller than one moves the point the other way. In 0.00042 the first non-zero digit is 4, and the point moves four places right to give 4.2, so the number is 4.2 × 10⁻⁴. A negative exponent records division by tens; it does not make the value negative. The range 1 ≤ A < 10 makes the form unique, and zero is the exception, written as 0.",
+        ],
+        keyTerms: ["standard form", "coefficient", "exponent"],
+        question: "Which number is written in standard form?",
+        choices: [
+          c("3.6 × 10⁶", true, "The coefficient 3.6 lies between 1 and 10 and the exponent 6 is a whole number, so this is standard form."),
+          c("36 × 10⁵", false, "36 is not less than 10. Dividing the coefficient by 10 and adding 1 to the exponent gives 3.6 × 10⁶."),
+          c("0.36 × 10⁷", false, "0.36 is less than 1. Multiplying it by 10 and reducing the exponent by 1 gives 3.6 × 10⁶."),
+          c("10 × 10⁶", false, "10 is not less than 10. The coefficient must satisfy 1 ≤ A < 10, so write 1 × 10⁷."),
+        ],
+        why: "Standard form needs a coefficient from 1 up to but not including 10, so only 3.6 × 10⁶ qualifies.",
+        rule: "A number is in standard form when it is written as A × 10ⁿ with 1 ≤ A < 10 and n a whole number.",
+        formula: {
+          notation: "3,600,000 = 3.6 × 10⁶\n0.00042 = 4.2 × 10⁻⁴\nrange: 1 ≤ A < 10\n−4.2 × 10⁴ is negative, while 4.2 × 10⁻⁴ is positive",
+          meaning: "The coefficient keeps the digits between 1 and 10. A positive exponent makes the number larger; a negative exponent makes it smaller than the coefficient.",
+          example: "Moving the point left from 3,600,000 to 3.6 takes six places, so the exponent is +6. Moving it right from 0.00042 to 4.2 takes four places, so the exponent is −4.",
+        },
+        quickGo: q("Write 0.00063 in standard form.", [
+          c("6.3 × 10⁻⁴", true, "Put the point after the first non-zero digit, 6, giving 6.3. It moves four places right, so the exponent is −4."),
+          c("6.3 × 10⁻³", false, "The point moves four places from 0.00063 to 6.3, not three. The exponent is −4."),
+          c("63 × 10⁻⁵", false, "63 is not less than 10, so this is not standard form. It equals 6.3 × 10⁻⁴."),
+          c("6.3 × 10⁴", false, "The original number is smaller than 1, so the exponent must be negative: 6.3 × 10⁻⁴."),
+        ]),
+      },
+      {
+        heading: "Converting back is placing digits, not counting zeros",
+        paragraphs: [
+          "To convert 5.08 × 10³ to an ordinary number, move the decimal point three places right: 5.08, 50.8, 508, then 5,080. The digits 5, 0 and 8 keep their order; only the point moves. The coefficient may hold a zero, so place the digits rather than counting zeros.",
+          "A negative exponent moves the point left: 2.7 × 10⁻² becomes 0.027 after two places left. The zero before the point marks place value, not a significant digit. Check the size against the exponent: a positive exponent gives a number at least as large as the coefficient, while a negative exponent gives a number smaller than one.",
+        ],
+        keyTerms: ["decimal point", "ordinary number", "place value"],
+        question: "Write 5.08 × 10³ as an ordinary number.",
+        choices: [
+          c("5,080", true, "Move the decimal point three places right: 5.08 → 50.8 → 508 → 5,080."),
+          c("5,008", false, "This treats the zero in 5.08 as a place to shift. Moving three places gives 5,080."),
+          c("508", false, "This moves the point only two places. Three places right from 5.08 gives 5,080."),
+          c("50,800", false, "This moves the point four places. The exponent is 3, so the answer is 5,080."),
+        ],
+        why: "The exponent 3 moves the point three places right, turning 5.08 into 5,080.",
+        rule: "To convert from standard form, move the decimal point the number of places given by the exponent: right for positive and left for negative.",
+        formula: {
+          notation: "5.08 × 10³: move 3 right → 5,080\n2.7 × 10⁻²: move 2 left → 0.027\n4.07 × 10³: move 3 right → 4,070",
+          meaning: "The exponent tells how many places to move the point, and its sign tells which direction. Keep the coefficient's digits in order as you move it.",
+          example: "In 5.08 × 10³ the zero sits between the 5 and the 8, so the answer is 5,080, not 5,008. The check is moving the point back three places to recover 5.08.",
+        },
+        quickGo: q("Write 3.4 × 10⁻³ as an ordinary number.", [
+          c("0.0034", true, "Move the decimal point three places left from 3.4: 0.34, 0.034, 0.0034."),
+          c("0.034", false, "This moves the point two places left. The exponent is −3, so move three places to 0.0034."),
+          c("3,400", false, "This moves the point the wrong way. A negative exponent makes the number smaller than 1, giving 0.0034."),
+          c("0.00034", false, "This moves the point four places left. The exponent is −3, giving 0.0034."),
+        ]),
+      },
+      {
+        heading: "Multiplying and dividing separates the digits from the powers",
+        paragraphs: [
+          "For multiplication in standard form, rearrange the parts: (3 × 10⁵) × (4 × 10⁻²) = (3 × 4) × (10⁵ × 10⁻²) = 12 × 10³. The coefficient 12 is not below 10, so write 12 = 1.2 × 10¹ and add the power to get 1.2 × 10⁴. The index laws combine the powers of ten while the coefficients multiply.",
+          "For division, divide the coefficients and subtract the indices: (6 × 10⁷) ÷ (3 × 10³) = 2 × 10⁴. If the coefficient lands below 1, move a factor of ten: (2 × 10³) ÷ (8 × 10⁵) = 0.25 × 10⁻² = 2.5 × 10⁻³. For addition or subtraction, rewrite both numbers with the same power of ten first: 4.2 × 10⁵ + 3.5 × 10⁴ = 4.2 × 10⁵ + 0.35 × 10⁵ = 4.55 × 10⁵.",
+        ],
+        keyTerms: ["index laws", "power of ten", "standard form"],
+        question: "Work out (3 × 10⁵) × (4 × 10⁻²) in standard form.",
+        choices: [
+          c("1.2 × 10⁴", true, "Multiply coefficients: 3 × 4 = 12. Add indices: 5 + (−2) = 3, giving 12 × 10³ = 1.2 × 10⁴."),
+          c("12 × 10³", false, "This is equal in value but not in standard form, because 12 is not less than 10. It becomes 1.2 × 10⁴."),
+          c("1.2 × 10³", false, "Adjusting 12 to 1.2 removes a factor of ten from the coefficient, so the exponent must rise to 10⁴."),
+          c("1.2 × 10⁷", false, "The index 5 + (−2) is 3, not 7. Adding 5 and 2 ignores the negative sign on −2."),
+        ],
+        why: "Multiply 3 and 4 to get 12, add the indices to get 10³, then write 12 × 10³ as 1.2 × 10⁴.",
+        rule: "To multiply or divide numbers in standard form, combine the coefficients and apply the index laws to the powers of ten, then adjust the coefficient back into the range 1 to 10.",
+        formula: {
+          notation: "(3 × 10⁵) × (4 × 10⁻²) = 12 × 10³ = 1.2 × 10⁴\n(6 × 10⁷) ÷ (3 × 10³) = 2 × 10⁴\n(2 × 10³) ÷ (8 × 10⁵) = 0.25 × 10⁻² = 2.5 × 10⁻³\n4.2 × 10⁵ + 3.5 × 10⁴ = 4.2 × 10⁵ + 0.35 × 10⁵ = 4.55 × 10⁵",
+          meaning: "Coefficients multiply or divide as ordinary numbers. The powers of ten follow the index laws, and the coefficient is adjusted if it leaves the range 1 to 10.",
+          example: "Dividing 2 by 8 gives 0.25, which is below 1. Writing 0.25 as 2.5 × 10⁻¹ adds one to the exponent, giving 2.5 × 10⁻³.",
+        },
+        quickGo: q("Work out (8 × 10⁶) ÷ (2 × 10²) in standard form.", [
+          c("4 × 10⁴", true, "Divide coefficients: 8 ÷ 2 = 4. Subtract indices: 6 − 2 = 4, so the answer is 4 × 10⁴."),
+          c("4 × 10⁸", false, "This adds the indices instead of subtracting them. Division subtracts: 6 − 2 = 4."),
+          c("4 × 10³", false, "Subtracting the indices gives 6 − 2 = 4, not 3. The answer is 4 × 10⁴."),
+          c("16 × 10⁴", false, "This multiplies 8 by 2 instead of dividing. The coefficient is 8 ÷ 2 = 4."),
+        ]),
+      },
+      {
+        heading: "The exponent is an order-of-magnitude label",
+        paragraphs: [
+          "Compare exponents before coefficients. 3.4 × 10⁴ is ten times 3.4 × 10³ because its exponent is one larger. 9 × 10³ is smaller than 1.1 × 10⁴ even though 9 is larger than 1.1, because the exponent multiplies by another ten. When the exponents match, the coefficients decide.",
+          "One step in the exponent is a factor of ten, and three steps are a factor of a thousand, so an order of magnitude is an approximate comparison of scale. Standard form also makes significant figures visible: writing 150,000,000 km suggests every zero was measured, while 1.5 × 10⁸ km states two significant figures and a scale.",
+        ],
+        keyTerms: ["order of magnitude", "exponent", "significant figures"],
+        question: "Which number is larger: 9 × 10³ or 1.1 × 10⁴?",
+        choices: [
+          c("1.1 × 10⁴, because its exponent is larger.", true, "9 × 10³ = 9,000 and 1.1 × 10⁴ = 11,000. The larger exponent outweighs the smaller coefficient."),
+          c("9 × 10³, because 9 is greater than 1.1.", false, "The coefficients cannot be compared directly when the exponents differ. 9 × 10³ is 9,000, while 1.1 × 10⁴ is 11,000."),
+          c("They are equal.", false, "9 × 10³ is 9,000 and 1.1 × 10⁴ is 11,000, so they are not equal."),
+          c("9 × 10³, because 10³ has three zeros.", false, "1.1 × 10⁴ has the larger power of ten, 10,000, so it is the larger number."),
+        ],
+        why: "The exponent decides first: 10⁴ is ten times 10³, so 1.1 × 10⁴ = 11,000 is larger than 9 × 10³ = 9,000.",
+        rule: "Compare numbers in standard form by their exponents first, because one step in the exponent is a factor of ten; only equal exponents need the coefficients compared.",
+        formula: {
+          notation: "9 × 10³ = 9,000\n1.1 × 10⁴ = 11,000\nso 1.1 × 10⁴ > 9 × 10³\nexponent one larger = ×10\n3.4 × 10⁴ = 34,000; 3.4 × 10³ = 3,400",
+          meaning: "A larger exponent always makes the number larger, whatever the coefficients, because each exponent step multiplies by ten. Equal exponents are compared by their coefficients.",
+          example: "A jump from 10² to 10³ is a factor of ten, just like 10⁰ to 10¹. That is why one exponent step in standard form dwarfs a small coefficient change.",
+        },
+        quickGo: q("Which is larger: 4.8 × 10⁵ or 8.1 × 10⁴?", [
+          c("4.8 × 10⁵, because its exponent is larger.", true, "Compare exponents first: 10⁵ is ten times 10⁴, so 4.8 × 10⁵ = 480,000 is larger than 8.1 × 10⁴ = 81,000."),
+          c("8.1 × 10⁴, because 8.1 is greater than 4.8.", false, "When the exponents differ, the exponent decides first. 8.1 × 10⁴ is 81,000, while 4.8 × 10⁵ is 480,000."),
+          c("They are equal.", false, "480,000 and 81,000 are not equal. The larger exponent gives the larger number."),
+          c("8.1 × 10⁴, because 10⁴ is a bigger power than 10⁵.", false, "10⁵ is larger than 10⁴, not smaller. The larger exponent belongs to 4.8 × 10⁵."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you write large and small numbers in standard form and explain the sign of the exponent?",
+      "Can you convert a number from standard form back to ordinary form without losing zeros?",
+      "Can you multiply and divide numbers in standard form and adjust the coefficient?",
+      "Can you add or subtract numbers in standard form by matching powers of ten?",
+      "Can you compare numbers in standard form by exponent and explain orders of magnitude?",
+    ],
+  },
+
+  "algebra-expand": {
+    hook:
+      "A garden is x + 3 metres long and x + 2 metres wide. The marks split it into four rectangles. What four areas make up the total area?",
+    why:
+      "Expanding brackets follows from the area model: every part of one bracket multiplies every part of the other. Factorising reverses that process and becomes a search for two numbers with a fixed product and sum.",
+    sections: [
+      {
+        heading: "A bracket is one quantity. Every part gets multiplied.",
+        paragraphs: [
+          "An expression such as 4(2x − 5) means four copies of the whole bracket. The bracket holds two terms, so to expand it you multiply each part by 4: 4 × 2x = 8x and 4 × −5 = −20, giving 8x − 20. Writing 8x − 5 lets the 4 reach only the first term and changes the value.",
+          "The distributive law is the formal name for this rule, and the area model is the reason it holds. The minus sign belongs to its term: −5 is multiplied along with its sign. A substitution checks the expansion: at x = 3, 4(2x − 5) = 4 × 1 = 4, and 8x − 20 = 24 − 20 = 4, while 8x − 5 gives 19.",
+        ],
+        keyTerms: ["distributive law", "expand", "term"],
+        question: "Expand 4(2x − 5).",
+        choices: [
+          c("8x − 20", true, "Multiply both terms by 4: 4 × 2x = 8x and 4 × (−5) = −20."),
+          c("8x − 5", false, "The 4 multiplied only 2x. It must also multiply −5, giving −20 and the expansion 8x − 20."),
+          c("8x + 20", false, "The sign of −5 stays negative when multiplied by 4. The constant is −20."),
+          c("2x − 20", false, "The 4 must multiply 2x as well as −5. Four copies of 2x give 8x."),
+        ],
+        why: "Multiply every term inside by 4: 4 × 2x = 8x and 4 × (−5) = −20.",
+        rule: "A multiplier outside a bracket multiplies every term inside it.",
+        formula: {
+          notation: "4(2x − 5) = 4(2x) + 4(−5) = 8x − 20\ncheck x = 3: 4(2×3 − 5) = 4 × 1 = 4\n8×3 − 20 = 4",
+          meaning: "The multiplier outside reaches each term inside, including its sign. A substitution should give the same value for the original and expanded forms.",
+          example: "At x = 3 the bracket is 4(6 − 5) = 4, and the expansion is 24 − 20 = 4. The wrong expansion 8x − 5 gives 19, so substitution exposes it.",
+        },
+        quickGo: q("Expand 3(2x + 7).", [
+          c("6x + 21", true, "Multiply both terms by 3: 3 × 2x = 6x and 3 × 7 = 21."),
+          c("6x + 7", false, "The 3 multiplied only 2x. It must also multiply 7, giving 21 and the expansion 6x + 21."),
+          c("6x + 10", false, "3 × 7 = 21, not 10. The expansion is 6x + 21."),
+          c("2x + 21", false, "The 3 must multiply 2x as well as 7. Three copies of 2x give 6x."),
+        ]),
+      },
+      {
+        heading: "Two brackets make four products. Two are cross pieces.",
+        paragraphs: [
+          "(x + 3)(x + 2) is the area of a rectangle with each side split into two parts. The four small rectangles have areas x², 2x, 3x and 6: the first comes from x × x, the next two are cross terms, and the last is 3 × 2. Collecting like terms gives 2x + 3x = 5x, so the expansion is x² + 5x + 6. The middle coefficient 5 is the sum of 3 and 2, while the constant 6 is their product.",
+          "A sign belongs to the term after it. For (x − 3)(x + 2), the four products are x², +2x, −3x and −6. The cross terms add to −x, giving x² − x − 6; the minus before 3 does not vanish when the term meets x.",
+        ],
+        keyTerms: ["cross term", "coefficient", "like terms"],
+        question: "Expand (x + 3)(x + 2).",
+        choices: [
+          c("x² + 5x + 6", true, "The four products are x², 2x, 3x and 6. Collecting like terms gives x² + 5x + 6."),
+          c("x² + 6", false, "This keeps only x² and 3 × 2 and drops the cross terms 2x and 3x. The missing part is 5x."),
+          c("x² + 6x + 6", false, "The cross terms are 2x and 3x, which add to 5x, not 6x."),
+          c("x² + 5x + 5", false, "The constant is the product 3 × 2 = 6, not 5. The middle coefficient is the sum, 5."),
+        ],
+        why: "Write all four products x², 2x, 3x and 6, then collect 2x + 3x to get x² + 5x + 6.",
+        rule: "Expanding two brackets makes four products: the middle coefficient is the sum of the two constant terms, and the constant term is their product.",
+        formula: {
+          notation: "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6\n(x − 3)(x + 2) = x² + 2x − 3x − 6 = x² − x − 6\ncheck x = 10: (13)(12) = 156 = 100 + 50 + 6",
+          meaning: "Each term of the first bracket multiplies each term of the second, giving four products. Like terms are then collected.",
+          example: "At x = 10 the brackets give 13 × 12 = 156, and x² + 5x + 6 gives 100 + 50 + 6 = 156. The two cross terms supply the missing 50.",
+        },
+        quickGo: q("Expand (x + 6)(x − 2).", [
+          c("x² + 4x − 12", true, "The four products are x², −2x, 6x and −12. The cross terms give 4x, so the expansion is x² + 4x − 12."),
+          c("x² + 8x − 12", false, "The cross terms are −2x and +6x, which add to +4x, not +8x."),
+          c("x² + 4x + 12", false, "The constant is +6 × (−2) = −12, not +12."),
+          c("x² − 4x − 12", false, "−2x + 6x = +4x, not −4x. The middle term is positive."),
+        ]),
+      },
+      {
+        heading: "Factorising reads the same rectangle from its area",
+        paragraphs: [
+          "To factorise x² + 5x + 6, ask which two numbers made the constant and the middle coefficient. The constant 6 is their product and the middle coefficient 5 is their sum. The pair 2 and 3 fits both, so x² + 5x + 6 = (x + 2)(x + 3). The order of the brackets does not matter, but both conditions must hold.",
+          "A pair that meets only one condition is not a factorisation: 1 and 6 multiply to 6 but add to 7, so (x + 1)(x + 6) expands to x² + 7x + 6. Signs narrow the search. A positive constant means the numbers share a sign; a negative constant means opposite signs, and the middle coefficient says which is larger in size. For x² − x − 6, the negative number is larger, so the pair is −3 and +2, giving (x − 3)(x + 2).",
+        ],
+        keyTerms: ["factorise", "product", "sum"],
+        question: "Factorise x² + 9x + 20.",
+        choices: [
+          c("(x + 4)(x + 5)", true, "4 × 5 = 20 and 4 + 5 = 9, so the factors are (x + 4)(x + 5)."),
+          c("(x + 2)(x + 10)", false, "2 × 10 = 20, but 2 + 10 = 12, not 9. The middle coefficient is wrong."),
+          c("(x + 1)(x + 20)", false, "1 × 20 = 20, but 1 + 20 = 21, not 9. This expands to x² + 21x + 20."),
+          c("(x + 4)(x − 5)", false, "The product of 4 and −5 is −20, not +20. Both signs must be positive."),
+        ],
+        why: "Find two numbers with product 20 and sum 9: 4 and 5. So the factors are (x + 4)(x + 5).",
+        rule: "To factorise x² + bx + c, find two numbers that multiply to c and add to b.",
+        formula: {
+          notation: "x² + 9x + 20\ntry 4 and 5: 4 × 5 = 20, 4 + 5 = 9\n= (x + 4)(x + 5)\ncheck: x² + 5x + 4x + 20 = x² + 9x + 20\nx² − x − 6: −3 × 2 = −6, −3 + 2 = −1 → (x − 3)(x + 2)",
+          meaning: "The constant gives the product and the middle coefficient gives the sum of the two bracket numbers. Expanding the candidate checks both at once.",
+          example: "For x² + 7x + 12, the pair 3 and 4 multiplies to 12 and adds to 7, giving (x + 3)(x + 4). The pair 2 and 6 fails the sum test because 2 + 6 = 8.",
+        },
+        quickGo: q("Factorise x² − 2x − 15.", [
+          c("(x − 5)(x + 3)", true, "−5 × 3 = −15 and −5 + 3 = −2, so both the product and the sum match."),
+          c("(x + 5)(x − 3)", false, "5 × (−3) = −15, but 5 + (−3) = +2, not −2. Reverse the signs."),
+          c("(x − 3)(x − 5)", false, "(−3) × (−5) = +15, not −15. The constant needs opposite signs."),
+          c("(x − 15)(x + 1)", false, "−15 × 1 = −15, but −15 + 1 = −14, not −2. The numbers must be 5 and 3."),
+        ]),
+      },
+      {
+        heading: "When the cross pieces cancel, the middle term goes",
+        paragraphs: [
+          "To factorise a difference of two squares such as (x + 5)(x − 5), notice the cross terms +5x and −5x cancel, leaving x² − 25. One squared quantity is subtracted from another squared quantity. The pattern is not an exception to expanding; it is what happens whenever the two brackets differ only in one sign.",
+          "The pattern still works when the squared terms carry coefficients: 9x² − 16 = (3x)² − 4² = (3x + 4)(3x − 4). The square root of the first term gives the x-part of each bracket and the square root of the second gives the number. Writing (3x + 4)(3x + 4) squares the bracket and leaves a middle term, so expanding back is the check.",
+        ],
+        keyTerms: ["difference of two squares", "cross term", "factorise"],
+        question: "Factorise x² − 25.",
+        choices: [
+          c("(x + 5)(x − 5)", true, "The cross terms +5x and −5x cancel, leaving x² − 25."),
+          c("(x − 5)(x − 5)", false, "This expands to x² − 10x + 25, leaving a middle term and a positive constant."),
+          c("(x + 5)(x + 5)", false, "This expands to x² + 10x + 25, not x² − 25."),
+          c("(x − 25)(x + 1)", false, "This expands to x² − 24x − 25. The square roots of x² and 25 are x and 5."),
+        ],
+        why: "The factors must have opposite signs so the cross terms cancel: (x + 5)(x − 5) = x² − 25.",
+        rule: "A difference of two squares a² − b² factorises as (a + b)(a − b) because the cross terms cancel.",
+        formula: {
+          notation: "(x + 5)(x − 5) = x² − 5x + 5x − 25 = x² − 25\n9x² − 16 = (3x)² − 4² = (3x + 4)(3x − 4)\ncheck: (3x + 4)(3x − 4) = 9x² − 12x + 12x − 16",
+          meaning: "The two brackets are identical except for one sign, so the cross terms are equal and opposite and cancel. Only the difference of the squares remains.",
+          example: "To factorise 16x² − 25, take the square roots 4x and 5 and use opposite signs: (4x + 5)(4x − 5). Expanding confirms the middle terms cancel.",
+        },
+        quickGo: q("Factorise 16x² − 25.", [
+          c("(4x + 5)(4x − 5)", true, "16x² = (4x)² and 25 = 5², so the difference of two squares is (4x + 5)(4x − 5)."),
+          c("(4x − 5)(4x − 5)", false, "This expands to 16x² − 40x + 25, leaving a middle term. The signs must be opposite."),
+          c("(4x + 5)(4x + 5)", false, "This expands to 16x² + 40x + 25, not 16x² − 25."),
+          c("(16x + 5)(x − 5)", false, "This expands to 16x² − 75x − 25. The square root of 16x² is 4x, not 16x."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you expand a single bracket by multiplying every term?",
+      "Can you expand two brackets and collect the cross terms?",
+      "Can you factorise x² + bx + c by checking both product and sum?",
+      "Can you handle signs correctly when expanding and factorising?",
+      "Can you recognise and factorise a difference of two squares, then check by expanding?",
+    ],
+  },
+
+  "straight-lines": {
+    hook:
+      "A taxi charges £3 to start and £2 for each kilometre. The fare for d kilometres is 3 + 2d. What does the 3 tell you about the graph, and what does the 2 tell you?",
+    why:
+      "A straight-line equation y = mx + c records two facts: m is the gradient, the constant rate of change, and c is the y-intercept, the starting value. Keeping the two apart explains why a line slopes, where it crosses the axes and where two lines meet.",
+    sections: [
+      {
+        heading: "The gradient is a rate, not a slant you guess by eye",
+        paragraphs: [
+          "The gradient measures how steep a line is: it is the change in y divided by the change in x, also called rise over run. For the points (2, 5) and (6, 13), the change in y is 13 − 5 = 8 and the change in x is 6 − 2 = 4, so the gradient is 8 ÷ 4 = 2. The line rises two units for every one unit right.",
+          "Subtract in the same order for both differences, or the sign flips. A line that falls left to right has a negative gradient, a flat line has gradient zero, and a vertical line has run zero so its gradient is undefined and it cannot be written as y = mx + c. The gradient is a rate, so its units come from the axes: metres per second on a distance–time graph, or pounds per item on a cost graph.",
+        ],
+        keyTerms: ["gradient", "rise over run", "rate"],
+        question: "Find the gradient of the line through (2, 5) and (6, 13).",
+        choices: [
+          c("2", true, "The change in y is 13 − 5 = 8 and the change in x is 6 − 2 = 4, so the gradient is 8 ÷ 4 = 2."),
+          c("1/2", false, "This divides run by rise, 4 ÷ 8. The gradient is change in y ÷ change in x = 8 ÷ 4 = 2."),
+          c("4", false, "4 is the change in x. The gradient divides the change in y, 8, by the change in x, 4, giving 2."),
+          c("8", false, "8 is only the change in y. Divide it by the change in x, 4, to get the gradient 2."),
+        ],
+        why: "Subtract in the same order: (13 − 5) ÷ (6 − 2) = 8 ÷ 4 = 2.",
+        rule: "The gradient of a line is the change in y divided by the change in x, so it measures the rate of change and carries the units of the axes.",
+        formula: {
+          notation: "(2, 5) → (6, 13)\nchange in y: 13 − 5 = 8\nchange in x: 6 − 2 = 4\ngradient = 8 ÷ 4 = 2",
+          meaning: "The gradient tells how much y changes for each one unit of x. A positive gradient climbs, a negative one falls, and a horizontal line has gradient zero.",
+          example: "Between (2, 5) and (6, 13) the line rises 8 while moving 4 right, so it rises 2 for each 1 right. Reversing both subtractions gives (−8) ÷ (−4) = 2, the same answer.",
+        },
+        quickGo: q("Find the gradient of the line through (2, 1) and (5, 10).", [
+          c("3", true, "The change in y is 10 − 1 = 9 and the change in x is 5 − 2 = 3, so the gradient is 9 ÷ 3 = 3."),
+          c("1/3", false, "This divides run by rise, 3 ÷ 9. The gradient is change in y ÷ change in x = 9 ÷ 3 = 3."),
+          c("9", false, "9 is only the change in y. Divide by the change in x, 3, to get the gradient 3."),
+          c("6", false, "This subtracts the coordinates differently. Use the same order: (10 − 1) ÷ (5 − 2) = 9 ÷ 3 = 3."),
+        ]),
+      },
+      {
+        heading: "The intercept says where the line starts, not where it crosses the other axis",
+        paragraphs: [
+          "Putting x = 0 into y = mx + c gives y = c, so the line crosses the upright axis at (0, c). For y = 3x − 4 the y-intercept is −4. The x-intercept is where y = 0: solving 3x − 4 = 0 gives x = 4/3, a different point. Calling both intercepts c mixes up two different questions.",
+          "Here m is the gradient, the number in front of x: adding 1 to x changes y by m. A positive m climbs, a negative m falls. Changing c moves the whole line up or down without changing its steepness, so lines with the same gradient and different intercepts are parallel; if both m and c match, the lines coincide. A flat line has equation y = c with gradient zero, while an upright line x = a has undefined gradient.",
+        ],
+        keyTerms: ["y-intercept", "x-intercept", "parallel"],
+        question: "For y = 3x − 4, what are the gradient and the y-intercept?",
+        choices: [
+          c("Gradient 3, y-intercept −4", true, "In y = mx + c, the coefficient of x is the gradient 3 and the constant is the y-intercept −4."),
+          c("Gradient −4, y-intercept 3", false, "These are swapped. The coefficient of x is the gradient, 3, and the constant is the y-intercept, −4."),
+          c("Gradient 3, y-intercept 4", false, "The constant is −4, including its minus sign, so the y-intercept is −4."),
+          c("Gradient −3, y-intercept −4", false, "The coefficient of x is +3, so the line climbs with gradient 3, not −3."),
+        ],
+        why: "Compare with y = mx + c: m = 3 is the gradient and c = −4 is the y-intercept.",
+        rule: "In y = mx + c, m is the gradient and c is the y-intercept, the value of y when x = 0.",
+        formula: {
+          notation: "y = mx + c\ny = 3x − 4\nm = 3 (gradient); c = −4 → crosses upright axis at (0, −4)\nx-intercept: 3x − 4 = 0 → x = 4/3 → (4/3, 0)",
+          meaning: "The y-intercept is the value at x = 0 and can be read from c. The x-intercept is found separately by setting y = 0 and solving.",
+          example: "For y = 3x − 4, x = 0 gives −4. Setting y = 0 gives 3x − 4 = 0, so x = 4/3. The two intercepts are different numbers on different axes.",
+        },
+        quickGo: q("State the gradient and y-intercept of y = −4x + 7.", [
+          c("Gradient −4, y-intercept 7", true, "The coefficient of x is −4 and the constant is 7, so the gradient is −4 and the y-intercept is 7."),
+          c("Gradient 4, y-intercept 7", false, "The sign belongs to the gradient. The coefficient of x is −4, so the line falls with gradient −4."),
+          c("Gradient 7, y-intercept −4", false, "These are swapped. The gradient is the number multiplying x, −4, and the y-intercept is 7."),
+          c("Gradient −4, y-intercept −7", false, "The constant is +7, not −7, so the y-intercept is 7."),
+        ]),
+      },
+      {
+        heading: "Two points fix the line, and so does one point plus a gradient",
+        paragraphs: [
+          "To find the equation from two points, find the gradient first and then substitute one point into y = mx + c. For (1, 3) and (4, 9), the gradient is (9 − 3) ÷ (4 − 1) = 2. Substituting x = 1 and y = 3 gives 3 = 2 + c, so c = 1 and the equation is y = 2x + 1. Checking (4, 9) gives 2 × 4 + 1 = 9.",
+          "With one point and a gradient, only the y-intercept is unknown: a line with gradient −3 through (2, 7) satisfies 7 = −3 × 2 + c, so c = 13 and y = −3x + 13. Parallel lines share a gradient. Perpendicular gradients multiply to −1, so a line perpendicular to y = 2x + 1 has gradient −1/2: the reciprocal turns the angle and the minus sign turns a climb into a fall.",
+        ],
+        keyTerms: ["gradient", "y-intercept", "perpendicular"],
+        question: "Find the equation of the straight line through (1, 3) and (4, 9).",
+        choices: [
+          c("y = 2x + 1", true, "The gradient is (9 − 3) ÷ (4 − 1) = 2. Using (1, 3): 3 = 2 + c gives c = 1, so y = 2x + 1."),
+          c("y = 2x + 3", false, "This uses the y-coordinate 3 as the intercept. Substituting (1, 3) gives 3 = 2(1) + c, so c = 1."),
+          c("y = 3x + 1", false, "The gradient is 6 ÷ 3 = 2, not 3. The change in y is 6 and the change in x is 3."),
+          c("y = 2x − 1", false, "Substituting (1, 3) gives 3 = 2 + c, so c = +1, giving y = 2x + 1."),
+        ],
+        why: "The gradient is (9 − 3) ÷ (4 − 1) = 2, and substituting (1, 3) gives c = 1.",
+        rule: "To find a line's equation from two points, first find the gradient, then substitute one point into y = mx + c to find c.",
+        formula: {
+          notation: "(1, 3), (4, 9): m = (9 − 3) ÷ (4 − 1) = 2\ny = 2x + c; 3 = 2(1) + c → c = 1\ny = 2x + 1; check (4, 9): 2(4) + 1 = 9\nperpendicular gradient: 2 × (−1/2) = −1",
+          meaning: "The gradient fixes the steepness, then one point fixes the intercept. A perpendicular gradient is the negative reciprocal of the original gradient.",
+          example: "Through (1, 3) and (4, 9) the line rises 6 over a run of 3, so m = 2. The unused point (4, 9) acts as a check that the equation fits both points.",
+        },
+        quickGo: q("Find the equation of the line through (2, 11) with gradient 3.", [
+          c("y = 3x + 5", true, "Substitute x = 2 and y = 11 into y = 3x + c: 11 = 6 + c, so c = 5 and y = 3x + 5."),
+          c("y = 3x + 11", false, "This uses 11 as the intercept. Substituting (2, 11) gives 11 = 6 + c, so c = 5."),
+          c("y = 3x + 2", false, "This uses the x-coordinate as the intercept. Substituting gives 11 = 6 + c, so c = 5."),
+          c("y = 3x − 5", false, "11 = 6 + c gives c = +5, not −5. Check: 3(2) + 5 = 11."),
+        ]),
+      },
+      {
+        heading: "A graph is a comparison you can read",
+        paragraphs: [
+          "Two lines can be compared through their equations. For tariffs 5 + 0.2d and 2 + 0.5d, setting them equal gives 5 + 0.2d = 2 + 0.5d, so 3 = 0.3d and d = 10. At 10 km both cost the same; below 10 km the second is cheaper, and above 10 km the first is cheaper. The intersection answers a real question.",
+          "Science graphs use the same ideas: on a distance–time graph the gradient is speed and a flat section means the object is stationary; on a velocity–time graph the gradient is acceleration and the area under the line is displacement. Read the axes carefully, because a squashed upright scale can make a small gradient look steep, while a stretched flat scale can make a large gradient look flat. Trust the equation when the drawing disagrees.",
+        ],
+        keyTerms: ["intersection", "displacement", "gradient"],
+        question: "Two tariffs are 5 + 0.2d and 2 + 0.5d. At what distance do they cost the same?",
+        choices: [
+          c("10 km", true, "Set 5 + 0.2d = 2 + 0.5d: then 3 = 0.3d, so d = 10 km."),
+          c("3 km", false, "3 is the difference between the starting charges. Divide 3 by 0.3 to get d = 10 km."),
+          c("30 km", false, "This misplaces the decimal in 3 ÷ 0.3. Since 0.3 × 10 = 3, the distance is 10 km."),
+          c("0.3 km", false, "0.3 is the difference in gradients, not the distance. Solving 3 = 0.3d gives d = 10 km."),
+        ],
+        why: "Set the costs equal: 5 + 0.2d = 2 + 0.5d gives 3 = 0.3d, so d = 10 km.",
+        rule: "Two linear models are compared by solving their equations simultaneously: the crossing gives the value where both give the same result.",
+        formula: {
+          notation: "5 + 0.2d = 2 + 0.5d\n3 = 0.3d\nd = 3 ÷ 0.3 = 10\ncheck d = 10: 5 + 2 = 7 and 2 + 5 = 7\nabove 10 km: 5 + 0.2d is cheaper",
+          meaning: "The intersection is where the two models give the same output. On one side one model is larger, and on the other side the other is larger.",
+          example: "At 10 km both tariffs cost £7. At 5 km the second costs £4.50 and the first £6, so the second is cheaper below the crossing.",
+        },
+        quickGo: q("A phone contract costs 12 + 0.10g and a second costs 20. At how many gigabytes do they cost the same?", [
+          c("80", true, "Set 12 + 0.10g = 20: then 0.10g = 8 and g = 80."),
+          c("8", false, "8 is the remaining cost after subtracting the monthly charge. Divide 8 by 0.10 to get g = 80."),
+          c("200", false, "This divides 20 by 0.10 and ignores the £12 monthly charge. Solving 12 + 0.10g = 20 gives 80."),
+          c("20", false, "20 is the second contract's cost. The first contract matches it when 12 + 0.10g = 20, giving g = 80."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you find a gradient from two points and explain it as a rate with units?",
+      "Can you name the gradient and y-intercept from y = mx + c and keep the two intercepts apart?",
+      "Can you find a line's equation from two points or from a point and a gradient?",
+      "Can you use parallel and perpendicular gradients and solve where two lines intersect?",
+      "Can you read the gradient and intercept of a real graph with their meanings?",
+    ],
+  },
+
+  inequalities: {
+    hook:
+      "A lift can carry at most 400 kg. Each crate weighs 25 kg and the porter weighs 80 kg. If the porter rides too, how many whole crates can the lift carry?",
+    why:
+      "An equation asks for one value, while an inequality asks for a range of values that satisfy a bound. Solving works like an equation except when multiplying or dividing by a negative, which reverses the order and reflects the number line.",
+    sections: [
+      {
+        heading: "The solution is a range, not a single number",
+        paragraphs: [
+          "An inequality compares two expressions instead of saying they are equal. The statement x > 3 is true for every number above 3, so its solution set is a whole range. On a number line, an open circle at 3 marks the boundary as not included, while an arrow to the right shows which values work. For x ≥ 3 the circle is filled because 3 is included.",
+          "Solve an inequality with the same steps as an equation: 4x − 3 ≤ 17 becomes 4x ≤ 20 and then x ≤ 5. Adding or subtracting the same amount moves both sides equally, and multiplying or dividing by a positive number scales both sides equally, so the order stays. Check with values rather than rereading: x = 5 gives 17 ≤ 17, which is true, while x = 6 gives 21, which is not.",
+        ],
+        keyTerms: ["inequality", "solution set", "boundary"],
+        question: "Solve 4x − 3 ≤ 17.",
+        choices: [
+          c("x ≤ 5", true, "Add 3 to get 4x ≤ 20, then divide by 4 to get x ≤ 5."),
+          c("x ≥ 5", false, "The inequality points the other way. Dividing by positive 4 keeps x ≤ 5; test x = 0: −3 ≤ 17 is true."),
+          c("x ≤ 20", false, "This stops before dividing by 4. From 4x ≤ 20, divide both sides by 4 to get x ≤ 5."),
+          c("x ≥ 20", false, "20 must be divided by 4 and the direction stays. The solution is x ≤ 5."),
+        ],
+        why: "Add 3 to both sides: 4x ≤ 20. Divide by 4: x ≤ 5.",
+        rule: "Adding or subtracting the same amount, or multiplying or dividing by a positive number, keeps the direction of an inequality, so solve like an equation.",
+        formula: {
+          notation: "4x − 3 ≤ 17\n+3: 4x ≤ 20\n÷4: x ≤ 5\ncheck x = 5: 4(5) − 3 = 17 ✓\ncheck x = 6: 4(6) − 3 = 21 ✗",
+          meaning: "The solution is every value on one side of the boundary. A filled circle at 5 with an arrow left shows x ≤ 5, while an open circle shows the boundary is excluded.",
+          example: "At x = 5 the left side equals 17, so the boundary works. At x = 6 it is 21, which is greater than 17, so values above 5 fail.",
+        },
+        quickGo: q("Solve 7x + 2 < 30.", [
+          c("x < 4", true, "Subtract 2 to get 7x < 28, then divide by 7 to get x < 4."),
+          c("x > 4", false, "Dividing by positive 7 keeps the direction. Test x = 0: 2 < 30 is true, so the arrow points left: x < 4."),
+          c("x < 28", false, "This stops before dividing by 7. From 7x < 28, divide both sides by 7 to get x < 4."),
+          c("x ≤ 4", false, "The sign is strict, so 4 is not included. The solution is x < 4 with an open circle at 4."),
+        ]),
+      },
+      {
+        heading: "Multiplying by a negative reflects the number line",
+        paragraphs: [
+          "Multiplying both sides of an inequality by a negative number causes a reflection: the order flips because every point reflects across zero. On a number line 2 sits right of 1, but −2 sits left of −1, so the whole line turns around and you must reverse the inequality sign. That is why −3x > 9 becomes x < −3 after dividing by −3.",
+          "The reversal applies only to multiplying or dividing by a negative, never to adding or subtracting. For −3x + 2 > 11, subtracting 2 keeps the order and gives −3x > 9; dividing by −3 then reverses it to x < −3. Test x = −4: −3(−4) + 2 = 14 > 11 is true, while x = 0 gives 2 > 11, which is false.",
+        ],
+        keyTerms: ["reverse the inequality", "reflection", "negative number"],
+        question: "Solve −3x + 2 > 11.",
+        choices: [
+          c("x < −3", true, "Subtract 2: −3x > 9. Divide by −3 and reverse: x < −3."),
+          c("x > −3", false, "Dividing by −3 must reverse the sign. The solution is x < −3; test x = −4 gives 14 > 11, which works."),
+          c("x < 3", false, "9 ÷ (−3) = −3, not 3. The boundary is −3, and the sign reverses to x < −3."),
+          c("x > 3", false, "The division gives −3 and the sign reverses. The solution is x < −3."),
+        ],
+        why: "Subtract 2 to get −3x > 9, then divide by −3 and reverse the sign to get x < −3.",
+        rule: "Multiply or divide both sides of an inequality by a negative number only after reversing the inequality sign; adding or subtracting never reverses it.",
+        formula: {
+          notation: "−3x + 2 > 11\n−2: −3x > 9   (order stays)\n÷ (−3): x < −3   (order reverses)\ncheck x = −4: −3(−4) + 2 = 14 > 11 ✓\nreflection: 1 < 2 → ×(−1) → −1 > −2",
+          meaning: "Dividing or multiplying by a negative reflects all values across zero, so the larger and smaller sides swap. Adding or subtracting only slides the number line.",
+          example: "In −3x + 2 > 11, the first step subtracts 2 and keeps the sign; the second divides by −3 and reverses it. Testing x = −4 confirms the true side is below −3.",
+        },
+        quickGo: q("Solve −2x ≥ 10.", [
+          c("x ≤ −5", true, "Divide by −2 and reverse the sign: x ≤ −5."),
+          c("x ≥ −5", false, "Dividing by −2 reverses the sign. Test x = −6: −2(−6) = 12 ≥ 10 is true, so x ≤ −5."),
+          c("x ≤ 5", false, "10 ÷ (−2) = −5, not 5. The solution is x ≤ −5."),
+          c("x ≥ 5", false, "The division gives −5 and the sign reverses. The solution is x ≤ −5."),
+        ]),
+      },
+      {
+        heading: "A compound inequality is one interval with two boundaries",
+        paragraphs: [
+          "A compound inequality such as −2 ≤ 2x + 4 < 10 describes one interval with two boundaries. Apply every operation to all three parts: subtract 4 to get −6 ≤ 2x < 6, then divide by 2 to get −3 ≤ x < 3. The lower end is included and the upper end is not, so the integer solutions stop at 2.",
+          "The two ends can follow different rules: −2 < 2x + 4 ≤ 10 gives −3 < x ≤ 3, leaving −3 out and 3 in. If you divide by a negative, reverse both signs; for example −6 ≤ −2x < 4 becomes 3 ≥ x > −2, which is −2 < x ≤ 3. Every boundary flips together.",
+        ],
+        keyTerms: ["compound inequality", "interval", "integer solutions"],
+        question: "Solve −2 ≤ 2x + 4 < 10.",
+        choices: [
+          c("−3 ≤ x < 3", true, "Subtract 4 from all three parts: −6 ≤ 2x < 6. Divide by 2: −3 ≤ x < 3."),
+          c("−3 < x ≤ 3", false, "This swaps which end is included. The original signs give ≤ at −3 and < at 3."),
+          c("−3 ≤ x ≤ 3", false, "The upper sign is strict <, so 3 is not included. The solution is −3 ≤ x < 3."),
+          c("−3 ≤ x < 6", false, "This divides only the middle and right parts by 2. Divide all three: −3 ≤ x < 3."),
+        ],
+        why: "Subtract 4 from all three parts, then divide all three by 2: −3 ≤ x < 3.",
+        rule: "Apply every operation to all three parts of a compound inequality, and reverse both inequality signs if you multiply or divide by a negative.",
+        formula: {
+          notation: "−2 ≤ 2x + 4 < 10\n−4: −6 ≤ 2x < 6\n÷2: −3 ≤ x < 3\nintegers: −3, −2, −1, 0, 1, 2\nopen at 3, filled at −3",
+          meaning: "All three parts change together, keeping the middle expression between the two ends. Each endpoint is included only if its sign allows equality.",
+          example: "For −3 ≤ x < 3, the integer −3 works because of ≤, and 3 does not because of <. The integers are −3, −2, −1, 0, 1 and 2.",
+        },
+        quickGo: q("Solve 1 < 3x − 5 ≤ 13 and list the integer solutions.", [
+          c("2 < x ≤ 6, so 3, 4, 5, 6", true, "Add 5 to all three: 6 < 3x ≤ 18. Divide by 3: 2 < x ≤ 6, so the integers are 3, 4, 5 and 6."),
+          c("2 ≤ x < 6, so 2, 3, 4, 5", false, "The end signs are swapped. The original gives < at 2 and ≤ at 6, so 2 is out and 6 is in."),
+          c("2 < x ≤ 6, so 3, 4, 5", false, "6 is included because of ≤, so the integer list is 3, 4, 5 and 6."),
+          c("6 < x ≤ 18, so 7 to 18", false, "This stops before dividing by 3. Dividing all three parts by 3 gives 2 < x ≤ 6."),
+        ]),
+      },
+      {
+        heading: "The situation decides which values make sense",
+        paragraphs: [
+          "An inequality gives a mathematical range, but a real situation may allow only some of it: a constraint such as tickets being whole numbers, lengths positive or times non-negative cuts the range. For the lift, 25c + 80 ≤ 400 gives c ≤ 12.8; crates are a whole number, so the most is 12 and 13 would be too heavy. The algebra finds the boundary, and the situation says how to read it.",
+          "A complete answer writes the inequality, solves it and states what it means, such as 'at most 12 crates' rather than 'c ≤ 12.8'. Watch the boundary words: 'no more than 400 kg' includes 400, while 'less than 400 kg' does not. Match the symbol to the words before solving, because a correct calculation from the wrong inequality is still wrong.",
+        ],
+        keyTerms: ["constraint", "whole number", "boundary"],
+        question: "A lift can carry at most 400 kg. Crates weigh 25 kg and the porter weighs 80 kg. What is the most whole number of crates?",
+        choices: [
+          c("12", true, "25c + 80 ≤ 400 gives c ≤ 12.8, and crates are whole, so the most is 12."),
+          c("13", false, "13 crates weigh 325 + 80 = 405 kg, over the 400 kg limit. The most is 12."),
+          c("12.8", false, "12.8 is the algebra boundary, not a whole number of crates. The most whole crates is 12."),
+          c("16", false, "16 comes from 400 ÷ 25 and ignores the porter's 80 kg. Including the porter gives c ≤ 12.8, so 12 crates."),
+        ],
+        why: "Solve 25c + 80 ≤ 400 to get c ≤ 12.8, then take the largest whole number, 12.",
+        rule: "An inequality gives the mathematical range, then the real situation decides which values make sense, such as whole numbers or a non-negative amount.",
+        formula: {
+          notation: "25c + 80 ≤ 400\n−80: 25c ≤ 320\n÷25: c ≤ 12.8\nwhole crates: c ≤ 12\ncheck c = 12: 25(12) + 80 = 380 ≤ 400\ncheck c = 13: 25(13) + 80 = 405 > 400",
+          meaning: "The solved inequality gives a range, and the context may cut it down further, for example by requiring a whole number. Check the boundary value in the original situation.",
+          example: "At most 400 kg includes 400 kg, so ≤ is right. The answer c ≤ 12.8 rounds down to 12 because 13 crates would exceed the limit.",
+        },
+        quickGo: q("A school trip entry costs £5 per learner and the coach costs £40. The budget is £160. What is the greatest number of learners?", [
+          c("24", true, "Solve 5n + 40 ≤ 160: then 5n ≤ 120 and n ≤ 24, so at most 24 learners."),
+          c("32", false, "32 comes from 160 ÷ 5 and ignores the £40 coach. Subtracting the coach gives 5n ≤ 120, so n ≤ 24."),
+          c("25", false, "25 learners cost 125 + 40 = 165, over the £160 budget. The greatest number is 24."),
+          c("120", false, "120 is the money left for tickets after the coach. Divide 120 by 5 to get 24 learners."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you solve a linear inequality and show its solution set on a number line?",
+      "Can you explain why multiplying or dividing by a negative reverses the inequality?",
+      "Can you solve a compound inequality and list its integer solutions?",
+      "Can you check an inequality solution with values inside and outside the range?",
+      "Can you turn a real constraint into an inequality and interpret the answer in context?",
+    ],
+  },
+
+  surds: {
+    hook:
+      "A square has area 2 square metres. Its side is √2 metres. Why is √2 better than 1.414 in the middle of a calculation?",
+    why:
+      "Surds keep exact values when a calculation undoes a square. You can simplify, add, multiply and rationalise them using the product rule and the difference of two squares, and round only once at the end.",
+    sections: [
+      {
+        heading: "An exact root is a number, not a decimal",
+        paragraphs: [
+          "The square root of a number is the value that gives that number when squared: √9 = 3 because 3² = 9. The square root of 2 is the positive number that squares to 2; no fraction squares to exactly 2, so √2 is irrational and its decimal never stops or repeats. A root left in root-sign form is called a surd, and it keeps the exact value, while 1.414 is only an approximation to four places.",
+          "A side of √2 metres gives an area of exactly 2 square metres, but rounding to 1.414 gives 1.999396 and an error that grows when lengths are multiplied. A surd can be simplified without being approximated: 72 = 36 × 2 and √36 = 6, so √72 = 6√2. The value has not changed, only the way it is written.",
+        ],
+        keyTerms: ["surd", "irrational", "square root"],
+        question: "Which statement about √2 is true?",
+        choices: [
+          c("It is irrational, so no fraction equals it exactly.", true, "No fraction squares to 2, so √2 is irrational and its decimal never stops or repeats."),
+          c("It is exactly 1.414.", false, "1.414 is a rounded approximation. Squaring 1.414 gives 1.999396, not exactly 2."),
+          c("It is rational because its decimal repeats.", false, "The decimal of √2 never repeats and never stops, so √2 is irrational."),
+          c("It is not a number.", false, "√2 is the positive number whose square is 2, about 1.414. It is a real number, just not a fraction."),
+        ],
+        why: "No fraction squares to exactly 2, so √2 is irrational and its decimal never ends or repeats; 1.414 is only an approximation.",
+        rule: "A surd is an exact root left in root form, such as √2; its decimal is only an approximation because it never terminates or repeats.",
+        formula: {
+          notation: "side √2 m: area = (√2)² = 2 m²\nside 1.414 m: area = 1.414² = 1.999396 m²\n√72 = √(36 × 2) = 6√2",
+          meaning: "A surd names the exact number, while a decimal rounds it. Simplifying a root changes the form but not the value.",
+          example: "Rounding √2 to 1.414 makes the square's area slightly too small. Keeping 6√2 instead of √72 keeps the exact value while using a smaller root.",
+        },
+        quickGo: q("Which of these is a surd?", [
+          c("√7", true, "7 has no square factor and no fraction squares to 7, so √7 is irrational and stays as a surd."),
+          c("√9", false, "√9 = 3 exactly, so it is a whole number, not a surd."),
+          c("√16", false, "√16 = 4 exactly, so it is a whole number, not a surd."),
+          c("√25", false, "√25 = 5 exactly, so it is a whole number, not a surd."),
+        ]),
+      },
+      {
+        heading: "The product rule takes a square factor out",
+        paragraphs: [
+          "The product rule says √(a × b) = √a × √b for a and b zero or more. It is true because squaring the right-hand side gives √a × √b × √a × √b = a × b, and both sides are non-negative. A perfect square is a whole number times itself, and the largest square factor gives the simplest form: √72 = √36 × √2 = 6√2. Using 9 × 8 gives 3√8, which is correct but unfinished because 8 still holds the square 4.",
+          "The rule also works in reverse for multiplying: √3 × √12 = √36 = 6, and √5 × √5 = 5. A number in front is called the coefficient and multiplies on its own: 2√3 × 4√5 = 8√15, with coefficients multiplied together and numbers inside the roots multiplied together.",
+        ],
+        keyTerms: ["product rule", "perfect square", "factor"],
+        question: "Simplify √72.",
+        choices: [
+          c("6√2", true, "The largest square factor of 72 is 36: √72 = √36 × √2 = 6√2."),
+          c("3√8", false, "This is correct but not fully simplified, because 8 still contains the square 4. It becomes 6√2."),
+          c("36√2", false, "√36 is 6, not 36. The correct simplification is 6√2."),
+          c("8√3", false, "72 is not 64 × 3, so 8√3 is not equivalent. Use 36 × 2 to get 6√2."),
+        ],
+        why: "Write 72 as 36 × 2, take the root of each factor, and get 6√2.",
+        rule: "√(a × b) = √a × √b for non-negative a and b, so simplify a root by taking out the largest square factor.",
+        formula: {
+          notation: "√(a × b) = √a × √b   (a, b ≥ 0)\n√72 = √36 × √2 = 6√2\n√3 × √12 = √36 = 6\n2√3 × 4√5 = 8√15",
+          meaning: "A square factor can leave the root as its whole-number root. Coefficients multiply separately from the numbers inside roots.",
+          example: "The factor 36 is a perfect square with root 6, leaving 2 under the root. The check is that 2 has no square factor greater than 1.",
+        },
+        quickGo: q("Simplify √50.", [
+          c("5√2", true, "The largest square factor of 50 is 25: √50 = √25 × √2 = 5√2."),
+          c("2√5", false, "This swaps the root and the coefficient. √50 = √25 × √2 = 5√2, and 2√5 is only about 4.47."),
+          c("25√2", false, "√25 is 5, not 25. The correct simplification is 5√2."),
+          c("10√2", false, "10√2 has square 200, not 50. Use √25 × √2 = 5√2."),
+        ]),
+      },
+      {
+        heading: "Only like surds can be added",
+        paragraphs: [
+          "Addition works like collecting like terms: 3√2 + 4√2 = 7√2 because there are seven copies of √2. But √2 + √3 is not √5: in decimals √2 + √3 ≈ 3.146, while √5 ≈ 2.236. Surds with the same number under the root after simplifying are called like surds.",
+          "Simplify each root first because shared surds can hide: √18 = 3√2 and √8 = 2√2, so √18 + √8 = 5√2. If the parts under the roots match, collect the coefficients; if they do not, leave the exact sum as it is.",
+        ],
+        keyTerms: ["like surds", "coefficient", "simplify"],
+        question: "Simplify √18 + √8.",
+        choices: [
+          c("5√2", true, "√18 = 3√2 and √8 = 2√2, so the sum is 5√2."),
+          c("√26", false, "You cannot add the numbers under the roots. Simplify first: 3√2 + 2√2 = 5√2."),
+          c("5√10", false, "This multiplies the numbers under the roots instead of leaving √2. The sum is 5√2."),
+          c("6√2", false, "Simplify each root first: √18 = 3√2 and √8 = 2√2. Then 3 + 2 = 5, giving 5√2."),
+        ],
+        why: "Simplify to 3√2 + 2√2, then collect the coefficients to get 5√2.",
+        rule: "Add or subtract surds only when they are like surds: simplify every root first, then collect the coefficients of matching roots.",
+        formula: {
+          notation: "3√2 + 4√2 = 7√2\n√2 + √3 stays as √2 + √3\n√18 + √8 = √(9×2) + √(4×2) = 3√2 + 2√2 = 5√2\ncheck: √18 ≈ 4.243, √8 ≈ 2.828, sum ≈ 7.071 = 5√2",
+          meaning: "Surds behave like algebraic terms: matching roots are like terms whose coefficients add. Unlike roots cannot be combined into one root.",
+          example: "Since √18 ≈ 4.243 and √8 ≈ 2.828, the sum is about 7.071, which matches 5√2. The decimal check confirms the simplified form.",
+        },
+        quickGo: q("Simplify √75 + √12.", [
+          c("7√3", true, "√75 = 5√3 and √12 = 2√3, so the sum is 7√3."),
+          c("√87", false, "You cannot add the numbers under the roots. Simplify to 5√3 + 2√3 = 7√3."),
+          c("7√15", false, "This combines the numbers inside the roots wrongly. Both simplify to multiples of √3, giving 7√3."),
+          c("5√3", false, "This keeps only √75. √12 simplifies to 2√3, so 5√3 + 2√3 = 7√3."),
+        ]),
+      },
+      {
+        heading: "Rationalising keeps the value",
+        paragraphs: [
+          "A root on the bottom of a fraction is allowed, but such fractions are awkward to compare or add. To rationalise a denominator is to rewrite it with a whole number on the bottom by multiplying top and bottom by the same thing, which is multiplying by 1. For 6/√3, multiply both by √3 to get 6√3/3 = 2√3.",
+          "A two-term bottom such as 3 + √2 needs its conjugate, the same two terms with the middle sign swapped: 3 − √2. Their product is 9 − 2 = 7 because the cross terms cancel by the difference of two squares, (a + b)(a − b) = a² − b². Multiplying top and bottom gives 1/(3 + √2) = (3 − √2)/7; check the decimal value is unchanged.",
+        ],
+        keyTerms: ["rationalise", "denominator", "conjugate"],
+        question: "Rationalise the denominator of 1/(3 + √2).",
+        choices: [
+          c("(3 − √2)/7", true, "Multiply top and bottom by 3 − √2. The bottom becomes 9 − 2 = 7, leaving (3 − √2)/7."),
+          c("(3 + √2)/7", false, "The numerator must use the conjugate 3 − √2, not 3 + √2. The answer is (3 − √2)/7."),
+          c("(3 − √2)/9", false, "The bottom is (3 + √2)(3 − √2) = 9 − 2 = 7, not 9. The answer is (3 − √2)/7."),
+          c("1/(3 − √2)", false, "This changes the value without multiplying top and bottom by the same conjugate. Rationalising gives (3 − √2)/7."),
+        ],
+        why: "Multiply top and bottom by 3 − √2 so the bottom becomes 9 − 2 = 7.",
+        rule: "To rationalise a denominator with two terms, multiply the numerator and denominator by the conjugate, which swaps the sign between the terms.",
+        formula: {
+          notation: "6/√3 × √3/√3 = 6√3/3 = 2√3\n1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7\n(5 − √3)(5 + √3) = 25 − 3 = 22",
+          meaning: "Multiplying by a fraction equal to 1 changes the form without changing the value. The conjugate clears the root from a two-term denominator.",
+          example: "The denominator (3 + √2)(3 − √2) is a difference of two squares, so the surd terms cancel and only 9 − 2 = 7 remains. The decimal value before and after is about 0.2265.",
+        },
+        quickGo: q("Rationalise 8/√2.", [
+          c("4√2", true, "Multiply top and bottom by √2: 8√2/2 = 4√2."),
+          c("8√2", false, "The denominator becomes 2, so 8√2 must be divided by 2 to give 4√2."),
+          c("4", false, "The numerator still contains √2. The correct answer is 4√2, not 4."),
+          c("2√2", false, "8 ÷ 2 = 4, so the answer is 4√2, not 2√2."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain what a surd is and why an exact root can beat a decimal approximation?",
+      "Can you simplify a square root by taking out the largest square factor?",
+      "Can you add or multiply surds correctly and collect like surds?",
+      "Can you rationalise a one-term denominator by multiplying by the surd?",
+      "Can you rationalise a two-term denominator using its conjugate and check the value?",
+    ],
+  },
+
+  simultaneous: {
+    hook:
+      "A cinema sells adult tickets for £9 and child tickets for £5. One evening 40 tickets are sold and the total is £260. How many adult and child tickets were sold?",
+    why:
+      "Two conditions often constrain the same two amounts. One linear equation with two unknowns has many pairs, but two independent equations can fix a single pair: their graphs cross at the solution, and elimination or substitution finds it algebraically.",
+    sections: [
+      {
+        heading: "One equation is a relationship, not a value",
+        paragraphs: [
+          "An equation such as x + y = 10 holds for many pairs: (1, 9), (4, 6) and (10, 0) all work. It fixes a relationship, not one pair. A second equation adds another relationship: with x − y = 4, only (7, 3) satisfies both. Two equations that must hold together are simultaneous equations; they are independent when one cannot be rearranged into the other, whereas 2x + 2y = 20 would simply repeat the first.",
+          "On a graph each linear equation is a straight line, and every point on it is a pair that fits. A solution sits on both lines, so it is their crossing point. Two non-parallel lines cross once, parallel lines never cross, and the same line twice crosses everywhere. A solution is a pair of values, so both values must be checked in both original equations.",
+        ],
+        keyTerms: ["simultaneous equations", "independent", "solution"],
+        question: "How many solutions does x + y = 10 have on its own?",
+        choices: [
+          c("Infinitely many pairs.", true, "Any pair adding to 10 works, such as (1, 9), (4, 6) and (10, 0), so there are infinitely many pairs."),
+          c("Exactly one pair.", false, "Many pairs add to 10, for example (1, 9) and (4, 6). One equation alone does not fix a single pair."),
+          c("None.", false, "Pairs such as (1, 9) and (4, 6) satisfy x + y = 10, so solutions exist."),
+          c("Exactly two pairs.", false, "There are far more than two. For instance (0, 10), (5, 5) and (10, 0) all work."),
+        ],
+        why: "Many pairs add to 10, such as (1, 9), (4, 6) and (10, 0), so one linear equation has infinitely many solutions.",
+        rule: "One linear equation with two unknowns has infinitely many pairs; two independent linear equations can determine a single pair.",
+        formula: {
+          notation: "x + y = 10: (1, 9), (4, 6), (10, 0) all work\nadd x − y = 4:\nadd: 2x = 14 → x = 7\n7 + y = 10 → y = 3\ncheck: 7 − 3 = 4 ✓",
+          meaning: "Each linear equation is a line of pairs. Adding a second independent equation selects the one point where the two lines meet.",
+          example: "The equations x + y = 10 and x − y = 4 give (7, 3). Check both: 7 + 3 = 10 and 7 − 3 = 4, so the pair fits both relationships.",
+        },
+        quickGo: q("How many solutions does 2x + 2y = 20 have on its own?", [
+          c("Infinitely many pairs.", true, "Dividing by 2 gives x + y = 10, so any pair adding to 10 works, such as (0, 10) or (5, 5)."),
+          c("Exactly one pair.", false, "Many pairs work, for example (0, 10) and (5, 5). One equation gives a relationship, not a single pair."),
+          c("None.", false, "Pairs such as (0, 10) satisfy 2x + 2y = 20, so solutions exist."),
+          c("Exactly two pairs.", false, "There are infinitely many pairs, because 2x + 2y = 20 is the same as x + y = 10."),
+        ]),
+      },
+      {
+        heading: "Elimination removes one unknown by combining the equations",
+        paragraphs: [
+          "Adding equal amounts to both sides keeps an equation true, and two true equations can be added side by side. When one unknown has equal and opposite coefficients, it cancels: 2x + 3y = 12 plus 4x − 3y = 6 gives 6x = 18, so x = 3. Substitute x = 3 into either equation: 6 + 3y = 12 gives 3y = 6 and y = 2. Check (3, 2) in the second equation: 12 − 6 = 6.",
+          "If the coefficients do not match, use elimination after multiplying one or both equations. For 3x + 2y = 16 and x + y = 6, doubling the second gives 2x + 2y = 12; subtracting from the first gives x = 4, then back-substitution gives y = 2. Multiply the whole equation, not just one term.",
+        ],
+        keyTerms: ["elimination", "coefficient", "substitute"],
+        question: "Solve 2x + 3y = 12 and 4x − 3y = 6.",
+        choices: [
+          c("x = 3, y = 2", true, "Adding gives 6x = 18, so x = 3. Substituting gives 6 + 3y = 12, so y = 2."),
+          c("x = 2, y = 3", false, "These are swapped. Adding gives 6x = 18, so x = 3, and then y = 2."),
+          c("x = 3, y = 6", false, "This forgets to divide 6 by 3. From 6 + 3y = 12, 3y = 6 gives y = 2."),
+          c("x = 2, y = 2", false, "Adding gives 6x = 18, not 12, so x = 3. Then y = 2, giving (3, 2)."),
+        ],
+        why: "Adding the equations cancels 3y: 6x = 18, so x = 3. Then 6 + 3y = 12 gives y = 2.",
+        rule: "To eliminate an unknown, add the equations when its coefficients are equal and opposite, subtract when they are equal, and scale an equation first when they differ.",
+        formula: {
+          notation: "2x + 3y = 12\n4x − 3y = 6\nadd: 6x = 18 → x = 3\nsubstitute: 6 + 3y = 12 → 3y = 6 → y = 2\ncheck: 4(3) − 3(2) = 6 ✓",
+          meaning: "Adding or subtracting the two equations removes one unknown. Back-substitution into an original equation then finds the other value.",
+          example: "For 3x + 2y = 16 and x + y = 6, doubling the second gives 2x + 2y = 12. Subtracting from the first leaves x = 4, then 4 + y = 6 gives y = 2.",
+        },
+        quickGo: q("Solve 2x + 3y = 19 and 4x − 3y = 11.", [
+          c("x = 5, y = 3", true, "Adding cancels 3y: 6x = 30, so x = 5. Then 10 + 3y = 19 gives 3y = 9, so y = 3."),
+          c("x = 3, y = 5", false, "Check both equations: 2(3) + 3(5) = 21, not 19. Adding gives x = 5, then y = 3."),
+          c("x = 5, y = 2", false, "With x = 5, 10 + 3y = 19 gives 3y = 9, so y = 3, not 2."),
+          c("x = 6, y = 3", false, "Adding gives 6x = 30, so x = 5, not 6. Then y = 3."),
+        ]),
+      },
+      {
+        heading: "Substitution uses one equation to name an unknown",
+        paragraphs: [
+          "When one equation says y = ..., substitution is often quicker. For y = 2x + 1 and 3x + 2y = 16, replace y in the second equation with 2x + 1: 3x + 2(2x + 1) = 16. Expanding gives 3x + 4x + 2 = 16, so 7x = 14 and x = 2; then y = 2 × 2 + 1 = 5, giving the pair (2, 5).",
+          "Treat the substituted expression as one quantity and keep the brackets, because writing 2(2x + 1) as 4x + 1 loses the doubling of the 1. Substitution also works when no equation starts as y = ...: rearrange one equation to make x or y the subject, choosing a coefficient of 1 or −1 to avoid fractions. Each method reduces the pair to one equation in one unknown.",
+        ],
+        keyTerms: ["substitution", "expression", "subject"],
+        question: "Solve y = 2x + 1 and 3x + 2y = 16.",
+        choices: [
+          c("x = 2, y = 5", true, "Substitute: 3x + 2(2x + 1) = 16 gives 7x + 2 = 16, so x = 2 and y = 2(2) + 1 = 5."),
+          c("x = 5, y = 2", false, "These are swapped. Substitution gives x = 2, and then y = 2(2) + 1 = 5."),
+          c("x = 2, y = 1", false, "This uses only the +1 in y = 2x + 1 and forgets the 2x. With x = 2, y = 4 + 1 = 5."),
+          c("x = 3, y = 7", false, "Check in 3x + 2y = 16: 9 + 14 = 23, not 16. Substitution gives x = 2 and y = 5."),
+        ],
+        why: "Replacing y gives 3x + 2(2x + 1) = 16, so 7x = 14, x = 2 and y = 5.",
+        rule: "Substitution replaces one unknown with an expression from the other equation, reducing the pair to a single-variable equation.",
+        formula: {
+          notation: "y = 2x + 1 and 3x + 2y = 16\n3x + 2(2x + 1) = 16\n3x + 4x + 2 = 16 → 7x = 14 → x = 2\ny = 2(2) + 1 = 5\ncheck: 3(2) + 2(5) = 16 ✓",
+          meaning: "The bracket keeps the whole expression together while it replaces y. Expanding then gives a one-variable equation, and the linear expression gives y.",
+          example: "In 3x + 2(2x + 1) the 2 multiplies both terms, giving 4x + 2 rather than 4x + 1. The check in the second equation confirms the pair (2, 5).",
+        },
+        quickGo: q("Solve 3x + y = 11 and y = x + 3.", [
+          c("x = 2, y = 5", true, "Replace y: 3x + (x + 3) = 11, so 4x = 8 and x = 2. Then y = 2 + 3 = 5."),
+          c("x = 5, y = 2", false, "These are swapped. Substitution gives x = 2, then y = 2 + 3 = 5."),
+          c("x = 2, y = 3", false, "This copies the +3 but drops the x in y = x + 3. With x = 2, y = 2 + 3 = 5."),
+          c("x = 4, y = 7", false, "Check 3x + y = 11: 12 + 7 = 19, not 11. Substitution gives x = 2 and y = 5."),
+        ]),
+      },
+      {
+        heading: "No solution and infinitely many are real answers",
+        paragraphs: [
+          "Two parallel lines with the same gradient but different intercepts never meet, so the pair has no solution. Elimination shows this as a false statement such as 0 = 5, which is not an arithmetic mistake: the equations are saying no pair fits both. Do not force a value for x at that point.",
+          "Two coincident equations for the same line have infinitely many solutions: multiplying x + y = 4 by 2 gives 2x + 2y = 8, the same relationship, and elimination gives 0 = 0, true for every point on the line. In context, one crossing is a single break-even point, no crossing means two cost models never meet, and infinitely many means the two descriptions are the same.",
+        ],
+        keyTerms: ["parallel lines", "infinitely many solutions", "coincident"],
+        question: "What happens when you solve x + y = 4 and 2x + 2y = 8?",
+        choices: [
+          c("Infinitely many solutions because the equations describe the same line.", true, "Dividing 2x + 2y = 8 by 2 gives x + y = 4, so every point on that line satisfies both equations."),
+          c("No solution because the lines are parallel.", false, "The equations are equivalent, not parallel. Multiplying x + y = 4 by 2 gives exactly 2x + 2y = 8."),
+          c("One solution (0, 4).", false, "(0, 4) works, but so does every other point on x + y = 4, so there are infinitely many solutions."),
+          c("One solution (1, 3).", false, "(1, 3) works, but it is not the only one. The two equations describe the same line, so every point works."),
+        ],
+        why: "The second equation is just the first multiplied by 2, so elimination gives 0 = 0 and every point on the line is a solution.",
+        rule: "Parallel lines give no solution, the same line twice gives infinitely many solutions, and lines that cross once give exactly one solution.",
+        formula: {
+          notation: "parallel, different intercepts → no solution; elimination gives 0 = 5 (false)\nx + y = 4 and 2x + 2y = 8 → elimination gives 0 = 0 (always true) → infinitely many pairs\ncrossing pair 2x + 3y = 12 and 4x − 3y = 6 → one pair (3, 2)",
+          meaning: "The result of elimination tells how many solutions there are: a false equation means none, an identity means infinitely many, and a definite value for one unknown means one pair.",
+          example: "Because 2(x + y = 4) is 2x + 2y = 8, the second equation adds no new condition. Every point on x + y = 4 is a solution.",
+        },
+        quickGo: q("How many solutions do y = 2x + 1 and y = 2x + 4 have?", [
+          c("None, because the lines are parallel.", true, "Both lines have gradient 2 but different intercepts, so they never meet and there is no solution."),
+          c("One, because they cross.", false, "Equal gradients make the lines parallel, so they never cross. There is no solution."),
+          c("Infinitely many, because the gradients match.", false, "Matching gradients alone makes the lines parallel. Their different intercepts mean they never meet."),
+          c("Two, because they are straight lines.", false, "Two straight lines meet at most once; these are parallel and never meet, so there is no solution."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you explain why one linear equation with two unknowns does not fix a single pair?",
+      "Can you solve simultaneous equations by elimination, scaling an equation when needed?",
+      "Can you solve simultaneous equations by substitution when y is given as an expression?",
+      "Can you interpret a solution as the intersection of two lines?",
+      "Can you distinguish one solution from no solution or infinitely many and check the pair in both equations?",
+    ],
+  },
+
+  "sim-equations-quad": {
+    hook:
+      "A straight ramp is y = x + 3 and a curved bank is y = x² + 1. Where do the two graphs meet?",
+    why:
+      "A line and a quadratic meet at most twice. Substituting the line into the quadratic gives a quadratic in x whose discriminant and roots decide whether there are two points, one tangent point or none.",
+    sections: [
+      {
+        heading: "Substitution turns two equations into one quadratic",
+        paragraphs: [
+          "Rearrange the line, because it has no squared term, and substitute it for y in the quadratic. For y = x + 3 and y = x² + 1, replacing y gives x + 3 = x² + 1, so y has gone and one equation in x remains. Collect every term on one side before solving: subtracting x and 3 from both sides gives x² − x − 2 = 0.",
+          "Factorising gives (x − 2)(x + 1) = 0, so the roots are x = 2 or x = −1. These roots are the x-coordinates of the crossings, not the final answer, because a point on a graph has two coordinates.",
+        ],
+        keyTerms: ["substitute", "quadratic", "roots"],
+        question: "What are the x-coordinates of the intersections of y = x + 3 and y = x² + 1?",
+        choices: [
+          c("x = 2 or x = −1", true, "Substituting gives x² − x − 2 = 0, which factorises as (x − 2)(x + 1) = 0, so x = 2 or x = −1."),
+          c("x = −2 or x = 1", false, "These have the wrong signs: (x − 2)(x + 1) gives x = 2 and x = −1, not −2 and 1."),
+          c("x = 2 or x = 1", false, "Check x = 1 in x² − x − 2: 1 − 1 − 2 = −2, not 0. The second root is x = −1."),
+          c("x = 3 or x = 1", false, "3 and 1 are the coefficients from the equations, not roots. Solving x² − x − 2 = 0 gives x = 2 or x = −1."),
+        ],
+        why: "Substituting x + 3 for y gives x² − x − 2 = 0, which factorises to (x − 2)(x + 1) = 0.",
+        rule: "Substitute the linear expression into the quadratic, collect every term on one side, and solve the resulting quadratic for x.",
+        formula: {
+          notation: "y = x + 3 and y = x² + 1\nx + 3 = x² + 1\nx² − x − 2 = 0\n(x − 2)(x + 1) = 0 → x = 2 or x = −1",
+          meaning: "Both expressions equal y, so they equal each other. A quadratic must equal zero before factorising, so move every term to one side.",
+          example: "In x² − x − 2 = 0, subtracting x and 3 from both sides changes every term. The two roots are only the x-coordinates of the crossings, not the points.",
+        },
+        quickGo: q("Which quadratic comes from y = x + 6 and y = x²?", [
+          c("x² − x − 6 = 0", true, "Setting x + 6 = x² and collecting on one side gives x² − x − 6 = 0."),
+          c("x² + x − 6 = 0", false, "This moves x to the wrong side. x + 6 = x² becomes x² − x − 6 = 0."),
+          c("x² − x + 6 = 0", false, "Subtracting 6 from both sides gives −6, not +6. The equation is x² − x − 6 = 0."),
+          c("x² − 6 = 0", false, "This drops the −x term. Setting x + 6 = x² gives x² − x − 6 = 0."),
+        ]),
+      },
+      {
+        heading: "Each x becomes a point through the line",
+        paragraphs: [
+          "Substitute each x-value into the simpler equation, which is the line, to get the coordinates of each intersection. For x = 2, y = 2 + 3 = 5 gives (2, 5); for x = −1, y = −1 + 3 = 2 gives (−1, 2). Keep each x with its own y: (2, 5) uses the root x = 2, and it is not (2, 2) or (−1, 5).",
+          "Check each point in both original equations. For (2, 5): 5 = 2 + 3 and 5 = 2² + 1; for (−1, 2): 2 = −1 + 3 and 2 = (−1)² + 1. The check catches a sign error or a lost root, because a point on the line alone is not a crossing.",
+        ],
+        keyTerms: ["coordinates", "intersection", "substitute"],
+        question: "Find the two intersection points of y = x + 3 and y = x² + 1.",
+        choices: [
+          c("(2, 5) and (−1, 2)", true, "The roots x = 2 and x = −1 give y = 5 and y = 2 through y = x + 3, so the points are (2, 5) and (−1, 2)."),
+          c("(2, 2) and (−1, 5)", false, "The y-values are paired with the wrong x. y = x + 3 gives 5 for x = 2 and 2 for x = −1."),
+          c("(2, 5) and (1, 2)", false, "The second root is x = −1, not 1. Substituting x = −1 into y = x + 3 gives y = 2."),
+          c("(5, 2) and (2, −1)", false, "These swap x and y. The roots are x = 2 and x = −1, giving points (2, 5) and (−1, 2)."),
+        ],
+        why: "Substitute x = 2 and x = −1 into y = x + 3 to get y = 5 and y = 2, giving (2, 5) and (−1, 2).",
+        rule: "To convert each x-root into an intersection point, substitute it into the line to find its own matching y-coordinate.",
+        formula: {
+          notation: "x = 2 → y = 2 + 3 = 5 → (2, 5)\nx = −1 → y = −1 + 3 = 2 → (−1, 2)\ncheck (2, 5): 2 + 3 = 5 and 2² + 1 = 5 ✓\ncheck (−1, 2): −1 + 3 = 2 and (−1)² + 1 = 2 ✓",
+          meaning: "Each root gives an x-coordinate, and the line gives its matching y. The pair is a solution only if it satisfies both original equations.",
+          example: "Using the line is easier than squaring each root again. Writing x = −1 → y = 2 keeps the pairing clear and avoids mixing the y-values up.",
+        },
+        quickGo: q("What are the intersection points of y = x + 2 and y = x²?", [
+          c("(2, 4) and (−1, 1)", true, "x + 2 = x² gives x² − x − 2 = 0, so x = 2 or x = −1. The line gives y = 4 and y = 1."),
+          c("(2, 1) and (−1, 4)", false, "The y-values are paired with the wrong x. x = 2 gives y = 4 and x = −1 gives y = 1."),
+          c("(2, 4) and (1, 1)", false, "The second root is x = −1, not 1. The points are (2, 4) and (−1, 1)."),
+          c("(−2, 0) and (1, 3)", false, "Check in y = x²: (−2)² = 4, not 0, and 1² = 1, not 3. Neither point lies on the parabola."),
+        ]),
+      },
+      {
+        heading: "The discriminant counts the crossings",
+        paragraphs: [
+          "A line and a quadratic cross twice, touch once or miss. After substitution, the discriminant b² − 4ac reports which case is real. For x² − x − 2 = 0 it is (−1)² − 4(1)(−2) = 9, positive, so there are two distinct crossings.",
+          "When the discriminant is zero the quadratic has one repeated root and the line is a tangent: y = 2x − 3 and y = x² − 4x + 6 give x² − 6x + 9 = 0 with discriminant 36 − 36 = 0 and root x = 3, giving the single point (3, 3). When the discriminant is negative there are no real roots: y = x + 1 and y = x² + 2 give x² − x + 1 = 0 with discriminant 1 − 4 = −3, so the line misses the parabola.",
+        ],
+        keyTerms: ["discriminant", "tangent", "repeated root"],
+        question: "How many real intersection points do y = 2x − 3 and y = x² − 4x + 6 have?",
+        choices: [
+          c("One tangent point.", true, "Substitution gives x² − 6x + 9 = 0 with discriminant 36 − 36 = 0, so there is one repeated root and one tangent point."),
+          c("Two distinct points.", false, "The discriminant is 36 − 36 = 0, not positive. That gives one repeated root and a single tangent point."),
+          c("No real points.", false, "The discriminant is 0, which gives one tangent point. No real points would need a negative discriminant."),
+          c("Infinitely many.", false, "A line and a parabola cannot coincide in infinitely many points; here the discriminant is 0, giving one point."),
+        ],
+        why: "Substitution gives x² − 6x + 9 = 0, whose discriminant is 36 − 36 = 0, so the line touches the curve at one point.",
+        rule: "For the quadratic formed after substitution, a positive discriminant gives two intersection points, zero gives one tangent point, and a negative discriminant gives none.",
+        formula: {
+          notation: "x² − x − 2 = 0: b² − 4ac = (−1)² − 4(1)(−2) = 9 > 0 → two points\nx² − 6x + 9 = 0: 36 − 36 = 0 → one tangent point\nx² − x + 1 = 0: 1 − 4 = −3 < 0 → no real point",
+          meaning: "The discriminant b² − 4ac tells you how many real roots the substituted quadratic has, and therefore how many real crossings the graphs have, before you solve.",
+          example: "The tangent case x² − 6x + 9 = (x − 3)² has x = 3 as a repeated root. The line gives y = 2(3) − 3 = 3, so the single point is (3, 3).",
+        },
+        quickGo: q("How many real intersection points do y = x and y = x² + 4 have?", [
+          c("No real intersection points.", true, "Substitution gives x² − x + 4 = 0 with discriminant 1 − 16 = −15, which is negative, so there are no real roots."),
+          c("One tangent point.", false, "A tangent point needs discriminant 0. Here the discriminant is −15, so the line misses the parabola."),
+          c("Two distinct intersection points.", false, "The discriminant is negative, not positive, so there are no real intersections."),
+          c("Infinitely many intersection points.", false, "The line and parabola are different curves and the discriminant is negative, so there are no real intersections."),
+        ]),
+      },
+      {
+        heading: "Do not lose a root by dividing",
+        paragraphs: [
+          "Some substitutions give a quadratic with no constant term. For y = x and y = x², substituting gives x = x², so x² − x = 0. Factorising gives x(x − 1) = 0, so x = 0 or x = 1, giving the points (0, 0) and (1, 1).",
+          "Dividing both sides of x = x² by x leaves only x = 1 and deletes the crossing at (0, 0). Dividing by a variable is safe only when it cannot be zero, so move every term to one side and factorise. A repeated root is not a lost root: (x − 3)² = 0 has two equal roots, x = 3 and x = 3, describing one point.",
+        ],
+        keyTerms: ["factorise", "root", "repeated root"],
+        question: "How many points solve y = x and y = x²?",
+        choices: [
+          c("Two: (0, 0) and (1, 1).", true, "x = x² becomes x² − x = x(x − 1) = 0, giving x = 0 or x = 1 and the points (0, 0) and (1, 1)."),
+          c("One: (1, 1).", false, "This loses the origin by dividing by x. Factorising x² − x = x(x − 1) keeps x = 0 as well."),
+          c("One: (0, 0).", false, "(1, 1) also satisfies both equations. The two points are (0, 0) and (1, 1)."),
+          c("None.", false, "Both (0, 0) and (1, 1) satisfy y = x and y = x², so there are two solutions."),
+        ],
+        why: "x² − x = x(x − 1) = 0 gives x = 0 and x = 1, so both (0, 0) and (1, 1) are solutions.",
+        rule: "Never divide both sides of an equation by a variable that could be zero; move all terms to one side and factorise to keep every root.",
+        formula: {
+          notation: "y = x and y = x² → x = x² → x² − x = 0 → x(x − 1) = 0\nx = 0 → y = 0 → (0, 0)\nx = 1 → y = 1 → (1, 1)\n(x − 3)² = 0 → repeated root x = 3 → one point",
+          meaning: "Factorising keeps every root, including x = 0. Dividing by x assumes x is non-zero and can delete a valid intersection point.",
+          example: "Dividing x = x² by x gives x = 1 only, losing (0, 0). Moving terms to get x(x − 1) = 0 keeps both roots.",
+        },
+        quickGo: q("How many intersection points do y = 2x and y = x² have?", [
+          c("Two: (0, 0) and (2, 4).", true, "2x = x² gives x² − 2x = x(x − 2) = 0, so x = 0 or x = 2 and the points are (0, 0) and (2, 4)."),
+          c("One: (2, 4).", false, "This loses (0, 0) by dividing by x. Factorising x(x − 2) = 0 keeps both roots."),
+          c("One: (0, 0).", false, "(2, 4) also satisfies y = 2x and y = x². There are two intersection points."),
+          c("None.", false, "(0, 0) and (2, 4) both satisfy 2x = x², so there are two intersections."),
+        ]),
+      },
+      {
+        heading: "Read the answer as a statement about the graph",
+        paragraphs: [
+          "Each intersection is a solution that lies on both graphs. Two points mean the line cuts the parabola twice, one point means it is tangent, and no real point means the line misses. The discriminant tells you the count before you solve. A line cannot cut a parabola three times: substitution gives a quadratic, and a quadratic has at most two real roots.",
+          "In a modelling question the coordinates need meaning. If x is time and y is height, a negative x may be outside the real situation; reject that root with a reason. Rejecting a root is not the same as losing one: the algebra found it, and the context ruled it out.",
+        ],
+        keyTerms: ["tangent", "discriminant", "intersection"],
+        question: "How many times can a straight line meet a parabola?",
+        choices: [
+          c("At most twice.", true, "Substitution gives a quadratic in x, which has at most two real roots, so the graphs meet at most twice."),
+          c("Exactly twice.", false, "The line can also touch at one tangent point or miss completely. Two is the maximum, not a promise."),
+          c("At most three times.", false, "Substitution gives a quadratic, not a cubic. A quadratic has at most two real roots, so at most two meetings."),
+          c("Exactly once.", false, "A line can cut a parabola at two points, touch at one, or miss. It is not always once."),
+        ],
+        why: "Substituting the line into the parabola gives a quadratic with at most two real roots, so at most two intersection points.",
+        rule: "A line and a parabola meet at most twice, because substitution gives a quadratic with at most two real roots; the discriminant tells which case applies.",
+        formula: {
+          notation: "discriminant > 0 → 2 distinct roots → line cuts curve twice\ndiscriminant = 0 → 1 repeated root → tangent, one point\ndiscriminant < 0 → no real roots → no real intersection\nquadratic has at most 2 real roots → line meets parabola at most twice",
+          meaning: "The number of real roots of the substituted quadratic equals the number of real intersection points. A repeated root counts one point, not two.",
+          example: "The tangent example x² − 6x + 9 = 0 has a repeated root x = 3 and only one point (3, 3). In a model, a root outside the situation is rejected with a reason, not forgotten.",
+        },
+        quickGo: q("The line y = 5 meets y = x² + 1 at two points. How many real roots does the substituted quadratic have?", [
+          c("Two distinct real roots.", true, "5 = x² + 1 gives x² − 4 = 0, so x = 2 or x = −2: two distinct real roots and two points."),
+          c("One repeated real root.", false, "x² − 4 = 0 has two different roots, 2 and −2, not a repeated root. One repeated root would be a tangent."),
+          c("No real roots.", false, "x² − 4 = 0 solves to x = 2 or x = −2, so there are two real roots."),
+          c("Three real roots.", false, "The substituted equation x² − 4 = 0 is quadratic, so it has at most two real roots."),
+        ]),
+      },
+    ],
+    summary: [
+      "Can you substitute a line into a quadratic and rearrange to a quadratic in x?",
+      "Can you find both roots of the resulting quadratic without losing one?",
+      "Can you turn each x-value into its own coordinate pair using the line?",
+      "Can you check each intersection point in both original equations?",
+      "Can you use the discriminant to decide whether there are two, one or no intersections?",
+      "Can you interpret intersections and rejected roots in the context of a graph or model?",
+    ],
+  },
 };
