@@ -82,7 +82,9 @@ export function gradeStructuredAssessment(
                 ? localizeStructuredBengali(grade)
                 : language === "ha"
                   ? localizeStructuredHausa(grade)
-                  : grade;
+                  : language === "am"
+                    ? localizeStructuredAmharic(grade)
+                    : grade;
 }
 
 /** The structured marker writes its generic criterion text in English. A
@@ -466,6 +468,54 @@ function localizeStructuredHausa(grade: StructuredGrade): StructuredGrade {
         ...criterion,
         label: labelHa(criterion.label),
         why: whyHa(criterion.why),
+      })),
+    })),
+  };
+}
+
+/** Same contract as the other localisers: the surrounding verdict and generic
+ *  criterion text must be Amharic, while authored labels already in Amharic
+ *  pass through unchanged. */
+function localizeStructuredAmharic(grade: StructuredGrade): StructuredGrade {
+  const exact: Record<string, string> = {
+    "correct answer": "ትክክለኛ መልስ",
+    "No answer was given.": "ምንም መልስ አልተሰጠም።",
+    "The answer is correct.": "መልሱ ትክክል ነው።",
+    "The answer is not correct.": "መልሱ ትክክል አይደለም።",
+    "No working was shown, so the method mark could not be awarded.":
+      "ምንም ስሌት አልታየም፤ ስለዚህ የዘዴ ነጥቡ ሊሰጥ አልቻለም።",
+    "This cell was left blank.": "ይህ ሕዋስ ባዶ ተይዟል።",
+    "The value in this cell is correct.": "በዚህ ሕዋስ ያለው እሴት ትክክል ነው።",
+    "The value in this cell is not correct.": "በዚህ ሕዋስ ያለው እሴት ትክክል አይደለም።",
+    "This cell is not correct.": "ይህ ሕዋስ ትክክል አይደለም።",
+  };
+  const whyAm = (why: string): string => {
+    if (exact[why]) return exact[why];
+    const missingUnit = /^The answer is missing its unit \((.+)\)\.$/.exec(why);
+    if (missingUnit) return `መልሱ አሃዱን (${missingUnit[1]}) አልያዘም።`;
+    const workingShows = /^The working shows (.+)\.$/.exec(why);
+    if (workingShows) return `ስሌቱ ${workingShows[1]} ያሳያል።`;
+    const workingMismatch = /^The working does not match a form of (.+) this question can check\.$/.exec(why);
+    if (workingMismatch) return `ስሌቱ ይህ ጥያቄ ሊያረጋግጠው ከሚችለው የ${workingMismatch[1]} ቅርጽ ጋር አይመሳሰልም።`;
+    const includes = /^The response includes (.+)\.$/.exec(why);
+    if (includes) return `መልሱ ${includes[1]} ያካትታል።`;
+    const notIncludes = /^The response does not include (.+)\.$/.exec(why);
+    if (notIncludes) return `መልሱ ${notIncludes[1]} አልያዘም።`;
+    return why;
+  };
+  const labelAm = (label: string): string => {
+    if (exact[label]) return exact[label];
+    const cell = /^cell (\d+)$/.exec(label);
+    return cell ? `ሕዋስ ${cell[1]}` : label;
+  };
+  return {
+    ...grade,
+    parts: grade.parts.map((part) => ({
+      ...part,
+      criteria: part.criteria.map((criterion) => ({
+        ...criterion,
+        label: labelAm(criterion.label),
+        why: whyAm(criterion.why),
       })),
     })),
   };

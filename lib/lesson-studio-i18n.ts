@@ -1641,6 +1641,31 @@ const BN_TAUGHT: TaughtChrome = {
   tryEach: "প্রতিটি চেষ্টা করো। দরকার হলে সংকেত আছে, আর চেষ্টার পর উত্তর দেখা যায়।",
 };
 
+const AM_TAUGHT: TaughtChrome = {
+  yourTurn: "የእርስዎ ተራ",
+  tryThisFirst: "መጀመሪያ ይህን ይሞክሩ",
+  chooseAnswer: "መልስ ይምረጡ",
+  yourAnswer: "የእርስዎ መልስ",
+  rule: "ደንብ",
+  quickGo: "ፈጣን ማረጋገጫ",
+  formula: "ቀመር",
+  yes: "ትክክል ነው።",
+  notQuite: "በትክክል አይደለም።",
+  answerIs: (answer) => `መልሱ ${answer} ነው።`,
+  chooseQuick: "ለፈጣን ማረጋገጫ መልስ ይምረጡ",
+  checkYourself: "መልስዎን ይመልከቱ",
+  ideaOf: (n, total) => `ሐሳብ ${n} / ${total}`,
+  watchOut: "ጠንቀቅ ያድርጉ",
+  wrongIdea: "የተሳሳተ ሐሳብ",
+  whyItFails: "ለምን አይሳካም",
+  theFix: "ትክክለኛው መንገድ",
+  step: (n) => `ደረጃ ${n}`,
+  why: "ለምን፦",
+  answer: "መልስ",
+  morePractice: "ተጨማሪ ልምምድ",
+  tryEach: "እያንዳንዱን ይሞክሩ። ካስፈለገ ፍንጭ ይሰጣል፤ ከመሞከር በኋላም መልሱ ይታያል።",
+};
+
 const HA_TAUGHT: TaughtChrome = {
   yourTurn: "Kai ne yanzu",
   tryThisFirst: "Gwada wannan da farko",
@@ -1668,5 +1693,5 @@ const HA_TAUGHT: TaughtChrome = {
 
 export function taughtChrome(language: string | undefined): TaughtChrome {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
-  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "bn" ? BN_TAUGHT : code === "ha" ? HA_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
+  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "bn" ? BN_TAUGHT : code === "ha" ? HA_TAUGHT : code === "am" ? AM_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
 }

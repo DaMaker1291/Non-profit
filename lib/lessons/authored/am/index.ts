@@ -24,6 +24,7 @@ import { AMHARIC_LESSON as EQUATIONS_STOICH } from "./chemistry-equations";
 import { AMHARIC_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes";
 import { AMHARIC_LESSON as CELLS } from "./biology-cells";
 import { AMHARIC_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
+import { applyAmharicTaughtPath } from "./taught";
 
 // THE AMHARIC DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -61,7 +62,9 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   PHOTOSYNTHESIS,
 ];
 
-export const AMHARIC_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS;
+export const AMHARIC_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
+  applyAmharicTaughtPath(lesson),
+);
 
 export const AMHARIC_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   AMHARIC_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),
@@ -102,6 +105,47 @@ export function amharicLessonFor(conceptId: string): AuthoredLesson | null {
   return AMHARIC_BY_CONCEPT[conceptId] ?? null;
 }
 
+export const AMHARIC_BLURBS: Readonly<Record<string, string>> = {
+  "place-value": "የአንድ አሃዝ ዋጋ በሚገኝበት ቦታ ይወሰናል።",
+  multiplication: "እኩል ቡድኖችን ደጋግሞ መደመር።",
+  negatives: "ከዜሮ በታች ያሉ ቁጥሮችና ሥሌቶቻቸው።",
+  fractions: "የአንድ ሙሉ እኩል ክፍሎች፤ የሁለት ቁጥሮች ጥምርታ።",
+  "fraction-ops": "በክፍልፋዮች ላይ መደመር፣ መቀነስ፣ ማባዛትና መከፋፈል።",
+  "factors-primes": "አካፋዮች፣ ብዜቶች፣ የዋና ቁጥሮች ማባዛት፣ ትልቁ የጋራ አካፋይና ትንሹ የጋራ ብዜት።",
+  decimals: "ከአሥር የሚገኙ ክፍልፋዮች በቦታ እሴት ተጽፈዋል።",
+  percentages: "ክፍል ከመቶ፤ ማወዳደር፣ መለወጥና ማስላት።",
+  "order-ops": "የሥሌት ቅደም ተከተል ለሁሉም አገላለጾች።",
+  "indices-intro": "ኢንዴክሶችና የማባዛትና የመከፋፈል ሕጎች።",
+  "algebra-expressions": "ለማይታወቁ ቁጥሮችና ተለዋዋጮች የሚያገለግሉ ፊደላት።",
+  "algebra-expand": "ቅንፎችን ማስፋት — እና ተቃራኒው ሥራ።",
+  "linear-equations": "ተቃራኒ ሥራዎችን በመጠቀም ያልታወቀውን መፈለግ።",
+  coordinates: "በቦታው ላይ ያሉ ነጥቦች፤ መስመር እንደ እኩልታ ስዕል።",
+  "straight-lines": "ቅልጥፍናና መቋረጫ፦ y = mx + c።",
+  quadratics: "የኳድራቲክ እኩልታዎችን መፍታት።",
+  surds: "የማይሟሉ ሥሮችና ሕጎቻቸው።",
+  "completing-square": "አገላለጽን ወደ ፍጹም ካሬ መለወጥ።",
+  "electricity-circuits": "የኤሌክትሪክ ጅረት፣ የኃይል ልዩነትና ተቃውሞ።",
+  "moles-calcs": "ሞል፣ የሞል ብዛትና የኬሚካል ስሌቶች።",
+  "equations-stoich": "የኬሚካል እኩልታዎችን ማመጣጠንና የሞል ስሌቶች።",
+  "energy-changes": "ኤንታልፒ፣ የሙቀት ለውጥና የኃይል ስዕሎች።",
+  cells: "የሕዋስ ክፍሎችና ሥራቸው።",
+  photosynthesis: "ዕፅዋት በብርሃን ምግብ የሚያዘጋጁበት ሂደት።",
+};
+
 export function amharicTitleFor(conceptId: string): string | null {
   return AMHARIC_TITLES[conceptId] ?? null;
+}
+
+export function amharicNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = AMHARIC_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? AMHARIC_LESSONS[index + 1] ?? null : null;
+}
+
+export function amharicPreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = AMHARIC_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? AMHARIC_LESSONS[index - 1] ?? null : null;
+}
+
+export function amharicBlurbFor(conceptId: string): string | null {
+  return AMHARIC_BLURBS[conceptId] ?? null;
 }

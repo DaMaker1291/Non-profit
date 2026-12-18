@@ -1814,6 +1814,100 @@ export function spokenTextHa(text: string): string {
   return s.replace(/\s+/g, " ").replace(/\s+([.,?!:;])/g, "$1").trim();
 }
 
+const AM_ONES = ["ዜሮ", "አንድ", "ሁለት", "ሶስት", "አራት", "አምስት", "ስድስት", "ሰባት", "ስምንት", "ዘጠኝ"];
+const AM_TENS: Readonly<Record<number, string>> = {
+  20: "ሃያ", 30: "ሰላሳ", 40: "አርባ", 50: "ሃምሳ",
+  60: "ስልሳ", 70: "ሰባ", 80: "ሰማንያ", 90: "ዘጠና",
+};
+
+function amUnder100(n: number): string {
+  if (n < 10) return AM_ONES[n] ?? "";
+  if (n < 20) return n === 10 ? "አስር" : `አስር ${AM_ONES[n - 10] ?? ""}`;
+  const t = Math.floor(n / 10) * 10;
+  const r = n % 10;
+  return `${AM_TENS[t] ?? ""}${r ? ` ${AM_ONES[r] ?? ""}` : ""}`;
+}
+
+function amIntegerWords(value: number): string {
+  let n = Math.floor(Math.abs(Number(value) || 0));
+  if (n === 0) return AM_ONES[0];
+  const parts: string[] = [];
+  if (n >= 1_000_000) {
+    const m = Math.floor(n / 1_000_000);
+    parts.push(`${amIntegerWords(m)} ሚሊዮን`);
+    n %= 1_000_000;
+  }
+  if (n >= 1_000) {
+    const th = Math.floor(n / 1_000);
+    parts.push(th === 1 ? "ሺህ" : `${amUnder100(th)} ሺህ`);
+    n %= 1_000;
+  }
+  if (n >= 100) {
+    const h = Math.floor(n / 100);
+    parts.push(h === 1 ? "መቶ" : `${AM_ONES[h] ?? ""} መቶ`);
+    n %= 100;
+  }
+  if (n > 0) parts.push(amUnder100(n));
+  const words = parts.join(" ");
+  return Number(value) < 0 ? `አሉታዊ ${words}` : words;
+}
+
+function amNumberWords(value: string): string {
+  const s = String(value);
+  if (!s.includes(".")) return amIntegerWords(Number(s));
+  const [whole, frac] = s.split(".");
+  const digits = [...frac].map((d) => AM_ONES[Number(d)] ?? AM_ONES[0]).join(" ");
+  return `${amIntegerWords(Number(whole || "0"))} ነጥብ ${digits}`;
+}
+
+const AM_LETTERS: Readonly<Record<string, string>> = {
+  a: "ኤ", b: "ቢ", c: "ሲ", d: "ዲ", e: "ኢ", f: "ኤፍ", g: "ጂ", h: "ኤች",
+  i: "አይ", j: "ጄ", k: "ኬ", l: "ኤል", m: "ኤም", n: "ኤን", o: "ኦ",
+  p: "ፒ", q: "ኪው", r: "አር", s: "ኤስ", t: "ቲ", u: "ዩ", v: "ቪ",
+  w: "ደብልዩ", x: "ኤክስ", y: "ዋይ", z: "ዜድ",
+};
+
+const AM_SPOKEN_SYMBOLS: readonly (readonly [string, string])[] = [
+  ["×", " ጊዜ "], ["·", " ጊዜ "], ["÷", " ተካፈል "], ["+", " ጨምር "],
+  ["=", " እኩል ነው "], ["≈", " በግምት "], ["≤", " ትንሽ ወይም እኩል "], ["≥", " ትልቅ ወይም እኩል "],
+  ["≠", " እኩል አይደለም "], ["−", " ሲቀንስ "], ["–", " ሲቀንስ "], ["—", " ሲቀንስ "],
+  ["±", " ጨምር ወይም ሲቀንስ "], ["→", " ወደ "], ["⇒", " ማለት "], ["↔", " እኩል "],
+  ["√", " ሥር "], ["π", " ፓይ "], ["°", " ዲግሪ "], ["Δ", " ዴልታ "], ["Ω", " ኦም "],
+  ["μ", " ማይክሮ "], ["%", " በመቶ "], ["½", " ግማሽ "], ["¼", " ሩብ "], ["¾", " ሶስት አራተኛ "],
+  ["&", " እና "], ["<", " ትንሽ "], [">", " ትልቅ "],
+];
+
+/** Spell a formula-only line in Amharic words and letter names, for MMS-TTS.
+ *  The page text is untouched; this only stops the voice reading Latin symbols
+ *  and digits as noise. */
+function amFormulaSpeech(text: string): string {
+  let s = String(text ?? "");
+  const SUP: Readonly<Record<string, string>> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+  const SUB: Readonly<Record<string, string>> = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (ch) => SUP[ch] ?? " ");
+  s = s.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (ch) => SUB[ch] ?? " ");
+  s = s.replace(/[−–—]/g, "-");
+  for (const [from, to] of AM_SPOKEN_SYMBOLS) s = s.split(from).join(to);
+  s = s.replace(/-/g, " ሲቀንስ ");
+  s = s.replace(/\/\s*/g, " በ ");
+  s = s.replace(/\b(\d{1,3})(?:,(\d{3}))+(?!\d)/g, (m) => m.replace(/,/g, ""));
+  s = s.replace(/\d+(?:\.\d+)?/g, (m) => ` ${amNumberWords(m)} `);
+  s = s.replace(/[A-Za-z]/g, (letter) => ` ${AM_LETTERS[letter.toLowerCase()] ?? " "} `);
+  s = s.replace(/[^\u1200-\u137F\s.,;:?!]/g, " ");
+  return s.replace(/\s+/g, " ").replace(/\s+([.,;:?!])/g, "$1").trim();
+}
+
+/** The sentence an Amharic voice says. Prose stays in Ethiopic script; symbols
+ *  become Amharic words instead of English ones. A frame that is only a formula
+ *  is spelled out in Amharic words and letter names so it never reaches the
+ *  MMS-TTS model as bare Latin symbols and digits. */
+export function spokenTextAm(text: string): string {
+  // MMS-TTS for Amharic reads Ethiopic script best: digits, Latin variables
+  // and mathematics symbols are spoken as Amharic words in every frame, not
+  // only in formula-only frames, so a short formula can never become noise.
+  return amFormulaSpeech(String(text ?? ""));
+}
+
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
@@ -1830,7 +1924,7 @@ export function sentenceCount(text: string): number {
     const next = clean[i + 1];
     if (next !== undefined && !/\s/.test(next)) continue;
     const after = clean.slice(i + 1).trimStart()[0] ?? "";
-    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u0181\u0189\u0198\u01B4]/.test(after)) continue;
+    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u1200-\u137F\u0181\u0189\u0198\u01B4]/.test(after)) continue;
     count += 1;
   }
   return count || 1;

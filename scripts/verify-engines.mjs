@@ -20493,6 +20493,7 @@ console.log("▸ Amharic draft lessons");
   const translate = require("../.verify/lesson-translate.js");
   const answer = require("../.verify/answer.js");
   const assessment = require("../.verify/lesson-assessment.js");
+  const verify = require("../.verify/lesson-verify.js");
   const frames = require("../.verify/lesson-audio-frames.js");
   const audioConfig = require("../.verify/lesson-audio-config.js");
   const fs = require("node:fs");
@@ -20600,6 +20601,72 @@ console.log("▸ Amharic draft lessons");
   ok(
     expected.every((id) => am.amharicTitleFor(id) === am.AMHARIC_TITLES[id]),
     "the Amharic title lookup returns the lesson title",
+  );
+  const amFrameFigures = require("../.verify/lesson-frame-figures-am.js");
+  const amPlanFigures = require("../.verify/lesson-plan-figures-am.js");
+  const amAllFrameFigures = require("../.verify/lesson-frame-figures.js");
+  ok(
+    expected.every((id) => {
+      const figure = amAllFrameFigures.frameFigureFor(id, "am");
+      return Boolean(figure?.spec?.kind) && /[\u1200-\u137F]/.test(figure.description ?? "");
+    }),
+    "every Amharic lesson has a localized frame figure with an Ethiopic description",
+  );
+  ok(
+    expected.every((id) => {
+      const figure = amFrameFigures.AMHARIC_FRAME_FIGURES[id];
+      return Boolean(figure?.spec) && /[\u1200-\u137F]/.test(figure.description ?? "");
+    }),
+    "every Amharic lesson has a localized frame figure",
+  );
+  ok(
+    expected.every((id) => {
+      const plan = amPlanFigures.amharicPlanFigure(id, { spec: { kind: "none" }, caption: "x" });
+      return Boolean(plan) && (!amPlanFigures.AMHARIC_PLAN_FIGURES[id] || /[\u1200-\u137F]/.test(amPlanFigures.AMHARIC_PLAN_FIGURES[id].caption));
+    }),
+    "every Amharic plan figure is localized with an Amharic caption",
+  );
+  let amTaughtProblems = [];
+  for (const lesson of am.AMHARIC_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      amTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) amTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) amTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) amTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) amTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) amTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) amTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    amTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    amTaughtProblems.length === 0,
+    `every Amharic draft has the full question-first taught path${amTaughtProblems.length ? `: ${amTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const amTermDocs = `${fs.readFileSync("reports/AMHARIC_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/AMHARIC_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const amMissingTerms = new Set();
+  for (const lesson of am.AMHARIC_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!amTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) amMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    amMissingTerms.size === 0,
+    `every Amharic taught key term is recorded in reports/AMHARIC_SOURCES.md or reports/AMHARIC_REVIEW.md${amMissingTerms.size ? `: ${[...amMissingTerms].slice(0, 12).join(", ")}` : ""}`,
   );
   ok(
     /[\u1200-\u137F]/.test(JSON.stringify(am.AMHARIC_LESSONS)) &&

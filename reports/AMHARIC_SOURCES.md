@@ -138,3 +138,11 @@ choices**, not verified school terms unless a reviewer confirms them.
    A reviewer should listen before classroom use and check pronunciation of
    terms, numbers and Latin symbols, including the captions where MMS-TTS drops
    digits or symbols.
+
+
+## Taught edition, audio, figures and wording notes (18 December 2026)
+
+- **Taught paths:** all 24 Amharic lessons now carry a full question-first taught path (`lib/lessons/authored/am/taught-01.ts` … `taught-12.ts`, wired by `applyAmharicTaughtPath`). Each section has a try-it question with four choices, worked reasoning, a rule, an optional formula panel only where the English lesson has one, a quick check and a recap.
+- **Taught-path terms added for the native teacher to confirm:** `ምርት`, `ቅንፍ`, `መሠረት`, `ከግራ ወደ ቀኝ`, `መደመር`, `መረጃ ጠቋሚ`, `ጠቀሜታ ጠቋሚ`, `መከፋፈል`, `ግብረመልስ`, `የከፊል መረጃ ጠቋሚ`, `ካሬ ሥር`, `ኩብ ሥር`, `ያልታወቀ`, `ተለዋዋጭ`, `ቃላት`, `ተመሳሳይ ቃላት`, `ቋሚ`, `ማስፋፋት`, `የቦታ ሞዴል`, `መተካት`, `የስርጭት ሕግ`, `ወደ ቅንፍ መመለስ`, `የሁለት ካሬዎች ልዩነት`, `ተቃራኒ ክወና`, `ጠቋሚ`, `መነሻ`, `ኳድራንት`, `ቅንጅት`, `አግድም መስመር`, `የመገናኛ ነጥብ`, `መቋረጫ`, `x-መቋረጫ`, `ትይዩ`, `በቀኝ አንግል የሚገናኙ`, `ሥር`, `ፓራቦላ`, `የዜሮ ምርት ንብረት`, `ካሬውን ማጠናቀቅ`, `ኢራሽናል ቁጥር`, `ፍጹም ካሬ`, `የምርት ደንብ`, `ተመሳሳይ ሱርዶች`, `ምክንያታዊ ማድረግ`, `ተጣማሪ ሱርድ`, `የካሬዎች ልዩነት`, `ሰንጠረዦች`, `ካሬውን ለማሟላት`, `የትርጉም ነጥቡ`, `የሲሜትሪ ዘንግ`, `ትንሹ እሴት`, `የአሁኑ`, `አምፔር`, `ኩሎም`, `የኃይል ልዩነት`, `ቮልት`, `ቮልትሜትር`, `ተቃውሞ`, `ኦም`, `የኦም ሕግ`, `ተከታታይ`, `የአቮጋድሮ ቋሚ`, `መጠን`, `ውህደት`, `ሚዛናዊ እኩልታ`, `የሞል ጥምርታ`, `ገዳቢ ንጥረ ነገር`, `አሃድ`, `የኋላ ስሌት`, `ሚዛናዊ የኬሚካል እኩልታ`, `ጥበቃ`, `ንዑስ ጽሑፍ`, `ገደብ የሚሰጥ ንጥረ ነገር`, `የአቮጋድሮ ቁጥር`, `ኤንታልፒ`, `ሙቀት የሚለቅ`, `የቦንድ ኢንታልፒ`, `ኤንዶርሚክ`, `ካሎሪሜትሪ`, `የተወሰነ የሙቀት አቅም`, `የንቃት ኃይል`, `ካታሊስት`, `ሸራሸራ`, `ሳይቶፕላዝም`, `ኦርጋኔል`, `ኑክሌይ`, `ሚቶኮንድሪያ`, `ሴል ግድግዳ`, `ሴሉሎዝ`, `ቫኪዩል`, `ልዩ ሴሎች`, `ቢኮንካቭ`, `ሄሞግሎቢን`, `ወለል`, `ልውውጥ`, `ግሉኮዝ`, `ገደብ ያለው ምክንያት`, `ኢንዛይም`, `የሙቀት መጠን`, `ትንፋሽ`, `ፍትሃዊ ሙከራ`, `የካርቦን ዳይኦክሳይድ`.
+- **Figures:** 24 frame figures and 21 plan figures carry Amharic labels and captions matching the English, Hausa and Bengali geometry and numbers. The new figure words are listed with the taught terms above.
+- **Audio:** the 530 clips under `public/audio/am/` are rendered with the existing Meta MMS-TTS voice `facebook/mms-tts-amh` (CC-BY-NC 4.0, non-commercial). The short notation-only clips were re-rendered with Amharic formula speech so they no longer read bare Latin symbols and digits. No clip was played aloud.

@@ -299,12 +299,12 @@
       "words": 21
     },
     "am/maths/multiplication/trap-fix": {
-      "hash": "ff985e5efd056806",
-      "bytes": 5546,
+      "hash": "4f853a18cdac6876",
+      "bytes": 43315,
       "audio": "/audio/am/maths/multiplication/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "multiplication",
-      "words": 9
+      "words": 19
     },
     "am/maths/multiplication/idea-4": {
       "hash": "b582449d89cf4561",
@@ -1667,12 +1667,12 @@
       "words": 29
     },
     "am/maths/indices-intro/example-2-3": {
-      "hash": "1e45e01a31eccba8",
-      "bytes": 5262,
+      "hash": "abdb6d1ca0b21313",
+      "bytes": 99058,
       "audio": "/audio/am/maths/indices-intro/example-2-3.m4a",
       "subject": "maths",
       "conceptId": "indices-intro",
-      "words": 9
+      "words": 47
     },
     "am/maths/indices-intro/example-2-1": {
       "hash": "a9cebc592e3ff718",
@@ -2051,12 +2051,12 @@
       "words": 18
     },
     "am/maths/algebra-expand/trap-fix": {
-      "hash": "fd48c280088253a6",
-      "bytes": 4088,
+      "hash": "3f410172cdb16a98",
+      "bytes": 31183,
       "audio": "/audio/am/maths/algebra-expand/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "algebra-expand",
-      "words": 12
+      "words": 15
     },
     "am/maths/algebra-expand/example-2-3": {
       "hash": "69d9bd8927ead0ca",
@@ -2227,12 +2227,12 @@
       "words": 24
     },
     "am/maths/linear-equations/trap-fix": {
-      "hash": "4ece4d9292b7e316",
-      "bytes": 6855,
+      "hash": "cd6c860a63a4d90e",
+      "bytes": 42535,
       "audio": "/audio/am/maths/linear-equations/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "linear-equations",
-      "words": 13
+      "words": 19
     },
     "am/maths/linear-equations/trap-belief": {
       "hash": "981b918ae8dd7f61",
@@ -2731,12 +2731,12 @@
       "words": 54
     },
     "am/maths/quadratics/trap-belief": {
-      "hash": "78913d5774e21e86",
-      "bytes": 7656,
+      "hash": "21a1053811aa1f22",
+      "bytes": 50142,
       "audio": "/audio/am/maths/quadratics/trap-belief.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
-      "words": 19
+      "words": 23
     },
     "am/maths/quadratics/example-2-2": {
       "hash": "3e8b31c59d80e0ae",
@@ -2755,12 +2755,12 @@
       "words": 42
     },
     "am/maths/quadratics/trap-fix": {
-      "hash": "97d570004a410e44",
-      "bytes": 9009,
+      "hash": "7b1b360aa04f94b1",
+      "bytes": 87453,
       "audio": "/audio/am/maths/quadratics/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "quadratics",
-      "words": 27
+      "words": 39
     },
     "am/maths/quadratics/recap-1": {
       "hash": "ea09db397a95faa8",
@@ -3107,12 +3107,12 @@
       "words": 27
     },
     "am/maths/completing-square/trap-fix": {
-      "hash": "bd6e5aaaf4a64d09",
-      "bytes": 2977,
+      "hash": "9cdaec7c3be72d4e",
+      "bytes": 27514,
       "audio": "/audio/am/maths/completing-square/trap-fix.m4a",
       "subject": "maths",
       "conceptId": "completing-square",
-      "words": 11
+      "words": 13
     },
     "am/maths/completing-square/recap-1": {
       "hash": "2604f595ca05a9e1",
@@ -3803,8 +3803,8 @@
       "words": 33
     },
     "am/chemistry/energy-changes/trap-belief": {
-      "hash": "203b3b170f9f800d",
-      "bytes": 7896,
+      "hash": "12e8f6ffa4b7e379",
+      "bytes": 7084,
       "audio": "/audio/am/chemistry/energy-changes/trap-belief.m4a",
       "subject": "chemistry",
       "conceptId": "energy-changes",
@@ -4270,7 +4270,7 @@
       "subject": "maths",
       "conceptId": "multiplication",
       "frames": 22,
-      "bytes": 1492547
+      "bytes": 1530316
     },
     "maths/negatives": {
       "subject": "maths",
@@ -4318,7 +4318,7 @@
       "subject": "maths",
       "conceptId": "indices-intro",
       "frames": 22,
-      "bytes": 1316405
+      "bytes": 1410201
     },
     "maths/algebra-expressions": {
       "subject": "maths",
@@ -4330,13 +4330,13 @@
       "subject": "maths",
       "conceptId": "algebra-expand",
       "frames": 22,
-      "bytes": 1266934
+      "bytes": 1294029
     },
     "maths/linear-equations": {
       "subject": "maths",
       "conceptId": "linear-equations",
       "frames": 22,
-      "bytes": 985875
+      "bytes": 1021555
     },
     "maths/coordinates": {
       "subject": "maths",
@@ -4354,7 +4354,7 @@
       "subject": "maths",
       "conceptId": "quadratics",
       "frames": 21,
-      "bytes": 1581278
+      "bytes": 1702208
     },
     "maths/surds": {
       "subject": "maths",
@@ -4366,7 +4366,7 @@
       "subject": "maths",
       "conceptId": "completing-square",
       "frames": 22,
-      "bytes": 1309149
+      "bytes": 1333686
     },
     "physics/electricity-circuits": {
       "subject": "physics",
@@ -4390,7 +4390,7 @@
       "subject": "chemistry",
       "conceptId": "energy-changes",
       "frames": 22,
-      "bytes": 1798231
+      "bytes": 1797419
     },
     "biology/cells": {
       "subject": "biology",
@@ -4435,7 +4435,7 @@
       "bytes": 97174
     }
   },
-  "renderedAt": "2026-12-17T00:26:43.030Z",
+  "renderedAt": "2026-12-18T14:05:57.348Z",
   "totals": {
     "lessons": 24,
     "subjects": 5,

@@ -1,0 +1,207 @@
+import type { FigureSpec } from "./types";
+
+/** Amharic versions of the plan figure shown beside the Amharic lesson audio.
+ *  Geometry and numbers match the English and Hausa plan figures; only labels
+ *  and the captions are translated into school Amharic. Labels stay short for
+ *  320 px. */
+export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; readonly caption: string }> = {
+  multiplication: {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 3, label: "3" }],
+      heightParts: [{ units: 4, label: "4" }],
+      emphasis: ["12"],
+    },
+    caption:
+      "አራት ረድፎች የሦስት ወንበር፣ በአራት ማዕዘን መልክ። ስፋቱ 3 × 4 = 12 ነው፣ አራት ማዕዘኑን አዞሩት 4 × 3 ይሰጣል — አሥራ ሁለቱ ወንበሮች አንድ ናቸው፣ ስለዚህ የምክንያቶች ቅደም ተከተል ምርቱን አይለውጥም።",
+  },
+  negatives: {
+    spec: { kind: "number-line", min: -6, max: 10, from: 5, to: 8 },
+    caption:
+      "ከ5 ይጀምሩ። −3 መቀነስ ወደ ግራ የሚሄደውን እንቅስቃሴ ማስወገድ ነው፣ ስለዚህ ጉዞው ወደ ቀኝ ወደ 8 ይደርሳል — ምልክቱ አቅጣጫውን ይለውጣል።",
+  },
+  fractions: {
+    spec: { kind: "pie", sectorDegrees: 270, label: "3/4", slices: 4 },
+    caption:
+      "የሙሉ ክብ ሦስት አራተኛ። ሙሉ ክቡ 1 ነው። የተሸለበው ክፍል ከአራት እኩል ክፍሎች ሦስቱ ነው። አንድ አራተኛ አንድ ክፍል ማለት ነው። ሦስቱ ክፍሎች 3/4 ይሆናሉ። አራቱ ክፍሎች ክቡን ይሞላሉ።",
+  },
+  "fraction-ops": {
+    spec: { kind: "pie", sectorDegrees: 240, slices: 6, label: "2/3 = 4/6", showDegrees: false },
+    caption:
+      "2/3 በስድስት ክፍሎች ተከፍሏል፦ ተመሳሳዩ የተሸለበ መጠን አሁን ከስድስት እኩል ክፍሎች አራቱ ነው፣ ምክንያቱም እያንዳንዱን 1/3 ግማሽ ማድረግ ቁጥሩን እጥፍ አድርጎ መጠኑን ግማሽ ያደርገዋል። ስለዚህ 2/3 = 4/6 — እና አሁን 5/6ን በቀጥታ መጨመር ይቻላል፣ ምክንያቱም ሁለቱም በስድስት ይቆጠራሉ።",
+  },
+  "factors-primes": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 6, label: "6" }],
+      heightParts: [{ units: 6, label: "6" }],
+    },
+    caption:
+      "የ6 × 6 አራት ማዕዘን ስፋት 36 ነው፦ 6 × 6 = 36፣ ስለዚህ 6 የ36 አካፋይ ነው። ሌሎች የአካፋይ ጥንዶች 1 × 36፣ 2 × 18፣ 3 × 12 እና 4 × 9 ናቸው፤ እያንዳንዱ ጥንድ 36 ይሰጣል፣ የ36 ዋና አካፋዮች ደግሞ 2² × 3² ናቸው።",
+  },
+  "order-ops": {
+    spec: {
+      kind: "flow",
+      nodes: [
+        { id: "expression", label: "3 + 4 × 2²", kind: "start" },
+        { id: "indices", label: "ኃይል በመጀመሪያ", detail: "2² = 4" },
+        { id: "multiply", label: "ከዚያ ማባዛት", detail: "4 × 4 = 16" },
+        { id: "add", label: "በመጨረሻ መደመር", detail: "3 + 16 = 19", kind: "end" },
+      ],
+      edges: [
+        { from: "expression", to: "indices" },
+        { from: "indices", to: "multiply" },
+        { from: "multiply", to: "add" },
+      ],
+    },
+    caption:
+      "የሥሌት ቅደም ተከተል ቅደም ተከተል ነው፣ ዝርዝር አይደለም፦ መጀመሪያ ኃይል፣ ከዚያ ማባዛት፣ በመጨረሻ መደመር አንድ አገላለጽ 19 ይሰጣል። ቅደም ተከተሉን መለወጥ ሌላ መልስ ይሰጣል፣ ስለዚህ ፍሰቱ ከላይ ወደ ታች ተዘጋጅቷል።",
+  },
+  "indices-intro": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 2, label: "x" }],
+      heightParts: [{ units: 2, label: "x" }],
+    },
+    caption:
+      "ጎኑ x የሆነ ካሬ ስፋት x² ነው፦ x × x = x²። ተመሳሳይ መሠረት ያላቸውን ኃይሎች ሲያባዙ ኃይሎቹ ይደመራሉ፣ የኃይል ኃይል ደግሞ ይባዛል።",
+  },
+  "algebra-expressions": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 1, label: "x" }, { units: 4, label: "4" }],
+      heightParts: [{ units: 3, label: "3" }],
+    },
+    caption:
+      "3(x + 4) በስፋት መልክ፦ ሦስት ረድፎች፣ እያንዳንዱ x እና 4 ይይዛል። ክፍሎቹ 3x እና 12 ናቸው — 12 ነው 3x + 4 ብለው ሲጽፉ የሚጠፋው ቃል።",
+  },
+  "algebra-expand": {
+    spec: {
+      kind: "rectangle",
+      heightParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      widthParts: [{ units: 1, label: "x" }, { units: 2, label: "2" }],
+    },
+    caption:
+      "(x + 3)(x + 2) በአራት ክፍሎች ተከፍሏል፦ x²፣ 2x፣ 3x እና 6። የመልሱ መካከለኛ ቃል የሁለቱ ጎን ክፍሎች ድምር ነው፣ አንዱን መተው x² + 6 ብቻ ያሳያል።",
+  },
+  "linear-equations": {
+    spec: { kind: "balance", left: { bags: 3, units: 5 }, right: { bags: 0, units: 20 } },
+    caption:
+      "3x + 5 = 20 እንደ ሚዛን፦ አንድ ጎን ሦስት ከረጢት እና 5፣ ሌላው ጎን 20። ከሁለቱም ጎን 5 መቀነስ ለሦስቱ ከረጢት 15 ይተዋል — ስለዚህ የአንድ ከረጢት እሴት 5 ነው።",
+  },
+  coordinates: {
+    spec: {
+      kind: "axes",
+      xMin: -1,
+      xMax: 4,
+      yMin: -1,
+      yMax: 6,
+      points: [{ at: [0, 1] }, { at: [1, 3] }, { at: [2, 5] }],
+      lines: [{ from: [-1, -1], to: [2.5, 6] }],
+    },
+    caption:
+      "y = 2x + 1 ተዘጋጅቷል፦ ከ(0, 1) ጀምሮ በየ1 ወደ ቀኝ ሲሄዱ 2 ወደ ላይ ይወጣል፣ ስለዚህ ነጥቦቹ በአንድ ቀጥታ መስመር ላይ ናቸው። የመስመሩ መጠማዘዝ በስሌት ስህተት ምክንያት ነው፣ አዲስ ነገር አይደለም።",
+  },
+  "straight-lines": {
+    spec: {
+      kind: "axes",
+      xMin: -1,
+      xMax: 4,
+      yMin: -3,
+      yMax: 6,
+      lines: [{ from: [-1, -3], to: [3, 5] }],
+      points: [{ at: [0, -1], label: "c" }],
+      gradient: { from: [1, 1], to: [3, 5] },
+    },
+    caption:
+      "y = 2x − 1 ከቅልጥፍናው ትሪያንግል ጋር ተዘጋጅቷል፦ 2 ወደ ቀኝ እና 4 ወደ ላይ፣ ስለዚህ ቅልጥፍና 4 ÷ 2 = 2 ነው። መስመሩ ቀጥታውን ዘንግ በc ይገናኛል፣ ከዜሮ በታች አንድ — ይህ ከx በኋላ ያለው ቁጥር ነው፣ የሌላ ቦታ መገናኛ አይደለም።",
+  },
+  quadratics: {
+    spec: {
+      kind: "axes",
+      xMin: -6,
+      xMax: 1,
+      yMin: -2,
+      yMax: 8,
+      curve: { a: 1, b: 5, c: 6 },
+      points: [{ at: [-2, 0] }, { at: [-3, 0] }],
+      lines: [{ from: [-2.5, -2], to: [-2.5, 8], dashed: true }],
+    },
+    caption:
+      "y = x² + 5x + 6 ከአካፋዮቹ ተዘጋጅቷል፦ አግድሙን ዘንግ በ−2 እና በ−3 ይገናኛል፣ እነዚህ አካፋዮቹን የሰጡት ሁለቱ ሥሮች ናቸው፣ የመጠማዘዣው ነጥብ በመካከላቸው ነው። በዚህ መስመር የማያልፍ የመልስ ነጥብ በአልጀብራ ስሌት የተሳሳተ ነው።",
+  },
+  surds: {
+    spec: { kind: "surd-square", total: 50, parts: 25 },
+    caption:
+      "ስፋቱ 50 የሆነ ካሬ በ25 እኩል ትንንሽ ካሬዎች ተከፍሏል፦ የእያንዳንዱ ትንሽ ካሬ ስፋት 2 ነው፣ ስለዚህ ጎኑ √2 ነው፣ የትልቁ ካሬ እያንዳንዱ ጎን አምስት ከእነዚህ ይይዛል። ስለዚህ √50 = 5√2 — ካሬ ሥር የካሬው ጎን ነው፣ በሥዕል ተብራርቷል።",
+  },
+  "completing-square": {
+    spec: {
+      kind: "rectangle",
+      heightParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      widthParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      emphasis: ["9"],
+    },
+    caption:
+      "x² + 6x በሥዕል፦ የx × x ካሬ እና ሁለት 3 × x ስፋቶች (እያንዳንዱ 3x)፣ እንዲሁም ያልተሟላው ጥግ። 9 ብሎ የተመለከተው ጥግ ይህን ይሞላል፣ ስለዚህ x² + 6x + 9 = (x + 3)²።",
+  },
+  "electricity-circuits": {
+    spec: {
+      kind: "axes",
+      xMin: 0,
+      xMax: 5,
+      yMin: 0,
+      yMax: 12,
+      lines: [{ from: [0, 0], to: [4, 8] }],
+      gradient: { from: [0, 0], to: [4, 8] },
+    },
+    caption:
+      "ለተረጋጋ ተቃውሞ የጅረትና የኃይል ልዩነት ግራፍ፦ መስመሩ በመነሻው ያልፋል እና ቀጥተኛ ነው፣ ስለዚህ V ከI ጋር በተመጣጣኝ ነው። የዚህ መስመር ቅልጥፍና ተቃውሞው ነው (8 V ÷ 4 A = 2 Ω)።",
+  },
+  "moles-calcs": {
+    spec: { kind: "chem", variant: "mole" },
+    caption:
+      "አንድ ሞል ውሃ 6.02 × 10²³ ቅንጣቶች አሉት እና ብዛቱ 18 ግራም ነው። ሞል የቅንጣቶች ቁጥር ነው፣ ብዛት አይደለም፤ የሞል ብዛት ደግሞ በቁጥርና በመጠን መካከል ያለው ድልድይ ነው።",
+  },
+  "equations-stoich": {
+    spec: {
+      kind: "particles",
+      left: [{ atoms: ["H", "H"], count: 2 }, { atoms: ["O", "O"], count: 1 }],
+      right: [{ atoms: ["O", "H", "H"], count: 2 }],
+    },
+    caption:
+      "2H₂ + O₂ → 2H₂O በቅንጣቶች መልክ። በግራ፦ ሁለት የሃይድሮጅን ሞለኪውሎች (አራት H) እና አንድ የኦክስጅን ሞለኪውል (ሁለት O)። በቀኝ፦ ሁለት የውሃ ሞለኪውሎች፣ እያንዳንዱ አንድ O እና ሁለት H ይይዛል — እንደገና አራት H እና ሁለት O። አተሞች ተደራጅተዋል እንጂ አልተፈጠሩም አልጠፉም፤ ኮፊሸንት 2 የሞለኪውሎችን ቁጥር ያባዛል፣ ስለዚህ የአተሞች ሒሳብ አይለወጥም።",
+  },
+  "energy-changes": {
+    spec: { kind: "energy-profile", reaction: "H₂ + Cl₂ → 2HCl", activation: 150, delta: -185 },
+    caption:
+      "የH₂ + Cl₂ → 2HCl የኃይል መስመር፣ ምሳሌ ብቻ ነው፣ በትክክል የተለካ አይደለም። ቀጥ ያለው ዘንግ ኃይል ነው፤ R ተሳታፊዎቹ፣ P የተፈጠሩት ናቸው። ከፍተኛው ጫፍ የሽግግር ሁኔታ ነው፣ Eₐ ደግሞ የንቃት ኃይል ነው — ምላሹ ማለፍ ያለበት እንቅፋት። P ከR በታች ነው፣ ስለዚህ የውጤቶቹ ኤንታልፒ ቀንሷል፦ ΔH አሉታዊ ነው እና ምላሹ ሙቀት ይለቃል። እንቅፋቱ ለማወዳደር ብቻ ተዘጋጅቷል፣ አልተለካም።",
+  },
+  cells: {
+    spec: { kind: "cell", variant: "plant" },
+    caption:
+      "የዕፅዋት ሕዋስ ምሳሌ፣ በትክክል የተለካ አይደለም። 1 ኑክሌይ፣ DNA ይይዛል፤ 2 ሳይቶፕላዝም፣ አብዛኛው ሥራ የሚደረግበት፤ 3 ትልቁ ቫኪዩል፤ 4 ክሎሮፕላስት፣ ክሎሮፊል ያለው፤ 5 ሚቶኮንድሪያ፣ ኦክስጅን ትንፋሽ ኃይል የሚሰጥበት፤ 6 የሴሉሎዝ ሕዋስ ግድግዳ፣ ከሸራሸራ ውጭ። ግድግዳው ቅርጽና ድጋፍ ይሰጣል፤ ውስጠኛው ቀጭን ሸራሸራ የሚገባና የሚወጣውን ይመርጣል።",
+  },
+  photosynthesis: {
+    spec: {
+      kind: "axes",
+      xMin: 0,
+      xMax: 10,
+      yMin: 0,
+      yMax: 8,
+      xLabel: "የብርሃን ጥንካሬ",
+      yLabel: "የፎቶሲንቴሲስ ፍጥነት",
+      points: [{ at: [0, 0] }, { at: [2, 3] }, { at: [4, 5] }, { at: [6, 6] }, { at: [8, 6] }, { at: [10, 6] }],
+    },
+    caption:
+      "የፎቶሲንቴሲስ ፍጥነት ከብርሃን ጥንካሬ ጋር። ብርሃን ወሳኝ እያለ ነጥቦቹ ወደ ላይ ይወጣሉ፣ ከዚያም ቀጥታ ይሆናሉ፦ ከዚያ በኋላ እንደ ካርቦን ዳይኦክሳይድ ወይም የሙቀት መጠን ያለ ሌላ ነገር ወሳኝ ይሆናል።",
+  },
+};
+
+export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
+  conceptId: string,
+  figure: T | null | undefined,
+): T | { readonly spec: FigureSpec; readonly caption: string } | null | undefined {
+  if (!figure) return figure;
+  return AMHARIC_PLAN_FIGURES[conceptId] ?? figure;
+}

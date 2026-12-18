@@ -92,8 +92,8 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "figure": {
         "spec": {
           "kind": "venn",
-          "labelA": "የእንስሳ ሕዋስ",
-          "labelB": "የእፅዋት ሕዋስ",
+          "labelA": "እንስሳ ሴል",
+          "labelB": "ዕፅዋት ሴል",
           "onlyA": 0,
           "onlyB": 3,
           "both": 4,

@@ -104,7 +104,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
           "marks": [
             {
               "value": 864,
-              "label": "ምላሽ ሰጪዎች",
+              "label": "ምላሽ ሰጪ",
               "tone": "muted"
             },
             {

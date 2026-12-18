@@ -78,3 +78,15 @@ English term in brackets helps or hurts.
 6. The audio is rendered with Meta MMS-TTS `facebook/mms-tts-amh` (CC-BY-NC 4.0)
    and is **unplayed by a human**. A reviewer should listen before classroom use
    and check how numbers, symbols and the one spelled-out notation frame sound.
+
+
+## Taught edition, audio, figures, wiring and checks (18 December 2026)
+
+**Status: machine draft, still not reviewed by a native Amharic-speaking teacher.** The taught paths, audio, figures and interface wiring do not change that status. Every Amharic lesson still carries a `machine` translation record, no reviewer, and the draft notice; no learning gain is claimed.
+
+- **Taught paths:** all 24 lessons carry a full question-first taught path (`lib/lessons/authored/am/taught-01.ts` … `taught-12.ts`, wired by `applyAmharicTaughtPath`): an opening problem, worked reasoning, a rule, an optional formula panel only where the English lesson has one, a quick check and a recap. The new terms are listed in `reports/AMHARIC_SOURCES.md` and need confirmation.
+- **Audio:** 530 clips (525 lesson frames and 5 instruction clips) under `public/audio/am/`, rendered with the existing Meta MMS-TTS voice `facebook/mms-tts-amh` (CC-BY-NC 4.0, non-commercial). The eight short notation-only clips were re-rendered with Amharic formula speech. Clips were measured only, never played. A native Amharic speaker must listen to them; nobody has heard them yet.
+- **Figures:** 24 frame figures and 21 plan figures carry Amharic labels and captions matching the English, Hausa and Bengali geometry and numbers. Two existing draft figure labels were shortened to fit the 320 px frame: the cell Venn labels now read `እንስሳ ሴል` / `ዕፅዋት ሴል`, and the energy number-line mark reads `ምላሽ ሰጪ`. These wording changes also need the native teacher’s check.
+- **Wiring:** Amharic pages use `lang="am"`, `dir="ltr"`, Amharic labels, hints, recaps, taught-path chrome, structured/gap-fill/matching/ordering/diagram feedback, marked-check instructions, next/previous links that stay inside the Amharic sequence, localized metadata and related links, the Amharic draft line, and the Amharic frame and plan figures beside the audio player.
+- **Checks run:** `npx tsc --noEmit`, `npm run verify`, `node scripts/lesson-audio-check.mjs` and `npm run build`; plus the local browser walk of all 24 Amharic lessons at desktop, phone and 320 px and the live check against the deployed site. Results are reported in the release report. A live ear and a teacher's reading remain the two open reviews.
+- **What is NOT done:** no native Amharic teacher has reviewed any lesson, word, figure label, feedback sentence or audio clip; no learner testing has been run; nobody has listened to the audio; the recorded audio is machine speech, not a human voice, and the draft status must stay until a teacher signs off.
