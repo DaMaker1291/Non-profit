@@ -108,13 +108,14 @@ function localizedAudioRoot(subject: AudioSubject | string, language = "en"): st
   if (language === "es") return `/audio/es/${subject}`;
   if (language === "fr") return `/audio/fr/${subject}`;
   if (language === "pt") return `/audio/pt/${subject}`;
+  if (language === "sw") return `/audio/sw/${subject}`;
   return language === "bn" ? `/audio/bn/${subject}` : audioRoot(subject);
 }
 
 /** Languages with checked-in recorded frames. Other translated lessons only
  *  have the English audio root, so a public page must not play that as if it
  *  were the lesson's own language. */
-export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn", "es", "fr", "pt"];
+export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn", "es", "fr", "pt", "sw"];
 
 export function hasRecordedAudio(language = "en"): boolean {
   return RECORDED_AUDIO_LANGS.includes(language);
@@ -199,6 +200,14 @@ export function markedCheckInstructions(subject: AudioSubject | string, language
     return `Esta é a verificação avaliada de ${names[subject] ?? subject}. Ouça a pergunta e escolha uma resposta. ` +
       "Você pode ouvir a pergunta e as alternativas de novo pelo botão de som ao lado. " +
       "Sua resposta é corrigida assim que você escolhe. Depois a página explica o que sua resposta significa.";
+  }
+  if (language === "sw") {
+    const names: Record<string, string> = {
+      maths: "hisabati", chemistry: "kemia", physics: "fizikia", biology: "biolojia", computing: "kompyuta",
+    };
+    return `Huu ni mtihani wa alama wa ${names[subject] ?? subject}. Sikiliza swali kisha chagua jibu moja. ` +
+      "Unaweza kusikiliza swali na majibu tena kwa kitufe cha sauti kando yake. " +
+      "Jibu lako hupewa alama mara unapochagua. Kisha ukurasa unaeleza maana ya jibu lako.";
   }
   return `This is the marked ${subject} check. Listen to the question, then choose one answer. ` +
     "You can hear the question and the answers again with the sound button beside it. " +

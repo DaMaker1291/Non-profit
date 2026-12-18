@@ -23,6 +23,7 @@ import { SWAHILI_LESSON as EQUATIONS_STOICH } from "./equations-stoich";
 import { SWAHILI_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { SWAHILI_LESSON as CELLS } from "./cells";
 import { SWAHILI_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
+import { applySwahiliTaughtPath } from "./taught";
 
 // THE SWAHILI DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -35,7 +36,7 @@ import { SWAHILI_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
 // page prints a bilingual draft notice, and `reports/SWAHILI_REVIEW.md` names
 // what a native Swahili-speaking teacher must check. Nothing in this file is a
 // claim of review.
-export const SWAHILI_LESSONS: readonly AuthoredLesson[] = [
+const BASE_SWAHILI_LESSONS: readonly AuthoredLesson[] = [
   PLACE_VALUE,
   MULTIPLICATION,
   NEGATIVES,
@@ -61,6 +62,8 @@ export const SWAHILI_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
 ];
+
+export const SWAHILI_LESSONS: readonly AuthoredLesson[] = BASE_SWAHILI_LESSONS.map(applySwahiliTaughtPath);
 
 export const SWAHILI_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   SWAHILI_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),
@@ -103,4 +106,17 @@ export function swahiliLessonFor(conceptId: string): AuthoredLesson | null {
 
 export function swahiliTitleFor(conceptId: string): string | null {
   return SWAHILI_TITLES[conceptId] ?? null;
+}
+
+/** The next and previous lesson in the Swahili draft sequence. A Swahili page
+ *  must never send a learner to an English fallback merely because the English
+ *  genome has a neighbouring concept with no Swahili lesson yet. */
+export function swahiliNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = SWAHILI_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? SWAHILI_LESSONS[index + 1] ?? null : null;
+}
+
+export function swahiliPreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = SWAHILI_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? SWAHILI_LESSONS[index - 1] ?? null : null;
 }

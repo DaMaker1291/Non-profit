@@ -32,6 +32,7 @@ import { vietnameseTitleFor } from "@/lib/lessons/authored/vi";
 import { spanishNextLesson, spanishTitleFor } from "@/lib/lessons/authored/es";
 import { frenchNextLesson, frenchTitleFor } from "@/lib/lessons/authored/fr";
 import { portugueseNextLesson, portugueseTitleFor } from "@/lib/lessons/authored/pt";
+import { swahiliNextLesson, swahiliTitleFor } from "@/lib/lessons/authored/sw";
 import { ctitle } from "@/lib/content-i18n";
 import { assessmentItemMarks, isGradable, orderedAssessmentItems } from "@/lib/lesson-assessment";
 import { assessmentIntro, assessmentResultTemplates, nextLessonLabel } from "@/lib/lesson-assessment-i18n";
@@ -366,7 +367,7 @@ function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnTyp
 
 export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   const conceptId = lesson.conceptId;
-  const studio = lessonStudioFor(lesson, language, language === "vi" ? undefined : frameFigureFor(conceptId));
+  const studio = lessonStudioFor(lesson, language, language === "vi" ? undefined : frameFigureFor(conceptId, language));
   const chrome = studioChrome(language);
 
   const framesHtml = studio.frames.map((frame) => frameMarkup(frame, studio.language, chrome));
@@ -451,8 +452,10 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
       ? frenchNextLesson(conceptId)?.conceptId ?? null
       : language === "pt"
         ? portugueseNextLesson(conceptId)?.conceptId ?? null
-        : navigation?.next?.id ?? null;
-  const nextHref = nextLessonId ? `/concepts/${nextLessonId}${language === "es" ? "?lang=es" : language === "fr" ? "?lang=fr" : language === "pt" ? "?lang=pt" : ""}` : null;
+        : language === "sw"
+          ? swahiliNextLesson(conceptId)?.conceptId ?? null
+          : navigation?.next?.id ?? null;
+  const nextHref = nextLessonId ? `/concepts/${nextLessonId}${language === "es" ? "?lang=es" : language === "fr" ? "?lang=fr" : language === "pt" ? "?lang=pt" : language === "sw" ? "?lang=sw" : ""}` : null;
   const nextTitle = nextLessonId
     ? language === "es"
       ? spanishTitleFor(nextLessonId) ?? ctitle("es", nextLessonId)
@@ -460,7 +463,9 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
         ? frenchTitleFor(nextLessonId) ?? ctitle("fr", nextLessonId)
         : language === "pt"
           ? portugueseTitleFor(nextLessonId) ?? ctitle("pt", nextLessonId)
-        : navigation?.next?.title ?? ""
+          : language === "sw"
+            ? swahiliTitleFor(nextLessonId) ?? ctitle("sw", nextLessonId)
+            : navigation?.next?.title ?? ""
     : "";
   const passPercent = Math.round(PUBLIC_REVIEW_THRESHOLD * 100);
   const resultTemplates = assessmentResultTemplates(language);
@@ -477,7 +482,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     nextLabel: nextLessonLabel(language),
   };
 
-  const audioFigure = audioFigureFor(lesson, language === "en" || language === "es" || language === "fr" || language === "pt" ? planFor(conceptId)?.figure ?? null : null);
+  const audioFigure = audioFigureFor(lesson, language === "en" || language === "es" || language === "fr" || language === "pt" || language === "sw" ? planFor(conceptId)?.figure ?? null : null);
   const audioFrames = isAudioSubject(lesson.subject) && hasRecordedAudio(language) && audioFigure
     ? audioFramesFor(lesson, audioFigure, language)
     : [];
@@ -500,7 +505,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   const chromeData = {
     taughtYes: taughtLabels.yes,
     taughtNo: taughtLabels.notQuite,
-    taughtAnswerPrefix: language === "es" ? "La respuesta es " : language === "fr" ? "La réponse est " : language === "pt" ? "A resposta é " : "The answer is ",
+    taughtAnswerPrefix: language === "es" ? "La respuesta es " : language === "fr" ? "La réponse est " : language === "pt" ? "A resposta é " : language === "sw" ? "Jibu ni " : "The answer is ",
     title: chrome.title,
     lead: chrome.lead,
     listenRecap: chrome.listenRecap,
@@ -642,6 +647,11 @@ export function buildLessonHtml(
     // attribute keeps Portuguese shaping and read-aloud voices correct, while
     // formula blocks stay isolated LTR.
     html = html.replace(/<html\b[^>]*>/i, '<html lang="pt" dir="ltr">');
+  } else if (language === "sw") {
+    // Swahili uses Latin script and reads left to right. The language
+    // attribute keeps Swahili shaping and read-aloud voices correct, while
+    // formula blocks stay isolated LTR.
+    html = html.replace(/<html\b[^>]*>/i, '<html lang="sw" dir="ltr">');
   }
 
   // Framework preloads/modulepreloads would still make the browser fetch JS.

@@ -123,6 +123,19 @@ ok(N.spokenTextPt("1 dm³ = 1000 cm³").includes("um decímetro cúbico") && N.s
 ok(N.spokenTextPt("I = 1 A").includes("um ampère"), "Portuguese speech: one ampere is um ampère");
 ok(CFG.hasRecordedAudio("pt"), "Portuguese audio: pt is a recorded-audio language");
 ok(CFG.lessonAudioPath("maths", "place-value", "start", "pt") === "/audio/pt/maths/place-value/start.m4a", "Portuguese audio: path is under /audio/pt");
+ok(!/⁻|₂|→/.test(N.spokenTextSw("2e⁻ H₂O CO₂ →")), "Swahili speech: no symbol survives into the voice");
+ok(N.spokenTextSw("H₂O").includes("maji"), "Swahili speech: H₂O is maji");
+ok(N.spokenTextSw("H₂O₂").includes("hidrojeni peroksidi") && !/maji 2/.test(N.spokenTextSw("H₂O₂")), "Swahili speech: H₂O₂ is hidrojeni peroksidi, not maji 2");
+ok(N.spokenTextSw("6.02 × 10²³").includes("kipeo cha 23"), "Swahili speech: 10²³ is kipeo cha 23");
+ok(N.spokenTextSw("hasi 9 < hasi 4").includes("ni ndogo kuliko"), "Swahili speech: < is ni ndogo kuliko");
+ok(N.spokenTextSw("hasi 2 > hasi 7").includes("ni kubwa kuliko"), "Swahili speech: > is ni kubwa kuliko");
+ok(N.spokenTextSw("2H₂ + O₂ → 2H₂O").includes("molekuli mbili za hidrojeni") && N.spokenTextSw("2H₂ + O₂ → 2H₂O").includes("molekuli mbili za maji"), "Swahili speech: coefficients count molecules");
+ok(N.spokenTextSw("propani C₃H₈").includes("propani") && !/propani propani/.test(N.spokenTextSw("propani C₃H₈")), "Swahili speech: a named formula is not repeated");
+ok(N.spokenTextSw("1 mol ya C₃H₈").includes("moli moja") && N.spokenTextSw("1 mol ya C₃H₈").includes("propani"), "Swahili speech: one mole is moli moja ya propani");
+ok(N.spokenTextSw("1 dm³ = 1000 cm³").includes("desimita moja ya ujazo") && N.spokenTextSw("1 dm³ = 1000 cm³").includes("sentimita za ujazo"), "Swahili speech: cubic units are spoken in Swahili");
+ok(N.spokenTextSw("I = 1 A").includes("ampea moja"), "Swahili speech: one ampere is ampea moja");
+ok(CFG.hasRecordedAudio("sw"), "Swahili audio: sw is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "sw") === "/audio/sw/maths/place-value/start.m4a", "Swahili audio: path is under /audio/sw");
 ok(N.sentenceCount("One. Two.") === 2 && N.sentenceCount("2.6. The answer") === 1, "speech: a decimal does not end a sentence");
 ok(F.shortCaption("One short sentence. Two short sentences. Three sentences are too many.", 30).split(".").length <= 3, "speech: a frame caption is trimmed to two sentences");
 
@@ -391,6 +404,84 @@ for (const subject of SUBJECTS) {
 }
 const ptInstructions = CFG.markedCheckInstructions("maths", "pt");
 ok(ptInstructions.includes("verificação avaliada") && ptInstructions.includes("matemática"), "Portuguese audio: marked-check instructions are Portuguese");
+
+// ── 2e. Swahili taught lessons: the same frame rules, Swahili audio ──
+const SW = require("../.verify/lessons/authored/sw/index.js");
+let swahiliReport = null;
+try {
+  swahiliReport = JSON.parse(readFileSync(join(ROOT, "audit", "swahili-audio.json"), "utf8"));
+} catch {
+  swahiliReport = null;
+}
+ok(Boolean(swahiliReport), "Swahili audio: audit/swahili-audio.json exists");
+let swahiliLessons = 0;
+let swahiliFrames = 0;
+for (const lesson of SW.SWAHILI_LESSONS) {
+  swahiliLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `sw/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "sw");
+  swahiliFrames += frames.length;
+  ok(frames.length >= 12, `sw/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `sw/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `sw/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(N.wordCount(frame.caption) <= CONFIG.maxWords + 8, `${where}: the caption is short (${N.wordCount(frame.caption)} words)`);
+    ok(Boolean(frame.figure?.spec?.kind), `${where}: has a picture or diagram`);
+    ok(frame.audio.startsWith(`/audio/sw/${lesson.subject}/`), `${where}: audio is a checked-in Swahili public file`);
+    const file = publicFile(frame.audio);
+    ok(existsSync(file), `${where}: audio exists in the build (${frame.audio})`);
+    if (existsSync(file)) {
+      const size = statSync(file).size;
+      bytes += size;
+      ok(size > 0, `${where}: audio is not empty`);
+    }
+    ok(frame.speech.length > 0, `${where}: has spoken text`);
+    ok(!/⁻|₂|→/.test(frame.speech), `${where}: the voice reads meaning, not symbols`);
+    const row = swahiliReport?.frames?.[where];
+    ok(Boolean(row), `${where}: measured in audit/swahili-audio.json`);
+    if (row) {
+      ok(row.rules?.loudness === true, `${where}: loudness is -16 LUFS +/- 1`);
+      ok(row.rules?.truePeak === true, `${where}: true peak is below -1.5 dBFS`);
+      ok(row.rules?.gap === true, `${where}: gap is at most 0.5 s`);
+      ok(row.rules?.padding === true, `${where}: padding is at most 0.2 s`);
+      ok(row.rules?.clipping === true, `${where}: no clipping`);
+      ok(row.pass === true, `${where}: the audit row passes the frame rules`);
+    }
+  }
+  const lessonRow = swahiliReport?.lessons?.[`${lesson.subject}/${lesson.conceptId}`];
+  ok(Boolean(lessonRow), `sw/${lesson.subject}/${lesson.conceptId}: lesson rollup exists`);
+  const rollRows = frames
+    .map((frame) => swahiliReport?.frames?.[`sw/${lesson.subject}/${lesson.conceptId}/${frame.id}`])
+    .filter(Boolean);
+  const rollWords = rollRows.reduce((sum, row) => sum + (row.words ?? 0), 0);
+  const rollSeconds = rollRows.reduce((sum, row) => sum + (row.seconds ?? 0), 0);
+  const rollWpm = rollSeconds ? (rollWords / rollSeconds) * 60 : 0;
+  ok(lessonRow?.frames === frames.length, `sw/${lesson.subject}/${lesson.conceptId}: lesson rollup frame count matches its frames (${lessonRow?.frames} vs ${frames.length})`);
+  ok(lessonRow?.words === rollWords, `sw/${lesson.subject}/${lesson.conceptId}: lesson rollup words match its frames (${lessonRow?.words} vs ${rollWords})`);
+  ok(Math.abs((lessonRow?.seconds ?? 0) - rollSeconds) < 0.05, `sw/${lesson.subject}/${lesson.conceptId}: lesson rollup seconds match its frames`);
+  ok(Math.abs((lessonRow?.wpm ?? 0) - rollWpm) < 0.1, `sw/${lesson.subject}/${lesson.conceptId}: lesson rollup WPM matches its frames`);
+  ok(
+    lessonRow?.wpm >= 120 && lessonRow?.wpm <= 145,
+    `sw/${lesson.subject}/${lesson.conceptId}: lesson WPM is 120-145 (${lessonRow?.wpm})`,
+  );
+  ok(bytes > 0, `sw/${lesson.subject}/${lesson.conceptId}: audio bytes measured`);
+  ok(bytes <= CONFIG.maxLessonBytes, `sw/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
+}
+ok(swahiliLessons === 24, `Swahili audio: all 24 draft lessons are checked (${swahiliLessons})`);
+ok(swahiliFrames >= swahiliLessons * 12, `Swahili audio: the sequence is complete (${swahiliFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "sw"));
+  ok(existsSync(audioFile), `sw/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "sw")})`);
+  const row = swahiliReport?.frames?.[`sw/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.pass), `sw/${subject}: the instruction clip passes the frame rules`);
+  ok(row?.rules?.wpm === true, `sw/${subject}: the instruction clip WPM is 120-145`);
+}
+const swInstructions = CFG.markedCheckInstructions("maths", "sw");
+ok(swInstructions.includes("mtihani wa alama") && swInstructions.includes("hisabati"), "Swahili audio: marked-check instructions are Swahili");
 
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);

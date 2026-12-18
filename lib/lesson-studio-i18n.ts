@@ -1541,7 +1541,32 @@ const PT_TAUGHT: TaughtChrome = {
   tryEach: "Tente cada uma. Há uma dica se você precisar, e a resposta aparece depois que você tentar.",
 };
 
+const SW_TAUGHT: TaughtChrome = {
+  yourTurn: "Zamu yako",
+  tryThisFirst: "Jaribu hili kwanza",
+  chooseAnswer: "Chagua jibu",
+  yourAnswer: "Jibu lako",
+  rule: "Kanuni",
+  quickGo: "Jaribio la haraka",
+  formula: "Fomula",
+  yes: "Ndiyo.",
+  notQuite: "Karibu.",
+  answerIs: (answer) => `Jibu ni ${answer}.`,
+  chooseQuick: "Chagua jibu la jaribio la haraka",
+  checkYourself: "Jikague",
+  ideaOf: (n, total) => `Wazo ${n} kati ya ${total}`,
+  watchOut: "Jihadhari",
+  wrongIdea: "Wazo lisilo sahihi",
+  whyItFails: "Kwa nini halifanyi kazi",
+  theFix: "Sahihisho",
+  step: (n) => `Hatua ${n}`,
+  why: "Kwa nini:",
+  answer: "Jibu",
+  morePractice: "Mazoezi zaidi",
+  tryEach: "Jaribu kila moja. Kidokezo kipo ukikihitaji, na jibu huonekana baada ya kujaribu.",
+};
+
 export function taughtChrome(language: string | undefined): TaughtChrome {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
-  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
+  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
 }

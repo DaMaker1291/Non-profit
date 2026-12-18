@@ -959,6 +959,294 @@ export function spokenTextPt(text: string): string {
     .trim();
 }
 
+const ELEMENT_WORDS_SW: Readonly<Record<string, string>> = {
+  H: "H", He: "heli", Li: "lithi", Be: "berili", B: "B", C: "C", N: "N", O: "O",
+  F: "F", Ne: "neoni", Na: "sodiamu", Mg: "magnesiamu", Al: "alumini", Si: "silikoni",
+  P: "P", S: "S", Cl: "klorini", Ar: "arugoni", K: "K", Ca: "kalisi", Fe: "chuma",
+  Cu: "kupri", Zn: "zinki", Ag: "fedha", Ba: "bariamu", Pb: "plamu", I: "I",
+  Br: "bromini", Mn: "manganisi", Ni: "nikeli", Cr: "kromi", Co: "kobalti",
+  Sn: "stani", Au: "dhahabu", Hg: "paa", Pt: "platini", U: "urani", Ra: "radi",
+  Ti: "titani", Sr: "stronti", Cs: "sesi", Rb: "rubidi", Kr: "kriptoni",
+  Xe: "zenoni", Rn: "radoni", As: "aseni", Se: "seleni", Sb: "antimoni",
+  Bi: "bismuthi", Cd: "kadmiumu", Mo: "molibdeni", W: "tungsten", Zr: "zirkoni",
+};
+
+function readFormulaSw(token: string): string | null {
+  if (!/^[A-Z]/.test(token)) return null;
+  let rest = token;
+  const parts: string[] = [];
+  let elements = 0;
+  let multiLetter = 0;
+  let counted = 0;
+  while (rest.length > 0) {
+    const symbol = /^[A-Z][a-z]?/.exec(rest)?.[0];
+    if (!symbol || !(symbol in ELEMENT_WORDS_SW)) return null;
+    rest = rest.slice(symbol.length);
+    const digits = /^\d+/.exec(rest)?.[0] ?? "";
+    if (digits) {
+      rest = rest.slice(digits.length);
+      counted += 1;
+    }
+    const count = digits ? Number(digits) : 1;
+    if (symbol.length > 1) multiLetter += 1;
+    parts.push(ELEMENT_WORDS_SW[symbol] + (count !== 1 ? ` ${count}` : ""));
+    elements += 1;
+  }
+  if (elements === 0) return null;
+  if (elements === 1) return counted > 0 ? parts[0] : null;
+  if (counted === 0 && multiLetter === 0) return null;
+  return parts.join(" ");
+}
+
+function replaceFormulaTokensSw(text: string): string {
+  return text.replace(/[A-Z][a-z]?\d*(?:[A-Z][a-z]?\d*)+|[A-Z][a-z]?\d+/g, (token) => {
+    const read = readFormulaSw(token);
+    return read === null ? token : ` ${read} `;
+  });
+}
+
+const FORMULA_NAMES_SW: Readonly<Record<string, string>> = {
+  "H₂O₂": "hidrojeni peroksidi",
+  "H₂O": "maji",
+  "CO₂": "kaboni dioksidi",
+  "O₂": "oksijeni",
+  "H₂": "hidrojeni",
+  "N₂": "nitrojeni",
+  "CH₄": "methani",
+  "C₃H₈": "propani",
+  "C₆H₁₂O₆": "glukosi",
+  "HCl": "hidrojeni kloridi",
+  "NH₃": "amonia",
+  "Cl₂": "klorini",
+  "NaOH": "sodiamu hidroksidi",
+  "CaCO₃": "kalisi kabonati",
+  "CuSO₄": "kupri salfeti",
+};
+
+const FORMULA_PATTERN_SW = "H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH|CaCO₃|CuSO₄";
+
+function swCountIsOne(count: string): boolean {
+  const c = count.trim().toLowerCase();
+  return c === "1" || c === "moja";
+}
+
+/** A counted formula is a count of molecules: "2 O₂" or "O₂ mbili" is
+ *  "molekuli mbili za oksijeni", never "oksijeni mbili". */
+function countedFormulaSw(text: string): string {
+  const lead = new RegExp(
+    `(^|[^A-Za-z0-9])((?:\\d+|moja|mbili|tatu|nne|tano|sita|saba|nane|tisa|kumi)\\s*)(${FORMULA_PATTERN_SW})(?![₀-₉A-Za-z])`,
+    "gi",
+  );
+  let out = text.replace(lead, (match, pre: string, rawCount: string, formula: string) => {
+    const name = FORMULA_NAMES_SW[formula];
+    if (!name) return match;
+    const count = rawCount.trim();
+    return swCountIsOne(count) ? `${pre}molekuli moja ya ${name}` : `${pre}molekuli ${count} za ${name}`;
+  });
+  const trail = new RegExp(
+    `(${FORMULA_PATTERN_SW})(?![₀-₉A-Za-z])\\s+(moja|mbili|tatu|nne|tano|sita|saba|nane|tisa|kumi|\\d+)(?![A-Za-z])`,
+    "g",
+  );
+  out = out.replace(trail, (match, formula: string, count: string) => {
+    const name = FORMULA_NAMES_SW[formula];
+    if (!name) return match;
+    return swCountIsOne(count) ? `molekuli moja ya ${name}` : `molekuli ${count} za ${name}`;
+  });
+  return out;
+}
+
+const SUPERSCRIPT_DIGIT_SW = (d: string): string => SUPERSCRIPTS[d] ?? "";
+const ROOTS_SW: Readonly<Record<number, string>> = {
+  2: "pili", 3: "tatu", 4: "nne", 5: "tano", 6: "sita", 7: "saba", 8: "nane", 9: "tisa", 10: "kumi",
+};
+
+/** Swahili spoken form for the Swahili audio renderer and the device voice.
+ *  It reads symbols, charges, formulae and units as Swahili school words,
+ *  while leaving digits and fractions for the renderer's number-to-words pass. */
+export function spokenTextSw(text: string): string {
+  if (!text) return "";
+  let out = stripUnspoken(text);
+  out = out
+    .replace(/2H₂\s*\+\s*O₂\s*→\s*2H₂O/g, " molekuli mbili za hidrojeni pamoja na molekuli moja ya oksijeni hutoa molekuli mbili za maji ")
+    .replace(/CH₄\s*\+\s*2O₂\s*→\s*CO₂\s*\+\s*2H₂O/g, " molekuli moja ya methani pamoja na molekuli mbili za oksijeni hutoa molekuli moja ya kaboni dioksidi pamoja na molekuli mbili za maji ")
+    .replace(/C₃H₈\s*\+\s*5O₂\s*→\s*3CO₂\s*\+\s*4H₂O/g, " molekuli moja ya propani pamoja na molekuli tano za oksijeni hutoa molekuli tatu za kaboni dioksidi pamoja na molekuli nne za maji ")
+    .replace(/6CO₂\s*\+\s*6H₂O\s*→\s*C₆H₁₂O₆\s*\+\s*6O₂/g, " molekuli sita za kaboni dioksidi pamoja na molekuli sita za maji hutoa molekuli moja ya glukosi pamoja na molekuli sita za oksijeni ")
+    .replace(/H₂\s*\+\s*Cl₂\s*→\s*2HCl/g, " molekuli moja ya hidrojeni pamoja na molekuli moja ya klorini hutoa molekuli mbili za hidrojeni kloridi ");
+  // A formula already named in words is not read twice.
+  out = out.replace(
+    /\b(hidrojeni peroksidi|kaboni dioksidi|hidrojeni kloridi|sodiamu hidroksidi|kalisi kabonati|kupri salfeti|oksijeni|hidrojeni|nitrojeni|methani|propani|glukosi|klorini|maji|amonia)\s*[,(]?\s*(H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH|CaCO₃|CuSO₄)(?![₀-₉A-Za-z])/gi,
+    "$1",
+  );
+  out = countedFormulaSw(out);
+  out = out.replace(
+    /\b(ya|za)\s+(H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH|CaCO₃|CuSO₄)(?![A-Za-z0-9₀-₉])/g,
+    (_m, link: string, formula: string) => {
+      const name = FORMULA_NAMES_SW[formula];
+      return name ? ` ${link} ${name} ` : ` ${link} ${formula} `;
+    },
+  );
+  out = out.replace(/H₂O₂|H₂O|CO₂|O₂|H₂|N₂|CH₄|C₃H₈|C₆H₁₂O₆|HCl|NH₃|Cl₂|NaOH|CaCO₃|CuSO₄/g, (formula) => ` ${FORMULA_NAMES_SW[formula] ?? formula} `);
+  // Named equations, ions and chemistry symbols.
+  out = out
+    .replace(/n\s*=\s*m\s*÷\s*M/g, " n sawa na m gawanya kwa M ")
+    .replace(/m\s*=\s*n\s*×\s*M/g, " m sawa na n mara M ")
+    .replace(/n\s*=\s*c\s*×\s*V/g, " n sawa na c mara V ")
+    .replace(/c\s*=\s*n\s*÷\s*V/g, " c sawa na n gawanya kwa V ")
+    .replace(/V\s*=\s*I\s*×?\s*R/g, " V sawa na I mara R ")
+    .replace(/R\s*=\s*V\s*÷\s*I/g, " R sawa na V gawanya kwa I ")
+    .replace(/I\s*=\s*V\s*÷\s*R/g, " I sawa na V gawanya kwa R ")
+    .replace(/q\s*=\s*m\s*×\s*c\s*×\s*ΔT/g, " q sawa na m mara c mara mabadiliko ya halijoto ")
+    .replace(/CO₃²⁻/g, " ioni kabonati ")
+    .replace(/SO₄²⁻/g, " ioni salfeti ")
+    .replace(/OH⁻/g, " ioni hidroksidi ")
+    .replace(/H⁺/g, " ioni hidrojeni ")
+    .replace(/Mg²⁺/g, " ioni magnesiamu ")
+    .replace(/Ca²⁺/g, " ioni kalisi ")
+    .replace(/Na⁺/g, " ioni sodiamu ")
+    .replace(/Cl⁻/g, " ioni klorini ")
+    .replace(/Mᵣ/g, " uzito wa formula kwa uwiano ")
+    .replace(/(^|[^A-Za-z])Mr(?=$|[^A-Za-z])/g, "$1 uzito wa formula kwa uwiano ")
+    .replace(/ΔH/g, " mabadiliko ya enthalpi ")
+    .replace(/ΔT/g, " mabadiliko ya halijoto ")
+    .replace(/pH/g, " p H ");
+  // Units and symbols before the general symbol pass.
+  const countPattern = "(\\d+(?:\\.\\d+)?)";
+  const unit = (source: string, one: string, many: string) => {
+    out = out.replace(new RegExp(`${countPattern}\\s*${source}(?![A-Za-z])`, "g"), (_m, n: string) =>
+      Number(n) === 1 ? ` ${one} ` : ` ${many} ${n} `,
+    );
+  };
+  out = out
+    .replace(/kJ\s*mol⁻¹/g, " kilojuli kwa moli ")
+    .replace(/kJ\s*\/\s*mol/g, " kilojuli kwa moli ")
+    .replace(/g\s*mol⁻¹/g, " gramu kwa moli ")
+    .replace(/g\s*\/\s*mol/g, " gramu kwa moli ")
+    .replace(/mol\s*dm⁻³/g, " moli kwa desimita ya ujazo ")
+    .replace(/mol\s*\/\s*dm³/g, " moli kwa desimita ya ujazo ")
+    .replace(/mol\s*\/\s*L/g, " moli kwa lita ")
+    .replace(/J\s*\/\s*\(\s*g\s*°C\s*\)/g, " juli kwa gramu na digrii Selsiasi ")
+    .replace(/J\s*\/\s*g\s*°C/g, " juli kwa gramu na digrii Selsiasi ");
+  unit("°C", "digrii moja Selsiasi", "digrii");
+  out = out.replace(/(\d+(?:\.\d+)?)\s*\)\s*Selsiasi/g, " $1 Selsiasi");
+  out = out.replace(/digrii\s+(\d+(?:\.\d+)?)\s+digrii\s+Selsiasi/g, "digrii $1 Selsiasi");
+  unit("°F", "digrii moja Fahrenheiti", "digrii");
+  out = out.replace(/°C/g, " digrii Selsiasi ").replace(/°F/g, " digrii Fahrenheiti ");
+  unit("cm³", "sentimita moja ya ujazo", "sentimita za ujazo");
+  unit("dm³", "desimita moja ya ujazo", "desimita za ujazo");
+  unit("m³", "mita moja ya ujazo", "mita za ujazo");
+  unit("cm²", "sentimita moja ya mraba", "sentimita za mraba");
+  unit("m²", "mita moja ya mraba", "mita za mraba");
+  unit("kJ", "kilojuli moja", "kilojuli");
+  unit("kg", "kilo moja", "kilo");
+  unit("cm", "sentimita moja", "sentimita");
+  unit("mm", "milimita moja", "milimita");
+  unit("mol", "moli moja", "moli");
+  unit("Ω", "ohm moja", "ohm");
+  unit("V", "volti moja", "volti");
+  unit("A", "ampea moja", "ampea");
+  unit("W", "wati moja", "wati");
+  unit("J", "juli moja", "juli");
+  unit("g", "gramu moja", "gramu");
+  unit("L", "lita moja", "lita");
+  unit("m", "mita moja", "mita");
+  out = out
+    .replace(/\bdm³(?![A-Za-z0-9])/g, " desimita za ujazo ")
+    .replace(/\bcm³(?![A-Za-z0-9])/g, " sentimita za ujazo ")
+    .replace(/\bm³(?![A-Za-z0-9])/g, " mita za ujazo ")
+    .replace(/\bcm²(?![A-Za-z0-9])/g, " sentimita za mraba ")
+    .replace(/\bm²(?![A-Za-z0-9])/g, " mita za mraba ");
+  // Roots before the generic superscript pass.
+  out = out.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*√\s*/g, (_m, sup: string) => {
+    const value = Number([...sup].map((d) => SUPERSCRIPT_DIGIT_SW(d)).join(""));
+    return ` mzizi wa ${ROOTS_SW[value] ?? String(value)} wa `;
+  });
+  out = out.replace(/ⁿ\s*√/g, " mzizi wa n wa ").replace(/√/g, " mzizi wa mraba wa ");
+  // Superscript fractions and letter powers.
+  out = out.replace(
+    /([A-Za-z0-9)])\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*⁄\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,
+    (_m, base: string, a: string, b: string) =>
+      `${base} kipeo cha ${[...a].map((d) => SUPERSCRIPT_DIGIT_SW(d)).join("")} juu ya ${[...b].map((d) => SUPERSCRIPT_DIGIT_SW(d)).join("")}`,
+  );
+  out = out.replace(
+    /([A-Za-z])([ᵐⁿ])\s*⁄\s*([ᵐⁿ])/g,
+    (_m, base: string, a: string, b: string) =>
+      `${base} kipeo cha ${a === "ᵐ" ? "m" : "n"} juu ya ${b === "ᵐ" ? "m" : "n"}`,
+  );
+  out = out.replace(/ᵐ/g, " kipeo cha m ").replace(/ⁿ/g, " kipeo cha n ");
+  // Charges, subscripts and superscripts.
+  out = out.replace(/(^|[^A-Za-z])(\d+)\s*e\s*[⁻−]/g, (_m, lead: string, count: string) => `${lead}elektroni ${count}`);
+  out = out.replace(/(^|[^A-Za-z])e\s*[⁻−]/g, "$1elektroni moja");
+  out = out.replace(/([A-Za-z0-9)])\s*⁻\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_m, base: string, run: string) => `${base} kipeo cha hasi ${[...run].map((d) => SUPERSCRIPT_DIGIT_SW(d)).join("")}`);
+  out = out.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*([⁺⁻])/g, (_m, digits: string, sign: string) => ` ${digits} ${sign === "⁺" ? "chanya" : "hasi"} `);
+  out = out.replace(/⁺/g, " chanya ").replace(/⁻/g, " hasi ");
+  out = out.replace(/(\d)([₀-₉])/g, (_m, before: string, d: string) => `${before} ${SUBSCRIPTS[d] ?? d}`);
+  out = out.replace(/([₀-₉])(?=[a-z])/g, (d) => ` ${SUBSCRIPTS[d] ?? d} `);
+  out = out.replace(/[₀-₉]/g, (d) => SUBSCRIPTS[d] ?? d);
+  out = out.replace(/([A-Za-z0-9)])\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]{2,})/g, (_m, base: string, run: string) => `${base} kipeo cha ${[...run].map((d) => SUPERSCRIPT_DIGIT_SW(d)).join("")}`);
+  out = out.replace(/([A-Za-z0-9)])\s*²/g, "$1 kipeo cha pili");
+  out = out.replace(/([A-Za-z0-9)])\s*³/g, "$1 kipeo cha tatu");
+  out = out.replace(/([A-Za-z0-9)])\s*([⁰¹²³⁴⁵⁶⁷⁸⁹])/g, (_m, base: string, d: string) => `${base} kipeo cha ${SUPERSCRIPT_DIGIT_SW(d)}`);
+  out = replaceFormulaTokensSw(out);
+  // Minus: an operator between operands is toa, a sign is hasi.
+  out = out.replace(/([\dA-Za-z)])\s*−\s*(?=[\dA-Za-z(])/g, "$1 toa ");
+  out = out.replace(/−/g, " hasi ");
+  out = out
+    .replace(/→/g, " hutoa ")
+    .replace(/⇌/g, " iko katika usawa na ")
+    .replace(/(\d)\s*[–—]\s*(\d)/g, "$1 hadi $2")
+    .replace(/[–—]/g, " ")
+    .replace(/±/g, " pamoja au toa ")
+    .replace(/×/g, " mara ")
+    .replace(/(\d)\s*·\s*(\d)/g, "$1 mara ")
+    .replace(/·/g, ". ")
+    .replace(/\bof\b/gi, " ya ")
+    .replace(/÷/g, " gawanya kwa ")
+    .replace(/≈/g, " takriban ")
+    .replace(/</g, " ni ndogo kuliko ")
+    .replace(/>/g, " ni kubwa kuliko ")
+    .replace(/≤/g, " ni ndogo kuliko au sawa na ")
+    .replace(/≥/g, " ni kubwa kuliko au sawa na ")
+    .replace(/≠/g, " si sawa na ")
+    .replace(/Δ/g, " delta ")
+    .replace(/Σ/g, " jumla ya ")
+    .replace(/π/g, " pai ")
+    .replace(/μ/g, " mikro ")
+    .replace(/°/g, " digrii ")
+    .replace(/%/g, " asilimia ")
+    .replace(/&/g, " na ")
+    .replace(/•/g, " ")
+    .replace(/£\s*(\d+(?:[.,]\d+)?)/g, " pauni $1 ")
+    .replace(/€\s*(\d+(?:[.,]\d+)?)/g, " euro $1 ")
+    .replace(/\$\s*(\d+(?:[.,]\d+)?)/g, " dola $1 ")
+    .replace(/£/g, " pauni ")
+    .replace(/€/g, " euro ")
+    .replace(/\$/g, " dola ")
+    .replace(/=/g, " sawa na ")
+    .replace(/\+/g, " pamoja na ")
+    .replace(/\^/g, " kipeo cha ")
+    .replace(/∞/g, " isiyo na kikomo ")
+    .replace(/∈/g, " iko ndani ya ")
+    .replace(/∠/g, " pembe ")
+    .replace(/△/g, " pembetatu ")
+    .replace(/⊥/g, " pembeni ")
+    .replace(/∥/g, " sambamba ")
+    .replace(/⇒/g, " inaashiria ")
+    .replace(/⇔/g, " ikimaanisha ")
+    .replace(/½/g, " nusu ")
+    .replace(/¼/g, " robo ")
+    .replace(/¾/g, " robo tatu ")
+    .replace(/[“”«»"]/g, " ")
+    .replace(/[|_]/g, " ");
+  out = out.replace(/(\w)-(\d)/g, "$1 $2");
+  return out
+    .replace(/[ \t]+/g, " ")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/\.{2,}/g, ".")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
+    .trim();
+}
+
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }

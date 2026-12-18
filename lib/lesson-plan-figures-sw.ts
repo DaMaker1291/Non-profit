@@ -1,0 +1,206 @@
+import type { FigureSpec } from "./types";
+
+/** Swahili versions of the plan figure shown beside the Swahili lesson audio.
+ *  Geometry and numbers match the English plan figure; only labels and the
+ *  caption are translated into school Swahili. */
+export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; readonly caption: string }> = {
+  multiplication: {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 3, label: "3" }],
+      heightParts: [{ units: 4, label: "4" }],
+      emphasis: ["12"],
+    },
+    caption:
+      "Safu nne za viti vitatu, vimechorwa kama mstatili. Eneo lake ni 3 × 4 = 12, na kugeuza mstatili huo huo kwa ubavu kunatoa 4 × 3 — viti kumi na mbili vilevile, ndiyo sababu mpangilio wa vigawo haubadilishi zao.",
+  },
+  negatives: {
+    spec: { kind: "number-line", min: -6, max: 10, from: 5, to: 8 },
+    caption:
+      "Anza kwenye 5. Kutoa −3 ni kuondoa mwendo wa kushoto, kwa hiyo safari inakwenda KULIA hadi 8 — mwelekeo hubadilika kwa sababu ya ishara.",
+  },
+  fractions: {
+    spec: { kind: "pie", sectorDegrees: 270, label: "3/4", slices: 4 },
+    caption:
+      "Sehemu tatu za robo ya kizima kimoja. Mduara ni 1. Sehemu iliyotiwa rangi ni tatu kati ya vipande vinne sawa. Robo ni kipande kimoja. Vitatu hutengeneza 3/4. Vinne vingejaza mduara.",
+  },
+  "fraction-ops": {
+    spec: { kind: "pie", sectorDegrees: 240, slices: 6, label: "2/3 = 4/6", showDegrees: false },
+    caption:
+      "2/3 zilizokatwa katika sehemu za sita: kiasi hicho hicho kilichotiwa rangi ni vipande vinne kati ya sita sawa, kwa sababu kukata kila 1/3 kwa nusu huongeza hesabu mara mbili na kupunguza ukubwa kwa nusu. Kwa hiyo 2/3 = 4/6 — na sasa 5/6 inaweza kujumlishwa moja kwa moja, kwa sababu zote zinahesabiwa kwa sita.",
+  },
+  "factors-primes": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 6, label: "6" }],
+      heightParts: [{ units: 6, label: "6" }],
+    },
+    caption:
+      "Mstatili wa 6 kwa 6 una eneo 36: 6 × 6 = 36, kwa hiyo 6 ni kigawo cha 36 mara mbili. Jozi nyingine za vigawo ni 1 × 36, 2 × 18, 3 × 12 na 4 × 9; kila jozi huzidisha kupata 36, na uandikaji wake kama zao la namba za kwanza ni 2² × 3².",
+  },
+  "order-ops": {
+    spec: {
+      kind: "flow",
+      nodes: [
+        { id: "expression", label: "3 + 4 × 2²", kind: "start" },
+        { id: "indices", label: "vipeo kwanza", detail: "2² = 4" },
+        { id: "multiply", label: "kisha zidisha", detail: "4 × 4 = 16" },
+        { id: "add", label: "kisha jumlisha", detail: "3 + 16 = 19", kind: "end" },
+      ],
+      edges: [
+        { from: "expression", to: "indices" },
+        { from: "indices", to: "multiply" },
+        { from: "multiply", to: "add" },
+      ],
+    },
+    caption:
+      "Mpangilio wa shughuli ni mpangilio, si orodha: usemi uleule hutoa 19 wakati kipeo kinahesabiwa kwanza, kisha kuzidisha, na mwisho kujumlisha. Kubadilisha mpangilio huo hutoa jibu tofauti, ndiyo sababu mfululizo umechorwa kushoto kwenda kulia kuelekea chini.",
+  },
+  "indices-intro": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 2, label: "x" }],
+      heightParts: [{ units: 2, label: "x" }],
+    },
+    caption:
+      "Mraba wa upande x una eneo x²: x × x = x². Kuzidisha vipeo vya msingi uleule hujumlisha vipeo, na kipeo cha kipeo huzidisha vipeo.",
+  },
+  "algebra-expressions": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 1, label: "x" }, { units: 4, label: "4" }],
+      heightParts: [{ units: 3, label: "3" }],
+    },
+    caption:
+      "3(x + 4) kama eneo: safu tatu, kila moja ina x na 4. Sehemu zinasomeka 3x na 12 — 12 ni muhula unaoachwa mtu anapoandika 3x + 4.",
+  },
+  "algebra-expand": {
+    spec: {
+      kind: "rectangle",
+      heightParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      widthParts: [{ units: 1, label: "x" }, { units: 2, label: "2" }],
+    },
+    caption:
+      "(x + 3)(x + 2) imechorwa kama sehemu nne: x², 2x, 3x na 6. Muhula wa kati wa jibu ni sehemu mbili za kuvuka zilizojumlishwa, na kuacha moja wapo ndiyo hasa jinsi x² + 6 inavyoonekana badala yake.",
+  },
+  "linear-equations": {
+    spec: { kind: "balance", left: { bags: 3, units: 5 }, right: { bags: 0, units: 20 } },
+    caption:
+      "3x + 5 = 20 kama mizani: mifuko mitatu na 5 upande mmoja dhidi ya 20 upande mwingine. Ondoa 5 pande zote mbili, na mifuko mitatu inabaki na 15 — kwa hiyo mfuko mmoja ni 5.",
+  },
+  coordinates: {
+    spec: {
+      kind: "axes",
+      xMin: -1,
+      xMax: 4,
+      yMin: -1,
+      yMax: 6,
+      points: [{ at: [0, 1] }, { at: [1, 3] }, { at: [2, 5] }],
+      lines: [{ from: [-1, -1], to: [2.5, 6] }],
+    },
+    caption:
+      "y = 2x + 1 imechorwa: kutoka (0, 1) kila hatua ya 1 kulia husogea 2 juu, kwa hiyo pointi ziko kwenye mstari mmoja ulionyooka. Mstari uliopinda ungekuwa kosa la hesabu kwenye jedwali, si ugunduzi.",
+  },
+  "straight-lines": {
+    spec: {
+      kind: "axes",
+      xMin: -1,
+      xMax: 4,
+      yMin: -3,
+      yMax: 6,
+      lines: [{ from: [-1, -3], to: [3, 5] }],
+      points: [{ at: [0, -1], label: "c" }],
+      gradient: { from: [1, 1], to: [3, 5] },
+    },
+    caption:
+      "y = 2x − 1 na pembetatu ya kupanda/kwenda mbele imechorwa juu yake: 2 mbele na 4 juu, kwa hiyo mteremko ni 4 ÷ 2 = 2. Mstari hukutana na shoka la wima kwenye c, hatua moja chini ya sifuri — hiyo ni namba iliyo baada ya x, si mahali unapokutana na shoka lingine.",
+  },
+  quadratics: {
+    spec: {
+      kind: "axes",
+      xMin: -6,
+      xMax: 1,
+      yMin: -2,
+      yMax: 8,
+      curve: { a: 1, b: 5, c: 6 },
+      points: [{ at: [-2, 0] }, { at: [-3, 0] }],
+      lines: [{ from: [-2.5, -2], to: [-2.5, 8], dashed: true }],
+    },
+    caption:
+      "y = x² + 5x + 6 imechorwa kutoka vizidishi vyake: inavuka shoka la mlalo kwenye −2 na −3, mizizi miwili ambayo utenganishaji kwa vigawo hutoa, na hugeuka kwenye mstari wa vitone katikati kabisa. Jozi ya majibu isiyo na mkato huo ni jozi ambayo aljebra iliikosea.",
+  },
+  surds: {
+    spec: { kind: "surd-square", total: 50, parts: 25 },
+    caption:
+      "Mraba wa eneo 50 uliokatwa katika miraba 25 sawa: kila mraba mdogo una eneo 2, kwa hiyo upande wake ni √2, na mraba mkubwa una vitano vyake kwenye kila ubavu. Ndiyo sababu √50 = 5√2 — mzizi ni ubavu wa mraba, umechorwa.",
+  },
+  "completing-square": {
+    spec: {
+      kind: "rectangle",
+      heightParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      widthParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      emphasis: ["9"],
+    },
+    caption:
+      "x² + 6x imechorwa kama umbo: mraba wa x kwa x pamoja na vipande viwili vya 3 kwa x (3x kila kimoja), na pengo mahali visipokutana. 9 iliyotiwa alama ni kona inayoifunga, kwa hiyo x² + 6x + 9 = (x + 3)².",
+  },
+  "electricity-circuits": {
+    spec: {
+      kind: "axes",
+      xMin: 0,
+      xMax: 5,
+      yMin: 0,
+      yMax: 12,
+      lines: [{ from: [0, 0], to: [4, 8] }],
+      gradient: { from: [0, 0], to: [4, 8] },
+    },
+    caption:
+      "Grafu ya mkondo dhidi ya tofauti ya uwezo kwa kikinzanishi kisichobadilika: mstari hupita kwenye kipenyo na ni ulionyooka, kwa hiyo V ni sawia na I. Mteremko wa mstari huu ni ukinzani (8 V ÷ 4 A = 2 Ω).",
+  },
+  "moles-calcs": {
+    spec: { kind: "chem", variant: "mole" },
+    caption:
+      "Moli moja ya maji ina molekuli 6.02 × 10²³ na ina uzito wa 18 g. Moli ni hesabu ya chembe, si uzito; uzito wa moli ni daraja kati ya hesabu na mizani.",
+  },
+  "equations-stoich": {
+    spec: {
+      kind: "particles",
+      left: [{ atoms: ["H", "H"], count: 2 }, { atoms: ["O", "O"], count: 1 }],
+      right: [{ atoms: ["O", "H", "H"], count: 2 }],
+    },
+    caption:
+      "2H₂ + O₂ → 2H₂O kama chembe. Kushoto: molekuli mbili za hidrojeni (atomi nne za H) na molekuli moja ya oksijeni (atomi mbili za O). Kulia: molekuli mbili za maji, kila moja ina O moja na H mbili — H nne na O mbili tena. Atomi zimepangwa upya, hazijaumbwa wala kuharibiwa; kizidishi 2 huongeza hesabu ya molekuli mara mbili, ndiyo sababu hesabu ya atomi haibadiliki.",
+  },
+  "energy-changes": {
+    spec: { kind: "energy-profile", reaction: "H₂ + Cl₂ → 2HCl", activation: 150, delta: -185 },
+    caption:
+      "Profaili ya mmenyuko kwa H₂ + Cl₂ → 2HCl, ya mfano na si kwa kipimo. Shoka la wima ni nishati; R ni vitu vinavyotikia na P ni bidhaa. Kilele ni hali ya mpito, na Eₐ ni nishati ya uanzishaji — kizuizi ambacho mgongano lazima upite. P iko chini ya R, kwa hiyo bidhaa zina enthalpi ndogo: ΔH ni hasi na mmenyuko ni wa kutoa joto. Kizuizi kimechorwa kuonyesha wazo, si thamani iliyopimwa.",
+  },
+  cells: {
+    spec: { kind: "cell", variant: "plant" },
+    caption:
+      "Seli ya mmea, ya mfano na si kwa kipimo. 1 kiini, kinachoshikilia DNA; 2 sitoplazimu, ambako athari nyingi hufanyika; 3 vakuoli kubwa la kudumu; 4 kloroplasti, inayoshikilia klorofili; 5 mitochondria, ambapo upumuaji wa aerobiki hutoa nishati; 6 ukutaseli wa selulosi, nje ya kiwamboseli. Ukutaseli hutoa umbo na msaada; kiwamboseli kilicho ndani kidogo ni kizuizi kinachochagua kinachoingia na kutoka.",
+  },
+  photosynthesis: {
+    spec: {
+      kind: "axes",
+      xMin: 0,
+      xMax: 10,
+      yMin: 0,
+      yMax: 8,
+      xLabel: "ukali wa mwanga",
+      yLabel: "kasi ya usanisinuru",
+      points: [{ at: [0, 0] }, { at: [2, 3] }, { at: [4, 5] }, { at: [6, 6] }, { at: [8, 6] }, { at: [10, 6] }],
+    },
+    caption:
+      "Kasi ya usanisinuru dhidi ya ukali wa mwanga. Pointi hupanda wakati mwanga ni kikwazo, kisha hutambaa: baada ya hapo kipengele kingine, kama kaboni dioksidi au halijoto, ndicho kinachozuia.",
+  },
+};
+
+export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
+  conceptId: string,
+  figure: T | null | undefined,
+): T | { readonly spec: FigureSpec; readonly caption: string } | null | undefined {
+  if (!figure) return figure;
+  return SWAHILI_PLAN_FIGURES[conceptId] ?? figure;
+}

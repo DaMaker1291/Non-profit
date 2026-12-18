@@ -87,7 +87,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       kind: "maths.area-model",
       body:
         "Gridi ya mraba mia moja ina miraba kumi na tano iliyotiwa rangi, ambayo ni 15% ya kizima. Inaonyesha kwamba 15% ya 40 ni 6 kwa sababu kila mraba mmoja wa asilimia una thamani ya 0.4.",
-      notation: "15% of 40 = 6",
+      notation: "15% ya 40 = 6",
       caption:
         "Miraba kumi na tano kati ya mia moja ni kumi na tano ya mia. Ikitekelezwa kwa arobaini, kila mraba una thamani ya 0.4. Kumi na tano kati ya hizo hufanya 6.",
       figure: {
@@ -112,7 +112,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body: "15% ya 40 inaweza kugawanywa kuwa 10% na 5%, ambazo ni rahisi kuhesabu. Inasema kwamba 10% ya 40 ni 4, 5% ya 40 ni 2, na 4 + 2 = 6.",
-      notation: "15% of 40 = 10% + 5% = 4 + 2 = 6",
+      notation: "15% ya 40 = 10% + 5% = 4 + 2 = 6",
       caption:
         "Kumi kwa asilimia ni moja ya kumi ya kiasi. Tano kwa asilimia ni nusu ya hiyo. Njia ya kugawanya na kizidishi 0.15 vinakubaliana.",
     },

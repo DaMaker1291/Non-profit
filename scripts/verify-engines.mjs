@@ -19401,6 +19401,56 @@ console.log("▸ Swahili draft lessons");
     sw.SWAHILI_LESSONS.every((lesson) => sw.swahiliLessonFor(lesson.conceptId) === lesson),
     "the Swahili lookup returns the same lesson object",
   );
+  ok(
+    sw.swahiliNextLesson(expected[0])?.conceptId === expected[1] &&
+      sw.swahiliPreviousLesson(expected[1])?.conceptId === expected[0] &&
+      sw.swahiliPreviousLesson(expected[0]) === null &&
+      sw.swahiliNextLesson(expected[expected.length - 1]) === null,
+    "Swahili next and previous links stay inside the Swahili sequence",
+  );
+  const verify = require("../.verify/lesson-verify.js");
+  const swTaughtProblems = [];
+  for (const lesson of sw.SWAHILI_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      swTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) swTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) swTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) swTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) swTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) swTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) swTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    swTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    swTaughtProblems.length === 0,
+    `every Swahili draft has the full question-first taught path${swTaughtProblems.length ? `: ${swTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const swTermDocs = `${fs.readFileSync("reports/SWAHILI_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/SWAHILI_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const swMissingTerms = new Set();
+  for (const lesson of sw.SWAHILI_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!swTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) swMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    swMissingTerms.size === 0,
+    `every Swahili taught key term is recorded in reports/SWAHILI_SOURCES.md or reports/SWAHILI_REVIEW.md${swMissingTerms.size ? `: ${[...swMissingTerms].slice(0, 12).join(", ")}` : ""}`,
+  );
 }
 
 console.log("▸ French draft lessons");
@@ -20657,8 +20707,8 @@ console.log("▸ Vietnamese draft lessons");
   const viHtmlSource = fs.readFileSync(path.join(process.cwd(), "lib/lesson-html.tsx"), "utf8");
   ok(
     viConceptsPage.includes('lessonLang === "vi" ? "Cách dùng bài học này"') &&
-      viConceptsPage.includes('lessonLang === "vi" ? undefined : frameFigureFor(c.id)') &&
-      viHtmlSource.includes('language === "vi" ? undefined : frameFigureFor(conceptId)') &&
+      viConceptsPage.includes('lessonLang === "vi" ? undefined : frameFigureFor(c.id, lessonLang)') &&
+      viHtmlSource.includes('language === "vi" ? undefined : frameFigureFor(conceptId, language)') &&
       viHtmlSource.includes("bài học tiếng Việt (bản nháp)"),
     "Vietnamese pages do not show the English frame-figure description or English lesson title",
   );

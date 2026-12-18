@@ -72,7 +72,9 @@ export function gradeStructuredAssessment(
       ? localizeStructuredFrench(grade)
       : language === "pt"
         ? localizeStructuredPortuguese(grade)
-        : grade;
+        : language === "sw"
+          ? localizeStructuredSwahili(grade)
+          : grade;
 }
 
 /** The structured marker writes its generic criterion text in English. A
@@ -216,6 +218,54 @@ function localizeStructuredPortuguese(grade: StructuredGrade): StructuredGrade {
         ...criterion,
         label: labelPt(criterion.label),
         why: whyPt(criterion.why),
+      })),
+    })),
+  };
+}
+
+/** Same contract as the Spanish, French and Portuguese localisers: the
+ *  surrounding verdict and generic criterion text must be Swahili, while
+ *  authored labels already in Swahili pass through unchanged. */
+function localizeStructuredSwahili(grade: StructuredGrade): StructuredGrade {
+  const exact: Record<string, string> = {
+    "correct answer": "jibu sahihi",
+    "No answer was given.": "Hakuna jibu lililotolewa.",
+    "The answer is correct.": "Jibu ni sahihi.",
+    "The answer is not correct.": "Jibu si sahihi.",
+    "No working was shown, so the method mark could not be awarded.":
+      "Hakuna kazi iliyoonyeshwa, kwa hiyo alama ya mbinu haikuweza kutolewa.",
+    "This cell was left blank.": "Kisanduku hiki kiliachwa wazi.",
+    "The value in this cell is correct.": "Thamani katika kisanduku hiki ni sahihi.",
+    "The value in this cell is not correct.": "Thamani katika kisanduku hiki si sahihi.",
+    "This cell is not correct.": "Kisanduku hiki si sahihi.",
+  };
+  const whySw = (why: string): string => {
+    if (exact[why]) return exact[why];
+    const missingUnit = /^The answer is missing its unit \((.+)\)\.$/.exec(why);
+    if (missingUnit) return `Jibu halina kipimo chake (${missingUnit[1]}).`;
+    const workingShows = /^The working shows (.+)\.$/.exec(why);
+    if (workingShows) return `Kazi inaonyesha ${workingShows[1]}.`;
+    const workingMismatch = /^The working does not match a form of (.+) this question can check\.$/.exec(why);
+    if (workingMismatch) return `Kazi hailingani na namna yoyote ya ${workingMismatch[1]} ambayo swali hili linaweza kukagua.`;
+    const includes = /^The response includes (.+)\.$/.exec(why);
+    if (includes) return `Jibu linajumuisha ${includes[1]}.`;
+    const notIncludes = /^The response does not include (.+)\.$/.exec(why);
+    if (notIncludes) return `Jibu halijumuishi ${notIncludes[1]}.`;
+    return why;
+  };
+  const labelSw = (label: string): string => {
+    if (exact[label]) return exact[label];
+    const cell = /^cell (\d+)$/.exec(label);
+    return cell ? `kisanduku ${cell[1]}` : label;
+  };
+  return {
+    ...grade,
+    parts: grade.parts.map((part) => ({
+      ...part,
+      criteria: part.criteria.map((criterion) => ({
+        ...criterion,
+        label: labelSw(criterion.label),
+        why: whySw(criterion.why),
       })),
     })),
   };

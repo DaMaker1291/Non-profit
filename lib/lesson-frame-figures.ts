@@ -15,6 +15,8 @@
 // suite can assert the specs and the browser can measure the drawn labels.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { SWAHILI_FRAME_FIGURES } from "./lesson-frame-figures-sw";
+
 /** Two prices side by side: the same cut, a different starting amount. */
 export interface PriceCardsSpec {
   readonly kind: "price-cards";
@@ -1523,6 +1525,7 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
   },
 };
 
-export function frameFigureFor(conceptId: string): FrameFigure | undefined {
+export function frameFigureFor(conceptId: string, language = "en"): FrameFigure | undefined {
+  if (language === "sw") return SWAHILI_FRAME_FIGURES[conceptId] ?? FRAME_FIGURES[conceptId];
   return FRAME_FIGURES[conceptId];
 }

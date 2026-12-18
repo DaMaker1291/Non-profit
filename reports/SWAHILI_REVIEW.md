@@ -1,6 +1,7 @@
 # Swahili draft review — 24 full authored lessons
 
-Date: 15 December 2026.
+Date: 15 December 2026 (draft lessons); 18 December 2026 (question-first taught
+path and machine audio).
 
 **This is a draft, not a finished translation.** No native Swahili-speaking
 teacher has read these lessons. Do not describe them as ready, finished,
@@ -8,12 +9,31 @@ verified or usable. The English lessons remain the reviewed source; the Swahili
 files are a research-based machine draft with the English word kept in brackets
 where no settled school term was confirmed.
 
+- Taught path: each of the 24 lessons now carries the same question-first taught
+  structure as the English and Portuguese lessons (try-it before each rule,
+  worked step, marked checks, recap). The taught text lives in
+  `lib/lessons/authored/sw/taught-01.ts` to `taught-12.ts` and uses only terms
+  already recorded in `reports/SWAHILI_SOURCES.md` or this review file.
+- Machine audio: every lesson has recorded Swahili audio frames rendered with
+  the Piper voice `sw_CD-lanfrica-medium` from
+  `https://huggingface.co/rhasspy/piper-voices/tree/main/sw/sw_CD/lanfrica/medium`.
+  There are 530 clips under `public/audio/sw` (525 lesson frames, 20–23 per
+  lesson, plus 5 marked-check instruction clips), with the audit in
+  `audit/swahili-audio.json`. The clips are computer-generated and no native
+  Swahili speaker has checked or listened to them.
+- The visible draft line on Swahili pages is the Swahili sentence only:
+  `Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua.` The
+  English repeat is hidden for Swahili so English does not leak into the
+  Swahili pages.
+
 - Lesson files: `lib/lessons/authored/sw/<concept>.ts`
 - Sources and glossary: `reports/SWAHILI_SOURCES.md`
 - App order: the same 24 concepts as the English authored set, in genome order.
-- Every page also carries the visible bilingual line:
-  `Rasimu ya Kiswahili: bado mwalimu asilia wa Kiswahili hajakagua.`
-  `The Swahili is a draft awaiting a native Swahili teacher check.`
+- Lesson figures, plan/audio figure captions and axis labels are localized for
+  Swahili in `lib/lesson-frame-figures-sw.ts` and `lib/lesson-plan-figures-sw.ts`.
+- British/SI symbols (`cm`, `kg`, `kJ`, `mol`, `ohm`) and the school loanword
+  `mitochondria` remain as notation/organelle vocabulary for the biology and
+  chemistry teacher to confirm.
 
 ## How to review
 
@@ -63,8 +83,9 @@ where no settled school term was confirmed.
 - No native Swahili speaker has read any of the 24 lessons.
 - No Kenyan or Tanzanian subject teacher has approved a term list.
 - No learner has used the Swahili version; there is no learning-gain claim.
-- The Swahili lesson has no recorded Swahili audio. The read-aloud button uses
-  the device's speech engine and may have no Swahili voice.
+- The Swahili audio is a machine voice, not a human recording. No native
+  Swahili speaker has listened to the 530 clips for pronunciation, stress or
+  natural phrasing, and no clips were played aloud on the build machine.
 - The English lesson remains the source for the marked answer keys. The Swahili
   draft keeps every English accepted answer and adds Swahili word variants where
   the answer is a word; numeric and symbolic keys are unchanged.

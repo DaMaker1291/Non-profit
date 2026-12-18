@@ -320,7 +320,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         "Huweka kila kigawo sawa na sifuri na hutoa mizizi yote miwili.",
       ],
       check: {
-        accepted: ["x = 2 or x = 5", "x=2 or x=5", "2 or 5", "2, 5", "x = 2 au x = 5", "x=2 au x=5", "2 au 5"],
+        accepted: ["x = 2 au x = 5", "x=2 au x=5", "2 au 5", "x = 2 or x = 5", "x=2 or x=5", "2 or 5", "2, 5"],
       },
     },
     {
@@ -334,7 +334,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         "Hutafsiri kibaguzi hasi kama hakuna mizizi halisi.",
       ],
       check: {
-        accepted: ["no real roots", "0 real roots", "zero real roots", "hakuna mizizi halisi", "mizizi halisi 0", "mizizi halisi sifuri"],
+        accepted: ["hakuna mizizi halisi", "mizizi halisi 0", "mizizi halisi sifuri", "no real roots", "0 real roots", "zero real roots"],
       },
     },
     {

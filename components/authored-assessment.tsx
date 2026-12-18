@@ -66,6 +66,7 @@ export function AssessmentBlock({
   const es = language === "es";
   const fr = language === "fr";
   const pt = language === "pt";
+  const sw = language === "sw";
   const ar = language === "ar";
   const hi = language === "hi";
   const bn = language === "bn";
@@ -217,7 +218,7 @@ export function AssessmentBlock({
   const atEnd = step >= total - 1;
   const hasGradable = markedCount > 0;
   return (
-    <section ref={sectionRef} className="card" style={{ marginBottom: 18 }} aria-label={language === "es" ? "Evaluación independiente" : language === "pt" ? "Avaliação independente" : language === "fr" ? "Évaluation autonome" : language === "ar" ? "التقييم المستقل" : language === "hi" ? "स्वतंत्र मूल्यांकन" : language === "bn" ? "স্বতন্ত্র মূল্যায়ন" : language === "id" ? "Asesmen mandiri" : vi ? "Đánh giá độc lập" : language === "am" ? "ገለልተኛ ግምገማ" : language === "ha" ? "Kimantawa mai zaman kanta" : language === "sw" ? "Tathmini ya kujitegemea" : "Marked check"}>
+    <section ref={sectionRef} className="card" style={{ marginBottom: 18 }} aria-label={language === "es" ? "Evaluación independiente" : language === "pt" ? "Avaliação independente" : language === "sw" ? "Tathmini huru" : language === "fr" ? "Évaluation autonome" : language === "ar" ? "التقييم المستقل" : language === "hi" ? "स्वतंत्र मूल्यांकन" : language === "bn" ? "স্বতন্ত্র মূল্যায়ন" : language === "id" ? "Asesmen mandiri" : vi ? "Đánh giá độc lập" : language === "am" ? "ገለልተኛ ግምገማ" : language === "ha" ? "Kimantawa mai zaman kanta" : language === "sw" ? "Tathmini ya kujitegemea" : "Marked check"}>
       <p className="eyebrow" style={{ margin: 0 }}>
         {assessmentEyebrow(language)}
       </p>
@@ -274,6 +275,32 @@ export function AssessmentBlock({
               Nada aqui é avaliado nem registrado. Faça a pergunta, depois abra a resposta modelo
               e a correção para verificar. Para uma pergunta avaliada, use a página gratuita{" "}
               <Link href={`/try/${lesson.conceptId}`}>Tentar uma pergunta avaliada</Link>.
+            </>
+          )
+        ) : language === "sw" ? (
+          activeLearnerId ? (
+            <>
+              Kila swali lazima lifanyiwe kabla ya kitu chochote kufunguka. Linapoweza kukaguliwa,
+              jibu linaingia kwenye kumbukumbu yako; lisipoweza, maelezo ya kusahihisha yanaonyesha
+              kile mwalimu angeangalia, na kulinganisha kazi yako na maelezo hayo ndiyo tathmini.
+            </>
+          ) : anonymous ? (
+            <>
+              Hakuna akaunti inayohitajika.{" "}
+              {hasGradable
+                ? "Maswali ya alama hukaguliwa na seva kwenye wasifu wa faragha usiojulikana wa kifaa hiki, na majibu yako ya alama yanaweza kuhamishiwa kwenye akaunti unapojiunga. "
+                : ""}
+              Majibu yaliyoandikwa hulinganishwa na vigezo vilivyo chini; hayakaguliwi kiotomatiki,
+              na hakuna alama ya mfano inayobuniwa kutoka kwa maneno yako. Jibu la mfano la swali la
+              alama huonekana tu baada ya seva kukagua jaribio lako. Jibu lililoandikwa halikaguliwi:
+              liandike kwanza, kisha fungua jibu la mfano na vigezo ili kupima hoja zako.
+            </>
+          ) : (
+            <>
+              Hakuna kinachokaguliwa wala kuandikwa hapa. Fanya swali, kisha fungua jibu la mfano
+              na mwongozo wa kusahihisha ili kulithibitisha. Kwa swali la alama, tumia ukurasa wa
+              bure wa{" "}
+              <Link href={`/try/${lesson.conceptId}`}>Jaribu swali la alama</Link>.
             </>
           )
         ) : language === "fr" ? (
@@ -499,11 +526,11 @@ export function AssessmentBlock({
         )}
       </p>
       {waitingForAccount && (
-        <p className="small muted" role="status">{es ? "Comprobando la cuenta de este dispositivo antes de corregir…" : pt ? "Verificando a conta deste aparelho antes da correção…" : fr ? "Vérification du compte de cet appareil avant la correction…" : ar ? "جارٍ التحقق من حساب هذا الجهاز قبل التصحيح…" : hi ? "अंकन से पहले इस डिवाइस का खाता जाँचा जा रहा है…" : bn ? "নম্বর দেওয়ার আগে এই ডিভাইসের অ্যাকাউন্ট দেখা হচ্ছে…" : id ? "Memeriksa akun perangkat ini sebelum menilai…" : vi ? "Đang kiểm tra tài khoản của thiết bị này trước khi chấm…" : am ? "ይህን መሣሪያ መለያ ከመመዝገቡ በፊት በመመርመር ላይ…" : ha ? "Ana duba asusun wannan na'ura kafin a ba da maki…" : "Checking this device's account before marking…"}</p>
+        <p className="small muted" role="status">{es ? "Comprobando la cuenta de este dispositivo antes de corregir…" : pt ? "Verificando a conta deste aparelho antes da correção…" : sw ? "Inakagua akaunti ya kifaa hiki kabla ya kusahihisha…" : fr ? "Vérification du compte de cet appareil avant la correction…" : ar ? "جارٍ التحقق من حساب هذا الجهاز قبل التصحيح…" : hi ? "अंकन से पहले इस डिवाइस का खाता जाँचा जा रहा है…" : bn ? "নম্বর দেওয়ার আগে এই ডিভাইসের অ্যাকাউন্ট দেখা হচ্ছে…" : id ? "Memeriksa akun perangkat ini sebelum menilai…" : vi ? "Đang kiểm tra tài khoản của thiết bị này trước khi chấm…" : am ? "ይህን መሣሪያ መለያ ከመመዝገቡ በፊት በመመርመር ላይ…" : ha ? "Ana duba asusun wannan na'ura kafin a ba da maki…" : "Checking this device's account before marking…"}</p>
       )}
       {total > 1 && (
         <p className="small muted assessment-progress" role="status" aria-live="polite">
-          {es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : fr ? `Question ${step + 1} sur ${total}` : ar ? `السؤال ${step + 1} من ${total}` : hi ? `प्रश्न ${step + 1} में से ${total}` : bn ? `প্রশ্ন ${step + 1} / ${total}` : id ? `Pertanyaan ${step + 1} dari ${total}` : vi ? `Câu hỏi ${step + 1} / ${total}` : am ? `ጥያቄ ${step + 1} ከ${total}` : ha ? `Tambaya ${step + 1} cikin ${total}` : `Question ${step + 1} of ${total}`}
+          {es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : sw ? `Swali ${step + 1} kati ya ${total}` : fr ? `Question ${step + 1} sur ${total}` : ar ? `السؤال ${step + 1} من ${total}` : hi ? `प्रश्न ${step + 1} में से ${total}` : bn ? `প্রশ্ন ${step + 1} / ${total}` : id ? `Pertanyaan ${step + 1} dari ${total}` : vi ? `Câu hỏi ${step + 1} / ${total}` : am ? `ጥያቄ ${step + 1} ከ${total}` : ha ? `Tambaya ${step + 1} cikin ${total}` : `Question ${step + 1} of ${total}`}
         </p>
       )}
       <div className={`assessment-result ${passed ? "is-pass" : "is-fail"}`} data-assessment-result="1" role="status" aria-live="polite" hidden={!summaryText}>
@@ -534,8 +561,8 @@ export function AssessmentBlock({
         <div className="assessment-step-nav">
           <p className="small muted" style={{ margin: 0 }}>
             {atEnd
-              ? es ? "Esta es la última pregunta." : pt ? "Esta é a última pergunta." : fr ? "C'est la dernière question." : ar ? "هذا هو السؤال الأخير." : hi ? "यह अंतिम प्रश्न है।" : bn ? "এটি শেষ প্রশ্ন।" : id ? "Ini pertanyaan terakhir." : vi ? "Đây là câu hỏi cuối cùng." : am ? "ይህ የመጨረሻው ጥያቄ ነው።" : ha ? "Wannan shi ne tambaya ta ƙarshe." : "That is the last question."
-              : es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : fr ? `Question ${step + 1} sur ${total}` : ar ? `السؤال ${step + 1} من ${total}` : hi ? `प्रश्न ${step + 1} में से ${total}` : bn ? `প্রশ্ন ${step + 1} / ${total}` : id ? `Pertanyaan ${step + 1} dari ${total}` : vi ? `Câu hỏi ${step + 1} / ${total}` : am ? `ጥያቄ ${step + 1} ከ${total}` : ha ? `Tambaya ${step + 1} cikin ${total}` : `Question ${step + 1} of ${total}`}
+              ? es ? "Esta es la última pregunta." : pt ? "Esta é a última pergunta." : sw ? "Hili ni swali la mwisho." : fr ? "C'est la dernière question." : ar ? "هذا هو السؤال الأخير." : hi ? "यह अंतिम प्रश्न है।" : bn ? "এটি শেষ প্রশ্ন।" : id ? "Ini pertanyaan terakhir." : vi ? "Đây là câu hỏi cuối cùng." : am ? "ይህ የመጨረሻው ጥያቄ ነው።" : ha ? "Wannan shi ne tambaya ta ƙarshe." : "That is the last question."
+              : es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : sw ? `Swali ${step + 1} kati ya ${total}` : fr ? `Question ${step + 1} sur ${total}` : ar ? `السؤال ${step + 1} من ${total}` : hi ? `प्रश्न ${step + 1} में से ${total}` : bn ? `প্রশ্ন ${step + 1} / ${total}` : id ? `Pertanyaan ${step + 1} dari ${total}` : vi ? `Câu hỏi ${step + 1} / ${total}` : am ? `ጥያቄ ${step + 1} ከ${total}` : ha ? `Tambaya ${step + 1} cikin ${total}` : `Question ${step + 1} of ${total}`}
           </p>
           <div className="actions" style={{ margin: 0 }}>
             <button
@@ -544,7 +571,7 @@ export function AssessmentBlock({
               disabled={step === 0}
               onClick={() => setStep((s) => Math.max(0, s - 1))}
             >
-              {es ? "← Atrás" : pt ? "← Voltar" : fr ? "← Retour" : ar ? "→ السابق" : hi ? "← पीछे" : bn ? "← পেছনে" : id ? "← Kembali" : vi ? "← Quay lại" : am ? "← በስተኋላ" : ha ? "← Baya" : "← Back"}
+              {es ? "← Atrás" : pt ? "← Voltar" : sw ? "← Rudi" : fr ? "← Retour" : ar ? "→ السابق" : hi ? "← पीछे" : bn ? "← পেছনে" : id ? "← Kembali" : vi ? "← Quay lại" : am ? "← በስተኋላ" : ha ? "← Baya" : "← Back"}
             </button>
             <button
               type="button"
@@ -552,7 +579,7 @@ export function AssessmentBlock({
               disabled={atEnd}
               onClick={() => setStep((s) => Math.min(total - 1, s + 1))}
             >
-              {es ? "Siguiente pregunta →" : pt ? "Próxima pergunta →" : fr ? "Question suivante →" : ar ? "السؤال التالي ←" : hi ? "अगला प्रश्न →" : bn ? "পরের প্রশ্ন →" : id ? "Pertanyaan berikutnya →" : vi ? "Câu hỏi tiếp theo →" : am ? "ቀጣይ ጥያቄ →" : ha ? "Tambaya ta gaba →" : "Next question →"}
+              {es ? "Siguiente pregunta →" : pt ? "Próxima pergunta →" : sw ? "Swali linalofuata →" : fr ? "Question suivante →" : ar ? "السؤال التالي ←" : hi ? "अगला प्रश्न →" : bn ? "পরের প্রশ্ন →" : id ? "Pertanyaan berikutnya →" : vi ? "Câu hỏi tiếp theo →" : am ? "ቀጣይ ጥያቄ →" : ha ? "Tambaya ta gaba →" : "Next question →"}
             </button>
           </div>
         </div>
@@ -603,7 +630,7 @@ function SelfCheck({ item, language = "en" }: { item: AssessmentItem; language?:
   const vi = language === "vi";
   return (
     <details className="authored-answer" style={{ marginTop: 8 }}>
-      <summary className="reading small disclosure-row">{language === "es" ? "Comparar con la respuesta modelo y los criterios" : language === "pt" ? "Comparar com a resposta modelo e os critérios" : language === "fr" ? "Comparer avec la réponse modèle et les critères" : language === "ar" ? "قارن بالإجابة النموذجية والمعايير" : language === "hi" ? "नमूना उत्तर और मानदंडों से तुलना कीजिए" : language === "bn" ? "আদর্শ উত্তর ও নিয়মের সঙ্গে মেলানো" : language === "id" ? "Bandingkan dengan jawaban model dan kriteria" : vi ? "So sánh với đáp án mẫu và tiêu chí chấm" : language === "am" ? "ከምሳሌ መልስና መስፈርቶች ጋር ያወዳድሩ" : language === "ha" ? "Kwatanta da amsar misali da ka'idoji" : "Compare with the model answer and criteria"}</summary>
+      <summary className="reading small disclosure-row">{language === "es" ? "Comparar con la respuesta modelo y los criterios" : language === "pt" ? "Comparar com a resposta modelo e os critérios" : language === "sw" ? "Linganisha na jibu la mfano na vigezo" : language === "fr" ? "Comparer avec la réponse modèle et les critères" : language === "ar" ? "قارن بالإجابة النموذجية والمعايير" : language === "hi" ? "नमूना उत्तर और मानदंडों से तुलना कीजिए" : language === "bn" ? "আদর্শ উত্তর ও নিয়মের সঙ্গে মেলানো" : language === "id" ? "Bandingkan dengan jawaban model dan kriteria" : vi ? "So sánh với đáp án mẫu và tiêu chí chấm" : language === "am" ? "ከምሳሌ መልስና መስፈርቶች ጋር ያወዳድሩ" : language === "ha" ? "Kwatanta da amsar misali da ka'idoji" : "Compare with the model answer and criteria"}</summary>
       <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
         {item.modelAnswer}
       </p>
@@ -654,6 +681,7 @@ function AssessmentRow({
   const es = language === "es";
   const fr = language === "fr";
   const pt = language === "pt";
+  const sw = language === "sw";
   const ar = language === "ar";
   const hi = language === "hi";
   const bn = language === "bn";
@@ -737,7 +765,7 @@ function AssessmentRow({
     try {
       const id = await learnerForSubmission(learnerId, anonymous);
       if (!id) {
-        setError(ar ? "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت." : hi ? "इस डिवाइस पर अभी एक निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। ऑनलाइन होने पर फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।" : id ? "Catatan latihan pribadi tidak dapat dibuka di perangkat ini sekarang. Tidak ada yang dicatat. Coba lagi saat terhubung ke internet." : vi ? "Không thể mở hồ sơ luyện tập riêng tư trên thiết bị này lúc này. Không có gì được ghi lại. Hãy thử lại khi có kết nối mạng." : am ? "በዚህ መሣሪያ ላይ የግል ልምምድ መዝገብ አሁን አልተከፈተም። ምንም አልተመዘገበም። ኢንተርኔት ሲኖር እንደገና ይሞክሩ።" : ha ? "Ba a iya buɗe rikod ɗin aiki na sirri a wannan na'ura a yanzu ba. Ba a rubuta komai ba. Sake ƙoƙari idan ka haɗu da intanet." : pt ? "Não foi possível abrir um registro de prática privado neste aparelho agora. Nada foi registrado. Tente de novo quando estiver conectado." : fr ? "Un carnet d'exercice privé n'a pas pu être ouvert sur cet appareil maintenant. Rien n'a été enregistré. Réessaie quand tu seras connecté." : "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
+        setError(ar ? "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت." : hi ? "इस डिवाइस पर अभी एक निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। ऑनलाइन होने पर फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।" : id ? "Catatan latihan pribadi tidak dapat dibuka di perangkat ini sekarang. Tidak ada yang dicatat. Coba lagi saat terhubung ke internet." : vi ? "Không thể mở hồ sơ luyện tập riêng tư trên thiết bị này lúc này. Không có gì được ghi lại. Hãy thử lại khi có kết nối mạng." : am ? "በዚህ መሣሪያ ላይ የግል ልምምድ መዝገብ አሁን አልተከፈተም። ምንም አልተመዘገበም። ኢንተርኔት ሲኖር እንደገና ይሞክሩ።" : ha ? "Ba a iya buɗe rikod ɗin aiki na sirri a wannan na'ura a yanzu ba. Ba a rubuta komai ba. Sake ƙoƙari idan ka haɗu da intanet." : pt ? "Não foi possível abrir um registro de prática privado neste aparelho agora. Nada foi registrado. Tente de novo quando estiver conectado." : sw ? "Imeshindikana kufungua kumbukumbu ya mazoezi ya faragha kwenye kifaa hiki sasa. Hakuna kilichoandikwa. Jaribu tena ukiwa umeunganishwa." : fr ? "Un carnet d'exercice privé n'a pas pu être ouvert sur cet appareil maintenant. Rien n'a été enregistré. Réessaie quand tu seras connecté." : "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
         return;
       }
       recordedLearner.current = id;
@@ -764,7 +792,7 @@ function AssessmentRow({
       // On the error branch there IS no verdict block, so "check it against the
       // notes below" told the learner to look at something the page had not
       // drawn. Say what is true: nothing was recorded, and the writing is kept.
-      setError(hi ? "यह उत्तर अभी अंकित नहीं हो सका। आपका उत्तर ऊपर है — कुछ भी दर्ज नहीं हुआ। फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই উত্তর যাচাই করা গেল না। আপনার লেখা উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।" : id ? "Jawaban ini tidak dapat dinilai sekarang. Tulisan Anda masih di atas — tidak ada yang dicatat. Coba lagi." : vi ? "Không thể chấm câu trả lời này lúc này. Bài viết của bạn vẫn ở trên — không có gì được ghi lại. Hãy thử lại." : am ? "ይህ መልስ አሁን ሊመዘን አልቻለም። ጽሑፍዎ ከላይ አለ — ምንም አልተመዘገበም። እንደገና ይሞክሩ።" : ha ? "Ba a iya ba da maki ga wannan amsar a yanzu ba. Rubutunka na sama yake — ba a rubuta komai ba. Sake ƙoƙari." : pt ? "Esta resposta não pôde ser avaliada agora. Sua escrita continua acima — nada foi registrado. Tente de novo." : fr ? "Cette réponse n'a pas pu être notée pour l'instant. Ton texte est toujours ci-dessus ; rien n'a été enregistré. Réessaie." : "This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.");
+      setError(hi ? "यह उत्तर अभी अंकित नहीं हो सका। आपका उत्तर ऊपर है — कुछ भी दर्ज नहीं हुआ। फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই উত্তর যাচাই করা গেল না। আপনার লেখা উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।" : id ? "Jawaban ini tidak dapat dinilai sekarang. Tulisan Anda masih di atas — tidak ada yang dicatat. Coba lagi." : vi ? "Không thể chấm câu trả lời này lúc này. Bài viết của bạn vẫn ở trên — không có gì được ghi lại. Hãy thử lại." : am ? "ይህ መልስ አሁን ሊመዘን አልቻለም። ጽሑፍዎ ከላይ አለ — ምንም አልተመዘገበም። እንደገና ይሞክሩ።" : ha ? "Ba a iya ba da maki ga wannan amsar a yanzu ba. Rubutunka na sama yake — ba a rubuta komai ba. Sake ƙoƙari." : pt ? "Esta resposta não pôde ser avaliada agora. Sua escrita continua acima — nada foi registrado. Tente de novo." : sw ? "Jibu hili halikuweza kukaguliwa sasa. Maandishi yako bado yako juu — hakuna kilichoandikwa. Jaribu tena." : fr ? "Cette réponse n'a pas pu être notée pour l'instant. Ton texte est toujours ci-dessus ; rien n'a été enregistré. Réessaie." : "This answer could not be marked just now. Your writing is still above — nothing has been recorded. Try again.");
     } finally {
       setBusy(false);
     }
@@ -786,7 +814,7 @@ function AssessmentRow({
           <strong>{index + 1}.</strong>{" "}
           <span style={{ whiteSpace: "pre-wrap" }}>{item.prompt}</span>
         </p>
-        <SpeakButton text={item.prompt} lang={es ? "es" : pt ? "pt" : fr ? "fr" : ar ? "ar" : hi ? "hi" : bn ? "bn" : id ? "id" : vi ? "vi-VN" : am ? "am" : ha ? "ha" : "en"} label={es ? "Leer pregunta" : pt ? "Ler pergunta" : fr ? "Lire la question" : ar ? "اقرأ السؤال" : hi ? "प्रश्न पढ़िए" : bn ? "প্রশ্ন পড়ুন" : id ? "Baca soal" : vi ? "Đọc câu hỏi" : am ? "ጥያቄውን ያንብቡ" : ha ? "Karanta tambaya" : "Read question"} />
+        <SpeakButton text={item.prompt} lang={es ? "es" : pt ? "pt" : sw ? "sw" : fr ? "fr" : ar ? "ar" : hi ? "hi" : bn ? "bn" : id ? "id" : vi ? "vi-VN" : am ? "am" : ha ? "ha" : "en"} label={es ? "Leer pregunta" : pt ? "Ler pergunta" : sw ? "Soma swali" : fr ? "Lire la question" : ar ? "اقرأ السؤال" : hi ? "प्रश्न पढ़िए" : bn ? "প্রশ্ন পড়ুন" : id ? "Baca soal" : vi ? "Đọc câu hỏi" : am ? "ጥያቄውን ያንብቡ" : ha ? "Karanta tambaya" : "Read question"} />
       </div>
 
       {codeLab && (
@@ -803,7 +831,7 @@ function AssessmentRow({
       {gradable ? (
         <div style={{ marginTop: 8 }}>
           <label className="reading small" htmlFor={`${lesson.conceptId}-${item.id}`}>
-            {es ? "Tu respuesta" : pt ? "Sua resposta" : fr ? "Ta réponse" : ar ? "إجابتك" : hi ? "आपका उत्तर" : bn ? "আপনার উত্তর" : id ? "Jawaban Anda" : vi ? "Câu trả lời của bạn" : am ? "መልስዎ" : ha ? "Amsarka" : "Your answer"}
+            {es ? "Tu respuesta" : pt ? "Sua resposta" : sw ? "Jibu lako" : fr ? "Ta réponse" : ar ? "إجابتك" : hi ? "आपका उत्तर" : bn ? "আপনার উত্তর" : id ? "Jawaban Anda" : vi ? "Câu trả lời của bạn" : am ? "መልስዎ" : ha ? "Amsarka" : "Your answer"}
           </label>
           <div style={{ display: "flex", gap: 8, marginTop: 6, flexWrap: "wrap" }}>
             <input
@@ -831,7 +859,7 @@ function AssessmentRow({
                 onClick={() => void submit()}
                 disabled={busy || waitingForAccount || answer.trim() === "" || !!verdict}
               >
-                {busy ? (es ? "Comprobando…" : pt ? "Conferindo…" : fr ? "Vérification…" : ar ? "جارٍ التحقق…" : hi ? "जाँच हो रही है…" : bn ? "যাচাই হচ্ছে…" : id ? "Memeriksa…" : vi ? "Đang kiểm tra…" : am ? "በመመርመር ላይ…" : ha ? "Ana dubawa…" : "Checking…") : verdict ? (es ? "Respondido" : pt ? "Respondido" : fr ? "Répondu" : ar ? "تمت الإجابة" : hi ? "उत्तर दिया गया" : bn ? "উত্তর দেওয়া হয়েছে" : id ? "Sudah dijawab" : vi ? "Đã trả lời" : am ? "ተመልሷል" : ha ? "An amsa" : "Answered") : (es ? "Comprobar" : pt ? "Conferir" : fr ? "Vérifier" : ar ? "تحقق" : hi ? "जाँचिए" : bn ? "যাচাই করুন" : id ? "Periksa" : vi ? "Kiểm tra" : am ? "ያረጋግጡ" : ha ? "Duba" : "Check")}
+                {busy ? (es ? "Comprobando…" : pt ? "Conferindo…" : sw ? "Inakaguliwa…" : fr ? "Vérification…" : ar ? "جارٍ التحقق…" : hi ? "जाँच हो रही है…" : bn ? "যাচাই হচ্ছে…" : id ? "Memeriksa…" : vi ? "Đang kiểm tra…" : am ? "በመመርመር ላይ…" : ha ? "Ana dubawa…" : "Checking…") : verdict ? (es ? "Respondido" : pt ? "Respondido" : sw ? "Imejibiwa" : fr ? "Répondu" : ar ? "تمت الإجابة" : hi ? "उत्तर दिया गया" : bn ? "উত্তর দেওয়া হয়েছে" : id ? "Sudah dijawab" : vi ? "Đã trả lời" : am ? "ተመልሷል" : ha ? "An amsa" : "Answered") : (es ? "Comprobar" : pt ? "Conferir" : sw ? "Kagua" : fr ? "Vérifier" : ar ? "تحقق" : hi ? "जाँचिए" : bn ? "যাচাই করুন" : id ? "Periksa" : vi ? "Kiểm tra" : am ? "ያረጋግጡ" : ha ? "Duba" : "Check")}
               </button>
             )}
           </div>
@@ -845,23 +873,23 @@ function AssessmentRow({
             <div style={{ marginTop: 10 }} role="status" aria-live="polite" data-assessment-verdict="1">
               <p className="reading" style={{ margin: 0 }}>
                 <strong className={verdict.correct ? "yes" : "no"}>
-                  {verdict.correct ? (es ? "Correcto" : pt ? "Certo" : fr ? "Juste" : ar ? "صحيح" : hi ? "सही" : bn ? "সঠিক" : id ? "Benar" : vi ? "Đúng" : am ? "ትክክል" : ha ? "Daidai" : "Correct") : (es ? "Todavía no" : pt ? "Ainda não" : fr ? "Pas encore" : ar ? "ليس بعد" : hi ? "अभी नहीं" : bn ? "এখনও নয়" : id ? "Belum tepat" : vi ? "Chưa đúng" : am ? "እስካሁን አይደለም" : ha ? "Ba tukuna ba" : "Not yet")}
+                  {verdict.correct ? (es ? "Correcto" : pt ? "Certo" : sw ? "Sahihi" : fr ? "Juste" : ar ? "صحيح" : hi ? "सही" : bn ? "সঠিক" : id ? "Benar" : vi ? "Đúng" : am ? "ትክክል" : ha ? "Daidai" : "Correct") : (es ? "Todavía no" : pt ? "Ainda não" : sw ? "Bado" : fr ? "Pas encore" : ar ? "ليس بعد" : hi ? "अभी नहीं" : bn ? "এখনও নয়" : id ? "Belum tepat" : vi ? "Chưa đúng" : am ? "እስካሁን አይደለም" : ha ? "Ba tukuna ba" : "Not yet")}
                 </strong>{" — "}
                 <span className="small muted">
                   {verdict.duplicate
-                    ? es ? "este nuevo intento actualizó tu comprobación local; la primera respuesta registrada sigue siendo la evidencia" : pt ? "esta nova tentativa atualizou sua verificação local; a primeira resposta registrada continua sendo a evidência" : fr ? "cette nouvelle tentative a mis à jour ta vérification locale ; la première réponse enregistrée reste la preuve" : ar ? "حدّثت هذه المحاولة الجديدة تحققك المحلي؛ وتبقى أول إجابة مسجلة هي الدليل" : hi ? "इस दोहराव ने आपकी स्थानीय जाँच अपडेट की; पहला दर्ज प्रयास ही प्रमाण है" : bn ? "এই আবার চেষ্টা আপনার স্থানীয় যাচাই হালিয়েছে; প্রথম নথিভুক্ত চেষ্টাই প্রমাণ হিসেবে থাকবে" : id ? "percobaan ulang ini memperbarui pemeriksaan lokal Anda; percobaan pertama yang tercatat tetap menjadi bukti" : vi ? "lần thử lại này đã cập nhật kiểm tra cục bộ của bạn; lần thử đầu tiên được ghi vẫn là bằng chứng" : am ? "ይህ ድጋሚ ሙከራ የአካባቢዎን ማረጋገጫ አዘምኗል፤ መጀመሪያ የተመዘገበው ሙከራ ማስረጃ ሆኖ ይቀመጣል" : ha ? "wannan sake ƙoƙarin ya sabunta dubanka na gida; amsar farko da aka rubuta ita ce shaidar" : "this retry updated your local check; the first recorded attempt remains the evidence entry"
+                    ? es ? "este nuevo intento actualizó tu comprobación local; la primera respuesta registrada sigue siendo la evidencia" : pt ? "esta nova tentativa atualizou sua verificação local; a primeira resposta registrada continua sendo a evidência" : sw ? "jaribio hili jipya limesasisha ukaguzi wako wa kifaa; jibu la kwanza lililoandikwa bado ni ushahidi" : fr ? "cette nouvelle tentative a mis à jour ta vérification locale ; la première réponse enregistrée reste la preuve" : ar ? "حدّثت هذه المحاولة الجديدة تحققك المحلي؛ وتبقى أول إجابة مسجلة هي الدليل" : hi ? "इस दोहराव ने आपकी स्थानीय जाँच अपडेट की; पहला दर्ज प्रयास ही प्रमाण है" : bn ? "এই আবার চেষ্টা আপনার স্থানীয় যাচাই হালিয়েছে; প্রথম নথিভুক্ত চেষ্টাই প্রমাণ হিসেবে থাকবে" : id ? "percobaan ulang ini memperbarui pemeriksaan lokal Anda; percobaan pertama yang tercatat tetap menjadi bukti" : vi ? "lần thử lại này đã cập nhật kiểm tra cục bộ của bạn; lần thử đầu tiên được ghi vẫn là bằng chứng" : am ? "ይህ ድጋሚ ሙከራ የአካባቢዎን ማረጋገጫ አዘምኗል፤ መጀመሪያ የተመዘገበው ሙከራ ማስረጃ ሆኖ ይቀመጣል" : ha ? "wannan sake ƙoƙarin ya sabunta dubanka na gida; amsar farko da aka rubuta ita ce shaidar" : "this retry updated your local check; the first recorded attempt remains the evidence entry"
                     : verdict.correct
-                      ? es ? "registrada en este concepto como respuesta autónoma" : pt ? "registrada neste conceito como resposta autônoma" : fr ? "enregistrée sur ce concept comme réponse autonome" : ar ? "مسجلة على هذا المفهوم بوصفها إجابة مستقلة" : hi ? "इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज किया गया" : bn ? "এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত হয়েছে" : id ? "tercatat pada konsep ini sebagai jawaban mandiri" : vi ? "được ghi cho khái niệm này như một câu trả lời tự làm" : am ? "በዚህ ሐሳብ ላይ ገለልተኛ መልስ ሆኖ ተመዝግቧል" : ha ? "an rubuta a wannan ra'ayi a matsayin amsa mai zaman kanta" : "recorded on this concept as an independent answer"
-                      : es ? "registrada como primer intento incorrecto; una evidencia, no un fracaso" : pt ? "registrada como primeira tentativa errada; uma evidência, não um fracasso" : fr ? "enregistrée comme première tentative fausse ; une preuve, pas un échec" : ar ? "مسجلة كمحاولة أولى خاطئة؛ دليل لا فشل" : hi ? "पहले गलत प्रयास के रूप में दर्ज; यह प्रमाण है, विफलता नहीं" : bn ? "প্রথম ভুল চেষ্টা হিসেবে নথিভুক্ত; এটি প্রমাণ, ব্যর্থতা নয়" : id ? "tercatat sebagai percobaan pertama yang salah; ini bukti, bukan kegagalan" : vi ? "được ghi là lần thử đầu tiên chưa đúng; đây là bằng chứng, không phải thất bại" : am ? "መጀመሪያ የተሳሳተ ሙከራ ሆኖ ተመዝግቧል፤ ማስረጃ ነው፣ ውድቀት አይደለም" : ha ? "an rubuta a matsayin yunƙuri na farko da ba daidai ba; shaida ce, ba gazawa ba" : "recorded as a wrong first attempt; evidence, not a failure"}
+                      ? es ? "registrada en este concepto como respuesta autónoma" : pt ? "registrada neste conceito como resposta autônoma" : sw ? "imeandikwa kwenye dhana hii kama jibu huru" : fr ? "enregistrée sur ce concept comme réponse autonome" : ar ? "مسجلة على هذا المفهوم بوصفها إجابة مستقلة" : hi ? "इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज किया गया" : bn ? "এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত হয়েছে" : id ? "tercatat pada konsep ini sebagai jawaban mandiri" : vi ? "được ghi cho khái niệm này như một câu trả lời tự làm" : am ? "በዚህ ሐሳብ ላይ ገለልተኛ መልስ ሆኖ ተመዝግቧል" : ha ? "an rubuta a wannan ra'ayi a matsayin amsa mai zaman kanta" : "recorded on this concept as an independent answer"
+                      : es ? "registrada como primer intento incorrecto; una evidencia, no un fracaso" : pt ? "registrada como primeira tentativa errada; uma evidência, não um fracasso" : sw ? "imeandikwa kama jaribio la kwanza lisilo sahihi; ni ushahidi, si kushindwa" : fr ? "enregistrée comme première tentative fausse ; une preuve, pas un échec" : ar ? "مسجلة كمحاولة أولى خاطئة؛ دليل لا فشل" : hi ? "पहले गलत प्रयास के रूप में दर्ज; यह प्रमाण है, विफलता नहीं" : bn ? "প্রথম ভুল চেষ্টা হিসেবে নথিভুক্ত; এটি প্রমাণ, ব্যর্থতা নয়" : id ? "tercatat sebagai percobaan pertama yang salah; ini bukti, bukan kegagalan" : vi ? "được ghi là lần thử đầu tiên chưa đúng; đây là bằng chứng, không phải thất bại" : am ? "መጀመሪያ የተሳሳተ ሙከራ ሆኖ ተመዝግቧል፤ ማስረጃ ነው፣ ውድቀት አይደለም" : ha ? "an rubuta a matsayin yunƙuri na farko da ba daidai ba; shaida ce, ba gazawa ba" : "recorded as a wrong first attempt; evidence, not a failure"}
                 </span>
               </p>
               <div className="actions" style={{ marginTop: 6 }}>
                 <RecordLink recordAction={recordAction} storedNote={storedNote} />
                 {!verdict.correct && (
-                  <button type="button" className="btn ghost small" onClick={retry}>{es ? "Intentar esta pregunta otra vez" : pt ? "Tentar esta pergunta de novo" : fr ? "Réessayer cette question" : ar ? "أعد محاولة هذا السؤال" : hi ? "इस प्रश्न को फिर कीजिए" : bn ? "এই প্রশ্নটি আবার করুন" : id ? "Coba butir ini lagi" : vi ? "Thử lại câu này" : am ? "ይህን ጥያቄ እንደገና ይሞክሩ" : ha ? "Gwada wannan tambaya kuma" : "Try this item again"}</button>
+                  <button type="button" className="btn ghost small" onClick={retry}>{es ? "Intentar esta pregunta otra vez" : pt ? "Tentar esta pergunta de novo" : sw ? "Jaribu swali hili tena" : fr ? "Réessayer cette question" : ar ? "أعد محاولة هذا السؤال" : hi ? "इस प्रश्न को फिर कीजिए" : bn ? "এই প্রশ্নটি আবার করুন" : id ? "Coba butir ini lagi" : vi ? "Thử lại câu này" : am ? "ይህን ጥያቄ እንደገና ይሞክሩ" : ha ? "Gwada wannan tambaya kuma" : "Try this item again"}</button>
                 )}
-                <Link className="small" href={`/try/${lesson.conceptId}`}>{es ? "Probar otra pregunta calificada →" : pt ? "Tentar outra pergunta avaliada →" : fr ? "Essayer une autre question notée →" : ar ? "جرّب سؤالًا مُصحَّحًا آخر ←" : hi ? "एक और अंकित प्रश्न आज़माइए →" : bn ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : id ? "Coba soal bertanda lain →" : vi ? "Thử một câu hỏi có chấm điểm khác →" : am ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : ha ? "Gwada wata tambaya mai maki →" : "Try another marked question →"}</Link>
-                {!verdict.correct && <a className="small" href="#lesson-misconceptions">{es ? "Repasar el error frecuente ↑" : pt ? "Rever o erro comum ↑" : fr ? "Revoir l'erreur fréquente ↑" : ar ? "راجع الخطوة الخاطئة ↑" : hi ? "गलत कदम देखिए ↑" : bn ? "ভুল ধাপ দেখুন ↑" : id ? "Tinjau langkah yang salah ↑" : vi ? "Xem lại bước làm sai ↑" : am ? "የተሳሳተውን እርምጃ ይመልከቱ ↑" : ha ? "Duba matakin da ba daidai ba ↑" : "Review the wrong move ↑"}</a>}
+                <Link className="small" href={`/try/${lesson.conceptId}`}>{es ? "Probar otra pregunta calificada →" : pt ? "Tentar outra pergunta avaliada →" : sw ? "Jaribu swali lingine lililo na alama →" : fr ? "Essayer une autre question notée →" : ar ? "جرّب سؤالًا مُصحَّحًا آخر ←" : hi ? "एक और अंकित प्रश्न आज़माइए →" : bn ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : id ? "Coba soal bertanda lain →" : vi ? "Thử một câu hỏi có chấm điểm khác →" : am ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : ha ? "Gwada wata tambaya mai maki →" : "Try another marked question →"}</Link>
+                {!verdict.correct && <a className="small" href="#lesson-misconceptions">{es ? "Repasar el error frecuente ↑" : pt ? "Rever o erro comum ↑" : sw ? "Pitia kosa la kawaida ↑" : fr ? "Revoir l'erreur fréquente ↑" : ar ? "راجع الخطوة الخاطئة ↑" : hi ? "गलत कदम देखिए ↑" : bn ? "ভুল ধাপ দেখুন ↑" : id ? "Tinjau langkah yang salah ↑" : vi ? "Xem lại bước làm sai ↑" : am ? "የተሳሳተውን እርምጃ ይመልከቱ ↑" : ha ? "Duba matakin da ba daidai ba ↑" : "Review the wrong move ↑"}</a>}
               </div>
               <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
                 {verdict.modelAnswer}
@@ -882,6 +910,8 @@ function AssessmentRow({
                 <><b>Reflexión no calificada.</b> No cuenta para el dominio. Escribe tu razonamiento y luego compáralo con los criterios de abajo; no se registra ninguna nota y no se inventa ninguna nota modelo a partir de tus palabras.</>
               ) : pt ? (
                 <><b>Reflexão não avaliada.</b> Ela não conta para o domínio. Escreva seu raciocínio, depois compare com os critérios abaixo; nenhuma nota é registrada e nenhuma nota de modelo é inventada a partir das suas palavras.</>
+              ) : sw ? (
+                <><b>Tafakari isiyo na alama.</b> Haihesabiwi katika umahiri. Andika hoja zako, kisha zilinganishe na vigezo vilivyo chini; hakuna alama inayoandikwa na hakuna alama ya mfano inayobuniwa kutoka kwa maneno yako.</>
               ) : fr ? (
                 <><b>Réflexion non notée.</b> Elle ne compte pas pour la maîtrise. Écris ton raisonnement, puis compare-le aux critères ci-dessous ; aucun point n'est enregistré et aucun score de modèle n'est inventé à partir de tes mots.</>
               ) : ar ? (
@@ -908,7 +938,7 @@ function AssessmentRow({
             htmlFor={`${lesson.conceptId}-${item.id}-notes`}
             style={{ display: "block", marginTop: 8 }}
           >
-            {es ? "Tu respuesta" : pt ? "Sua resposta" : fr ? "Ta réponse" : ar ? "إجابتك" : hi ? "आपका उत्तर" : bn ? "আপনার উত্তর" : id ? "Jawaban Anda" : vi ? "Câu trả lời của bạn" : am ? "መልስዎ" : ha ? "Amsarka" : "Your answer"} <span className="muted">{es ? "(no calificada)" : pt ? "(não avaliada)" : fr ? "(non notée)" : ar ? "(غير مُصحَّحة)" : hi ? "(बिना अंक)" : bn ? "(নম্বর ছাড়া)" : id ? "(tidak dinilai)" : vi ? "(không chấm điểm)" : am ? "(ነጥብ አልተሰጠውም)" : ha ? "(ba a ba da maki ba)" : "(not marked)"}</span>
+            {es ? "Tu respuesta" : pt ? "Sua resposta" : sw ? "Jibu lako" : fr ? "Ta réponse" : ar ? "إجابتك" : hi ? "आपका उत्तर" : bn ? "আপনার উত্তর" : id ? "Jawaban Anda" : vi ? "Câu trả lời của bạn" : am ? "መልስዎ" : ha ? "Amsarka" : "Your answer"} <span className="muted">{es ? "(no calificada)" : pt ? "(não avaliada)" : sw ? "(haijakaguliwa)" : fr ? "(non notée)" : ar ? "(غير مُصحَّحة)" : hi ? "(बिना अंक)" : bn ? "(নম্বর ছাড়া)" : id ? "(tidak dinilai)" : vi ? "(không chấm điểm)" : am ? "(ነጥብ አልተሰጠውም)" : ha ? "(ba a ba da maki ba)" : "(not marked)"}</span>
           </label>
           <textarea
             id={`${lesson.conceptId}-${item.id}-notes`}
@@ -917,7 +947,7 @@ function AssessmentRow({
             style={{ marginTop: 6, width: "100%" }}
           />
           <details className="authored-answer" style={{ marginTop: 8 }}>
-            <summary className="reading small disclosure-row">{es ? "Comparar con la respuesta modelo y los criterios" : pt ? "Comparar com a resposta modelo e os critérios" : fr ? "Comparer avec la réponse modèle et les critères" : language === "ar" ? "قارن بالإجابة النموذجية والمعايير" : language === "hi" ? "नमूना उत्तर और मानदंडों से तुलना कीजिए" : language === "bn" ? "আদর্শ উত্তর ও নিয়মের সঙ্গে মেলানো" : language === "id" ? "Bandingkan dengan jawaban model dan kriteria" : vi ? "So sánh với đáp án mẫu và tiêu chí chấm" : language === "am" ? "ከምሳሌ መልስና መስፈርቶች ጋር ያወዳድሩ" : language === "ha" ? "Kwatanta da amsar misali da ka'idoji" : "Compare with the model answer and criteria"}</summary>
+            <summary className="reading small disclosure-row">{es ? "Comparar con la respuesta modelo y los criterios" : pt ? "Comparar com a resposta modelo e os critérios" : sw ? "Linganisha na jibu la mfano na vigezo" : fr ? "Comparer avec la réponse modèle et les critères" : language === "ar" ? "قارن بالإجابة النموذجية والمعايير" : language === "hi" ? "नमूना उत्तर और मानदंडों से तुलना कीजिए" : language === "bn" ? "আদর্শ উত্তর ও নিয়মের সঙ্গে মেলানো" : language === "id" ? "Bandingkan dengan jawaban model dan kriteria" : vi ? "So sánh với đáp án mẫu và tiêu chí chấm" : language === "am" ? "ከምሳሌ መልስና መስፈርቶች ጋር ያወዳድሩ" : language === "ha" ? "Kwatanta da amsar misali da ka'idoji" : "Compare with the model answer and criteria"}</summary>
             {codeLab && (
             <p className="reading small muted" style={{ marginTop: 6 }}>
               {language === "bn" ? (
@@ -932,6 +962,8 @@ function AssessmentRow({
                 <>Waɗannan gwaje-gwajen suna gudana a cikin dakin gwaji na browser da ke cikin sandbox. Cin nasara a kansu amsa ce mai amfani don horo, ba maki da aka rubuta ba; yi amfani da amsar misali da ka'idojin da ke ƙasa don tantance bayanin da shirinka ba zai iya nunawa ba.</>
               ) : language === "hi" ? (
                 <>जाँचें सैंडबॉक्स किए ब्राउज़र लैब में चलती हैं। उनका पास होना उपयोगी अभ्यास प्रतिक्रिया है, दर्ज अंक नहीं; प्रोग्राम जो व्याख्या नहीं दिखा सकता, उसे परखने के लिए नीचे नमूना उत्तर और मानदंड देखिए।</>
+              ) : language === "sw" ? (
+                <>Ukaguzi huu hufanyika katika maabara ya kivinjari iliyofungwa. Kuupita ni maoni muhimu ya mazoezi, si alama iliyoandikwa; tumia jibu la mfano na vigezo vilivyo chini kupima maelezo ambayo programu yako haiwezi kuonyesha.</>
               ) : (
                 <>The checks run in the sandboxed browser lab. Passing them is useful practice
               feedback, not a recorded mark; use the model answer and criteria below to judge
@@ -958,6 +990,8 @@ function AssessmentRow({
                       ? "ይህ በራስሰር አይመዘንም — መጀመሪያ ይጻፉ፣ ከዚያ በመስፈርቶቹ ይወስኑ።"
                       : language === "ha"
                       ? "Ba a iya ba wa wannan maki kai tsaye ba — rubuta shi da farko, sannan ka tantance shi da ka'idoji."
+                      : language === "sw"
+                      ? "Jibu hili haliwezi kukaguliwa kiotomatiki — liandike kwanza, kisha lipime kwa vigezo."
                       : "This one cannot be marked automatically — write it first, then judge it against the criteria."}
             </p>
             <p
@@ -1006,6 +1040,7 @@ function InteractionAssessment({
   const es = language === "es";
   const fr = language === "fr";
   const pt = language === "pt";
+  const sw = language === "sw";
   const ar = language === "ar";
   const hi = language === "hi";
   const bn = language === "bn";
@@ -1072,7 +1107,7 @@ function InteractionAssessment({
     try {
       const id = await learnerForSubmission(learnerId, anonymous);
       if (!id) {
-        setError(ar ? "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت." : hi ? "इस डिवाइस पर अभी एक निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। ऑनलाइन होने पर फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।" : id ? "Catatan latihan pribadi tidak dapat dibuka di perangkat ini sekarang. Tidak ada yang dicatat. Coba lagi saat terhubung ke internet." : vi ? "Không thể mở hồ sơ luyện tập riêng tư trên thiết bị này lúc này. Không có gì được ghi lại. Hãy thử lại khi có kết nối mạng." : am ? "በዚህ መሣሪያ ላይ የግል ልምምድ መዝገብ አሁን አልተከፈተም። ምንም አልተመዘገበም። ኢንተርኔት ሲኖር እንደገና ይሞክሩ።" : ha ? "Ba a iya buɗe rikod ɗin aiki na sirri a wannan na'ura a yanzu ba. Ba a rubuta komai ba. Sake ƙoƙari idan ka haɗu da intanet." : pt ? "Não foi possível abrir um registro de prática privado neste aparelho agora. Nada foi registrado. Tente de novo quando estiver conectado." : fr ? "Un carnet d'exercice privé n'a pas pu être ouvert sur cet appareil maintenant. Rien n'a été enregistré. Réessaie quand tu seras connecté." : "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
+        setError(ar ? "تعذّر فتح سجل تدريب خاص على هذا الجهاز الآن. لم يُسجَّل شيء. أعد المحاولة عندما تتصل بالإنترنت." : hi ? "इस डिवाइस पर अभी एक निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। ऑनलाइन होने पर फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।" : id ? "Catatan latihan pribadi tidak dapat dibuka di perangkat ini sekarang. Tidak ada yang dicatat. Coba lagi saat terhubung ke internet." : vi ? "Không thể mở hồ sơ luyện tập riêng tư trên thiết bị này lúc này. Không có gì được ghi lại. Hãy thử lại khi có kết nối mạng." : am ? "በዚህ መሣሪያ ላይ የግል ልምምድ መዝገብ አሁን አልተከፈተም። ምንም አልተመዘገበም። ኢንተርኔት ሲኖር እንደገና ይሞክሩ።" : ha ? "Ba a iya buɗe rikod ɗin aiki na sirri a wannan na'ura a yanzu ba. Ba a rubuta komai ba. Sake ƙoƙari idan ka haɗu da intanet." : pt ? "Não foi possível abrir um registro de prática privado neste aparelho agora. Nada foi registrado. Tente de novo quando estiver conectado." : sw ? "Imeshindikana kufungua kumbukumbu ya mazoezi ya faragha kwenye kifaa hiki sasa. Hakuna kilichoandikwa. Jaribu tena ukiwa umeunganishwa." : fr ? "Un carnet d'exercice privé n'a pas pu être ouvert sur cet appareil maintenant. Rien n'a été enregistré. Réessaie quand tu seras connecté." : "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
         return;
       }
       recordedLearner.current = id;
@@ -1091,7 +1126,7 @@ function InteractionAssessment({
       recordPublicAssessment(lesson.conceptId, item.id, awarded, marks);
       onResult?.(item.id, { awarded, marks });
     } catch {
-      setError(ar ? "تعذّر تصحيح هذه الإجابة الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة." : hi ? "यह उत्तर अभी अंकित नहीं हो सका। आपके उत्तर ऊपर हैं — कुछ भी दर्ज नहीं हुआ। फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই উত্তর যাচাই করা গেল না। আপনার উত্তর উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।" : id ? "Jawaban ini tidak dapat dinilai sekarang. Jawaban Anda masih di atas — tidak ada yang dicatat. Coba lagi." : vi ? "Không thể chấm câu trả lời này lúc này. Câu trả lời của bạn vẫn ở trên — không có gì được ghi lại. Hãy thử lại." : am ? "ይህ መልስ አሁን ሊመዘን አልቻለም። መልሶችዎ ከላይ አሉ — ምንም አልተመዘገበም። እንደገና ይሞክሩ።" : ha ? "Ba a iya ba da maki ga wannan amsar a yanzu ba. Amsoshinka na sama suke — ba a rubuta komai ba. Sake ƙoƙari." : pt ? "Não foi possível avaliar esta resposta agora. Suas respostas continuam acima — nada foi registrado. Tente de novo." : fr ? "Cette réponse n'a pas pu être notée pour l'instant. Tes réponses sont toujours ci-dessus ; rien n'a été enregistré. Réessaie." : "This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.");
+      setError(ar ? "تعذّر تصحيح هذه الإجابة الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة." : hi ? "यह उत्तर अभी अंकित नहीं हो सका। आपके उत्तर ऊपर हैं — कुछ भी दर्ज नहीं हुआ। फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই উত্তর যাচাই করা গেল না। আপনার উত্তর উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।" : id ? "Jawaban ini tidak dapat dinilai sekarang. Jawaban Anda masih di atas — tidak ada yang dicatat. Coba lagi." : vi ? "Không thể chấm câu trả lời này lúc này. Câu trả lời của bạn vẫn ở trên — không có gì được ghi lại. Hãy thử lại." : am ? "ይህ መልስ አሁን ሊመዘን አልቻለም። መልሶችዎ ከላይ አሉ — ምንም አልተመዘገበም። እንደገና ይሞክሩ።" : ha ? "Ba a iya ba da maki ga wannan amsar a yanzu ba. Amsoshinka na sama suke — ba a rubuta komai ba. Sake ƙoƙari." : pt ? "Não foi possível avaliar esta resposta agora. Suas respostas continuam acima — nada foi registrado. Tente de novo." : sw ? "Imeshindikana kukagua jibu hili sasa. Majibu yako bado yako juu — hakuna kilichoandikwa. Jaribu tena." : fr ? "Cette réponse n'a pas pu être notée pour l'instant. Tes réponses sont toujours ci-dessus ; rien n'a été enregistré. Réessaie." : "This response could not be marked just now. Your answers are still above — nothing has been recorded. Try again.");
     } finally {
       setBusy(false);
     }
@@ -1113,12 +1148,12 @@ function InteractionAssessment({
       <div style={{ display: "flex", gap: 6, alignItems: "flex-start", flexWrap: "wrap" }}>
         <p className="reading" style={{ margin: 0, flex: "1 1 220px", minWidth: 0 }}>
           <strong>{index + 1}.</strong>{" "}
-          <span style={{ whiteSpace: "pre-wrap" }}>{gapSpec ? (es ? "Completa cada hueco de la frase." : pt ? "Complete cada lacuna da frase." : fr ? "Complète chaque trou dans la phrase." : ar ? "أكمل كل فراغ في الجملة." : hi ? "वाक्य में हर रिक्त स्थान भरिए।" : bn ? "বাক্যের প্রতিটি শূন্যস্থান পূরণ করুন।" : id ? "Isi setiap celah dalam kalimat." : vi ? "Điền mọi chỗ trống trong câu." : am ? "በዓረፍተ ነገሩ ውስጥ እያንዳንዱን ክፍተት ይሙሉ።" : ha ? "Cika kowane rami a jumlar." : "Complete every gap in the sentence.") : item.prompt}</span>
+          <span style={{ whiteSpace: "pre-wrap" }}>{gapSpec ? (es ? "Completa cada hueco de la frase." : pt ? "Complete cada lacuna da frase." : sw ? "Jaza kila pengo la sentensi." : fr ? "Complète chaque trou dans la phrase." : ar ? "أكمل كل فراغ في الجملة." : hi ? "वाक्य में हर रिक्त स्थान भरिए।" : bn ? "বাক্যের প্রতিটি শূন্যস্থান পূরণ করুন।" : id ? "Isi setiap celah dalam kalimat." : vi ? "Điền mọi chỗ trống trong câu." : am ? "በዓረፍተ ነገሩ ውስጥ እያንዳንዱን ክፍተት ይሙሉ።" : ha ? "Cika kowane rami a jumlar." : "Complete every gap in the sentence.") : item.prompt}</span>
         </p>
-        <SpeakButton text={gapSpec ? `${es ? "Completa cada hueco. " : pt ? "Complete cada lacuna. " : fr ? "Complète chaque trou. " : ar ? "أكمل كل فراغ. " : hi ? "हर रिक्त स्थान भरिए। " : bn ? "প্রতিটি শূন্যস্থান পূরণ করুন। " : id ? "Isi setiap celah. " : vi ? "Điền mọi chỗ trống. " : am ? "እያንዳንዱን ክፍተት ይሙሉ። " : ha ? "Cika kowane rami. " : "Complete every gap. "}${item.prompt}` : item.prompt} lang={es ? "es" : pt ? "pt" : fr ? "fr" : ar ? "ar" : hi ? "hi" : bn ? "bn" : id ? "id" : vi ? "vi-VN" : am ? "am" : ha ? "ha" : "en"} label={es ? "Leer pregunta" : pt ? "Ler pergunta" : fr ? "Lire la question" : ar ? "اقرأ السؤال" : hi ? "प्रश्न पढ़िए" : bn ? "প্রশ্ন পড়ুন" : id ? "Baca soal" : vi ? "Đọc câu hỏi" : am ? "ጥያቄውን ያንብቡ" : ha ? "Karanta tambaya" : "Read question"} />
+        <SpeakButton text={gapSpec ? `${es ? "Completa cada hueco. " : pt ? "Complete cada lacuna. " : sw ? "Jaza kila pengo. " : fr ? "Complète chaque trou. " : ar ? "أكمل كل فراغ. " : hi ? "हर रिक्त स्थान भरिए। " : bn ? "প্রতিটি শূন্যস্থান পূরণ করুন। " : id ? "Isi setiap celah. " : vi ? "Điền mọi chỗ trống. " : am ? "እያንዳንዱን ክፍተት ይሙሉ። " : ha ? "Cika kowane rami. " : "Complete every gap. "}${item.prompt}` : item.prompt} lang={es ? "es" : pt ? "pt" : sw ? "sw" : fr ? "fr" : ar ? "ar" : hi ? "hi" : bn ? "bn" : id ? "id" : vi ? "vi-VN" : am ? "am" : ha ? "ha" : "en"} label={es ? "Leer pregunta" : pt ? "Ler pergunta" : sw ? "Soma swali" : fr ? "Lire la question" : ar ? "اقرأ السؤال" : hi ? "प्रश्न पढ़िए" : bn ? "প্রশ্ন পড়ুন" : id ? "Baca soal" : vi ? "Đọc câu hỏi" : am ? "ጥያቄውን ያንብቡ" : ha ? "Karanta tambaya" : "Read question"} />
       </div>
       <p className="reading small muted" style={{ marginTop: 6 }}>
-        {es ? "Cada punto se corrige por separado: una parte correcta conserva sus puntos. Todos los controles funcionan con el teclado; no hay que arrastrar nada." : pt ? "Cada ponto é corrigido separadamente: uma parte certa mantém seus pontos. Todos os controles funcionam pelo teclado; nada precisa ser arrastado." : fr ? "Chaque point est corrigé séparément : une partie juste garde ses points. Tous les contrôles fonctionnent au clavier ; rien ne doit être glissé." : ar ? "تُصحَّح كل نقطة على حدة، فتحتفظ الأجزاء الصحيحة بعلاماتها. كل الأدوات تعمل بلوحة المفاتيح؛ ولا يلزم سحب أي شيء." : hi ? "हर बिंदु अलग-अलग अंकित होता है, इसलिए सही भाग अपना अंक बनाए रखता है। हर नियंत्रण कीबोर्ड से चलता है; कुछ भी खींचना नहीं है।" : bn ? "প্রতিটি অংশ আলাদাভাবে নম্বর পায়, তাই সঠিক অংশ তার নম্বর রাখে। সব নিয়ন্ত্রণ কীবোর্ডে চলে; কিছু টেনে সরাতে হয় না।" : id ? "Setiap poin dinilai terpisah, jadi bagian yang benar mempertahankan nilainya. Semua kontrol bekerja dengan papan ketik; tidak ada yang perlu diseret." : vi ? "Mỗi phần được chấm riêng, nên phần làm đúng vẫn giữ điểm của nó. Mọi thao tác đều dùng được bàn phím; không cần kéo thả." : am ? "እያንዳንዱ ክፍል ለየብቻ ነጥብ ያገኛል፣ ስለዚህ ትክክለኛው ክፍል የራሱን ነጥብ ይይዛል። ሁሉም መቆጣጠሪያዎች በቁልፍ ሰሌዳ ይሠራሉ፤ መጎተት አያስፈልግም።" : ha ? "Ana ba da maki ga kowane sashe daban, don haka sashin da ya dace yana riƙe da makinsa. Duk na'urorin suna aiki da maballin rubutu; ba a buƙatar jan komai." : "Each point is marked independently, so a correct part keeps its mark. Every control works with a keyboard; nothing has to be dragged."}
+        {es ? "Cada punto se corrige por separado: una parte correcta conserva sus puntos. Todos los controles funcionan con el teclado; no hay que arrastrar nada." : pt ? "Cada ponto é corrigido separadamente: uma parte certa mantém seus pontos. Todos os controles funcionam pelo teclado; nada precisa ser arrastado." : sw ? "Kila hoja hukaguliwa peke yake: sehemu sahihi inatunza alama zake. Vidhibiti vyote hufanya kazi kwa kibodi; hakuna kinachohitaji kuvutwa." : fr ? "Chaque point est corrigé séparément : une partie juste garde ses points. Tous les contrôles fonctionnent au clavier ; rien ne doit être glissé." : ar ? "تُصحَّح كل نقطة على حدة، فتحتفظ الأجزاء الصحيحة بعلاماتها. كل الأدوات تعمل بلوحة المفاتيح؛ ولا يلزم سحب أي شيء." : hi ? "हर बिंदु अलग-अलग अंकित होता है, इसलिए सही भाग अपना अंक बनाए रखता है। हर नियंत्रण कीबोर्ड से चलता है; कुछ भी खींचना नहीं है।" : bn ? "প্রতিটি অংশ আলাদাভাবে নম্বর পায়, তাই সঠিক অংশ তার নম্বর রাখে। সব নিয়ন্ত্রণ কীবোর্ডে চলে; কিছু টেনে সরাতে হয় না।" : id ? "Setiap poin dinilai terpisah, jadi bagian yang benar mempertahankan nilainya. Semua kontrol bekerja dengan papan ketik; tidak ada yang perlu diseret." : vi ? "Mỗi phần được chấm riêng, nên phần làm đúng vẫn giữ điểm của nó. Mọi thao tác đều dùng được bàn phím; không cần kéo thả." : am ? "እያንዳንዱ ክፍል ለየብቻ ነጥብ ያገኛል፣ ስለዚህ ትክክለኛው ክፍል የራሱን ነጥብ ይይዛል። ሁሉም መቆጣጠሪያዎች በቁልፍ ሰሌዳ ይሠራሉ፤ መጎተት አያስፈልግም።" : ha ? "Ana ba da maki ga kowane sashe daban, don haka sashin da ya dace yana riƙe da makinsa. Duk na'urorin suna aiki da maballin rubutu; ba a buƙatar jan komai." : "Each point is marked independently, so a correct part keeps its mark. Every control works with a keyboard; nothing has to be dragged."}
       </p>
 
       {gapSpec && (
@@ -1148,7 +1183,7 @@ function InteractionAssessment({
             })}
           </p>
           {gapSpec.wordBank && gapSpec.wordBank.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }} aria-label={es ? "Banco de palabras" : pt ? "Banco de palavras" : fr ? "Banque de mots" : ar ? "بنك الكلمات" : hi ? "शब्द भंडार" : bn ? "শব্দের ভান্ডার" : id ? "Bank kata" : vi ? "Ngân hàng từ" : am ? "የቃላት ባንክ" : ha ? "Ajiyar kalmomi" : "Word bank"}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }} aria-label={es ? "Banco de palabras" : pt ? "Banco de palavras" : sw ? "Benki ya maneno" : fr ? "Banque de mots" : ar ? "بنك الكلمات" : hi ? "शब्द भंडार" : bn ? "শব্দের ভান্ডার" : id ? "Bank kata" : vi ? "Ngân hàng từ" : am ? "የቃላት ባንክ" : ha ? "Ajiyar kalmomi" : "Word bank"}>
               {gapSpec.wordBank.map((word) => (
                 <button
                   key={word}
@@ -1171,8 +1206,8 @@ function InteractionAssessment({
       {matching && (
         <div style={{ marginTop: 10 }}>
           <div className="reading small muted" style={{ display: "flex", gap: 12 }}>
-            <span style={{ flex: "1 1 50%" }}>{matching.leftHeading ?? (es ? "Término" : pt ? "Termo" : fr ? "Terme" : ar ? "المصطلح" : hi ? "पद" : bn ? "পরিভাষা" : id ? "Istilah" : vi ? "Thuật ngữ" : am ? "ቃል" : ha ? "Kalma" : "Term")}</span>
-            <span style={{ flex: "1 1 50%" }}>{matching.rightHeading ?? (es ? "Correspondencia" : pt ? "Correspondência" : fr ? "Correspondance" : ar ? "المطابق" : hi ? "मिलान" : bn ? "মেলানো" : id ? "Pasangan" : vi ? "Cặp ghép" : am ? "ማዛመድ" : ha ? "Daidaitawa" : "Match")}</span>
+            <span style={{ flex: "1 1 50%" }}>{matching.leftHeading ?? (es ? "Término" : pt ? "Termo" : sw ? "Istilahi" : fr ? "Terme" : ar ? "المصطلح" : hi ? "पद" : bn ? "পরিভাষা" : id ? "Istilah" : vi ? "Thuật ngữ" : am ? "ቃል" : ha ? "Kalma" : "Term")}</span>
+            <span style={{ flex: "1 1 50%" }}>{matching.rightHeading ?? (es ? "Correspondencia" : pt ? "Correspondência" : sw ? "Ulinganifu" : fr ? "Correspondance" : ar ? "المطابق" : hi ? "मिलान" : bn ? "মেলানো" : id ? "Pasangan" : vi ? "Cặp ghép" : am ? "ማዛመድ" : ha ? "Daidaitawa" : "Match")}</span>
           </div>
           {matching.left.map((left) => (
             <label
@@ -1191,7 +1226,7 @@ function InteractionAssessment({
                 disabled={busy || !!verdict || waitingForAccount}
                 style={{ flex: "1 1 180px", minWidth: 0 }}
               >
-                <option value="">{es ? "Elige…" : pt ? "Escolha…" : fr ? "Choisis…" : ar ? "اختر…" : hi ? "चुनिए…" : bn ? "বেছে নিন…" : id ? "Pilih…" : vi ? "Chọn…" : am ? "ይምረጡ…" : ha ? "Zaɓi…" : "Choose…"}</option>
+                <option value="">{es ? "Elige…" : pt ? "Escolha…" : sw ? "Chagua…" : fr ? "Choisis…" : ar ? "اختر…" : hi ? "चुनिए…" : bn ? "বেছে নিন…" : id ? "Pilih…" : vi ? "Chọn…" : am ? "ይምረጡ…" : ha ? "Zaɓi…" : "Choose…"}</option>
                 {matching.right.map((right) => (
                   <option key={right.id} value={right.id}>{right.text}</option>
                 ))}
@@ -1211,7 +1246,7 @@ function InteractionAssessment({
                 <button
                   type="button"
                   className="btn ghost small"
-                  aria-label={es ? `Sube ${entry?.text ?? id}` : pt ? `Mover ${entry?.text ?? id} para cima` : fr ? `Monter ${entry?.text ?? id}` : ar ? `قدّم ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को पहले लाइजिए` : bn ? `${entry?.text ?? id}-কে আগে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke atas` : vi ? `Đưa ${entry?.text ?? id} lên trên` : am ? `ወደ ላይ ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} sama` : `Move ${entry?.text ?? id} earlier`}
+                  aria-label={es ? `Sube ${entry?.text ?? id}` : pt ? `Mover ${entry?.text ?? id} para cima` : sw ? `Sogeza ${entry?.text ?? id} juu` : fr ? `Monter ${entry?.text ?? id}` : ar ? `قدّم ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को पहले लाइजिए` : bn ? `${entry?.text ?? id}-কে আগে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke atas` : vi ? `Đưa ${entry?.text ?? id} lên trên` : am ? `ወደ ላይ ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} sama` : `Move ${entry?.text ?? id} earlier`}
                   disabled={busy || !!verdict || waitingForAccount || position === 0}
                   onClick={() => setOrder((prev) => {
                     const next = [...prev];
@@ -1219,12 +1254,12 @@ function InteractionAssessment({
                     return next;
                   })}
                 >
-                  {es ? "Subir" : pt ? "Subir" : fr ? "Monter" : ar ? "تقديم" : hi ? "ऊपर" : bn ? "উপরে" : id ? "Naik" : vi ? "Lên" : am ? "ወደ ላይ" : ha ? "Sama" : "Up"}
+                  {es ? "Subir" : pt ? "Subir" : sw ? "Juu" : fr ? "Monter" : ar ? "تقديم" : hi ? "ऊपर" : bn ? "উপরে" : id ? "Naik" : vi ? "Lên" : am ? "ወደ ላይ" : ha ? "Sama" : "Up"}
                 </button>{" "}
                 <button
                   type="button"
                   className="btn ghost small"
-                  aria-label={es ? `Baja ${entry?.text ?? id}` : pt ? `Mover ${entry?.text ?? id} para baixo` : fr ? `Descendre ${entry?.text ?? id}` : ar ? `أخّر ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को बाद में लाइजिए` : bn ? `${entry?.text ?? id}-কে পরে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke bawah` : vi ? `Đưa ${entry?.text ?? id} xuống dưới` : am ? `ወደ ታች ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} ƙasa` : `Move ${entry?.text ?? id} later`}
+                  aria-label={es ? `Baja ${entry?.text ?? id}` : pt ? `Mover ${entry?.text ?? id} para baixo` : sw ? `Sogeza ${entry?.text ?? id} chini` : fr ? `Descendre ${entry?.text ?? id}` : ar ? `أخّر ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को बाद में लाइजिए` : bn ? `${entry?.text ?? id}-কে পরে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke bawah` : vi ? `Đưa ${entry?.text ?? id} xuống dưới` : am ? `ወደ ታች ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} ƙasa` : `Move ${entry?.text ?? id} later`}
                   disabled={busy || !!verdict || waitingForAccount || position === order.length - 1}
                   onClick={() => setOrder((prev) => {
                     const next = [...prev];
@@ -1232,7 +1267,7 @@ function InteractionAssessment({
                     return next;
                   })}
                 >
-                  {es ? "Bajar" : pt ? "Descer" : fr ? "Descendre" : ar ? "تأخير" : hi ? "नीचे" : bn ? "নিচে" : id ? "Turun" : vi ? "Xuống" : am ? "ወደ ታች" : ha ? "Ƙasa" : "Down"}
+                  {es ? "Bajar" : pt ? "Descer" : sw ? "Chini" : fr ? "Descendre" : ar ? "تأخير" : hi ? "नीचे" : bn ? "নিচে" : id ? "Turun" : vi ? "Xuống" : am ? "ወደ ታች" : ha ? "Ƙasa" : "Down"}
                 </button>
               </li>
             );
@@ -1261,7 +1296,7 @@ function InteractionAssessment({
             onClick={() => void submit()}
             disabled={busy || waitingForAccount || !started || !!verdict}
           >
-            {busy ? (es ? "Comprobando…" : pt ? "Conferindo…" : fr ? "Vérification…" : ar ? "جارٍ التحقق…" : hi ? "जाँच हो रही है…" : bn ? "যাচাই হচ্ছে…" : id ? "Memeriksa…" : vi ? "Đang kiểm tra…" : am ? "በመመርመር ላይ…" : ha ? "Ana dubawa…" : "Checking…") : verdict ? (es ? "Registrado" : pt ? "Registrado" : fr ? "Enregistré" : ar ? "تم التسجيل" : hi ? "दर्ज किया गया" : bn ? "নথিভুক্ত হয়েছে" : id ? "Tercatat" : vi ? "Đã ghi lại" : am ? "ተመዝግቧል" : ha ? "An rubuta" : "Recorded") : (es ? "Comprobar todas las partes" : pt ? "Conferir todas as partes" : fr ? "Vérifier toutes les parties" : ar ? "تحقق من كل الأجزاء" : hi ? "सभी भाग जाँचिए" : bn ? "সব অংশ যাচাই করুন" : id ? "Periksa semua bagian" : vi ? "Kiểm tra tất cả các phần" : am ? "ሁሉንም ክፍሎች ያረጋግጡ" : ha ? "Duba duk sassan" : "Check all parts")}
+            {busy ? (es ? "Comprobando…" : pt ? "Conferindo…" : sw ? "Inakaguliwa…" : fr ? "Vérification…" : ar ? "جارٍ التحقق…" : hi ? "जाँच हो रही है…" : bn ? "যাচাই হচ্ছে…" : id ? "Memeriksa…" : vi ? "Đang kiểm tra…" : am ? "በመመርመር ላይ…" : ha ? "Ana dubawa…" : "Checking…") : verdict ? (es ? "Registrado" : pt ? "Registrado" : sw ? "Imeandikwa" : fr ? "Enregistré" : ar ? "تم التسجيل" : hi ? "दर्ज किया गया" : bn ? "নথিভুক্ত হয়েছে" : id ? "Tercatat" : vi ? "Đã ghi lại" : am ? "ተመዝግቧል" : ha ? "An rubuta" : "Recorded") : (es ? "Comprobar todas las partes" : pt ? "Conferir todas as partes" : sw ? "Kagua sehemu zote" : fr ? "Vérifier toutes les parties" : ar ? "تحقق من كل الأجزاء" : hi ? "सभी भाग जाँचिए" : bn ? "সব অংশ যাচাই করুন" : id ? "Periksa semua bagian" : vi ? "Kiểm tra tất cả các phần" : am ? "ሁሉንም ክፍሎች ያረጋግጡ" : ha ? "Duba duk sassan" : "Check all parts")}
           </button>
         </div>
       )}
@@ -1278,19 +1313,19 @@ function InteractionAssessment({
             </strong>{" "}
             <span className="small muted">
               {verdict.duplicate
-                ? (es ? "ya registrado — este intento no se contó dos veces" : pt ? "já registrado — esta tentativa não foi contada duas vezes" : fr ? "déjà enregistré — cette tentative n'a pas été comptée deux fois" : ar ? "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين" : hi ? "पहले से दर्ज — इस कोशिश को दो बार नहीं गिना गया" : bn ? "আগেই নথিভুক্ত — এই চেষ্টা দুবার গোনা হয়নি" : id ? "sudah tercatat — percobaan ini tidak dihitung dua kali" : vi ? "đã được ghi — lần thử này không bị tính hai lần" : am ? "አስቀድሞ ተመዝግቧል — ይህ ሙከራ ሁለት ጊዜ አልተቆጠረም" : ha ? "an riga an rubuta — ba a ƙidaya wannan yunƙurin sau biyu ba" : "already recorded — this attempt was not counted twice")
+                ? (es ? "ya registrado — este intento no se contó dos veces" : pt ? "já registrado — esta tentativa não foi contada duas vezes" : sw ? "tayari imeandikwa — jaribio hili halikuhesabiwa mara mbili" : fr ? "déjà enregistré — cette tentative n'a pas été comptée deux fois" : ar ? "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين" : hi ? "पहले से दर्ज — इस कोशिश को दो बार नहीं गिना गया" : bn ? "আগেই নথিভুক্ত — এই চেষ্টা দুবার গোনা হয়নি" : id ? "sudah tercatat — percobaan ini tidak dihitung dua kali" : vi ? "đã được ghi — lần thử này không bị tính hai lần" : am ? "አስቀድሞ ተመዝግቧል — ይህ ሙከራ ሁለት ጊዜ አልተቆጠረም" : ha ? "an riga an rubuta — ba a ƙidaya wannan yunƙurin sau biyu ba" : "already recorded — this attempt was not counted twice")
                 : verdict.correct
-                  ? (es ? "nota completa — registrada en este concepto como respuesta independiente" : pt ? "nota máxima — registrada neste conceito como resposta independente" : fr ? "note complète — enregistrée sur ce concept comme réponse autonome" : ar ? "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة" : hi ? "पूरे अंक — इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज" : bn ? "পূর্ণ নম্বর — এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত" : id ? "nilai penuh — tercatat pada konsep ini sebagai jawaban mandiri" : vi ? "điểm tối đa — được ghi cho khái niệm này như một câu trả lời tự làm" : am ? "ሙሉ ነጥብ — በዚህ ሐሳብ ላይ ገለልተኛ መልስ ሆኖ ተመዝግቧል" : ha ? "cikakken maki — an rubuta a wannan ra'ayi a matsayin amsa mai zaman kanta" : "full marks — recorded on this concept as an independent answer")
-                  : (es ? "crédito parcial registrado — cada punto conserva la nota que ganó" : pt ? "nota parcial registrada — cada ponto mantém a nota que ganhou" : fr ? "crédit partiel enregistré — chaque point garde la note obtenue" : ar ? "سُجّل جزء من العلامة — كل نقطة تحتفظ بالعلامة التي نالتها" : hi ? "आंशिक अंक दर्ज — हर बिंदु अपना अर्जित अंक रखता है" : bn ? "আংশিক নম্বর নথিভুক্ত — প্রতিটি অংশ তার পাওয়া নম্বর রাখে" : id ? "nilai sebagian tercatat — setiap bagian menyimpan nilai yang diperolehnya" : vi ? "ghi điểm một phần — mỗi phần giữ số điểm đã đạt" : am ? "ከፊል ነጥብ ተመዝግቧል — እያንዳንዱ ክፍል ያገኘውን ነጥብ ይይዛል" : ha ? "an rubuta maki kaɗan — kowane sashe yana riƙe da makin da ya samu" : "partial credit recorded — every point keeps the mark it earned")}
+                  ? (es ? "nota completa — registrada en este concepto como respuesta independiente" : pt ? "nota máxima — registrada neste conceito como resposta independente" : sw ? "alama kamili — imeandikwa kwenye dhana hii kama jibu huru" : fr ? "note complète — enregistrée sur ce concept comme réponse autonome" : ar ? "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة" : hi ? "पूरे अंक — इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज" : bn ? "পূর্ণ নম্বর — এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত" : id ? "nilai penuh — tercatat pada konsep ini sebagai jawaban mandiri" : vi ? "điểm tối đa — được ghi cho khái niệm này như một câu trả lời tự làm" : am ? "ሙሉ ነጥብ — በዚህ ሐሳብ ላይ ገለልተኛ መልስ ሆኖ ተመዝግቧል" : ha ? "cikakken maki — an rubuta a wannan ra'ayi a matsayin amsa mai zaman kanta" : "full marks — recorded on this concept as an independent answer")
+                  : (es ? "crédito parcial registrado — cada punto conserva la nota que ganó" : pt ? "nota parcial registrada — cada ponto mantém a nota que ganhou" : sw ? "alama za sehemu zimeandikwa — kila hoja inatunza alama iliyoipata" : fr ? "crédit partiel enregistré — chaque point garde la note obtenue" : ar ? "سُجّل جزء من العلامة — كل نقطة تحتفظ بالعلامة التي نالتها" : hi ? "आंशिक अंक दर्ज — हर बिंदु अपना अर्जित अंक रखता है" : bn ? "আংশিক নম্বর নথিভুক্ত — প্রতিটি অংশ তার পাওয়া নম্বর রাখে" : id ? "nilai sebagian tercatat — setiap bagian menyimpan nilai yang diperolehnya" : vi ? "ghi điểm một phần — mỗi phần giữ số điểm đã đạt" : am ? "ከፊል ነጥብ ተመዝግቧል — እያንዳንዱ ክፍል ያገኘውን ነጥብ ይይዛል" : ha ? "an rubuta maki kaɗan — kowane sashe yana riƙe da makin da ya samu" : "partial credit recorded — every point keeps the mark it earned")}
             </span>
           </p>
           <div className="actions" style={{ marginTop: 6 }}>
             <RecordLink recordAction={recordAction} storedNote={storedNote} />
             {verdict.awarded !== verdict.marks && (
-              <button type="button" className="btn ghost small" onClick={retry}>{es ? "Intentar este ítem de nuevo" : pt ? "Tentar este item de novo" : fr ? "Réessayer cet item" : ar ? "أعد هذه الفقرة" : hi ? "इस प्रश्न को फिर कीजिए" : bn ? "এই প্রশ্নটি আবার করুন" : id ? "Coba butir ini lagi" : vi ? "Thử lại câu này" : am ? "ይህን ጥያቄ እንደገና ይሞክሩ" : ha ? "Gwada wannan tambaya kuma" : "Try this item again"}</button>
+              <button type="button" className="btn ghost small" onClick={retry}>{es ? "Intentar este ítem de nuevo" : pt ? "Tentar este item de novo" : sw ? "Jaribu kipengele hiki tena" : fr ? "Réessayer cet item" : ar ? "أعد هذه الفقرة" : hi ? "इस प्रश्न को फिर कीजिए" : bn ? "এই প্রশ্নটি আবার করুন" : id ? "Coba butir ini lagi" : vi ? "Thử lại câu này" : am ? "ይህን ጥያቄ እንደገና ይሞክሩ" : ha ? "Gwada wannan tambaya kuma" : "Try this item again"}</button>
             )}
-            <Link className="small" href={`/try/${lesson.conceptId}`}>{es ? "Probar otra pregunta calificada →" : pt ? "Tentar outra pergunta avaliada →" : fr ? "Essayer une autre question notée →" : ar ? "جرّب سؤالًا مُصحَّحًا آخر ←" : hi ? "एक और अंकित प्रश्न आज़माइए →" : bn ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : id ? "Coba soal bertanda lain →" : vi ? "Thử một câu hỏi có chấm điểm khác →" : am ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : ha ? "Gwada wata tambaya mai maki →" : "Try another marked question →"}</Link>
-            {!verdict.correct && <a className="small" href="#lesson-misconceptions">{es ? "Repasar el paso equivocado ↑" : pt ? "Rever o passo errado ↑" : fr ? "Revoir l'étape fausse ↑" : ar ? "راجع الخطوة الخاطئة ↑" : hi ? "गलत कदम देखिए ↑" : bn ? "ভুল ধাপ দেখুন ↑" : id ? "Tinjau langkah yang salah ↑" : vi ? "Xem lại bước làm sai ↑" : am ? "የተሳሳተውን እርምጃ ይመልከቱ ↑" : ha ? "Duba matakin da ba daidai ba ↑" : "Review the wrong move ↑"}</a>}
+            <Link className="small" href={`/try/${lesson.conceptId}`}>{es ? "Probar otra pregunta calificada →" : pt ? "Tentar outra pergunta avaliada →" : sw ? "Jaribu swali lingine lililo na alama →" : fr ? "Essayer une autre question notée →" : ar ? "جرّب سؤالًا مُصحَّحًا آخر ←" : hi ? "एक और अंकित प्रश्न आज़माइए →" : bn ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : id ? "Coba soal bertanda lain →" : vi ? "Thử một câu hỏi có chấm điểm khác →" : am ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : ha ? "Gwada wata tambaya mai maki →" : "Try another marked question →"}</Link>
+            {!verdict.correct && <a className="small" href="#lesson-misconceptions">{es ? "Repasar el paso equivocado ↑" : pt ? "Rever o passo errado ↑" : sw ? "Pitia hatua isiyo sahihi ↑" : fr ? "Revoir l'étape fausse ↑" : ar ? "راجع الخطوة الخاطئة ↑" : hi ? "गलत कदम देखिए ↑" : bn ? "ভুল ধাপ দেখুন ↑" : id ? "Tinjau langkah yang salah ↑" : vi ? "Xem lại bước làm sai ↑" : am ? "የተሳሳተውን እርምጃ ይመልከቱ ↑" : ha ? "Duba matakin da ba daidai ba ↑" : "Review the wrong move ↑"}</a>}
           </div>
           {verdict.parts?.map((part) => (
             <div key={part.partId} data-interaction-result={part.partId} style={{ marginTop: 8 }}>
@@ -1306,7 +1341,7 @@ function InteractionAssessment({
           ))}
           {item.feedback && (
             <p className="reading lesson-text small" style={{ marginTop: 8 }} data-interaction-feedback="1">
-              <strong>{es ? (verdict.correct ? "Por qué está bien: " : "Por qué todavía no está bien: ") : pt ? (verdict.correct ? "Por que está certo: " : "Por que ainda não está certo: ") : fr ? (verdict.correct ? "Pourquoi c'est juste : " : "Pourquoi ce n'est pas encore juste : ") : ar ? (verdict.correct ? "لماذا هذا صحيح: " : "لماذا ليس صحيحًا بعد: ") : hi ? (verdict.correct ? "यह सही क्यों है: " : "यह अभी सही क्यों नहीं है: ") : bn ? (verdict.correct ? "এটি কেন সঠিক: " : "এটি এখনও সঠিক নয় কেন: ") : ha ? (verdict.correct ? "Dalilin da yasa wannan daidai yake: " : "Dalilin da yasa wannan bai dace ba tukuna: ") : (verdict.correct ? "Why this is right: " : "Why this is not yet right: ")}</strong>
+              <strong>{es ? (verdict.correct ? "Por qué está bien: " : "Por qué todavía no está bien: ") : pt ? (verdict.correct ? "Por que está certo: " : "Por que ainda não está certo: ") : sw ? (verdict.correct ? "Kwa nini ni sahihi: " : "Kwa nini bado si sahihi: ") : fr ? (verdict.correct ? "Pourquoi c'est juste : " : "Pourquoi ce n'est pas encore juste : ") : ar ? (verdict.correct ? "لماذا هذا صحيح: " : "لماذا ليس صحيحًا بعد: ") : hi ? (verdict.correct ? "यह सही क्यों है: " : "यह अभी सही क्यों नहीं है: ") : bn ? (verdict.correct ? "এটি কেন সঠিক: " : "এটি এখনও সঠিক নয় কেন: ") : ha ? (verdict.correct ? "Dalilin da yasa wannan daidai yake: " : "Dalilin da yasa wannan bai dace ba tukuna: ") : (verdict.correct ? "Why this is right: " : "Why this is not yet right: ")}</strong>
               {verdict.correct ? item.feedback.correct : item.feedback.incorrect}
             </p>
           )}
@@ -1341,6 +1376,7 @@ function DiagramLabels({
 }) {
   const es = language === "es";
   const pt = language === "pt";
+  const sw = language === "sw";
   const fr = language === "fr";
   const ar = language === "ar";
   const hi = language === "hi";
@@ -1397,9 +1433,9 @@ function DiagramLabels({
             disabled={disabled}
             style={{ flex: "1 1 180px", minWidth: 0 }}
           >
-            <option value="">{es ? "Elige una posición…" : pt ? "Escolha uma posição…" : fr ? "Choisis une position…" : ar ? "اختر موضعًا…" : hi ? "स्थान चुनिए…" : bn ? "स्थान বেছে নিন…" : id ? "Pilih posisi…" : vi ? "Chọn vị trí…" : am ? "ቦታ ይምረጡ…" : ha ? "Zaɓi wuri…" : "Choose a position…"}</option>
+            <option value="">{es ? "Elige una posición…" : pt ? "Escolha uma posição…" : sw ? "Chagua nafasi…" : fr ? "Choisis une position…" : ar ? "اختر موضعًا…" : hi ? "स्थान चुनिए…" : bn ? "स्थान বেছে নিন…" : id ? "Pilih posisi…" : vi ? "Chọn vị trí…" : am ? "ቦታ ይምረጡ…" : ha ? "Zaɓi wuri…" : "Choose a position…"}</option>
             {diagram.targets.map((target) => (
-              <option key={target.id} value={target.id}>{es ? `Posición ${position(target.id)}` : pt ? `Posição ${position(target.id)}` : fr ? `Position ${position(target.id)}` : ar ? `الموضع ${position(target.id)}` : hi ? `स्थान ${position(target.id)}` : bn ? `স্থান ${position(target.id)}` : id ? `Posisi ${position(target.id)}` : vi ? `Vị trí ${position(target.id)}` : am ? `ቦታ ${position(target.id)}` : ha ? `Wuri ${position(target.id)}` : `Position ${position(target.id)}`}</option>
+              <option key={target.id} value={target.id}>{es ? `Posición ${position(target.id)}` : pt ? `Posição ${position(target.id)}` : sw ? `Nafasi ${position(target.id)}` : fr ? `Position ${position(target.id)}` : ar ? `الموضع ${position(target.id)}` : hi ? `स्थान ${position(target.id)}` : bn ? `স্থান ${position(target.id)}` : id ? `Posisi ${position(target.id)}` : vi ? `Vị trí ${position(target.id)}` : am ? `ቦታ ${position(target.id)}` : ha ? `Wuri ${position(target.id)}` : `Position ${position(target.id)}`}</option>
             ))}
           </select>
         </label>
@@ -1455,6 +1491,7 @@ function StructuredAssessment({
   const es = language === "es";
   const fr = language === "fr";
   const pt = language === "pt";
+  const sw = language === "sw";
   const ar = language === "ar";
   const hi = language === "hi";
   const bn = language === "bn";
@@ -1502,7 +1539,7 @@ function StructuredAssessment({
     try {
       const id = await learnerForSubmission(learnerId, anonymous);
       if (!id) {
-        setError(hi ? "इस डिवाइस पर अभी एक निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। ऑनलाइन होने पर फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।" : id ? "Catatan latihan pribadi tidak dapat dibuka di perangkat ini sekarang. Tidak ada yang dicatat. Coba lagi saat terhubung ke internet." : vi ? "Không thể mở hồ sơ luyện tập riêng tư trên thiết bị này lúc này. Không có gì được ghi lại. Hãy thử lại khi có kết nối mạng." : am ? "በዚህ መሣሪያ ላይ የግል ልምምድ መዝገብ አሁን አልተከፈተም። ምንም አልተመዘገበም። ኢንተርኔት ሲኖር እንደገና ይሞክሩ።" : ha ? "Ba a iya buɗe rikod ɗin aiki na sirri a wannan na'ura a yanzu ba. Ba a rubuta komai ba. Sake ƙoƙari idan ka haɗu da intanet." : pt ? "Não foi possível abrir um registro de prática privado neste aparelho agora. Nada foi registrado. Tente de novo quando estiver conectado." : fr ? "Un carnet d'exercice privé n'a pas pu être ouvert sur cet appareil maintenant. Rien n'a été enregistré. Réessaie quand tu seras connecté." : "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
+        setError(hi ? "इस डिवाइस पर अभी एक निजी अभ्यास रिकॉर्ड नहीं खुल सका। कुछ भी दर्ज नहीं हुआ। ऑनलाइन होने पर फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই ডিভাইসে ব্যক্তিগত অনুশীলন রেকর্ড খোলা গেল না। কিছুই নথিভুক্ত হয়নি। সংযোগ থাকলে আবার চেষ্টা করুন।" : id ? "Catatan latihan pribadi tidak dapat dibuka di perangkat ini sekarang. Tidak ada yang dicatat. Coba lagi saat terhubung ke internet." : vi ? "Không thể mở hồ sơ luyện tập riêng tư trên thiết bị này lúc này. Không có gì được ghi lại. Hãy thử lại khi có kết nối mạng." : am ? "በዚህ መሣሪያ ላይ የግል ልምምድ መዝገብ አሁን አልተከፈተም። ምንም አልተመዘገበም። ኢንተርኔት ሲኖር እንደገና ይሞክሩ።" : ha ? "Ba a iya buɗe rikod ɗin aiki na sirri a wannan na'ura a yanzu ba. Ba a rubuta komai ba. Sake ƙoƙari idan ka haɗu da intanet." : pt ? "Não foi possível abrir um registro de prática privado neste aparelho agora. Nada foi registrado. Tente de novo quando estiver conectado." : sw ? "Imeshindikana kufungua kumbukumbu ya mazoezi ya faragha kwenye kifaa hiki sasa. Hakuna kilichoandikwa. Jaribu tena ukiwa umeunganishwa." : fr ? "Un carnet d'exercice privé n'a pas pu être ouvert sur cet appareil maintenant. Rien n'a été enregistré. Réessaie quand tu seras connecté." : "A private practice record could not be opened on this device just now. Nothing was recorded. Try again when you are connected.");
         return;
       }
       recordedLearner.current = id;
@@ -1525,7 +1562,7 @@ function StructuredAssessment({
       recordPublicAssessment(lesson.conceptId, item.id, r.awarded ?? 0, marks);
       onResult?.(item.id, { awarded: r.awarded ?? 0, marks });
     } catch {
-      setError(ar ? "تعذّر تصحيح هذه الأجزاء الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة." : hi ? "ये भाग अभी अंकित नहीं हो सके। आपके उत्तर ऊपर हैं — कुछ भी दर्ज नहीं हुआ। फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই অংশগুলি যাচাই করা গেল না। আপনার উত্তর উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।" : id ? "Bagian-bagian ini tidak dapat dinilai sekarang. Jawaban Anda masih di atas — tidak ada yang dicatat. Coba lagi." : vi ? "Không thể chấm các phần này lúc này. Câu trả lời của bạn vẫn ở trên — không có gì được ghi lại. Hãy thử lại." : am ? "እነዚህ ክፍሎች አሁን ሊመዘኑ አልቻሉም። መልሶችዎ ከላይ አሉ — ምንም አልተመዘገበም። እንደገና ይሞክሩ።" : ha ? "Ba a iya ba da maki ga waɗannan sassan a yanzu ba. Amsoshinka na sama suke — ba a rubuta komai ba. Sake ƙoƙari." : pt ? "Não foi possível avaliar estas partes agora. Suas respostas continuam acima — nada foi registrado. Tente de novo." : fr ? "Ces parties n'ont pas pu être notées pour l'instant. Tes réponses sont toujours ci-dessus ; rien n'a été enregistré. Réessaie." : "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.");
+      setError(ar ? "تعذّر تصحيح هذه الأجزاء الآن. إجاباتك باقية أعلاه — لم يُسجَّل شيء. أعد المحاولة." : hi ? "ये भाग अभी अंकित नहीं हो सके। आपके उत्तर ऊपर हैं — कुछ भी दर्ज नहीं हुआ। फिर कोशिश कीजिए।" : bn ? "এই মুহূর্তে এই অংশগুলি যাচাই করা গেল না। আপনার উত্তর উপরে আছে — কিছুই নথিভুক্ত হয়নি। আবার চেষ্টা করুন।" : id ? "Bagian-bagian ini tidak dapat dinilai sekarang. Jawaban Anda masih di atas — tidak ada yang dicatat. Coba lagi." : vi ? "Không thể chấm các phần này lúc này. Câu trả lời của bạn vẫn ở trên — không có gì được ghi lại. Hãy thử lại." : am ? "እነዚህ ክፍሎች አሁን ሊመዘኑ አልቻሉም። መልሶችዎ ከላይ አሉ — ምንም አልተመዘገበም። እንደገና ይሞክሩ።" : ha ? "Ba a iya ba da maki ga waɗannan sassan a yanzu ba. Amsoshinka na sama suke — ba a rubuta komai ba. Sake ƙoƙari." : pt ? "Não foi possível avaliar estas partes agora. Suas respostas continuam acima — nada foi registrado. Tente de novo." : sw ? "Imeshindikana kukagua sehemu hizi sasa. Majibu yako bado yako juu — hakuna kilichoandikwa. Jaribu tena." : fr ? "Ces parties n'ont pas pu être notées pour l'instant. Tes réponses sont toujours ci-dessus ; rien n'a été enregistré. Réessaie." : "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.");
     } finally {
       setBusy(false);
     }
@@ -1550,14 +1587,16 @@ function StructuredAssessment({
           <strong>{index + 1}.</strong>{" "}
           <span style={{ whiteSpace: "pre-wrap" }}>{item.prompt}</span>
         </p>
-        <SpeakButton text={item.prompt} lang={es ? "es" : fr ? "fr" : pt ? "pt" : ar ? "ar" : hi ? "hi" : bn ? "bn" : id ? "id" : vi ? "vi-VN" : am ? "am" : ha ? "ha" : "en"} label={es ? "Leer pregunta" : fr ? "Lire la question" : pt ? "Ler pergunta" : ar ? "اقرأ السؤال" : hi ? "प्रश्न पढ़िए" : bn ? "প্রশ্ন পড়ুন" : id ? "Baca soal" : vi ? "Đọc câu hỏi" : am ? "ጥያቄውን ያንብቡ" : ha ? "Karanta tambaya" : "Read question"} />
+        <SpeakButton text={item.prompt} lang={es ? "es" : fr ? "fr" : pt ? "pt" : sw ? "sw" : ar ? "ar" : hi ? "hi" : bn ? "bn" : id ? "id" : vi ? "vi-VN" : am ? "am" : ha ? "ha" : "en"} label={es ? "Leer pregunta" : fr ? "Lire la question" : pt ? "Ler pergunta" : sw ? "Soma swali" : ar ? "اقرأ السؤال" : hi ? "प्रश्न पढ़िए" : bn ? "প্রশ্ন পড়ুন" : id ? "Baca soal" : vi ? "Đọc câu hỏi" : am ? "ጥያቄውን ያንብቡ" : ha ? "Karanta tambaya" : "Read question"} />
       </div>
       <p className="reading small muted" style={{ marginTop: 6 }}>
         {es
           ? "Cada parte se corrige por separado. Un método correcto conserva su punto aunque la respuesta final sea incorrecta, y una respuesta correcta gana su punto aunque no esté el desarrollo."
           : pt
             ? "Cada parte é corrigida separadamente. Um método certo mantém seu ponto mesmo que a resposta final esteja errada, e uma resposta certa ganha seu ponto mesmo sem o desenvolvimento."
-            : fr
+            : sw
+              ? "Kila sehemu hukaguliwa peke yake. Njia sahihi inatunza alama yake hata jibu la mwisho likiwa si sahihi, na jibu sahihi linapata alama yake hata bila kazi."
+              : fr
               ? "Chaque partie est notée séparément. Une méthode juste garde son point même si la réponse finale est fausse, et une réponse juste gagne son point même sans la démarche."
               : ar
               ? "تُصحَّح كل جزء على حدة. الطريقة الصحيحة تحتفظ بعلامتها حتى لو كانت الإجابة النهائية خاطئة، والإجابة الصحيحة تنال علامتها حتى دون خطوات الحل."
@@ -1584,7 +1623,7 @@ function StructuredAssessment({
             <strong>({part.id})</strong>{" "}
             <span style={{ whiteSpace: "pre-wrap" }}>{part.prompt}</span>{" "}
             <span className="small muted">
-              {part.marks} {es ? (part.marks === 1 ? "punto" : "puntos") : pt ? (part.marks === 1 ? "ponto" : "pontos") : fr ? (part.marks === 1 ? "point" : "points") : ar ? "علامة" : hi ? "अंक" : bn ? "নম্বর" : id ? "nilai" : vi ? "điểm" : am ? "ነጥብ" : ha ? "maki" : (part.marks === 1 ? "mark" : "marks")}
+              {part.marks} {es ? (part.marks === 1 ? "punto" : "puntos") : pt ? (part.marks === 1 ? "ponto" : "pontos") : sw ? (part.marks === 1 ? "alama" : "alama") : fr ? (part.marks === 1 ? "point" : "points") : ar ? "علامة" : hi ? "अंक" : bn ? "নম্বর" : id ? "nilai" : vi ? "điểm" : am ? "ነጥብ" : ha ? "maki" : (part.marks === 1 ? "mark" : "marks")}
             </span>
           </p>
           <label
@@ -1592,7 +1631,7 @@ function StructuredAssessment({
             htmlFor={`${lesson.conceptId}-${item.id}-${part.id}-answer`}
             style={{ display: "block", marginTop: 8 }}
           >
-            {es ? "Tu respuesta" : pt ? "Sua resposta" : fr ? "Ta réponse" : ar ? "إجابتك" : hi ? "आपका उत्तर" : bn ? "আপনার উত্তর" : id ? "Jawaban Anda" : vi ? "Câu trả lời của bạn" : am ? "መልስዎ" : ha ? "Amsarka" : "Your answer"}
+            {es ? "Tu respuesta" : pt ? "Sua resposta" : sw ? "Jibu lako" : fr ? "Ta réponse" : ar ? "إجابتك" : hi ? "आपका उत्तर" : bn ? "আপনার উত্তর" : id ? "Jawaban Anda" : vi ? "Câu trả lời của bạn" : am ? "መልስዎ" : ha ? "Amsarka" : "Your answer"}
           </label>
           {part.response === "graph" && (
             <p className="reading small muted" style={{ marginTop: 6 }}>
@@ -1636,6 +1675,11 @@ function StructuredAssessment({
                   Digite dois pontos na sua reta no formato <b>x,y x,y</b>. Dois pontos quaisquer na reta correta são aceitos; o corretor lê a reta que eles definem.
                   {part.graph ? ` Grade: x de ${part.graph.xMin} até ${part.graph.xMax}, y de ${part.graph.yMin} até ${part.graph.yMax}.` : ""}
                 </>
+              ) : sw ? (
+                <>
+                  Andika pointi mbili kwenye mstari wako kwa muundo <b>x,y x,y</b>. Pointi mbili zozote kwenye mstari sahihi zinakubaliwa; mkaguzi husoma mstari unaoundwa na pointi hizo.
+                  {part.graph ? ` Gridi: x kutoka ${part.graph.xMin} hadi ${part.graph.xMax}, y kutoka ${part.graph.yMin} hadi ${part.graph.yMax}.` : ""}
+                </>
               ) : fr ? (
                 <>
                   Saisis deux points de ta droite sous la forme <b>x,y x,y</b>. Deux points
@@ -1668,6 +1712,8 @@ function StructuredAssessment({
                       ? `Karanta daga layin da ka zana a sashe (${part.readOff.from}) a x = ${part.readOff.at}. Ana ba da makin karatunka bisa layinka, don haka bin daidai yana riƙe da maki.`
                       : pt
                       ? `Leia da reta que você desenhou na parte (${part.readOff.from}) em x = ${part.readOff.at}. Sua leitura é avaliada pela sua própria reta, então uma continuação coerente mantém o ponto.`
+                      : sw
+                      ? `Soma kutoka kwenye mstari uliouchoraka sehemu (${part.readOff.from}) kwa x = ${part.readOff.at}. Usomaji wako hupimwa kwa mstari wako mwenyewe, kwa hiyo kuendelea kwa uthabiti kunatunza alama.`
                       : fr
                       ? `Lis sur la droite que tu as tracée à la partie (${part.readOff.from}) en x = ${part.readOff.at}. Ta lecture est notée par rapport à ta propre droite : une suite cohérente garde le point.`
                       : `Read from the line you drew in part (${part.readOff.from}) at x = ${part.readOff.at}. Your reading is marked against your own line, so a consistent follow-through keeps the mark.`}
@@ -1702,7 +1748,7 @@ function StructuredAssessment({
               onChange={(e) => setGiven((prev) => ({ ...prev, [part.id]: e.target.value }))}
               disabled={busy || !!verdict || waitingForAccount}
               inputMode={part.response === "number" || part.response === undefined ? "decimal" : "text"}
-              placeholder={part.response === "graph" ? "0,1 2,5" : part.response === "readoff" ? (es ? "valor de y" : pt ? "valor de y" : fr ? "valeur de y" : hi ? "y का मान" : bn ? "y-এর মান" : id ? "nilai y" : vi ? "giá trị của y" : am ? "የy ዋጋ" : ha ? "darajar y" : "value of y") : undefined}
+              placeholder={part.response === "graph" ? "0,1 2,5" : part.response === "readoff" ? (es ? "valor de y" : pt ? "valor de y" : sw ? "thamani ya y" : fr ? "valeur de y" : hi ? "y का मान" : bn ? "y-এর মান" : id ? "nilai y" : vi ? "giá trị của y" : am ? "የy ዋጋ" : ha ? "darajar y" : "value of y") : undefined}
               style={{ marginTop: 6, width: "100%" }}
             />
           )}
@@ -1713,7 +1759,7 @@ function StructuredAssessment({
                 htmlFor={`${lesson.conceptId}-${item.id}-${part.id}-working`}
                 style={{ display: "block", marginTop: 8 }}
               >
-                {es ? "Desarrollo de" : pt ? "Desenvolvimento de" : fr ? "Démarche de" : ar ? "خطوات الحل لـ" : hi ? "हल" : bn ? "কাজ" : id ? "Pekerjaan untuk" : vi ? "Bài làm cho" : am ? "ሥራው ለ" : ha ? "Aikin" : "Working for"} ({part.id})
+                {es ? "Desarrollo de" : pt ? "Desenvolvimento de" : sw ? "Kazi ya" : fr ? "Démarche de" : ar ? "خطوات الحل لـ" : hi ? "हल" : bn ? "কাজ" : id ? "Pekerjaan untuk" : vi ? "Bài làm cho" : am ? "ሥራው ለ" : ha ? "Aikin" : "Working for"} ({part.id})
               </label>
               <input
                 id={`${lesson.conceptId}-${item.id}-${part.id}-working`}
@@ -1738,7 +1784,7 @@ function StructuredAssessment({
             onClick={() => void submit()}
             disabled={busy || waitingForAccount || !started || !!verdict}
           >
-            {busy ? (es ? "Comprobando…" : pt ? "Conferindo…" : fr ? "Vérification…" : ar ? "جارٍ التحقق…" : hi ? "जाँच हो रही है…" : bn ? "যাচাই হচ্ছে…" : id ? "Memeriksa…" : vi ? "Đang kiểm tra…" : am ? "በመመርመር ላይ…" : ha ? "Ana dubawa…" : "Checking…") : verdict ? (es ? "Registrado" : pt ? "Registrado" : fr ? "Enregistré" : ar ? "تم التسجيل" : hi ? "दर्ज किया गया" : bn ? "নথিভুক্ত হয়েছে" : id ? "Tercatat" : vi ? "Đã ghi lại" : am ? "ተመዝግቧል" : ha ? "An rubuta" : "Recorded") : (es ? "Comprobar todas las partes" : pt ? "Conferir todas as partes" : fr ? "Vérifier toutes les parties" : ar ? "تحقق من كل الأجزاء" : hi ? "सभी भाग जाँचिए" : bn ? "সব অংশ যাচাই করুন" : id ? "Periksa semua bagian" : vi ? "Kiểm tra tất cả các phần" : am ? "ሁሉንም ክፍሎች ያረጋግጡ" : ha ? "Duba duk sassan" : "Check all parts")}
+            {busy ? (es ? "Comprobando…" : pt ? "Conferindo…" : sw ? "Inakaguliwa…" : fr ? "Vérification…" : ar ? "جارٍ التحقق…" : hi ? "जाँच हो रही है…" : bn ? "যাচাই হচ্ছে…" : id ? "Memeriksa…" : vi ? "Đang kiểm tra…" : am ? "በመመርመር ላይ…" : ha ? "Ana dubawa…" : "Checking…") : verdict ? (es ? "Registrado" : pt ? "Registrado" : sw ? "Imeandikwa" : fr ? "Enregistré" : ar ? "تم التسجيل" : hi ? "दर्ज किया गया" : bn ? "নথিভুক্ত হয়েছে" : id ? "Tercatat" : vi ? "Đã ghi lại" : am ? "ተመዝግቧል" : ha ? "An rubuta" : "Recorded") : (es ? "Comprobar todas las partes" : pt ? "Conferir todas as partes" : sw ? "Kagua sehemu zote" : fr ? "Vérifier toutes les parties" : ar ? "تحقق من كل الأجزاء" : hi ? "सभी भाग जाँचिए" : bn ? "সব অংশ যাচাই করুন" : id ? "Periksa semua bagian" : vi ? "Kiểm tra tất cả các phần" : am ? "ሁሉንም ክፍሎች ያረጋግጡ" : ha ? "Duba duk sassan" : "Check all parts")}
           </button>
         </div>
       )}
@@ -1760,25 +1806,25 @@ function StructuredAssessment({
             </strong>{" "}
             <span className="small muted">
               {verdict.duplicate
-                ? (es ? "ya registrado — este intento no se contó dos veces" : pt ? "já registrado — esta tentativa não foi contada duas vezes" : fr ? "déjà enregistré — cette tentative n'a pas été comptée deux fois" : ar ? "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين" : hi ? "पहले से दर्ज — इस कोशिश को दो बार नहीं गिना गया" : bn ? "আগেই নথিভুক্ত — এই চেষ্টা দুবার গোনা হয়নি" : id ? "sudah tercatat — percobaan ini tidak dihitung dua kali" : vi ? "đã được ghi — lần thử này không bị tính hai lần" : am ? "አስቀድሞ ተመዝግቧል — ይህ ሙከራ ሁለት ጊዜ አልተቆጠረም" : ha ? "an riga an rubuta — ba a ƙidaya wannan yunƙurin sau biyu ba" : "already recorded — this attempt was not counted twice")
+                ? (es ? "ya registrado — este intento no se contó dos veces" : pt ? "já registrado — esta tentativa não foi contada duas vezes" : sw ? "tayari imeandikwa — jaribio hili halikuhesabiwa mara mbili" : fr ? "déjà enregistré — cette tentative n'a pas été comptée deux fois" : ar ? "سُجّل بالفعل — لم تُحتسب هذه المحاولة مرتين" : hi ? "पहले से दर्ज — इस कोशिश को दो बार नहीं गिना गया" : bn ? "আগেই নথিভুক্ত — এই চেষ্টা দুবার গোনা হয়নি" : id ? "sudah tercatat — percobaan ini tidak dihitung dua kali" : vi ? "đã được ghi — lần thử này không bị tính hai lần" : am ? "አስቀድሞ ተመዝግቧል — ይህ ሙከራ ሁለት ጊዜ አልተቆጠረም" : ha ? "an riga an rubuta — ba a ƙidaya wannan yunƙurin sau biyu ba" : "already recorded — this attempt was not counted twice")
                 : awarded === marks
-                  ? (es ? "nota completa — registrada en este concepto como respuesta independiente" : pt ? "nota máxima — registrada neste conceito como resposta independente" : fr ? "note complète — enregistrée sur ce concept comme réponse autonome" : ar ? "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة" : hi ? "पूरे अंक — इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज" : bn ? "পূর্ণ নম্বর — এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত" : id ? "nilai penuh — tercatat pada konsep ini sebagai jawaban mandiri" : vi ? "điểm tối đa — được ghi cho khái niệm này như một câu trả lời tự làm" : am ? "ሙሉ ነጥብ — በዚህ ሐሳብ ላይ ገለልተኛ መልስ ሆኖ ተመዝግቧል" : ha ? "cikakken maki — an rubuta a wannan ra'ayi a matsayin amsa mai zaman kanta" : "full marks — recorded on this concept as an independent answer")
-                  : (es ? "crédito parcial registrado — cada parte conserva las notas que ganó" : pt ? "nota parcial registrada — cada parte mantém as notas que ganhou" : fr ? "crédit partiel enregistré — chaque partie garde les notes obtenues" : ar ? "سُجّل جزء من العلامة — كل جزء يحتفظ بالعلامات التي نالها" : hi ? "आंशिक अंक दर्ज — हर भाग अपना अर्जित अंक रखता है" : bn ? "আংশিক নম্বর নথিভুক্ত — প্রতিটি অংশ তার পাওয়া নম্বর রাখে" : id ? "nilai sebagian tercatat — setiap bagian menyimpan nilai yang diperolehnya" : vi ? "ghi điểm một phần — mỗi phần giữ số điểm đã đạt" : am ? "ከፊል ነጥብ ተመዝግቧል — እያንዳንዱ ክፍል ያገኘውን ነጥብ ይይዛል" : ha ? "an rubuta maki kaɗan — kowane sashe yana riƙe da makin da ya samu" : "partial credit recorded — every part keeps the marks it earned")}
+                  ? (es ? "nota completa — registrada en este concepto como respuesta independiente" : pt ? "nota máxima — registrada neste conceito como resposta independente" : sw ? "alama kamili — imeandikwa kwenye dhana hii kama jibu huru" : fr ? "note complète — enregistrée sur ce concept comme réponse autonome" : ar ? "العلامة كاملة — سُجّل على هذه الفكرة كإجابة مستقلة" : hi ? "पूरे अंक — इस अवधारणा पर स्वतंत्र उत्तर के रूप में दर्ज" : bn ? "পূর্ণ নম্বর — এই ধারণায় স্বতন্ত্র উত্তর হিসেবে নথিভুক্ত" : id ? "nilai penuh — tercatat pada konsep ini sebagai jawaban mandiri" : vi ? "điểm tối đa — được ghi cho khái niệm này như một câu trả lời tự làm" : am ? "ሙሉ ነጥብ — በዚህ ሐሳብ ላይ ገለልተኛ መልስ ሆኖ ተመዝግቧል" : ha ? "cikakken maki — an rubuta a wannan ra'ayi a matsayin amsa mai zaman kanta" : "full marks — recorded on this concept as an independent answer")
+                  : (es ? "crédito parcial registrado — cada parte conserva las notas que ganó" : pt ? "nota parcial registrada — cada parte mantém as notas que ganhou" : sw ? "alama za sehemu zimeandikwa — kila sehemu inatunza alama zilizoipata" : fr ? "crédit partiel enregistré — chaque partie garde les notes obtenues" : ar ? "سُجّل جزء من العلامة — كل جزء يحتفظ بالعلامات التي نالها" : hi ? "आंशिक अंक दर्ज — हर भाग अपना अर्जित अंक रखता है" : bn ? "আংশিক নম্বর নথিভুক্ত — প্রতিটি অংশ তার পাওয়া নম্বর রাখে" : id ? "nilai sebagian tercatat — setiap bagian menyimpan nilai yang diperolehnya" : vi ? "ghi điểm một phần — mỗi phần giữ số điểm đã đạt" : am ? "ከፊል ነጥብ ተመዝግቧል — እያንዳንዱ ክፍል ያገኘውን ነጥብ ይይዛል" : ha ? "an rubuta maki kaɗan — kowane sashe yana riƙe da makin da ya samu" : "partial credit recorded — every part keeps the marks it earned")}
             </span>
           </p>
           <div className="actions" style={{ marginTop: 6 }}>
             <RecordLink recordAction={recordAction} storedNote={storedNote} />
             {awarded !== marks && (
-              <button type="button" className="btn ghost small" onClick={retry}>{es ? "Intentar este ítem de nuevo" : pt ? "Tentar este item de novo" : fr ? "Réessayer cet item" : ar ? "أعد هذه الفقرة" : hi ? "इस प्रश्न को फिर कीजिए" : bn ? "এই প্রশ্নটি আবার করুন" : id ? "Coba butir ini lagi" : vi ? "Thử lại câu này" : am ? "ይህን ጥያቄ እንደገና ይሞክሩ" : ha ? "Gwada wannan tambaya kuma" : "Try this item again"}</button>
+              <button type="button" className="btn ghost small" onClick={retry}>{es ? "Intentar este ítem de nuevo" : pt ? "Tentar este item de novo" : sw ? "Jaribu kipengele hiki tena" : fr ? "Réessayer cet item" : ar ? "أعد هذه الفقرة" : hi ? "इस प्रश्न को फिर कीजिए" : bn ? "এই প্রশ্নটি আবার করুন" : id ? "Coba butir ini lagi" : vi ? "Thử lại câu này" : am ? "ይህን ጥያቄ እንደገና ይሞክሩ" : ha ? "Gwada wannan tambaya kuma" : "Try this item again"}</button>
             )}
-            <Link className="small" href={`/try/${lesson.conceptId}`}>{es ? "Probar otra pregunta calificada →" : pt ? "Tentar outra pergunta avaliada →" : fr ? "Essayer une autre question notée →" : ar ? "جرّب سؤالًا مُصحَّحًا آخر ←" : hi ? "एक और अंकित प्रश्न आज़माइए →" : bn ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : id ? "Coba soal bertanda lain →" : vi ? "Thử một câu hỏi có chấm điểm khác →" : am ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : ha ? "Gwada wata tambaya mai maki →" : "Try another marked question →"}</Link>
-            {awarded !== marks && <a className="small" href="#lesson-misconceptions">{es ? "Repasar el paso equivocado ↑" : pt ? "Rever o passo errado ↑" : fr ? "Revoir l'étape fausse ↑" : ar ? "راجع الخطوة الخاطئة ↑" : hi ? "गलत कदम देखिए ↑" : bn ? "ভুল ধাপ দেখুন ↑" : id ? "Tinjau langkah yang salah ↑" : vi ? "Xem lại bước làm sai ↑" : am ? "የተሳሳተውን እርምጃ ይመልከቱ ↑" : ha ? "Duba matakin da ba daidai ba ↑" : "Review the wrong move ↑"}</a>}
+            <Link className="small" href={`/try/${lesson.conceptId}`}>{es ? "Probar otra pregunta calificada →" : pt ? "Tentar outra pergunta avaliada →" : sw ? "Jaribu swali lingine lililo na alama →" : fr ? "Essayer une autre question notée →" : ar ? "جرّب سؤالًا مُصحَّحًا آخر ←" : hi ? "एक और अंकित प्रश्न आज़माइए →" : bn ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : id ? "Coba soal bertanda lain →" : vi ? "Thử một câu hỏi có chấm điểm khác →" : am ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : ha ? "Gwada wata tambaya mai maki →" : "Try another marked question →"}</Link>
+            {awarded !== marks && <a className="small" href="#lesson-misconceptions">{es ? "Repasar el paso equivocado ↑" : pt ? "Rever o passo errado ↑" : sw ? "Pitia hatua isiyo sahihi ↑" : fr ? "Revoir l'étape fausse ↑" : ar ? "راجع الخطوة الخاطئة ↑" : hi ? "गलत कदम देखिए ↑" : bn ? "ভুল ধাপ দেখুন ↑" : id ? "Tinjau langkah yang salah ↑" : vi ? "Xem lại bước làm sai ↑" : am ? "የተሳሳተውን እርምጃ ይመልከቱ ↑" : ha ? "Duba matakin da ba daidai ba ↑" : "Review the wrong move ↑"}</a>}
           </div>
           {verdict.parts?.map((part) => (
             <div key={part.partId} data-structured-result={part.partId} style={{ marginTop: 8 }}>
               <p className="reading small" style={{ margin: 0 }}>
                 <strong>({part.partId})</strong> {part.awarded} / {part.marks}{" "}
-                <span className="muted">{es ? (part.correct ? "correcto" : "todavía no") : pt ? (part.correct ? "certo" : "ainda não") : fr ? (part.correct ? "juste" : "pas encore") : ar ? (part.correct ? "صحيح" : "ليس بعد") : hi ? (part.correct ? "सही" : "अभी नहीं") : bn ? (part.correct ? "সঠিক" : "এখনও নয়") : id ? (part.correct ? "benar" : "belum tepat") : vi ? (part.correct ? "đúng" : "chưa đúng") : ha ? (part.correct ? "daidai" : "ba tukuna ba") : (part.correct ? "correct" : "not yet")}</span>
+                <span className="muted">{es ? (part.correct ? "correcto" : "todavía no") : pt ? (part.correct ? "certo" : "ainda não") : sw ? (part.correct ? "sahihi" : "bado") : fr ? (part.correct ? "juste" : "pas encore") : ar ? (part.correct ? "صحيح" : "ليس بعد") : hi ? (part.correct ? "सही" : "अभी नहीं") : bn ? (part.correct ? "সঠিক" : "এখনও নয়") : id ? (part.correct ? "benar" : "belum tepat") : vi ? (part.correct ? "đúng" : "chưa đúng") : ha ? (part.correct ? "daidai" : "ba tukuna ba") : (part.correct ? "correct" : "not yet")}</span>
               </p>
               <ul className="reading small muted" style={{ marginTop: 4 }}>
                 {part.criteria.map((criterion) => (
