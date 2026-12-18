@@ -17,6 +17,14 @@ import { RESOURCE_OPTIONS } from "@/lib/resources";
 import { CULTURES, cultureLabel } from "@/lib/culture";
 import { INSTRUCTIONAL_STAGE_IDS, INSTRUCTIONAL_STAGE_LABEL_KEYS, type InstructionalStageId } from "@/lib/types";
 
+function Toggle({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) {
+  return (
+    <button className={`btn small ${on ? "" : "ghost"}`} aria-pressed={on} onClick={onClick} style={{ justifyContent: "flex-start" }}>
+      {on ? "✓ " : ""}{label}
+    </button>
+  );
+}
+
 export default function AccessPage() {
   const { prefs, set } = useAccess();
   const { t, lang, setLang } = useI18n();
@@ -123,12 +131,6 @@ export default function AccessPage() {
     }
   }
 
-  const Toggle = ({ on, label, onClick }: { on: boolean; label: string; onClick: () => void }) => (
-    <button className={`btn small ${on ? "" : "ghost"}`} aria-pressed={on} onClick={onClick} style={{ justifyContent: "flex-start" }}>
-      {on ? "✓ " : ""}{label}
-    </button>
-  );
-
   return (
     <main className="container narrow" style={{ paddingTop: 40 }}>
       <p className="eyebrow">{t("acc.eyebrow")}</p>
@@ -149,13 +151,13 @@ export default function AccessPage() {
         <div style={{ display: "grid", gap: 10, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", marginTop: 10 }}>
           <label className="field">
             <span>{t("lrn.exam")}</span>
-            <select value={examLang} onChange={(e) => choose(() => setExamLang(e.target.value))}>
+            <select value={examLang} onChange={(e) => choose(() => setExamLang(e.target.value))()}>
               {LANGS.map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
             </select>
           </label>
           <label className="field">
             <span>{t("lrn.secondary")}</span>
-            <select value={secondaryLang} onChange={(e) => choose(() => setSecondaryLang(e.target.value))}>
+            <select value={secondaryLang} onChange={(e) => choose(() => setSecondaryLang(e.target.value))()}>
               <option value="">{t("lrn.none")}</option>
               {LANGS.filter((l) => l.code !== examLang).map((l) => <option key={l.code} value={l.code}>{l.native}</option>)}
             </select>
@@ -172,7 +174,7 @@ export default function AccessPage() {
         <p className="small muted" style={{ marginTop: 8 }}>{t("lrn.dataNote")}</p>
         <label className="field" style={{ maxWidth: 320, marginTop: 10 }}>
           <span>{t("onb.examples")}</span>
-          <select value={examples} onChange={(e) => choose(() => setExamples(e.target.value))}>
+          <select value={examples} onChange={(e) => choose(() => setExamples(e.target.value))()}>
             {CULTURES.map((c) => <option key={c.id} value={c.id}>{t(cultureLabel(c.id))}</option>)}
           </select>
         </label>
@@ -191,7 +193,7 @@ export default function AccessPage() {
           <span>{t("stage.title")}</span>
           <select
             value={instructionalStage}
-            onChange={(e) => choose(() => setInstructionalStage(e.target.value as InstructionalStageId | ""))}
+            onChange={(e) => choose(() => setInstructionalStage(e.target.value as InstructionalStageId | ""))()}
           >
             <option value="">{t("stage.notDeclared")}</option>
             {INSTRUCTIONAL_STAGE_IDS.map((id) => (
@@ -261,7 +263,7 @@ export default function AccessPage() {
         </div>
         <div style={{ marginTop: 10 }}>
           <label className="small muted" htmlFor="exam-input">{t("acc.examLabel")}</label>
-          <input id="exam-input" className="input" style={{ width: "100%", marginTop: 4 }} value={exam} onChange={(e) => choose(() => setExam(e.target.value.slice(0, 40)))} placeholder={t("acc.examPh")} />
+          <input id="exam-input" className="input" style={{ width: "100%", marginTop: 4 }} value={exam} onChange={(e) => choose(() => setExam(e.target.value.slice(0, 40)))()} placeholder={t("acc.examPh")} />
         </div>
       </section>
 
