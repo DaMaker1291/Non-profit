@@ -88,8 +88,8 @@ ok(close(12 / 3, 4), "the tallest bar is four times the shortest on a zero basel
 ok(lesson.workedExamples[0].answer.includes("0–12"),
   "the worked bar example states the 0–12 scale it chose");
 ok(close(sports.football / sportsTotal, 12 / 28), "football's share is consistent with its count");
-ok(lesson.workedExamples[0].prompt.includes("football 12") &&
-   lesson.workedExamples[0].prompt.includes("athletics 3"),
+ok(/football 12/i.test(lesson.workedExamples[0].prompt) &&
+   /athletics 3/i.test(lesson.workedExamples[0].prompt),
   "the worked example states the counts it asks the learner to chart");
 ok(lesson.workedExamples[0].answer.includes("28"),
   "the worked example's answer states the total");
@@ -110,8 +110,8 @@ ok(close(share(travel.bus, travelTotal), 0.4), "the bus is 40% of the learners")
 ok(close(travel.bus, 24), "the bus count is 24, which is 40% of 60");
 ok(Object.values(travelAngles).every((degrees) => degrees > 0 && degrees < 360),
   "no single category takes the whole circle");
-ok(lesson.workedExamples[1].prompt.includes("walk 15") &&
-   lesson.workedExamples[1].prompt.includes("cycle 9"),
+ok(/walk 15/i.test(lesson.workedExamples[1].prompt) &&
+   /cycle 9/i.test(lesson.workedExamples[1].prompt),
   "the worked pie example states the counts it asks the learner to convert");
 
 // ── The truncated axis ──────────────────────────────────────────────────────

@@ -165,7 +165,7 @@ ok(close(500 + 3 * 20, 560), "financial-maths: simple interest gives £560");
 ok(close(500 * 1.04 ** 3, 562.43, 0.005), "financial-maths: compound interest gives £562.43");
 ok(close(12 + 0.5, 12.5), "bounds: upper bound of 12 to the nearest whole is 12.5");
 ok(close(12 - 0.5, 11.5), "bounds: lower bound of 12 to the nearest whole is 11.5");
-ok(/perpendicular bisector/i.test(lesson("loci-constructions").assessment[0].modelAnswer),
+ok(/perpendicular bisector/i.test(lesson("loci-constructions").assessment[2].modelAnswer),
   "loci-constructions: equidistance from two points is the perpendicular bisector");
 ok(/angle bisector/i.test(lesson("loci-constructions").assessment[1].modelAnswer),
   "loci-constructions: equidistance from two arms is the angle bisector");

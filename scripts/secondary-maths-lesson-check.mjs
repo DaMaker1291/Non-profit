@@ -489,7 +489,7 @@ check(90 + 32 + 58 === 180, "circle-theorems: tangent triangle angles sum to 180
 // ── Pythagoras: hypotenuse, leg, converse and applications ──────────────────
 check(pythagoras.conceptId === "pythagoras", "pythagoras: filed under its genome id");
 check(pythagoras.contract === "openmind.lesson/1.0", "pythagoras: current contract");
-check(pythagoras.version === "1.0.0", "pythagoras: version 1.0.0");
+check(pythagoras.version === "1.1.0", "pythagoras: version 1.1.0");
 check(pythagoras.declaredStatus === "draft", "pythagoras: declares draft, not a reviewed rung");
 check(pythagoras.reviews.length === 0 && pythagoras.learnerTesting.length === 0,
   "pythagoras: claims no review or learner testing");
@@ -597,7 +597,7 @@ check(2 ** 2 * 2 === 8, "volume: x4 doubling radius and height multiplies volume
 // ── Transformations: complete descriptions and coordinate rules ─────────────
 check(transformations.conceptId === "transformations", "transformations: filed under its genome id");
 check(transformations.contract === "openmind.lesson/1.0", "transformations: current contract");
-check(transformations.version === "1.0.0", "transformations: version 1.0.0");
+check(transformations.version === "1.1.0", "transformations: version 1.1.0");
 check(transformations.declaredStatus === "draft", "transformations: declares draft, not a reviewed rung");
 check(transformations.reviews.length === 0 && transformations.learnerTesting.length === 0,
   "transformations: claims no review or learner testing");
