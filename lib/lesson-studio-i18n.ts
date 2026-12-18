@@ -1566,7 +1566,32 @@ const SW_TAUGHT: TaughtChrome = {
   tryEach: "Jaribu kila moja. Kidokezo kipo ukikihitaji, na jibu huonekana baada ya kujaribu.",
 };
 
+const AR_TAUGHT: TaughtChrome = {
+  yourTurn: "دورك",
+  tryThisFirst: "جرّب هذا أولًا",
+  chooseAnswer: "اختر إجابة",
+  yourAnswer: "إجابتك",
+  rule: "القاعدة",
+  quickGo: "اختبار سريع",
+  formula: "الصيغة",
+  yes: "نعم.",
+  notQuite: "ليس تمامًا.",
+  answerIs: (answer) => `الإجابة هي ${answer}.`,
+  chooseQuick: "اختر إجابة للاختبار السريع",
+  checkYourself: "تحقق من إجابتك",
+  ideaOf: (n, total) => `الفكرة ${n} من ${total}`,
+  watchOut: "انتبه",
+  wrongIdea: "الفكرة الخاطئة",
+  whyItFails: "لماذا تفشل",
+  theFix: "التصحيح",
+  step: (n) => `الخطوة ${n}`,
+  why: "لماذا:",
+  answer: "الإجابة",
+  morePractice: "مزيد من التدريب",
+  tryEach: "جرّب كل واحدة. يوجد تلميح إن احتجته، وتظهر الإجابة بعد أن تحاول.",
+};
+
 export function taughtChrome(language: string | undefined): TaughtChrome {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
-  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
+  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
 }

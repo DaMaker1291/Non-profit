@@ -12,6 +12,7 @@ import SubjectLesson from "@/components/subject-lesson";
 import { hasRecordedAudio, isAudioSubject } from "@/lib/lesson-audio-config";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { swahiliPlanFigure } from "@/lib/lesson-plan-figures-sw";
+import { arabicPlanFigure } from "@/lib/lesson-plan-figures-ar";
 import { audioFramesFor, audioFigureFor } from "@/lib/lesson-audio-frames";
 import LessonStudio from "@/components/lesson-studio";
 import PublicLessonAccountCta from "@/components/public-lesson-account-cta";
@@ -29,7 +30,7 @@ import { swahiliLessonFor, swahiliNextLesson, swahiliPreviousLesson, swahiliTitl
 import { frenchLessonFor, frenchNextLesson, frenchPreviousLesson, frenchTitleFor } from "@/lib/lessons/authored/fr";
 import { portugueseLessonFor, portugueseNextLesson, portuguesePreviousLesson, portugueseTitleFor } from "@/lib/lessons/authored/pt";
 import { spanishLessonFor, spanishNextLesson, spanishPreviousLesson, spanishTitleFor } from "@/lib/lessons/authored/es";
-import { arabicLessonFor, arabicTitleFor } from "@/lib/lessons/authored/ar";
+import { arabicLessonFor, arabicNextLesson, arabicPreviousLesson, arabicTitleFor } from "@/lib/lessons/authored/ar";
 import { hindiLessonFor, hindiTitleFor } from "@/lib/lessons/authored/hi";
 import { bengaliLessonFor, bengaliTitleFor } from "@/lib/lessons/authored/bn";
 import { hausaLessonFor, hausaTitleFor } from "@/lib/lessons/authored/ha";
@@ -138,6 +139,15 @@ export async function generateMetadata(
       type: "article",
     });
   }
+  if (query.lang === "ar" && arabicLessonFor(found.id)) {
+    const arTitle = arabicTitleFor(found.id);
+    return pageMetadata({
+      title: `${arTitle} — درس مجاني، مثال محلول وتدريب`,
+      description: `${cblurb("ar", found.id)} الدرس الكامل: الفكرة مشروحة، وتدريب موجّه بتغذية راجعة، وتقييم مستقل ومهمة انتقال. مجاني، ولا حاجة إلى حساب للقراءة. النسخة العربية مسودة تنتظر مراجعة معلم عربي ناطق بالعربية.`,
+      path: `/concepts/${found.id}?lang=ar`,
+      type: "article",
+    });
+  }
 
   return pageMetadata({
     title: `${found.title} — free lesson, worked example and practice`,
@@ -156,7 +166,8 @@ function relatedHref(concept: Concept, lang = "en"): string {
   if (lang === "fr" && !frenchLessonFor(concept.id)) return `/concepts/${concept.id}`;
   if (lang === "pt" && !portugueseLessonFor(concept.id)) return `/concepts/${concept.id}`;
   if (lang === "sw" && !swahiliLessonFor(concept.id)) return `/concepts/${concept.id}`;
-  return `/concepts/${concept.id}${lang === "es" ? "?lang=es" : lang === "fr" ? "?lang=fr" : lang === "pt" ? "?lang=pt" : lang === "sw" ? "?lang=sw" : ""}`;
+  if (lang === "ar" && !arabicLessonFor(concept.id)) return `/concepts/${concept.id}`;
+  return `/concepts/${concept.id}${lang === "es" ? "?lang=es" : lang === "fr" ? "?lang=fr" : lang === "pt" ? "?lang=pt" : lang === "sw" ? "?lang=sw" : lang === "ar" ? "?lang=ar" : ""}`;
 }
 
 function RelatedList({ title, concepts, lang = "en" }: { title: string; concepts: Concept[]; lang?: string }) {
@@ -170,7 +181,9 @@ function RelatedList({ title, concepts, lang = "en" }: { title: string; concepts
         ? concepts.filter((concept) => Boolean(portugueseLessonFor(concept.id)))
         : lang === "sw"
           ? concepts.filter((concept) => Boolean(swahiliLessonFor(concept.id)))
-          : concepts;
+          : lang === "ar"
+            ? concepts.filter((concept) => Boolean(arabicLessonFor(concept.id)))
+            : concepts;
   if (visible.length === 0) return null;
   return (
     <section style={{ marginTop: 22 }}>
@@ -178,8 +191,8 @@ function RelatedList({ title, concepts, lang = "en" }: { title: string; concepts
       <ul className="lesson-list">
         {visible.map((concept) => (
           <li key={concept.id}>
-            <Link href={relatedHref(concept, lang)}>{lang === "es" ? ctitle("es", concept.id) : lang === "fr" ? ctitle("fr", concept.id) : lang === "pt" ? (portugueseTitleFor(concept.id) ?? ctitle("pt", concept.id)) : lang === "sw" ? (swahiliTitleFor(concept.id) ?? ctitle("sw", concept.id)) : concept.title}</Link>
-            <span className="small muted"> · {lang === "es" ? cblurb("es", concept.id) : lang === "fr" ? cblurb("fr", concept.id) : lang === "pt" ? cblurb("pt", concept.id) : lang === "sw" ? cblurb("sw", concept.id) : concept.blurb}</span>
+            <Link href={relatedHref(concept, lang)}>{lang === "es" ? ctitle("es", concept.id) : lang === "fr" ? ctitle("fr", concept.id) : lang === "pt" ? (portugueseTitleFor(concept.id) ?? ctitle("pt", concept.id)) : lang === "sw" ? (swahiliTitleFor(concept.id) ?? ctitle("sw", concept.id)) : lang === "ar" ? (arabicTitleFor(concept.id) ?? ctitle("ar", concept.id)) : concept.title}</Link>
+            <span className="small muted"> · {lang === "es" ? cblurb("es", concept.id) : lang === "fr" ? cblurb("fr", concept.id) : lang === "pt" ? cblurb("pt", concept.id) : lang === "sw" ? cblurb("sw", concept.id) : lang === "ar" ? cblurb("ar", concept.id) : concept.blurb}</span>
           </li>
         ))}
       </ul>
@@ -243,9 +256,11 @@ export default async function PublicLessonPage(
     lesson,
     lessonLang === "sw"
       ? swahiliPlanFigure(c?.id ?? "", plan?.figure ?? null)
-      : lessonLang === "en" || lessonLang === "es" || lessonLang === "fr" || lessonLang === "pt"
-        ? plan?.figure ?? null
-        : null,
+      : lessonLang === "ar"
+        ? arabicPlanFigure(c?.id ?? "", plan?.figure ?? null)
+        : lessonLang === "en" || lessonLang === "es" || lessonLang === "fr" || lessonLang === "pt"
+          ? plan?.figure ?? null
+          : null,
   );
   const audioFrames = audioFigure ? audioFramesFor(lesson, audioFigure, lessonLang) : [];
 
@@ -254,7 +269,7 @@ export default async function PublicLessonPage(
   const subjectName = subjectLabel(c.subject, lessonLang);
   const assessmentItems = gradableAssessmentRefs(lesson);
   const resourceSet = lessonResourceSet(c.id);
-  const showResourceSet = lessonLang !== "es" && lessonLang !== "fr" && lessonLang !== "pt" && lessonLang !== "sw";
+  const showResourceSet = lessonLang !== "es" && lessonLang !== "fr" && lessonLang !== "pt" && lessonLang !== "sw" && lessonLang !== "ar";
   const hasTeachingSources = showResourceSet && (resourceSet?.resources.some(
     (resource) => resource.origin === "external-teaching" && resource.id.startsWith("second:"),
   ) ?? false);
@@ -267,7 +282,9 @@ export default async function PublicLessonPage(
           ? (portugueseTitleFor(concept.id) ?? ctitle("pt", concept.id))
           : lessonLang === "sw"
             ? (swahiliTitleFor(concept.id) ?? ctitle("sw", concept.id))
-            : concept.title;
+            : lessonLang === "ar"
+              ? (arabicTitleFor(concept.id) ?? ctitle("ar", concept.id))
+              : concept.title;
   const spanishNext = lessonLang === "es" ? spanishNextLesson(c.id) : null;
   const spanishPrev = lessonLang === "es" ? spanishPreviousLesson(c.id) : null;
   const frenchNext = lessonLang === "fr" ? frenchNextLesson(c.id) : null;
@@ -276,9 +293,11 @@ export default async function PublicLessonPage(
   const ptPrev = lessonLang === "pt" ? portuguesePreviousLesson(c.id) : null;
   const swNext = lessonLang === "sw" ? swahiliNextLesson(c.id) : null;
   const swPrev = lessonLang === "sw" ? swahiliPreviousLesson(c.id) : null;
-  const previousId = lessonLang === "es" ? spanishPrev?.conceptId ?? null : lessonLang === "fr" ? frenchPrev?.conceptId ?? null : lessonLang === "pt" ? ptPrev?.conceptId ?? null : lessonLang === "sw" ? swPrev?.conceptId ?? null : path.previous?.id ?? null;
-  const nextId = lessonLang === "es" ? spanishNext?.conceptId ?? null : lessonLang === "fr" ? frenchNext?.conceptId ?? null : lessonLang === "pt" ? ptNext?.conceptId ?? null : lessonLang === "sw" ? swNext?.conceptId ?? null : path.next?.id ?? null;
-  const langQuery = lessonLang === "es" ? "?lang=es" : lessonLang === "fr" ? "?lang=fr" : lessonLang === "pt" ? "?lang=pt" : lessonLang === "sw" ? "?lang=sw" : "";
+  const arNext = lessonLang === "ar" ? arabicNextLesson(c.id) : null;
+  const arPrev = lessonLang === "ar" ? arabicPreviousLesson(c.id) : null;
+  const previousId = lessonLang === "es" ? spanishPrev?.conceptId ?? null : lessonLang === "fr" ? frenchPrev?.conceptId ?? null : lessonLang === "pt" ? ptPrev?.conceptId ?? null : lessonLang === "sw" ? swPrev?.conceptId ?? null : lessonLang === "ar" ? arPrev?.conceptId ?? null : path.previous?.id ?? null;
+  const nextId = lessonLang === "es" ? spanishNext?.conceptId ?? null : lessonLang === "fr" ? frenchNext?.conceptId ?? null : lessonLang === "pt" ? ptNext?.conceptId ?? null : lessonLang === "sw" ? swNext?.conceptId ?? null : lessonLang === "ar" ? arNext?.conceptId ?? null : path.next?.id ?? null;
+  const langQuery = lessonLang === "es" ? "?lang=es" : lessonLang === "fr" ? "?lang=fr" : lessonLang === "pt" ? "?lang=pt" : lessonLang === "sw" ? "?lang=sw" : lessonLang === "ar" ? "?lang=ar" : "";
   const nextHref = nextId ? `/concepts/${nextId}${langQuery}` : undefined;
   const nextTitle = nextId
     ? lessonLang === "es"
@@ -289,7 +308,9 @@ export default async function PublicLessonPage(
           ? portugueseTitleFor(nextId) ?? ctitle("pt", nextId)
           : lessonLang === "sw"
             ? swahiliTitleFor(nextId) ?? ctitle("sw", nextId)
-            : getConcept(nextId)?.title
+            : lessonLang === "ar"
+              ? arabicTitleFor(nextId) ?? ctitle("ar", nextId)
+              : getConcept(nextId)?.title
     : undefined;
   const previousTitle = previousId
     ? lessonLang === "es"
@@ -300,7 +321,9 @@ export default async function PublicLessonPage(
           ? portugueseTitleFor(previousId) ?? ctitle("pt", previousId)
           : lessonLang === "sw"
             ? swahiliTitleFor(previousId) ?? ctitle("sw", previousId)
-            : getConcept(previousId)?.title
+            : lessonLang === "ar"
+              ? arabicTitleFor(previousId) ?? ctitle("ar", previousId)
+              : getConcept(previousId)?.title
     : "";
 
   const prerequisites = c.prereqs
@@ -352,7 +375,7 @@ export default async function PublicLessonPage(
       }} />
 
       <p className="eyebrow">
-        <Link href="/concepts">{lessonLang === "es" ? "Lecciones" : lessonLang === "fr" ? "Leçons" : lessonLang === "pt" ? "Lições" : lessonLang === "sw" ? "Masomo" : "Lessons"}</Link> · {subjectName}
+        <Link href="/concepts">{lessonLang === "es" ? "Lecciones" : lessonLang === "fr" ? "Leçons" : lessonLang === "pt" ? "Lições" : lessonLang === "sw" ? "Masomo" : lessonLang === "ar" ? "الدروس" : "Lessons"}</Link> · {subjectName}
       </p>
       <h1 lang={lessonLang}>{pageTitle}</h1>
       <p className="lede" style={{ maxWidth: 760 }}>{cblurb(lessonLang, c.id)}</p>
@@ -366,18 +389,22 @@ export default async function PublicLessonPage(
               ? `Passo ${path.index + 1} de ${path.total} na rota para iniciantes · ${subjectName}`
               : lessonLang === "sw"
                 ? `Hatua ${path.index + 1} ya ${path.total} kwenye njia ya wanaoanza · ${subjectName}`
-                : lessonLang === "fr"
-                  ? `Étape ${path.index + 1} sur ${path.total} du parcours débutant · ${subjectName}`
-                  : `Step ${path.index + 1} of ${path.total} on the beginner route · ${subjectName}`
+                : lessonLang === "ar"
+                  ? `الخطوة ${path.index + 1} من ${path.total} على المسار المبتدئ · ${subjectName}`
+                  : lessonLang === "fr"
+                    ? `Étape ${path.index + 1} sur ${path.total} du parcours débutant · ${subjectName}`
+                    : `Step ${path.index + 1} of ${path.total} on the beginner route · ${subjectName}`
           : lessonLang === "es"
             ? `${path.index + 1} de ${path.total} en ${subjectName} · orden de enseñanza`
             : lessonLang === "pt"
               ? `${path.index + 1} de ${path.total} em ${subjectName} · ordem de ensino`
               : lessonLang === "sw"
                 ? `${path.index + 1} ya ${path.total} katika ${subjectName} · mpangilio wa kufundisha`
-                : lessonLang === "fr"
-                  ? `${path.index + 1} sur ${path.total} en ${subjectName} · ordre d'enseignement`
-                  : `${path.index + 1} of ${path.total} in ${subjectName} · teaching order`}
+                : lessonLang === "ar"
+                  ? `${path.index + 1} من ${path.total} في ${subjectName} · ترتيب التدريس`
+                  : lessonLang === "fr"
+                    ? `${path.index + 1} sur ${path.total} en ${subjectName} · ordre d'enseignement`
+                    : `${path.index + 1} of ${path.total} in ${subjectName} · teaching order`}
       </p>
 
       {/* THE FIRST WORDS UNDER THE TITLE ARE FOR THE LEARNER, NOT FOR US.
@@ -390,7 +417,7 @@ export default async function PublicLessonPage(
           The rest is true and worth keeping, so it is one tap away under "How
           this page works" — and the suite refuses the method words on this
           screen, so the paragraph cannot come back. */}
-      <section className="card soft public-lesson-note" aria-label={lessonLang === "vi" ? "Cách dùng bài học này" : lessonLang === "pt" ? "Como usar esta lição" : lessonLang === "sw" ? "Jinsi ya kutumia somo hili" : lessonLang === "fr" ? "Comment utiliser cette leçon" : "How to use this lesson"}>
+      <section className="card soft public-lesson-note" aria-label={lessonLang === "vi" ? "Cách dùng bài học này" : lessonLang === "pt" ? "Como usar esta lição" : lessonLang === "sw" ? "Jinsi ya kutumia somo hili" : lessonLang === "ar" ? "كيف تستعمل هذا الدرس" : lessonLang === "fr" ? "Comment utiliser cette leçon" : "How to use this lesson"}>
         <p className="reading" style={{ margin: 0 }}>
           {lessonLang === "bn" ? (
             <>
@@ -808,7 +835,7 @@ export default async function PublicLessonPage(
           concept's subject has recorded frames and the lesson language has its
           own recorded set; other translated languages keep the text and device
           read-aloud rather than playing English audio under translated words. */}
-      {isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && (!taught || lessonLang === "es" || lessonLang === "fr" || lessonLang === "pt" || lessonLang === "sw") && (
+      {isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && (!taught || lessonLang === "es" || lessonLang === "fr" || lessonLang === "pt" || lessonLang === "sw" || lessonLang === "ar") && (
         <SubjectLesson lesson={lesson} figure={audioFigure} lang={lessonLang} showTranscript={false} />
       )}
 

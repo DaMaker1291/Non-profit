@@ -428,7 +428,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
             method: {
               id: "b:M1",
               marks: 1,
-              prompt: "Show the division changed into a multiplication by the reciprocal, or an equivalent common-denominator division.",
+              prompt: "أظهر تحويل القسمة إلى ضرب في المقلوب، أو قسمة مكافئة بمقام مشترك.",
               accept: [
                 "15/4 × 3/2",
                 "15/4 * 3/2",
@@ -438,7 +438,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
                 "45 ÷ 8",
                 "3 3/4 ÷ 2/3",
               ],
-              label: "a correct division by 2/3 (multiplying by 3/2 or dividing eighths into twelfths)",
+              label: "قسمة صحيحة على 2/3 (بالضرب في 3/2 أو بقسمة الأثمان على الأجزاء من اثني عشر)",
             },
             explanation:
               "15/4 ÷ 2/3 تعني كم ثلثين يتسع في خمسة عشر ربعًا. والقسمة على كسر هي الضرب في مقلوبه: 15/4 × 3/2 = 45/8. وخمسة وأربعون ثمنًا خمسة أكلال وخمسة أثمان، إذن 5 5/8. وطريقة المقام المشترك تعطي العدد نفسه: 45/12 ÷ 8/12 = 45 ÷ 8 = 5 5/8. والمقلوب هو 3/2 لا 2/3: فالسؤال لا يطلب ثلثي الدقيق.",

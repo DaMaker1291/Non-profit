@@ -1247,6 +1247,177 @@ export function spokenTextSw(text: string): string {
     .trim();
 }
 
+// ── Arabic spoken form ──────────────────────────────────────────────────────
+// Arabic prose uses Western digits and maths symbols. The voice must say the
+// Arabic words for every number, unit, formula and Latin variable, so this
+// pass writes them out before the audio is rendered. Symbols and English
+// letters never survive into the voice.
+const AR_UNITS = ["صفر", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"];
+const AR_TEENS = [
+  "عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر",
+  "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر",
+];
+const AR_TENS = ["", "", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
+const AR_HUNDREDS = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
+
+function arUnder100(n: number): string {
+  if (n < 10) return AR_UNITS[n];
+  if (n < 20) return AR_TEENS[n - 10];
+  const t = Math.floor(n / 10);
+  const u = n % 10;
+  return u === 0 ? AR_TENS[t] : `${AR_UNITS[u]} و${AR_TENS[t]}`;
+}
+
+function arUnder1000(n: number): string {
+  if (n < 100) return arUnder100(n);
+  const h = Math.floor(n / 100);
+  const rest = n % 100;
+  return rest ? `${AR_HUNDREDS[h]} و${arUnder100(rest)}` : AR_HUNDREDS[h];
+}
+
+function arJoin(a: string, b: string): string {
+  if (!a) return b;
+  if (!b) return a;
+  return `${a} و${b}`;
+}
+
+function arThousands(t: number): string {
+  if (t === 1) return "ألف";
+  if (t === 2) return "ألفان";
+  if (t <= 10) return `${AR_UNITS[t]} آلاف`;
+  return `${arIntegerWords(t)} ألف`;
+}
+
+function arMillions(m: number): string {
+  if (m === 1) return "مليون";
+  if (m === 2) return "مليونان";
+  if (m <= 10) return `${AR_UNITS[m]} ملايين`;
+  return `${arIntegerWords(m)} مليون`;
+}
+
+function arIntegerWords(value: number): string {
+  const n = Math.floor(Number(value) || 0);
+  if (n === 0) return "صفر";
+  if (n < 0) return `سالب ${arIntegerWords(-n)}`;
+  if (n < 1000) return arUnder1000(n);
+  if (n < 1_000_000) {
+    const thousands = Math.floor(n / 1000);
+    const rest = n % 1000;
+    return arJoin(arThousands(thousands), rest ? arUnder1000(rest) : "");
+  }
+  if (n < 1_000_000_000) {
+    const millions = Math.floor(n / 1_000_000);
+    const rest = n % 1_000_000;
+    return arJoin(arMillions(millions), rest ? arIntegerWords(rest) : "");
+  }
+  return String(n);
+}
+
+function arNumberWords(value: string): string {
+  if (!value.includes(".")) return arIntegerWords(Number(value));
+  const [whole, frac] = value.split(".");
+  const fracWords = [...frac].map((d) => AR_UNITS[Number(d)] ?? "صفر").join(" ");
+  return `${arIntegerWords(Number(whole || "0"))} فاصلة ${fracWords}`;
+}
+
+const AR_FORMULAS: readonly (readonly [string, string])[] = [
+  ["H₂O₂", "فوق أكسيد الهيدروجين"],
+  ["H₂SO₄", "حمض الكبريتيك"],
+  ["CaCO₃", "كربونات الكالسيوم"],
+  ["CuSO₄", "كبريتات النحاس"],
+  ["C₆H₁₂O₆", "غلوكوز"],
+  ["C₃H₈", "بروبان"],
+  ["NaOH", "هيدروكسيد الصوديوم"],
+  ["H₂O", "ماء"],
+  ["CO₂", "ثاني أكسيد الكربون"],
+  ["O₂", "أكسجين"],
+  ["H₂", "هيدروجين"],
+  ["N₂", "نيتروجين"],
+  ["CH₄", "ميثان"],
+  ["HCl", "حمض الهيدروكلوريك"],
+  ["NH₃", "أمونيا"],
+  ["Cl₂", "كلور"],
+];
+
+const AR_LATIN_LETTERS: Readonly<Record<string, string>> = {
+  a: "إيه", b: "بي", c: "سي", d: "دي", e: "إي", f: "إف", g: "جي", h: "إتش",
+  i: "آي", j: "جاي", k: "كاي", l: "إل", m: "إم", n: "إن", o: "أو", p: "بي",
+  q: "كيو", r: "آر", s: "إس", t: "تي", u: "يو", v: "في", w: "دبليو", x: "إكس",
+  y: "واي", z: "زد",
+};
+
+export function spokenTextAr(text: string): string {
+  let s = String(text ?? "");
+  s = s.replace(/[\u2066-\u2069\u200e\u200f\u202a-\u202e\u061c]/g, "");
+  s = s.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+  s = s.replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+  s = s.replace(/[\u066b]/g, ".").replace(/[\u066c]/g, "").replace(/[\u066a]/g, "%");
+  for (const [formula, name] of AR_FORMULAS) s = s.split(formula).join(` ${name} `);
+  s = s.replace(/°C/g, " درجة مئوية ");
+  s = s.replace(/dm³/g, " ديسيمتر مكعب ").replace(/cm³/g, " سنتيمتر مكعب ");
+  s = s.replace(/dm²/g, " ديسيمتر مربع ").replace(/cm²/g, " سنتيمتر مربع ");
+  s = s.replace(/m\/s²/g, " متر لكل ثانية مربعة ").replace(/m\/s/g, " متر لكل ثانية ");
+  s = s.replace(/\bkJ\b/g, " كيلو جول ").replace(/\bkg\b/g, " كيلوغرام ");
+  s = s.replace(/\bcm\b/g, " سنتيمتر ").replace(/\bdm\b/g, " ديسيمتر ");
+  s = s.replace(/\bmm\b/g, " مليمتر ").replace(/\bkm\b/g, " كيلومتر ");
+  s = s.replace(/\bmol\b/g, " مول ").replace(/\bHz\b/g, " هرتز ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*V\b/g, "$1 فولت ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*A\b/g, "$1 أمبير ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*Ω/g, "$1 أوم ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*J\b/g, "$1 جول ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*N\b/g, "$1 نيوتن ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*S\b/g, "$1 ثانية ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*L\b/g, "$1 لتر ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*g\b/g, "$1 غرام ");
+  const SUP: Readonly<Record<string, string>> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+  const SUB: Readonly<Record<string, string>> = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
+  s = s.replace(/([A-Za-z0-9)\]])\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_m, base: string, run: string) => {
+    const digits = [...run].map((c) => SUP[c] ?? "").join("");
+    return `${base} أس ${digits} `;
+  });
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => SUP[c] ?? "");
+  s = s.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUB[c] ?? "");
+  s = s.replace(/ₐ/g, "");
+  s = s.replace(/⁄/g, "/");
+  s = s.replace(/√/g, " جذر ");
+  s = s.replace(/[×·⋅*]/g, " ضرب ");
+  s = s.replace(/÷/g, " قسمة على ");
+  s = s.replace(/[−–—]/g, " ناقص ");
+  s = s.replace(/-/g, " ناقص ");
+  s = s.replace(/\+/g, " زائد ");
+  s = s.replace(/±/g, " زائد أو ناقص ");
+  s = s.replace(/=/g, " يساوي ");
+  s = s.replace(/≈/g, " تقريبًا يساوي ");
+  s = s.replace(/≠/g, " لا يساوي ");
+  s = s.replace(/≤/g, " أصغر من أو يساوي ");
+  s = s.replace(/≥/g, " أكبر من أو يساوي ");
+  s = s.replace(/</g, " أصغر من ");
+  s = s.replace(/>/g, " أكبر من ");
+  s = s.replace(/[→⇒]/g, " يعطي ");
+  s = s.replace(/%/g, " بالمائة ");
+  s = s.replace(/°/g, " درجة ");
+  s = s.replace(/£/g, " جنيه ");
+  s = s.replace(/\$/g, " دولار ");
+  s = s.replace(/€/g, " يورو ");
+  s = s.replace(/π/g, " باي ");
+  s = s.replace(/∞/g, " ما لا نهاية ");
+  s = s.replace(/Δ/g, " دلتا ");
+  s = s.replace(/Ω/g, " أوم ");
+  s = s.replace(/μ/g, " ميكرو ");
+  s = s.replace(/[“”"'«»()\[\]{}]/g, " ");
+  s = s.replace(/[_^]/g, " ");
+  s = s.replace(/\//g, " على ");
+  s = s.replace(/\b(\d{1,3})(?:,(\d{3}))+(?!\d)/g, (m) => m.replace(/,/g, ""));
+  s = s.replace(/[A-Za-z]/g, (letter) => ` ${AR_LATIN_LETTERS[letter.toLowerCase()] ?? " "} `);
+  s = s.replace(/\d+(?:\.\d+)?/g, (v) => ` ${arNumberWords(v)} `);
+  s = s.replace(/[^\u0600-\u06FF\s.,;:?!،؛؟]/g, " ");
+  return s
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,;:?!،؛؟])/g, "$1")
+    .replace(/\.{2,}/g, ".")
+    .trim();
+}
+
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
@@ -1259,11 +1430,11 @@ export function sentenceCount(text: string): number {
   let count = 0;
   for (let i = 0; i < clean.length; i += 1) {
     const char = clean[i];
-    if (char !== "." && char !== "!" && char !== "?") continue;
+    if (char !== "." && char !== "!" && char !== "?" && char !== "؟") continue;
     const next = clean[i + 1];
     if (next !== undefined && !/\s/.test(next)) continue;
     const after = clean.slice(i + 1).trimStart()[0] ?? "";
-    if (after && !/[A-Z0-9([“‘"']/.test(after)) continue;
+    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF]/.test(after)) continue;
     count += 1;
   }
   return count || 1;

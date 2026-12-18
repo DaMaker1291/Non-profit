@@ -483,6 +483,91 @@ for (const subject of SUBJECTS) {
 const swInstructions = CFG.markedCheckInstructions("maths", "sw");
 ok(swInstructions.includes("mtihani wa alama") && swInstructions.includes("hisabati"), "Swahili audio: marked-check instructions are Swahili");
 
+// ── 2f. Arabic taught lessons: the same frame rules, Arabic audio ──
+ok(CFG.hasRecordedAudio("ar"), "Arabic audio: ar is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "ar") === "/audio/ar/maths/place-value/start.m4a", "Arabic audio: path is under /audio/ar");
+const AR = require("../.verify/lessons/authored/ar/index.js");
+let arabicReport = null;
+try {
+  arabicReport = JSON.parse(readFileSync(join(ROOT, "audit", "arabic-audio.json"), "utf8"));
+} catch {
+  arabicReport = null;
+}
+ok(Boolean(arabicReport), "Arabic audio: audit/arabic-audio.json exists");
+let arabicLessons = 0;
+let arabicFrames = 0;
+for (const lesson of AR.ARABIC_LESSONS) {
+  arabicLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `ar/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "ar");
+  arabicFrames += frames.length;
+  ok(frames.length >= 12, `ar/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `ar/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `ar/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(N.wordCount(frame.caption) <= CONFIG.maxWords + 8, `${where}: the caption is short (${N.wordCount(frame.caption)} words)`);
+    ok(Boolean(frame.figure?.spec?.kind), `${where}: has a picture or diagram`);
+    ok(frame.audio.startsWith(`/audio/ar/${lesson.subject}/`), `${where}: audio is a checked-in Arabic public file`);
+    const file = publicFile(frame.audio);
+    ok(existsSync(file), `${where}: audio exists in the build (${frame.audio})`);
+    if (existsSync(file)) {
+      const size = statSync(file).size;
+      bytes += size;
+      ok(size > 0, `${where}: audio is not empty`);
+    }
+    ok(frame.speech.length > 0, `${where}: has spoken text`);
+    ok(/[\u0600-\u06FF]/.test(frame.speech), `${where}: the spoken text is Arabic`);
+    const row = arabicReport?.frames?.[where];
+    ok(Boolean(row), `${where}: measured in audit/arabic-audio.json`);
+    if (row) {
+      ok(row.rules?.loudness === true, `${where}: loudness is -16 LUFS +/- 1`);
+      ok(row.rules?.truePeak === true, `${where}: true peak is below -1.5 dBFS`);
+      ok(row.rules?.gap === true, `${where}: gap is at most 0.5 s`);
+      ok(row.rules?.padding === true, `${where}: padding is at most 0.2 s`);
+      ok(row.rules?.clipping === true, `${where}: no clipping`);
+      ok(row.pass === true, `${where}: the audit row passes the frame rules`);
+    }
+  }
+  const lessonRow = arabicReport?.lessons?.[`${lesson.subject}/${lesson.conceptId}`];
+  ok(Boolean(lessonRow), `ar/${lesson.subject}/${lesson.conceptId}: lesson rollup exists`);
+  const rollRows = frames
+    .map((frame) => arabicReport?.frames?.[`ar/${lesson.subject}/${lesson.conceptId}/${frame.id}`])
+    .filter(Boolean);
+  const rollWords = rollRows.reduce((sum, row) => sum + (row.words ?? 0), 0);
+  const rollSeconds = rollRows.reduce((sum, row) => sum + (row.seconds ?? 0), 0);
+  const rollWpm = rollSeconds ? (rollWords / rollSeconds) * 60 : 0;
+  ok(lessonRow?.frames === frames.length, `ar/${lesson.subject}/${lesson.conceptId}: lesson rollup frame count matches its frames (${lessonRow?.frames} vs ${frames.length})`);
+  ok(lessonRow?.words === rollWords, `ar/${lesson.subject}/${lesson.conceptId}: lesson rollup words match its frames (${lessonRow?.words} vs ${rollWords})`);
+  ok(Math.abs((lessonRow?.seconds ?? 0) - rollSeconds) < 0.05, `ar/${lesson.subject}/${lesson.conceptId}: lesson rollup seconds match its frames`);
+  ok(Math.abs((lessonRow?.wpm ?? 0) - rollWpm) < 0.1, `ar/${lesson.subject}/${lesson.conceptId}: lesson rollup WPM matches its frames`);
+  ok(
+    lessonRow?.wpm >= 120 && lessonRow?.wpm <= 145,
+    `ar/${lesson.subject}/${lesson.conceptId}: lesson WPM is 120-145 (${lessonRow?.wpm})`,
+  );
+  ok(bytes > 0, `ar/${lesson.subject}/${lesson.conceptId}: audio bytes measured`);
+  ok(bytes <= CONFIG.maxLessonBytes, `ar/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
+}
+ok(arabicLessons === 24, `Arabic audio: all 24 draft lessons are checked (${arabicLessons})`);
+ok(arabicFrames >= arabicLessons * 12, `Arabic audio: the sequence is complete (${arabicFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "ar"));
+  ok(existsSync(audioFile), `ar/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "ar")})`);
+  const row = arabicReport?.frames?.[`ar/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.pass), `ar/${subject}: the instruction clip passes the frame rules`);
+  ok(row?.rules?.wpm === true, `ar/${subject}: the instruction clip WPM is 120-145`);
+}
+const arInstructions = CFG.markedCheckInstructions("maths", "ar");
+ok(arInstructions.includes("اختبار مُصحَّح") && arInstructions.includes("الرياضيات"), "Arabic audio: marked-check instructions are Arabic");
+ok(!/⁻|₂|→|[0-9A-Za-z]/.test(N.spokenTextAr("2e⁻ H₂O CO₂ →")), "Arabic speech: no symbol, digit or Latin letter survives into the voice");
+ok(N.spokenTextAr("H₂O").includes("ماء"), "Arabic speech: H₂O is ماء");
+ok(N.spokenTextAr("H₂O₂").includes("فوق أكسيد الهيدروجين") && !/ماء 2/.test(N.spokenTextAr("H₂O₂")), "Arabic speech: H₂O₂ is فوق أكسيد الهيدروجين, not ماء 2");
+ok(N.spokenTextAr("3 × 4 = 12").includes("ثلاثة ضرب أربعة يساوي اثنا عشر"), "Arabic speech: numbers and symbols are spoken as Arabic words");
+ok(N.spokenTextAr("6.02 × 10²³").includes("أس ثلاثة وعشرون"), "Arabic speech: 10²³ is أس ثلاثة وعشرون");
+
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);
 for (const question of C.CHEMISTRY_PLACEMENT) {

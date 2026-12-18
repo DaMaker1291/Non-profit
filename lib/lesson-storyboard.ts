@@ -99,12 +99,12 @@ export function firstSentences(text: string, count: number): string {
   let start = 0;
   for (let i = 0; i < clean.length && out.length < count; i += 1) {
     const char = clean[i];
-    if (char !== "." && char !== "!" && char !== "?") continue;
+    if (char !== "." && char !== "!" && char !== "?" && char !== "؟") continue;
     const next = clean[i + 1];
     if (next !== undefined && !/\s/.test(next)) continue;
     // `2.6. The answer` must not stop at `2.`; `e.g. this` must not stop at `g.`.
     const after = clean.slice(i + 1).trimStart()[0] ?? "";
-    if (after && !/[A-Z0-9([“‘"']/.test(after)) continue;
+    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF]/.test(after)) continue;
     out.push(clean.slice(start, i + 1).trim());
     start = i + 1;
   }

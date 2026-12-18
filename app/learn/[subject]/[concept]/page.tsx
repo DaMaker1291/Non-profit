@@ -77,6 +77,7 @@ import { LessonStep, LessonSteps } from "@/components/lesson-steps";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { swahiliPlanFigure } from "@/lib/lesson-plan-figures-sw";
+import { arabicPlanFigure } from "@/lib/lesson-plan-figures-ar";
 import { ProbabilitySimulation } from "@/components/probability-simulation";
 import { ProbabilityVennActivity } from "@/components/probability-venn-activity";
 import { ProbabilityTreeActivity } from "@/components/probability-tree-activity";
@@ -995,7 +996,7 @@ export default function ConceptPage() {
   // THE PICTURE A FRAME CARRIES. The plan's own figure when it has one; for the
   // seven maths plans that deliberately have none, the lesson's authored
   // representation figure. Nothing is drawn and no lesson word is changed.
-  const audioFigure = authoredLesson ? audioFigureFor(authoredLesson, teachLang === "en" ? plan?.figure ?? null : teachLang === "sw" ? swahiliPlanFigure(conceptId, plan?.figure ?? null) : null) : null;
+  const audioFigure = authoredLesson ? audioFigureFor(authoredLesson, teachLang === "en" ? plan?.figure ?? null : teachLang === "sw" ? swahiliPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "ar" ? arabicPlanFigure(conceptId, plan?.figure ?? null) : null) : null;
   // WHAT WE KNOW about this concept, from the LEDGER's projection — the same
   // rows Mind and the evidence record read, so "Application: Developing" means
   // the identical thing on all three surfaces. Null while the ledger is in
@@ -1108,10 +1109,7 @@ export default function ConceptPage() {
             <span lang="en">{ui.draftNoticeHiEn}</span>
           </>
         ) : teachLang === "ar" ? (
-          <>
-            <span lang="ar">{ui.draftNoticeAr}</span>{" "}
-            <span lang="en">{ui.draftNoticeArEn}</span>
-          </>
+          <span lang="ar">{ui.draftNoticeAr}</span>
         ) : teachLang === "es" ? (
           <>
             <span lang="es">{ui.draftNoticeEs}</span>{" "}

@@ -19843,6 +19843,56 @@ console.log("▸ Arabic draft lessons");
       "a marked numeric check accepts the answer in Arabic-Indic digits too",
     );
   }
+  ok(
+    ar.arabicNextLesson(expected[0])?.conceptId === expected[1] &&
+      ar.arabicPreviousLesson(expected[1])?.conceptId === expected[0] &&
+      ar.arabicPreviousLesson(expected[0]) === null &&
+      ar.arabicNextLesson(expected[expected.length - 1]) === null,
+    "Arabic next and previous links stay inside the Arabic sequence",
+  );
+  const verify = require("../.verify/lesson-verify.js");
+  const arTaughtProblems = [];
+  for (const lesson of ar.ARABIC_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      arTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) arTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) arTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) arTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) arTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) arTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) arTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    arTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    arTaughtProblems.length === 0,
+    `every Arabic draft has the full question-first taught path${arTaughtProblems.length ? `: ${arTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const arTermDocs = `${fs.readFileSync("reports/ARABIC_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/ARABIC_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const arMissingTerms = new Set();
+  for (const lesson of ar.ARABIC_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!arTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) arMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    arMissingTerms.size === 0,
+    `every Arabic taught key term is recorded in reports/ARABIC_SOURCES.md or reports/ARABIC_REVIEW.md${arMissingTerms.size ? `: ${[...arMissingTerms].slice(0, 12).join(", ")}` : ""}`,
+  );
 }
 
 console.log("▸ Hindi draft lessons");

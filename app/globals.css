@@ -4926,6 +4926,7 @@ h1 { overflow-wrap: break-word; }
    cannot be anchored from the right and clipped off the left edge. Arabic
    labels inside the drawing still shape right to left by Unicode bidi. */
 [dir="rtl"] .lesson-frame-figure svg,
+[dir="rtl"] .audio-figure svg,
 [dir="rtl"] .authored-figure svg,
 [dir="rtl"] .authored-block svg,
 [dir="rtl"] .qfigure svg { direction: ltr; }

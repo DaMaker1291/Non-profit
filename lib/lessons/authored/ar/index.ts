@@ -24,6 +24,7 @@ import { ARABIC_LESSON as EQUATIONS_STOICH } from "./equations-stoich";
 import { ARABIC_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { ARABIC_LESSON as CELLS } from "./cells";
 import { ARABIC_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
+import { applyArabicTaughtPath } from "./taught";
 
 // THE ARABIC DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -65,7 +66,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
 ];
 
 export const ARABIC_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
-  withRtlIsolates(lesson),
+  withRtlIsolates(applyArabicTaughtPath(lesson)),
 );
 
 export const ARABIC_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
@@ -109,4 +110,17 @@ export function arabicLessonFor(conceptId: string): AuthoredLesson | null {
 
 export function arabicTitleFor(conceptId: string): string | null {
   return ARABIC_TITLES[conceptId] ?? null;
+}
+
+/** The next and previous lesson in the Arabic draft sequence. An Arabic page
+ *  must never send a learner to an English fallback merely because the English
+ *  genome has a neighbouring concept with no Arabic lesson yet. */
+export function arabicNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = ARABIC_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? ARABIC_LESSONS[index + 1] ?? null : null;
+}
+
+export function arabicPreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = ARABIC_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? ARABIC_LESSONS[index - 1] ?? null : null;
 }

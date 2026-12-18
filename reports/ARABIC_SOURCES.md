@@ -68,6 +68,12 @@ The table records the Jordanian baseline used in the draft and the main regional
 | cell / organelle / chloroplast / mitochondrion | الخلية / العضيات / البلاستيدات الخضراء / الميتوكوندريا | Some books: الصانعة الخضراء, المتقدرات; cytoplasm: السيتوبلازم vs الهيولى |
 | photosynthesis / chlorophyll / stomata / xylem / phloem | البناء الضوئي / الكلوروفيل / الثغور / نسيج الخشب / نسيج اللحاء | Gulf: التمثيل الضوئي; Maghreb: التركيب الضوئي; chlorophyll also اليخضور |
 
+## Taught edition and audio
+
+The question-first taught paths in `lib/lessons/authored/ar/taught-01.ts` … `taught-12.ts` reuse the same Jordan-baseline terms recorded in the table above and in `reports/ARABIC_REVIEW.md`; no new term was invented. Each taught key term is also listed in one of those two reports so a reviewer can trace it to a source or a flagged choice.
+
+The Arabic audio clips in `public/audio/ar/` were rendered offline with the piper voice `rhasspy/piper-voices ar_JO/kareem medium` (model file `ar_JO-kareem-medium.onnx`, espeak-ng Arabic phonemes; voice card: <https://huggingface.co/rhasspy/piper-voices/tree/main/ar/ar_JO/kareem/medium>). The repository metadata for the voice is MIT; the model card should be read by the reviewer before classroom use. The audio is a machine voice and no human has listened to it.
+
 ## Honesty note
 
 These sources support terminology and scope only. They are not evidence that the draft lessons improve learning, and no source has reviewed or endorsed the lessons. `reports/ARABIC_REVIEW.md` lists every item a native Arabic-speaking teacher must check.

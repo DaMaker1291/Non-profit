@@ -74,7 +74,9 @@ export function gradeStructuredAssessment(
         ? localizeStructuredPortuguese(grade)
         : language === "sw"
           ? localizeStructuredSwahili(grade)
-          : grade;
+          : language === "ar"
+            ? localizeStructuredArabic(grade)
+            : grade;
 }
 
 /** The structured marker writes its generic criterion text in English. A
@@ -266,6 +268,54 @@ function localizeStructuredSwahili(grade: StructuredGrade): StructuredGrade {
         ...criterion,
         label: labelSw(criterion.label),
         why: whySw(criterion.why),
+      })),
+    })),
+  };
+}
+
+/** Same contract as the other localisers: the surrounding verdict and generic
+ *  criterion text must be Arabic, while authored labels already in Arabic pass
+ *  through unchanged. */
+function localizeStructuredArabic(grade: StructuredGrade): StructuredGrade {
+  const exact: Record<string, string> = {
+    "correct answer": "الإجابة الصحيحة",
+    "No answer was given.": "لم تُعطَ أي إجابة.",
+    "The answer is correct.": "الإجابة صحيحة.",
+    "The answer is not correct.": "الإجابة غير صحيحة.",
+    "No working was shown, so the method mark could not be awarded.":
+      "لم يُعرض أي حل، لذلك لم تُمنح علامة الطريقة.",
+    "This cell was left blank.": "تُركت هذه الخلية فارغة.",
+    "The value in this cell is correct.": "القيمة في هذه الخلية صحيحة.",
+    "The value in this cell is not correct.": "القيمة في هذه الخلية غير صحيحة.",
+    "This cell is not correct.": "هذه الخلية غير صحيحة.",
+  };
+  const whyAr = (why: string): string => {
+    if (exact[why]) return exact[why];
+    const missingUnit = /^The answer is missing its unit \((.+)\)\.$/.exec(why);
+    if (missingUnit) return `الإجابة تنقصها وحدتها (${missingUnit[1]}).`;
+    const workingShows = /^The working shows (.+)\.$/.exec(why);
+    if (workingShows) return `الحل يعرض ${workingShows[1]}.`;
+    const workingMismatch = /^The working does not match a form of (.+) this question can check\.$/.exec(why);
+    if (workingMismatch) return `الحل لا يطابق أي صيغة من ${workingMismatch[1]} يمكن لهذا السؤال التحقق منها.`;
+    const includes = /^The response includes (.+)\.$/.exec(why);
+    if (includes) return `تتضمن الإجابة ${includes[1]}.`;
+    const notIncludes = /^The response does not include (.+)\.$/.exec(why);
+    if (notIncludes) return `لا تتضمن الإجابة ${notIncludes[1]}.`;
+    return why;
+  };
+  const labelAr = (label: string): string => {
+    if (exact[label]) return exact[label];
+    const cell = /^cell (\d+)$/.exec(label);
+    return cell ? `خلية ${cell[1]}` : label;
+  };
+  return {
+    ...grade,
+    parts: grade.parts.map((part) => ({
+      ...part,
+      criteria: part.criteria.map((criterion) => ({
+        ...criterion,
+        label: labelAr(criterion.label),
+        why: whyAr(criterion.why),
       })),
     })),
   };
