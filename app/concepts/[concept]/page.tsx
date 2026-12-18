@@ -969,7 +969,7 @@ export default async function PublicLessonPage(
           concept's subject has recorded frames and the lesson language has its
           own recorded set; other translated languages keep the text and device
           read-aloud rather than playing English audio under translated words. */}
-      {isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && (!taught || lessonLang === "es" || lessonLang === "fr" || lessonLang === "pt" || lessonLang === "sw" || lessonLang === "ar" || lessonLang === "hi" || lessonLang === "bn" || lessonLang === "ha" || lessonLang === "am" || lessonLang === "id") && (
+      {isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && (
         <SubjectLesson lesson={lesson} figure={audioFigure} lang={lessonLang} showTranscript={false} />
       )}
 
