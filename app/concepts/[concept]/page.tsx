@@ -999,8 +999,11 @@ export default async function PublicLessonPage(
           not, so a visitor could read the same words with no picture at all.
           An authored figure wins only when it draws the SAME kind, because two
           drawings of one relationship are duplication; a different kind is a
-          second thing to see, not a replacement. */}
-      {!taught && lessonLang === "en" && plan?.figure && !lesson.representations.some((block) =>
+          second thing to see, not a replacement. Taught-path lessons draw it
+          too: their walkthrough replaces the authored representations with
+          frames, which carry authored drawings and the smaller frame figures
+          but not the plan's own process diagram. */}
+      {lessonLang === "en" && plan?.figure && !lesson.representations.some((block) =>
         block.figure?.spec.kind === plan.figure?.spec.kind
       ) && (
         <LessonPlanFigure spec={plan.figure.spec} caption={plan.figure.caption} />

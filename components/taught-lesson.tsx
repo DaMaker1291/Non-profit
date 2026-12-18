@@ -1,13 +1,18 @@
 import type { AuthoredLesson } from "@/lib/lesson-contract";
 import { AssessmentBlock } from "./authored-assessment";
 import AttemptFirst from "./attempt-first";
+import { TaughtLessonFullReading } from "./taught-lesson-reading";
 import { clientAssessmentView } from "@/lib/lesson-assessment";
-import { lessonStatusLabel, lessonUi } from "@/lib/lesson-ui-i18n";
+import { lessonStatusLabel, lessonUi, retrievalWhenLabel } from "@/lib/lesson-ui-i18n";
 import { studioChrome, taughtChrome } from "@/lib/lesson-studio-i18n";
 
-/** The practice half of a taught-path lesson. The teaching itself is the
- *  walkthrough studio above; this adds the guided practice, the marked check,
- *  the transfer and retrieval prompts, and the honest provenance footer. */
+/** The reading and practice half of a taught-path lesson. The walkthrough
+ *  studio above is the paced, interactive route; this renders the lesson's
+ *  complete teaching as server HTML (start, step-by-step ideas, worked
+ *  examples, accessibility) so reading never depends on hydration, then adds
+ *  the guided practice, the marked check, the transfer and retrieval prompts,
+ *  and the honest provenance footer. */
+
 export function TaughtLessonReading({
   lesson,
   language = "en",
@@ -22,8 +27,13 @@ export function TaughtLessonReading({
   const ui = lessonUi(language);
   const taught = taughtChrome(language);
   const chrome = studioChrome(language);
+  // Shared with AuthoredLessonReading so every lesson language gets its own
+  // retrieval tags (previously this map held only Vietnamese and Indonesian).
+  const whenLabel = (when: string) => retrievalWhenLabel(language, when);
   return (
     <div className="taught-lesson" lang={language}>
+      <TaughtLessonFullReading lesson={lesson} language={language} />
+
       {lesson.guidedPractice.length > 0 && (
         <section id="lesson-guided" className="card" style={{ marginBottom: 18 }} aria-label={ui.guided}>
           <h2 className="eyebrow">{ui.guided}</h2>
@@ -92,7 +102,7 @@ export function TaughtLessonReading({
               <ul className="reading" style={{ marginTop: 8 }}>
                 {lesson.retrieval.map((item) => (
                   <li key={item.id} style={{ marginTop: 6 }}>
-                    {item.prompt} <span className="tag">{item.when.replace("-", " ")}</span>
+                    {item.prompt} <span className="tag">{whenLabel(item.when)}</span>
                   </li>
                 ))}
               </ul>
