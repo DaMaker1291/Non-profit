@@ -1,285 +1,316 @@
 #!/usr/bin/env node
-// Render the Hausa draft lessons' spoken sections with the offline community
-// Piper/VITS Hausa model (adab-tech/murya-piper-hausa-tts, CC BY-NC-SA 4.0).
-// One model load synthesises every frame, then ffmpeg converts each take to
-// mono AAC at the same 32 kbps / 22.05 kHz budget as the English lesson audio.
-// Output: public/audio/ha/<subject>/<concept>/<frame>.m4a.
+// Render the 24 Hausa draft lessons' spoken frames with the Hausa piper voice
+// adab-tech/murya-piper-hausa-tts (speaker F2, CC BY-NC-SA 4.0).
+// One model load synthesises every frame, then scripts/process-lesson-audio.py
+// applies the same frame rules as the English audio: trim/pad 0.05/0.10 s, cap
+// gaps at 0.28 s, one pitch-preserving atempo per lesson to ~134 WPM, EBU R128
+// -16 LUFS, true peak below -1.5 dBFS, no clipping. Nothing is played aloud.
 //
-// The community model's character map accepts lowercase Latin letters and the
-// hooked letters ɓ ɗ ƙ ƴ, plus a small punctuation set, but not uppercase
-// letters, digits or mathematical symbols. Text is normalised to spoken Hausa
-// before synthesis: lowercase, numbers and symbols written as Hausa words, and
-// unsupported characters removed. The page text is never changed.
-import { execFile } from "node:child_process";
+// Output: public/audio/ha/<subject>/<concept>/<frame>.m4a and
+// audit/arabic-audio.json.
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 import { createRequire } from "node:module";
 import { compileEngines } from "./compile-engines.mjs";
 
-const run = promisify(execFile);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 compileEngines();
 
 const CFG = require("../.verify/lesson-audio-config.js");
+const N = require("../.verify/lesson-audio.js");
 const F = require("../.verify/lesson-audio-frames.js");
+const P = require("../.verify/lesson-plans.js");
 const HA = require("../.verify/lessons/authored/ha/index.js");
 const CONFIG = CFG.LESSON_AUDIO_CONFIG;
 const MODEL = resolve(process.env.PIPER_MODEL || "/tmp/piper-ha/model.onnx");
-const FORCE = process.argv.includes("--force");
-const DRY = process.argv.includes("--dry-run");
 const PYTHON = process.env.PYTHON || "/opt/homebrew/opt/python@3.11/bin/python3.11";
 const REPORT = join(ROOT, "audit", "hausa-audio.json");
-const MODEL_ID = "adab-tech/murya-piper-hausa-tts";
-const MODEL_LICENSE = "CC BY-NC-SA 4.0";
-const MODEL_URL = "https://huggingface.co/adab-tech/murya-piper-hausa-tts";
+const DRY = process.argv.includes("--dry-run");
+const SAMPLE = process.argv.find((a) => a.startsWith("--sample="))?.split("=")[1] ?? null;
+const DUMP = process.argv.find((a) => a.startsWith("--dump="))?.split("=")[1] ?? null;
+const ONLY = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1] ?? null;
+const MERGE = process.argv.includes("--merge");
+const TARGET_WPM = Number(process.env.TARGET_WPM || 134);
+const TP_TARGET = Number(process.env.TP_TARGET || -3.0);
+const LUFS_TARGET = Number(process.env.LUFS_TARGET || CONFIG.loudness.integratedLufs);
 
 if (!existsSync(MODEL)) {
   console.error(`Missing piper Hausa model: ${MODEL}`);
   process.exit(1);
 }
 
-// ── Spoken Hausa normalisation (for the TTS model only) ─────────────────────
-const ONES = ["sifili", "ɗaya", "biyu", "uku", "huɗu", "biyar", "shida", "bakwai", "takwas", "tara"];
-const TENS = {
-  20: "ashirin", 30: "talatin", 40: "arba'in", 50: "hamsin",
-  60: "sittin", 70: "saba'in", 80: "tamanin", 90: "casa'in",
-};
-function under100(n) {
-  if (n < 10) return ONES[n];
-  const t = Math.floor(n / 10) * 10;
-  const r = n % 10;
-  return TENS[t] + (r ? ` da ${ONES[r]}` : "");
-}
-function integerWords(value) {
-  let n = Math.floor(value);
-  if (n === 0) return "sifili";
-  const parts = [];
-  if (n >= 1_000_000) {
-    const m = Math.floor(n / 1_000_000);
-    parts.push(`${integerWords(m)} miliyan`);
-    n %= 1_000_000;
-  }
-  if (n >= 1_000) {
-    const th = Math.floor(n / 1_000);
-    parts.push(th === 1 ? "dubu" : `dubu ${integerWords(th)}`);
-    n %= 1_000;
-  }
-  if (n >= 100) {
-    const h = Math.floor(n / 100);
-    parts.push(h === 1 ? "ɗari" : `ɗari ${ONES[h]}`);
-    n %= 100;
-  }
-  if (n > 0) parts.push(under100(n));
-  return parts.join(" da ");
-}
-function numberWords(match) {
-  const [whole, frac] = match.split(".");
-  const head = integerWords(Number(whole));
-  if (frac === undefined) return head;
-  const digits = [...frac].map((d) => ONES[Number(d)]).join(" ");
-  return `${head} digo ${digits}`;
-}
-const SUPERSCRIPT = {
-  "⁰": " sifili", "¹": " ɗaya", "²": " murabba'i", "³": " kub",
-  "⁴": " na huɗu", "⁵": " na biyar", "⁶": " na shida", "⁷": " na bakwai",
-  "⁸": " na takwas", "⁹": " na tara", "⁻": " mara ", "⁺": " ƙari ",
-};
-const SUBSCRIPT = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
-const SYMBOLS = {
-  "°C": " digiri celsius ", "×": " sau ", "·": " sau ", "÷": " raba ", "/": " bisa ",
-  "+": " da ", "=": " daidai da ", "≈": " kusan daidai da ", "≤": " ƙasa da ko daidai da ",
-  "≥": " sama da ko daidai da ", "<": " ƙasa da ", ">": " sama da ", "%": " kashi ",
-  "→": " zuwa ", "←": " daga ", "⇒": " yana nufin ", "⇌": " daidai da ", "↔": " daidai da ",
-  "±": " fiye ko ƙasa da ", "√": " tushen ", "π": " pi ", "°": " digiri ",
-  "Δ": " canjin ", "∞": " mara iyaka ", "≠": " ba daidai ba ", "∴": " saboda haka ",
-  "∵": " domin ", "∈": " na cikin ", "∪": " haɗe da ", "∩": " da ",
-  "∝": " daidai gwargwado ", "Σ": " jimlar ", "λ": " lambda ", "θ": " theta ",
-  "Ω": " ohm ", "μ": " micro ", "α": " alpha ", "β": " beta ", "½": " rabin ",
-  "¼": " rubu'in ", "¾": " uku bisa huɗu ", "&": " da ", "@": " a ",
-  "−": "-", "–": "-", "—": "-", "“": " ", "”": " ", "‘": " ", "’": "'",
-};
-/** Turn lesson text into the lowercase Hausa character stream the model accepts. */
-export function normalizeForPiper(text) {
-  let s = text.normalize("NFC").toLowerCase();
-  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, (ch) => SUPERSCRIPT[ch] ?? " ");
-  s = s.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (ch) => SUBSCRIPT[ch] ?? " ");
-  for (const [from, to] of Object.entries(SYMBOLS)) s = s.split(from).join(to);
-  // A hyphen between letters is a word break; any other dash is spoken "debe".
-  s = s.replace(/([a-zɓɗƙƴ])-([a-zɓɗƙƴ])/g, "$1 $2");
-  s = s.replace(/-/g, " debe ");
-  s = s.replace(/\d+(?:\.\d+)?/g, numberWords);
-  s = s.replace(/[^a-zɓɗƙƴ\s.,?!:;']/g, " ");
-  return s.replace(/\s+/g, " ").replace(/\s+([.,?!:;])/g, "$1").trim();
-}
+const hash = (text) => createHash("sha1").update(text).digest("hex").slice(0, 16);
+let jobs = [];
 
-const jobs = [];
 for (const lesson of HA.HAUSA_LESSONS) {
-  const figure = F.audioFigureFor(lesson, null);
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
   const frames = F.audioFramesFor(lesson, figure, "ha");
   if (frames.length === 0) {
     console.error(`No Hausa audio frames for ${lesson.conceptId}`);
     process.exit(1);
   }
   for (const frame of frames) {
+    const text = frame.speech;
+    const ttsText = N.spokenTextHa(text);
     jobs.push({
       id: `ha/${lesson.subject}/${lesson.conceptId}/${frame.id}`,
+      key: `${lesson.subject}/${lesson.conceptId}/${frame.id}`,
+      kind: "lesson",
       subject: lesson.subject,
       conceptId: lesson.conceptId,
       frameId: frame.id,
-      text: frame.speech,
-      ttsText: normalizeForPiper(frame.speech),
+      text,
+      ttsText,
+      words: N.wordCount(ttsText),
+      hash: hash(ttsText),
       publicPath: frame.audio,
     });
   }
 }
+
 for (const subject of CFG.AUDIO_SUBJECTS) {
   const text = CFG.markedCheckInstructions(subject, "ha");
+  const ttsText = N.spokenTextHa(text);
   jobs.push({
     id: `ha/${subject}/instructions/marked-check`,
+    key: `${subject}/instructions/marked-check`,
+    kind: "instructions",
     subject,
     conceptId: "instructions",
     frameId: "marked-check",
     text,
-    ttsText: normalizeForPiper(text),
+    ttsText,
+    words: N.wordCount(ttsText),
+    hash: hash(ttsText),
     publicPath: CFG.markedCheckAudio(subject, "ha"),
   });
 }
 
-const bad = jobs.filter((job) => !job.ttsText || /[^a-zɓɗƙƴ\s.,?!:;']/.test(job.ttsText));
+if (ONLY) jobs = jobs.filter((job) => job.id === ONLY || job.id.includes(ONLY));
+if (jobs.length === 0) {
+  console.error(`No Hausa audio job matches ${ONLY}`);
+  process.exit(1);
+}
+
+const bad = jobs.filter(
+  (job) =>
+    !job.ttsText ||
+    /[^a-zɓɗƙƴ\s.,?!:;']/.test(job.ttsText),
+);
 if (bad.length > 0) {
   console.error(`Normalisation left unsupported characters in ${bad.length} frame(s):`);
-  for (const job of bad.slice(0, 5)) console.error(`  ${job.id}: ${JSON.stringify(job.ttsText)}`);
+  for (const job of bad.slice(0, 10)) console.error(`  ${job.id}: ${JSON.stringify(job.ttsText)}`);
   process.exit(1);
+}
+
+if (DUMP) {
+  writeFileSync(DUMP, JSON.stringify(jobs.map(({ id, text, ttsText }) => ({ id, text, ttsText })), null, 2));
+  console.log(`Hausa dry dump: ${jobs.length} jobs -> ${DUMP}`);
+  process.exit(0);
 }
 if (DRY) {
   console.log(`Hausa audio dry run: ${jobs.length} frames (${jobs.length - CFG.AUDIO_SUBJECTS.length} lesson frames + ${CFG.AUDIO_SUBJECTS.length} instruction clips)`);
   console.log(`lessons=${HA.HAUSA_LESSONS.length} subjects=${CFG.AUDIO_SUBJECTS.length}`);
-  for (const job of jobs.slice(0, 3)) console.log(`- ${job.id}\n  page: ${job.text}\n  tts : ${job.ttsText}`);
+  const sample = SAMPLE ? jobs.filter((job) => job.id.includes(SAMPLE)) : jobs;
+  for (const job of sample.slice(0, 8)) console.log(`- ${job.id}\n  page: ${job.text}\n  tts : ${job.ttsText}`);
+  if (!SAMPLE) for (const job of jobs.filter((j) => j.conceptId === "instructions").slice(0, 1)) console.log(`- ${job.id}\n  tts : ${job.ttsText}`);
   process.exit(0);
 }
 
-const hash = (text) => createHash("sha1").update(text).digest("hex").slice(0, 16);
-const outPath = (publicPath) => join(ROOT, "public", publicPath.replace(/^\//, ""));
-const scratchFor = (id) => join(tmpdir(), `openmind-ha-${process.pid}-${id.replace(/[^a-zA-Z0-9-]/g, "-")}.wav`);
-let previous = { frames: {}, lessons: {} };
-try { previous = JSON.parse(readFileSync(REPORT, "utf8")); } catch { /* first run */ }
-const stale = FORCE
-  ? jobs
-  : jobs.filter((job) => !existsSync(outPath(job.publicPath)) || previous.frames?.[job.id]?.hash !== hash(job.ttsText));
-console.log(`Synthesising ${stale.length} Hausa frames with one piper pass (${jobs.length - stale.length} unchanged) …`);
-const jobFile = join(tmpdir(), `openmind-ha-jobs-${process.pid}.json`);
-writeFileSync(jobFile, JSON.stringify(stale.map((job) => ({ id: job.id, text: job.ttsText, out: scratchFor(job.id) }))), "utf8");
+const workDir = join(tmpdir(), `openmind-ha-${process.pid}`);
+mkdirSync(workDir, { recursive: true });
+const jobFile = join(workDir, "jobs.json");
+const wavFor = (job) => join(workDir, `${job.id.replace(/\//g, "__")}.wav`);
+writeFileSync(
+  jobFile,
+  JSON.stringify(jobs.map((job) => ({ id: job.id, text: job.ttsText, out: wavFor(job) }))),
+  "utf8",
+);
+
 try {
-  const { stdout, stderr } = await run(PYTHON, [
-    join(ROOT, "scripts", "render-piper.py"),
-    "--model", MODEL,
-    "--jobs", jobFile,
-    "--length-scale", String(CONFIG.piperLengthScale),
-    "--silence", String(CONFIG.piperSentenceSilence),
-  ], { maxBuffer: 32 * 1024 * 1024 });
-  if (stdout?.trim()) console.log(stdout.trim());
-  if (stderr?.trim()) console.log(stderr.trim());
-} finally {
-  try { unlinkSync(jobFile); } catch { /* best effort */ }
-}
+  console.log(`Synthesising ${jobs.length} Hausa frames with one piper pass (${MODEL}) …`);
+  const piper = spawnSync(
+    PYTHON,
+    [
+      join(ROOT, "scripts", "render-piper.py"),
+      "--model",
+      MODEL,
+      "--jobs",
+      jobFile,
+      "--length-scale",
+      String(CONFIG.piperLengthScale),
+      "--silence",
+      String(CONFIG.piperSentenceSilence),
+    ],
+    { stdio: "inherit", maxBuffer: 64 * 1024 * 1024 },
+  );
+  if (piper.status !== 0) throw new Error(`render-piper.py failed (${piper.status})`);
 
-const loudness = `loudnorm=I=${CONFIG.loudness.integratedLufs}:TP=${CONFIG.loudness.truePeakDb}:LRA=${CONFIG.loudness.rangeLu}`;
-const report = {
-  voice: "adab-tech/murya-piper-hausa-tts (piper community model, speaker F2 / id 0)",
-  model: MODEL_ID,
-  license: MODEL_LICENSE,
-  attribution: MODEL_URL,
-  language: "ha",
-  normalization: "lowercase; digits written as spoken Hausa words; maths symbols written as spoken Hausa words",
-  frames: { ...(previous.frames ?? {}) },
-  lessons: {},
-  renderedAt: new Date().toISOString(),
-};
-const failures = [];
-let rendered = 0;
-const queue = [...stale];
+  const payload = {
+    root: ROOT,
+    targetWpm: TARGET_WPM,
+    lufs: LUFS_TARGET,
+    tp: TP_TARGET,
+    jobs: jobs.map((job) => ({
+      id: job.id,
+      key: job.key,
+      kind: job.kind,
+      subject: job.subject,
+      conceptId: job.conceptId,
+      frameId: job.frameId,
+      words: job.words,
+      hash: job.hash,
+      publicPath: job.publicPath,
+      sourcePath: wavFor(job),
+    })),
+  };
+  console.log(`Processing ${jobs.length} Hausa clips to the English frame rules …`);
+  const processed = spawnSync(PYTHON, [join(ROOT, "scripts", "process-lesson-audio.py")], {
+    input: JSON.stringify(payload),
+    stdio: ["pipe", "pipe", "inherit"],
+    maxBuffer: 256 * 1024 * 1024,
+    timeout: 30 * 60 * 1000,
+  });
+  if (processed.status !== 0) throw new Error(`process-lesson-audio.py failed (${processed.status})`);
+  const result = JSON.parse(processed.stdout.toString());
 
-async function worker() {
-  while (queue.length > 0) {
-    const job = queue.shift();
-    if (!job) return;
-    const target = outPath(job.publicPath);
-    const scratch = scratchFor(job.id);
-    try {
-      if (!existsSync(scratch)) throw new Error(`piper left no take at ${scratch}`);
-      mkdirSync(dirname(target), { recursive: true });
-      await run("ffmpeg", [
-        "-hide_banner", "-loglevel", "error", "-y",
-        "-i", scratch,
-        "-ac", String(CONFIG.channels),
-        "-ar", String(CONFIG.sampleRate),
-        "-af", loudness,
-        "-c:a", CONFIG.codec,
-        "-b:a", CONFIG.bitrate,
-        "-movflags", "+faststart",
-        target,
-      ], { maxBuffer: 8 * 1024 * 1024 });
-      unlinkSync(scratch);
-      const bytes = statSync(target).size;
-      report.frames[job.id] = {
-        hash: hash(job.ttsText),
-        bytes,
-        audio: job.publicPath,
-        subject: job.subject,
-        conceptId: job.conceptId,
-        words: job.text.trim().split(/\s+/).filter(Boolean).length,
-        ttsWords: job.ttsText.trim().split(/\s+/).filter(Boolean).length,
-      };
-      rendered += 1;
-      if (rendered % 25 === 0) console.log(`  converted ${rendered}/${stale.length} …`);
-    } catch (error) {
-      failures.push(`${job.id}: ${error?.message ?? error}`);
-      try { unlinkSync(scratch); } catch { /* best effort */ }
+  const framePass = (row, conceptId) =>
+    Boolean(
+      row.rules?.loudness &&
+        row.rules?.truePeak &&
+        row.rules?.gap &&
+        row.rules?.padding &&
+        row.rules?.clipping &&
+        (conceptId === "instructions" ? row.rules?.wpm : true),
+    );
+  const frames = {};
+  for (const job of jobs) {
+    const row = result.files[job.id];
+    if (!row) continue;
+    frames[job.id] = {
+      hash: job.hash,
+      bytes: row.bytes,
+      seconds: Number(row.seconds.toFixed(2)),
+      audio: job.publicPath,
+      subject: job.subject,
+      conceptId: job.conceptId,
+      words: job.words,
+      ttsWords: N.wordCount(job.ttsText),
+      wpm: row.wpm,
+      lufs: row.lufs,
+      tp: row.tp,
+      clipped: row.clipped,
+      gap: row.gap,
+      startPad: row.startPad,
+      endPad: row.endPad,
+      rules: row.rules,
+      pass: framePass(row, job.conceptId),
+      factor: row.factor,
+    };
+  }
+
+  const totalBytes = Object.values(frames).reduce((n, frame) => n + frame.bytes, 0);
+  const totalSeconds = Object.values(frames).reduce((n, frame) => n + frame.seconds, 0);
+  const report = {
+    voice: "adab-tech/murya-piper-hausa-tts (piper community model, speaker F2 / id 0)",
+    model: "adab-tech/murya-piper-hausa-tts",
+    modelFile: "model.onnx",
+    license: "CC BY-NC-SA 4.0",
+    engine: "piper (VITS, Hausa phonemes)",
+    language: "ha",
+    format: {
+      container: CONFIG.format,
+      codec: CONFIG.codec,
+      bitrate: CONFIG.bitrate,
+      sampleRate: CONFIG.sampleRate,
+      channels: CONFIG.channels,
+    },
+    clipCount: jobs.length,
+    normalization:
+      "Hausa spoken form: lowercase boko; digits written as spoken Hausa words; maths symbols written as spoken Hausa words",
+    unplayedByHuman: true,
+    playNote: "Files measured with ffprobe and decoded with ffmpeg only; never played aloud on the rendering machine.",
+    frames,
+    lessons: result.lessons,
+    failures: result.failures,
+    totals: {
+      lessons: HA.HAUSA_LESSONS.length,
+      subjects: CFG.AUDIO_SUBJECTS.length,
+      frames: jobs.length,
+      lessonFrames: jobs.length - CFG.AUDIO_SUBJECTS.length,
+      instructionClips: CFG.AUDIO_SUBJECTS.length,
+      bytes: totalBytes,
+      seconds: Math.round(totalSeconds * 1000) / 1000,
+    },
+    renderedAt: new Date().toISOString(),
+  };
+  if (MERGE && existsSync(REPORT)) {
+    const previous = JSON.parse(readFileSync(REPORT, "utf8"));
+    report.frames = { ...(previous.frames ?? {}), ...report.frames };
+    report.lessons = { ...(previous.lessons ?? {}), ...report.lessons };
+    report.failures = [
+      ...(previous.failures ?? []).filter((failure) => !jobs.some((job) => job.id === failure.id)),
+      ...(report.failures ?? []),
+    ];
+    const mergedFrames = Object.values(report.frames);
+    const rolls = {};
+    for (const frame of mergedFrames) {
+      if (frame.conceptId === "instructions") continue;
+      const key = `${frame.subject}/${frame.conceptId}`;
+      const roll = (rolls[key] ??= { key, frames: 0, seconds: 0, words: 0, factor: frame.factor, jobIds: [] });
+      roll.frames += 1;
+      roll.seconds += frame.seconds;
+      roll.words += frame.words;
+      roll.jobIds.push(frame.audio);
     }
+    report.lessons = Object.fromEntries(
+      Object.entries(rolls)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([key, roll]) => [
+          key,
+          {
+            key,
+            frames: roll.frames,
+            seconds: Math.round(roll.seconds * 1000) / 1000,
+            words: roll.words,
+            wpm: roll.seconds ? Math.round((roll.words / roll.seconds) * 60 * 100) / 100 : null,
+            factor: roll.factor,
+          },
+        ]),
+    );
+    report.clipCount = mergedFrames.length;
+    report.totals = {
+      ...previous.totals,
+      frames: mergedFrames.length,
+      lessonFrames: mergedFrames.filter((frame) => frame.conceptId !== "instructions").length,
+      instructionClips: mergedFrames.filter((frame) => frame.conceptId === "instructions").length,
+      bytes: mergedFrames.reduce((n, frame) => n + frame.bytes, 0),
+      seconds: Math.round(mergedFrames.reduce((n, frame) => n + frame.seconds, 0) * 1000) / 1000,
+    };
+  }
+  mkdirSync(dirname(REPORT), { recursive: true });
+  writeFileSync(REPORT, `${JSON.stringify(report, null, 2)}\n`);
+
+  if (result.failures?.length) {
+    console.error(`Failures after processing: ${result.failures.length}`);
+    for (const failure of result.failures.slice(0, 30)) {
+      console.error(`  ✗ ${failure.id}: ${failure.failed?.join(", ")}`);
+    }
+    process.exitCode = 1;
+  }
+  const failedFrames = Object.values(frames).filter((frame) => !frame.pass).length;
+  console.log(`✓ rendered ${jobs.length} Hausa frames across ${HA.HAUSA_LESSONS.length} lessons (${totalBytes} bytes, ${totalSeconds.toFixed(1)} s)`);
+  console.log(`✓ frame checks: ${jobs.length - failedFrames}/${jobs.length} pass`);
+  if (failedFrames > 0) process.exitCode = 1;
+} finally {
+  try {
+    rmSync(workDir, { recursive: true, force: true });
+  } catch {
+    /* best effort */
   }
 }
-
-await Promise.all([worker(), worker(), worker(), worker()]);
-
-// Rebuild per-lesson totals from every jobs entry so unchanged frames count too.
-const totals = {};
-for (const job of jobs) {
-  const entry = report.frames[job.id];
-  if (!entry) continue;
-  const key = `${job.subject}/${job.conceptId}`;
-  const bucket = totals[key] ?? { subject: job.subject, conceptId: job.conceptId, frames: 0, bytes: 0 };
-  bucket.frames += 1;
-  bucket.bytes += entry.bytes;
-  totals[key] = bucket;
-}
-report.lessons = totals;
-report.totals = {
-  lessons: HA.HAUSA_LESSONS.length,
-  subjects: CFG.AUDIO_SUBJECTS.length,
-  frames: jobs.length,
-  lessonFrames: jobs.length - CFG.AUDIO_SUBJECTS.length,
-  instructionClips: CFG.AUDIO_SUBJECTS.length,
-};
-const overBudget = [];
-for (const lesson of HA.HAUSA_LESSONS) {
-  const bucket = report.lessons[`${lesson.subject}/${lesson.conceptId}`];
-  if (!bucket) failures.push(`${lesson.subject}/${lesson.conceptId}: nothing rendered`);
-  else if (bucket.bytes > CONFIG.maxLessonBytes) {
-    overBudget.push(`${lesson.subject}/${lesson.conceptId}: ${(bucket.bytes / (1024 * 1024)).toFixed(2)} MB`);
-  }
-}
-if (overBudget.length > 0) failures.push(...overBudget.map((line) => `${line} is over the 2.5 MB lesson limit`));
-mkdirSync(dirname(REPORT), { recursive: true });
-writeFileSync(REPORT, `${JSON.stringify(report, null, 2)}\n`);
-
-if (failures.length > 0) {
-  console.error("FAILURES");
-  for (const failure of failures) console.error(`  ✗ ${failure}`);
-  process.exit(1);
-}
-console.log(`✓ rendered ${rendered} updated Hausa frames across ${HA.HAUSA_LESSONS.length} lessons (${jobs.length} total frames in public/audio/ha)`);

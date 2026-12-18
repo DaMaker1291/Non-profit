@@ -24,6 +24,19 @@ import { HAUSA_LESSON as EQUATIONS_STOICH } from "./chemistry-equations";
 import { HAUSA_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes";
 import { HAUSA_LESSON as CELLS } from "./biology-cells";
 import { HAUSA_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
+import { HAUSA_TAUGHT_01 } from "./taught-01";
+import { HAUSA_TAUGHT_02 } from "./taught-02";
+import { HAUSA_TAUGHT_03 } from "./taught-03";
+import { HAUSA_TAUGHT_04 } from "./taught-04";
+import { HAUSA_TAUGHT_05 } from "./taught-05";
+import { HAUSA_TAUGHT_06 } from "./taught-06";
+import { HAUSA_TAUGHT_07 } from "./taught-07";
+import { HAUSA_TAUGHT_08 } from "./taught-08";
+import { HAUSA_TAUGHT_09 } from "./taught-09";
+import { HAUSA_TAUGHT_10 } from "./taught-10";
+import { HAUSA_TAUGHT_11 } from "./taught-11";
+import { HAUSA_TAUGHT_12 } from "./taught-12";
+import { applyHausaTaughtPath } from "./taught";
 
 // THE HAUSA DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -63,7 +76,9 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   PHOTOSYNTHESIS,
 ];
 
-export const HAUSA_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS;
+export const HAUSA_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
+  applyHausaTaughtPath(lesson),
+);
 
 export const HAUSA_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   HAUSA_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),
@@ -100,10 +115,52 @@ export const HAUSA_TITLES: Readonly<Record<string, string>> = {
   photosynthesis: "Photosynthesis (gina abinci da haske)",
 };
 
+
+export const HAUSA_BLURBS: Readonly<Record<string, string>> = {
+  "place-value": "Ma'anar lamba ya dogara da wurin da take.",
+  multiplication: "Maimaita tarawa na ƙungiyoyi daidai.",
+  negatives: "Lambobi ƙasa da sifili da yadda ake lissafinsu.",
+  fractions: "Daidai sassan cikakken abu; rabon lambobi biyu.",
+  "fraction-ops": "Ƙarawa, ɗebewa, ninkawa da rabawa a kan juzu'i.",
+  "factors-primes": "Jodan maɓallai, rarrabawar lambobin farko, HCF da LCM.",
+  decimals: "Juzu'i bisa goma, an rubuta su da darajar wuri.",
+  percentages: "Juzu'i cikin ɗari; kwatance, canji da ruwa.",
+  "order-ops": "Ƙa'idar gama-gari don kimanta maganganu.",
+  "indices-intro": "Maɗaukaki da ka'idodin ninkawa da rabawa.",
+  "algebra-expressions": "Haruffa don lambobi da ba a sani ba da masu canji.",
+  "algebra-expand": "Faɗaɗa baka — da aikin akasinsa.",
+  "linear-equations": "Nemo abin da ba a sani ba ta ayyukan juyawa.",
+  coordinates: "Wurare a kan fanni; hanya a matsayin hoton daidaito.",
+  "straight-lines": "Gangara da yankewa: y = mx + c.",
+  quadratics: "Warware daidaiton siffar ax² + bx + c = 0.",
+  surds: "Tushen da ba a iya cika shi ba, da ka'idodinsu.",
+  "completing-square": "Susa magana zuwa cikakken murabba'i.",
+  "electricity-circuits": "Halin lantarki, bambancin ƙarfin lantarki da turance.",
+  "moles-calcs": "Mol, nauyin mol da ƙididdigar sinadari.",
+  "equations-stoich": "Daidaita lissafin sinadari da lissafin rabo.",
+  "energy-changes": "Enthalpy, canjin zafi da shirye-shiryen makamashi.",
+  cells: "Sassan ƙwayar halitta da aikinsu.",
+  photosynthesis: "Yadda tsirrai ke gina abinci da haske.",
+};
+
 export function hausaLessonFor(conceptId: string): AuthoredLesson | null {
   return HAUSA_BY_CONCEPT[conceptId] ?? null;
 }
 
 export function hausaTitleFor(conceptId: string): string | null {
   return HAUSA_TITLES[conceptId] ?? null;
+}
+
+export function hausaNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = HAUSA_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? HAUSA_LESSONS[index + 1] ?? null : null;
+}
+
+export function hausaPreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = HAUSA_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? HAUSA_LESSONS[index - 1] ?? null : null;
+}
+
+export function hausaBlurbFor(conceptId: string): string | null {
+  return HAUSA_BLURBS[conceptId] ?? null;
 }

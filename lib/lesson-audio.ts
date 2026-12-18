@@ -1727,6 +1727,93 @@ export function spokenTextBn(text: string): string {
     .trim();
 }
 
+const HA_ONES = ["sifili", "ɗaya", "biyu", "uku", "huɗu", "biyar", "shida", "bakwai", "takwas", "tara"];
+const HA_TENS: Readonly<Record<number, string>> = {
+  20: "ashirin", 30: "talatin", 40: "arba'in", 50: "hamsin",
+  60: "sittin", 70: "saba'in", 80: "tamanin", 90: "casa'in",
+};
+
+function haUnder100(n: number): string {
+  if (n < 10) return HA_ONES[n] ?? "";
+  if (n < 20) return n === 10 ? "goma" : `goma sha ${HA_ONES[n - 10] ?? ""}`;
+  const t = Math.floor(n / 10) * 10;
+  const r = n % 10;
+  return `${HA_TENS[t] ?? ""}${r ? ` da ${HA_ONES[r] ?? ""}` : ""}`;
+}
+
+function haIntegerWords(value: number): string {
+  let n = Math.floor(Math.abs(Number(value) || 0));
+  if (n === 0) return "sifili";
+  const parts: string[] = [];
+  if (n >= 1_000_000) {
+    const m = Math.floor(n / 1_000_000);
+    parts.push(`${haIntegerWords(m)} miliyan`);
+    n %= 1_000_000;
+  }
+  if (n >= 1_000) {
+    const th = Math.floor(n / 1_000);
+    parts.push(th === 1 ? "dubu" : `dubu ${haIntegerWords(th)}`);
+    n %= 1_000;
+  }
+  if (n >= 100) {
+    const h = Math.floor(n / 100);
+    parts.push(h === 1 ? "ɗari" : `ɗari ${HA_ONES[h] ?? ""}`);
+    n %= 100;
+  }
+  if (n > 0) parts.push(haUnder100(n));
+  const words = parts.join(" da ");
+  return Number(value) < 0 ? `mara ${words}` : words;
+}
+
+function haNumberWords(value: string): string {
+  const s = String(value);
+  if (!s.includes(".")) return haIntegerWords(Number(s));
+  const [whole, frac] = s.split(".");
+  const digits = [...frac].map((d) => HA_ONES[Number(d)] ?? "sifili").join(" ");
+  return `${haIntegerWords(Number(whole || "0"))} digo ${digits}`;
+}
+
+const HA_SYMBOLS: readonly (readonly [string, string])[] = [
+  ["°C", " digiri celsius "], ["dm³", " kubik desimita "], ["cm³", " kubik santimita "],
+  ["dm²", " murabba'in desimita "], ["cm²", " murabba'in santimita "],
+  ["m/s²", " mitoci a kowane murabba'in dakika "], ["m/s", " mitoci a kowane dakika "],
+  ["kJ", " kilojoule "], ["kg", " kilogiram "], ["cm", " santimita "], ["dm", " desimita "],
+  ["mm", " milimita "], ["km", " kilomita "], ["mol", " mol "], ["Hz", " hertz "],
+  ["×", " sau "], ["·", " sau "], ["÷", " raba "], ["/", " bisa "],
+  ["+", " da "], ["=", " daidai da "], ["≈", " kusan daidai da "],
+  ["≤", " ƙasa da ko daidai da "], ["≥", " sama da ko daidai da "],
+  ["<", " ƙasa da "], [">", " sama da "], ["%", " kashi "],
+  ["→", " zuwa "], ["←", " daga "], ["⇒", " yana nufin "], ["⇌", " daidai da "],
+  ["↔", " daidai da "], ["±", " fiye ko ƙasa da "], ["√", " tushen "],
+  ["π", " pi "], ["°", " digiri "], ["Δ", " canjin "], ["∞", " mara iyaka "],
+  ["≠", " ba daidai ba "], ["∴", " saboda haka "], ["∵", " domin "],
+  ["∈", " na cikin "], ["∪", " haɗe da "], ["∩", " da "], ["∝", " daidai gwargwado "],
+  ["Σ", " jimlar "], ["λ", " lambda "], ["θ", " theta "], ["Ω", " ohm "],
+  ["μ", " micro "], ["α", " alpha "], ["β", " beta "], ["½", " rabin "],
+  ["¼", " rubu'in "], ["¾", " uku bisa huɗu "], ["&", " da "], ["@", " a "],
+  ["−", " mara "], ["–", " mara "], ["—", " mara "], ["“", " "], ["”", " "],
+  ["‘", " "], ["’", "'"],
+];
+
+/** The sentence a Hausa voice says for an authored string. Mirrors the
+ *  normalisation used by scripts/render-hausa-audio.mjs for the piper model:
+ *  lowercase boko, numbers as Hausa words, symbols as spoken Hausa, and only
+ *  letters and sentence punctuation survive. */
+export function spokenTextHa(text: string): string {
+  let s = String(text ?? "").replace(/[\u0660-\u0669\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - (d.charCodeAt(0) >= 0x06F0 ? 0x06F0 : 0x0660)));
+  s = s.normalize("NFC").toLowerCase();
+  const SUP: Readonly<Record<string, string>> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+  const SUB: Readonly<Record<string, string>> = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g, (ch) => SUP[ch] ?? " ");
+  s = s.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (ch) => SUB[ch] ?? " ");
+  for (const [from, to] of HA_SYMBOLS) s = s.split(from).join(to);
+  s = s.replace(/([a-zɓɗƙƴ])-([a-zɓɗƙƴ])/g, "$1 $2");
+  s = s.replace(/-/g, " mara ");
+  s = s.replace(/\d+(?:\.\d+)?/g, (m) => ` ${haNumberWords(m)} `);
+  s = s.replace(/[^a-zɓɗƙƴ\s.,?!:;']/g, " ");
+  return s.replace(/\s+/g, " ").replace(/\s+([.,?!:;])/g, "$1").trim();
+}
+
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
@@ -1743,7 +1830,7 @@ export function sentenceCount(text: string): number {
     const next = clean[i + 1];
     if (next !== undefined && !/\s/.test(next)) continue;
     const after = clean.slice(i + 1).trimStart()[0] ?? "";
-    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF\u0900-\u097F]/.test(after)) continue;
+    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u0181\u0189\u0198\u01B4]/.test(after)) continue;
     count += 1;
   }
   return count || 1;

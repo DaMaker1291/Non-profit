@@ -100,8 +100,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
       figure: {
         spec: {
           kind: "venn",
-          labelA: "Ƙwayar dabba",
-          labelB: "Ƙwayar shuka",
+          labelA: "Dabba",
+          labelB: "Shuka",
           onlyA: 0,
           onlyB: 3,
           both: 4,

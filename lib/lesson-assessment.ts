@@ -80,7 +80,9 @@ export function gradeStructuredAssessment(
               ? localizeStructuredHindi(grade)
               : language === "bn"
                 ? localizeStructuredBengali(grade)
-                : grade;
+                : language === "ha"
+                  ? localizeStructuredHausa(grade)
+                  : grade;
 }
 
 /** The structured marker writes its generic criterion text in English. A
@@ -416,6 +418,54 @@ function localizeStructuredBengali(grade: StructuredGrade): StructuredGrade {
         ...criterion,
         label: labelBn(criterion.label),
         why: whyBn(criterion.why),
+      })),
+    })),
+  };
+}
+
+/** Same contract as the other localisers: the surrounding verdict and generic
+ *  criterion text must be Hausa, while authored labels already in Hausa pass
+ *  through unchanged. */
+function localizeStructuredHausa(grade: StructuredGrade): StructuredGrade {
+  const exact: Record<string, string> = {
+    "correct answer": "amsa daidai",
+    "No answer was given.": "Ba a ba da amsa ba.",
+    "The answer is correct.": "Amsar daidai ce.",
+    "The answer is not correct.": "Amsar ba daidai ba ce.",
+    "No working was shown, so the method mark could not be awarded.":
+      "Ba a nuna aiki ba, saboda haka ba a iya ba da alamar hanyar ba.",
+    "This cell was left blank.": "An bar wannan gidan babu komai.",
+    "The value in this cell is correct.": "Darajar wannan gidan daidai ce.",
+    "The value in this cell is not correct.": "Darajar wannan gidan ba daidai ba ce.",
+    "This cell is not correct.": "Wannan gidan ba daidai ba ne.",
+  };
+  const whyHa = (why: string): string => {
+    if (exact[why]) return exact[why];
+    const missingUnit = /^The answer is missing its unit \((.+)\)\.$/.exec(why);
+    if (missingUnit) return `Amsar ba ta da raka'arta (${missingUnit[1]}).`;
+    const workingShows = /^The working shows (.+)\.$/.exec(why);
+    if (workingShows) return `Aikin yana nuna ${workingShows[1]}.`;
+    const workingMismatch = /^The working does not match a form of (.+) this question can check\.$/.exec(why);
+    if (workingMismatch) return `Aikin bai dace da wani siffa na ${workingMismatch[1]} da wannan tambaya za ta iya dubawa ba.`;
+    const includes = /^The response includes (.+)\.$/.exec(why);
+    if (includes) return `Amsar tana \u0257auke da ${includes[1]}.`;
+    const notIncludes = /^The response does not include (.+)\.$/.exec(why);
+    if (notIncludes) return `Amsar ba ta \u0257auke da ${notIncludes[1]} ba.`;
+    return why;
+  };
+  const labelHa = (label: string): string => {
+    if (exact[label]) return exact[label];
+    const cell = /^cell (\d+)$/.exec(label);
+    return cell ? `gida ${cell[1]}` : label;
+  };
+  return {
+    ...grade,
+    parts: grade.parts.map((part) => ({
+      ...part,
+      criteria: part.criteria.map((criterion) => ({
+        ...criterion,
+        label: labelHa(criterion.label),
+        why: whyHa(criterion.why),
       })),
     })),
   };

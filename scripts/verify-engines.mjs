@@ -20300,6 +20300,7 @@ console.log("▸ Hausa draft lessons");
   const translate = require("../.verify/lesson-translate.js");
   const answer = require("../.verify/answer.js");
   const assessment = require("../.verify/lesson-assessment.js");
+  const verify = require("../.verify/lesson-verify.js");
   const frames = require("../.verify/lesson-audio-frames.js");
   const fs = require("node:fs");
   const path = require("node:path");
@@ -20399,6 +20400,64 @@ console.log("▸ Hausa draft lessons");
   ok(
     expected.every((id) => ha.hausaTitleFor(id) === ha.HAUSA_TITLES[id]),
     "the Hausa title lookup returns the lesson title",
+  );
+  const haFrameFigures = require("../.verify/lesson-frame-figures-ha.js");
+  const haPlanFigures = require("../.verify/lesson-plan-figures-ha.js");
+  ok(
+    expected.every((id) => {
+      const figure = haFrameFigures.HAUSA_FRAME_FIGURES[id];
+      return Boolean(figure?.spec) && /[a-zɓɗƙƴ]/i.test(figure.description ?? "");
+    }),
+    "every Hausa lesson has a localized frame figure",
+  );
+  ok(
+    expected.every((id) => {
+      const plan = haPlanFigures.hausaPlanFigure(id, { spec: { kind: "none" }, caption: "x" });
+      return Boolean(plan) && (!haPlanFigures.HAUSA_PLAN_FIGURES[id] || /[a-zɓɗƙƴ]/i.test(haPlanFigures.HAUSA_PLAN_FIGURES[id].caption));
+    }),
+    "every Hausa plan figure is localized with a Hausa caption",
+  );
+  let haTaughtProblems = [];
+  for (const lesson of ha.HAUSA_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      haTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) haTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) haTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) haTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) haTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) haTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) haTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    haTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    haTaughtProblems.length === 0,
+    `every Hausa draft has the full question-first taught path${haTaughtProblems.length ? `: ${haTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const haTermDocs = `${fs.readFileSync("reports/HAUSA_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/HAUSA_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const haMissingTerms = new Set();
+  for (const lesson of ha.HAUSA_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!haTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) haMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    haMissingTerms.size === 0,
+    `every Hausa taught key term is recorded in reports/HAUSA_SOURCES.md or reports/HAUSA_REVIEW.md${haMissingTerms.size ? `: ${[...haMissingTerms].slice(0, 12).join(", ")}` : ""}`,
   );
   ok(
     !/[\u0600-\u06FF\u0900-\u097F\u0980-\u09FF]/.test(JSON.stringify(ha.HAUSA_LESSONS)),

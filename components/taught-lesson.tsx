@@ -45,8 +45,8 @@ export function TaughtLessonReading({
                 yourAnswerLabel={chrome.yourAnswerLabel}
                 incorrectLabel={chrome.incorrectLabel}
                 compareLabel={chrome.compareLabel}
-                ifRightLabel={language === "es" ? "Si tu respuesta coincide" : language === "pt" ? "Se sua resposta corresponder" : language === "sw" ? "Jibu lako likilingana" : language === "ar" ? "إذا طابقت إجابتك" : language === "hi" ? "अगर आपका उत्तर मेल खाता है" : language === "bn" ? "যদি তোমার উত্তর মেলে" : language === "fr" ? "Si ta réponse correspond" : undefined}
-                ifNotLabel={language === "es" ? "Si no coincide" : language === "pt" ? "Se ela não corresponder" : language === "sw" ? "Kama halilingani" : language === "ar" ? "إذا لم تطابق" : language === "hi" ? "अगर मेल नहीं खाता" : language === "bn" ? "যদি না মেলে" : language === "fr" ? "Si elle ne correspond pas" : undefined}
+                ifRightLabel={language === "es" ? "Si tu respuesta coincide" : language === "pt" ? "Se sua resposta corresponder" : language === "sw" ? "Jibu lako likilingana" : language === "ar" ? "إذا طابقت إجابتك" : language === "hi" ? "अगर आपका उत्तर मेल खाता है" : language === "bn" ? "যদি তোমার উত্তর মেলে" : language === "ha" ? "Idan amsarka ta yi daidai" : language === "fr" ? "Si ta réponse correspond" : undefined}
+                ifNotLabel={language === "es" ? "Si no coincide" : language === "pt" ? "Se ela não corresponder" : language === "sw" ? "Kama halilingani" : language === "ar" ? "إذا لم تطابق" : language === "hi" ? "अगर मेल नहीं खाता" : language === "bn" ? "যদি না মেলে" : language === "ha" ? "Idan ba ta yi daidai ba" : language === "fr" ? "Si elle ne correspond pas" : undefined}
               />
             </div>
           ))}

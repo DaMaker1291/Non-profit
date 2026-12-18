@@ -1641,7 +1641,32 @@ const BN_TAUGHT: TaughtChrome = {
   tryEach: "প্রতিটি চেষ্টা করো। দরকার হলে সংকেত আছে, আর চেষ্টার পর উত্তর দেখা যায়।",
 };
 
+const HA_TAUGHT: TaughtChrome = {
+  yourTurn: "Kai ne yanzu",
+  tryThisFirst: "Gwada wannan da farko",
+  chooseAnswer: "Zaɓi amsa",
+  yourAnswer: "Amsarka",
+  rule: "Ka'ida",
+  quickGo: "Saurin gwadawa",
+  formula: "Tsari",
+  yes: "Daidai ne.",
+  notQuite: "Ba daidai ba ne sosai.",
+  answerIs: (answer) => `Amsar ita ce ${answer}.`,
+  chooseQuick: "Zaɓi amsa don saurin gwadawa",
+  checkYourself: "Duba amsarka",
+  ideaOf: (n, total) => `Ra'ayi ${n} / ${total}`,
+  watchOut: "A hankali",
+  wrongIdea: "Ra'ayin da ba daidai ba",
+  whyItFails: "Dalilin da ya sa ba ya aiki",
+  theFix: "Gyaran",
+  step: (n) => `Mataki ${n}`,
+  why: "Dalili:",
+  answer: "Amsa",
+  morePractice: "Ƙarin atisaye",
+  tryEach: "Gwada kowanne. Ana ba da alamu idan ana buƙata, kuma amsar tana bayyana bayan ƙoƙari.",
+};
+
 export function taughtChrome(language: string | undefined): TaughtChrome {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
-  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "bn" ? BN_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
+  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "bn" ? BN_TAUGHT : code === "ha" ? HA_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
 }

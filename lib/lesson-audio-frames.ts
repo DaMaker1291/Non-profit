@@ -29,7 +29,7 @@ import type { LessonFigureSpec } from "./lesson-figure";
 import type { FigureSpec } from "./types";
 import { firstSentences } from "./lesson-storyboard";
 import { LESSON_AUDIO_CONFIG, lessonAudioPath } from "./lesson-audio-config";
-import { sentenceCount, spokenText, spokenTextAr, spokenTextBn, spokenTextEs, spokenTextFr, spokenTextHi, spokenTextPt, spokenTextSw, wordCount } from "./lesson-audio";
+import { sentenceCount, spokenText, spokenTextAr, spokenTextBn, spokenTextEs, spokenTextFr, spokenTextHa, spokenTextHi, spokenTextPt, spokenTextSw, wordCount } from "./lesson-audio";
 
 export type AudioLessonFigure =
   /** A plan or question figure, drawn by components/question-figure. */
@@ -226,17 +226,17 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
   return frames.slice(0, MAX_FRAMES).map((frame) => {
     const spokenNotation = frame.readNotation === false ? undefined : frame.notation;
     // Spanish, Portuguese and Swahili captions often already quote the formula; do not read it twice.
-    const notationForSpeech = ((es || fr || pt || sw || ar || hi || bn) && spokenNotation && frame.caption.includes(spokenNotation)) || ((fr || pt || sw || ar || hi || bn) && spokenNotation && /→/.test(spokenNotation) && /→/.test(frame.caption)) ? undefined : spokenNotation;
+    const notationForSpeech = ((es || fr || pt || sw || ar || hi || bn || ha) && spokenNotation && frame.caption.includes(spokenNotation)) || ((fr || pt || sw || ar || hi || bn || ha) && spokenNotation && /→/.test(spokenNotation) && /→/.test(frame.caption)) ? undefined : spokenNotation;
     // Vietnamese keeps its original symbols, digits and superscripts in `speech`
     // so the Vietnamese renderer can write every one of them as spoken Vietnamese
     // words. The English-only spokenText pass would otherwise turn them into
     // English words such as "times" and "two".
     const rawSpeech = line([frame.caption, notationForSpeech].filter(Boolean).join(". "));
-    const speech = vi ? rawSpeech : hi ? spokenTextHi(rawSpeech) : bn ? spokenTextBn(rawSpeech) : ar ? spokenTextAr(rawSpeech) : es ? spokenTextEs(rawSpeech) : sw ? spokenTextSw(rawSpeech) : pt ? spokenTextPt(rawSpeech) : fr ? spokenTextFr(rawSpeech) : spokenText(rawSpeech);
+    const speech = vi ? rawSpeech : hi ? spokenTextHi(rawSpeech) : bn ? spokenTextBn(rawSpeech) : ha ? spokenTextHa(rawSpeech) : ar ? spokenTextAr(rawSpeech) : es ? spokenTextEs(rawSpeech) : sw ? spokenTextSw(rawSpeech) : pt ? spokenTextPt(rawSpeech) : fr ? spokenTextFr(rawSpeech) : spokenText(rawSpeech);
     return {
       ...frame,
       figure,
-      speech: speech || (vi ? line(frame.caption) : hi ? spokenTextHi(frame.caption) : bn ? spokenTextBn(frame.caption) : ar ? spokenTextAr(frame.caption) : es ? spokenTextEs(frame.caption) : sw ? spokenTextSw(frame.caption) : pt ? spokenTextPt(frame.caption) : fr ? spokenTextFr(frame.caption) : spokenText(frame.caption)),
+      speech: speech || (vi ? line(frame.caption) : hi ? spokenTextHi(frame.caption) : bn ? spokenTextBn(frame.caption) : ha ? spokenTextHa(frame.caption) : ar ? spokenTextAr(frame.caption) : es ? spokenTextEs(frame.caption) : sw ? spokenTextSw(frame.caption) : pt ? spokenTextPt(frame.caption) : fr ? spokenTextFr(frame.caption) : spokenText(frame.caption)),
       audio: lessonAudioPath(lesson.subject, lesson.conceptId, frame.id, language),
     };
   });

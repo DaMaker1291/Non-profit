@@ -709,6 +709,63 @@ ok(N.spokenTextBn("6.02 × 10²³").includes("ঘাত তেইশ"), "Bengali
 ok(N.spokenTextBn("\u09E9 × \u09EA = \u09E7\u09E8").includes("তিন গুণ চার সমান বারো"), "Bengali speech: Bengali digits are read as Bengali words");
 ok(N.spokenTextBn("40-এর 15%").includes("চল্লিশ এর পনেরো শতকরা"), "Bengali speech: a hyphen before a genitive suffix is not read as minus");
 
+// ── 2i. Hausa taught lessons: the same frame rules, Hausa audio ──
+ok(CFG.hasRecordedAudio("ha"), "Hausa audio: ha is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "ha") === "/audio/ha/maths/place-value/start.m4a", "Hausa audio: path is under /audio/ha");
+const HAUD = require("../.verify/lessons/authored/ha/index.js");
+let hausaReport = null;
+try { hausaReport = JSON.parse(readFileSync(join(ROOT, "audit", "hausa-audio.json"), "utf8")); } catch { hausaReport = null; }
+ok(Boolean(hausaReport), "Hausa audio: audit/hausa-audio.json exists");
+let hausaLessons = 0;
+let hausaFrames = 0;
+for (const lesson of HAUD.HAUSA_LESSONS) {
+  hausaLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `ha/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "ha");
+  hausaFrames += frames.length;
+  ok(frames.length >= 12, `ha/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `ha/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `ha/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(frame.audio.startsWith(`/audio/ha/${lesson.subject}/`), `${where}: audio is a checked-in Hausa public file`);
+    const file = publicFile(frame.audio);
+    ok(existsSync(file), `${where}: audio exists in the build (${frame.audio})`);
+    if (existsSync(file)) { const size = statSync(file).size; bytes += size; ok(size > 0, `${where}: audio is not empty`); }
+    ok(frame.speech.length > 0, `${where}: has spoken text`);
+    ok(!/[\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u0660-\u0669\u06F0-\u06F9]/.test(frame.speech), `${where}: the Hausa voice says no Arabic, Devanagari or Bengali script`);
+    ok(!/\d/.test(frame.speech), `${where}: the Hausa voice speaks digits as words`);
+    const row = hausaReport?.frames?.[where];
+    ok(Boolean(row?.pass), `${where}: passes the frame rules`);
+    if (row) {
+      ok((row.bytes ?? 0) > 0, `${where}: has a byte count`);
+      ok(row.rules?.loudness === true, `${where}: loudness is within -16 LUFS +/-1`);
+      ok(row.rules?.truePeak === true, `${where}: true peak is below -1.5 dBFS`);
+      ok(row.rules?.gap === true, `${where}: gaps are capped`);
+      ok(row.rules?.padding === true, `${where}: start and end padding match the frame rules`);
+      ok(row.rules?.clipping === true, `${where}: no clipping`);
+    }
+  }
+  ok(hausaReport?.lessons?.[`${lesson.subject}/${lesson.conceptId}`]?.frames === frames.length, `ha/${lesson.subject}/${lesson.conceptId}: audit rollup matches the frame count`);
+  ok(bytes > 0 && bytes < 2.5 * 1024 * 1024, `ha/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB`);
+}
+ok(hausaLessons === 24, `Hausa audio: all 24 draft lessons are checked (${hausaLessons})`);
+ok(hausaFrames >= hausaLessons * 12, `Hausa audio: the sequence is complete (${hausaFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "ha"));
+  ok(existsSync(audioFile), `ha/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "ha")})`);
+  const row = hausaReport?.frames?.[`ha/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.pass), `ha/${subject}: the instruction clip passes the frame rules`);
+  ok(row?.rules?.wpm === true, `ha/${subject}: the instruction clip WPM is 120-145`);
+}
+const haInstructions = CFG.markedCheckInstructions("maths", "ha");
+ok(haInstructions.includes("lissafi") && haInstructions.includes("maki"), "Hausa audio: marked-check instructions are Hausa");
+ok(!/[\dA-Z\u0600-\u06FF\u0900-\u097F\u0980-\u09FF]/.test(N.spokenTextHa("3 × 4 = 12, H₂O →")), "Hausa speech: no digit, uppercase, symbol or non-Latin script survives into the voice");
+ok(N.spokenTextHa("3 × 4 = 12").includes("uku sau huɗu daidai da goma sha biyu"), "Hausa speech: numbers and symbols are spoken as Hausa words");
+
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);
 for (const question of C.CHEMISTRY_PLACEMENT) {

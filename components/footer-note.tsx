@@ -5,6 +5,16 @@ import { claim } from "@/lib/claims";
 
 export function Footer() {
   const { t, lang } = useI18n();
+  if (lang === "ha") {
+    return (
+      <>
+        <span>OpenMind — kyauta har abada, buɗaɗɗen tushe (MIT)</span>
+        <span className="mono small">
+          Asusu na zaɓi · Ana yin darussan offline da alama a wannan na&apos;ura · Harsuna 15
+        </span>
+      </>
+    );
+  }
   return (
     <>
       <span>OpenMind — {t("footer.brand")}</span>

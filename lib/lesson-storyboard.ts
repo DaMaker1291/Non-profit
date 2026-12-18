@@ -104,7 +104,7 @@ export function firstSentences(text: string, count: number): string {
     if (next !== undefined && !/\s/.test(next)) continue;
     // `2.6. The answer` must not stop at `2.`; `e.g. this` must not stop at `g.`.
     const after = clean.slice(i + 1).trimStart()[0] ?? "";
-    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF\u0900-\u097F\u0980-\u09FF]/.test(after)) continue;
+    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF\u0900-\u097F\u0980-\u09FF\u0181\u0189\u0198\u01B4]/.test(after)) continue;
     out.push(clean.slice(start, i + 1).trim());
     start = i + 1;
   }

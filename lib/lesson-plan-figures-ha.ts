@@ -1,0 +1,207 @@
+import type { FigureSpec } from "./types";
+
+/** Hausa versions of the plan figure shown beside the Hausa lesson audio.
+ *  Geometry and numbers match the English, Hindi and Bengali plan figure; only labels
+ *  and the caption are translated into school Hausa. Labels stay short for
+ *  320 px. */
+export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; readonly caption: string }> = {
+  multiplication: {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 3, label: "3" }],
+      heightParts: [{ units: 4, label: "4" }],
+      emphasis: ["12"],
+    },
+    caption:
+      "Jera huɗu na kujeru uku, a matsayin murabba'i mai zurfi. Fanninsa 3 × 4 = 12, kuma kwance shi da juyawa yana ba da 4 × 3 — kujeru goma sha biyu ɗaya ne, don haka tsarin maɓalli ba ya canza samfur.",
+  },
+  negatives: {
+    spec: { kind: "number-line", min: -6, max: 10, from: 5, to: 8 },
+    caption:
+      "Fara daga 5. Cire −3 na nufin kawar da tafiya ta zuwa hagu, don haka tafiyar tana zuwa dama har 8 — alamar ta canza shugabanci.",
+  },
+  fractions: {
+    spec: { kind: "pie", sectorDegrees: 270, label: "3/4", slices: 4 },
+    caption:
+      "Kashi uku cikin huɗu na cikakken da'ira. Cikakkiyar da'ira 1 ce. Yankin da aka yi inuwa uku ne cikin huɗu daidai. Ɗaya cikin huɗu na nufin yanki ɗaya. Yanki uku suna yin 3/4. Yanki huɗu suna cika da'irar.",
+  },
+  "fraction-ops": {
+    spec: { kind: "pie", sectorDegrees: 240, slices: 6, label: "2/3 = 4/6", showDegrees: false },
+    caption:
+      "An raba 2/3 zuwa ɓangare shida: adadin inuwa ɗaya yanzu huɗu ne cikin ɓangare shida daidai, domin raba kowane 1/3 rabi yana ninka adadi ya rage girmansa. Don haka 2/3 = 4/6 — kuma yanzu ana iya ƙara 5/6 kai tsaye, domin duka ana ƙirgawa a cikin shida.",
+  },
+  "factors-primes": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 6, label: "6" }],
+      heightParts: [{ units: 6, label: "6" }],
+    },
+    caption:
+      "Fannin murabba'i mai zurfi 6 × 6 shi ne 36: 6 × 6 = 36, don haka 6 ya ninka 36 sau biyu. Sauran maɓallan lamba su ne 1 × 36, 2 × 18, 3 × 12 da 4 × 9; kowace jodi tana ba da 36, kuma 36 a ɓangaren lambobin farko shi ne 2² × 3².",
+  },
+  "order-ops": {
+    spec: {
+      kind: "flow",
+      nodes: [
+        { id: "expression", label: "3 + 4 × 2²", kind: "start" },
+        { id: "indices", label: "Maɗaukaki da farko", detail: "2² = 4" },
+        { id: "multiply", label: "Sannan ninkawa", detail: "4 × 4 = 16" },
+        { id: "add", label: "A ƙarshe tarawa", detail: "3 + 16 = 19", kind: "end" },
+      ],
+      edges: [
+        { from: "expression", to: "indices" },
+        { from: "indices", to: "multiply" },
+        { from: "multiply", to: "add" },
+      ],
+    },
+    caption:
+      "Tsarin ayyukan lissafi tsari ne, ba jeri kawai ba: maɗaukaki da farko, sannan ninkawa, a ƙarshe tarawa suna ba da 19 daga magana ɗaya. Canza tsari yana ba da amsa dabam, don haka an zana tafiyar daga sama zuwa ƙasa.",
+  },
+  "indices-intro": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 2, label: "x" }],
+      heightParts: [{ units: 2, label: "x" }],
+    },
+    caption:
+      "Fannin murabba'i mai gefen x shi ne x²: x × x = x². Idan aka ninka maɗaukaki na tushe ɗaya, maɗaukakin yana ƙaruwa, kuma maɗaukin maɗauki yana ninkawa.",
+  },
+  "algebra-expressions": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 1, label: "x" }, { units: 4, label: "4" }],
+      heightParts: [{ units: 3, label: "3" }],
+    },
+    caption:
+      "3(x + 4) a matsayin fanni: jera uku, kowace tana da x da 4. Sassan su ne 3x da 12 — 12 ita ce kalmar da ta ɓace idan aka rubuta 3x + 4.",
+  },
+  "algebra-expand": {
+    spec: {
+      kind: "rectangle",
+      heightParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      widthParts: [{ units: 1, label: "x" }, { units: 2, label: "2" }],
+    },
+    caption:
+      "(x + 3)(x + 2) an zana ta sassa huɗu: x², 2x, 3x da 6. Tsakiyar kalmar amsa ita ce tarin sassan gefe biyu, kuma barin ɗaya yana nuna x² + 6 kawai.",
+  },
+  "linear-equations": {
+    spec: { kind: "balance", left: { bags: 3, units: 5 }, right: { bags: 0, units: 20 } },
+    caption:
+      "3x + 5 = 20 a matsayin ma'auni: gefe ɗaya jaka uku da 5, ɗaya kuma 20. Cire 5 daga kowane gefe yana barin 15 don jaka uku — don haka darajar jaka ɗaya 5 ce.",
+  },
+  coordinates: {
+    spec: {
+      kind: "axes",
+      xMin: -1,
+      xMax: 4,
+      yMin: -1,
+      yMax: 6,
+      points: [{ at: [0, 1] }, { at: [1, 3] }, { at: [2, 5] }],
+      lines: [{ from: [-1, -1], to: [2.5, 6] }],
+    },
+    caption:
+      "An zana y = 2x + 1: daga (0, 1), kowane mataki 1 zuwa dama yana hawa 2 sama, don haka wuraren suna kan layi madaidaici. Layi mai lanƙwasa yana nufin kuskure a lissafin jeri, ba sabon abu ba.",
+  },
+  "straight-lines": {
+    spec: {
+      kind: "axes",
+      xMin: -1,
+      xMax: 4,
+      yMin: -3,
+      yMax: 6,
+      lines: [{ from: [-1, -3], to: [3, 5] }],
+      points: [{ at: [0, -1], label: "c" }],
+      gradient: { from: [1, 1], to: [3, 5] },
+    },
+    caption:
+      "An zana y = 2x − 1 da alwatiran gangara a kansa: 2 zuwa dama da 4 sama, don haka gangara 4 ÷ 2 = 2. Layin yana ratsa gidan tsaye a c, ƙasa da sifili ɗaya — wannan shi ne lambar bayan x, ba wurin yankewa na wani gida ba.",
+  },
+  quadratics: {
+    spec: {
+      kind: "axes",
+      xMin: -6,
+      xMax: 1,
+      yMin: -2,
+      yMax: 8,
+      curve: { a: 1, b: 5, c: 6 },
+      points: [{ at: [-2, 0] }, { at: [-3, 0] }],
+      lines: [{ from: [-2.5, -2], to: [-2.5, 8], dashed: true }],
+    },
+    caption:
+      "An zana y = x² + 5x + 6 daga maɓallansa: yana ratsa gidan kwance a −2 da −3, waɗannan su ne tushen biyu da suka ba da maɓallan, kuma jujjuyawar tana tsakiyar su. Jodin amsa da bai ratsa wannan layin ba shi ne jodin da lissafin aljebra ya yi kuskure.",
+  },
+  surds: {
+    spec: { kind: "surd-square", total: 50, parts: 25 },
+    caption:
+      "Murabba'in fanni 50 an raba shi zuwa ƙananan murabba'i 25 daidai: fannin kowane ƙaramin murabba'i 2 ne, don haka gefensa √2, kuma kowane gefen babban murabba'in yana da biyar daga cikinsu. Don haka √50 = 5√2 — tushen murabba'i shi ne gefen murabba'i, a zana.",
+  },
+  "completing-square": {
+    spec: {
+      kind: "rectangle",
+      heightParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      widthParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      emphasis: ["9"],
+    },
+    caption:
+      "x² + 6x a matsayin siffa: murabba'in x × x da filaye biyu na 3 × x (kowace 3x), da kuma kusurwa mara komai inda ba su haɗu ba. Alamar 9 tana cika wannan kusurwa, don haka x² + 6x + 9 = (x + 3)².",
+  },
+  "electricity-circuits": {
+    spec: {
+      kind: "axes",
+      xMin: 0,
+      xMax: 5,
+      yMin: 0,
+      yMax: 12,
+      lines: [{ from: [0, 0], to: [4, 8] }],
+      gradient: { from: [0, 0], to: [4, 8] },
+    },
+    caption:
+      "Jadawalin halin lantarki da bambancin ƙarfin lantarki don tsayayyen turance: layin yana ratsa asali kuma madaidaici ne, don haka V yana daidai gwargwado da I. Gangar wannan layin ita ce turance (8 V ÷ 4 A = 2 Ω).",
+  },
+  "moles-calcs": {
+    spec: { kind: "chem", variant: "mole" },
+    caption:
+      "Mol ɗaya na ruwa yana da 6.02 × 10²³ kwayoyin halitta kuma nauyinsa 18 g. Mol ita ce ƙidaya kwayoyin halitta, ba nauyi ba; nauyin mol shi ne gada tsakanin ƙidaya da ma'auni.",
+  },
+  "equations-stoich": {
+    spec: {
+      kind: "particles",
+      left: [{ atoms: ["H", "H"], count: 2 }, { atoms: ["O", "O"], count: 1 }],
+      right: [{ atoms: ["O", "H", "H"], count: 2 }],
+    },
+    caption:
+      "2H₂ + O₂ → 2H₂O a matsayin kwayoyin halitta. A hagu: kwayoyin hydrogen biyu (atoms H huɗu) da kwayoyin oxygen ɗaya (atoms O biyu). A dama: kwayoyin ruwa biyu, kowanne yana da O ɗaya da H biyu — sake samun H huɗu da O biyu. An sake tsara atoms kawai, ba a ƙirƙira ko lalata su ba; coefficient 2 yana ninka adadin kwayoyin, don haka ƙididdigar atoms ba ta canzawa.",
+  },
+  "energy-changes": {
+    spec: { kind: "energy-profile", reaction: "H₂ + Cl₂ → 2HCl", activation: 150, delta: -185 },
+    caption:
+      "Bayanan makamashi na H₂ + Cl₂ → 2HCl, misali ne kawai, ba a ma'auni ba. Gidan tsaye makamashi ne; R abubuwan da suka shiga, P kuma kayan da aka samu. Kololuwar matsayin miyagun abubuwa ne, Eₐ kuma makamashin fara aiki — shingen da karo dole ya wuce. P yana ƙasa da R, don haka enthalpy na samfur ya ragu: ΔH mara kyau ne kuma abin da ya faru yana fitar da zafi. An zana shingen don kwatanta kawai, ba a auna shi ba.",
+  },
+  cells: {
+    spec: { kind: "cell", variant: "plant" },
+    caption:
+      "Ƙwayar halitta ta shuka, misali ne kawai, ba a ma'auni ba. 1 nucleus, wanda ke riƙe DNA; 2 ruwan ƙwayar halitta, inda mafi yawan abubuwa ke faruwa; 3 wurin ajiya babba na dindindin; 4 chloroplast, wanda ke da chlorophyll; 5 mitochondria, inda numfashi na oxygen yake ba da makamashi; 6 katangar ƙwayar halitta ta cellulose, a wajen fatun ƙwayar halitta. Katangar tana ba da siffa da goyan baya; fatun siriri na ciki shi ne ƙofar da ke zaɓar abin da ke shiga da fita.",
+  },
+  photosynthesis: {
+    spec: {
+      kind: "axes",
+      xMin: 0,
+      xMax: 10,
+      yMin: 0,
+      yMax: 8,
+      xLabel: "Ƙarfin haske",
+      yLabel: "Saurin gina abinci da haske",
+      points: [{ at: [0, 0] }, { at: [2, 3] }, { at: [4, 5] }, { at: [6, 6] }, { at: [8, 6] }, { at: [10, 6] }],
+    },
+    caption:
+      "Saurin gina abinci da haske tare da ƙarfin haske. Yayin da haske yake iyakancewa, wuraren suna hawa sama, sannan suna daidaitawa: bayan haka wani abu ne, kamar carbon dioxide ko zafin jiki, yake iyakancewa.",
+  },
+};
+
+export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
+  conceptId: string,
+  figure: T | null | undefined,
+): T | { readonly spec: FigureSpec; readonly caption: string } | null | undefined {
+  if (!figure) return figure;
+  return HAUSA_PLAN_FIGURES[conceptId] ?? figure;
+}
