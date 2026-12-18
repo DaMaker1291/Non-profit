@@ -83,7 +83,13 @@
       "correct": "correcto",
       "not yet": "todavía no",
       "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Estas partes no se pudieron calificar ahora. Tus respuestas siguen arriba; no se ha registrado nada. Inténtalo de nuevo.",
-      "Read-aloud is not available for this language on this device. The text is still readable.": "La lectura en voz alta no está disponible para este idioma en este dispositivo. El texto se sigue leyendo."
+      "Read-aloud is not available for this language on this device. The text is still readable.": "La lectura en voz alta no está disponible para este idioma en este dispositivo. El texto se sigue leyendo.",
+      "On this device": "En este dispositivo",
+      "This lesson is saved as opened on this device. Mark it read when you finish.": "Esta lección se guarda como abierta en este dispositivo. Márcala como leída cuando termines.",
+      "You marked this lesson as read. That is a reading checkpoint, not a mastery score.": "Marcaste esta lección como leída. Es un punto de control de lectura, no una nota de dominio.",
+      "Mark lesson read": "Marcar lección como leída",
+      "Clear reading checkpoint": "Quitar marca de lectura",
+
     },
     fr: {
       "If your answer matches": "Si ta réponse correspond",
@@ -115,7 +121,13 @@
       "correct": "juste",
       "not yet": "pas encore",
       "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Ces parties n'ont pas pu être notées pour l'instant. Tes réponses sont toujours ci-dessus ; rien n'a été enregistré. Réessaie.",
-      "Read-aloud is not available for this language on this device. The text is still readable.": "La lecture à voix haute n'est pas disponible pour cette langue sur cet appareil. Le texte reste lisible."
+      "Read-aloud is not available for this language on this device. The text is still readable.": "La lecture à voix haute n'est pas disponible pour cette langue sur cet appareil. Le texte reste lisible.",
+      "On this device": "Sur cet appareil",
+      "This lesson is saved as opened on this device. Mark it read when you finish.": "Cette leçon est enregistrée comme ouverte sur cet appareil. Marque-la comme lue quand tu as terminé.",
+      "You marked this lesson as read. That is a reading checkpoint, not a mastery score.": "Tu as marqué cette leçon comme lue. C'est un repère de lecture, pas une note de maîtrise.",
+      "Mark lesson read": "Marquer la leçon comme lue",
+      "Clear reading checkpoint": "Effacer le repère de lecture",
+
     },
     pt: {
       "If your answer matches": "Se sua resposta corresponder",
@@ -147,7 +159,13 @@
       "correct": "correto",
       "not yet": "ainda não",
       "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Estas partes não puderam ser avaliadas agora. Suas respostas continuam acima; nada foi registrado. Tente novamente.",
-      "Read-aloud is not available for this language on this device. The text is still readable.": "A leitura em voz alta não está disponível para este idioma neste dispositivo. O texto continua legível."
+      "Read-aloud is not available for this language on this device. The text is still readable.": "A leitura em voz alta não está disponível para este idioma neste dispositivo. O texto continua legível.",
+      "On this device": "Neste dispositivo",
+      "This lesson is saved as opened on this device. Mark it read when you finish.": "Esta lição é salva como aberta neste dispositivo. Marque-a como lida quando terminar.",
+      "You marked this lesson as read. That is a reading checkpoint, not a mastery score.": "Você marcou esta lição como lida. É um marco de leitura, não uma nota de domínio.",
+      "Mark lesson read": "Marcar lição como lida",
+      "Clear reading checkpoint": "Limpar marco de leitura",
+
     },
     sw: {
       "If your answer matches": "Ikiwa jibu lako linalingana",
@@ -179,7 +197,12 @@
       "correct": "sahihi",
       "not yet": "bado",
       "These parts could not be marked just now. Your answers are still above — nothing has been recorded. Try again.": "Sehemu hizi hazikuweza kupewa alama sasa. Majibu yako bado yapo juu — hakuna kilichorekodiwa. Jaribu tena.",
-      "Read-aloud is not available for this language on this device. The text is still readable.": "Kusoma kwa sauti hakupatikani kwa lugha hii kwenye kifaa hiki. Maandishi bado yanaweza kusomwa."
+      "Read-aloud is not available for this language on this device. The text is still readable.": "Kusoma kwa sauti hakupatikani kwa lugha hii kwenye kifaa hiki. Maandishi bado yanaweza kusomwa.",
+      "On this device": "Kwenye kifaa hiki",
+      "This lesson is saved as opened on this device. Mark it read when you finish.": "Somo hili limehifadhiwa kama lililofunguliwa kwenye kifaa hiki. Liweke kama lililosomwa ukimaliza.",
+      "You marked this lesson as read. That is a reading checkpoint, not a mastery score.": "Umeiweka somo hili kama lililosomwa. Hii ni alama ya kusoma, si alama ya umahiri.",
+      "Mark lesson read": "Weka somo kama lililosomwa",
+      "Clear reading checkpoint": "Ondoa alama ya kusoma",
     }
   };
   function extraTr(en) {
@@ -2064,11 +2087,37 @@
       theme.setAttribute("title", dict["theme.toggle"]);
     }
   }
+  // The language menu's "Draft lessons" group (Hausa, Amharic, Vietnamese) is
+  // server-rendered in English and the plain lesson page never hydrates React,
+  // so on a Spanish or Arabic lesson it stayed English. These are the same
+  // words lib/lesson-ui-i18n.ts uses (draftLessonsLabel / lessonStatusLabel).
+  var DRAFT_GROUP = {
+    en: "Draft lessons", es: "Lecciones en borrador", fr: "Leçons en brouillon", pt: "Lições em rascunho",
+    sw: "Masomo ya rasimu", ar: "دروس مسودة", hi: "मसौदा पाठ", bn: "খসড়া পাঠ", am: "ረቂቅ ትምህርቶች",
+    ha: "Darussan farko", id: "Pelajaran draf", vi: "Bài học nháp"
+  };
+  var DRAFT_WORD = {
+    en: "draft lesson", es: "borrador", fr: "brouillon", pt: "rascunho", sw: "rasimu", ar: "مسودة",
+    hi: "मसौदा", bn: "খসড়া", am: "ረቂቅ", ha: "rubutu ne na farko", id: "draf", vi: "bản nháp"
+  };
+  function localizeDraftGroup(code) {
+    var group = DRAFT_GROUP[code] ? code : "en";
+    var select = $("select.lang-compact");
+    if (!select) return;
+    var optgroup = select.querySelector("optgroup");
+    if (!optgroup) return;
+    optgroup.label = DRAFT_GROUP[group];
+    $$("option", optgroup).forEach(function (opt) {
+      var native = (opt.textContent || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+      opt.textContent = native + " (" + DRAFT_WORD[group] + ")";
+    });
+  }
   function applyLanguage(code, dir, dict) {
     document.documentElement.lang = code;
     document.documentElement.dir = dir;
     var select = $("select.lang-compact");
     if (select) select.value = code;
+    localizeDraftGroup(code);
     if (dict) translateUi(dict);
   }
   async function setLanguage(code) {
@@ -2358,6 +2407,143 @@
     }
   }
 
+  // ── Device reading checkpoint (public /concepts pages) ────────────────────
+  // The React card (#device-progress, components/public-lesson-progress.tsx)
+  // returns null until its effect has read localStorage, and the plain lesson
+  // page is a static render with no React runtime — so that card never reached
+  // a learner on /concepts: opening a lesson was not recorded in
+  // "openmind:public-progress:v1" and there was no "Mark lesson read" control,
+  // which left the home page's "continue where you left off" with nothing to
+  // show for reading alone. This wires the same storage contract in the plain
+  // client: record the visit, offer the reading checkpoint (the learner's own
+  // tick, never a mastery score), and leave a damaged or unavailable record
+  // untouched — exactly as lib/public-progress.ts does.
+  function initProgress() {
+    if (!conceptId) return;
+    var KEY = "openmind:public-progress:v1";
+    function readRecord() {
+      var raw;
+      try { raw = localStorage.getItem(KEY); } catch (e) { return { status: "unavailable" }; }
+      if (raw == null) return { status: "empty", rec: { version: 1, updatedAt: Date.now(), lessons: {}, lastConceptId: null } };
+      var rec = null;
+      try { rec = JSON.parse(raw); } catch (e) { rec = null; }
+      if (!rec || typeof rec !== "object" || rec.version !== 1 || !rec.lessons || typeof rec.lessons !== "object" || Array.isArray(rec.lessons)) {
+        return { status: "corrupt" };
+      }
+      return { status: "ok", rec: rec };
+    }
+    function save(rec) {
+      try { localStorage.setItem(KEY, JSON.stringify(rec)); return true; } catch (e) { return false; }
+    }
+    function stampVisit() {
+      var read = readRecord();
+      if (read.status !== "ok" && read.status !== "empty") return read;
+      var rec = read.rec;
+      var now = Date.now();
+      var prev = rec.lessons[conceptId] && typeof rec.lessons[conceptId] === "object" ? rec.lessons[conceptId] : null;
+      rec.lessons[conceptId] = Object.assign({}, prev || {}, {
+        visitedAt: prev && typeof prev.visitedAt === "number" ? prev.visitedAt : now,
+        completedAt: prev && typeof prev.completedAt === "number" ? prev.completedAt : null
+      });
+      rec.lastConceptId = conceptId;
+      rec.updatedAt = now;
+      if (!save(rec)) return { status: "unavailable" };
+      window.dispatchEvent(new Event("openmind:public-progress"));
+      return { status: "ok", rec: rec };
+    }
+    function setComplete(done) {
+      var read = readRecord();
+      if (read.status !== "ok") return read;
+      var rec = read.rec;
+      var now = Date.now();
+      var prev = rec.lessons[conceptId] && typeof rec.lessons[conceptId] === "object" ? rec.lessons[conceptId] : { visitedAt: now, completedAt: null };
+      rec.lessons[conceptId] = Object.assign({}, prev, {
+        visitedAt: prev.visitedAt == null ? now : prev.visitedAt,
+        completedAt: done ? now : null
+      });
+      rec.lastConceptId = conceptId;
+      rec.updatedAt = now;
+      if (!save(rec)) return { status: "unavailable" };
+      window.dispatchEvent(new Event("openmind:public-progress"));
+      return { status: "ok", rec: rec };
+    }
+    var first = stampVisit();
+    // Corrupt or blocked storage: render nothing and change nothing. The home
+    // and catalogue cards own the damaged-record explanation and reset.
+    if (first.status !== "ok") return;
+    var eyebrowText = tr("On this device",
+      "على هذا الجهاز", "इस डिवाइस पर", "এই ডিভাইসে", "A wannan na'urar", "በዚህ መሣሪያ ላይ", "Di perangkat ini", "Trên thiết bị này");
+    var savedText = tr("This lesson is saved as opened on this device. Mark it read when you finish.",
+      "يُحفظ هذا الدرس كمفتوح على هذا الجهاز. علّمه كمقروء عند الانتهاء.",
+      "यह पाठ इस डिवाइस पर खोला गया के रूप में सहेजा जाता है। समाप्त होने पर इसे पढ़ा हुआ चिह्नित करें।",
+      "এই পাঠটি এই ডিভাইসে খোলা হিসেবে সংরক্ষিত হয়। শেষ হলে এটিকে পঠিত হিসেবে চিহ্নিত করুন।",
+      "Ana ajiye wannan darasi a matsayin wanda aka buɗe a wannan na'urar. Ka yi masa alama a matsayin wanda aka karanta idan ka gama.",
+      "ይህ ትምህርት በዚህ መሣሪያ ላይ እንደተከፈተ ይቀመጣል። ሲጨርሱ እንደተነበበ ምልክት ያድርጉበት።",
+      "Pelajaran ini disimpan sebagai sudah dibuka di perangkat ini. Tandai sudah dibaca setelah selesai.",
+      "Bài học này được lưu là đã mở trên thiết bị này. Đánh dấu đã đọc khi bạn hoàn tất.");
+    var doneText = tr("You marked this lesson as read. That is a reading checkpoint, not a mastery score.",
+      "علّمت هذا الدرس كمقروء. هذه علامة قراءة، وليست درجة إتقان.",
+      "आपने इस पाठ को पढ़ा हुआ चिह्नित किया है। यह पढ़ने का निशान है, महारत का अंक नहीं।",
+      "আপনি এই পাঠটিকে পঠিত হিসেবে চিহ্নিত করেছেন। এটি পড়ার একটি চিহ্ন, দক্ষতার নম্বর নয়।",
+      "Ka yi wa wannan darasi alama a matsayin wanda aka karanta. Wannan alamar karatu ce, ba maki na ƙwarewa ba.",
+      "ይህን ትምህርት እንደተነበበ ምልክት አድርገዋል። ይህ የንባብ ምልክት ነው፣ የብቃት ነጥብ አይደለም።",
+      "Anda menandai pelajaran ini sudah dibaca. Ini penanda bacaan, bukan nilai penguasaan.",
+      "Bạn đã đánh dấu bài học này là đã đọc. Đây là mốc đọc, không phải điểm thành thạo.");
+    var markText = tr("Mark lesson read",
+      "علّم الدرس كمقروء", "पाठ को पढ़ा हुआ चिह्नित करें", "পাঠটিকে পঠিত হিসেবে চিহ্নিত করুন", "Yi darasi alama a matsayin an karanta",
+      "ትምህርቱን እንደተነበበ ምልክት ያድርጉ", "Tandai pelajaran sudah dibaca", "Đánh dấu bài học đã đọc");
+    var clearText = tr("Clear reading checkpoint",
+      "إزالة علامة القراءة", "पढ़ने का निशान हटाएँ", "পড়ার চিহ্ন মুছুন", "Cire alamar karatu",
+      "የንባብ ምልክቱን ያጥፉ", "Hapus penanda bacaan", "Xóa mốc đã đọc");
+    var section = document.createElement("section");
+    section.id = "device-progress";
+    section.className = "card soft public-device-progress";
+    section.setAttribute("aria-label", eyebrowText);
+    var row = document.createElement("div");
+    row.className = "public-device-progress-row";
+    var copy = document.createElement("div");
+    var eyebrow = document.createElement("p");
+    eyebrow.className = "eyebrow";
+    eyebrow.style.margin = "0";
+    eyebrow.textContent = eyebrowText;
+    var statusLine = document.createElement("p");
+    statusLine.className = "small";
+    statusLine.setAttribute("role", "status");
+    statusLine.setAttribute("aria-live", "polite");
+    statusLine.style.margin = "6px 0 0";
+    var actions = document.createElement("div");
+    actions.className = "public-device-progress-actions";
+    var button = document.createElement("button");
+    button.type = "button";
+    copy.appendChild(eyebrow);
+    copy.appendChild(statusLine);
+    actions.appendChild(button);
+    row.appendChild(copy);
+    row.appendChild(actions);
+    section.appendChild(row);
+    function paint(rec) {
+      var entry = rec.lessons[conceptId] || {};
+      var done = typeof entry.completedAt === "number";
+      statusLine.textContent = done ? doneText : savedText;
+      button.className = done ? "btn ghost small" : "btn small";
+      button.textContent = done ? clearText : markText;
+      button.setAttribute("data-progress-action", done ? "clear" : "mark-read");
+    }
+    button.addEventListener("click", function () {
+      var done = button.getAttribute("data-progress-action") === "clear";
+      var next = setComplete(!done);
+      if (next.status === "ok") paint(next.rec);
+    });
+    paint(first.rec);
+    var main = document.querySelector("main") || document.body;
+    var sections = main.querySelectorAll(":scope > section");
+    var last = sections.length ? sections[sections.length - 1] : null;
+    // Before the closing "keep learning" card when there is one (the order the
+    // React page uses); otherwise at the end of the lesson.
+    if (last && /margin-top/.test(last.getAttribute("style") || "")) main.insertBefore(section, last);
+    else main.appendChild(section);
+  }
+
   function initLanguage() {
     var select = $("select.lang-compact");
     if (!select) return;
@@ -2445,6 +2631,7 @@
   initAssessment();
   initAudio();
   initInstructionsAudio();
+  initProgress();
   initLanguage();
   initAccess();
   initTheme();
