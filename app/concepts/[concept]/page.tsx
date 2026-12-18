@@ -433,7 +433,7 @@ export default async function PublicLessonPage(
         "@context": "https://schema.org",
         "@type": "LearningResource",
         name: pageTitle,
-        description: cblurb(lessonLang, c.id),
+        description: lessonLang === "ha" ? (hausaBlurbFor(c.id) ?? cblurb("ha", c.id)) : cblurb(lessonLang, c.id),
         url: `${base}/concepts/${c.id}`,
         learningResourceType: "Lesson",
         teaches: pageTitle,
