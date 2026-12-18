@@ -80,7 +80,7 @@ export function assessmentIntro(language: string | undefined, input: IntroInput)
   }
   if (c === "ar") {
     const parts: string[] = [];
-    if (marked > 0) parts.push(`يصصح الحاسوب ${marked} ${marked === 1 ? "سؤال" : "أسئلة"}.`);
+    if (marked > 0) parts.push(`يصحح الحاسوب ${marked} ${marked === 1 ? "سؤال" : "أسئلة"}.`);
     if (written > 0) parts.push(`${written} ${written === 1 ? "إجابة مكتوبة لا تُصحَّح" : "إجابات مكتوبة لا تُصحَّح"}: اكتب ثم قارن بالإجابة النموذجية.`);
     if (signedIn) parts.push("تُحفظ الإجابات المُصحَّحة في سجلك.");
     else if (anonymous) parts.push("لا حاجة إلى حساب.");

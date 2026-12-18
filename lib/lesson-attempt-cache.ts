@@ -13,13 +13,19 @@ export type StoredLessonAttempt = {
 
 const PREFIX = "openmind:lesson-attempt:";
 
-function keyFor(learnerId: string, conceptId: string, itemId: string): string {
-  return `${PREFIX}${learnerId}:${conceptId}:${itemId}`;
+function keyFor(learnerId: string, conceptId: string, itemId: string, language?: string): string {
+  const suffix = language && language !== "en" ? `:${language}` : "";
+  return `${PREFIX}${learnerId}:${conceptId}:${itemId}${suffix}`;
 }
 
-export function readStoredAttempt(learnerId: string, conceptId: string, itemId: string): StoredLessonAttempt | null {
+export function readStoredAttempt(
+  learnerId: string,
+  conceptId: string,
+  itemId: string,
+  language?: string,
+): StoredLessonAttempt | null {
   try {
-    const raw = localStorage.getItem(keyFor(learnerId, conceptId, itemId));
+    const raw = localStorage.getItem(keyFor(learnerId, conceptId, itemId, language));
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<StoredLessonAttempt>;
     if (!parsed || typeof parsed !== "object" || !parsed.verdict || typeof parsed.verdict.correct !== "boolean") {
@@ -31,9 +37,9 @@ export function readStoredAttempt(learnerId: string, conceptId: string, itemId: 
   }
 }
 
-export function clearStoredAttempt(learnerId: string, conceptId: string, itemId: string): void {
+export function clearStoredAttempt(learnerId: string, conceptId: string, itemId: string, language?: string): void {
   try {
-    localStorage.removeItem(keyFor(learnerId, conceptId, itemId));
+    localStorage.removeItem(keyFor(learnerId, conceptId, itemId, language));
   } catch {
     // A blocked store has nothing to clear.
   }
@@ -44,9 +50,10 @@ export function writeStoredAttempt(
   conceptId: string,
   itemId: string,
   attempt: StoredLessonAttempt,
+  language?: string,
 ): void {
   try {
-    localStorage.setItem(keyFor(learnerId, conceptId, itemId), JSON.stringify(attempt));
+    localStorage.setItem(keyFor(learnerId, conceptId, itemId, language), JSON.stringify(attempt));
   } catch {
     // Storage is an enhancement, not the record. A denied quota must not turn a
     // successful server marking into an error on screen.

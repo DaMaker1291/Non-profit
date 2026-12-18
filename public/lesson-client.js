@@ -709,8 +709,18 @@
         ? (state.known + state.again) + "টির উত্তর দেওয়া হয়েছে · " + state.known + "টি মনে আছে · " + state.again + "টি আরেকবার দেখা দরকার। কিছুই নথিভুক্ত হয় না।"
         : lessonHi
         ? (state.known + state.again) + " का उत्तर दिया गया · " + state.known + " याद · " + state.again + " दोहराने के लिए। कुछ भी दर्ज नहीं होता।"
+        : lessonAr
+        ? (state.known + state.again) + " إجابة · " + state.known + " متذكَّرة · " + state.again + " للمراجعة. لا يُسجَّل شيء."
+        : lessonEs
+        ? (state.known + state.again) + " respondidas · " + state.known + " recordadas · " + state.again + " para repasar. Nada se registra."
+        : lessonFr
+        ? (state.known + state.again) + " répondues · " + state.known + " retenues · " + state.again + " à revoir. Rien n'est enregistré."
+        : lessonPt
+        ? (state.known + state.again) + " respondidas · " + state.known + " lembradas · " + state.again + " para rever. Nada é registrado."
+        : lessonSw
+        ? (state.known + state.again) + " zimejibiwa · " + state.known + " zimekumbukwa · " + state.again + " za kurudia. Hakuna kinachorekodiwa."
         : (state.known + state.again) + " answered · " + state.known + " remembered · " + state.again + " to revisit. Nothing is recorded.";
-      var cardLang = lessonVi ? "vi" : lessonId ? "id" : lessonAm ? "am" : lessonHa ? "ha" : lessonBn ? "bn" : lessonHi ? "hi" : "en";
+      var cardLang = lessonLang || "en";
       return (
         '<div class="lesson-cards" role="region" aria-label="' + esc(C.cardsRegion) + '">' +
           '<p class="lesson-studio-note" style="margin-top:0">' + esc(note) + "</p>" +
@@ -1110,7 +1120,8 @@
     throw new Error("retry_failed");
   }
   function attemptKey(learnerId, itemId) {
-    return "openmind:lesson-attempt:" + learnerId + ":" + conceptId + ":" + itemId;
+    var suffix = lessonLang && lessonLang !== "en" ? ":" + lessonLang : "";
+    return "openmind:lesson-attempt:" + learnerId + ":" + conceptId + ":" + itemId + suffix;
   }
   function readStoredAttempt(learnerId, itemId) {
     if (!learnerId) return null;
@@ -1282,8 +1293,8 @@
     function setStep(index) {
       currentStep = index;
       steps.forEach(function (stepEl, i) { stepEl.hidden = i !== index; });
-      if (progressEl) progressEl.textContent = tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " में से " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length, "Tambaya " + (index + 1) + " cikin " + steps.length, "ጥያቄ " + (index + 1) + " ከ" + steps.length, "Pertanyaan " + (index + 1) + " dari " + steps.length, "Câu hỏi " + (index + 1) + " / " + steps.length);
-      if (navNote) navNote.textContent = index === steps.length - 1 ? tr("That is the last question.", "هذا هو السؤال الأخير.", "यह अंतिम प्रश्न है।", "এটি শেষ প্রশ্ন।", "Wannan shi ne tambaya ta ƙarshe.", "ይህ የመጨረሻው ጥያቄ ነው።", "Ini pertanyaan terakhir.", "Đây là câu hỏi cuối cùng.") : tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " में से " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length, "Tambaya " + (index + 1) + " cikin " + steps.length, "ጥያቄ " + (index + 1) + " ከ" + steps.length, "Pertanyaan " + (index + 1) + " dari " + steps.length, "Câu hỏi " + (index + 1) + " / " + steps.length);
+      if (progressEl) progressEl.textContent = tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " / " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length, "Tambaya " + (index + 1) + " cikin " + steps.length, "ጥያቄ " + (index + 1) + " ከ" + steps.length, "Pertanyaan " + (index + 1) + " dari " + steps.length, "Câu hỏi " + (index + 1) + " / " + steps.length);
+      if (navNote) navNote.textContent = index === steps.length - 1 ? tr("That is the last question.", "هذا هو السؤال الأخير.", "यह अंतिम प्रश्न है।", "এটি শেষ প্রশ্ন।", "Wannan shi ne tambaya ta ƙarshe.", "ይህ የመጨረሻው ጥያቄ ነው።", "Ini pertanyaan terakhir.", "Đây là câu hỏi cuối cùng.") : tr("Question " + (index + 1) + " of " + steps.length, "السؤال " + (index + 1) + " من " + steps.length, "प्रश्न " + (index + 1) + " / " + steps.length, "প্রশ্ন " + (index + 1) + " / " + steps.length, "Tambaya " + (index + 1) + " cikin " + steps.length, "ጥያቄ " + (index + 1) + " ከ" + steps.length, "Pertanyaan " + (index + 1) + " dari " + steps.length, "Câu hỏi " + (index + 1) + " / " + steps.length);
       if (navBack) navBack.disabled = index === 0;
       if (navNext) navNext.disabled = index === steps.length - 1;
       if (!booting) saveUi();

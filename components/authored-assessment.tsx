@@ -530,7 +530,7 @@ export function AssessmentBlock({
       )}
       {total > 1 && (
         <p className="small muted assessment-progress" role="status" aria-live="polite">
-          {es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : sw ? `Swali ${step + 1} kati ya ${total}` : fr ? `Question ${step + 1} sur ${total}` : ar ? `السؤال ${step + 1} من ${total}` : hi ? `प्रश्न ${step + 1} में से ${total}` : bn ? `প্রশ্ন ${step + 1} / ${total}` : id ? `Pertanyaan ${step + 1} dari ${total}` : vi ? `Câu hỏi ${step + 1} / ${total}` : am ? `ጥያቄ ${step + 1} ከ${total}` : ha ? `Tambaya ${step + 1} cikin ${total}` : `Question ${step + 1} of ${total}`}
+          {es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : sw ? `Swali ${step + 1} kati ya ${total}` : fr ? `Question ${step + 1} sur ${total}` : ar ? `السؤال ${step + 1} من ${total}` : hi ? `प्रश्न ${step + 1} / ${total}` : bn ? `প্রশ্ন ${step + 1} / ${total}` : id ? `Pertanyaan ${step + 1} dari ${total}` : vi ? `Câu hỏi ${step + 1} / ${total}` : am ? `ጥያቄ ${step + 1} ከ${total}` : ha ? `Tambaya ${step + 1} cikin ${total}` : `Question ${step + 1} of ${total}`}
         </p>
       )}
       <div className={`assessment-result ${passed ? "is-pass" : "is-fail"}`} data-assessment-result="1" role="status" aria-live="polite" hidden={!summaryText}>
@@ -562,7 +562,7 @@ export function AssessmentBlock({
           <p className="small muted" style={{ margin: 0 }}>
             {atEnd
               ? es ? "Esta es la última pregunta." : pt ? "Esta é a última pergunta." : sw ? "Hili ni swali la mwisho." : fr ? "C'est la dernière question." : ar ? "هذا هو السؤال الأخير." : hi ? "यह अंतिम प्रश्न है।" : bn ? "এটি শেষ প্রশ্ন।" : id ? "Ini pertanyaan terakhir." : vi ? "Đây là câu hỏi cuối cùng." : am ? "ይህ የመጨረሻው ጥያቄ ነው።" : ha ? "Wannan shi ne tambaya ta ƙarshe." : "That is the last question."
-              : es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : sw ? `Swali ${step + 1} kati ya ${total}` : fr ? `Question ${step + 1} sur ${total}` : ar ? `السؤال ${step + 1} من ${total}` : hi ? `प्रश्न ${step + 1} में से ${total}` : bn ? `প্রশ্ন ${step + 1} / ${total}` : id ? `Pertanyaan ${step + 1} dari ${total}` : vi ? `Câu hỏi ${step + 1} / ${total}` : am ? `ጥያቄ ${step + 1} ከ${total}` : ha ? `Tambaya ${step + 1} cikin ${total}` : `Question ${step + 1} of ${total}`}
+              : es ? `Pregunta ${step + 1} de ${total}` : pt ? `Pergunta ${step + 1} de ${total}` : sw ? `Swali ${step + 1} kati ya ${total}` : fr ? `Question ${step + 1} sur ${total}` : ar ? `السؤال ${step + 1} من ${total}` : hi ? `प्रश्न ${step + 1} / ${total}` : bn ? `প্রশ্ন ${step + 1} / ${total}` : id ? `Pertanyaan ${step + 1} dari ${total}` : vi ? `Câu hỏi ${step + 1} / ${total}` : am ? `ጥያቄ ${step + 1} ከ${total}` : ha ? `Tambaya ${step + 1} cikin ${total}` : `Question ${step + 1} of ${total}`}
           </p>
           <div className="actions" style={{ margin: 0 }}>
             <button
@@ -709,14 +709,14 @@ function AssessmentRow({
   // would have had to make it to find that out.
   useEffect(() => {
     if (!learnerId || !gradable) return;
-    const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id);
+    const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id, language);
     if (!saved?.verdict) return;
     if (typeof saved.answer === "string") setAnswer(saved.answer);
     setVerdict(saved.verdict);
     restoreLocalMark(lesson.conceptId, item.id, saved.verdict.correct ? 1 : 0, 1);
     const marks = saved.verdict.marks ?? 1;
     onResult?.(item.id, { awarded: saved.verdict.awarded ?? (saved.verdict.correct ? marks : 0), marks });
-  }, [learnerId, lesson.conceptId, item.id, gradable, onResult]);
+  }, [learnerId, lesson.conceptId, item.id, gradable, language, onResult]);
 
   // A gap-fill, matching, ordering or diagram item has one answer per authored
   // point. Its controls are deliberately ordinary inputs and buttons: dragging
@@ -778,7 +778,7 @@ function AssessmentRow({
         submissionId: (submission.current ??= newSubmissionId()),
       });
       setVerdict(r);
-      writeStoredAttempt(id, lesson.conceptId, item.id, { answer, verdict: r });
+      writeStoredAttempt(id, lesson.conceptId, item.id, { answer, verdict: r }, language);
       // The route's readiness check is device-local and only needs the mark.
       // It is deliberately not a second mastery score: the server remains the
       // authority for the answer, and the page says this is a review threshold.
@@ -800,7 +800,7 @@ function AssessmentRow({
 
   function retry(): void {
     const id = recordedLearner.current ?? learnerId;
-    if (id) clearStoredAttempt(id, lesson.conceptId, item.id);
+    if (id) clearStoredAttempt(id, lesson.conceptId, item.id, language);
     submission.current = null;
     setVerdict(null);
     setError(null);
@@ -1072,7 +1072,7 @@ function InteractionAssessment({
 
   useEffect(() => {
     if (!learnerId) return;
-    const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id);
+    const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id, language);
     if (!saved?.verdict || !Array.isArray(saved.answers)) return;
     if (gapSpec) {
       setGapAnswers(Object.fromEntries(gapSpec.gaps.map((gap, i) => [gap.id, saved.answers![i] ?? ""])));
@@ -1120,7 +1120,7 @@ function InteractionAssessment({
         submissionId: (submission.current ??= newSubmissionId()),
       });
       setVerdict(r);
-      writeStoredAttempt(id, lesson.conceptId, item.id, { answers, verdict: r });
+      writeStoredAttempt(id, lesson.conceptId, item.id, { answers, verdict: r }, language);
       const marks = r.marks ?? Math.max(1, answers.length);
       const awarded = r.awarded ?? (r.correct ? marks : 0);
       recordPublicAssessment(lesson.conceptId, item.id, awarded, marks);
@@ -1134,7 +1134,7 @@ function InteractionAssessment({
 
   function retry(): void {
     const id = recordedLearner.current ?? learnerId;
-    if (id) clearStoredAttempt(id, lesson.conceptId, item.id);
+    if (id) clearStoredAttempt(id, lesson.conceptId, item.id, language);
     submission.current = null;
     setVerdict(null);
     setError(null);
@@ -1514,7 +1514,7 @@ function StructuredAssessment({
 
   useEffect(() => {
     if (!learnerId) return;
-    const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id);
+    const saved = readStoredAttempt(learnerId, lesson.conceptId, item.id, language);
     if (!saved?.verdict) return;
     if (Array.isArray(saved.answers)) {
       setGiven(Object.fromEntries(structured.parts.map((part, i) => [part.id, saved.answers![i] ?? ""])));
@@ -1557,7 +1557,7 @@ function StructuredAssessment({
         answers: structured.parts.map((part) => given[part.id] ?? ""),
         working: structured.parts.map((part) => working[part.id] ?? ""),
         verdict: r,
-      });
+      }, language);
       const marks = r.marks ?? structured.parts.reduce((sum, part) => sum + part.marks, 0);
       recordPublicAssessment(lesson.conceptId, item.id, r.awarded ?? 0, marks);
       onResult?.(item.id, { awarded: r.awarded ?? 0, marks });
@@ -1573,7 +1573,7 @@ function StructuredAssessment({
 
   function retry(): void {
     const id = recordedLearner.current ?? learnerId;
-    if (id) clearStoredAttempt(id, lesson.conceptId, item.id);
+    if (id) clearStoredAttempt(id, lesson.conceptId, item.id, language);
     submission.current = null;
     setVerdict(null);
     setError(null);
@@ -1606,6 +1606,8 @@ function StructuredAssessment({
                   ? "প্রতিটি অংশ আলাদাভাবে নম্বর পায়। সঠিক পদ্ধতি শেষ উত্তর ভুল হলেও তার নম্বর রাখে, আর সঠিক উত্তর কাজ না দেখালেও নিজের নম্বর পায়।"
                   : id
                     ? "Setiap bagian dinilai terpisah. Metode yang benar mempertahankan nilainya meskipun jawaban akhir salah, dan jawaban benar mendapat nilainya sendiri meskipun tanpa langkah kerja."
+                    : vi
+                    ? "Mỗi phần được chấm riêng. Cách làm đúng vẫn giữ điểm dù đáp án cuối sai, và đáp án đúng vẫn được điểm dù không trình bày cách làm."
                     : am
                     ? "እያንዳንዱ ክፍል ለየብቻ ነጥብ ያገኛል። ትክክለኛ ዘዴ የመጨረሻው መልስ ስለቀረ እንኳ ነጥቡን ይጠብቃል፣ ትክክለኛ መልስም ሥራ ባይታየም የራሱን ነጥብ ያገኛል።"
                     : ha
