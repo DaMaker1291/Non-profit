@@ -760,8 +760,19 @@ async function main() {
     // caption and draws every label smaller — measuring it reported an empty
     // caption and 8.5-px labels on figures that are 12 px on the lesson itself.
     const openStep = document.querySelector("[data-lesson-step]:not([hidden])");
-    const scope = openStep || document;
-    const find = (sel) => (openStep && openStep.querySelector(sel)) || document.querySelector(sel);
+    // THE AUDIO PLAYER'S COPY IS NOT THE LESSON'S DRAWING. On an audio-subject
+    // lesson the player renders its own aria-hidden copy of the frame's figure
+    // (LessonFigure with showCaption=false; the caption is the audio transcript
+    // line above it), and that copy sits earlier in the document than the
+    // captioned drawing in the lesson-representations section. When the steps
+    // are flat there is no open step to scope to, so document.querySelector
+    // returned the audio copy: place-value, decimals, proportion, tree-diagrams,
+    // probability-basics, sets-venn and percentages were reported as having a
+    // caption "…" while their captioned figure was on the same page. The
+    // audio copy is still measured for size and label collisions; it is only
+    // never mistaken for the captioned figure.
+    const outsideAudio = (sel) => [...document.querySelectorAll(sel)].find((el) => !el.closest(".audio-figure"));
+    const find = (sel) => (openStep && openStep.querySelector(sel)) || outsideAudio(sel);
     const fig = target ? find('[data-figure="' + target + '"]') : find("figure.lesson-figure, .authored-figure[data-figure]");
     const svg = fig?.querySelector("svg");
     if (!svg) return { missing: true };
@@ -817,7 +828,10 @@ async function main() {
     // includes drawings that are not laid out and the studio's small copy of the
     // same drawing; both measure 0 px wide or set their labels smaller.
     const openStep = document.querySelector("[data-lesson-step]:not([hidden])");
-    const figures = [...(openStep || document).querySelectorAll("figure.lesson-figure, .authored-figure[data-figure]")];
+    // The audio player's aria-hidden clone of a frame figure (no caption of its
+    // own) is not a second drawing on the page; see measureFigure above.
+    const figures = [...(openStep || document).querySelectorAll("figure.lesson-figure, .authored-figure[data-figure]")]
+      .filter((fig) => !fig.closest(".audio-figure"));
     return figures.map((fig) => {
       const svg = fig.querySelector("svg");
       if (!svg) return { kind: fig.getAttribute("data-figure"), missing: true };
@@ -1256,94 +1270,80 @@ async function main() {
         ? `the fraction's bar sits ${fracGeo.above.toFixed(2)}em ABOVE the baseline — on the maths axis, not under the line (${fracGeo.em}px text, ${Math.round(fracGeo.height)}px tall)`
         : "no fraction in a prompt to measure");
 
-    // ── 3. THE READ TEACHES IN NINE STEPS, IN ITS OWN ORDER ─────────────────
+    // ── 3. THE READ LIES OPEN IN NINE TEACHING STAGES, IN ITS OWN ORDER ─────
     //
-    // This section used to measure one flat page: the position of eight stage
-    // headings, top to bottom. The read is now nine steps with only the active
-    // one laid out, so the same claim — same order, teaching before testing — is
-    // measured by WALKING the steps with the Next a learner presses, and asking
-    // each step to carry the part of the teaching it names. The stage positions
-    // are not weakened; they are the step ORDER, which is what a learner
-    // experiences.
-    section("The read teaches in nine steps, in its own order");
+    // HISTORY, so this is not mistaken for a weakened check. Until 2026-12-15
+    // this section walked nine `LessonSteps` with Next. Commit 20bca49a ("…
+    // make reading primary") deliberately made the read flat on every /learn
+    // lesson: `flat={!authoredLesson || isAudioSubject(c.subject)}`, and
+    // `isAudioSubject` is true for all five subjects, so the stepper no longer
+    // renders on this route. The old walk then waited for a control the page is
+    // designed not to have. The claim is unchanged — the same nine stages, in
+    // the same order, on the screen without pressing Next — so it is measured
+    // on the open page: every stage is laid out (not hidden), carries its own
+    // words, and appears in teaching order from top to bottom.
+    section("The read lies open in nine teaching stages, in its own order");
     await viewport(1280, 900);
     // `negatives` carries the authored lesson AND a plan, so the objective, the
     // picture, the worked example, the guided practice, the wrong moves and the
-    // check are all on the page, each on its own step.
+    // check are all on the page, each its own section.
     await goto(`${BASE}/learn/maths/negatives`);
     await p.waitFor(`return !!document.querySelector(".plan-objective");`, "the objective card", 30000);
+    await p.waitFor(`return !!document.querySelector("#lesson-assessment");`, "the check at the foot of the read", 30000);
 
-    const opened = await stepState();
-    check(!opened.flat && opened.step === 1 && opened.total === 9,
-      `the read opens on step 1 of ${opened.total || 0} (${opened.bar ?? "no step bar"})`);
-    check(/Start here/.test(opened.label ?? ""), `and the first step is named for what it is (${opened.label})`);
-    check(await p.evaluate(`return !!document.querySelector('[data-lesson-step="1"] .plan-objective');`),
-      "the learner sees what they will be able to do before pressing anything");
-
-    // EVERY STEP, OPENED WITH THE CONTROL A LEARNER PRESSES.
-    const LABELS = ["Start here", "What this builds on", "See it", "The idea", "Worked example", "Try it with me", "Where it goes wrong", "Recap", "Your check"];
-    const stepsSeen = [];
-    for (let n = 1; n <= 9; n++) {
-      const s = await goStep(n);
-      const body = await p.evaluate(`const st = document.querySelector('[data-lesson-step="${n}"]'); return {
-        words: st ? (st.innerText || "").trim().split(/ +/).filter(Boolean).length : 0,
-        read: !!document.querySelector(".lesson-step-read"),
-        next: (() => { const b = [...document.querySelectorAll(".lesson-step-nav button")].find(x => /^Next:/.test((x.innerText || "").trim())); return b ? b.innerText.replace(/ +/g, " ").trim() : null; })(),
-        end: (() => { const note = document.querySelector(".lesson-step-end"); return note ? note.innerText.replace(/ +/g, " ").trim() : null; })(),
-      };`);
-      stepsSeen.push({ n, label: s.label, bar: s.bar, words: body.words, next: body.next, end: body.end });
-      check(body.words > 10 && body.read,
-        `step ${n} (${s.label}) shows its own teaching (${body.words} words) and offers read-aloud`);
-      if (n < 9) check(/^Next: /.test(body.next ?? ""), `step ${n} has one Next, naming the step it opens (${body.next})`);
-    }
-    const walked = stepsSeen.map((s) => s.bar).join(" | ");
-    check(JSON.stringify(stepsSeen.map((s) => s.label)) === JSON.stringify(LABELS),
-      `the nine steps are the teaching order, as the bar names them (${LABELS.join(" → ")})`);
-    check(stepsSeen.every((s, i) => s.n === i + 1), `Next advanced one step at a time through all nine (${walked})`);
-    check(/Your check/.test(stepsSeen.at(-1).label ?? "") && !!stepsSeen.at(-1).end && !stepsSeen.at(-1).next,
-      `the last step IS the check, with no Next past it ("${stepsSeen.at(-1).end ?? "no note"}")`);
-
-    // EACH STEP CARRIES THE PART OF THE TEACHING IT NAMES.
-    const expectedStep = [
-      [1, "the objective card", ".plan-objective"],
-      [3, "the picture", "figure.lesson-figure, .authored-figure[data-figure]"],
-      [4, "the explanation", "#lesson-idea"],
-      [5, "the worked example", 'section[aria-label="Worked example"]'],
-      [6, "the guided practice", "#lesson-guided"],
-      [7, "the wrong moves", "#lesson-misconceptions"],
-      [9, "the check", "#lesson-assessment"],
+    const FLAT_STAGES = [
+      [".plan-objective", "your objective (Start here)"],
+      ["#lesson-prior", "what this builds on"],
+      ["#lesson-representations", "the picture (See it)"],
+      ["#lesson-idea", "the idea"],
+      ['section[aria-label="Worked example"]', "the worked example"],
+      ["#lesson-guided", "try it with me"],
+      ["#lesson-misconceptions", "where it goes wrong"],
+      ["#lesson-summary", "the recap"],
+      ["#lesson-assessment", "your check"],
     ];
-    for (const [n, what, selector] of expectedStep) {
-      await goStep(n);
-      const has = await p.evaluate(`return !!document.querySelector('[data-lesson-step="${n}"] ' + ${JSON.stringify(selector)});`);
-      check(has, `step ${n} (${stepsSeen[n - 1].label}) carries ${what}`);
-    }
+    const flat = await p.evaluate(`
+      const stages = ${JSON.stringify(FLAT_STAGES)};
+      const els = stages.map(([sel]) => document.querySelector(sel));
+      const shown = (el) => {
+        if (!el) return false;
+        let n = el;
+        while (n && n.nodeType === 1) {
+          const cs = getComputedStyle(n);
+          if (cs.display === "none" || cs.visibility === "hidden" || n.hidden) return false;
+          n = n.parentElement;
+        }
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      };
+      return {
+        stepped: document.querySelectorAll("[data-lesson-step]").length,
+        bars: document.querySelectorAll(".lesson-step-bar").length,
+        nextGates: [...document.querySelectorAll(".lesson-step-nav button")].filter((b) => /^Next:/.test((b.innerText || "").trim())).length,
+        transcript: !!document.querySelector(".audio-transcript"),
+        audio: !!document.querySelector(".audio-lesson, .quick-listen audio, .audio-card audio"),
+        stages: stages.map(([sel, name], i) => ({
+          sel, name,
+          shown: shown(els[i]),
+          words: els[i] ? (els[i].innerText || "").trim().split(/\\s+/).filter(Boolean).length : 0,
+          top: els[i] ? Math.round(els[i].getBoundingClientRect().top + window.scrollY) : null,
+        })),
+      };
+    `);
+    check(flat.stepped === 0 && flat.bars === 0 && flat.nextGates === 0,
+      `the read opens without a Next gate (${flat.stepped} hidden step wrappers, ${flat.bars} step bars, ${flat.nextGates} Next gates)`);
+    check(flat.transcript && flat.audio,
+      `the spoken frames and the audio player stay on the page as well as the reading (transcript ${flat.transcript ? "present" : "missing"}, audio ${flat.audio ? "present" : "missing"})`);
+    const missingStages = flat.stages.filter((s) => !s.shown || s.words <= 10);
+    check(missingStages.length === 0,
+      `all nine stages are laid out and carry their own teaching (${flat.stages.map((s) => s.words).join(" / ")} words)${missingStages.length ? ` — missing or empty: ${missingStages.map((s) => s.sel).join(", ")}` : ""}`);
+    const inOrder = flat.stages.every((s, i) => s.shown && s.words > 10 && (i === 0 || (s.top !== null && flat.stages[i - 1].top !== null && s.top > flat.stages[i - 1].top)));
+    check(inOrder,
+      `the nine stages appear in the lesson's teaching order, top to bottom (${flat.stages.map((s) => s.name).join(" → ")})`);
 
-    // NEXT READS THE NEW STEP ALOUD. The speech engine is stubbed, Next is
-    // pressed, and the text the page handed the engine must be the step that
-    // just opened — not the one it left.
-    await goStep(4);
-    const stubbed = await p.evaluate(`return (() => {
-      const engine = window.speechSynthesis;
-      if (!engine) return false;
-      window.__spoken = "";
-      const original = engine.speak.bind(engine);
-      engine.speak = (utterance) => { window.__spoken = String(utterance?.text || ""); try { original(utterance); } catch {} };
-      return true;
-    })()`);
-    if (!stubbed) {
-      check(false, "the page offers no speech engine to test read-aloud against");
-    } else {
-      await p.clickExpr(`[...document.querySelectorAll(".lesson-step-nav button")].find(b => /^Next:/.test((b.innerText || "").trim()))`, "Next from step 4");
-      await sleep(700);
-      const read = await p.evaluate(`const st = document.querySelector("[data-lesson-step]:not([hidden])"); return { spoken: window.__spoken || "", step: st ? st.getAttribute("data-lesson-step") : null };`);
-      check(read.step === "5" && read.spoken.length > 40,
-        `Next opens the next step AND reads it aloud (${read.spoken.length} characters spoken on step ${read.step})`);
-    }
-
-    // THE AUDIO'S END LINK MOVES THE STEPPER, not scrolls to a hidden element.
-    // The link lives on the LAST frame, so the player is advanced the way the
-    // page asks a learner to.
+    // THE AUDIO'S END LINK TAKES THE OPEN READ TO THE CHECK. The link lives on
+    // the LAST frame, so the player is advanced the way the page asks a learner
+    // to before it is pressed.
     for (let i = 0; i < 40; i++) {
       const more = await p.evaluate(`const b = document.querySelector(".audio-lesson .audio-small-controls .audio-btn:last-child"); return !!b && !b.disabled;`);
       if (!more) break;
@@ -1355,11 +1355,10 @@ async function main() {
       check(false, "the audio never offers an end-of-lesson link to the check");
     } else {
       await p.clickExpr(`document.querySelector('a[href="#lesson-assessment"]')`, "the audio's end link");
-      await sleep(800);
-      const moved = await stepState();
-      const checkShown = await p.evaluate(`const c = document.querySelector("#lesson-assessment"); return Boolean(c && !c.closest("[hidden]"));`);
-      check(moved.step === 9 && checkShown,
-        `the audio's end link moves the stepper to the check (${moved.bar}, check ${checkShown ? "on screen" : "hidden"})`);
+      await sleep(1000);
+      const atCheck = await p.evaluate(`const c = document.querySelector("#lesson-assessment"); if (!c || c.closest("[hidden]")) return { shown: false, hash: location.hash, top: null, view: innerHeight, inView: false }; const r = c.getBoundingClientRect(); return { shown: true, hash: location.hash, top: Math.round(r.top), view: innerHeight, inView: r.bottom > 0 && r.top < innerHeight * 0.5 };`);
+      check(atCheck.shown && atCheck.hash === "#lesson-assessment" && atCheck.inView,
+        `the audio's end link takes the open read to the check (${atCheck.hash}, check top ${atCheck.top}px in a ${atCheck.view}px viewport)`);
     }
     const stageText = await readText();
     check(/Not yet checked by a subject teacher/.test(stageText),
