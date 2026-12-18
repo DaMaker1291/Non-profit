@@ -1,4 +1,3 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
@@ -82,7 +81,7 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
           "koefisien",
           "subskrip"
         ],
-        "question": "Masuk 2H₂ + O₂ → 2H₂O, apa yang 2 di depan H₂ Maksud?",
+        "question": "Dalam 2H₂ + O₂ → 2H₂O, apa yang 2 di depan H₂ Maksud?",
         "choices": [
           {
             "text": "Dua molekul hidrogen",
@@ -92,7 +91,7 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
           {
             "text": "Dua atom hidrogen dalam setiap molekul",
             "correct": false,
-            "why": "Itu akan dituladalah H₂, dengan 2 sebagai subskrip. 2 di depan menghitung molekul seluruh."
+            "why": "Itu akan ditulis H₂, dengan 2 sebagai subskrip. 2 di depan menghitung molekul seluruh."
           },
           {
             "text": "Hidrogen memiliki massa 2",
@@ -181,7 +180,7 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
             {
               "text": "H₂",
               "correct": true,
-              "why": "2 mol H₂ hanya perlu 1 mol O₂, sehingga H₂ habadalah pertama. tambahan O₂ kelebihannya."
+              "why": "2 mol H₂ hanya perlu 1 mol O₂, sehingga H₂ habis pertama. tambahan O₂ kelebihannya."
             },
             {
               "text": "O₂",
@@ -191,7 +190,7 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
             {
               "text": "Keduanya membatasi",
               "correct": false,
-              "why": "Hanya satu reaktan habadalah pertama. H₂ kebutuhan 1 mol O₂ dan 2 mol sekarang."
+              "why": "Hanya satu reaktan habis pertama. H₂ kebutuhan 1 mol O₂ dan 2 mol sekarang."
             },
             {
               "text": "Baik adalah membatasi",
@@ -208,16 +207,16 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
         }
       },
       {
-        "heading": "Mass dan mol bergabung oleh satu divisi",
+        "heading": "Massa dan mol bergabung oleh satu divisi",
         "paragraphs": [
           "Sebuah mol memegang jumlah Avogadro's partikel, jumlah yang tetap dan sangat besar. massa satu mol dalam gram adalah massa rumus relatif. 18, jadi satu mol air berat 18 g.",
           "Mol sama massa dibagi dengan massa rumus relatif. rasio persamaan kemudian membawa Anda ke substansi lain, dan satu perkalian membawa Anda kembali ke gram. 4.4 g propana, dibagi 44 untuk mendapatkan 0.1 mol.",
-          "Persamaan ini memberikan empat mol air untuk setiap mol propana, jadi 0.1 mol propana membuat 0.4 mol air. 18 untuk mendapatkan 7.2 g. Tuladalah tiga langkah ke bawah sebelum Anda mengganti bilangan, sehingga unit tetap jujur."
+          "Persamaan ini memberikan empat mol air untuk setiap mol propana, jadi 0.1 mol propana membuat 0.4 mol air. 18 untuk mendapatkan 7.2 g. Tulis tiga langkah ke bawah sebelum Anda mengganti bilangan, sehingga unit tetap jujur."
         ],
         "keyTerms": [
           "mol"
         ],
-        "question": "Berapa banyak mol yang ada di 18 g (Mr. Water? = 18)",
+        "question": "Berapa banyak mol yang ada di 18 g (Mr. Air? = 18)",
         "choices": [
           {
             "text": "1 mol",
@@ -284,7 +283,7 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
   },
   "energy-changes": {
     "hook": "Buka tangan yang lebih hangat dan panas. buka bungkus dingin dan dingin keduanya tidak ditancapkan. perbedaannya adalah arah energi. di tangan lebih hangat, hasil kalinya tidak memegang ettlepy daripada reaktif. sisa energi daun sebagai panas. dalam kemasan dingin, hasil kalinya lebih kuat. energi tambahan itu berasal dari tangan Anda.",
-    "why": "perubahan energi adalah bagaimana kimia membayar dirinya sendiri bahan bakar berguna karena membakar energinya paket dingin berguna karena membagi larutan garam menyerap energi akuntannya menjelaskan sebuah reaksi profil dan mengapa kataladalah membuat reaksi lebih cepat tanpa mengubah energi yang dilepaskan",
+    "why": "perubahan energi adalah bagaimana kimia membayar dirinya sendiri bahan bakar berguna karena membakar energinya paket dingin berguna karena membagi larutan garam menyerap energi akuntannya menjelaskan sebuah reaksi profil dan mengapa katalis membuat reaksi lebih cepat tanpa mengubah energi yang dilepaskan",
     "sections": [
       {
         "heading": "Tanda ΔH mengatakan arah mana energi pergi",
@@ -308,7 +307,7 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
           {
             "text": "Ini adalah endoterm dan mengambil energi",
             "correct": false,
-            "why": "Reaksi endotermic positif ΔH. A negatif ΔH berarti eksoterm."
+            "why": "Reaksi endotermic positif ΔH. Sebuah negatif ΔH berarti eksoterm."
           },
           {
             "text": "Itu membuat lingkungan lebih dingin",
@@ -334,7 +333,7 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
             {
               "text": "Negatif",
               "correct": false,
-              "why": "A negatif ΔH adalah eksoterm. endoterm positif."
+              "why": "Sebuah negatif ΔH adalah eksoterm. endoterm positif."
             },
             {
               "text": "Nol",
@@ -354,8 +353,8 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
         "heading": "Melanggar obligasi membutuhkan energi; membuat obligasi membayar kembali",
         "paragraphs": [
           "ikatan kovalen adalah pengaturan stabil elektron bersama. menarik atom mengambil energi, sehingga setiap ikatan yang rusak di regangan adalah biaya. membentuk ikatan baru melepaskan energi, sehingga setiap ikatan yang dibuat dalam hasil kali adalah pembayaran.",
-          "Reaksinya sangat eksotermadalah ketika pembayarannya lebih besar dari biaya, dan endoterm ketika biayanya lebih besar. melanggar ikatan tidak melepaskan energi; buku besar secara keseluruhan hanya memiliki lebih banyak yang datang daripada keluar.",
-          "Bond enthalpies adalah rata-rata, diukur untuk obligasi dalam keadaan gas, sehingga total adalah perkiraan daripada nilai yang tepat. Metode memprediksi tanda dan ukuran kasar baik, tetapi calorimeter dibutuhkan untuk nilai yang akurat."
+          "Reaksinya sangat eksoterm ketika pembayarannya lebih besar dari biaya, dan endoterm ketika biayanya lebih besar. melanggar ikatan tidak melepaskan energi; buku besar secara keseluruhan hanya memiliki lebih banyak yang datang daripada keluar.",
+          "Ikatan enthalpies adalah rata-rata, diukur untuk obligasi dalam keadaan gas, sehingga total adalah perkiraan daripada nilai yang tepat. Metode memprediksi tanda dan ukuran kasar baik, tetapi calorimeter dibutuhkan untuk nilai yang akurat."
         ],
         "keyTerms": [
           "endoterm"
@@ -459,12 +458,12 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
             {
               "text": "Untuk menemukan perubahan entalpi per mol daripada panas total untuk percobaan itu",
               "correct": true,
-              "why": "q adalah total panas untuk jumlah yang bereaksi. Dividing oleh mol memberikan energi per mol, yang adalah apa yang ΔH Laporan."
+              "why": "q adalah total panas untuk jumlah yang bereaksi. Membagi oleh mol memberikan energi per mol, yang adalah apa yang ΔH Laporan."
             },
             {
               "text": "Untuk mengubah joule menjadi kilojoules",
               "correct": false,
-              "why": "Dividing oleh mol tidak mengubah satuan. Untuk mengubah joule ke kilojoules, bagi dengan 1,000."
+              "why": "Membagi oleh mol tidak mengubah satuan. Untuk mengubah joule ke kilojoules, bagi dengan 1,000."
             },
             {
               "text": "Untuk membuat tanda negatif",
@@ -474,7 +473,7 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
             {
               "text": "Untuk mengukur perubahan suhu",
               "correct": false,
-              "why": "Perubahan suhu diukur sebelum perhitungan, Dividing oleh mol memberikan energi per mol."
+              "why": "Perubahan suhu diukur sebelum perhitungan, Membagi oleh mol memberikan energi per mol."
             }
           ],
           "why": "q = m × c × ΔT = 100 × 4.18 × 5.0 = 2,090 J."
@@ -490,7 +489,7 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
         "paragraphs": [
           "Sebuah profile berisi energi terhadap kemajuan reaksi. reaktannya berada pada satu tingkat dan hasil kali di tempat lain. antara mereka adalah puncak. naik dari reaktan ke puncak adalah energi aktivasi.",
           "Perbedaan antara dua tingkat adalah ΔH. Mereka adalah dua ketinggian yang berbeda. membingungkan mereka adalah kesalahan diagram terbaik mengekspos.",
-          "kataladalah membuka rute lain. semakin banyak tabrakan memiliki energi yang cukup dan tingkat meningkat. kataladalah tidak memindahkan reaktif atau tingkat hasil kali, jadi ΔH tidak berubah."
+          "katalis membuka rute lain. semakin banyak tabrakan memiliki energi yang cukup dan tingkat meningkat. katalis tidak memindahkan reaktif atau tingkat hasil kali, jadi ΔH tidak berubah."
         ],
         "keyTerms": [
           "energi aktivasi",
@@ -520,29 +519,29 @@ export const INDONESIAN_TAUGHT_11: Record<string, TaughtLesson> = {
           }
         ],
         "why": "Naik dari reaktan ke puncak adalah energi aktivasi. ΔH perbedaan antara level reaktan dan hasil kali.",
-        "rule": "Pada profil, energi aktivasi adalah mendaki ke puncak dan ΔH adalah perbedaan antara reaktan dan tingkat hasil kali; kataladalah menurunkan hanya puncak.",
+        "rule": "Pada profil, energi aktivasi adalah mendaki ke puncak dan ΔH adalah perbedaan antara reaktan dan tingkat hasil kali; katalis menurunkan hanya puncak.",
         "quickGo": {
-          "prompt": "Apa kataladalah berubah pada profil reaksi?",
+          "prompt": "Apa katalis berubah pada profil reaksi?",
           "choices": [
             {
               "text": "Ini menurunkan puncak energi aktivasi tapi daun ΔH sama",
               "correct": true,
-              "why": "Kataladalah menyediakan rute energi yang lebih rendah, sehingga puncaknya lebih rendah. ΔH tidak berubah."
+              "why": "Katalis menyediakan rute energi yang lebih rendah, sehingga puncaknya lebih rendah. ΔH tidak berubah."
             },
             {
               "text": "Ini mengubah tingkat reaktan dan hasil kali",
               "correct": false,
-              "why": "Kataladalah tidak mengubah energi reaktan atau hasil kali."
+              "why": "Katalis tidak mengubah energi reaktan atau hasil kali."
             },
             {
               "text": "Itu membuat ΔH lebih negatif",
               "correct": false,
-              "why": "Kataladalah daun ΔH Tidak berubah, hanya menurunkan energi aktivasi."
+              "why": "Katalis daun ΔH Tidak berubah, hanya menurunkan energi aktivasi."
             },
             {
               "text": "Ini menghapus energi aktivasi sepenuhnya",
               "correct": false,
-              "why": "Kataladalah menurunkan energi aktivasi tapi tidak menghapusnya."
+              "why": "Katalis menurunkan energi aktivasi tapi tidak menghapusnya."
             }
           ],
           "why": "Naik dari reaktan ke puncak adalah energi aktivasi. ΔH perbedaan antara level reaktan dan hasil kali."

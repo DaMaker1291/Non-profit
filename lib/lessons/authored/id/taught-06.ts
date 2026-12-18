@@ -1,15 +1,14 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_06: Record<string, TaughtLesson> = {
   "algebra-expressions": {
-    "hook": "sekolah menyimpan pena papan tuladalah dalam kotak yang sama setiap kotak menyimpan jumlah pena yang tidak diketahui rak dengan tiga kotak dan empat pena yang longgar memegang 3x + 4 Ekspresi ini adalah deskripsi singkat dari jumlah, bukan kode untuk belajar.",
+    "hook": "sekolah menyimpan pena papan tulis dalam kotak yang sama setiap kotak menyimpan jumlah pena yang tidak diketahui rak dengan tiga kotak dan empat pena yang longgar memegang 3x + 4 Ekspresi ini adalah deskripsi singkat dari jumlah, bukan kode untuk belajar.",
     "why": "Aljabar dimulai ketika sebuah angka belum diketahui tapi masih perlu dihitung dan dikombinasikan. sebuah nama huruf yang jumlahnya, dan sebuah jumlah koefisien berapa banyak salinan yang Anda miliki. dari ide itu mengikuti mengumpulkan suku sejenis, memjabarkan kurung dan mengubah nilai-nilai untuk memeriksa ekspresi yang masih berarti sama.",
     "sections": [
       {
         "heading": "Sebuah huruf adalah bilangan dengan nama",
         "paragraphs": [
-          "Masuk 5x, yang 5 adalah koefisien dan x tidak diketahui. Ekspresi ini berarti lima salinan x ditambahkan bersama-sama. Jika x adalah x 4, nilainya adalah 5 × 4 = 20. Koefisien tidak berarti lima diikuti dengan empat atau lima ditambah empat.",
+          "Dalam 5x, yang 5 adalah koefisien dan x tidak diketahui. Ekspresi ini berarti lima salinan x ditambahkan bersama-sama. Jika x adalah x 4, nilainya adalah 5 × 4 = 20. Koefisien tidak berarti lima diikuti dengan empat atau lima ditambah empat.",
           "Sebuah huruf dapat menjadi variabel, yang merupakan angka yang berubah dari kasus ke kasus. Ini juga dapat berupa sebuah nilai yang tidak diketahui, yang merupakan satu nilai yang menunggu untuk ditemukan. Jika sebuah notebook memerlukan biaya £3, biaya dari n notebook adalah 3n, dimana n adalah variabel. dengan tiga kotak dan empat pena longgar dan 22 Pena secara total, x tidak diketahui. Masukan nilai ke dalam ekspresi dan menjadi angka."
         ],
         "keyTerms": [
@@ -33,7 +32,7 @@ export const INDONESIAN_TAUGHT_06: Record<string, TaughtLesson> = {
           {
             "text": "54",
             "correct": false,
-            "why": "Ini menuladalah digit 5 sebelah 4. Masuk 5x yang 5 mengalikan x."
+            "why": "Ini menulis digit 5 sebelah 4. Dalam 5x yang 5 mengalikan x."
           },
           {
             "text": "1",
@@ -76,10 +75,10 @@ export const INDONESIAN_TAUGHT_06: Record<string, TaughtLesson> = {
         }
       },
       {
-        "heading": "Hanya suku sejenadalah dapat dihitung bersama-sama",
+        "heading": "Hanya suku sejenis dapat dihitung bersama-sama",
         "paragraphs": [
-          "Syarat adalah bagian dari ekspresi yang dipisahkan oleh penjumlahan dan pengurangan. 7x + 4 − 3x + 9 ada empat suku: dua x persamaan dan dua konstanta. suku sejenadalah memiliki bagian huruf yang sama persis, jadi 7x dan −3x suku sejenadalah dan 4 dan 9 Kumpulkan mereka untuk menyederhanakan: 7x − 3x = 4x dan 4 + 9 = 13, memberikan 4x + 13.",
-          "Syarat dengan huruf yang berbeda tidak dapat digabung. Ekspresi 3x + 2y tiga hal dan dua hal lainnya, jadi itu tetap seperti itu; menuladalah 5xy menciptakan hasil kali yang tidak pernah ada. 3x dan 2x² tetap terpisah karena x dan x² adalah jumlah yang berbeda. menggantikan bilangan aslinya dan permintaan penyederhanaan mengungkapkan kesalahan segera."
+          "Syarat adalah bagian dari ekspresi yang dipisahkan oleh penjumlahan dan pengurangan. 7x + 4 − 3x + 9 ada empat suku: dua x persamaan dan dua konstanta. suku sejenis memiliki bagian huruf yang sama persis, jadi 7x dan −3x suku sejenis dan 4 dan 9 Kumpulkan mereka untuk menyederhanakan: 7x − 3x = 4x dan 4 + 9 = 13, memberikan 4x + 13.",
+          "Syarat dengan huruf yang berbeda tidak dapat digabung. Ekspresi 3x + 2y tiga hal dan dua hal lainnya, jadi itu tetap seperti itu; menulis 5xy menciptakan hasil kali yang tidak pernah ada. 3x dan 2x² tetap terpisah karena x dan x² adalah jumlah yang berbeda. menggantikan bilangan aslinya dan permintaan penyederhanaan mengungkapkan kesalahan segera."
         ],
         "keyTerms": [
           "suku",
@@ -145,7 +144,7 @@ export const INDONESIAN_TAUGHT_06: Record<string, TaughtLesson> = {
       {
         "heading": "Memjabarkan mengalikan seluruh kurung",
         "paragraphs": [
-          "Sebuah kelompok kurung dalam satu jumlah. 3(x + 4), keseluruhan jumlah x + 4 dikalikan dengan 3, sehingga kedua suku di dalamnya dikalikan dengan 3. Untuk memjabarkan, tuladalah 3 × x + 3 × 4 = 3x + 12. Model luas menampilkan persegi panjang 3 unit tinggi dengan lebar x + 4, terbuat dari 3x sel dan 12 sel.",
+          "Sebuah kelompok kurung dalam satu jumlah. 3(x + 4), keseluruhan jumlah x + 4 dikalikan dengan 3, sehingga kedua suku di dalamnya dikalikan dengan 3. Untuk memjabarkan, tulis 3 × x + 3 × 4 = 3x + 12. Model luas menampilkan persegi panjang 3 unit tinggi dengan lebar x + 4, terbuat dari 3x sel dan 12 sel.",
           "Aturan yang sama bekerja dengan faktor pengurangan dan negatif: 4(2x − 3) = 8x − 12, dan −2(x + 5) = −2x − 10 karena faktor −2 Periksa dengan menggantikan nilai ke dalam kurung dan ke dalam ekspansi. 4(2x − 3) di x = 1, kurung memberi 4 × (−1) = −4 dan 8x − 12 memberi −4, Jadi mereka cocok."
         ],
         "keyTerms": [
@@ -280,7 +279,7 @@ export const INDONESIAN_TAUGHT_06: Record<string, TaughtLesson> = {
     ],
     "summary": [
       "Bisa kau jelaskan arti koefisien dan variabel?",
-      "Dapatkah Anda mengumpulkan suku sejenadalah dan mengatakan yang suku tidak dapat digabung?",
+      "Dapatkah Anda mengumpulkan suku sejenis dan mengatakan yang suku tidak dapat digabung?",
       "Dapatkah Anda memjabarkan kurung dengan faktor positif atau negatif?",
       "Dapatkah Anda mengganti nilai untuk memeriksa suatu ekspresi?"
     ]
@@ -292,7 +291,7 @@ export const INDONESIAN_TAUGHT_06: Record<string, TaughtLesson> = {
       {
         "heading": "Sebuah braket adalah satu kuantitas, setiap bagian akan dikalikan.",
         "paragraphs": [
-          "Ekspresi seperti 4(2x − 5) berarti empat salinan dari seluruh kurung. braket memegang dua suku, sehingga untuk memjabarkannya Anda kalikan setiap bagian dengan 4: 4 × 2x = 8x dan 4 × −5 = −20, memberikan 8x − 20. Menuladalah 8x − 5 memungkinkan 4 hanya mencapai semester pertama dan mengubah nilai.",
+          "Ekspresi seperti 4(2x − 5) berarti empat salinan dari seluruh kurung. braket memegang dua suku, sehingga untuk memjabarkannya Anda kalikan setiap bagian dengan 4: 4 × 2x = 8x dan 4 × −5 = −20, memberikan 8x − 20. Menulis 8x − 5 memungkinkan 4 hanya mencapai semester pertama dan mengubah nilai.",
           "Hukum distributive adalah nama formal untuk aturan ini, dan model daerah adalah alasan untuk memegang. tanda minus milik suku: −5 dikalikan dengan tanda nya. Sebuah substitusi memeriksa ekspansi: di x = 3, 4(2x − 5) = 4 × 1 = 4, dan 8x − 20 = 24 − 20 = 4, sementara 8x − 5 memberi 19."
         ],
         "keyTerms": [
@@ -388,7 +387,7 @@ export const INDONESIAN_TAUGHT_06: Record<string, TaughtLesson> = {
             "why": "Konstanta adalah hasil kali 3 × 2 = 6, tidak 5. Koefisien tengah adalah jumlah, 5."
           }
         ],
-        "why": "Tuladalah keempat hasil kali tersebut x², 2x, 3x dan 6, kemudian kumpulkan 2x + 3x untuk mendapatkan x² + 5x + 6.",
+        "why": "Tulis keempat hasil kali tersebut x², 2x, 3x dan 6, kemudian kumpulkan 2x + 3x untuk mendapatkan x² + 5x + 6.",
         "rule": "Penjabaran dua kurung menghasilkan empat hasil kali: koefisien tengah adalah jumlah dari dua suku konstan, dan suku konstan adalah hasil kali mereka.",
         "formula": {
           "notation": "(x + 3)(x + 2) = x² + 2x + 3x + 6 = x² + 5x + 6\n(x − 3)(x + 2) = x² + 2x − 3x − 6 = x² − x − 6\ncek x = 10: (13)(12) = 156 = 100 + 50 + 6",
@@ -419,7 +418,7 @@ export const INDONESIAN_TAUGHT_06: Record<string, TaughtLesson> = {
               "why": "−2x + 6x = +4x, tidak −4x. Istilah tengahnya positif."
             }
           ],
-          "why": "Tuladalah keempat hasil kali tersebut x², 2x, 3x dan 6, kemudian kumpulkan 2x + 3x untuk mendapatkan x² + 5x + 6."
+          "why": "Tulis keempat hasil kali tersebut x², 2x, 3x dan 6, kemudian kumpulkan 2x + 3x untuk mendapatkan x² + 5x + 6."
         }
       },
       {

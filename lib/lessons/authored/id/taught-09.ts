@@ -1,16 +1,15 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
   "surds": {
-    "hook": "A kuadrat memiliki luas 2 Sisi perseginya adalah √2 Mengapa begitu? √2 lebih baik dari 1.414 di tengah-tengah perhitungan?",
+    "hook": "Sebuah kuadrat memiliki luas 2 Sisi perseginya adalah √2 Mengapa begitu? √2 lebih baik dari 1.414 di tengah-tengah perhitungan?",
     "why": "Surds menyimpan nilai-nilai yang tepat ketika perhitungan membatalkan sebuah kuadrat. Anda dapat menyederhanakan, menambah, mengalikan dan memerasionalkankan mereka menggunakan aturan hasil kali dan selisih dua kuadrat, dan bulat hanya sekali di akhir.",
     "sections": [
       {
         "heading": "Akar yang tepat adalah angka, bukan desimal",
         "paragraphs": [
-          "Akar kuadrat dari suatu angka adalah nilai yang memberikan angka tersebut ketika kuadrat: √9 = 3 karena 3² = 9. Akar kuadrat dari 2 adalah bilangan positif yang di kotak ke 2; tidak ada kotak pecahan ke persadalah 2, jadi √2 tidak rasional dan desimalnya tidak pernah berhenti atau mengulang. akar yang tersisa dalam bentuk akar-sign disebut bentuk akar, dan menyimpan nilai yang tepat, sementara 1.414 hanya sebuah pendekatan ke empat tempat.",
-          "Sisi √2 meter memberikan luas persadalah 2 persegi meter, tapi membulatkan ke 1.414 memberi 1.999396 Dan kesalahan yang tumbuh ketika panjang dikalikan. Sebuah bentuk akar dapat disederhanakan tanpa dikira-kira: 72 = 36 × 2 dan √36 = 6, jadi √72 = 6√2. Nilainya tidak berubah, hanya cara ditulis."
+          "Akar kuadrat dari suatu angka adalah nilai yang memberikan angka tersebut ketika kuadrat: √9 = 3 karena 3² = 9. Akar kuadrat dari 2 adalah bilangan positif yang di kotak ke 2; tidak ada kotak pecahan ke persis 2, jadi √2 tidak rasional dan desimalnya tidak pernah berhenti atau mengulang. akar yang tersisa dalam bentuk akar-sign disebut bentuk akar, dan menyimpan nilai yang tepat, sementara 1.414 hanya sebuah pendekatan ke empat tempat.",
+          "Sisi √2 meter memberikan luas persis 2 persegi meter, tapi membulatkan ke 1.414 memberi 1.999396 Dan kesalahan yang tumbuh ketika panjang dikalikan. Sebuah bentuk akar dapat disederhanakan tanpa dikira-kira: 72 = 36 × 2 dan √36 = 6, jadi √72 = 6√2. Nilainya tidak berubah, hanya cara ditulis."
         ],
         "keyTerms": [
           "akar"
@@ -25,7 +24,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
           {
             "text": "Ini tepat sekali 1.414.",
             "correct": false,
-            "why": "1.414 adalah pendekatan bulat. 1.414 memberi 1.999396, tidak persadalah 2."
+            "why": "1.414 adalah pendekatan bulat. 1.414 memberi 1.999396, tidak persis 2."
           },
           {
             "text": "Hal ini rasional karena pengulangan desimal.",
@@ -38,7 +37,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
             "why": "√2 adalah bilangan positif yang persegi 2, tentang 1.414. Ini adalah angka nyata, hanya saja bukan pecahan."
           }
         ],
-        "why": "Tidak ada kotak pecahan ke persadalah 2, jadi √2 irasional dan desimal tidak pernah berakhir atau mengulangi; 1.414 hanya sebuah pendekatan.",
+        "why": "Tidak ada kotak pecahan ke persis 2, jadi √2 irasional dan desimal tidak pernah berakhir atau mengulangi; 1.414 hanya sebuah pendekatan.",
         "rule": "Surd adalah akar yang tepat tersisa dalam bentuk akar, seperti √2; desimalnya hanya sebuah pendekatan karena tidak pernah berakhir atau mengulangi.",
         "formula": {
           "notation": "samping √2 m: daerah = (√2)² = 2 m²\nsamping 1.414 m: daerah = 1.414² = 1.999396 m²\n√72 = √(36 × 2) = 6√2",
@@ -69,7 +68,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
               "why": "√25 = 5 Tepat, jadi itu adalah bilangan lengkap, bukan bentuk akar."
             }
           ],
-          "why": "Tidak ada kotak pecahan ke persadalah 2, jadi √2 irasional dan desimal tidak pernah berakhir atau mengulangi; 1.414 hanya sebuah pendekatan."
+          "why": "Tidak ada kotak pecahan ke persis 2, jadi √2 irasional dan desimal tidak pernah berakhir atau mengulangi; 1.414 hanya sebuah pendekatan."
         }
       },
       {
@@ -105,7 +104,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
             "why": "72 bukan 64 × 3, jadi 8√3 tidak sama dengan penggunaan. 36 × 2 untuk mendapatkan 6√2."
           }
         ],
-        "why": "Tuladalah 72 sebagai 36 × 2, mengambil akar dari setiap faktor, dan mendapatkan 6√2.",
+        "why": "Tulis 72 sebagai 36 × 2, mengambil akar dari setiap faktor, dan mendapatkan 6√2.",
         "rule": "√(a × b) = √a × Jadi menyederhanakan akar dengan mengambil faktor kuadrat terbesar.",
         "formula": {
           "notation": "√(a × b) = √a × √b (a, b ≥ 0)\n√72 = √36 × √2 = 6√2\n√3 × √12 = √36 = 6\n2√3 × 4√5 = 8√15",
@@ -136,7 +135,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
               "why": "10√2 memiliki kuadrat 200, tidak 50. Gunakan √25 × √2 = 5√2."
             }
           ],
-          "why": "Tuladalah 72 sebagai 36 × 2, mengambil akar dari setiap faktor, dan mendapatkan 6√2."
+          "why": "Tulis 72 sebagai 36 × 2, mengambil akar dari setiap faktor, dan mendapatkan 6√2."
         }
       },
       {
@@ -176,7 +175,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
         "rule": "Tambah atau kurangi masam hanya ketika mereka seperti bentuk akar: menyederhanakan setiap akar pertama, kemudian mengumpulkan koefisien dari akar yang cocok.",
         "formula": {
           "notation": "3√2 + 4√2 = 7√2\n√2 + √3 tetap sebagai √2 + √3\n√18 + √8 = √(9×2) + √(4×2) = 3√2 + 2√2 = 5√2\ncek: √18 ≈ 4.243, √8 ≈ 2.828, jumlah ≈ 7.071 = 5√2",
-          "meaning": "Surds berperilaku suku sejenadalah aljabar: yang cocok akar suku sejenadalah yang menambahkan koefisien. tidak seperti akar tidak dapat dikombinasikan menjadi satu akar.",
+          "meaning": "Surds berperilaku suku sejenis aljabar: yang cocok akar suku sejenis yang menambahkan koefisien. tidak seperti akar tidak dapat dikombinasikan menjadi satu akar.",
           "example": "Sejak √18 ≈ 4.243 dan √8 ≈ 2.828, jumlah adalah tentang 7.071, yang cocok 5√2. Pemeriksaan desimal mengkonfirmasi bentuk yang disederhanakan."
         },
         "quickGo": {
@@ -209,8 +208,8 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
       {
         "heading": "Rasionalisasi menyimpan nilai",
         "paragraphs": [
-          "Akar pada bagian bawah pecahan diperbolehkan, tetapi pecahan tersebut canggung untuk dibandingkan atau ditambahkan. Untuk memerasionalkan sebuah penyebut adalah untuk menuladalah ulang dengan keseluruhan angka di bagian bawah dengan mengalikan atas dan bawah dengan hal yang sama, yang mengalikan dengan 1. Untuk 6/√3, kalikan keduanya dengan √3 untuk mendapatkan 6√3/3 = 2√3.",
-          "Sebuah dasar dua-term seperti 3 + √2 membutuhkan konjugasi, dua persamaan yang sama dengan tanda tengah berpertukaran: 3 − √2. Produk mereka adalah 9 − 2 = 7 karena suku silang dibatalkan dengan perbedaan dua kotak, (a + b)(a − b) = a² − b². Memberikan di atas dan bawah kalikan 1/(3 + √2) = (3 − √2)/7; periksa nilai desimal tidak berubah."
+          "Akar pada bagian bawah pecahan diperbolehkan, tetapi pecahan tersebut canggung untuk dibandingkan atau ditambahkan. Untuk memerasionalkan sebuah penyebut adalah untuk menulis ulang dengan keseluruhan angka di bagian bawah dengan mengalikan atas dan bawah dengan hal yang sama, yang mengalikan dengan 1. Untuk 6/√3, kalikan keduanya dengan √3 untuk mendapatkan 6√3/3 = 2√3.",
+          "Sebuah dasar dua suku seperti 3 + √2 membutuhkan konjugasi, dua persamaan yang sama dengan tanda tengah berpertukaran: 3 − √2. Produk mereka adalah 9 − 2 = 7 karena suku silang dibatalkan dengan perbedaan dua kotak, (a + b)(a − b) = a² − b². Memberikan di atas dan bawah kalikan 1/(3 + √2) = (3 − √2)/7; periksa nilai desimal tidak berubah."
         ],
         "keyTerms": [
           "merasionalkan",
@@ -221,12 +220,12 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
           {
             "text": "(3 − √2)/7",
             "correct": true,
-            "why": "Perkalian atas dan bawah oleh 3 − √2. Bagian bawah menjadi 9 − 2 = 7, pergi (3 − √2)/7."
+            "why": "Perkalian atas dan bawah oleh 3 − √2. Bagian bawah menjadi 9 − 2 = 7, menghasilkan (3 − √2)/7."
           },
           {
             "text": "(3 + √2)/7",
             "correct": false,
-            "why": "Numerator harus menggunakan konjugasi 3 − √2, tidak 3 + √2. Jawabannya adalah (3 − √2)/7."
+            "why": "Pembilang harus menggunakan konjugasi 3 − √2, tidak 3 + √2. Jawabannya adalah (3 − √2)/7."
           },
           {
             "text": "(3 − √2)/9",
@@ -244,7 +243,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
         "formula": {
           "notation": "6/√3 × √3/√3 = 6√3/3 = 2√3\n1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7\n(5 − √3)(5 + √3) = 25 − 3 = 22",
           "meaning": "Perkalian dengan pecahan sama dengan 1 mengubah bentuk tanpa mengubah nilai. Konjugasi membersihkan akar dari dua penyebut suku.",
-          "example": "Denominator (3 + √2)(3 − √2) adalah selisih dua kuadrat, jadi suku bentuk akar dibatalkan dan hanya 9 − 2 = 7 sisa. Nilai desimal sebelum dan sesudah adalah tentang 0.2265."
+          "example": "Penyebut (3 + √2)(3 − √2) adalah selisih dua kuadrat, jadi suku bentuk akar dibatalkan dan hanya 9 − 2 = 7 sisa. Nilai desimal sebelum dan sesudah adalah tentang 0.2265."
         },
         "quickGo": {
           "prompt": "Rasionalise 8/√2.",
@@ -257,7 +256,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
             {
               "text": "8√2",
               "correct": false,
-              "why": "Denominator menjadi 2, jadi 8√2 harus dibagi 2 memberi 4√2."
+              "why": "Penyebut menjadi 2, jadi 8√2 harus dibagi 2 memberi 4√2."
             },
             {
               "text": "4",
@@ -279,7 +278,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
       "Dapatkah Anda menyederhanakan akar kuadrat dengan mengambil faktor kuadrat terbesar?",
       "Dapatkah Anda menambahkan atau mengalikan bentuk akar dengan benar dan mengumpulkan seperti bentuk akar?",
       "Bisakah kau merasionalkan satu tingkat penyebut dengan mengalikan dengan bentuk akar?",
-      "Bisakah kau merasionalkan persamaan dua-term menggunakan konjugasinya dan memeriksa nilainya?"
+      "Bisakah kau merasionalkan persamaan dua suku menggunakan konjugasinya dan memeriksa nilainya?"
     ]
   },
   "completing-square": {
@@ -287,9 +286,9 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
     "why": "Melengkapi kuadrat sering diberikan sebagai daftar langkah tanpa alasan. Gambar teras menunjukkan mengapa: setengah x koefisien adalah lebar strip dan kuadratnya adalah sudut yang hilang. Menambahkan dan mengurangi sudut itu tetap tidak berubah. Setelah kuadrat sempurna jelas, poin putar dan solusi mengikuti langsung.",
     "sections": [
       {
-        "heading": "Satu persegi dan dua garadalah sama meninggalkan takik",
+        "heading": "Satu persegi dan dua garis sama meninggalkan takik",
         "paragraphs": [
-          "x² + 6x tidak sempurna persegi, karena tidak satu kurung dikalikan dengan sendirinya. x² adalah kuadrat dari sisi x. 6x (Dan bagi masing-masing) maksudnya masing-masing dari kedua golongan itu (ada garis-garis) atau garis-garadalah atau garis-garadalah yang setiap manusia (yang berdampingan) pada garis-garadalah tersebut. 3x, di samping dua sisi. 6 ke 3 + 3 memberikan lebar strip sebagai setengah dari koefisien x. Bentuknya adalah kuadrat ditambah dua strip, dengan sudut persegi yang hilang.",
+          "x² + 6x tidak sempurna persegi, karena tidak satu kurung dikalikan dengan sendirinya. x² adalah kuadrat dari sisi x. 6x (Dan bagi masing-masing) maksudnya masing-masing dari kedua golongan itu (ada garis-garis) atau garis-garis atau garis-garis yang setiap manusia (yang berdampingan) pada garis-garis tersebut. 3x, di samping dua sisi. 6 ke 3 + 3 memberikan lebar strip sebagai setengah dari koefisien x. Bentuknya adalah kuadrat ditambah dua strip, dengan sudut persegi yang hilang.",
           "Sudut yang hilang adalah 3 meter 3 meter, dengan daerah 9. Menambahkan memberikan x² + 6x + 9, yang (x + 3)². Mengembang kurung memberi x² + 3x + 3x + 9, menemukan sudut yang hilang adalah apa yang melengkapkan kuadrat sempurna artinya koefisien 6 dibelah karena dua strip yang sama membuatnya, dan squaring 3 memberikan sudut yang hilang."
         ],
         "keyTerms": [
@@ -323,7 +322,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
         "rule": "Untuk melengkapi kuadrat untuk x² + bx, tambahkan kuadrat dari setengah b.",
         "formula": {
           "notation": "x² + 6x\nsetengah 6 = 3\n(x + 3)² = x² + 6x + 9\nhilang pojok = 3² = 9\nx² + 10x + 25 = (x + 5)²",
-          "meaning": "Kedua garadalah sama masing-masing memiliki lebar setengah koefisien x. Sudut adalah persegi setengah lebar.",
+          "meaning": "Kedua garis sama masing-masing memiliki lebar setengah koefisien x. Sudut adalah persegi setengah lebar.",
           "example": "x² + 10x kebutuhan setengah 10, yang 5, lalu 5² = 25, memberikan (x + 5)². x² − 8x kebutuhan (−4)² = 16, memberikan (x − 4)²."
         },
         "quickGo": {
@@ -356,14 +355,14 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
       {
         "heading": "Tambahkan sudutnya, lalu tarik kembali.",
         "paragraphs": [
-          "Ketika sebuah konstanta telah ada, tambahkan kuadrat melengkapi dan kurangi dalam ekspresi yang sama sehingga nilai tidak berubah. x² + 6x + 5, tuladalah ulang sebagai (x² + 6x + 9) − 9 + 5. Konstanta adalah bilangan dengan tidak ada x, di sini 5. Ditambah 9 dan apabila satuan-satuan yang berdosa itu dijauhkan, 9 batalkan, meninggalkan nilai tidak berubah untuk setiap x.",
+          "Ketika sebuah konstanta telah ada, tambahkan kuadrat melengkapi dan kurangi dalam ekspresi yang sama sehingga nilai tidak berubah. x² + 6x + 5, tulis ulang sebagai (x² + 6x + 9) − 9 + 5. Konstanta adalah bilangan dengan tidak ada x, di sini 5. Ditambah 9 dan apabila satuan-satuan yang berdosa itu dijauhkan, 9 batalkan, meninggalkan nilai tidak berubah untuk setiap x.",
           "Kuadrat selesai adalah (x + 3)² − 4, karena −9 + 5 = −4. Tanda dari setengah mengikuti tanda dari suku x: x² − 6x gunakan (x − 3)² dan kurangi 9. Anda dapat memeriksa dengan memjabarkan kembali: (x + 3)² − 4 = x² + 6x + 9 − 4 = x² + 6x + 5. Selalu jabarkan untuk memeriksa tanda-tanda."
         ],
         "keyTerms": [
           "konstanta",
           "jabarkan"
         ],
-        "question": "Tuladalah x² + 6x + 5 dalam bentuk lengkap-kuadrat.",
+        "question": "Tulis x² + 6x + 5 dalam bentuk lengkap-kuadrat.",
         "choices": [
           {
             "text": "(x + 3)² − 4",
@@ -373,7 +372,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
           {
             "text": "(x + 3)² − 9",
             "correct": false,
-            "why": "Ini mengurangi 9 tetapi mengabaikan aslinya +5. Kombinasi −9 + 5 = −4 Aku juga."
+            "why": "Ini mengurangi 9 tetapi mengabaikan +5 semula. Gabungan −9 + 5 = −4."
           },
           {
             "text": "(x + 3)² + 5",
@@ -394,7 +393,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
           "example": "Untuk x² − 8x + 11, setengah −8 adalah −4, yang persegi 16. Bentuknya adalah (x − 4)² − 16 + 11 = (x − 4)² − 5."
         },
         "quickGo": {
-          "prompt": "Tuladalah x² + 10x + 7 dalam bentuk lengkap-kuadrat.",
+          "prompt": "Tulis x² + 10x + 7 dalam bentuk lengkap-kuadrat.",
           "choices": [
             {
               "text": "(x + 5)² − 18",
@@ -423,7 +422,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
       {
         "heading": "Persegi selesai menunjukkan titik balik",
         "paragraphs": [
-          "A kuadrat tidak pernah negatif. = (x + 3)² − 4, nilai terkecil dari (x + 3)² adalah nol, dicapai di x = −3. Jadi ekspresi seluruh memiliki minimum −4 pada x itu, memberikan titik balik atau titik balik (−3, −4). Garadalah vertikal melalui verteks adalah sumbu simetri, di sini x = −3, dan cermin kurva di setiap sisi.",
+          "Sebuah kuadrat tidak pernah negatif. = (x + 3)² − 4, nilai terkecil dari (x + 3)² adalah nol, dicapai di x = −3. Jadi ekspresi seluruh memiliki minimum −4 pada x itu, memberikan titik balik atau titik balik (−3, −4). Garis vertikal melalui verteks adalah sumbu simetri, di sini x = −3, dan cermin kurva di setiap sisi.",
           "Jika kuadrat dikurangi, titik balik adalah maksimum. Untuk y = 5 − (x − 2)², kuadrat adalah setidaknya nol dan dibawa pergi, sehingga nilai terbesar adalah 5 ketika x = 2. Tanda di depan kurung menentukan minimum atau maksimum, dan tanda di dalam braket memberikan koordinat x dari verteks, dengan tanda terbalik."
         ],
         "keyTerms": [
@@ -455,7 +454,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
           }
         ],
         "why": "braket adalah nol di x = −3, Jadi nilai terkecil dari y adalah −4.",
-        "rule": "A complete kuadrat (x + p)² + q memiliki titik balik (−p, q), yang merupakan minimum ketika kuadrat ditambahkan dan maksimum ketika dikurangi.",
+        "rule": "Kuadrat sempurna (x + p)² + q memiliki titik balik (−p, q), yang merupakan minimum ketika kuadrat ditambahkan dan maksimum ketika dikurangi.",
         "formula": {
           "notation": "y = (x + 3)² − 4\n(x + 3)² ≥ 0\nminimum −4 di x = −3 → titik balik (−3, −4)\nsumbu simetri: x = −3\ny = 5 − (x − 2)² memiliki maksimum 5 di x = 2",
           "meaning": "Tanda kurung dapat bernilai nol tetapi tidak pernah negatif. Konstanta setelah kurung mengeset nilai minimum atau maksimum.",
@@ -491,8 +490,8 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
       {
         "heading": "Gerakan yang sama memecahkan persamaan",
         "paragraphs": [
-          "melengkapkan kuadrat sempurna juga memecahkan persamaan yang tidak faktor-faktor. x² + 4x + 1 = 0, tuladalah sisi kiri sebagai (x + 2)² − 3 = 0, jadi (x + 2)² = 3. Setiap bilangan positif memiliki dua akar kuadrat, satu positif dan satu negatif, jadi x + 2 = √3 atau x + 2 = −√3. Yang memberikan x = −2 + √3 atau x = −2 − √3. Hanya mengambil akar positif kehilangan satu solusi.",
-          "Rumus kuadrat adalah proses yang sama dilakukan sekali dengan huruf a, b dan c. Termasuk ± karena persamaan kuadrat memiliki dua akar. bagian dibawah akar kuadrat adalah diskriminan, memutuskan apakah ada dua, satu diulang atau tidak ada akar asli. akar yang dituladalah dengan bentuk akar adalah jawaban yang tepat dan dapat ditinggalkan dalam bentuk itu."
+          "melengkapkan kuadrat sempurna juga memecahkan persamaan yang tidak faktor-faktor. x² + 4x + 1 = 0, tulis sisi kiri sebagai (x + 2)² − 3 = 0, jadi (x + 2)² = 3. Setiap bilangan positif memiliki dua akar kuadrat, satu positif dan satu negatif, jadi x + 2 = √3 atau x + 2 = −√3. Yang memberikan x = −2 + √3 atau x = −2 − √3. Hanya mengambil akar positif kehilangan satu solusi.",
+          "Rumus kuadrat adalah proses yang sama dilakukan sekali dengan huruf a, b dan c. Termasuk ± karena persamaan kuadrat memiliki dua akar. bagian dibawah akar kuadrat adalah diskriminan, memutuskan apakah ada dua, satu diulang atau tidak ada akar asli. akar yang ditulis dengan bentuk akar adalah jawaban yang tepat dan dapat ditinggalkan dalam bentuk itu."
         ],
         "keyTerms": [
           "akar"
@@ -557,7 +556,7 @@ export const INDONESIAN_TAUGHT_09: Record<string, TaughtLesson> = {
     ],
     "summary": [
       "Bisakah kau jelaskan mengapa melengkapkan kuadrat sempurna menggunakan setengah x koefisien?",
-      "Dapatkah Anda menuladalah sebuah kuadrat dalam bentuk persegi selesai dengan menambahkan dan mengurangi sudut?",
+      "Dapatkah Anda menulis sebuah kuadrat dalam bentuk persegi selesai dengan menambahkan dan mengurangi sudut?",
       "Dapatkah Anda membaca titik balik dan sumbu simetri dari kuadrat sempurna?",
       "Dapatkah Anda menyelesaikan persamaan dengan melengkapkan kuadrat sempurna dan mengambil kedua akar?"
     ]

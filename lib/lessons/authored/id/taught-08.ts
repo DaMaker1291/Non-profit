@@ -1,21 +1,20 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
   "straight-lines": {
     "hook": "Biaya taksi £3 untuk memulai dan £2 untuk setiap kilometer. tarif untuk d kilometer adalah 3 + 2d. Apa yang 3 ceritakan tentang grafik, dan apa yang 2 Memberitahumu?",
-    "why": "Persamaan garadalah lurus y = mx + c Catatan dua fakta: m adalah gradien, laju konstan perubahan, dan c adalah titik potong-y, nilai awal. menjaga kedua terpisah menjelaskan mengapa garadalah lereng, di mana ia melintasi sumbu dan di mana dua baradalah bertemu.",
+    "why": "Persamaan garis lurus y = mx + c Catatan dua fakta: m adalah gradien, laju konstan perubahan, dan c adalah titik potong-y, nilai awal. menjaga kedua terpisah menjelaskan mengapa garis lereng, di mana ia melintasi sumbu dan di mana dua baris bertemu.",
     "sections": [
       {
         "heading": "Gradien adalah tingkat, bukan miring Anda menebak dengan mata",
         "paragraphs": [
           "Gradien mengukur betapa curam garis: perubahan y dibagi dengan perubahan x, juga disebut naik dibagi dijalankan. (2, 5) dan (6, 13), perubahan y adalah 13 − 5 = 8 dan perubahan x adalah 6 − 2 = 4, gradien sehingga adalah gradien 8 ÷ 4 = 2. Garisnya naik dua unit untuk setiap satu unit.",
-          "Kurangi urutan yang sama untuk kedua perbedaan, atau pembalik tanda. Garadalah yang jatuh ke kanan memiliki gradien negatif, garadalah datar memiliki gradien nol, dan garadalah vertikal telah menjalankan nol sehingga gradien tidak terdefinisi dan tidak dapat dituladalah sebagai y = mx + gradien adalah sebuah laju, sehingga unitnya berasal dari sumbu: meter per detik pada grafik jarak itu, atau pon per item pada grafik biaya."
+          "Kurangi urutan yang sama untuk kedua perbedaan, atau pembalik tanda. Garis yang jatuh ke kanan memiliki gradien negatif, garis datar memiliki gradien nol, dan garis vertikal telah menjalankan nol sehingga gradien tidak terdefinisi dan tidak dapat ditulis sebagai y = mx + gradien adalah sebuah laju, sehingga unitnya berasal dari sumbu: meter per detik pada grafik jarak itu, atau pon per item pada grafik biaya."
         ],
         "keyTerms": [
           "laju"
         ],
-        "question": "Temukan gradien baradalah melalui (2, 5) dan (6, 13).",
+        "question": "Temukan gradien baris melalui (2, 5) dan (6, 13).",
         "choices": [
           {
             "text": "2",
@@ -39,14 +38,14 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
           }
         ],
         "why": "Kurangi dalam urutan yang sama: (13 − 5) ÷ (6 − 2) = 8 ÷ 4 = 2.",
-        "rule": "Gradien dari sebuah baradalah adalah perubahan y yang dibagi dengan perubahan x, sehingga ini mengukur tingkat perubahan dan membawa unit-unit sumbu.",
+        "rule": "Gradien dari sebuah baris adalah perubahan y yang dibagi dengan perubahan x, sehingga ini mengukur tingkat perubahan dan membawa unit-unit sumbu.",
         "formula": {
           "notation": "(2, 5) → (6, 13)\nperubahan dalam y: 13 − 5 = 8\nperubahan dalam x: 6 − 2 = 4\ngradien-action = 8 ÷ 4 = 2",
-          "meaning": "Gradien ini menunjukkan berapa banyak y berubah untuk setiap satu unit x. Sebuah gradien positif mendaki, negatif satu jatuh, dan garadalah horizontal memiliki gradien nol.",
-          "example": "Antara (2, 5) dan (6, 13) garadalah naik 8 saat bergerak 4 Benar, jadi naik 2 untuk masing-masing 1 Baik, membalikkan kedua pengurangan memberi (−8) ÷ (−4) = 2, jawaban yang sama."
+          "meaning": "Gradien ini menunjukkan berapa banyak y berubah untuk setiap satu unit x. Sebuah gradien positif mendaki, negatif satu jatuh, dan garis horizontal memiliki gradien nol.",
+          "example": "Antara (2, 5) dan (6, 13) garis naik 8 saat bergerak 4 Benar, jadi naik 2 untuk masing-masing 1 Baik, membalikkan kedua pengurangan memberi (−8) ÷ (−4) = 2, jawaban yang sama."
         },
         "quickGo": {
-          "prompt": "Temukan gradien baradalah melalui (2, 1) dan (5, 10).",
+          "prompt": "Temukan gradien baris melalui (2, 1) dan (5, 10).",
           "choices": [
             {
               "text": "3",
@@ -73,21 +72,21 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
         }
       },
       {
-        "heading": "Penyadapan mengatakan di mana garadalah mulai, bukan di mana ia melintasi sumbu lainnya",
+        "heading": "Penyadapan mengatakan di mana garis mulai, bukan di mana ia melintasi sumbu lainnya",
         "paragraphs": [
-          "Menempatkan x = 0 kedalam y = mx + c berikan y = c, jadi garadalah melintasi sumbu tegak di (0, c). untuk y = 3x − 4 perpotongan y −4. titik potong-x adalah dimana y = 0: pemecahan 3x − 4 = 0 memberikan x = 4/3, a Panggilan kedua titik potong c mencampur dua pertanyaan yang berbeda.",
-          "Ini adalah gradien, angka di depan x: menambahkan 1 perubahan x y dengan m. Sebuah m positif mendaki, m negatif jatuh. Mengubah c bergerak seluruh baradalah atas atau ke bawah tanpa mengubah kecuramannya, sehingga garadalah dengan gradien yang sama dan titik potong yang berbeda adalah paralel; jika kedua m dan c cocok, garis-garadalah bertepatan. garadalah datar memiliki persamaan y = c dengan gradien nol, sementara sebuah garadalah tegak x = a memiliki gradien tidak terdefinisi."
+          "Menempatkan x = 0 kedalam y = mx + c berikan y = c, jadi garis melintasi sumbu tegak di (0, c). untuk y = 3x − 4 perpotongan y −4. titik potong-x adalah dimana y = 0: pemecahan 3x − 4 = 0 memberikan x = 4/3, a Panggilan kedua titik potong c mencampur dua pertanyaan yang berbeda.",
+          "Ini adalah gradien, angka di depan x: menambahkan 1 perubahan x y dengan m. Sebuah m positif mendaki, m negatif jatuh. Mengubah c bergerak seluruh baris atas atau ke bawah tanpa mengubah kecuramannya, sehingga garis dengan gradien yang sama dan titik potong yang berbeda adalah paralel; jika kedua m dan c cocok, garis-garis bertepatan. garis datar memiliki persamaan y = c dengan gradien nol, sementara sebuah garis tegak x = a memiliki gradien tidak terdefinisi."
         ],
         "keyTerms": [
           "titik potong-x",
           "paralel"
         ],
-        "question": "Untuk y = 3x − 4, gradien dan garadalah potong y?",
+        "question": "Untuk y = 3x − 4, gradien dan garis potong y?",
         "choices": [
           {
             "text": "Gradien 3, perpotongan-y −4",
             "correct": true,
-            "why": "Dalam y = mx + c, koefisien x adalah gradien 3 dan konstanta adalah garadalah potong y −4."
+            "why": "Dalam y = mx + c, koefisien x adalah gradien 3 dan konstanta adalah garis potong y −4."
           },
           {
             "text": "Gradien −4, perpotongan-y 3",
@@ -97,16 +96,16 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
           {
             "text": "Gradien 3, perpotongan-y 4",
             "correct": false,
-            "why": "Konstanta adalah −4, termasuk tanda minus, jadi garadalah potong y adalah −4."
+            "why": "Konstanta adalah −4, termasuk tanda minus, jadi garis potong y adalah −4."
           },
           {
             "text": "Gradien −3, perpotongan-y −4",
             "correct": false,
-            "why": "Koefisien x adalah +3, sehingga garadalah naik dengan gradien 3, tidak −3."
+            "why": "Koefisien x adalah +3, sehingga garis naik dengan gradien 3, tidak −3."
           }
         ],
         "why": "Bandingkan dengan y = mx + c: m = 3 gradien dan c = −4 adalah perpotongan y.",
-        "rule": "Dalam y = mx + c, m adalah gradien dan c adalah garadalah potong y, nilai dari y ketika x = 0.",
+        "rule": "Dalam y = mx + c, m adalah gradien dan c adalah garis potong y, nilai dari y ketika x = 0.",
         "formula": {
           "notation": "y = mx + c\ny = 3x − 4\nm = 3 (gradien); c = −4 → salib sumbu tegak pada (0, −4)\ntitik potong-x: 3x − 4 = 0 → x = 4/3 → (4/3, 0)",
           "meaning": "Pemotongan-y adalah nilai dari x = 0 dan dapat dibaca dari c. titik potong-x ditemukan secara terpisah dengan pengaturan y = 0 dan pemecahan.",
@@ -123,7 +122,7 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
             {
               "text": "Gradien 4, perpotongan-y 7",
               "correct": false,
-              "why": "Koefisien x adalah −4, sehingga garadalah jatuh dengan gradien −4."
+              "why": "Koefisien x adalah −4, sehingga garis jatuh dengan gradien −4."
             },
             {
               "text": "Gradien 7, perpotongan-y −4",
@@ -133,7 +132,7 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
             {
               "text": "Gradien −4, perpotongan-y −7",
               "correct": false,
-              "why": "Konstanta adalah +7, tidak −7, jadi garadalah potong y 7."
+              "why": "Konstanta adalah +7, tidak −7, jadi garis potong y 7."
             }
           ],
           "why": "Bandingkan dengan y = mx + c: m = 3 gradien dan c = −4 adalah perpotongan y."
@@ -143,12 +142,12 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
         "heading": "Dua poin memperbaiki garis, dan begitu juga satu titik ditambah gradien",
         "paragraphs": [
           "Untuk menemukan persamaan dari dua titik, temukan gradien pertama dan kemudian mengganti satu titik ke y = mx + c. Untuk (1, 3) dan (4, 9), gradien adalah (9 − 3) ÷ (4 − 1) = 2. Mengganti x = 1 dan y = 3 memberi 3 = 2 + c, jadi c = 1 dan persamaan adalah y = 2x + 1. Memeriksa (4, 9) memberi 2 × 4 + 1 = 9.",
-          "Dengan satu titik dan gradien, hanya garadalah potong y yang tidak diketahui: sebuah garadalah dengan gradien −3 melalui (2, 7) satisfies 7 = −3 × 2 + c, jadi c = 13 dan y = −3x + 13. Garadalah paralel berbagi gradien. gradien tegak lurus dikalikan ke −1, jadi garadalah tegak lurus ke y = 2x + 1 memiliki gradien −1/2: kebalikan ternyata sudut dan tanda minus ternyata pendakian menjadi jatuh."
+          "Dengan satu titik dan gradien, hanya garis potong y yang tidak diketahui: sebuah garis dengan gradien −3 melalui (2, 7) satisfies 7 = −3 × 2 + c, jadi c = 13 dan y = −3x + 13. Garis paralel berbagi gradien. gradien tegak lurus dikalikan ke −1, jadi garis tegak lurus ke y = 2x + 1 memiliki gradien −1/2: kebalikan ternyata sudut dan tanda minus ternyata pendakian menjadi jatuh."
         ],
         "keyTerms": [
           "tegak lurus"
         ],
-        "question": "Temukan persamaan garadalah lurus melalui (1, 3) dan (4, 9).",
+        "question": "Temukan persamaan garis lurus melalui (1, 3) dan (4, 9).",
         "choices": [
           {
             "text": "y = 2x + 1",
@@ -172,14 +171,14 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
           }
         ],
         "why": "Gradien adalah (9 − 3) ÷ (4 − 1) = 2, dan menggantikan (1, 3) berikan c = 1.",
-        "rule": "Untuk menemukan persamaan garadalah dari dua titik, pertama temukan gradien, kemudian ganti satu titik ke y = mx + c untuk menemukan c.",
+        "rule": "Untuk menemukan persamaan garis dari dua titik, pertama temukan gradien, kemudian ganti satu titik ke y = mx + c untuk menemukan c.",
         "formula": {
           "notation": "(1, 3), (4, 9): m = (9 − 3) ÷ (4 − 1) = 2\ny = 2x + c; 3 = 2(1) + c → c = 1\ny = 2x + 1; periksa (4, 9): 2(4) + 1 = 9\ngradien tegak lurus: 2 × (−1/2) = −1",
           "meaning": "Gradien memperbaiki kecuraman, kemudian satu titik memperbaiki titik potong. gradien tegak lurus adalah kebalikan negatif dari gradien asli.",
-          "example": "Melalui (1, 3) dan (4, 9) garadalah naik 6 selama menjalankan 3, Jadi. = 2. Titik yang tidak digunakan (4, 9) bertindak sebagai cek bahwa persamaan cocok kedua poin."
+          "example": "Melalui (1, 3) dan (4, 9) garis naik 6 selama menjalankan 3, Jadi. = 2. Titik yang tidak digunakan (4, 9) bertindak sebagai cek bahwa persamaan cocok kedua poin."
         },
         "quickGo": {
-          "prompt": "Temukan persamaan garadalah melalui (2, 11) dengan gradiasi 3.",
+          "prompt": "Temukan persamaan garis melalui (2, 11) dengan gradiasi 3.",
           "choices": [
             {
               "text": "y = 3x + 5",
@@ -208,7 +207,7 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
       {
         "heading": "Grafik adalah perbandingan yang dapat Anda baca",
         "paragraphs": [
-          "Dua baradalah dapat dibandingkan dengan persamaan mereka. 5 + 0.2d dan 2 + 0.5d, Samakan mereka memberi 5 + 0.2d = 2 + 0.5d, jadi 3 = 0.3d dan d = 10. Pada 10 km keduanya sama harganya; di bawah 10 km kedua lebih murah, dan di atas 10 km yg pertama lebih murah titik potong menjawab pertanyaan sebenarnya",
+          "Dua baris dapat dibandingkan dengan persamaan mereka. 5 + 0.2d dan 2 + 0.5d, Samakan mereka memberi 5 + 0.2d = 2 + 0.5d, jadi 3 = 0.3d dan d = 10. Pada 10 km keduanya sama harganya; di bawah 10 km kedua lebih murah, dan di atas 10 km yg pertama lebih murah titik potong menjawab pertanyaan sebenarnya",
           "Grafik sains menggunakan ide yang sama: pada grafik jarak waktu gradien adalah kecepatan dan bagian datar berarti objek itu tidak bergerak; pada grafik kecepatan waktu gradien adalah percepatan dan daerah di bawah garis. baca sumbu dengan hati-hati, karena skala tegak yang diinjak dapat membuat gradien kecil terlihat curam, sementara skala datar dapat membuat gradien besar terlihat datar. Percaya persamaan ketika gambar tidak setuju."
         ],
         "keyTerms": [
@@ -240,7 +239,7 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
         "why": "Tetapkan biayanya sama: 5 + 0.2d = 2 + 0.5d memberi 3 = 0.3d, jadi d = 10 km.",
         "rule": "Dua model linier dibandingkan dengan memecahkan persamaan mereka secara bersamaan: persilangan memberikan nilai di mana keduanya memberikan hasil yang sama.",
         "formula": {
-          "notation": "5 + 0.2d = 2 + 0.5d\n3 = 0.3d\nd = 3 ÷ 0.3 = 10\ncheck d = 10: 5 + 2 = 7 dan 2 + 5 = 7\ndi atas 10 km: 5 + 0.2d lebih murah",
+          "notation": "5 + 0.2d = 2 + 0.5d\n3 = 0.3d\nd = 3 ÷ 0.3 = 10\nperiksa d = 10: 5 + 2 = 7 dan 2 + 5 = 7\ndi atas 10 km: 5 + 0.2d lebih murah",
           "meaning": "Persimpangan adalah dimana dua model memberikan keluaran yang sama. pada satu sisi satu model lebih besar, dan di sisi lain yang lebih besar.",
           "example": "Pada 10 km biaya baik tarif £7. Pada 5 km biaya kedua £4.50 dan yang pertama £6, Jadi yang kedua lebih murah di bawah titik potong."
         },
@@ -275,20 +274,20 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
     "summary": [
       "Dapatkah Anda menemukan gradien dari dua titik dan menjelaskannya sebagai tingkat dengan unit?",
       "Anda dapat menamai gradien dan perpotongan y dari y = mx + c dan menjaga dua titik potong terpisah?",
-      "Dapatkah Anda menemukan persamaan garadalah dari dua titik atau dari satu titik dan gradien?",
-      "Dapatkah Anda menggunakan gradien paralel dan tegak lurus dan memecahkan di mana dua garadalah berpotongan?",
+      "Dapatkah Anda menemukan persamaan garis dari dua titik atau dari satu titik dan gradien?",
+      "Dapatkah Anda menggunakan gradien paralel dan tegak lurus dan memecahkan di mana dua garis berpotongan?",
       "Dapatkah Anda membaca gradien dan mencegat grafik nyata dengan makna mereka?"
     ]
   },
   "quadratics": {
     "hook": "Sebuah taman persegi panjang lima meter lebih panjang daripada lebarnya dan luasnya 24 meter persegi. Jika lebarnya x, luasnya x(x + 5) = 24. Menjabarkan memberi persamaan kuadrat, dan menyelesaikannya memberi satu lebar yang cocok.",
-    "why": "Sebuah link kuadrat dua jumlah ketika satu tergantung pada kuadrat yang lain, sehingga grafiknya adalah kurva daripada garadalah lurus. Akarnya adalah di mana kurva bertemu dengan sumbu x, dan bisa ada dua, satu atau tidak. Memfaktorkan, melengkapkan kuadrat sempurna dan diskriminan masing-masing membaca fitur berbeda dari kurva yang sama.",
+    "why": "Sebuah link kuadrat dua jumlah ketika satu tergantung pada kuadrat yang lain, sehingga grafiknya adalah kurva daripada garis lurus. Akarnya adalah di mana kurva bertemu dengan sumbu x, dan bisa ada dua, satu atau tidak. Memfaktorkan, melengkapkan kuadrat sempurna dan diskriminan masing-masing membaca fitur berbeda dari kurva yang sama.",
     "sections": [
       {
         "heading": "Sebuah kurva kuadrat menggambarkan sebuah kurva. Akarnya adalah dimana kurva bertemu dengan sumbu",
         "paragraphs": [
-          "Sebuah ekspresi kuadrat memiliki x² suku sebagai kekuatan tertinggi, seperti x² + 5x + 6. Grafiknya adalah parabola, U-shape halus yang terbuka ke atas ketika x² koefisien adalah positif dan ke bawah ketika negatif. Solusi dari persamaan adalah nilai x di mana kurva melintasi sumbu x, di mana ekspresi sama dengan nol. Nilai-nilai itu disebut akar, atau titik potong x.",
-          "Sebuah parabola dapat menyeberangi sumbu dua kali, menyentuhnya sekali, atau melewatkannya, sehingga kuadrat dapat memiliki dua, satu atau tidak ada akar nyata. Pembedaan adalah b² − 4ac untuk sebuah kuadrat dalam bentuk ax² + bx + c = 0. A diskriminan positif memberikan dua akar, nol memberikan satu akar berulang, dan diskriminan negatif tidak memberikan akar nyata. grafik dan aljabar harus setuju, sehingga perselisihan menunjuk ke kesalahan."
+          "Sebuah ekspresi kuadrat memiliki x² suku sebagai pangkat tertinggi, seperti x² + 5x + 6. Grafiknya adalah parabola, U-shape halus yang terbuka ke atas ketika x² koefisien adalah positif dan ke bawah ketika negatif. Solusi dari persamaan adalah nilai x di mana kurva melintasi sumbu x, di mana ekspresi sama dengan nol. Nilai-nilai itu disebut akar, atau titik potong x.",
+          "Sebuah parabola dapat menyeberangi sumbu dua kali, menyentuhnya sekali, atau melewatkannya, sehingga kuadrat dapat memiliki dua, satu atau tidak ada akar nyata. Pembedaan adalah b² − 4ac untuk sebuah kuadrat dalam bentuk ax² + bx + c = 0. Sebuah diskriminan positif memberikan dua akar, nol memberikan satu akar berulang, dan diskriminan negatif tidak memberikan akar nyata. grafik dan aljabar harus setuju, sehingga perselisihan menunjuk ke kesalahan."
         ],
         "keyTerms": [
           "kuadrat",
@@ -316,7 +315,7 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
           {
             "text": "Empat",
             "correct": false,
-            "why": "A kuadrat memiliki tingkat dua, sehingga dapat memiliki paling banyak dua akar nyata."
+            "why": "Sebuah kuadrat memiliki tingkat dua, sehingga dapat memiliki paling banyak dua akar nyata."
           }
         ],
         "why": "Diskriminant negatif menempatkan angka negatif di bawah akar kuadrat, sehingga tidak ada akar nyata.",
@@ -356,7 +355,7 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
       {
         "heading": "Faktorisasi bekerja karena suatu hasil kali adalah nol hanya ketika sebuah faktor adalah nol",
         "paragraphs": [
-          "Properti hasil kali nol mengatakan bahwa jika dua faktor kalikan ke nol, paling tidak satu faktor harus nol. Jadi jika (x + 2)(x + 3) = 0, lalu x + 2 = 0 atau x + 3 = 0, memberikan x = −2 atau x = −3. Memecahkan setiap kurung adalah persamaan linear karena x memiliki kekuatan 1. Properti mengubah satu persamaan kuadrat menjadi dua persamaan linear mudah.",
+          "Properti hasil kali nol mengatakan bahwa jika dua faktor kalikan ke nol, paling tidak satu faktor harus nol. Jadi jika (x + 2)(x + 3) = 0, lalu x + 2 = 0 atau x + 3 = 0, memberikan x = −2 atau x = −3. Memecahkan setiap kurung adalah persamaan linear karena x memiliki pangkat 1. Properti mengubah satu persamaan kuadrat menjadi dua persamaan linear mudah.",
           "Faktorisasi membalikkan memjabarkan sepasang kurung. Memjabarkan (x + 2)(x + 3) memberi x² + 2x + 3x + 6 = x² + 5x + 6. Konstanta 6 adalah hasil kali dari 2 dan 3, dan koefisien tengah 5 adalah jumlah mereka. Memjabarkan faktor-faktor kembali adalah pemeriksaan yang dapat diandalkan. Properti hasil kali nol hanya berlaku ketika hasil kali sama dengan nol, jadi atur ulang persamaan ke nol terlebih dahulu."
         ],
         "keyTerms": [
@@ -423,7 +422,7 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
       {
         "heading": "melengkapkan kuadrat sempurna dan jawaban diskriminan pertanyaan yang berbeda",
         "paragraphs": [
-          "Melengkapi kuadrat menuladalah ulang a kuadrat sebagai (x + p)² + q, yang menunjukkan titik balik. Verteks adalah titik balik parabola, dan garadalah vertikal melalui itu adalah sumbu simetri. Untuk y. = (x + 3)² − 4, kurung adalah nol di x = −3, di mana y mencapai minimum −4, jadi titik balik adalah (−3, −4).",
+          "Melengkapi kuadrat menulis ulang a kuadrat sebagai (x + p)² + q, yang menunjukkan titik balik. Verteks adalah titik balik parabola, dan garis vertikal melalui itu adalah sumbu simetri. Untuk y. = (x + 3)² − 4, kurung adalah nol di x = −3, di mana y mencapai minimum −4, jadi titik balik adalah (−3, −4).",
           "Diskriminant menjawab pertanyaan yang berbeda: berapa banyak akar yang nyata ada. tidak memberikan titik balik. Sebuah diskriminan positif berarti dua akar, nol berarti satu akar berulang, dan diskriminan negatif berarti tidak ada akar nyata. Jika kuadrat dikurangi, seperti dalam 5 − (x − 2)², titik balik adalah maksimum: nilai 5 di x = 2. Pilih penyelesaian kuadrat untuk pertanyaan titik balik dan diskriminan untuk menghitung akar."
         ],
         "keyTerms": [
@@ -455,7 +454,7 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
           }
         ],
         "why": "Persegi ini terkecil pada nol, yang terjadi di x = −3, dan nilai minimum adalah −4.",
-        "rule": "A complete kuadrat (x + p)² + q memiliki titik balik di (−p, q), sementara diskriminan menghitung akar yang sebenarnya.",
+        "rule": "Kuadrat sempurna (x + p)² + q memiliki titik balik di (−p, q), sementara diskriminan menghitung akar yang sebenarnya.",
         "formula": {
           "notation": "x² + 6x + 5 = (x + 3)² − 4\ntitik balik (−3, −4), a sumbu minimum simetri: x = −3\nΔ = b² − 4ac\n5 − (x − 2)² memiliki maksimum 5 di x = 2",
           "meaning": "braket adalah nol di x = −p, dan q adalah nilai minimum atau maksimum tergantung pada apakah kuadrat ditambahkan atau dikurangi.",
@@ -490,7 +489,7 @@ export const INDONESIAN_TAUGHT_08: Record<string, TaughtLesson> = {
       }
     ],
     "summary": [
-      "Dapatkah Anda menghubungkan akar dari kuadrat ke garadalah batas x dari parabolanya?",
+      "Dapatkah Anda menghubungkan akar dari kuadrat ke garis batas x dari parabolanya?",
       "Dapatkah Anda memecahkan kuadrat dengan faktorisasi dan sifat hasil kali nol?",
       "Dapatkah Anda menggunakan melengkapi alun - alun untuk menemukan titik balik?",
       "Dapatkah Anda menggunakan diskriminan untuk mengatakan berapa banyak akar nyata kuadrat memiliki?"

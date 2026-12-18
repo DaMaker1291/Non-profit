@@ -1,46 +1,45 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
   "fraction-ops": {
-    "hook": "Resep meminta dua pertiga cangkir. kendi ditandai pada dua belas. dua pertiga bukan jumlah yang berbeda dalam dua belas; ini adalah jumlah yang sama dihitung dalam bagian yang lebih kecil. sebagian besar kesalahan kecil berasal dari pencampuran ukuran bagian, bukan dari aritmatika.",
-    "why": "Nama penyebut dari satu bagian dan pembilang menghitung bagian. Bilangan bulat dapat ditambahkan hanya ketika ukuran cocok. Perkalian menemukan bagian dari bagian, membagi jumlah yang cocok, dan bilangan campuran harus diubah menjadi pecahan yang tidak tepat sebelum beroperasi pada mereka.",
+    "hook": "Sebuah resep meminta dua pertiga cangkir. Takaran ditandai dalam per dua belas. Dua pertiga bukan jumlah yang berbeda dalam per dua belas; itu jumlah yang sama yang dihitung dalam bagian yang lebih kecil. Sebagian besar kesalahan pecahan berasal dari mencampur ukuran bagian, bukan dari hitungannya.",
+    "why": "Penyebut menyebut ukuran satu bagian dan pembilang menghitung banyaknya bagian. Banyaknya bagian hanya bisa dijumlahkan bila ukurannya sama. Perkalian mencari bagian dari bagian, pembagian menghitung berapa banyak bagian yang muat, dan bilangan campuran harus diubah ke pecahan tidak benar sebelum dihitung.",
     "sections": [
       {
-        "heading": "Sebuah penyebut adalah ukuran",
+        "heading": "Penyebut adalah ukuran satu bagian",
         "paragraphs": [
-          "Sebuah pecahan membawa dua bagian informasi. penyebut adalah angka bawah dan nama ukuran satu bagian. Quarter lebih besar dari keenam karena keseluruhan yang sama dipotong menjadi lebih sedikit. Pembilang adalah angka atas dan menghitung berapa banyak bagian yang Anda miliki. Tiga perempat ditambah seperempat bekerja secara langsung karena kedua bilangan seperempat membuat satu keseluruhan.",
-          "Satu pertiga ditambah seperempat tidak dapat ditambahkan dengan menghitung top dan bawah. Bagian yang dihitung adalah ukuran, ketiga dan perempat yang berbeda. Ini seperti menambahkan tiga meter ke empat sentimeter: Anda harus mengubah satu unit terlebih dahulu. Sebuah denominasi umum adalah ukuran bersama yang membuat jumlah yang sebanding."
+          "Sebuah pecahan membawa dua keterangan. Angka bawah, yaitu penyebut, menyebut ukuran satu bagian. Seperempat lebih besar daripada seperenam karena satu keseluruhan dipotong menjadi lebih sedikit bagian. Angka atas, yaitu pembilang, menghitung berapa banyak bagian yang diambil. Tiga per empat ditambah satu per empat bisa langsung dijumlahkan karena keduanya menghitung perempat: empat per empat menjadi satu keseluruhan.",
+          "Dua pertiga ditambah satu per empat tidak bisa dijumlahkan dengan menjumlahkan angka atas dan bawah. Bagian yang dihitung berukuran berbeda, yaitu pertiga dan perempat. Ini seperti menambah tiga meter dengan empat sentimeter: satuan harus disamakan lebih dulu. Penyebut bersama adalah ukuran bersama yang membuat hitungan itu sebanding."
         ],
         "keyTerms": [
           "penyebut",
           "pembilang"
         ],
-        "question": "Mengapa Anda tidak dapat menambahkan 1/3 + 1/4 dengan menambahkan puncak dan bawah?",
+        "question": "Mengapa 1/3 + 1/4 tidak bisa dijumlahkan dengan menjumlahkan angka atas dan bawah?",
         "choices": [
           {
-            "text": "Ketiga dan perempatan berbeda ukuran bagian",
+            "text": "Karena pertiga dan perempat berukuran berbeda",
             "correct": true,
-            "why": "Jumlah ini mengacu pada potongan ukuran yang berbeda, jadi mereka harus dituladalah ulang dengan penyebut umum sebelum menambahkan."
+            "why": "Bagian yang dihitung berukuran berbeda, jadi keduanya harus ditulis ulang dengan penyebut bersama sebelum dijumlahkan."
           },
           {
-            "text": "Karena denotor keduanya aneh",
+            "text": "Karena kedua penyebutnya ganjil",
             "correct": false,
-            "why": "Aneh dan bahkan penyebut tidak memutuskan metode. Masalahnya adalah bahwa ukuran bagian berbeda."
+            "why": "Ganjil atau genapnya penyebut tidak menentukan cara. Masalahnya adalah ukuran bagiannya berbeda."
           },
           {
-            "text": "Karena jawabannya pasti lebih besar dari 1",
+            "text": "Karena jawabannya harus lebih besar daripada 1",
             "correct": false,
-            "why": "1/3 + 1/4 lebih kecil dari satu. masalahnya adalah ukuran bagian yang berbeda, bukan ukuran jawabannya."
+            "why": "1/3 + 1/4 kurang dari satu. Masalahnya ukuran bagian yang berbeda, bukan besar jawabannya."
           },
           {
-            "text": "Anda dapat menambahkan puncak dan bawah",
+            "text": "Karena angka atas dan bawah boleh dijumlahkan",
             "correct": false,
-            "why": "Menambahkan puncak dan bawah memberikan 2/7, yang lebih kecil dari 1/3. A jumlah dari pecahan positif harus lebih besar dari kedua ditambahkan."
+            "why": "Menjumlahkan atas dan bawah memberi 2/7, yang lebih kecil daripada 1/3. Jumlah pecahan positif harus lebih besar daripada salah satu penjumlahnya."
           }
         ],
-        "why": "Hanya jumlah potongan sama ukuran dapat ditambahkan, sehingga pecahan perlu persamaan umum pertama.",
-        "rule": "Sebuah nama penyebut seukuran bagian, sehingga pecahan dapat ditambahkan atau dikurangi hanya bila penyebutnya cocok.",
+        "why": "Hanya bagian yang ukurannya sama yang dapat dijumlahkan, sehingga pecahan perlu penyebut bersama lebih dulu.",
+        "rule": "Penyebut menyebut ukuran satu bagian, sehingga pecahan dapat ditambah atau dikurangi hanya bila penyebutnya sama.",
         "formula": {
           "notation": "1/3 + 1/4 ≠ 2/7\n3/4 + 1/4 = 4/4 = 1\n2/5 + 1/5 = 3/5",
           "meaning": "Ketika penyebutnya cocok, tambahkan pembilang dan tetap pada penyebut.",
@@ -57,17 +56,17 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
             {
               "text": "1/2 + 1/3",
               "correct": false,
-              "why": "Halves dan ketiga adalah ukuran yang berbeda. Tuladalah ulang sebagai enam sebelum menambahkan."
+              "why": "Setengah dan pertiga berukuran berbeda. Tulis ulang dengan penyebut enam sebelum menjumlahkan."
             },
             {
               "text": "3/4 + 2/5",
               "correct": false,
-              "why": "Seperempat dan lima adalah ukuran yang berbeda. 20 dibutuhkan."
+              "why": "Seperempat dan perlima berukuran berbeda. Penyebut bersama 20 diperlukan."
             },
             {
               "text": "1/6 + 1/8",
               "correct": false,
-              "why": "Keenam dan kedelapan adalah ukuran yang berbeda."
+              "why": "Keenam dan kedelapan berukuran berbeda."
             }
           ],
           "why": "Hanya jumlah potongan sama ukuran dapat ditambahkan, sehingga pecahan perlu persamaan umum pertama."
@@ -77,13 +76,13 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
         "heading": "Sebuah penyebut umum mengubah nama, bukan jumlah",
         "paragraphs": [
           "Mengkalikan pembilang dan penyebut dari pecahan dengan bilangan yang sama membuat pecahan yang setara. Satu ketiga menjadi 4/12 ketika kedua angka dikalikan dengan 4. Seperempat menjadi 3/12 ketika keduanya dikalikan dengan 3. Potongan-potongan yang lebih kecil dan ada lebih banyak dari mereka, sehingga setiap pecahan terus nilainya.",
-          "Sebuah penyebut bersama adalah sebuah penyebut umum. Kelipatan umum terendah dari penyebut menyimpan angka terkecil, tetapi beberapa karya umum dan mungkin perlu menyederhanakan pada akhirnya. Subtraksi perlu dituladalah ulang. Jangan pernah menambahkan penyebut: dua ukuran ditambahkan bersama-sama menjelaskan ukuran baru yang termasuk ke bukan pecahan."
+          "Sebuah penyebut bersama adalah sebuah penyebut umum. Kelipatan umum terendah dari penyebut menyimpan angka terkecil, tetapi beberapa karya umum dan mungkin perlu menyederhanakan pada akhirnya. Subtraksi perlu ditulis ulang. Jangan pernah menambahkan penyebut: dua ukuran ditambahkan bersama-sama menjelaskan ukuran baru yang termasuk ke bukan pecahan."
         ],
         "keyTerms": [
           "pecahan",
           "kelipatan"
         ],
-        "question": "Apa 1/3 dituladalah ulang di dua belas?",
+        "question": "Apa 1/3 ditulis ulang di dua belas?",
         "choices": [
           {
             "text": "4/12",
@@ -119,7 +118,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
             {
               "text": "7/10",
               "correct": true,
-              "why": "Tuladalah Ulang 1/2 sebagai 5/10 dan 1/5 sebagai 2/10. Lalu 5/10 + 2/10 = 7/10."
+              "why": "Tulis Ulang 1/2 sebagai 5/10 dan 1/5 sebagai 2/10. Lalu 5/10 + 2/10 = 7/10."
             },
             {
               "text": "2/7",
@@ -129,7 +128,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
             {
               "text": "3/10",
               "correct": false,
-              "why": "Konversi ini 1/5 ke 2/10 tapi daun 1/2 Sepersepuluh. Setengahnya lima persepuluh."
+              "why": "Ubah 1/5 menjadi 2/10, lalu bandingkan dengan 1/2 = 5/10."
             },
             {
               "text": "1/7",
@@ -144,7 +143,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
         "heading": "Mengintai berarti berapa banyak yang cocok.",
         "paragraphs": [
           "Perkalian pecahan menemukan bagian dari bagian. 2/3 dari 3 perlima ditemukan dengan mengalikan pembilang dan mengalikan penyebut: (2 × 3)/(3 × 5) = 6/15 = 2/5. Ketika kedua pecahan adalah pecahan wajar di bawah 1, hasil kali lebih kecil dari kedua faktor. Faktor di atas 1 dapat membuat hasil kali lebih besar, seperti dalam 3/2 × 8/3 = 4.",
-          "Pembagian bertanya berapa banyak divisor yang cocok di dalam dividen dua pertiga dibagi satu keenam bertanya berapa banyak enam yang cocok dalam dua pertiganya sejak dua pertiga adalah empat per enam jawabannya adalah 4. Dividing dengan pecahan sama dengan mengalikan dengan kebalikan: flip pecahan kedua dan berkembang biak. Pembagi di bawah ini 1, sehingga hasil bagi lebih besar dari dividen, sebagaimana cocok membaca memprediksi."
+          "Pembagian bertanya berapa banyak pembagi yang cocok di dalam dividen dua pertiga dibagi satu keenam bertanya berapa banyak enam yang cocok dalam dua pertiganya sejak dua pertiga adalah empat per enam jawabannya adalah 4. Membagi dengan pecahan sama dengan mengalikan dengan kebalikan: flip pecahan kedua dan berkembang biak. Pembagi di bawah ini 1, sehingga hasil bagi lebih besar dari dividen, sebagaimana cocok membaca memprediksi."
         ],
         "keyTerms": [
           "kebalikan",
@@ -227,7 +226,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
           {
             "text": "23/4",
             "correct": false,
-            "why": "Ini menuladalah digit 2 dan 3 saling berdampingan. 2 harus dikalikan dengan 4 Pertama."
+            "why": "Ini menulis digit 2 dan 3 saling berdampingan. 2 harus dikalikan dengan 4 Pertama."
           },
           {
             "text": "5/4",
@@ -277,20 +276,20 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
     ],
     "summary": [
       "Dapatkah Anda menjelaskan mengapa pecahan harus memiliki bagian berukuran sama sebelum Anda menambahkan atau mengurangi?",
-      "Dapatkah Anda menuladalah ulang pecahan dengan penyebut umum?",
+      "Dapatkah Anda menulis ulang pecahan dengan penyebut umum?",
       "Dapatkah Anda melipatgandakan pecahan dan menjelaskan mengapa jawabannya lebih kecil daripada kedua faktor itu?",
       "Dapatkah Anda membagi pecahan dengan mengalikan dengan timbal balik?",
       "Dapatkah Anda mengubah angka campuran menjadi pecahan yang tidak benar sebelum menghitung?"
     ]
   },
   "factors-primes": {
-    "hook": "Ubin A memiliki 36 ubin persegi dan ingin persegi panjang tanpa celah. 1 baradalah 36, 2 baradalah dari 18, 3 baradalah dari 12, 4 baradalah dari 9, atau 6 baradalah dari 6. Sama 36 ubin memberikan persegi panjang yang berbeda, dan masing-masing adalah pasangan faktor.",
-    "why": "Faktor dan kelipatan adalah dua arah dari satu fakta perkalian: 6 × 6 = 36 membuat 6 a faktor 36 dan 36 a kelipatan 6. Faktor utama menguraikan angka ke dalam blok bangunannya. Faktor umum tertinggi dan beberapa yang terendah kemudian berasal dari prima bersama dan kekuatan tertinggi, dan penuturan masalah memberitahu Anda yang mana yang diminta.",
+    "hook": "Ubin A memiliki 36 ubin persegi dan ingin persegi panjang tanpa celah. 1 baris 36, 2 baris dari 18, 3 baris dari 12, 4 baris dari 9, atau 6 baris dari 6. Sama 36 ubin memberikan persegi panjang yang berbeda, dan masing-masing adalah pasangan faktor.",
+    "why": "Faktor dan kelipatan adalah dua arah dari satu fakta perkalian: 6 × 6 = 36 membuat 6 a faktor 36 dan 36 a kelipatan 6. Faktor utama menguraikan angka ke dalam blok bangunannya. Faktor umum tertinggi dan beberapa yang terendah kemudian berasal dari prima bersama dan pangkat tertinggi, dan penuturan masalah memberitahu Anda yang mana yang diminta.",
     "sections": [
       {
         "heading": "Faktor membagi, beberapa dibuat dengan mengalikan",
         "paragraphs": [
-          "Faktor dari keseluruhan angka membagi dengan tepat tanpa sisa. 36 adalah 1, 2, 3, 4, 6, 9, 12, 18 dan 36. Mereka membentuk pasangan faktor seperti 4 × 9 = 36. A kelipatan 6 adalah 6 kali seluruh bilangan: 6, 12, 18, 24, 30 dan seterusnya. 9 adalah faktor 36, dan 36 adalah beberapa 9.",
+          "Faktor dari keseluruhan angka membagi dengan tepat tanpa sisa. 36 adalah 1, 2, 3, 4, 6, 9, 12, 18 dan 36. Mereka membentuk pasangan faktor seperti 4 × 9 = 36. Sebuah kelipatan 6 adalah 6 kali seluruh bilangan: 6, 12, 18, 24, 30 dan seterusnya. 9 adalah faktor 36, dan 36 adalah beberapa 9.",
           "Angka prima memiliki dua faktor yang berbeda, 1 dan itu sendiri. 2, 3, 5, 7, 11 dan 13. Nomornya. 1 memiliki hanya satu faktor, sehingga tidak prima. bilangan majemuk memiliki lebih dari dua faktor, seperti 4 = 2 × 2 atau 9 = 3 × 3. Nomornya. 2 adalah satu-satunya prima karena setiap bilangan genap lainnya dapat dibagi oleh 2."
         ],
         "keyTerms": [
@@ -302,7 +301,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
           {
             "text": "9 adalah faktor 36 dan 36 adalah beberapa 9",
             "correct": true,
-            "why": "9 × 4 = 36, jadi 9 membagi 36 persadalah dan 36 adalah 9 kali bilangan keseluruhan."
+            "why": "9 × 4 = 36, jadi 9 membagi 36 persis dan 36 adalah 9 kali bilangan keseluruhan."
           },
           {
             "text": "9 adalah beberapa 36",
@@ -333,7 +332,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
             {
               "text": "7",
               "correct": true,
-              "why": "Satu-satunya faktor positif dari 7 adalah 1 dan 7, sehingga memiliki persadalah dua faktor dan adalah prima."
+              "why": "Satu-satunya faktor positif dari 7 adalah 1 dan 7, sehingga memiliki persis dua faktor dan adalah prima."
             },
             {
               "text": "9",
@@ -343,7 +342,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
             {
               "text": "1",
               "correct": false,
-              "why": "1 Sebuah kebutuhan utama persadalah dua faktor yang berbeda."
+              "why": "1 Sebuah kebutuhan utama persis dua faktor yang berbeda."
             },
             {
               "text": "15",
@@ -357,8 +356,8 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
       {
         "heading": "Faktorisasi utama memecah bilangan menjadi prima",
         "paragraphs": [
-          "Sebuah pohon faktor membagi suatu angka menjadi pasangan faktor sampai setiap cabang berakhir dalam sebuah prima. 36, dibagi menjadi 4 × 9, lalu 4 ke 2 × 2 dan 9 ke 3 × 3. Daun utama 2, 2, 3 dan 3, Jadi faktor prima adalah 2 × 2 × 3 × 3. A pembagian pertama berbeda memberikan prima yang sama dalam urutan yang berbeda.",
-          "Indeks jumlah faktor berulang. 2 × 2 × 3 × 3 = 2² × 3². A faktorisasi selesai hanya ketika setiap faktor adalah prima; 2 × 2 × 9 belum selesai karena 9 adalah komposit. Faktorisasi utama yang unik berarti setiap angka di atas 1 memiliki persadalah satu hasil kali prima, selain dari urutan, yang membuat pohon faktor menjadi alat yang dapat diandalkan."
+          "Sebuah pohon faktor membagi suatu angka menjadi pasangan faktor sampai setiap cabang berakhir dalam sebuah prima. 36, dibagi menjadi 4 × 9, lalu 4 ke 2 × 2 dan 9 ke 3 × 3. Daun utama 2, 2, 3 dan 3, Jadi faktor prima adalah 2 × 2 × 3 × 3. Sebuah pembagian pertama berbeda memberikan prima yang sama dalam urutan yang berbeda.",
+          "Indeks jumlah faktor berulang. 2 × 2 × 3 × 3 = 2² × 3². Sebuah faktorisasi selesai hanya ketika setiap faktor adalah prima; 2 × 2 × 9 belum selesai karena 9 adalah komposit. Faktorisasi utama yang unik berarti setiap angka di atas 1 memiliki persis satu hasil kali prima, selain dari urutan, yang membuat pohon faktor menjadi alat yang dapat diandalkan."
         ],
         "keyTerms": [
           "pohon faktor"
@@ -386,7 +385,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
             "why": "Ini masih berisi 6 = 2 × 3, hasil kali yang sudah selesai memiliki empat faktor prima."
           }
         ],
-        "why": "Memisahkan 36 sepenuhnya memberikan dua 2s dan dua 3s, dituladalah dengan catatan indeks sebagai 2² × 3².",
+        "why": "Memisahkan 36 sepenuhnya memberikan dua 2s dan dua 3s, ditulis dengan catatan indeks sebagai 2² × 3².",
         "rule": "Faktorisasi utama memecah bilangan menjadi bilangan prima, dan catatan indeks berulang faktor prima.",
         "formula": {
           "notation": "36 = 4 × 9\n4 = 2 × 2, 9 = 3 × 3\n36 = 2 × 2 × 3 × 3 = 2² × 3²\n60 = 6 × 10 = 2 × 3 × 2 × 5 = 2² × 3 × 5",
@@ -394,7 +393,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
           "example": "Untuk 60, dibagi menjadi 6 × 10, lalu 6 = 2 × 3 dan 10 = 2 × 5. prima adalah 2, 2, 3 dan 5, memberikan 2² × 3 × 5."
         },
         "quickGo": {
-          "prompt": "Tuladalah 72 sebagai hasil kali dari faktor prima dalam bentuk indeks.",
+          "prompt": "Tulis 72 sebagai hasil kali dari faktor prima dalam bentuk indeks.",
           "choices": [
             {
               "text": "2³ × 3²",
@@ -409,7 +408,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
             {
               "text": "2² × 3³",
               "correct": false,
-              "why": "Ini sama dengan 4 × 27 = 108. Kekuatan harus 2³ dan 3² memberi 72."
+              "why": "Ini sama dengan 4 × 27 = 108. Pangkat harus 2³ dan 3² memberi 72."
             },
             {
               "text": "2 × 36",
@@ -417,14 +416,14 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
               "why": "Angka 36 adalah komposit dan harus dibagi ke 2 × 2 × 3 × 3."
             }
           ],
-          "why": "Memisahkan 36 sepenuhnya memberikan dua 2s dan dua 3s, dituladalah dengan catatan indeks sebagai 2² × 3²."
+          "why": "Memisahkan 36 sepenuhnya memberikan dua 2s dan dua 3s, ditulis dengan catatan indeks sebagai 2² × 3²."
         }
       },
       {
-        "heading": "FPB mengambil prima bersama, KPK mengambil kekuatan tertinggi",
+        "heading": "FPB mengambil prima bersama, KPK mengambil pangkat tertinggi",
         "paragraphs": [
-          "Tuladalah kedua angka sebagai faktor prima. 24 = 2³ × 3 dan 36 = 2² × 3², FPB (FPB) adalah bilangan terbesar yang memisahkan keduanya. Faktor umum hanya dapat menggunakan prima yang ada dalam kedua daftar dan tidak lebih banyak salinan daripada kekuatan yang lebih kecil, jadi FPB = 2² × 3 = 12.",
-          "Kelipatan umum terendah (LM) adalah angka terkecil yang keduanya 24 dan 36 bagi menjadi. ia membutuhkan cukup prima untuk membangun setiap angka, jadi ambil setiap prima pada kekuatan tertinggi: KPK = 2³ × 3² = 72. Untuk dua bilangan, FPB × KPK sama dengan hasil kali angka, yang memberikan cek berguna: 12 × 72 = 864 = 24 × 36."
+          "Tulis kedua angka sebagai faktor prima. 24 = 2³ × 3 dan 36 = 2² × 3², FPB (FPB) adalah bilangan terbesar yang memisahkan keduanya. Faktor umum hanya dapat menggunakan prima yang ada dalam kedua daftar dan tidak lebih banyak salinan daripada pangkat yang lebih kecil, jadi FPB = 2² × 3 = 12.",
+          "Kelipatan umum terendah (KPK) adalah angka terkecil yang keduanya 24 dan 36 bagi menjadi. ia membutuhkan cukup prima untuk membangun setiap angka, jadi ambil setiap prima pada pangkat tertinggi: KPK = 2³ × 3² = 72. Untuk dua bilangan, FPB × KPK sama dengan hasil kali angka, yang memberikan cek berguna: 12 × 72 = 864 = 24 × 36."
         ],
         "keyTerms": [
           "FPB",
@@ -435,7 +434,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
           {
             "text": "12",
             "correct": true,
-            "why": "24 = 2³ × 3 dan 36 = 2² × 3². Figur bersama pada kekuatan bawah memberi 2² × 3 = 12."
+            "why": "24 = 2³ × 3 dan 36 = 2² × 3². Figur bersama pada pangkat bawah memberi 2² × 3 = 12."
           },
           {
             "text": "6",
@@ -450,14 +449,14 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
           {
             "text": "864",
             "correct": false,
-            "why": "Ini adalah hasil kali 24 × 36. A faktor yang umum harus membagi kedua angka persadalah dan tidak lebih besar dari yang lebih kecil."
+            "why": "Ini adalah hasil kali 24 × 36. Sebuah faktor yang umum harus membagi kedua angka persis dan tidak lebih besar dari yang lebih kecil."
           }
         ],
-        "why": "Prime bersama 2² dan 3, dan hasil kali mereka 12.",
-        "rule": "Faktor umum tertinggi menggunakan bilangan prima yang sama pada kekuatan yang lebih rendah, dan yang terendah kelipatan menggunakan setiap prima pada kekuatan tertinggi.",
+        "why": "Faktor prima bersama 2² dan 3, dan hasil kali mereka 12.",
+        "rule": "Faktor umum tertinggi menggunakan bilangan prima yang sama pada pangkat yang lebih rendah, dan yang terendah kelipatan menggunakan setiap prima pada pangkat tertinggi.",
         "formula": {
           "notation": "24 = 2³ × 3\n36 = 2² × 3²\nFPB = 2² × 3 = 12\nKPK = 2³ × 3² = 72\ncek: 12 × 72 = 864 = 24 × 36",
-          "meaning": "Faktor-faktor bersama mengambil kekuatan minimum dari setiap bilangan prima bersama. Kelipatan umum mengambil kekuatan maksimum dari setiap prima yang ada.",
+          "meaning": "Faktor-faktor bersama mengambil pangkat minimum dari setiap bilangan prima bersama. Kelipatan umum mengambil pangkat maksimum dari setiap prima yang ada.",
           "example": "Untuk 18 = 2 × 3² dan 30 = 2 × 3 × 5, FPB adalah 2 × 3 = 6 dan KPK adalah 2 × 3² × 5 = 90."
         },
         "quickGo": {
@@ -466,7 +465,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
             {
               "text": "36",
               "correct": true,
-              "why": "12 = 2² × 3 dan 18 = 2 × 3². Mengambil kekuatan tertinggi memberikan 2² × 3² = 36."
+              "why": "12 = 2² × 3 dan 18 = 2 × 3². Mengambil pangkat tertinggi memberikan 2² × 3² = 36."
             },
             {
               "text": "6",
@@ -484,7 +483,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
               "why": "54 adalah beberapa 18 tetapi tidak 12, sehingga tidak banyak umum."
             }
           ],
-          "why": "Prime bersama 2² dan 3, dan hasil kali mereka 12."
+          "why": "Faktor prima bersama 2² dan 3, dan hasil kali mereka 12."
         }
       },
       {
@@ -527,7 +526,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
         "formula": {
           "notation": "18 = 2 × 3²\n24 = 2³ × 3\nKPK = 2³ × 3² = 72 menit\n09:00 + 72 men = 10:12",
           "meaning": "Waktu pertemuan haruslah beberapa dari kedua interval.",
-          "example": "Untuk 24 penggaradalah dan 36 pensil dikemas ke dalam paket identik, bilangan terbesar per pak adalah FPB(24, 36) = 12, memberikan 2 kelompok penggaradalah dan 3 Sebungkus pensil."
+          "example": "Untuk 24 penggaris dan 36 pensil dikemas ke dalam paket identik, bilangan terbesar per pak adalah FPB(24, 36) = 12, memberikan 2 kelompok penggaris dan 3 Sebungkus pensil."
         },
         "quickGo": {
           "prompt": "Seorang guru telah 40 penghitung merah dan 60 penghitung biru dan membuat paket identik menggunakan satu warna per pak.",
@@ -560,7 +559,7 @@ export const INDONESIAN_TAUGHT_03: Record<string, TaughtLesson> = {
     "summary": [
       "Dapatkah Anda mengetahui faktor dari beberapa?",
       "Dapatkah Anda mengatakan apakah angka adalah bilangan prima atau komposit?",
-      "Dapatkah Anda membangun pohon faktor dan menuladalah hasilnya dengan notasi indeks?",
+      "Dapatkah Anda membangun pohon faktor dan menulis hasilnya dengan notasi indeks?",
       "Dapatkah Anda menemukan FPB dan KPK dari faktorisasi utama?",
       "Dapatkah Anda menggunakan kata-kata dari masalah untuk memilih antara FPB dan KPK?"
     ]

@@ -1,4 +1,3 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
@@ -9,7 +8,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
       {
         "heading": "Sel adalah batas di sekitar bengkel kimia",
         "paragraphs": [
-          "Setiap sel dibungkus membran, membran adalah lapisan tipadalah yang memisahkan bagian dalam dari luar dan mengontrol apa yang lewat tanpa kendali itu, sel tidak dapat mengambil glukosa atau oksigen atau menghilangkan limbah.",
+          "Setiap sel dibungkus membran, membran adalah lapisan tipis yang memisahkan bagian dalam dari luar dan mengontrol apa yang lewat tanpa kendali itu, sel tidak dapat mengambil glukosa atau oksigen atau menghilangkan limbah.",
           "Di dalam membran itu terdapat sitoplasma, solusi air di mana sebagian besar reaksi sel terjadi. Sitoplasma juga memegang bahan genetik, yang membawa petunjuk untuk membangun dan menjalankan sel.",
           "Sel - sel hewan menyimpan bahan genetika mereka di dalam inti sel dan mengandung mitokondria, tempat energi dilepaskan dari glukosa selama respirasi."
         ],
@@ -24,25 +23,25 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
           {
             "text": "Dia mengontrol apa yang masuk dan meninggalkan sel.",
             "correct": true,
-            "why": "membran adalah batas tipadalah yang mengontrol apa yang melewati memungkinkan glukosa dan oksigen dan memungkinkan keluar limbah."
+            "why": "membran adalah batas tipis yang mengontrol apa yang melewati memungkinkan glukosa dan oksigen dan memungkinkan keluar limbah."
           },
           {
             "text": "Ini melepaskan energi dari glukosa",
             "correct": false,
-            "why": "Mitokondria melepaskan energi dari glukosa membran mengontrol apa yang masuk dan daun."
+            "why": "Mitokondria melepaskan energi dari glukosa membran mengontrol apa yang masuk dan keluar."
           },
           {
             "text": "Ini memegang bahan genetik",
             "correct": false,
-            "why": "Membran mengontrol apa yang masuk dan daun."
+            "why": "Membran mengontrol apa yang masuk dan keluar."
           },
           {
             "text": "Itu membuat protein",
             "correct": false,
-            "why": "RRibosom membuat protein membran mengontrol apa yang masuk dan daun."
+            "why": "Ribosom membuat protein membran mengontrol apa yang masuk dan keluar."
           }
         ],
-        "why": "membran adalah batas tipadalah yang mengontrol apa yang melewati memungkinkan glukosa dan oksigen dan memungkinkan keluar limbah.",
+        "why": "membran adalah batas tipis yang mengontrol apa yang melewati memungkinkan glukosa dan oksigen dan memungkinkan keluar limbah.",
         "rule": "Sel adalah unit terikat membran di mana reaksi kehidupan terjadi; setiap organel memiliki pekerjaan.",
         "quickGo": {
           "prompt": "Di mana energi dilepaskan dari glukosa dalam sel hewan?",
@@ -60,7 +59,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
             {
               "text": "Dalam membran sel",
               "correct": false,
-              "why": "Membran mengontrol apa yang masuk dan daun."
+              "why": "Membran mengontrol apa yang masuk dan keluar."
             },
             {
               "text": "Hanya dalam sitoplasma",
@@ -68,7 +67,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
               "why": "Beberapa respirasi terjadi di sitoplasma, tetapi mitokondria adalah tempat utama di mana energi dilepaskan dari glukosa."
             }
           ],
-          "why": "membran adalah batas tipadalah yang mengontrol apa yang melewati memungkinkan glukosa dan oksigen dan memungkinkan keluar limbah."
+          "why": "membran adalah batas tipis yang mengontrol apa yang melewati memungkinkan glukosa dan oksigen dan memungkinkan keluar limbah."
         }
       },
       {
@@ -94,7 +93,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
           {
             "text": "Dia mengontrol apa yang masuk dan meninggalkan sel.",
             "correct": false,
-            "why": "Membran mengontrol apa yang masuk dan daun, dinding sel memberikan kekuatan dan dukungan."
+            "why": "Membran mengontrol apa yang masuk dan keluar, dinding sel memberikan kekuatan dan dukungan."
           },
           {
             "text": "Ini memegang bahan genetik",
@@ -141,7 +140,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
         "paragraphs": [
           "Kebanyakan sel dalam organisme besar dispesialisasikan. itu berarti bentuk dan bagian tubuh mereka sesuai dengan satu tugas. sel darah merah memiliki penyok di setiap sisi, bentuk biconkave yang memberikan permukaan yang besar untuk volumenya sehingga oksigen dapat diambil dan dilepaskan dengan cepat.",
           "Sel darah merah juga kehilangan inti selnya seraya bertumbuh, sehingga lebih banyak ruang untuk hemoglobin, pigmen yang membawa oksigen.",
-          "Sebuah sel rambut akar memiliki panjang, panjang dan tipadalah ke tanah, yang meningkatkan luas permukaannya sehingga air dan ion mineral menyeberang membran lebih cepat. sel sperma memiliki ekor dan banyak mitokondria untuk gerakan. sel saraf panjang sehingga satu sel dapat membawa sinyal jauh."
+          "Sebuah sel rambut akar memiliki panjang, panjang dan tipis ke tanah, yang meningkatkan luas permukaannya sehingga air dan ion mineral menyeberang membran lebih cepat. sel sperma memiliki ekor dan banyak mitokondria untuk gerakan. sel saraf panjang sehingga satu sel dapat membawa sinyal jauh."
         ],
         "keyTerms": [
           "hemoglobin",
@@ -229,7 +228,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
             "why": "volume tumbuh dengan kubus panjang dan luas dengan kuadrat, sehingga volume meningkat lebih cepat."
           },
           {
-            "text": "Area hanya tumbuh ketika sel membelah",
+            "text": "Luas hanya tumbuh ketika sel membelah",
             "correct": false,
             "why": "Daerah tumbuh seiring pertumbuhan sel, tumbuh lebih lambat dari volume."
           }
@@ -273,12 +272,12 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
   },
   "photosynthesis": {
     "hook": "kentang yang ada di lemari gelap selama sebulan tumbuh dengan sangat pucat dan sedikit kentang yang sama di jendela tumbuh pendek, tunas hijau kentang memiliki energi yang sama di kedua tempat di lemari tidak ada cahaya",
-    "why": "Fotosintesadalah mengubah energi cahaya menjadi energi kimia pada glukosa semuanya sebuah tanaman mulai di sana setiap rantai makanan dimulai di sana juga tapi tanaman bukan panel surya yang berjalan hanya dalam cahaya itu juga respirasi, sepanjang waktu, di setiap sel keseimbangan antara kedua lajun tersebut menjelaskan pertukaran gas daun",
+    "why": "Fotosintesis mengubah energi cahaya menjadi energi kimia pada glukosa semuanya sebuah tanaman mulai di sana setiap rantai makanan dimulai di sana juga tapi tanaman bukan panel surya yang berjalan hanya dalam cahaya itu juga respirasi, sepanjang waktu, di setiap sel keseimbangan antara kedua lajun tersebut menjelaskan pertukaran gas daun",
     "sections": [
       {
         "heading": "Reaksinya, dan dimana kejadiannya",
         "paragraphs": [
-          "Fotosintesadalah mengambil karbon dioksida dan air. ia menggunakan energi dari cahaya. ia membangun glukosa dan melepaskan oksigen. persamaan kata mengatakan semua ini dalam satu baris: karbon dioksida ditambah air memberikan glukosa ditambah oksigen.",
+          "Fotosintesis mengambil karbon dioksida dan air. ia menggunakan energi dari cahaya. ia membangun glukosa dan melepaskan oksigen. persamaan kata mengatakan semua ini dalam satu baris: karbon dioksida ditambah air memberikan glukosa ditambah oksigen.",
           "Persamaan simbol yang seimbang menggunakan enam dari masing-masing: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Reaksinya terjadi di dalam kloroplas, kloroplas memegang klorofil, pigmen hijau yang menyerap cahaya.",
           "Akar sel tidak memiliki kloroplas, jadi akar tidak dapat membuat gula sendiri. akar tergantung pada daun di atas mereka. oksigen meninggalkan tanaman sebagai gas, dan oksigen berasal dari membelah air, bukan dari karbon dioksida."
         ],
@@ -287,12 +286,12 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
           "klorofil",
           "glukosa"
         ],
-        "question": "Di mana fotosintesadalah terjadi?",
+        "question": "Di mana fotosintesis terjadi?",
         "choices": [
           {
             "text": "Dalam kloroplas",
             "correct": true,
-            "why": "Kloroplas menahan klorofil, pigmen hijau yang menyerap cahaya, reaksi fotosintesadalah terjadi di sana."
+            "why": "Kloroplas menahan klorofil, pigmen hijau yang menyerap cahaya, reaksi fotosintesis terjadi di sana."
           },
           {
             "text": "Di mitokondria",
@@ -310,8 +309,8 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
             "why": "Dinding sel memberikan kekuatan sel."
           }
         ],
-        "why": "Kloroplas menahan klorofil, pigmen hijau yang menyerap cahaya, reaksi fotosintesadalah terjadi di sana.",
-        "rule": "Photosintesadalah menggunakan energi cahaya untuk membangun glukosa dari karbon dioksida dan air di dalam kloroplas, melepaskan oksigen.",
+        "why": "Kloroplas menahan klorofil, pigmen hijau yang menyerap cahaya, reaksi fotosintesis terjadi di sana.",
+        "rule": "Fotosintesis menggunakan energi cahaya untuk membangun glukosa dari karbon dioksida dan air di dalam kloroplas, melepaskan oksigen.",
         "quickGo": {
           "prompt": "Sebuah sel akar tidak memiliki kloroplas.",
           "choices": [
@@ -336,7 +335,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
               "why": "Akar dapat menyimpan pati terbuat dari gula yang dibawa dari daun."
             }
           ],
-          "why": "Kloroplas menahan klorofil, pigmen hijau yang menyerap cahaya, reaksi fotosintesadalah terjadi di sana."
+          "why": "Kloroplas menahan klorofil, pigmen hijau yang menyerap cahaya, reaksi fotosintesis terjadi di sana."
         },
         "formula": {
           "notation": "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
@@ -347,9 +346,9 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
       {
         "heading": "Faktor yang paling lambat menentukan laju",
         "paragraphs": [
-          "Lebih banyak cahaya biasanya meningkatkan tingkat fotosintesis. Peningkatan tidak berlangsung selamanya. Pada grafik tingkat terhadap intensitas cahaya, garadalah naik ketika cahaya membatasi, kemudian meratakan keluar.",
+          "Lebih banyak cahaya biasanya meningkatkan tingkat fotosintesis. Peningkatan tidak berlangsung selamanya. Pada grafik tingkat terhadap intensitas cahaya, garis naik ketika cahaya membatasi, kemudian meratakan keluar.",
           "Pada bagian yang datar, cahaya tidak lagi membatasi konsentrasi atau suhu karbon dioksida telah mengambil alih. faktor yang paling pendek adalah faktor yang membatasi, dan hanya faktor yang dapat meningkatkan tingkat sekarang.",
-          "Karbon dioksida bekerja dengan cara yang sama seperti cahaya: meningkatkan laju sampai tingkat garadalah mati. suhu berperilaku berbeda. kecepatan hangat meningkatkan reaksi enzim, tetapi masa lalu optimal enzim mendenaturasi dan tingkat jatuh tajam."
+          "Karbon dioksida bekerja dengan cara yang sama seperti cahaya: meningkatkan laju sampai tingkat garis mati. suhu berperilaku berbeda. kecepatan hangat meningkatkan reaksi enzim, tetapi masa lalu optimal enzim mendenaturasi dan tingkat jatuh tajam."
         ],
         "keyTerms": [
           "faktor",
@@ -363,7 +362,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
             "why": "Sebuah plake adalah tingkat yang berhenti naik, bukan tingkat nol. sesuatu yang lain, seperti karbon dioksida atau suhu, sekarang menetapkan tingkatnya."
           },
           {
-            "text": "Fotosintesadalah telah berhenti",
+            "text": "Fotosintesis telah berhenti",
             "correct": false,
             "why": "Sebuah dataran tinggi adalah tingkat yang berhenti naik, bukan tingkat nol."
           },
@@ -381,7 +380,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
         "why": "Sebuah plake adalah tingkat yang berhenti naik, bukan tingkat nol. sesuatu yang lain, seperti karbon dioksida atau suhu, sekarang menetapkan tingkatnya.",
         "rule": "Faktor pasokan terpendek membatasi laju; plake berarti faktor yang berbeda telah mengambil alih.",
         "quickGo": {
-          "prompt": "Mengapa tingkat fotosintesadalah jatuh tajam di atas suhu optimum?",
+          "prompt": "Mengapa tingkat fotosintesis jatuh tajam di atas suhu optimum?",
           "choices": [
             {
               "text": "Enzim mendenaturasi dan kehilangan bentuk mereka",
@@ -412,7 +411,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
         "paragraphs": [
           "Pernapasan melepaskan energi dari glukosa. jadi daun di siang hari berjalan kedua proses sekaligus.",
           "Pada malam hari daun hanya respires. keduanya proses menggunakan dua gas yang sama, di arah yang berlawanan.",
-          "dalam gelap, oksigen masuk dan karbon dioksida keluar dalam cahaya terang fotosintesadalah biasanya lebih cepat, jadi karbon dioksida masuk dan oksigen keluar pada titik kompensasi dua tingkat sama, dan tidak ada pertukaran bersih gas."
+          "dalam gelap, oksigen masuk dan karbon dioksida keluar dalam cahaya terang fotosintesis biasanya lebih cepat, jadi karbon dioksida masuk dan oksigen keluar pada titik kompensasi dua tingkat sama, dan tidak ada pertukaran bersih gas."
         ],
         "keyTerms": [
           "titik kompensasi",
@@ -426,9 +425,9 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
             "why": "Pernapasan berlanjut di setiap sel hidup menggunakan oksigen dan melepaskan karbon dioksida."
           },
           {
-            "text": "Ini fotosintesadalah lebih cepat dari respirasi",
+            "text": "Ini fotosintesis lebih cepat dari respirasi",
             "correct": false,
-            "why": "Pada malam hari tidak ada cahaya, sehingga fotosintesadalah tidak bisa terjadi."
+            "why": "Pada malam hari tidak ada cahaya, sehingga fotosintesis tidak bisa terjadi."
           },
           {
             "text": "Ini telah berhenti respirsing",
@@ -438,28 +437,28 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
           {
             "text": "Hal ini membuat glukosa dari oksigen",
             "correct": false,
-            "why": "Photosynthesadalah membuat glukosa dari karbon dioksida dan air, bukan dari oksigen."
+            "why": "Fotosintesis membuat glukosa dari karbon dioksida dan air, bukan dari oksigen."
           }
         ],
         "why": "Pernapasan berlanjut di setiap sel hidup menggunakan oksigen dan melepaskan karbon dioksida.",
-        "rule": "Tanaman respire sepanjang waktu; pertukaran gas adalah jaring fotosintesadalah dan respirasi.",
+        "rule": "Tanaman respire sepanjang waktu; pertukaran gas adalah jaring fotosintesis dan respirasi.",
         "quickGo": {
           "prompt": "Pada titik kompensasi, apa yang benar?",
           "choices": [
             {
-              "text": "Fotosintesadalah dan respirasi sama, sehingga tidak ada pertukaran gas bersih",
+              "text": "Fotosintesis dan respirasi sama, sehingga tidak ada pertukaran gas bersih",
               "correct": true,
               "why": "Pada titik kompensasi dua tingkat sama. gas yang dihasilkan oleh satu proses digunakan oleh yang lain, sehingga tidak ada pertukaran bersih."
             },
             {
-              "text": "Fotosintesadalah telah berhenti",
+              "text": "Fotosintesis telah berhenti",
               "correct": false,
-              "why": "Fotosintesadalah masih terjadi."
+              "why": "Fotosintesis masih terjadi."
             },
             {
               "text": "Pernapasan telah berhenti",
               "correct": false,
-              "why": "Pernapasan tidak pernah berhenti di sel hidup. sama dengan fotosintesadalah pada saat ini."
+              "why": "Pernapasan tidak pernah berhenti di sel hidup. sama dengan fotosintesis pada saat ini."
             },
             {
               "text": "Tanaman ini tidak hidup",
@@ -473,7 +472,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
       {
         "heading": "Uji klaim, jangan hanya menyatakannya",
         "paragraphs": [
-          "Pondweed dalam air mengeluarkan gelembung oksigen memindahkan lampu lebih jauh dan gelembung lebih sedikit datang tingkat plot terhadap jarak dan kurva jatuh.",
+          "Pondweed di air mengeluarkan gelembung oksigen. Jika lampu digerakkan lebih jauh, gelembung yang datang lebih sedikit; gambar laju gelembung terhadap jarak dan perhatikan kurvanya turun.",
           "Gelembung hanya proksi untuk tingkat. mereka menghitung satu hasil kali fotosintesis. itu berarti sesuatu hanya jika tidak ada perubahan lain. suhu, karbon dioksida dan kesehatan tanaman harus tetap konstan.",
           "Ulangi setiap hitungan, dan biarkan tanaman beristirahat di antara pembacaan. klaim tentang faktor pembatasan adalah klaim tentang tes yang adil: mengubah satu faktor, memegang sisanya, dan menemukan di mana tingkat berhenti menanggapi. tanpa kontrol itu, perubahan tingkat bisa memiliki penyebab yang salah."
         ],
@@ -490,7 +489,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
           {
             "text": "Karena suhu berhenti fotosintesis",
             "correct": false,
-            "why": "Suhu tidak berhenti fotosintesadalah pada suhu kamar normal."
+            "why": "Suhu tidak berhenti fotosintesis pada suhu kamar normal."
           },
           {
             "text": "Karena gelembung terbuat dari panas",
@@ -511,12 +510,12 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
             {
               "text": "Oksigen adalah hasil kali, sehingga lebih gelembung per menit berarti laju yang lebih cepat",
               "correct": true,
-              "why": "Oksigen diriladalah oleh fotosintesis. menghitung gelembung per menit memberikan ukuran seberapa cepat reaksi terjadi, asalkan faktor-faktor lain dikendalikan."
+              "why": "Oksigen dilepaskan oleh fotosintesis. menghitung gelembung per menit memberikan ukuran seberapa cepat reaksi terjadi, asalkan faktor-faktor lain dikendalikan."
             },
             {
               "text": "Gelembung menunjukkan tanaman respirsing",
               "correct": false,
-              "why": "Pernapasan menggunakan oksigen. gelembung-gelembung oksigen yang diriladalah oleh fotosintesis."
+              "why": "Pernapasan menggunakan oksigen. gelembung-gelembung oksigen yang dilepaskan oleh fotosintesis."
             },
             {
               "text": "Gelembung mengukur intensitas cahaya",
@@ -534,7 +533,7 @@ export const INDONESIAN_TAUGHT_12: Record<string, TaughtLesson> = {
       }
     ],
     "summary": [
-      "Dapatkah Anda menjelaskan reaksi fotosintesadalah dan di mana hal itu terjadi?",
+      "Dapatkah Anda menjelaskan reaksi fotosintesis dan di mana hal itu terjadi?",
       "Dapatkah Saudara menjelaskan apa faktor yang membatasi?",
       "Bisa kau jelaskan kenapa tanaman bisa terus berkeringat?",
       "Dapatkah Anda menjelaskan tes yang adil untuk tingkat fotosintesis?"

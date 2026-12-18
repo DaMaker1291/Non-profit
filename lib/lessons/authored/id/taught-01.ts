@@ -1,10 +1,9 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
   "place-value": {
-    "hook": "Seorang asisten toko membaca label harga sebagai empat puluh lima, bukan empat dan lima. Dua digit adalah bentuk yang sama dengan digit 4 dan 5 Apa bedanya posisi mereka?",
-    "why": "Bilangan tertuladalah bukanlah daftar digit. Setiap kolom memiliki nilai tetapnya sendiri, dan angka di dalamnya mengatakan berapa banyak kolom itu. Satu aturan ini memungkinkan sepuluh simbol menuladalah setiap angka, dan menjelaskan mengapa membawa, desimal dan membandingkan angka semua bekerja.",
+    "hook": "Seorang asisten toko membaca label harga sebagai empat puluh lima, bukan empat dan lima. Dua digit adalah bentuk yang sama dengan digit 4 dan 5. Apa bedanya posisi mereka?",
+    "why": "Bilangan tertulis bukanlah daftar digit. Setiap kolom memiliki nilai tetapnya sendiri, dan angka di dalamnya mengatakan berapa banyak kolom itu. Satu aturan ini memungkinkan sepuluh simbol menulis setiap angka, dan menjelaskan mengapa membawa, desimal dan membandingkan angka semua bekerja.",
     "sections": [
       {
         "heading": "Setiap kolom memiliki nilai sendiri",
@@ -45,11 +44,11 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
         "rule": "Nilai digit adalah digit yang dikalikan dengan nilai kolomnya.",
         "formula": {
           "notation": "4,782 = 4,000 + 700 + 80 + 2\n605 = 600 + 5\n4 ribuan, 7 Ratusan, 8 puluhan, 2 satuan",
-          "meaning": "Bentuk terurai menuladalah nilai dari setiap kolom. Kolom nol tidak menambahkan apa-apa ke jumlah, tetapi masih memegang tempatnya di bilangan tertulis.",
-          "example": "Masuk 4,782 yang 7 cacah 700 karena itu berada ketiga dari kanan, di ratusan kolom."
+          "meaning": "Bentuk terurai menulis nilai dari setiap kolom. Kolom nol tidak menambahkan apa-apa ke jumlah, tetapi masih memegang tempatnya di bilangan tertulis.",
+          "example": "Dalam 4,782 yang 7 cacah 700 karena itu berada ketiga dari kanan, di ratusan kolom."
         },
         "quickGo": {
-          "prompt": "Masuk 2,940, apa itu 9 Senilai?",
+          "prompt": "Dalam 2,940, apa itu 9 Senilai?",
           "choices": [
             {
               "text": "900",
@@ -219,13 +218,13 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
     ]
   },
   "multiplication": {
-    "hook": "Sebuah lorong memiliki 14 baradalah dari 23 kursi. tidak ada yang menghitung setiap kursi. kursi membentuk persegi panjang, dan persegi panjang dapat dipotong menjadi potongan-potongan mudah: sepuluh baradalah 23 dan empat baradalah dari 23 baris.",
-    "why": "Perkalian bergabung dengan kelompok yang sama. Membagi angka per tempat memotong satu hasil kali keras menjadi hasil kali mudah, lalu menambahkan bagian-bagiannya kembali. Nilai tempat juga menjelaskan mengapa puluhan baradalah dari pergeseran perkalian tertuladalah satu kolom kiri, dan mengapa kalikan dengan angka di bawah satu membuat hasil kali menjadi lebih kecil.",
+    "hook": "Sebuah lorong memiliki 14 baris dari 23 kursi. tidak ada yang menghitung setiap kursi. kursi membentuk persegi panjang, dan persegi panjang dapat dipotong menjadi potongan-potongan mudah: sepuluh baris 23 dan empat baris dari 23 baris.",
+    "why": "Perkalian bergabung dengan kelompok yang sama. Membagi angka per tempat memotong satu hasil kali keras menjadi hasil kali mudah, lalu menambahkan bagian-bagiannya kembali. Nilai tempat juga menjelaskan mengapa puluhan baris dari pergeseran perkalian tertulis satu kolom kiri, dan mengapa kalikan dengan angka di bawah satu membuat hasil kali menjadi lebih kecil.",
     "sections": [
       {
         "heading": "Perkalian bergabung dengan kelompok yang sama",
         "paragraphs": [
-          "Perkalian menggabungkan kelompok yang sama. 3 + 3 + 3 + 3. Sebuah susunan menampilkan kelompok yang sama sebagai baradalah dan kolom, misalnya empat baradalah dari tiga penghitung. Setiap faktor adalah salah satu dari angka yang dikalikan, dan hasil kali adalah jumlah total.",
+          "Perkalian menggabungkan kelompok yang sama. 3 + 3 + 3 + 3. Sebuah susunan menampilkan kelompok yang sama sebagai baris dan kolom, misalnya empat baris dari tiga penghitung. Setiap faktor adalah salah satu dari angka yang dikalikan, dan hasil kali adalah jumlah total.",
           "Fakta tabel waktu menyimpan hasil kali ini sehingga mereka tidak perlu membangun ulang setiap waktu. Perkalian adalah komutatif: menukar faktor-faktornya sehingga hasil kali tidak berubah, jadi 4 × 3 dan 3 × 4 keduanya 12. Mengetahui kedua perintah menggandakan fakta yang dapat Anda gunakan."
         ],
         "keyTerms": [
@@ -233,7 +232,7 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
           "hasil kali",
           "susunan"
         ],
-        "question": "Baki A telah 4 baradalah dari 3 Ada berapa cangkir?",
+        "question": "Baki A telah 4 baris dari 3 Ada berapa cangkir?",
         "choices": [
           {
             "text": "12",
@@ -243,7 +242,7 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
           {
             "text": "7",
             "correct": false,
-            "why": "Tujuh adalah 4 + 3, yang menambah satu baradalah ke satu kelompok. Ada empat kelompok yang terdiri dari tiga"
+            "why": "Tujuh adalah 4 + 3, yang menambah satu baris ke satu kelompok. Ada empat kelompok yang terdiri dari tiga"
           },
           {
             "text": "4",
@@ -261,7 +260,7 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
         "formula": {
           "notation": "4 kelompok dari 3\n4 × 3 = 3 + 3 + 3 + 3 = 12\nfaktor × faktor = hasil kali\n6 × 7 = 7 × 6 = 42",
           "meaning": "Faktornya adalah jumlah kelompok dan faktor lainnya adalah ukuran setiap kelompok. Produknya adalah totalnya.",
-          "example": "Enam baradalah dari tujuh kursi membuat 42 7 baradalah 6 kursi juga 42, karena urutan faktor tidak masalah."
+          "example": "Enam baris dari tujuh kursi membuat 42 7 baris 6 kursi juga 42, karena urutan faktor tidak masalah."
         },
         "quickGo": {
           "prompt": "Ekspresi mana yang ditampilkan 5 kelompok dari 6?",
@@ -284,7 +283,7 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
             {
               "text": "6 ÷ 5",
               "correct": false,
-              "why": "Saham Pembagian atau kelompok dalam jumlah 5 kelompok dari 6 adalah perkalian."
+              "why": "Berbagi atau mengelompokkan menjadi 5 kelompok berisi 6 adalah perkalian."
             }
           ],
           "why": "Empat kelompok yang sama tiga kali lipat menjadi dua belas; menambahkan 4 + 3 akan mencampur dua bilangan yang salah."
@@ -294,7 +293,7 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
         "heading": "Pecah berdasarkan nilai tempat",
         "paragraphs": [
           "Untuk mengalikan angka yang lebih besar, penguraian dengan nilai tempat dan kalikan setiap bagian dengan faktor yang sama. 23 × 4, split 23 ke 20 dan 3. Lalu 20 × 4 = 80 dan 3 × 4 = 12, dan 80 + 12 = 92. Hukum distributive membenarkan hal ini: penambah mencapai setiap bagian dari bilangan pembagian.",
-          "Metode kisi menarik split yang sama sebagai persegi panjang dipotong menjadi dua blok. Perkalian pendek menuliskannya dalam kolom. Ketika 3 × 4 memberi 12, menuladalah 2 Satu dan sepuluh dibawa ke kolom puluhan. jadi kolom menjaga nilai tempat mereka."
+          "Metode kisi menarik split yang sama sebagai persegi panjang dipotong menjadi dua blok. Perkalian pendek menuliskannya dalam kolom. Ketika 3 × 4 memberi 12, menulis 2 Satu dan sepuluh dibawa ke kolom puluhan. jadi kolom menjaga nilai tempat mereka."
         ],
         "keyTerms": [
           "penguraian"
@@ -319,7 +318,7 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
           {
             "text": "812",
             "correct": false,
-            "why": "Ini menuladalah hasil kali parsial secara berdampingan tanpa menambahkannya: 80 dan 12 tidak bisa tinggal di kolom terpisah seperti itu."
+            "why": "Ini menulis hasil kali parsial secara berdampingan tanpa menambahkannya: 80 dan 12 tidak bisa tinggal di kolom terpisah seperti itu."
           }
         ],
         "why": "Penguraian 23 ke 20 dan 3, kalikan kedua bagian dengan 4, lalu tambahkan hasil kali parsial.",
@@ -359,7 +358,7 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
       {
         "heading": "Produk parsial kedua memindahkan satu kolom kiri",
         "paragraphs": [
-          "Untuk 23 × 14, split 14 ke 10 dan 4. Sepuluh baradalah 23 berikan 230, dan empat baradalah memberikan 92. Ini adalah hasil kali parsial. 322. Angka 1 dalam 14 Itu sebabnya hasil kali parsial kedua bergeser satu kolom tersisa dalam metode tertulis.",
+          "Untuk 23 × 14, split 14 ke 10 dan 4. Sepuluh baris 23 berikan 230, dan empat baris memberikan 92. Ini adalah hasil kali parsial. 322. Angka 1 dalam 14 Itu sebabnya hasil kali parsial kedua bergeser satu kolom tersisa dalam metode tertulis.",
           "Model luas penuh memiliki empat blok: sepuluh kali dua puluh, sepuluh kali tiga, empat per dua puluh empat per tiga. 200, 30, 80 dan 12, yang ditambahkan ke 322 Setiap digit memenuhi setiap digit, jadi empat blok rekening untuk persegi panjang keseluruhan."
         ],
         "keyTerms": [
@@ -426,7 +425,7 @@ export const INDONESIAN_TAUGHT_01: Record<string, TaughtLesson> = {
       {
         "heading": "Prediksi ukuran sebelum Anda bekerja",
         "paragraphs": [
-          "Perkalian tidak selalu membuat angka lebih besar. Ketika pengganda berada di bawah 1, hasil kali lebih kecil dari faktor lainnya, karena perkalian dengan pecahan wajar mengambil bagian dari jumlah. setengah dari setengah adalah seperempat, jadi 0.5 × 0.5 = 0.25. A penkali di atas 1 membuat hasil kali lebih besar.",
+          "Perkalian tidak selalu membuat angka lebih besar. Ketika pengganda berada di bawah 1, hasil kali lebih kecil dari faktor lainnya, karena perkalian dengan pecahan wajar mengambil bagian dari jumlah. setengah dari setengah adalah seperempat, jadi 0.5 × 0.5 = 0.25. Sebuah penkali di atas 1 membuat hasil kali lebih besar.",
           "Untuk desimal, kalikan digit sebagai seluruh angka dan hitung total angka desimal pada faktor untuk menempatkan titik desimal. kemudian periksa ukuran. 0.4 × 0.6, empat kali enam adalah 24 dan dua angka desimal diberikan 0.24, yang berada di bawah 0.4 Seperti yang diharapkan, sebuah perkiraan menangkap titik yang salah sebelum diterima."
         ],
         "keyTerms": [

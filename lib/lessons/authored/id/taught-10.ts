@@ -1,4 +1,3 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
@@ -10,7 +9,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
         "heading": "Saat ini adalah biaya yang lewat, tidak biaya digunakan",
         "paragraphs": [
           "sirkuit adalah jalur tertutup untuk muatan arus adalah tingkat yang melewati titik kita mengukurnya dalam amper satu amper adalah satu coulomb setiap detik",
-          "Sebuah coulomb adalah jumlah besar biaya. Charge tidak pernah dibuat dan tidak pernah hilang. jadi dalam satu lingkaran, muatan yang sama melewati setiap titik. arus adalah sama sebelum bola lampu sebagai setelah itu.",
+          "Sebuah coulomb adalah jumlah besar biaya. Muatan tidak pernah dibuat dan tidak pernah hilang. jadi dalam satu lingkaran, muatan yang sama melewati setiap titik. arus adalah sama sebelum bola lampu sebagai setelah itu.",
           "Sebuah bola lampu tidak menggunakan arus. Ia mengambil energi dari muatan yang melewati. itulah mengapa sebuah amperemeter membaca yang sama di mana saja dalam lingkaran seri.",
           "Ammeter adalah meteran yang mengukur arus. Kedua sisi komponen bukan sebelumnya dan setelahnya. Jika saat ini digunakan, muatan akan menumpuk di dalam bola lampu."
         ],
@@ -27,7 +26,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
             "why": "Biayanya dikucilkan, jadi muatan yang sama melewati setiap titik dalam rangkaian lingkaran."
           },
           {
-            "text": "Ini lebih kecil, karena bola lampu menggunakan beberapa up",
+            "text": "Ini lebih kecil, karena bola lampu menggunakan sebagian energinya",
             "correct": false,
             "why": "Lampu mentransfer energi, bukan biaya."
           },
@@ -140,10 +139,10 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
       {
         "heading": "Perlawanan adalah oposisi yang menetapkan saat",
         "paragraphs": [
-          "Resistance mengukur seberapa banyak komponen menentang arus. unitnya adalah ohm. untuk sebuah komponen pada suhu yang stabil, arusnya proporsional terhadap perbedaan potensial.",
+          "Hambatan mengukur seberapa banyak komponen menentang arus. unitnya adalah ohm. untuk sebuah komponen pada suhu yang stabil, arusnya proporsional terhadap perbedaan potensial.",
           "Proportional berarti satu ganda ketika yang lain ganda. konstanta dalam link itu adalah hambatan. jadi potensi perbedaan sama dengan hambatan saat ini.",
-          "Resistance dibagi oleh saat ini tegangan saat ini dibagi dengan hambatan.",
-          "Aturan itu mengasumsikan suhu tetap sama. filament bola lampu panas menyala. hambatannya meningkat karena panas. jadi grafik arusnya melawan kurva tegangan. garadalah ini tidak lurus.",
+          "Hambatan dibagi oleh saat ini tegangan saat ini dibagi dengan hambatan.",
+          "Aturan itu mengasumsikan suhu tetap sama. filament bola lampu panas menyala. hambatannya meningkat karena panas. jadi grafik arusnya melawan kurva tegangan. garis ini tidak lurus.",
           "Menamakan asumsi adalah bagian dari menggunakan persamaan dengan jujur beberapa komponen mematahkan asumsi dengan sengaja sebuah termistor mengubah hambatan dengan suhu sebuah dioda memungkinkan hanya melewati satu cara"
         ],
         "keyTerms": [
@@ -151,7 +150,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
           "ohm",
           "dioda"
         ],
-        "question": "A 12 V menyuplai kandar 3 A Melalui resistor.",
+        "question": "Sumber 12 V memasok arus 3 A melalui resistor.",
         "choices": [
           {
             "text": "4 Ω",
@@ -177,17 +176,17 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
         "why": "Rerange V = I R ke R = V ÷ I.",
         "rule": "V = I R memegang komponen pada suhu konstan, dan hambatan diukur dalam ohm.",
         "quickGo": {
-          "prompt": "Mengapa bola lampu filamen saat ini kurva grafikvoltage?",
+          "prompt": "Mengapa bola lampu filamen saat ini kurva grafiktegangan?",
           "choices": [
             {
               "text": "Perlawanannya meningkat saat memanas",
               "correct": true,
-              "why": "Filamennya semakin panas, sehingga daya tahannya meningkat dan grafiknya bukan garadalah lurus."
+              "why": "Filamennya semakin panas, sehingga daya tahannya meningkat dan grafiknya bukan garis lurus."
             },
             {
-              "text": "Its perlawanan tetap konstan",
+              "text": "Hambatannya tetap konstan",
               "correct": false,
-              "why": "Sebuah perlawanan konstan akan memberikan garadalah lurus melalui asal."
+              "why": "Sebuah perlawanan konstan akan memberikan garis lurus melalui asal."
             },
             {
               "text": "Tegangannya selalu nol",
@@ -288,8 +287,8 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
         "heading": "mol adalah hitungan yang dapat ditimbang",
         "paragraphs": [
           "Ada banyak sekali bahan yang tersimpan di dalamnya. 6.02 × 10²³ partikel. angka itu adalah konstanta Avogadro. mol bukan massa atau volume; itu adalah hitungan.",
-          "Massa satu mol dalam gram sama dengan massa rumus relatif. carbon-12 adalah 12 g, satu mol air adalah tentang 18 g, dan satu mol natrium hidroksida adalah 40 Setiap sampel memiliki jumlah yang sama dari unit formula.",
-          "Massa formula relatif, Mr, ditemukan dengan menambahkan massa atom relatif setiap atom dalam formula. = 23 + 16 + 1 = 40. Untuk CO₂, Tuan = 12 + 2 × 16 = 44. Massa molar M adalah massa dari satu mol di g/mol, dan n = m ÷ M."
+          "Massa satu mol dalam gram sama dengan massa rumus relatif. karbon-12 adalah 12 g, satu mol air adalah tentang 18 g, dan satu mol natrium hidroksida adalah 40 Setiap sampel memiliki jumlah yang sama dari unit formula.",
+          "Massa formula relatif, Mr, ditemukan dengan menambahkan massa atom relatif setiap atom dalam formula. = 23 + 16 + 1 = 40. Untuk CO₂, Mr = 12 + 2 × 16 = 44. Massa molar M adalah massa dari satu mol di g/mol, dan n = m ÷ M."
         ],
         "keyTerms": [
           "mol",
@@ -301,7 +300,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
           {
             "text": "44 g/mol",
             "correct": true,
-            "why": "Tuan = 12 + 2 × 16 = 44. Massa molar memiliki bilangan yang sama tetapi unit g/mol."
+            "why": "Mr = 12 + 2 × 16 = 44. Massa molar memiliki bilangan yang sama tetapi unit g/mol."
           },
           {
             "text": "12 g/mol",
@@ -319,7 +318,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
             "why": "28 karbon dioksida memiliki dua oksigen: 44."
           }
         ],
-        "why": "Tuan = 12 + 2 × 16 = 44. Massa molar memiliki bilangan yang sama tetapi unit g/mol.",
+        "why": "Mr = 12 + 2 × 16 = 44. Massa molar memiliki bilangan yang sama tetapi unit g/mol.",
         "rule": "Satu mol 6.02 × 10²³ partikel, dan massa dalam gram sama dengan massa rumus relatif; n = m ÷ M.",
         "quickGo": {
           "prompt": "Berapa banyak mol yang ada di 10.0 g dari CaCO₃? (M = 100 g/mol)",
@@ -345,7 +344,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
               "why": "Yang memperlakukan gram sebagai mol. 100 g/mol: 0.100 mol."
             }
           ],
-          "why": "Tuan = 12 + 2 × 16 = 44. Massa molar memiliki bilangan yang sama tetapi unit g/mol."
+          "why": "Mr = 12 + 2 × 16 = 44. Massa molar memiliki bilangan yang sama tetapi unit g/mol."
         },
         "formula": {
           "notation": "n = m ÷ M",
@@ -357,7 +356,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
         "heading": "Bekerja dalam mol, kemudian mengkonversi kembali ke unit diminta untuk",
         "paragraphs": [
           "Kebanyakan pertanyaan memberikan satu kuantitas dan meminta yang lain. kemudian gunakan link kimia. kemudian ubah jawaban ke unit yang diminta.",
-          "Ambil 8.0 g natrium hidroksida. = 40, Jadi massa molar M = 40 g/mol. Kemudian = 8.0 ÷ 40 = 0.20 Kembali ke arah lain: m = 0.20 × 40 = 8.0 g. Langkah mundur adalah cek.",
+          "Ambil 8,0 g natrium hidroksida dengan Mr = 40, Jadi massa molar M = 40 g/mol. Kemudian = 8.0 ÷ 40 = 0.20 Kembali ke arah lain: m = 0.20 × 40 = 8.0 g. Langkah mundur adalah cek.",
           "Sebuah pertanyaan solusi memberikan konsentrasi dan volume bukan massa. Konsentrasi adalah jumlah zat terlarut dalam satu sumbu kubik solusi, dalam mol/dm³. Satu sumbu kubik adalah 1000 cm³, Jadi bagilah volumenya. cm³ oleh 1000 pertama. lalu gunakan n = c × V."
         ],
         "keyTerms": [
@@ -433,7 +432,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
           "koefisien",
           "persamaan setara"
         ],
-        "question": "Masuk C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, berapa banyak mol bentuk air dari 0.10 mol propana?",
+        "question": "Dalam C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, berapa banyak mol bentuk air dari 0.10 mol propana?",
         "choices": [
           {
             "text": "0.40 mol",
@@ -491,7 +490,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
         }
       },
       {
-        "heading": "Batas reaktifnya akan habadalah lebih dulu.",
+        "heading": "Batas reaktifnya akan habis lebih dulu.",
         "paragraphs": [
           "Reaktan seringkali tidak diberikan dalam rasio yang tepat. Salah satunya digunakan terlebih dahulu. Reaktan itu adalah batas reaktif. Ini akan menutup jumlah hasil kali. reaktif lainnya adalah kelebihan.",
           "Bagilah jumlah reaktif dengan koefisiennya tanda hasil bagi terkecil untuk mempereaksi pembatas. 2H₂ + O₂ → 2H₂O dengan 4.0 mol H₂ dan 1.0 mol O₂, hidrogen memberikan 4.0 ÷ 2 = 2.0 dan oksigen memberi 1.0 ÷ 1 = 1.0. Oksigen memiliki hasil bagi yang lebih kecil, sehingga membatasi reaksi.",
@@ -502,7 +501,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
           "kelebihan",
           "hasil bagi"
         ],
-        "question": "Masuk 2H₂ + O₂ → 2H₂O dengan 4.0 mol H₂ dan 1.0 mol O₂, reaktif apa yang membatasi?",
+        "question": "Dalam 2H₂ + O₂ → 2H₂O dengan 4.0 mol H₂ dan 1.0 mol O₂, reaktif apa yang membatasi?",
         "choices": [
           {
             "text": "Oksigen",
@@ -522,7 +521,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
           {
             "text": "Baik adalah membatasi",
             "correct": false,
-            "why": "Jumlah yang tidak dalam 2:1 Rasio oksigen habadalah lebih dulu, jadi membatasi."
+            "why": "Jumlah yang tidak dalam 2:1 Rasio oksigen habis lebih dulu, jadi membatasi."
           }
         ],
         "why": "Bagi setiap jumlah dengan koefisiennya: H₂ memberi 4.0 ÷ 2 = 2.0, O₂ memberi 1.0 ÷ 1 = 1.0. Hasil terkecil adalah oksigen, sehingga oksigen membatasi reaksi.",
@@ -570,7 +569,7 @@ export const INDONESIAN_TAUGHT_10: Record<string, TaughtLesson> = {
           "massa molar",
           "konsentrasi"
         ],
-        "question": "Seorang siswa menghitung 0.0025 untuk jumlah mol tapi tidak menuladalah unit. mengapa unit dibutuhkan?",
+        "question": "Seorang siswa menghitung 0.0025 untuk jumlah mol tapi tidak menulis unit. mengapa unit dibutuhkan?",
         "choices": [
           {
             "text": "Tanpa unit, jumlah bisa massa, volume atau jumlah",

@@ -1,16 +1,15 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
   "decimals": {
-    "hook": "Dua pelari 'kali dicetak sebagai 10.9 detik dan 10.45 detik. Waktu yang lebih cepat? Yang dengan digit lebih banyak tidak otomatadalah angka yang lebih besar atau lebih kecil.",
-    "why": "Definisi adalah baradalah kolom yang sama yang sudah Anda gunakan, yang telah Anda gunakan untuk melewati yang satu. Tanda titik desimal dimana kolom yang satu berhenti. Ketika Anda melihat bahwa, membandingkan desimal berarti membandingkan kolom, mengalikannya berarti menghitung angka desimal, dan desimal yang berulang dapat diubah kembali menjadi pecahan.",
+    "hook": "Dua pelari 'kali dicetak sebagai 10.9 detik dan 10.45 detik. Waktu yang lebih cepat? Yang dengan digit lebih banyak tidak otomatis angka yang lebih besar atau lebih kecil.",
+    "why": "Definisi adalah baris kolom yang sama yang sudah Anda gunakan, yang telah Anda gunakan untuk melewati yang satu. Tanda titik desimal dimana kolom yang satu berhenti. Ketika Anda melihat bahwa, membandingkan desimal berarti membandingkan kolom, mengalikannya berarti menghitung angka desimal, dan desimal yang berulang dapat diubah kembali menjadi pecahan.",
     "sections": [
       {
         "heading": "Titik tanda di mana yang berhenti",
         "paragraphs": [
           "Kiri titik desimal, puluhan dan ratusan. kanan mereka menghitung sepersepuluh, seperseratus dan seribu. setiap kolom adalah sepersepuluh kolom di sebelah kiri. Titik desimal hanya memisahkan kolom satu dari kolom kesepuluh.",
-          "Itulah sebabnya 0.27 berarti dua persepuluh dan tujuh ratus 27/100. A desimal adalah satu baradalah kolom, bukan dua angka yang digabung dengan titik. Untuk membandingkan desimal, berikan kedua jumlah angka desimal dan bandingkan dari kiri. 0.1 dan 0.09, tuladalah 0.10 dan 0.09: kolom kesepuluh berbunyi 1 melawan 0, jadi 0.1 lebih besar."
+          "Itulah sebabnya 0.27 berarti dua persepuluh dan tujuh ratus 27/100. Sebuah desimal adalah satu baris kolom, bukan dua angka yang digabung dengan titik. Untuk membandingkan desimal, berikan kedua jumlah angka desimal dan bandingkan dari kiri. 0.1 dan 0.09, tulis 0.10 dan 0.09: kolom kesepuluh berbunyi 1 melawan 0, jadi 0.1 lebih besar."
         ],
         "keyTerms": [
           "titik desimal",
@@ -54,7 +53,7 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
             {
               "text": "0.4",
               "correct": true,
-              "why": "Tuladalah 0.4 sebagai 0.40. Kolom kesepuluh memiliki 4 melawan 3, jadi 0.4 lebih besar."
+              "why": "Tulis 0.4 sebagai 0.40. Kolom kesepuluh memiliki 4 melawan 3, jadi 0.4 lebih besar."
             },
             {
               "text": "0.38",
@@ -112,7 +111,7 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
         "formula": {
           "notation": "2.7 = 2.70 = 2.700\n0.05 = 5/100\n0.5 = 5/10 = 10 × 0.05\n4.2 = 4.20",
           "meaning": "Akhiran nol menunjukkan tempat kosong dan dapat ditambahkan atau dihapus dengan bebas. Nol dalam tidak dapat dihapus karena ini menetapkan nilai digit berikutnya.",
-          "example": "Menuladalah 4.2 sebagai 4.20 menyetarakan kolom perseratusan sebelum mengurangkan 1.65, sehingga kolomnya cocok."
+          "example": "Menulis 4.2 sebagai 4.20 menyetarakan kolom perseratusan sebelum mengurangkan 1.65, sehingga kolomnya cocok."
         },
         "quickGo": {
           "prompt": "Yang mana lebih besar, 0.08 atau 0.8?",
@@ -120,7 +119,7 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
             {
               "text": "0.8",
               "correct": true,
-              "why": "Tuladalah saja sebagai 0.80 dan 0.08. Kolom kesepuluh memiliki 8 melawan 0, jadi 0.8 lebih besar."
+              "why": "Tulis saja sebagai 0.80 dan 0.08. Kolom kesepuluh memiliki 8 melawan 0, jadi 0.8 lebih besar."
             },
             {
               "text": "0.08",
@@ -211,8 +210,8 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
       {
         "heading": "Beberapa pecahan tidak diakhiri",
         "paragraphs": [
-          "Definisi berhenti adalah berakhir. 3/8 = 0.375 Dibagi 1 oleh 3 dan sisanya adalah 1 di setiap langkah, sehingga digit 3 berulang untuk selamanya: 1/3 = 0.333. A desimal yang berulang blok untuk selamanya diulang. 1 keenam adalah 0.1666. dan yang ketujuh adalah 0.142857142857., dimana blok 142857 Ulangi.",
-          "Apakah pecahan bergantung pada penyebut setelah menyederhanakan. Pengakhiran desimal dapat dituladalah lebih dari 10, 100 atau 1000, dan angka-angka itu hanya dibangun dari faktor-faktor prima 2 dan 5. Jadi pecahan dalam bentuk sederhana berakhir hanya ketika penyebut tidak memiliki faktor prima selain 2 atau 5. Denominator 12 memiliki faktor 3, jadi 5/12 rekursi."
+          "Definisi berhenti adalah berakhir. 3/8 = 0.375 Dibagi 1 oleh 3 dan sisanya adalah 1 di setiap langkah, sehingga digit 3 berulang untuk selamanya: 1/3 = 0.333. Sebuah desimal yang berulang blok untuk selamanya diulang. 1 keenam adalah 0.1666. dan yang ketujuh adalah 0.142857142857., dimana blok 142857 Ulangi.",
+          "Apakah pecahan bergantung pada penyebut setelah menyederhanakan. Pengakhiran desimal dapat ditulis lebih dari 10, 100 atau 1000, dan angka-angka itu hanya dibangun dari faktor-faktor prima 2 dan 5. Jadi pecahan dalam bentuk sederhana berakhir hanya ketika penyebut tidak memiliki faktor prima selain 2 atau 5. Penyebut 12 memiliki faktor 3, jadi 5/12 rekursi."
         ],
         "keyTerms": [
           "berakhir",
@@ -230,7 +229,7 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
           {
             "text": "1/3",
             "correct": false,
-            "why": "Denominator 3 tidak dibangun dari 2s dan 5s. Yang ketiga adalah 0.333. dan demi (rombongan) yang melarang dengan sebenar-benarnya (dari perbuatan-perbuatan maksiat),"
+            "why": "Penyebut 3 tidak dibangun dari 2s dan 5s. Yang ketiga adalah 0.333. dan demi (rombongan) yang melarang dengan sebenar-benarnya (dari perbuatan-perbuatan maksiat),"
           },
           {
             "text": "5/12",
@@ -240,7 +239,7 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
           {
             "text": "2/7",
             "correct": false,
-            "why": "Denominator 7 juga tidak 2 tak ada 5, sehingga desimal berulang blok 285714."
+            "why": "Penyebut 7 juga tidak 2 tak ada 5, sehingga desimal berulang blok 285714."
           }
         ],
         "why": "Sebuah pecahan dalam bentuk sederhana berakhir hanya jika penyebut tidak memiliki faktor prima kecuali 2 dan 5.",
@@ -280,7 +279,7 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
       {
         "heading": "Definisi berulang dapat menjadi pecahan",
         "paragraphs": [
-          "Dekade desimal berulang masih merupakan angka rasional, yang berarti dapat dituladalah sebagai satu integer dibagi dengan yang lain. Mari x = 0.272727. Blok pengulangan memiliki dua digit, jadi kalikan dengan 100 untuk memindahkan titik melewati satu blok: 100x = 27.272727. X mengurangi menghapus ekor berulang: 99x = 27, jadi x = 27/99 = 3/11.",
+          "Desimal berulang masih merupakan angka rasional, yang berarti dapat ditulis sebagai satu bilangan bulat dibagi dengan yang lain. Mari x = 0.272727. Blok pengulangan memiliki dua digit, jadi kalikan dengan 100 untuk memindahkan titik melewati satu blok: 100x = 27.272727. X mengurangi menghapus ekor berulang: 99x = 27, jadi x = 27/99 = 3/11.",
           "Penandanya adalah 10 dinaikkan ke panjang blok pengulangan. Ketika hanya bagian dari pengulangan desimal, geser dengan panjang blok dan dengan bagian yang tidak berulang, maka kurangi. 0.41666., 100x − 10x = 90x = 37.5, Jadi pecahannya memiliki pembilang 375 dan penyebut 900, yang menyederhanakan untuk 5/12. Argumen yang sama menunjukkan bahwa 0.999. sama dengan 1 Tepat."
         ],
         "keyTerms": [
@@ -308,18 +307,18 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
           {
             "text": "4/99",
             "correct": false,
-            "why": "Ini berasal dari 99x = 4, yang menggunakan 100x. A blok satu digit dihapus dengan mengalikan dengan 10, Jadi penyebutnya. 9."
+            "why": "Ini berasal dari 99x = 4, yang menggunakan 100x. Sebuah blok satu digit dihapus dengan mengalikan dengan 10, Jadi penyebutnya. 9."
           }
         ],
-        "why": "Dikali-kalikan oleh 10 garis-garadalah ekor mengulangi, jadi mengurangi menghapus itu dan daun 9x = 4.",
+        "why": "Dikali-kalikan oleh 10 garis-garis ekor mengulangi, jadi mengurangi menghapus itu dan menyisakan 9x = 4.",
         "rule": "Kalikan desimal berulang dengan 10 yang dinaikkan ke panjang blok pengulangan, kurangi yang asli, dan pecahkan untuk pecahan.",
         "formula": {
           "notation": "x = 0.272727.\n100x = 27.272727.\n99x = 27\nx = 27/99 = 3/11\n0.999.: 10x − x = 9x = 9, jadi x = 1",
-          "meaning": "Dua salinan memiliki ekor yang sama berulang setelah titik desimal, jadi pengurangan menghapusnya. Panjang blok menset kekuatan sepuluh.",
+          "meaning": "Dua salinan memiliki ekor yang sama berulang setelah titik desimal, jadi pengurangan menghapusnya. Panjang blok menset pangkat sepuluh.",
           "example": "Untuk 0.41666., 100x − 10x = 90x = 37.5, jadi x = 375/900 = 5/12. Hal ini kurang dari satu dan dekat dengan 0.4."
         },
         "quickGo": {
-          "prompt": "Tuladalah 0.181818. sebagai pecahan dalam bentuk sederhana.",
+          "prompt": "Tulis 0.181818. sebagai pecahan dalam bentuk sederhana.",
           "choices": [
             {
               "text": "2/11",
@@ -342,7 +341,7 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
               "why": "Ini memiliki tiga 9s, yang akan cocok dengan blok berulang tiga digit. Di sini blok memiliki dua digit, jadi penyebut adalah 99."
             }
           ],
-          "why": "Dikali-kalikan oleh 10 garis-garadalah ekor mengulangi, jadi mengurangi menghapus itu dan daun 9x = 4."
+          "why": "Dikali-kalikan oleh 10 garis-garis ekor mengulangi, jadi mengurangi menghapus itu dan menyisakan 9x = 4."
         }
       }
     ],
@@ -362,8 +361,8 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
       {
         "heading": "Persen adalah pembagian yang dihitung dalam seperseratus",
         "paragraphs": [
-          "Kata-kata persen berarti dari seratus. Persentase menuladalah saham dengan penyebut 100, jadi 15% Berarti lima belas per ratus. sama dengan pecahan 15/100 dan desimal 0.15. Seluruh adalah apa pun persentase yang bertindak pada: kelas, harga atau total tes. Persentase yang sama dari berbagai rangsang memberikan jumlah yang berbeda.",
-          "Pecahan berubah ke persentase dengan menskalakan ke sebuah penyebut 100 atau mengalikan dengan 100. Tiga perempat 75 seratus, jadi 75%. A share dari sebuah grup tidak dapat melebihi 100%, tetapi kuantitas dapat tumbuh lebih dari 100%: a harga naik ke 120% dari nilai lamanya adalah 1.2 dikalikan harga lama. Persentase dibawah 1 kecil, bukan nol; 0.5% dari 400 adalah 2, karena 0.005 × 400 = 2."
+          "Kata-kata persen berarti dari seratus. Persentase menulis saham dengan penyebut 100, jadi 15% Berarti lima belas per ratus. sama dengan pecahan 15/100 dan desimal 0.15. Seluruh adalah apa pun persentase yang bertindak pada: kelas, harga atau total tes. Persentase yang sama dari berbagai rangsang memberikan jumlah yang berbeda.",
+          "Pecahan berubah ke persentase dengan menskalakan ke sebuah penyebut 100 atau mengalikan dengan 100. Tiga perempat 75 seratus, jadi 75%. Sebuah share dari sebuah grup tidak dapat melebihi 100%, tetapi kuantitas dapat tumbuh lebih dari 100%: a harga naik ke 120% dari nilai lamanya adalah 1.2 dikalikan harga lama. Persentase dibawah 1 kecil, bukan nol; 0.5% dari 400 adalah 2, karena 0.005 × 400 = 2."
         ],
         "keyTerms": [
           "persentase",
@@ -397,11 +396,11 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
         "rule": "Persentase adalah bagian dari 100, sehingga mengubah ke pecahan atas 100 atau desimal dibagi dengan 100.",
         "formula": {
           "notation": "15% = 15/100 = 0.15\n85% = 85/100 = 17/20 = 0.85\n3/4 = 75%\n0.5% = 0.005; 0.005 × 400 = 2",
-          "meaning": "Denominator 100 tetap untuk persentase. Sederhana 85/100 dengan membagi dengan 5 memberi 17/20 tanpa mengubah bagian.",
+          "meaning": "Penyebut 100 tetap untuk persentase. Sederhana 85/100 dengan membagi dengan 5 memberi 17/20 tanpa mengubah bagian.",
           "example": "85 persen sama dengan 85.000. Yang dipermudah menjadi 17-20 dan sama dengan 0.85 sebagai desimal."
         },
         "quickGo": {
-          "prompt": "Tuladalah 0.32 sebagai persentase.",
+          "prompt": "Tulis 0.32 sebagai persentase.",
           "choices": [
             {
               "text": "32%",
@@ -461,7 +460,7 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
           }
         ],
         "why": "Lima belas per ratus 40 adalah 0.15 × 40 = 6, dan cek split 4 + 2 juga memberikan 6.",
-        "rule": "Sepersen dari sebuah jumlah ditemukan dengan mengalikan jumlah dengan persentase dituladalah sebagai desimal.",
+        "rule": "Sepersen dari sebuah jumlah ditemukan dengan mengalikan jumlah dengan persentase ditulis sebagai desimal.",
         "formula": {
           "notation": "15% dari 40 = 0.15 × 40 = 6\n10% dari 40 = 4; 5% dari 40 = 2\n4 + 2 = 6\n30% dari 80 = 3 × 8 = 24",
           "meaning": "Pengganda desimal melakukan pembagian dalam satu langkah. Memisahkan persentase ke 10% dan 5% memberikan cek kalkulator bebas.",
@@ -562,7 +561,7 @@ export const INDONESIAN_TAUGHT_04: Record<string, TaughtLesson> = {
       }
     ],
     "summary": [
-      "Bisa kau jelaskan berapa persen bagian dari saham?",
+      "Bisa kau jelaskan berapa persen bagian dari keseluruhan?",
       "Dapatkah Anda mengubah persentase menjadi desimal atau perkalian?",
       "Dapatkah Anda menemukan persentase dari jumlah menggunakan penambah dan cek split?",
       "Dapatkah Anda menggabungkan perubahan persentase dan membalikkan perubahan persentase?"

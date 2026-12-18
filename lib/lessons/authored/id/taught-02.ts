@@ -1,4 +1,3 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
@@ -9,11 +8,11 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
       {
         "heading": "Di bawah nol masih posisi",
         "paragraphs": [
-          "Angka negatif adalah posisi pada garadalah bilangan, kiri dari nol. Tanda mengatakan sisi nol angkanya terletak, dan angkanya mengatakan seberapa jauh dari nol. minus tujuh dan tujuh positif keduanya adalah tujuh langkah dari nol, di sisi yang berlawanan. minus dua langkah yang tersisa dari nol.",
-          "Memesan kejutan negatif yang mengejutkan satuan yang membandingkan digit. tujuh lebih besar dari dua, tapi minus tujuh berada lebih jauh dari minus dua, jadi minus tujuh lebih kecil. baca garadalah angka dari kiri ke kanan untuk pergi dari terkecil ke terbesar. suhu minus tujuh lebih dingin dari minus dua, yang menegaskan perbandingan."
+          "Angka negatif adalah posisi pada garis bilangan, kiri dari nol. Tanda mengatakan sisi nol angkanya terletak, dan angkanya mengatakan seberapa jauh dari nol. minus tujuh dan tujuh positif keduanya adalah tujuh langkah dari nol, di sisi yang berlawanan. minus dua langkah yang tersisa dari nol.",
+          "Memesan kejutan negatif yang mengejutkan satuan yang membandingkan digit. tujuh lebih besar dari dua, tapi minus tujuh berada lebih jauh dari minus dua, jadi minus tujuh lebih kecil. baca garis angka dari kiri ke kanan untuk pergi dari terkecil ke terbesar. suhu minus tujuh lebih dingin dari minus dua, yang menegaskan perbandingan."
         ],
         "keyTerms": [
-          "garadalah bilangan",
+          "garis bilangan",
           "posisi"
         ],
         "question": "Bilangan yang lebih kecil, −7 atau −2?",
@@ -21,7 +20,7 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
           {
             "text": "−7",
             "correct": true,
-            "why": "−7 berada lebih jauh kiri pada garadalah bilangan, sehingga adalah bilangan yang lebih kecil."
+            "why": "−7 berada lebih jauh kiri pada garis bilangan, sehingga adalah bilangan yang lebih kecil."
           },
           {
             "text": "−2",
@@ -36,11 +35,11 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
           {
             "text": "Ini tidak bisa diputuskan",
             "correct": false,
-            "why": "Taruh keduanya di garadalah bilangan: kiri lebih kecil, jadi −7 lebih kecil."
+            "why": "Taruh keduanya di garis bilangan: kiri lebih kecil, jadi −7 lebih kecil."
           }
         ],
-        "why": "Pada garadalah bilangan, nilai-nilai selanjutnya kiri lebih kecil, dan −7 terletak kiri −2.",
-        "rule": "Angka negatif adalah posisi kiri dari nol, dan nilai selanjutnya yang tersisa pada garadalah bilangan lebih kecil.",
+        "why": "Pada garis bilangan, nilai-nilai selanjutnya kiri lebih kecil, dan −7 terletak kiri −2.",
+        "rule": "Angka negatif adalah posisi kiri dari nol, dan nilai selanjutnya yang tersisa pada garis bilangan lebih kecil.",
         "formula": {
           "notation": "−7 < −2 < 0 < 2\n−7 adalah 7 langkah kiri dari 0\n−2 adalah 2 langkah kiri dari 0\nlantai: −3 < −2 < −1 < 0",
           "meaning": "Tanda ini memberikan sisi nol dan angka memberikan jarak dari nol. Membaca kiri ke kanan, nilai dari terkecil ke terbesar.",
@@ -52,7 +51,7 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
             {
               "text": "−9, −4, 0, 3",
               "correct": true,
-              "why": "Baca kiri ke kanan pada baradalah bilangan: −9 adalah terjauh kiri, maka −4, lalu 0, lalu 3."
+              "why": "Baca kiri ke kanan pada baris bilangan: −9 adalah terjauh kiri, maka −4, lalu 0, lalu 3."
             },
             {
               "text": "−4, −9, 0, 3",
@@ -70,17 +69,17 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
               "why": "Ini adalah yang terbesar hingga terkecil, kebalikan dari apa yang diminta."
             }
           ],
-          "why": "Pada garadalah bilangan, nilai-nilai selanjutnya kiri lebih kecil, dan −7 terletak kiri −2."
+          "why": "Pada garis bilangan, nilai-nilai selanjutnya kiri lebih kecil, dan −7 terletak kiri −2."
         }
       },
       {
         "heading": "Menambahkan langkah kanan, mengurangi langkah kiri",
         "paragraphs": [
-          "Menambahkan bilangan positif bergerak tepat di garadalah bilangan, dan menambahkan angka negatif bergerak ke kiri. mengurangi sebuah bilangan positif bergerak ke kiri. mengurangi sebuah bilangan negatif membatalkan langkah ke kiri, sehingga bergerak ke kanan. Nama operasi bergerak dan nama tanda arah.",
-          "Itulah sebabnya 5 − (−3) = 8. Mulai dari 5 dan hapus satu gerakan dari tiga ke kiri, yang mengirimkan tiga langkah ke kanan. Tuladalah pengurangan dari sebuah negatif sebagai menambahkan ukuran positifnya: 5 + 3 = 8. Periksa dengan mengurangi kembali dengan 8 + (−3) = 5."
+          "Menambahkan bilangan positif bergerak tepat di garis bilangan, dan menambahkan angka negatif bergerak ke kiri. mengurangi sebuah bilangan positif bergerak ke kiri. mengurangi sebuah bilangan negatif membatalkan langkah ke kiri, sehingga bergerak ke kanan. Nama operasi bergerak dan nama tanda arah.",
+          "Itulah sebabnya 5 − (−3) = 8. Mulai dari 5 dan hapus satu gerakan dari tiga ke kiri, yang mengirimkan tiga langkah ke kanan. Tulis pengurangan dari sebuah negatif sebagai menambahkan ukuran positifnya: 5 + 3 = 8. Periksa dengan mengurangi kembali dengan 8 + (−3) = 5."
         ],
         "keyTerms": [
-          "garadalah bilangan",
+          "garis bilangan",
           "arah"
         ],
         "question": "Apa 5 − (−3)?",
@@ -107,10 +106,10 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
           }
         ],
         "why": "Subtracting sebuah negatif menambahkan ukuran positif, jadi 5 − (−3) = 5 + 3 = 8.",
-        "rule": "Pada garadalah bilangan menambahkan gerakan kanan, mengurangi gerakan kiri, dan mengurangi gerakan negatif ke kanan.",
+        "rule": "Pada garis bilangan menambahkan gerakan kanan, mengurangi gerakan kiri, dan mengurangi gerakan negatif ke kanan.",
         "formula": {
           "notation": "5 − (−3) = 5 + 3 = 8\ncek: 8 + (−3) = 5\n3 − (−6) = 3 + 6 = 9\n−4 + 7 = 3",
-          "meaning": "Menghapus pindah ke kiri membalikkannya ke pindah ke kanan. Menuladalah ulang tanda ganda sebagai tambahan membuat arah jelas.",
+          "meaning": "Menghapus pindah ke kiri membalikkannya ke pindah ke kanan. Menulis ulang tanda ganda sebagai tambahan membuat arah jelas.",
           "example": "Dimulai dari 5 dan membatalkan sebuah gerakan kiri 3 tanah di 8. Menambahkan kembali negatif memberi 8 + (−3) = 5, kembali ke awal."
         },
         "quickGo": {
@@ -211,7 +210,7 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
       {
         "heading": "Satu pecahan bisa berada dibawah nol juga.",
         "paragraphs": [
-          "Satu pecahan negatif yang tersisa dari nol pada garadalah bilangan yang sama. minus tiga perempat dan minus dua pertiga keduanya negatif, jadi tuladalah ulang dengan penyebut umum untuk membandingkan: −3/4 = −9/12 dan −2/3 = −8/12. Karena −9/12 Selanjutnya kiri, −3/4 lebih kecil.",
+          "Satu pecahan negatif yang tersisa dari nol pada garis bilangan yang sama. minus tiga perempat dan minus dua pertiga keduanya negatif, jadi tulis ulang dengan penyebut umum untuk membandingkan: −3/4 = −9/12 dan −2/3 = −8/12. Karena −9/12 Selanjutnya kiri, −3/4 lebih kecil.",
           "Empat operasi menggunakan aturan tanda yang sama sebagai bilangan bulat. Tambahkan atau kurangi pecahan hanya setelah menemukan penyebut umum. Putuskan tanda perkalian atau pembagian sebelum bekerja dengan ukuran, dan bagi dengan pecahan dengan mengalikan dengan kebalikannya. (−2/3) × (−1/2), dua negatif memberikan hasil kali positif, dan pembilang dan penyebut kalikan ke 1/3."
         ],
         "keyTerms": [
@@ -254,7 +253,7 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
             {
               "text": "1/4",
               "correct": true,
-              "why": "Tuladalah Ulang −1/2 sebagai −2/4. Lalu −2/4 + 3/4 = 1/4."
+              "why": "Tulis Ulang −1/2 sebagai −2/4. Lalu −2/4 + 3/4 = 1/4."
             },
             {
               "text": "−1/4",
@@ -277,7 +276,7 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
       }
     ],
     "summary": [
-      "Dapatkah Anda memesan angka negatif pada garadalah bilangan?",
+      "Dapatkah Anda memesan angka negatif pada garis bilangan?",
       "Dapatkah Anda menambahkan bilangan positif dan negatif di seluruh nol?",
       "Bisa kau kurangi negatif dan jelaskan mengapa bergerak dengan benar?",
       "Dapatkah Anda menerapkan aturan tanda untuk hasil kali?",
@@ -287,12 +286,12 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
   },
   "fractions": {
     "hook": "dua teman memesan pizza ukuran yang sama satu potong dia menjadi empat potong yang sama dan makan satu yang lain memotong nya menjadi delapan irisan yang sama dan makan satu sama lain makan satu. keduanya makan satu potong apakah mereka makan dengan pizza yang sama?",
-    "why": "Sebuah pecahan membawa dua pekerjaan terpisah dalam dua angka. Angka bawah menentukan ukuran setiap bagian. Angka atas menghitung berapa banyak bagian yang Anda miliki. Menukarkan pekerjaan tersebut menyebabkan kesalahan sebagian besar pecahan. Melihat pecahan sebagai titik pada garadalah bilangan juga menghubungkan mereka ke desimal dan persentase.",
+    "why": "Sebuah pecahan membawa dua pekerjaan terpisah dalam dua angka. Angka bawah menentukan ukuran setiap bagian. Angka atas menghitung berapa banyak bagian yang Anda miliki. Menukarkan pekerjaan tersebut menyebabkan kesalahan sebagian besar pecahan. Melihat pecahan sebagai titik pada garis bilangan juga menghubungkan mereka ke desimal dan persentase.",
     "sections": [
       {
         "heading": "Sebuah pecahan jumlah potongan dari satu ukuran",
         "paragraphs": [
-          "Pecahan dituladalah sebagai dua angka dengan garadalah di antaranya. penyebut adalah angka bawah. ia memberitahu anda berapa banyak bagian yang sama satu bagian yang dipotong. pembilang adalah angka atas. ia menghitung berapa banyak dari potongan-potongan yang anda ambil. 3/8 Seluruhnya dipotong menjadi delapan bagian yang sama dan Anda mengambil tiga dari mereka.",
+          "Pecahan ditulis sebagai dua angka dengan garis di antaranya. penyebut adalah angka bawah. ia memberitahu anda berapa banyak bagian yang sama satu bagian yang dipotong. pembilang adalah angka atas. ia menghitung berapa banyak dari potongan-potongan yang anda ambil. 3/8 Seluruhnya dipotong menjadi delapan bagian yang sama dan Anda mengambil tiga dari mereka.",
           "Pecahan satuan memiliki pembilang 1, seperti 1/5 atau 1/8. Penyebut menentukan ukuran satu bagian, jadi penyebut lebih besar membuat setiap bagian lebih kecil. Memotong satu kue menjadi lima bagian memberi potongan lebih besar daripada memotongnya menjadi delapan. Setiap bagian lebih kecil bila keseluruhan yang sama dibagi ke lebih banyak orang."
         ],
         "keyTerms": [
@@ -304,7 +303,7 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
           {
             "text": "3/8",
             "correct": true,
-            "why": "Denominator 8 menghitung irisan yang sama secara keseluruhan, dan pembilang 3 menghitung potongan yang kau makan."
+            "why": "Penyebut 8 menghitung irisan yang sama secara keseluruhan, dan pembilang 3 menghitung potongan yang kau makan."
           },
           {
             "text": "8/3",
@@ -319,10 +318,10 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
           {
             "text": "5/8",
             "correct": false,
-            "why": "Ini dihitung 5 iradalah yang tidak Anda makan. Pembilang harus menghitung 3 iradalah Anda makan."
+            "why": "Ini dihitung 5 irisan yang tidak Anda makan. Pembilang harus menghitung 3 irisan Anda makan."
           }
         ],
-        "why": "Denominator menghitung semua bagian yang sama secara keseluruhan dan pembilang menghitung potongan yang diambil.",
+        "why": "Penyebut menghitung semua bagian yang sama secara keseluruhan dan pembilang menghitung potongan yang diambil.",
         "rule": "Sebuah nama pecahan dengan jumlah potongan yang sama: penyebutnya mengatur ukuran potongan dan pembilangnya.",
         "formula": {
           "notation": "3/8: pembilang 3, penyebut 8\n1/8 adalah satuan pecahan\n1/5 > 1/8",
@@ -335,12 +334,12 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
             {
               "text": "Seperempat",
               "correct": true,
-              "why": "Quarter lebih besar dari potongan keenam karena keseluruhan yang sama dipotong menjadi bagian yang lebih sedikit."
+              "why": "Seperempat lebih besar dari potongan keenam karena keseluruhan yang sama dipotong menjadi bagian yang lebih sedikit."
             },
             {
               "text": "1 keenam",
               "correct": false,
-              "why": "Denominator 6 lebih besar, jadi setiap keenam lebih kecil dari seperempat."
+              "why": "Penyebut 6 lebih besar, jadi setiap keenam lebih kecil dari seperempat."
             },
             {
               "text": "Mereka sama.",
@@ -353,14 +352,14 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
               "why": "Keduanya adalah pecahan unit, jadi membandingkan penyebut menyelesaikannya: 4 < 6 berarti koinnya lebih besar."
             }
           ],
-          "why": "Denominator menghitung semua bagian yang sama secara keseluruhan dan pembilang menghitung potongan yang diambil."
+          "why": "Penyebut menghitung semua bagian yang sama secara keseluruhan dan pembilang menghitung potongan yang diambil."
         }
       },
       {
         "heading": "Satu jumlah, banyak nama",
         "paragraphs": [
           "Mengkalikan pembilang dan penyebut dengan angka bukan nol sama membuat pecahan yang setara. Potongan-potongan menjadi lebih kecil dan ada lebih banyak dari mereka, sehingga jumlah total tetap sama. 2/3 atas dan bawah oleh 5 memberi 10/15. Anda mengubah nama potongan tanpa mengubah nilai.",
-          "Untuk membandingkan pecahan dengan penyebut yang berbeda, tuladalah ulang dengan penyebut umum. 2/3 = 8/12 dan 3/4 = 9/12, jadi 3/4 lebih besar. untuk menyederhanakan pecahan, bagi atas dan bawah oleh faktor yang sama sampai tidak ada faktor di atas 1 Masih ada mayat, sedang menyelam 12/18 oleh 6 memberi 2/3."
+          "Untuk membandingkan pecahan dengan penyebut yang berbeda, tulis ulang dengan penyebut umum. 2/3 = 8/12 dan 3/4 = 9/12, jadi 3/4 lebih besar. untuk menyederhanakan pecahan, bagi atas dan bawah oleh faktor yang sama sampai tidak ada faktor di atas 1 Masih ada mayat, sedang menyelam 12/18 oleh 6 memberi 2/3."
         ],
         "keyTerms": [
           "pecahan",
@@ -393,7 +392,7 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
         "rule": "Memisahkan atau membagi pembilang dan penyebut dengan bilangan bukan nol yang sama mengubah nama sebuah pecahan tanpa mengubah nilainya.",
         "formula": {
           "notation": "2/3 = (2 × 5)/(3 × 5) = 10/15\n3/4 = 9/12 dan 2/3 = 8/12\njadi 3/4 > 2/3\n12/18 = (12 ÷ 6)/(18 ÷ 6) = 2/3",
-          "meaning": "Baradalah pertama membuat pecahan yang setara. Garadalah tengah menggunakan penyebut umum dari 12 Garadalah terakhir dipermudah oleh faktor persekutuan dari 6.",
+          "meaning": "Baris pertama membuat pecahan yang setara. Garis tengah menggunakan penyebut umum dari 12 Garis terakhir dipermudah oleh faktor persekutuan dari 6.",
           "example": "9-12 lebih dari 8-12, jadi tiga perempat lebih besar dari dua pertiga."
         },
         "quickGo": {
@@ -417,7 +416,7 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
             {
               "text": "Tidak dapat dibandingkan",
               "correct": false,
-              "why": "Dua pecahan apa pun dapat dibandingkan dengan setelah menuladalah ulang kedua sel itu dengan penyebut umum."
+              "why": "Dua pecahan apa pun dapat dibandingkan dengan setelah menulis ulang kedua sel itu dengan penyebut umum."
             }
           ],
           "why": "Mengkali-kalikalikan bagian atas dan bawah dengan angka yang sama menjaga pecahannya setara."
@@ -426,11 +425,11 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
       {
         "heading": "Pecahan adalah satu angka pada baris",
         "paragraphs": [
-          "Setiap pecahan ada di satu titik pada garadalah bilangan. 3/4 antara 0 dan 1, Lebih dekat ke 1. A pecahan dengan pembilang lebih besar dari penyebut adalah pecahan yang tidak tepat tujuh perempat tidak tepat dan berada di luar 1. Menulisnya sebagai satu keseluruhan dan tiga perempat memberikan angka campuran.",
+          "Setiap pecahan ada di satu titik pada garis bilangan. 3/4 antara 0 dan 1, Lebih dekat ke 1. Sebuah pecahan dengan pembilang lebih besar dari penyebut adalah pecahan yang tidak tepat tujuh perempat tidak tepat dan berada di luar 1. Menulisnya sebagai satu keseluruhan dan tiga perempat memberikan angka campuran.",
           "Untuk menguji pecahan terhadap satu setengah, dua kali pembilang dan membandingkan hasilnya dengan penyebut. 3/8, ganda 3 memberi 6, yang kurang dari 8, jadi 3/8 ini di bawah setengah. ini bekerja ketika penyebut positif, dan memberikan cek cepat sebelum mengubah pecahan untuk membandingkannya."
         ],
         "keyTerms": [
-          "garadalah bilangan"
+          "garis bilangan"
         ],
         "question": "Yang dicampur dengan bilangan sama dengan 7/4?",
         "choices": [
@@ -456,11 +455,11 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
           }
         ],
         "why": "Tujuh perempat kelompok menjadi satu kelompok yang terdiri dari empat perempat dan tiga perempat lagi.",
-        "rule": "Sebuah pecahan yang tidak tepat dan nama bilangan campuran yang sama titik pada garadalah bilangan, dan fraksinya di bawah setengah ketika pembilangnya dua kali lipat lebih kecil dari penyebutnya.",
+        "rule": "Sebuah pecahan yang tidak tepat dan nama bilangan campuran yang sama titik pada garis bilangan, dan fraksinya di bawah setengah ketika pembilangnya dua kali lipat lebih kecil dari penyebutnya.",
         "formula": {
           "notation": "7/4 = 4/4 + 3/4 = 1 3/4\n3/8: 2 × 3 = 6 < 8, jadi 3/8 < 1/2\n5/8: 2 × 5 = 10 > 8, jadi 5/8 > 1/2",
           "meaning": "Kelompok keempat mengubah pecahan yang tidak benar menjadi bilangan campuran. Dua kali lipat pembilang memberikan perbandingan cepat dengan setengah.",
-          "example": "Tujuh perempat adalah satu penuh empat perempat ditambah tiga perempat lagi, satu dan tiga perempat pada garadalah bilangan."
+          "example": "Tujuh perempat adalah satu penuh empat perempat ditambah tiga perempat lagi, satu dan tiga perempat pada garis bilangan."
         },
         "quickGo": {
           "prompt": "Adalah 5/12 lebih dari atau kurang dari satu setengah?",
@@ -530,12 +529,12 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
           "example": "Tiga perempat adalah nol koma tujuh lima. 100 dan itu adalah tujuh puluh lima persen. nilai tidak berubah."
         },
         "quickGo": {
-          "prompt": "Tuladalah 0.6 sebagai persentase.",
+          "prompt": "Tulis 0.6 sebagai persentase.",
           "choices": [
             {
               "text": "60%",
               "correct": true,
-              "why": "Kalikan 0.6 oleh 100 untuk mendapatkan 60%. A persentase jumlah seperseratus, jadi 0.6 adalah enam puluh ratus."
+              "why": "Kalikan 0.6 oleh 100 untuk mendapatkan 60%. Sebuah persentase jumlah seperseratus, jadi 0.6 adalah enam puluh ratus."
             },
             {
               "text": "6%",
@@ -560,8 +559,8 @@ export const INDONESIAN_TAUGHT_02: Record<string, TaughtLesson> = {
     "summary": [
       "Dapatkah Anda menyebutkan pembilang dan penyebut dan mengatakan apa yang masing-masing penting?",
       "Dapatkah Anda membuat pecahan yang setara dan membandingkan dua pecahan dengan penyebut umum?",
-      "Dapatkah Anda bergerak antara pecahan yang tidak tepat, bilangan campuran dan titik pada garadalah bilangan?",
-      "Dapatkah Anda menuladalah satu nilai sebagai pecahan, desimal dan persentase?"
+      "Dapatkah Anda bergerak antara pecahan yang tidak tepat, bilangan campuran dan titik pada garis bilangan?",
+      "Dapatkah Anda menulis satu nilai sebagai pecahan, desimal dan persentase?"
     ]
   }
 };

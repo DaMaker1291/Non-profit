@@ -1,9 +1,8 @@
-import { c, q } from "../taught";
 import type { TaughtLesson } from "../taught";
 
 export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
   "order-ops": {
-    "hook": "Dua satuan membaca ungkapan yang sama: 2 + 3 × 4. Satu mendapat 20 dan yang lain mendapat 14. Mereka tidak setuju dengan operasi mana yang pertama, dan ekspresi tertuladalah tidak memiliki nada suara untuk menyelesaikannya.",
+    "hook": "Dua satuan membaca ungkapan yang sama: 2 + 3 × 4. Satu mendapat 20 dan yang lain mendapat 14. Mereka tidak setuju dengan operasi mana yang pertama, dan ekspresi tertulis tidak memiliki nada suara untuk menyelesaikannya.",
     "why": "Urutan operasi yang disepakati memungkinkan setiap pembaca mendapatkan nilai yang sama. Perkalian berjalan sebelum penjumlahan karena sebuah hasil kali sudah satu jumlah. Brackett membiarkan masalah mengatakan jumlah yang berarti. mengetahui urutan dan alasan memungkinkan untuk membaca, menghitung nilai dan membangun ekspresi yang dapat diandalkan.",
     "sections": [
       {
@@ -75,10 +74,10 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
         }
       },
       {
-        "heading": "Kurung, lalu kekuatan, kemudian kalikan dan bagi",
+        "heading": "Kurung, lalu pangkat, kemudian kalikan dan bagi",
         "paragraphs": [
-          "Urutannya adalah: kurung pertama, maka kekuatan (juga disebut indikes), kemudian perkalian dan pembagian, kemudian penambahan dan pengurangan. Bekerja di dalam kurung terdalam pertama. Perkalian dan pembagian sama pangkat, jadi ketika keduanya muncul, bekerja dari kiri ke kanan.",
-          "Bilangan berpangkat adalah cara singkat menuladalah perkalian berulang. Pada 2³, basisnya 2 dan pangkat 3 berarti 2 × 2 × 2 = 8. Hitung pangkat sebelum mengalikan hasilnya dengan bilangan di sekitarnya. Pembagian dan perkalian sama kuat, jadi 12 ÷ 3 × 2 = 4 × 2 = 8, bukan 2; pembagian hanya berlaku untuk bilangan tepat setelahnya."
+          "Urutannya adalah: kurung pertama, maka pangkat (juga disebut indeks), kemudian perkalian dan pembagian, kemudian penambahan dan pengurangan. Bekerja di dalam kurung terdalam pertama. Perkalian dan pembagian sama pangkat, jadi ketika keduanya muncul, bekerja dari kiri ke kanan.",
+          "Bilangan berpangkat adalah cara singkat menulis perkalian berulang. Pada 2³, basisnya 2 dan pangkat 3 berarti 2 × 2 × 2 = 8. Hitung pangkat sebelum mengalikan hasilnya dengan bilangan di sekitarnya. Pembagian dan perkalian sama kuat, jadi 12 ÷ 3 × 2 = 4 × 2 = 8, bukan 2; pembagian hanya berlaku untuk bilangan tepat setelahnya."
         ],
         "keyTerms": [
           "kurung",
@@ -89,7 +88,7 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
           {
             "text": "19",
             "correct": true,
-            "why": "Kekuatan 2³ = 8. Lalu 8 × 2 = 16, dan 3 + 16 = 19."
+            "why": "Pangkat 2³ = 8. Lalu 8 × 2 = 16, dan 3 + 16 = 19."
           },
           {
             "text": "22",
@@ -107,8 +106,8 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
             "why": "Ini berhasil. 3 + 2³ = 11 tetapi tidak kalikan dengan 2 di akhir."
           }
         ],
-        "why": "Lakukan kekuatan pertama, kemudian perkalian, kemudian tambahan.",
-        "rule": "Bekerja melalui kurung, kekuatan, perkalian dan pembagian, kemudian penambahan dan pengurangan, menggunakan kiri ke kanan hanya untuk operasi pangkat yang sama.",
+        "why": "Lakukan pangkat pertama, kemudian perkalian, kemudian tambahan.",
+        "rule": "Bekerja melalui kurung, pangkat, perkalian dan pembagian, kemudian penambahan dan pengurangan, menggunakan kiri ke kanan hanya untuk operasi pangkat yang sama.",
         "formula": {
           "notation": "3 + 2³ × 2\n= 3 + 8 × 2\n= 3 + 16\n= 19\n36 ÷ (2 + 4) × 3 = 36 ÷ 6 × 3 = 6 × 3 = 18",
           "meaning": "Daya dihitung nilai sebelum perkalian, dan kurung dihitung nilai sebelum pembagian. Operasi peringkat sama dijalankan kiri ke kanan.",
@@ -138,14 +137,14 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
               "why": "Kali ini berlipat ganda oleh 2 sebelum membagi dengan 5. Kiri ke kanan membutuhkan divisi pertama."
             }
           ],
-          "why": "Lakukan kekuatan pertama, kemudian perkalian, kemudian tambahan."
+          "why": "Lakukan pangkat pertama, kemudian perkalian, kemudian tambahan."
         }
       },
       {
         "heading": "Anda dapat menambahkan kurung, tidak hanya mematuhinya",
         "paragraphs": [
           "Bracket dapat ditambahkan untuk mengatakan bagian mana dari ekspresi adalah satu jumlah. Jumlah yang sama dapat memberikan nilai yang berbeda dengan pengelompokan berbeda: 3 + 4 × 5 = 23, sementara (3 + 4) × 5 = 35. Brackett adalah alat untuk mengekspresikan kelompok yang Anda maksud, bukan hanya aturan untuk taat.",
-          "Untuk memilih ke mana letak tanda kurung, bekerja mundur dari nilai target. 8 + 2 × 5, nilai yang belum dijepit adalah 18. Untuk mencapai 50, penambahan harus dikelompokkan pertama: (8 + 2) × 5. Setelah menuladalah sebuah kurung, ganti kembali angka untuk memeriksa bahwa nilai adalah salah satu yang Anda inginkan."
+          "Untuk memilih ke mana letak tanda kurung, bekerja mundur dari nilai target. 8 + 2 × 5, nilai yang belum dijepit adalah 18. Untuk mencapai 50, penambahan harus dikelompokkan pertama: (8 + 2) × 5. Setelah menulis sebuah kurung, ganti kembali angka untuk memeriksa bahwa nilai adalah salah satu yang Anda inginkan."
         ],
         "keyTerms": [
           "kurung",
@@ -174,7 +173,7 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
             "why": "Tanpa kurung, 4 × 5 berjalan pertama dan nilai adalah 23, tidak 35."
           }
         ],
-        "why": "Pengelompokan 3 + 4 pertama membuat 7, dan demi yang diberi kekuatan untuk mengeluarkan sesuatu dengan cara yang ringan dan lembut. 5 memberikan target 35.",
+        "why": "Pengelompokan 3 + 4 pertama membuat 7, dan demi yang diberi pangkat untuk mengeluarkan sesuatu dengan cara yang ringan dan lembut. 5 memberikan target 35.",
         "rule": "Brackett menetapkan bagian mana dari ekspresi adalah satu jumlah, dan bekerja kembali dari target menunjukkan di mana mereka berada.",
         "formula": {
           "notation": "3 + 4 × 5 = 23\n(3 + 4) × 5 = 7 × 5 = 35\n6 + 2 × 3 = 12\n(6 + 2) × 3 = 8 × 3 = 24",
@@ -205,26 +204,26 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
               "why": "Tanpa kurung nilai 8 + 10 = 18, tidak 50."
             }
           ],
-          "why": "Pengelompokan 3 + 4 pertama membuat 7, dan demi yang diberi kekuatan untuk mengeluarkan sesuatu dengan cara yang ringan dan lembut. 5 memberikan target 35."
+          "why": "Pengelompokan 3 + 4 pertama membuat 7, dan demi yang diberi pangkat untuk mengeluarkan sesuatu dengan cara yang ringan dan lembut. 5 memberikan target 35."
         }
       }
     ],
     "summary": [
       "Dapatkah Anda menjelaskan mengapa perkalian berjalan sebelum penambahan?",
-      "Dapatkah Anda mengikuti kurung, kekuatan, perkalian dan pembagian, kemudian penambahan dan pengurangan?",
+      "Dapatkah Anda mengikuti kurung, pangkat, perkalian dan pembagian, kemudian penambahan dan pengurangan?",
       "Bisakah kau bekerja sampai ke kanan dalam pangkat?",
       "Dapatkah Anda menambahkan kurung untuk mencapai nilai target dan memeriksa hasilnya?"
     ]
   },
   "indices-intro": {
-    "hook": "Selembar kertas adalah tentang 0.1 mm tebal. Lipat dalam setengah sepuluh kali. Apakah stack akan 10 × 2 = 20 tebal atau lebih?",
-    "why": "Sebuah indeks adalah singkatan untuk perkalian berulang, bukan sebuah operasi baru. Undang-undang indeks diikuti dengan menghitung salinan dari dasar yang sama, dan mereka meluas ke nol, negatif dan indikal.",
+    "hook": "Selembar kertas berukuran sekitar 0,1 mm tebal. Lipat menjadi dua sepuluh kali. Apakah tumpukan itu setebal 10 × 2 = 20 kali atau lebih?",
+    "why": "Indeks adalah cara singkat menulis perkalian berulang, bukan operasi baru. Hukum indeks bekerja dengan menghitung salinan dari basis yang sama, dan berlaku juga untuk pangkat nol, negatif, dan pecahan.",
     "sections": [
       {
         "heading": "Indeks menghitung salinan. Ini tidak berlipat ganda.",
         "paragraphs": [
-          "Simbol sebuah berarti n salinan dari dikalikan bersama-sama. Dalam a⁵ = a × a × a × a × (yaitu) menjadikan kebanyakan bilangan itu, dan menambah bilangan tersebut. 5 adalah indeks, juga disebut eksponen. Indeks menghitung salinan; ini bukan sebuah pengali, jadi 3⁴ = 3 × 3 × 3 × 3 = 81, tidak 3 × 4 = 12.",
-          "Bilangan berpangkat tumbuh dengan cepat: 2¹⁰ = 1024, tidak 20, dan menggandakan indeks kuadrat nilai. Notasi muncul dalam satuan seperti 5² = 25 cm² untuk daerah dan 5³ = 125 cm³ untuk volume. dalam aljabar, x · x · x = x³. A koefisien adalah jumlah mengalikan bagian huruf, jadi 2x³ berarti 2 × x³, sementara (2x)³ = 8x³ karena kurung termasuk 2 dalam kekuasaan."
+          "Simbol aⁿ berarti n salinan a dikalikan bersama. Dalam a⁵ = a × a × a × a × a, a adalah basis dan 5 adalah indeks, juga disebut eksponen. Indeks menghitung salinan; ini bukan pengali, jadi 3⁴ = 3 × 3 × 3 × 3 = 81, bukan 3 × 4 = 12.",
+          "Pangkat tumbuh cepat: 2¹⁰ = 1024, bukan 20, dan menambah satu pada indeks menggandakan nilainya. Notasi ini juga dipakai pada satuan, seperti 5² = 25 cm² untuk luas dan 5³ = 125 cm³ untuk volume. Dalam aljabar, x · x · x = x³. Koefisien adalah angka yang mengalikan bagian huruf, jadi 2x³ berarti 2 × x³, sedangkan (2x)³ = 8x³ karena kurung memasukkan 2 ke dalam pangkat."
         ],
         "keyTerms": [
           "indeks",
@@ -240,7 +239,7 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
           {
             "text": "12",
             "correct": false,
-            "why": "Ini melipat-gandakan basadalah berdasarkan indeks: 3 × 4. Indeks menghitung salinan, jadi jawabannya adalah 81."
+            "why": "Ini melipat-gandakan basis berdasarkan indeks: 3 × 4. Indeks menghitung salinan, jadi jawabannya adalah 81."
           },
           {
             "text": "64",
@@ -257,7 +256,7 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
         "rule": "Sebuah indeks menghitung berapa banyak salinan dasar dikalikan bersama-sama, bukan apa dasar dikalikan dengan.",
         "formula": {
           "notation": "3⁴ = 3 × 3 × 3 × 3 = 81\n2x³ = 2 × x³\n(2x)³ = 2³ × x³ = 8x³\n5² = 25 cm² dan 5³ = 125 cm³",
-          "meaning": "Jumlah yang naik menghitung salinan dasar. koefisien diluar daya perbanyak kekuatan; kurung menempatkan koefisien dalam daya.",
+          "meaning": "Jumlah yang naik menghitung salinan dasar. koefisien diluar daya perbanyak pangkat; kurung menempatkan koefisien dalam daya.",
           "example": "Dengan x = 2, 2x³ = 2 × 8 = 16, sementara (2x)³ = 4³ = 64. Soket berubah yang bilangan dikubus."
         },
         "quickGo": {
@@ -290,8 +289,8 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
       {
         "heading": "Menggandakan menambah jumlah, dan menguranginya.",
         "paragraphs": [
-          "Menuladalah a² × a³ sebagai (a × a)(a × a × a) menunjukkan lima salinan, jadi a² × a³ = a⁵. Ini aturan indeks untuk perkalian menambahkan indikes dan hanya bekerja untuk kekuatan dengan dasar yang sama: 2³ × 2² = 2⁵, tapi 2³ × 3² tidak dapat menjadi satu kekuatan karena salinan adalah bilangan yang berbeda.",
-          "Divisi membatalkan salinan: a⁵ ÷ a² = a³, Aku juga ÷ aⁿ = Koefisien ditangani secara terpisah dari kekuatan: 3a² × 4a³ = 12a⁵ dan 8x⁵ ÷ 2x² = 4x³. A kekuatan kekuasaan adalah hukum yang berbeda: (a²)³ berarti tiga kelompok dari dua salinan, jadi (am)n = aᵐⁿ."
+          "Menulis a² × a³ sebagai (a × a)(a × a × a) menunjukkan lima salinan, jadi a² × a³ = a⁵. Aturan indeks untuk perkalian menambahkan indeks dan hanya bekerja untuk pangkat dengan basis yang sama: 2³ × 2² = 2⁵, tetapi 2³ × 3² tidak dapat menjadi satu pangkat karena salinannya bilangan yang berbeda.",
+          "Pembagian membatalkan salinan: a⁵ ÷ a² = a³, dan aᵐ ÷ aⁿ = aᵐ⁻ⁿ. Koefisien ditangani terpisah dari pangkat: 3a² × 4a³ = 12a⁵ dan 8x⁵ ÷ 2x² = 4x³. Aturan pangkat berpangkat adalah aturan lain: (a²)³ berarti tiga kelompok berisi dua salinan, jadi (aᵐ)ⁿ = aᵐⁿ."
         ],
         "keyTerms": [
           "indeks"
@@ -301,17 +300,17 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
           {
             "text": "a⁵",
             "correct": true,
-            "why": "Mengkali kekuatan dari dasar yang sama menambahkan indikes: 2 + 3 = 5."
+            "why": "Mengkali pangkat dari dasar yang sama menambahkan indeks: 2 + 3 = 5."
           },
           {
             "text": "a⁶",
             "correct": false,
-            "why": "Ini akan melipatgandakan indikes."
+            "why": "Ini akan melipatgandakan indeks."
           },
           {
             "text": "a¹",
             "correct": false,
-            "why": "Ini mengurangi indik, yaitu hukum bagi pembagian, bukan perkalian."
+            "why": "Ini mengurangi indeks, yaitu hukum bagi pembagian, bukan perkalian."
           },
           {
             "text": "2a⁵",
@@ -319,20 +318,20 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
             "why": "Tidak ada koefisien yang muncul dalam hasil kali. a² × a³ sederhana a⁵."
           }
         ],
-        "why": "Tuliskan salinan: dua salinan yang diikuti oleh tiga salinan membuat lima salinan, sehingga indik menambahkan.",
-        "rule": "Dengan menambahkan indik, membaginya dengan menguranginya, dan meningkatkan kekuatan menjadi kekuatan dengan mengalikan indik.",
+        "why": "Tuliskan salinan: dua salinan yang diikuti oleh tiga salinan membuat lima salinan, sehingga indeks menambahkan.",
+        "rule": "Dengan menambahkan indeks, membaginya dengan menguranginya, dan meningkatkan pangkat menjadi pangkat dengan mengalikan indeks.",
         "formula": {
           "notation": "a² × a³ = (a × a)(a × a × a) = a⁵\na⁵ ÷ a² = a³\n(a²)³ = a⁶\n3a² × 4a³ = 12a⁵\n8x⁵ ÷ 2x² = 4x³",
           "meaning": "Perkalian bergabung dengan kelompok salinan, jadi jumlah ditambahkan. jadi jumlah yang berlipat ganda.",
-          "example": "Dengan = 2, a² × a³ = 4 × 8 = 32 = 2⁵, tidak 2⁶ = 64. Substitusi menunjukkan bahwa menambahkan indikes adalah benar untuk perkalian."
+          "example": "Dengan = 2, a² × a³ = 4 × 8 = 32 = 2⁵, tidak 2⁶ = 64. Substitusi menunjukkan bahwa menambahkan indeks adalah benar untuk perkalian."
         },
         "quickGo": {
-          "prompt": "sederhanakan 5⁴ × 5³ sebagai satu kekuatan.",
+          "prompt": "sederhanakan 5⁴ × 5³ sebagai satu pangkat.",
           "choices": [
             {
               "text": "5⁷",
               "correct": true,
-              "why": "Dasar 5 adalah sama, jadi tambahkan indikes: 4 + 3 = 7."
+              "why": "Dasar 5 adalah sama, jadi tambahkan indeks: 4 + 3 = 7."
             },
             {
               "text": "5¹²",
@@ -342,22 +341,22 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
             {
               "text": "5¹",
               "correct": false,
-              "why": "Ini mengurangi indikes, aturan untuk pembagian. Perkalian memberikan 5⁷."
+              "why": "Ini mengurangi indeks, aturan untuk pembagian. Perkalian memberikan 5⁷."
             },
             {
               "text": "10⁷",
               "correct": false,
-              "why": "Markas tetap 5 ketika melipatgandakan kekuatan 5. Hanya perubahan indeks."
+              "why": "Markas tetap 5 ketika melipatgandakan pangkat 5. Hanya perubahan indeks."
             }
           ],
-          "why": "Tuliskan salinan: dua salinan yang diikuti oleh tiga salinan membuat lima salinan, sehingga indik menambahkan."
+          "why": "Tuliskan salinan: dua salinan yang diikuti oleh tiga salinan membuat lima salinan, sehingga indeks menambahkan."
         }
       },
       {
-        "heading": "Nol dan indik negatif melanjutkan pola.",
+        "heading": "Nol dan indeks negatif melanjutkan pola.",
         "paragraphs": [
-          "Untuk setiap non-nol dasar, a⁰ = 1. Bagilah dengan: hukum pembagian memberikan a⁰, sementara nilai adalah bilangan yang sama dibagi dengan sendirinya, yang 1. Misalnya 5³ ÷ 5³ = 125 ÷ 125 = 1, jadi 5⁰ = 1. Nol ke daya nol tidak didefinisikan, karena membagi dengan nol tidak memiliki makna.",
-          "Indeks negatif berarti timbal balik: a bertalenta = 1/aⁿ untuk sebuah basadalah bukan nol. hukum divisi memberikan 2² ÷ 2⁵ = 2⁻³, dan divisi yang sama adalah 4 ÷ 32 = 1/8, jadi 2⁻³ = 1/8. Kekuatan penurunan 32, 16, 8, 4, 2, 1, 1/2, 1/4 tampilkan setiap halfling suku. Indeks negatif memindahkan daya di bawah batang pecahan; ini tidak membuat nilai negatif."
+          "Untuk setiap basis bukan nol, a⁰ = 1. Hukum pembagian memberi a⁰, sedangkan nilainya adalah bilangan yang sama dibagi dengan dirinya sendiri, yaitu 1. Misalnya 5³ ÷ 5³ = 125 ÷ 125 = 1, jadi 5⁰ = 1. Nol berpangkat nol tidak terdefinisi karena membagi dengan nol tidak bermakna.",
+          "Indeks negatif berarti kebalikan: a⁻ⁿ = 1/aⁿ untuk basis bukan nol. Hukum pembagian memberi 2² ÷ 2⁵ = 2⁻³, dan 4 ÷ 32 = 1/8, jadi 2⁻³ = 1/8. Pangkat 2 turun: 32, 16, 8, 4, 2, 1, 1/2, 1/4, masing-masing setengah dari sebelumnya. Indeks negatif memindahkan pangkat ke bawah garis pecahan; ini tidak membuat nilainya negatif."
         ],
         "keyTerms": [
           "indeks negatif"
@@ -377,7 +376,7 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
           {
             "text": "−6",
             "correct": false,
-            "why": "Kali ini berlipat ganda 2 oleh −3. A indeks negatif berarti timbal balik, jadi jawabannya adalah 1/8."
+            "why": "Kali ini berlipat ganda 2 oleh −3. Sebuah indeks negatif berarti timbal balik, jadi jawabannya adalah 1/8."
           },
           {
             "text": "6",
@@ -385,12 +384,12 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
             "why": "Kali ini berlipat ganda 2 oleh 3 dan mengabaikan indeks negatif. 2⁻³ = 1/8."
           }
         ],
-        "why": "Indeks negatif berarti 1 lebih dari kekuatan positif: 1/2³ = 1/8.",
+        "why": "Indeks negatif berarti 1 lebih dari pangkat positif: 1/2³ = 1/8.",
         "rule": "Untuk setiap non-nol dasar, a⁰ = 1 dan a (dan) a (a) a (a) a (a) a (a) a) = 1/aⁿ, jadi indeks negatif berarti sebuah timbal balik daripada nilai negatif.",
         "formula": {
           "notation": "aⁿ ÷ aⁿ = a⁰ = 1\n5³ ÷ 5³ = 125 ÷ 125 = 1\n2² ÷ 2⁵ = 2⁻³ = 4 ÷ 32 = 1/8\n2⁻³ = 1/2³ = 1/8",
-          "meaning": "Pembagi kekuatan yang sama memberikan indeks nol, yang harus sama 1. Melanjutkan pengurangan di bawah nol memberikan indeks negatif, yang berarti sebuah timbal balik.",
-          "example": "Kekuatan 2 turun: 32, 16, 8, 4, 2, 1, 1/2, 1/4. Setiap langkah dibagi 2, jadi 2⁻¹ = 1/2 dan 2⁻² = 1/4; nilai tetap positif."
+          "meaning": "Pembagi pangkat yang sama memberikan indeks nol, yang harus sama 1. Melanjutkan pengurangan di bawah nol memberikan indeks negatif, yang berarti sebuah timbal balik.",
+          "example": "Pangkat 2 turun: 32, 16, 8, 4, 2, 1, 1/2, 1/4. Setiap langkah dibagi 2, jadi 2⁻¹ = 1/2 dan 2⁻² = 1/4; nilai tetap positif."
         },
         "quickGo": {
           "prompt": "Apa 4⁻²?",
@@ -408,7 +407,7 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
             {
               "text": "−8",
               "correct": false,
-              "why": "Kali ini berlipat ganda 4 oleh −2. A indeks negatif berarti kebalikan, bukan perkalian."
+              "why": "Kali ini berlipat ganda 4 oleh −2. Sebuah indeks negatif berarti kebalikan, bukan perkalian."
             },
             {
               "text": "1/8",
@@ -416,14 +415,14 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
               "why": "8 adalah 2³, tidak 4². 4² = 16, jadi 4⁻² = 1/16."
             }
           ],
-          "why": "Indeks negatif berarti 1 lebih dari kekuatan positif: 1/2³ = 1/8."
+          "why": "Indeks negatif berarti 1 lebih dari pangkat positif: 1/2³ = 1/8."
         }
       },
       {
         "heading": "Sebuah indeks pecahan adalah akar.",
         "paragraphs": [
           "Indeks pecahan berarti akar. Jika a¹⁄² × a¹⁄² = a¹, maka a¹⁄² dikalikan dengan dirinya sendiri menghasilkan a, jadi a¹⁄² = √a untuk a ≥ 0. Secara umum aᵐ⁄ⁿ = (ⁿ√a)ᵐ: penyebut pada indeks pecahan memberi akar dan pembilangnya memberi pangkat. Contohnya 16³⁄⁴ = (⁴√16)³ = 2³ = 8 dan 27²⁄³ = (³√27)² = 3² = 9. Indeks pecahan tidak berarti mengalikan dengan pecahan.",
-          "Pertama, kekuatan hanya milik dasarnya: 2x³ berarti 2 × x³, sementara (2x)³ = 8x³. Kedua, jangan gunakan hukum perkalian sebagai tambahan: a² × a³ = a⁵, tapi a² + a³ bukan a⁵. Sebagai substitusi berarti untuk menempatkan sejumlah kecil di tempat huruf dan bekerja di kedua sisi; aturan yang gagal pada = 2 bukanlah aturan."
+          "Pertama, pangkat hanya milik dasarnya: 2x³ berarti 2 × x³, sementara (2x)³ = 8x³. Kedua, jangan gunakan hukum perkalian sebagai tambahan: a² × a³ = a⁵, tapi a² + a³ bukan a⁵. Sebagai substitusi berarti untuk menempatkan sejumlah kecil di tempat huruf dan bekerja di kedua sisi; aturan yang gagal pada = 2 bukanlah aturan."
         ],
         "keyTerms": [
           "akar",
@@ -440,12 +439,12 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
           {
             "text": "8",
             "correct": false,
-            "why": "Bagian ini 16. A setengah indeks berarti akar kuadrat, bukan setengah angka."
+            "why": "Bagian ini 16. Sebuah setengah indeks berarti akar kuadrat, bukan setengah angka."
           },
           {
             "text": "256",
             "correct": false,
-            "why": "Kotak ini 16. Meningkatkan kekuatan 2 berbeda dari indeks 1/2; √16 = 4."
+            "why": "Kotak ini 16. Meningkatkan pangkat 2 berbeda dari indeks 1/2; √16 = 4."
           },
           {
             "text": "32",
@@ -454,10 +453,10 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
           }
         ],
         "why": "Indeks 1/2 berarti akar kuadrat, dan 4 × 4 = 16, jadi 16¹⁄² = 4.",
-        "rule": "Indeks fraksional mengambil akar (penghapus) dan suatu kekuatan (pembilang), dan menggantikan sejumlah kecil cek indeks yang dinyatakan.",
+        "rule": "Indeks fraksional mengambil akar (penghapus) dan suatu pangkat (pembilang), dan menggantikan sejumlah kecil cek indeks yang dinyatakan.",
         "formula": {
           "notation": "a¹⁄² = √a\naᵐ⁄ⁿ = (ⁿ√a)ᵐ\n16³⁄⁴ = (⁴√16)³ = 2³ = 8\n27²⁄³ = (³√27)² = 3² = 9",
-          "meaning": "Penyebut indeks pecahan mengatakan akar mana yang harus diambil, dan pembilang mengatakan kekuatan mana yang harus diterapkan. mengambil akar terlebih dahulu menjaga angka kecil.",
+          "meaning": "Penyebut indeks pecahan mengatakan akar mana yang harus diambil, dan pembilang mengatakan pangkat mana yang harus diterapkan. mengambil akar terlebih dahulu menjaga angka kecil.",
           "example": "16³⁄⁴ adalah 8, tidak 16 × 3/4 = 12. Ambil akar keempat dari 16 untuk mendapatkan 2, lalu kubus 2 untuk mendapatkan 8."
         },
         "quickGo": {
@@ -490,10 +489,10 @@ export const INDONESIAN_TAUGHT_05: Record<string, TaughtLesson> = {
     ],
     "summary": [
       "Dapatkah Anda menjelaskan indeks sebagai hitungan faktor berulang dan menghitung nilai daya?",
-      "Dapatkah Anda menggunakan perkalian, pembagian dan hukum kekuasaan untuk dasar yang sama dan mengatakan mengapa mereka bekerja?",
+      "Dapatkah Anda menggunakan perkalian, pembagian dan hukum pangkat untuk dasar yang sama dan mengatakan mengapa mereka bekerja?",
       "Bisa kau jelaskan kenapa a⁰ = 1 dan mengapa indeks negatif memberikan timbal balik?",
-      "Dapatkah Anda bekerja di luar indeks pecahan sebagai akar dan kekuatan?",
-      "Dapatkah Anda melihat adanya kekuatan yang salah tempat atau hukum yang salah diterapkan dan diperiksa dengan menggantikan?"
+      "Dapatkah Anda bekerja di luar indeks pecahan sebagai akar dan pangkat?",
+      "Dapatkah Anda melihat adanya pangkat yang salah tempat atau hukum yang salah diterapkan dan diperiksa dengan menggantikan?"
     ]
   }
 };
