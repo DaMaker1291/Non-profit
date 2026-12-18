@@ -88,3 +88,13 @@ to all frames and the marked-check instruction clip for the subject.
 - [ ] When the review is done, the reviewer updates `translations` with
   `status: "human-reviewed"` and their name; until then the lessons stay
   `status: "machine"` with no reviewer.
+
+## Taught-path review focus
+
+The 24 draft lessons now carry the same question-first taught path as the English and Indonesian sets: a hook, a why, four explanation sections with opening questions and quick checks, key terms and a recap. A native Vietnamese teacher should check these points first:
+
+- Every key term in the table `Taught-path key terms used in the 24 Vietnamese lessons` in `reports/VIETNAMESE_SOURCES.md`, especially the terms marked **cần người duyệt xác nhận** there and in the table above.
+- The wording of the opening questions, the four choices and the feedback lines, to make sure no choice or explanation leaks the answer or uses an unnatural calque.
+- The shortened recap questions and the section headings, which were rewritten for natural Vietnamese rather than translated word for word.
+- The figure descriptions and plan-figure captions in `lib/lesson-frame-figures-vi.ts` and `lib/lesson-plan-figures-vi.ts`, including unit names (`jun`, `vôn`, `ampe`, `ôm`) and decimal-comma notation.
+- All spoken audio, including the re-rendered taught-path clips, before any claim of human listening.

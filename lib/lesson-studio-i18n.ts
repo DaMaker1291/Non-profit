@@ -1691,6 +1691,31 @@ const ID_TAUGHT: TaughtChrome = {
   tryEach: "Coba setiap soal. Ada petunjuk bila perlu, dan jawaban tampil setelah mencoba.",
 };
 
+const VI_TAUGHT: TaughtChrome = {
+  yourTurn: "Đến lượt bạn",
+  tryThisFirst: "Hãy thử bài này trước",
+  chooseAnswer: "Chọn câu trả lời",
+  yourAnswer: "Câu trả lời của bạn",
+  rule: "Quy tắc",
+  quickGo: "Kiểm tra nhanh",
+  formula: "Công thức",
+  yes: "Đúng.",
+  notQuite: "Chưa đúng.",
+  answerIs: (answer) => `Đáp án là ${answer}.`,
+  chooseQuick: "Chọn câu trả lời để kiểm tra nhanh",
+  checkYourself: "Tự kiểm tra câu trả lời",
+  ideaOf: (n, total) => `Ý ${n} / ${total}`,
+  watchOut: "Chú ý",
+  wrongIdea: "Ý sai",
+  whyItFails: "Vì sao cách đó sai",
+  theFix: "Cách sửa",
+  step: (n) => `Bước ${n}`,
+  why: "Vì sao:",
+  answer: "Đáp án",
+  morePractice: "Luyện thêm",
+  tryEach: "Hãy thử từng bài. Có gợi ý khi cần, và đáp án hiện ra sau khi bạn thử.",
+};
+
 const HA_TAUGHT: TaughtChrome = {
   yourTurn: "Kai ne yanzu",
   tryThisFirst: "Gwada wannan da farko",
@@ -1718,5 +1743,5 @@ const HA_TAUGHT: TaughtChrome = {
 
 export function taughtChrome(language: string | undefined): TaughtChrome {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
-  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "bn" ? BN_TAUGHT : code === "ha" ? HA_TAUGHT : code === "am" ? AM_TAUGHT : code === "id" ? ID_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
+  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "bn" ? BN_TAUGHT : code === "ha" ? HA_TAUGHT : code === "am" ? AM_TAUGHT : code === "vi" ? VI_TAUGHT : code === "id" ? ID_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
 }

@@ -1,0 +1,505 @@
+import type { FigureSpec } from "./types";
+
+/** Vietnamese versions of the plan figure shown beside the Vietnamese lesson
+ *  audio. Geometry and numbers match the English and Indonesian plan figures;
+ *  only labels and captions are Vietnamese. Labels stay short for 320 px. */
+export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; readonly caption: string }> = {
+  "multiplication": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 4,
+          "label": "4"
+        }
+      ],
+      "emphasis": [
+        "12"
+      ]
+    },
+    "caption": "Bốn hàng ba chiếc ghế được vẽ thành hình chữ nhật. Diện tích là 3 × 4 = 12. Xoay hình chữ nhật giống nhau ta được 4 × 3 = 12 ghế bằng nhau nên thứ tự của các thừa số không làm thay đổi tích."
+  },
+  "negatives": {
+    "spec": {
+      "kind": "number-line",
+      "min": -6,
+      "max": 10,
+      "from": 5,
+      "to": 8
+    },
+    "caption": "Bắt đầu từ 5. Trừ −3 sẽ loại bỏ chuyển động sang trái, do đó, thay vào đó, xe sẽ di chuyển sang phải cho đến 8 - biển báo đảo ngược hướng."
+  },
+  "fractions": {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 270,
+      "label": "3/4",
+      "slices": 4
+    },
+    "caption": "Ba phần tư của một vòng tròn hoàn chỉnh. Vòng tròn hoàn chỉnh có giá trị bằng 1. Phần được tô bóng là ba trong số bốn lát bằng nhau. Một phần tư là một lát. Ba hình nêm tạo thành 3/4 và bốn hình nêm lấp đầy hình tròn."
+  },
+  "fraction-ops": {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 240,
+      "slices": 6,
+      "label": "2/3 = 4/6",
+      "showDegrees": false
+    },
+    "caption": "Hai phần ba, cắt thành phần sáu: diện tích được tô bóng bằng bốn trong số sáu lát bằng nhau, vì mỗi phần ba chia đôi sẽ tạo ra số phần gấp đôi và kích thước bằng một nửa. Vậy 2/3 = 4/6, và bây giờ 5/6 có thể được cộng trực tiếp vì cả hai đều được tính bằng phần sáu."
+  },
+  "factors-primes": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 6,
+          "label": "6"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 6,
+          "label": "6"
+        }
+      ]
+    },
+    "caption": "Hình chữ nhật 6 × 6 có diện tích 36: 6 × 6 = 36 nên 6 là ước của 36. Các cặp thừa số khác là 1 × 36, 2 × 18, 3 × 12 và 4 × 9; mỗi cặp mang lại 36 và phân tích ra thừa số nguyên tố là 2² × 3²."
+  },
+  "order-ops": {
+    "spec": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "id": "biểu thức",
+          "label": "3 + 4 × 2²",
+          "kind": "start"
+        },
+        {
+          "id": "chỉ số",
+          "label": "chỉ số đầu tiên",
+          "detail": "2² = 4"
+        },
+        {
+          "id": "nhân lên",
+          "label": "sau đó nhân",
+          "detail": "4 × 4 = 16"
+        },
+        {
+          "id": "thêm vào",
+          "label": "sau đó thêm",
+          "detail": "3 + 16 = 19",
+          "kind": "end"
+        }
+      ],
+      "edges": [
+        {
+          "from": "biểu thức",
+          "to": "chỉ số"
+        },
+        {
+          "from": "chỉ số",
+          "to": "nhân lên"
+        },
+        {
+          "from": "nhân lên",
+          "to": "thêm vào"
+        }
+      ]
+    },
+    "caption": "Thứ tự của các phép tính không chỉ là một danh sách các công thức: cùng một biểu thức mang lại 19 nếu lũy thừa được tính trước, sau đó là phép nhân, cuối cùng là phép cộng. Việc thay đổi thứ tự sẽ đưa ra một câu trả lời khác, do đó cốt truyện được vẽ từ trên xuống dưới."
+  },
+  "indices-intro": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 2,
+          "label": "x"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 2,
+          "label": "x"
+        }
+      ]
+    },
+    "caption": "Hình vuông có cạnh x có diện tích x²: x × x = x². Nhân một số có cùng cơ số sẽ cộng chỉ số, trong khi lũy thừa của lũy thừa sẽ nhân chỉ số."
+  },
+  "algebra-expressions": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 4,
+          "label": "4"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ]
+    },
+    "caption": "3(x + 4) dưới dạng diện tích: ba hàng, mỗi hàng chứa x và 4. Diện tích là 3x và 12 — 12 là hạng tử còn thiếu khi viết 3x + 4."
+  },
+  "algebra-expand": {
+    "spec": {
+      "kind": "rectangle",
+      "heightParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "widthParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 2,
+          "label": "2"
+        }
+      ]
+    },
+    "caption": "(x + 3)(x + 2) được vẽ thành bốn phần: x², 2x, 3x và 6. Hạng tử ở giữa là kết quả của hai phần chéo cộng lại với nhau; Cộng chúng lại với nhau sẽ là 5x chứ không phải 6x nên kết quả là x² + 5x + 6."
+  },
+  "linear-equations": {
+    "spec": {
+      "kind": "balance",
+      "left": {
+        "bags": 3,
+        "units": 5
+      },
+      "right": {
+        "bags": 0,
+        "units": 20
+      }
+    },
+    "caption": "3x + 5 = 20 theo tỉ lệ: một bên có ba túi và năm quả cân, mặt kia là 20 quả cân. Lấy bỏ năm quả cân bằng nhau từ hai bên, sau đó là ba túi nặng mười lăm, vậy một túi có giá trị là 5."
+  },
+  "coordinates": {
+    "spec": {
+      "kind": "axes",
+      "xMin": -1,
+      "xMax": 4,
+      "yMin": -1,
+      "yMax": 6,
+      "points": [
+        {
+          "at": [
+            0,
+            1
+          ]
+        },
+        {
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "at": [
+            2,
+            5
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "from": [
+            -1,
+            -1
+          ],
+          "to": [
+            2.5,
+            6
+          ]
+        }
+      ]
+    },
+    "caption": "y = 2x + 1 được rút ra: từ (0, 1), mỗi bước 1 về bên phải tăng thêm 2, sao cho các điểm nằm trên một đường thẳng. Đường dao động có nghĩa là tính toán sai trên biểu đồ, không phải là phát hiện mới."
+  },
+  "straight-lines": {
+    "spec": {
+      "kind": "axes",
+      "xMin": -1,
+      "xMax": 4,
+      "yMin": -3,
+      "yMax": 6,
+      "lines": [
+        {
+          "from": [
+            -1,
+            -3
+          ],
+          "to": [
+            3,
+            5
+          ]
+        }
+      ],
+      "points": [
+        {
+          "at": [
+            0,
+            -1
+          ],
+          "label": "c"
+        }
+      ],
+      "gradient": {
+        "from": [
+          1,
+          1
+        ],
+        "to": [
+          3,
+          5
+        ]
+      }
+    },
+    "caption": "y = 2x − 1 với tam giác lên-chia-xuống: 4 lên cho 2 ở bên phải, do đó hệ số góc là 4  2 = 2. Đường thẳng cắt trục tung tại c = −1, dưới 0 một bậc."
+  },
+  "quadratics": {
+    "spec": {
+      "kind": "axes",
+      "xMin": -6,
+      "xMax": 1,
+      "yMin": -2,
+      "yMax": 8,
+      "curve": {
+        "a": 1,
+        "b": 5,
+        "c": 6
+      },
+      "points": [
+        {
+          "at": [
+            -2,
+            0
+          ]
+        },
+        {
+          "at": [
+            -3,
+            0
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "from": [
+            -2.5,
+            -2
+          ],
+          "to": [
+            -2.5,
+            8
+          ],
+          "dashed": true
+        }
+      ]
+    },
+    "caption": "y = x² + 5x + 6 được rút ra từ các hệ số: đường cong cắt trục ngang ở −2 và −3, hai nghiệm được cho bởi phân tích thành nhân tử và điểm đỉnh nằm trên đường chấm chính xác ở giữa chúng. Các cặp câu trả lời không giao nhau với một trục như vậy nghĩa là đại số sai."
+  },
+  "surds": {
+    "spec": {
+      "kind": "surd-square",
+      "total": 50,
+      "parts": 25
+    },
+    "caption": "Một hình vuông có diện tích 50 được cắt thành 25 hình vuông bằng nhau: mỗi hình vuông nhỏ có diện tích 2 nên cạnh của nó là √2, hình vuông lớn gồm 5 hình vuông nhỏ trên mỗi cạnh. Do đó √50 = 5√2 - căn bậc hai là độ dài cạnh của hình vuông đã vẽ."
+  },
+  "completing-square": {
+    "spec": {
+      "kind": "rectangle",
+      "heightParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "widthParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "emphasis": [
+        "9"
+      ]
+    },
+    "caption": "x² + 6x được vẽ dưới dạng hình: một hình vuông x nhân x cộng với hai dải 3 nhân x (mỗi dải 3x), có khoảng trống ở các góc mà chúng chưa gặp nhau. Số 9 được đánh dấu là góc bao phủ nó, nên x² + 6x + 9 = (x + 3)²."
+  },
+  "electricity-circuits": {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            4,
+            8
+          ]
+        }
+      ],
+      "gradient": {
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          4,
+          8
+        ]
+      }
+    },
+    "caption": "Grafik arus–tegangan untuk resistor tetap: garisnya lurus dan melalui titik asal, jadi V sebanding dengan I. Gradien garis ini adalah hambatan (8 V ÷ 4 A = 2 Ω)."
+  },
+  "moles-calcs": {
+    "spec": {
+      "kind": "chem",
+      "variant": "mole"
+    },
+    "caption": "Một mol nước chứa 6,02 × 10²³ phân tử và có khối lượng 18 g. Một mol là số lượng hạt chứ không phải khối lượng; Khối lượng mol là cầu nối giữa việc đếm và cân đo."
+  },
+  "equations-stoich": {
+    "spec": {
+      "kind": "particles",
+      "left": [
+        {
+          "atoms": [
+            "H",
+            "H"
+          ],
+          "count": 2
+        },
+        {
+          "atoms": [
+            "ồ",
+            "ồ"
+          ],
+          "count": 1
+        }
+      ],
+      "right": [
+        {
+          "atoms": [
+            "ồ",
+            "H",
+            "H"
+          ],
+          "count": 2
+        }
+      ]
+    },
+    "caption": "2H₂ + O₂ → 2H₂O ở dạng hạt. Bên trái: hai phân tử hydro (bốn nguyên tử H) và một phân tử oxy (hai nguyên tử O). Đúng: hai phân tử nước, mỗi phân tử có một O và hai H - lại là bốn H và hai O. Các nguyên tử chỉ được sắp xếp lại chứ không được tạo ra; hệ số 2 nhân đôi số lượng PHÂN TỬ nên số lượng nguyên tử không thay đổi."
+  },
+  "energy-changes": {
+    "spec": {
+      "kind": "energy-profile",
+      "reaction": "H₂ + Cl₂ → 2HCl",
+      "activation": 150,
+      "delta": -185
+    },
+    "caption": "Giản đồ phản ứng cho H₂ + Cl₂ → 2HCl, sơ đồ và ngoài thang đo. Trục tung là năng lượng; R đánh dấu các chất phản ứng và P đánh dấu các sản phẩm. Đỉnh là trạng thái chuyển tiếp và Eₐ là năng lượng hoạt hóa - rào cản mà va chạm phải vượt qua. P nhỏ hơn R nên entanpy của sản phẩm nhỏ hơn: ΔH âm và phản ứng tỏa nhiệt. Rào cản được tạo ra chỉ để thể hiện một ý tưởng chứ không phải một giá trị có thể đo lường được."
+  },
+  "cells": {
+    "spec": {
+      "kind": "cell",
+      "variant": "plant"
+    },
+    "caption": "Tế bào thực vật, có sơ đồ và không theo tỉ lệ. 1 nhân tế bào, chứa ADN; 2 tế bào chất, nơi xảy ra nhiều phản ứng; 3 không bào lớn, cố định, chứa đầy dịch tế bào; 4 lục lạp, chứa diệp lục; 5 ty thể, nơi hô hấp hiếu khí giải phóng năng lượng; 6 thành tế bào xenlulozơ, nằm ngoài màng. Thành tế bào cung cấp hình dạng và hỗ trợ; màng bên trong là một màng thấm chọn lọc điều chỉnh những gì đi vào và những gì đi ra ngoài."
+  },
+  "photosynthesis": {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 10,
+      "yMin": 0,
+      "yMax": 8,
+      "xLabel": "cường độ ánh sáng",
+      "yLabel": "tốc độ quang hợp",
+      "points": [
+        {
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            2,
+            3
+          ]
+        },
+        {
+          "at": [
+            4,
+            5
+          ]
+        },
+        {
+          "at": [
+            6,
+            6
+          ]
+        },
+        {
+          "at": [
+            8,
+            6
+          ]
+        },
+        {
+          "at": [
+            10,
+            6
+          ]
+        }
+      ]
+    },
+    "caption": "Tốc độ quang hợp so với cường độ ánh sáng. Các điểm tăng lên miễn là ánh sáng là yếu tố giới hạn, sau đó chững lại: sau đó các yếu tố khác, chẳng hạn như cacbon đioxit hoặc nhiệt độ, xác định giới hạn trên."
+  }
+};
+
+export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
+  conceptId: string,
+  figure: T | null | undefined,
+): T | { readonly spec: FigureSpec; readonly caption: string } | null | undefined {
+  if (!figure) return figure;
+  return VIETNAMESE_PLAN_FIGURES[conceptId] ?? figure;
+}

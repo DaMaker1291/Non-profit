@@ -20938,6 +20938,7 @@ console.log("▸ Vietnamese draft lessons");
   const assessment = require("../.verify/lesson-assessment.js");
   const frames = require("../.verify/lesson-audio-frames.js");
   const audioConfig = require("../.verify/lesson-audio-config.js");
+  const verify = require("../.verify/lesson-verify.js");
   const fs = require("node:fs");
   const path = require("node:path");
   const expected = [
@@ -21112,10 +21113,11 @@ console.log("▸ Vietnamese draft lessons");
   const viHtmlSource = fs.readFileSync(path.join(process.cwd(), "lib/lesson-html.tsx"), "utf8");
   ok(
     viConceptsPage.includes('lessonLang === "vi" ? "Cách dùng bài học này"') &&
-      viConceptsPage.includes('lessonLang === "vi" ? undefined : frameFigureFor(c.id, lessonLang)') &&
-      viHtmlSource.includes('language === "vi" ? undefined : frameFigureFor(conceptId, language)') &&
+      viConceptsPage.includes('frameFigureFor(c.id, lessonLang)') &&
+      viHtmlSource.includes('frameFigureFor(conceptId, language)') &&
+      viHtmlSource.includes("vietnamesePlanFigure") &&
       viHtmlSource.includes("bài học tiếng Việt (bản nháp)"),
-    "Vietnamese pages do not show the English frame-figure description or English lesson title",
+    "Vietnamese pages use the localized frame figure, plan figure and Vietnamese lesson title",
   );
   ok(
     answer.parseNumericInput("123") === 123 &&
@@ -21158,6 +21160,65 @@ console.log("▸ Vietnamese draft lessons");
   ok(
     Boolean(report) && Object.keys(report.droppedCharacters ?? {}).every((ch) => !/[0-9]/.test(ch)),
     "no digit is dropped from Vietnamese audio speech",
+  );
+  const viFrameFigures = require("../.verify/lesson-frame-figures-vi.js");
+  const viPlanFigures = require("../.verify/lesson-plan-figures-vi.js");
+  ok(
+    expected.every((cid) => Boolean(viFrameFigures.VIETNAMESE_FRAME_FIGURES[cid]) && /[a-z]/.test(viFrameFigures.VIETNAMESE_FRAME_FIGURES[cid].description)),
+    "every Vietnamese lesson has a localized frame figure with a Vietnamese description",
+  );
+  ok(
+    Object.keys(viFrameFigures.VIETNAMESE_FRAME_FIGURES).length === 24,
+    "the Vietnamese frame figure set has 24 entries",
+  );
+  ok(
+    expected.every((cid) => {
+      const plan = viPlanFigures.vietnamesePlanFigure(cid, { spec: { kind: "none" }, caption: "x" });
+      return Boolean(plan) && (!viPlanFigures.VIETNAMESE_PLAN_FIGURES[cid] || /[a-z]/.test(viPlanFigures.VIETNAMESE_PLAN_FIGURES[cid].caption));
+    }),
+    "every Vietnamese plan figure is localized with a Vietnamese caption",
+  );
+  let viTaughtProblems = [];
+  for (const lesson of vi.VIETNAMESE_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      viTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) viTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) viTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) viTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) viTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) viTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) viTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    viTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    viTaughtProblems.length === 0,
+    `every Vietnamese draft has the full question-first taught path${viTaughtProblems.length ? `: ${viTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const viTermDocs = `${fs.readFileSync("reports/VIETNAMESE_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/VIETNAMESE_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const viMissingTerms = new Set();
+  for (const lesson of vi.VIETNAMESE_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!viTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) viMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    viMissingTerms.size === 0,
+    `every Vietnamese taught key term is recorded in reports/VIETNAMESE_SOURCES.md or reports/VIETNAMESE_REVIEW.md${viMissingTerms.size ? `: ${[...viMissingTerms].slice(0, 12).join(", ")}` : ""}`,
   );
 }
 

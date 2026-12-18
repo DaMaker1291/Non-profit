@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: expanding single and double brackets, collecting like terms, factorising quadratic expressions and the difference of two squares",
-    "level": "Key Stage 3 to GCSE",
+    "reference": "Toán GCSE, đại số: khai triển dấu ngoặc đơn và kép, thu gọn hạng tử đồng dạng, phân tích thành nhân tử biểu thức bậc hai và hiệu hai bình phương",
+    "level": "THCS đến GCSE",
     "note": "Scope cited against the published GCSE mathematics subject content. The lesson derives the expansion from an area model and writes all examples, practice, assessment and transfer tasks itself. No specification, textbook or examination text is reproduced."
   },
   "declaredStatus": "draft",

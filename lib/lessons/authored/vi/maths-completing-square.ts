@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: completing the square, turning points and solving quadratic equations",
-    "level": "Key Stage 4, Higher",
+    "reference": "Toán GCSE, đại số: hoàn thành bình phương, điểm đỉnh và giải phương trình bậc hai",
+    "level": "THPT, Nâng cao",
     "note": "Scope cited against the published GCSE mathematics subject content. The patio model, examples, practice, assessment, transfer and retrieval are original to OpenMind. No specification, textbook or examination text is reproduced."
   },
   "declaredStatus": "draft",

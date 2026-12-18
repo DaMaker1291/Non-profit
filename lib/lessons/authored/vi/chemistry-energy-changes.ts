@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.1.0",
   "subject": "chemistry",
   "curriculum": {
-    "reference": "GCSE Chemistry, energy changes: exothermic and endothermic reactions, bond energies, reaction profiles and calorimetry",
-    "level": "Key Stage 3 to GCSE",
+    "reference": "Hóa học GCSE, biến đổi năng lượng: phản ứng tỏa nhiệt và thu nhiệt, năng lượng liên kết, giản đồ phản ứng và phép đo nhiệt lượng",
+    "level": "THCS đến GCSE",
     "note": "Scope cited against the published subject content for energy changes. All explanations, examples, practice items and assessments are original; no specification text, examination question or mark scheme is reproduced."
   },
   "declaredStatus": "draft",

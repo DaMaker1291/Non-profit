@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: negative numbers, ordering and the four operations",
-    "level": "Key Stage 3 to GCSE",
+    "reference": "Toán GCSE, số: số âm, thứ tự và bốn phép tính",
+    "level": "THCS đến GCSE",
     "note": "Objective phrased against the published subject content; no specification text is reproduced."
   },
   "declaredStatus": "draft",

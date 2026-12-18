@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: notation, collecting like terms and expanding brackets",
-    "level": "Key Stage 3 to GCSE Foundation",
+    "reference": "Toán GCSE, đại số: kí hiệu, thu gọn hạng tử đồng dạng và khai triển dấu ngoặc",
+    "level": "THCS đến GCSE Nền tảng",
     "note": "Scope cited against the published GCSE mathematics subject content. No specification or textbook text is reproduced."
   },
   "declaredStatus": "draft",

@@ -28,7 +28,8 @@ import { studioChrome, taughtChrome } from "@/lib/lesson-studio-i18n";
 import { lessonUi } from "@/lib/lesson-ui-i18n";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
-import { vietnameseTitleFor } from "@/lib/lessons/authored/vi";
+import { vietnameseNextLesson, vietnameseTitleFor } from "@/lib/lessons/authored/vi";
+import { vietnamesePlanFigure } from "@/lib/lesson-plan-figures-vi";
 import { spanishNextLesson, spanishTitleFor } from "@/lib/lessons/authored/es";
 import { frenchNextLesson, frenchTitleFor } from "@/lib/lessons/authored/fr";
 import { portugueseNextLesson, portugueseTitleFor } from "@/lib/lessons/authored/pt";
@@ -379,7 +380,7 @@ function frameMarkup(frame: StoryboardFrame, language: string, chrome: ReturnTyp
 
 export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   const conceptId = lesson.conceptId;
-  const studio = lessonStudioFor(lesson, language, language === "vi" ? undefined : frameFigureFor(conceptId, language));
+  const studio = lessonStudioFor(lesson, language, frameFigureFor(conceptId, language));
   const chrome = studioChrome(language);
 
   const framesHtml = studio.frames.map((frame) => frameMarkup(frame, studio.language, chrome));
@@ -478,8 +479,10 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
                     ? amharicNextLesson(conceptId)?.conceptId ?? null
                     : language === "id"
                       ? indonesianNextLesson(conceptId)?.conceptId ?? null
-                      : navigation?.next?.id ?? null;
-  const nextHref = nextLessonId ? `/concepts/${nextLessonId}${language === "es" ? "?lang=es" : language === "fr" ? "?lang=fr" : language === "pt" ? "?lang=pt" : language === "sw" ? "?lang=sw" : language === "ar" ? "?lang=ar" : language === "hi" ? "?lang=hi" : language === "bn" ? "?lang=bn" : language === "ha" ? "?lang=ha" : language === "am" ? "?lang=am" : language === "id" ? "?lang=id" : ""}` : null;
+                      : language === "vi"
+                        ? vietnameseNextLesson(conceptId)?.conceptId ?? null
+                        : navigation?.next?.id ?? null;
+  const nextHref = nextLessonId ? `/concepts/${nextLessonId}${language === "es" ? "?lang=es" : language === "fr" ? "?lang=fr" : language === "pt" ? "?lang=pt" : language === "sw" ? "?lang=sw" : language === "ar" ? "?lang=ar" : language === "hi" ? "?lang=hi" : language === "bn" ? "?lang=bn" : language === "ha" ? "?lang=ha" : language === "am" ? "?lang=am" : language === "id" ? "?lang=id" : language === "vi" ? "?lang=vi" : ""}` : null;
   const nextTitle = nextLessonId
     ? language === "es"
       ? spanishTitleFor(nextLessonId) ?? ctitle("es", nextLessonId)
@@ -501,7 +504,9 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
                       ? amharicTitleFor(nextLessonId) ?? ctitle("am", nextLessonId)
                       : language === "id"
                         ? indonesianTitleFor(nextLessonId) ?? ctitle("id", nextLessonId)
-                        : navigation?.next?.title ?? ""
+                        : language === "vi"
+                          ? vietnameseTitleFor(nextLessonId) ?? ctitle("vi", nextLessonId)
+                          : navigation?.next?.title ?? ""
     : "";
   const passPercent = Math.round(PUBLIC_REVIEW_THRESHOLD * 100);
   const resultTemplates = assessmentResultTemplates(language);
@@ -518,7 +523,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     nextLabel: nextLessonLabel(language),
   };
 
-  const audioFigure = audioFigureFor(lesson, language === "ar" ? arabicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "hi" ? hindiPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "bn" ? bengaliPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "ha" ? hausaPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "am" ? amharicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "id" ? indonesianPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "en" || language === "es" || language === "fr" || language === "pt" || language === "sw" ? planFor(conceptId)?.figure ?? null : null);
+  const audioFigure = audioFigureFor(lesson, language === "ar" ? arabicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "hi" ? hindiPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "bn" ? bengaliPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "ha" ? hausaPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "am" ? amharicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "id" ? indonesianPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "vi" ? vietnamesePlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "en" || language === "es" || language === "fr" || language === "pt" || language === "sw" ? planFor(conceptId)?.figure ?? null : null);
   const audioFrames = isAudioSubject(lesson.subject) && hasRecordedAudio(language) && audioFigure
     ? audioFramesFor(lesson, audioFigure, language)
     : [];
@@ -541,7 +546,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   const chromeData = {
     taughtYes: taughtLabels.yes,
     taughtNo: taughtLabels.notQuite,
-    taughtAnswerPrefix: language === "es" ? "La respuesta es " : language === "fr" ? "La réponse est " : language === "pt" ? "A resposta é " : language === "sw" ? "Jibu ni " : language === "ar" ? "الإجابة هي " : language === "hi" ? "उत्तर " : language === "bn" ? "উত্তর " : language === "ha" ? "Amsar ita ce " : language === "am" ? "መልሱ " : language === "id" ? "Jawabannya " : "The answer is ",
+    taughtAnswerPrefix: language === "es" ? "La respuesta es " : language === "fr" ? "La réponse est " : language === "pt" ? "A resposta é " : language === "sw" ? "Jibu ni " : language === "ar" ? "الإجابة هي " : language === "hi" ? "उत्तर " : language === "bn" ? "উত্তর " : language === "ha" ? "Amsar ita ce " : language === "am" ? "መልሱ " : language === "id" ? "Jawabannya " : language === "vi" ? "Đáp án là " : "The answer is ",
     title: chrome.title,
     lead: chrome.lead,
     listenRecap: chrome.listenRecap,

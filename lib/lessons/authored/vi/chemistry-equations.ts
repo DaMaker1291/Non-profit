@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "chemistry",
   "curriculum": {
-    "reference": "GCSE Chemistry, quantitative chemistry: chemical equations and the mole",
-    "level": "Key Stage 3 to GCSE",
+    "reference": "Hóa học GCSE, hóa học định lượng: phương trình hóa học và số mol",
+    "level": "THCS đến GCSE",
     "note": "Scope cited against the published subject content; no specification text reproduced."
   },
   "declaredStatus": "draft",

@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "biology",
   "curriculum": {
-    "reference": "GCSE Biology, bioenergetics: photosynthesis and limiting factors",
-    "level": "Key Stage 3 to GCSE",
+    "reference": "Sinh học GCSE, năng lượng sinh học: quang hợp và các yếu tố giới hạn",
+    "level": "THCS đến GCSE",
     "note": "Scope cited against the published subject content; no specification text reproduced."
   },
   "declaredStatus": "draft",

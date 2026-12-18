@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: prime numbers, factors, multiples, common factors, common multiples, ƯCLN, BCNN and prime factorisation",
-    "level": "Key Stage 2 to Key Stage 3",
+    "reference": "Toán GCSE, số: số nguyên tố, ước, bội, ước chung, bội chung, ƯCLN, BCNN và phân tích ra thừa số nguyên tố",
+    "level": "Tiểu học đến THCS",
     "note": "Objective phrased against the published subject content; no specification text is reproduced."
   },
   "declaredStatus": "draft",

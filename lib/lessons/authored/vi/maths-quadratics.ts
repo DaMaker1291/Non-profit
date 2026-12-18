@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.1.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: quadratic equations and graphs",
-    "level": "Key Stage 4, GCSE Higher",
+    "reference": "Toán GCSE, đại số: phương trình bậc hai và đồ thị",
+    "level": "THPT, GCSE Nâng cao",
     "note": "Scope cited against the published GCSE mathematics subject content. No specification or textbook text is reproduced."
   },
   "declaredStatus": "draft",

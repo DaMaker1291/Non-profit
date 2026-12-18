@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: solving linear equations",
-    "level": "Key Stage 3 to GCSE",
+    "reference": "Toán GCSE, đại số: giải phương trình bậc nhất",
+    "level": "THCS đến GCSE",
     "note": "Scope cited against the published GCSE mathematics subject content. No specification or textbook text is reproduced."
   },
   "declaredStatus": "draft",

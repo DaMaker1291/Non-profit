@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.1.1",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: fractions",
-    "level": "Key Stage 3 to Foundation GCSE",
+    "reference": "Toán GCSE, số: phân số",
+    "level": "THCS đến GCSE Nền tảng",
     "note": "Objective phrased against the published subject content. No specification text is reproduced."
   },
   "declaredStatus": "draft",

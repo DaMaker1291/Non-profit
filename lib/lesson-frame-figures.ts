@@ -22,6 +22,7 @@ import { BENGALI_FRAME_FIGURES } from "./lesson-frame-figures-bn";
 import { HAUSA_FRAME_FIGURES } from "./lesson-frame-figures-ha";
 import { AMHARIC_FRAME_FIGURES } from "./lesson-frame-figures-am";
 import { INDONESIAN_FRAME_FIGURES } from "./lesson-frame-figures-id";
+import { VIETNAMESE_FRAME_FIGURES } from "./lesson-frame-figures-vi";
 
 /** Two prices side by side: the same cut, a different starting amount. */
 export interface PriceCardsSpec {
@@ -1539,5 +1540,6 @@ export function frameFigureFor(conceptId: string, language = "en"): FrameFigure 
   if (language === "ha") return HAUSA_FRAME_FIGURES[conceptId] ?? FRAME_FIGURES[conceptId];
   if (language === "am") return AMHARIC_FRAME_FIGURES[conceptId] ?? FRAME_FIGURES[conceptId];
   if (language === "id") return INDONESIAN_FRAME_FIGURES[conceptId] ?? FRAME_FIGURES[conceptId];
+  if (language === "vi") return VIETNAMESE_FRAME_FIGURES[conceptId] ?? FRAME_FIGURES[conceptId];
   return FRAME_FIGURES[conceptId];
 }

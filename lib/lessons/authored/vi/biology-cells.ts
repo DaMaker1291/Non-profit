@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "biology",
   "curriculum": {
-    "reference": "GCSE Biology, cell biology: cell structure, specialised cells and surface area",
-    "level": "Key Stage 3 to GCSE",
+    "reference": "Sinh học GCSE, sinh học tế bào: cấu trúc tế bào, tế bào chuyên hóa và diện tích bề mặt",
+    "level": "THCS đến GCSE",
     "note": "Scope cited against the published subject content; no specification text is reproduced."
   },
   "declaredStatus": "draft",
@@ -92,8 +92,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "figure": {
         "spec": {
           "kind": "venn",
-          "labelA": "Tế bào động vật",
-          "labelB": "Tế bào thực vật",
+          "labelA": "Động vật",
+          "labelB": "Thực vật",
           "onlyA": 0,
           "onlyB": 3,
           "both": 4,

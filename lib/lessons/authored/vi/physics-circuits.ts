@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "physics",
   "curriculum": {
-    "reference": "GCSE Physics, electricity: current, potential difference and resistance",
-    "level": "Key Stage 3 to GCSE",
+    "reference": "Vật lí GCSE, điện: cường độ dòng điện, hiệu điện thế và điện trở",
+    "level": "THCS đến GCSE",
     "note": "Scope cited from the published subject content; no specification text reproduced."
   },
   "declaredStatus": "draft",

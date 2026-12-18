@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra and graphs: coordinates in all four quadrants, straight-line graphs, and the intersection of two lines",
-    "level": "Key Stage 3 to GCSE Foundation",
+    "reference": "Toán GCSE, đại số và đồ thị: tọa độ trong bốn góc phần tư, đồ thị đường thẳng và giao điểm của hai đường thẳng",
+    "level": "THCS đến GCSE Nền tảng",
     "note": "Scope cited against the published GCSE mathematics subject content. No specification, textbook or commercial lesson text is reproduced."
   },
   "declaredStatus": "draft",

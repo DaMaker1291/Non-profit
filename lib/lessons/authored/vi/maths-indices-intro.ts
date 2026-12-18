@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: integer and fractional indices, roots, and the laws of indices for multiplying and dividing powers",
-    "level": "Key Stage 3 to GCSE Foundation and Higher",
+    "reference": "Toán GCSE, số: lũy thừa nguyên và phân số, căn, quy tắc lũy thừa khi nhân và chia",
+    "level": "THCS đến GCSE Nền tảng và Nâng cao",
     "note": "Scope cited against the published GCSE mathematics subject content for number. The lesson derives the laws rather than asking for recall, and keeps the same-base condition explicit. No specification, textbook or commercial lesson text is reproduced."
   },
   "declaredStatus": "draft",

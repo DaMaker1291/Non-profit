@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra and graphs: straight-line graphs, gradient, intercept, equations of lines, parallel and perpendicular lines, and rates of change",
-    "level": "Key Stage 3 to GCSE",
+    "reference": "Toán GCSE, đại số và đồ thị: đồ thị đường thẳng, hệ số góc, tung độ gốc, phương trình đường thẳng, đường song song và vuông góc, tốc độ thay đổi",
+    "level": "THCS đến GCSE",
     "note": "Scope cited against the published GCSE mathematics subject content. All explanations, examples, practice, assessment and the tariff comparison are original. No specification text or examination question is reproduced."
   },
   "declaredStatus": "draft",

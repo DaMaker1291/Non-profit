@@ -858,6 +858,50 @@ for (const subject of SUBJECTS) {
 const idInstructions = CFG.markedCheckInstructions("maths", "id");
 ok(/Ini adalah ujian bertanda/.test(idInstructions), "Indonesian audio: marked-check instructions are in Indonesian");
 
+// ── 2l. Vietnamese taught lessons: frame rules and Vietnamese audio ──
+ok(CFG.hasRecordedAudio("vi"), "Vietnamese audio: vi is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "vi") === "/audio/vi/maths/place-value/start.m4a", "Vietnamese audio: path is under /audio/vi");
+const VII = require("../.verify/lessons/authored/vi/index.js");
+let vietnameseReport = null;
+try { vietnameseReport = JSON.parse(readFileSync(join(ROOT, "audit", "vietnamese-audio.json"), "utf8")); } catch { vietnameseReport = null; }
+ok(Boolean(vietnameseReport), "Vietnamese audio: audit/vietnamese-audio.json exists");
+let vietnameseLessons = 0;
+let vietnameseFrames = 0;
+for (const lesson of VII.VIETNAMESE_LESSONS) {
+  vietnameseLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `vi/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "vi");
+  vietnameseFrames += frames.length;
+  ok(frames.length >= 12, `vi/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `vi/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `vi/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(frame.audio.startsWith(`/audio/vi/${lesson.subject}/`), `${where}: audio is a checked-in Vietnamese public file`);
+    const file = publicFile(frame.audio);
+    ok(existsSync(file), `${where}: audio exists in the build (${frame.audio})`);
+    if (existsSync(file)) { const size = statSync(file).size; bytes += size; ok(size > 0, `${where}: audio is not empty`); }
+    ok(frame.speech.length > 0, `${where}: has spoken text`);
+    ok(/[a-z0-9]/i.test(frame.speech), `${where}: the spoken text has readable characters`);
+    const row = vietnameseReport?.frames?.[where];
+    ok(Boolean(row?.bytes), `${where}: appears in the Vietnamese audio audit`);
+  }
+  ok(bytes > 0 && bytes < 2.5 * 1024 * 1024, `vi/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB`);
+}
+ok(vietnameseLessons === 24, `Vietnamese audio: all 24 draft lessons are checked (${vietnameseLessons})`);
+ok(vietnameseFrames >= vietnameseLessons * 12, `Vietnamese audio: the sequence is complete (${vietnameseFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "vi"));
+  ok(existsSync(audioFile), `vi/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "vi")})`);
+  const row = vietnameseReport?.frames?.[`vi/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.bytes), `vi/${subject}: the instruction clip appears in the Vietnamese audit`);
+}
+const viInstructions = CFG.markedCheckInstructions("maths", "vi");
+ok(/Đây là bài kiểm tra có chấm điểm/.test(viInstructions), "Vietnamese audio: marked-check instructions are in Vietnamese");
+
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);
 for (const question of C.CHEMISTRY_PLACEMENT) {

@@ -83,6 +83,7 @@ import { bengaliPlanFigure } from "@/lib/lesson-plan-figures-bn";
 import { hausaPlanFigure } from "@/lib/lesson-plan-figures-ha";
 import { amharicPlanFigure } from "@/lib/lesson-plan-figures-am";
 import { indonesianPlanFigure } from "@/lib/lesson-plan-figures-id";
+import { vietnamesePlanFigure } from "@/lib/lesson-plan-figures-vi";
 import { ProbabilitySimulation } from "@/components/probability-simulation";
 import { ProbabilityVennActivity } from "@/components/probability-venn-activity";
 import { ProbabilityTreeActivity } from "@/components/probability-tree-activity";
@@ -391,7 +392,7 @@ export default function ConceptPage() {
     (teachLang === "sw" ? swahiliLesson : teachLang === "fr" ? frenchLesson : teachLang === "pt" ? portugueseLesson : null);
   // Derived once per lesson/language, not on every one-second session tick.
   const studio = useMemo(
-    () => (authoredLesson ? lessonStudioFor(authoredLesson, teachLang, teachLang === "vi" ? undefined : frameFigureFor(conceptId, teachLang)) : null),
+    () => (authoredLesson ? lessonStudioFor(authoredLesson, teachLang, frameFigureFor(conceptId, teachLang)) : null),
     [authoredLesson, teachLang, conceptId],
   );
   /** THE CONTENT-PLATFORM DOCUMENT, WHERE ONE EXISTS. It is separate from the
@@ -1001,7 +1002,7 @@ export default function ConceptPage() {
   // THE PICTURE A FRAME CARRIES. The plan's own figure when it has one; for the
   // seven maths plans that deliberately have none, the lesson's authored
   // representation figure. Nothing is drawn and no lesson word is changed.
-  const audioFigure = authoredLesson ? audioFigureFor(authoredLesson, teachLang === "en" ? plan?.figure ?? null : teachLang === "sw" ? swahiliPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "ar" ? arabicPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "hi" ? hindiPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "bn" ? bengaliPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "ha" ? hausaPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "am" ? amharicPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "id" ? indonesianPlanFigure(conceptId, plan?.figure ?? null) : null) : null;
+  const audioFigure = authoredLesson ? audioFigureFor(authoredLesson, teachLang === "en" ? plan?.figure ?? null : teachLang === "sw" ? swahiliPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "ar" ? arabicPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "hi" ? hindiPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "bn" ? bengaliPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "ha" ? hausaPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "am" ? amharicPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "id" ? indonesianPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "vi" ? vietnamesePlanFigure(conceptId, plan?.figure ?? null) : null) : null;
   // WHAT WE KNOW about this concept, from the LEDGER's projection — the same
   // rows Mind and the evidence record read, so "Application: Developing" means
   // the identical thing on all three surfaces. Null while the ledger is in
@@ -1088,10 +1089,7 @@ export default function ConceptPage() {
         ) : teachLang === "id" ? (
           <span lang="id">{ui.draftNoticeId}</span>
         ) : teachLang === "vi" ? (
-          <>
-            <span lang="vi">{ui.draftNoticeVi}</span>{" "}
-            <span lang="en">{ui.draftNoticeViEn}</span>
-          </>
+          <span lang="vi">{ui.draftNoticeVi}</span>
         ) : teachLang === "am" ? (
           <span lang="am">{ui.draftNoticeAm}</span>
         ) : teachLang === "ha" ? (

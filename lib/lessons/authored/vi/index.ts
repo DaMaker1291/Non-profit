@@ -1,4 +1,5 @@
 import type { AuthoredLesson } from "../../../lesson-contract";
+import { applyVietnameseTaughtPath } from "./taught";
 
 import { VIETNAMESE_LESSON as PLACE_VALUE } from "./place-value";
 import { VIETNAMESE_LESSON as MULTIPLICATION } from "./multiplication";
@@ -61,7 +62,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   PHOTOSYNTHESIS,
 ];
 
-export const VIETNAMESE_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS;
+export const VIETNAMESE_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map(applyVietnameseTaughtPath);
 
 export const VIETNAMESE_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   VIETNAMESE_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),
@@ -104,4 +105,46 @@ export function vietnameseLessonFor(conceptId: string): AuthoredLesson | null {
 
 export function vietnameseTitleFor(conceptId: string): string | null {
   return VIETNAMESE_TITLES[conceptId] ?? null;
+}
+
+
+export const VIETNAMESE_BLURBS: Readonly<Record<string, string>> = {
+  "place-value": "Giá trị của một chữ số tùy vào vị trí của nó.",
+  "multiplication": "Cộng nhiều nhóm bằng nhau lại.",
+  "negatives": "Các số dưới 0 và cách tính với chúng.",
+  "fractions": "Các phần bằng nhau của một vật; so sánh hai số.",
+  "fraction-ops": "Cộng, trừ, nhân và chia phân số.",
+  "factors-primes": "Ước, bội, phân tích ra thừa số nguyên tố, ƯCLN và BCNN.",
+  "decimals": "Phần mười và phần trăm viết bằng giá trị theo vị trí.",
+  "percentages": "Phần của một trăm: so sánh, đổi và tính.",
+  "order-ops": "Thứ tự thực hiện phép tính cho mọi biểu thức.",
+  "indices-intro": "Lũy thừa, số mũ và quy tắc nhân, chia.",
+  "algebra-expressions": "Chữ thay cho số chưa biết và biến.",
+  "algebra-expand": "Khai triển dấu ngoặc và làm ngược lại.",
+  "linear-equations": "Tìm số chưa biết bằng phép tính ngược.",
+  "coordinates": "Điểm trên mặt phẳng; đường thẳng là hình của phương trình.",
+  "straight-lines": "Hệ số góc và tung độ gốc: y = mx + c.",
+  "quadratics": "Giải phương trình bậc hai.",
+  "surds": "Căn không hoàn hảo và các quy tắc của chúng.",
+  "completing-square": "Biến biểu thức thành bình phương hoàn chỉnh.",
+  "electricity-circuits": "Cường độ dòng điện, hiệu điện thế và điện trở.",
+  "moles-calcs": "Số mol, khối lượng mol và tính toán hóa học.",
+  "equations-stoich": "Cân bằng phương trình hóa học và tính số mol.",
+  "energy-changes": "Entanpi, biến đổi nhiệt và giản đồ năng lượng.",
+  "cells": "Các bộ phận của tế bào và chức năng.",
+  "photosynthesis": "Quá trình cây tạo thức ăn nhờ ánh sáng.",
+};
+
+export function vietnameseNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = VIETNAMESE_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? VIETNAMESE_LESSONS[index + 1] ?? null : null;
+}
+
+export function vietnamesePreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = VIETNAMESE_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? VIETNAMESE_LESSONS[index - 1] ?? null : null;
+}
+
+export function vietnameseBlurbFor(conceptId: string): string | null {
+  return VIETNAMESE_BLURBS[conceptId] ?? null;
 }

@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: order of operations, brackets and powers",
-    "level": "Key Stage 2 to Key Stage 3",
+    "reference": "Toán GCSE, số: thứ tự thực hiện phép tính, dấu ngoặc và lũy thừa",
+    "level": "Tiểu học đến THCS",
     "note": "Objective phrased against the published subject content; no specification text is reproduced."
   },
   "declaredStatus": "draft",

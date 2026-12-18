@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: place value and the number system",
-    "level": "Key Stage 2 to Key Stage 3",
+    "reference": "Toán GCSE, số: giá trị theo vị trí và hệ thống số",
+    "level": "Tiểu học đến THCS",
     "note": "Objective phrased against the published subject content; no specification text is reproduced."
   },
   "declaredStatus": "draft",

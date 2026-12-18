@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: percentages, percentage change and reverse percentages",
-    "level": "Key Stage 2 to Key Stage 4",
+    "reference": "Toán GCSE, số: tỉ số phần trăm, phần trăm thay đổi và phần trăm ngược",
+    "level": "Tiểu học đến THPT",
     "note": "Objective phrased against the published subject content; no specification text is reproduced."
   },
   "declaredStatus": "draft",

@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "chemistry",
   "curriculum": {
-    "reference": "GCSE Chemistry, quantitative chemistry: the mole, relative formula mass, concentration, reacting masses and limiting reactants",
-    "level": "Key Stage 4 / GCSE",
+    "reference": "Hóa học GCSE, hóa học định lượng: số mol, khối lượng công thức tương đối, nồng độ, khối lượng phản ứng và chất phản ứng giới hạn",
+    "level": "THPT / GCSE",
     "note": "Scope cited against published GCSE subject content for quantitative chemistry. Every explanation, example, practice item and assessment is original; no specification text, examination question or mark scheme is reproduced."
   },
   "declaredStatus": "draft",

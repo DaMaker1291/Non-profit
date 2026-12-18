@@ -84,7 +84,9 @@ export function gradeStructuredAssessment(
                   ? localizeStructuredHausa(grade)
                   : language === "am"
                     ? localizeStructuredAmharic(grade)
-                    : language === "id"
+                    : language === "vi"
+                      ? localizeStructuredVietnamese(grade)
+                      : language === "id"
                       ? localizeStructuredIndonesian(grade)
                       : grade;
 }
@@ -518,6 +520,53 @@ function localizeStructuredAmharic(grade: StructuredGrade): StructuredGrade {
         ...criterion,
         label: labelAm(criterion.label),
         why: whyAm(criterion.why),
+      })),
+    })),
+  };
+}
+
+/** Vietnamese localiser for the generic structured-feedback text. Authored
+ *  Vietnamese labels pass through unchanged. */
+function localizeStructuredVietnamese(grade: StructuredGrade): StructuredGrade {
+  const exact: Record<string, string> = {
+    "correct answer": "đáp án đúng",
+    "No answer was given.": "Không có câu trả lời nào.",
+    "The answer is correct.": "Đáp án đúng.",
+    "The answer is not correct.": "Đáp án chưa đúng.",
+    "No working was shown, so the method mark could not be awarded.":
+      "Không trình bày cách làm nên không thể cho điểm phương pháp.",
+    "This cell was left blank.": "Ô này bỏ trống.",
+    "The value in this cell is correct.": "Giá trị trong ô này đúng.",
+    "The value in this cell is not correct.": "Giá trị trong ô này chưa đúng.",
+    "This cell is not correct.": "Ô này chưa đúng.",
+  };
+  const whyVi = (why: string): string => {
+    if (exact[why]) return exact[why];
+    const missingUnit = /^The answer is missing its unit \((.+)\)\.$/.exec(why);
+    if (missingUnit) return `Đáp án thiếu đơn vị (${missingUnit[1]}).`;
+    const workingShows = /^The working shows (.+)\.$/.exec(why);
+    if (workingShows) return `Cách làm cho thấy ${workingShows[1]}.`;
+    const workingMismatch = /^The working does not match a form of (.+) this question can check\.$/.exec(why);
+    if (workingMismatch) return `Cách làm không khớp với dạng ${workingMismatch[1]} mà bài này có thể kiểm tra.`;
+    const includes = /^The response includes (.+)\.$/.exec(why);
+    if (includes) return `Câu trả lời có ${includes[1]}.`;
+    const notIncludes = /^The response does not include (.+)\.$/.exec(why);
+    if (notIncludes) return `Câu trả lời không có ${notIncludes[1]}.`;
+    return why;
+  };
+  const labelVi = (label: string): string => {
+    if (exact[label]) return exact[label];
+    const cell = /^cell (\d+)$/.exec(label);
+    return cell ? `ô ${cell[1]}` : label;
+  };
+  return {
+    ...grade,
+    parts: grade.parts.map((part) => ({
+      ...part,
+      criteria: part.criteria.map((criterion) => ({
+        ...criterion,
+        label: labelVi(criterion.label),
+        why: whyVi(criterion.why),
       })),
     })),
   };

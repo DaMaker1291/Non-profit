@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: decimals and decimal place value",
-    "level": "Key Stage 3 to GCSE Higher",
+    "reference": "Toán GCSE, số: số thập phân và giá trị theo vị trí của số thập phân",
+    "level": "THCS đến GCSE Nâng cao",
     "note": "Objective phrased against the published subject content; no specification text is reproduced."
   },
   "declaredStatus": "draft",

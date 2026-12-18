@@ -459,3 +459,34 @@ Vietnamese teacher speaking to a 15-year-old.
 5. All spoken audio, pronunciation of Vietnamese diacritics and regional accent,
    and any dropped characters recorded in `audit/vietnamese-audio.json`.
 6. No learning gain may be claimed until learner testing is done.
+
+## Taught-path key terms used in the 24 Vietnamese lessons
+
+Each row lists the Vietnamese key terms that appear in the taught path for that concept. They are the terms a native Vietnamese teacher should check first; the source table above records where each family of terms came from.
+
+| Concept | Vietnamese key terms in the taught path |
+| --- | --- |
+| `place-value` | giá trị vị trí, tách số, chữ số, cột, phần mười, phần trăm, dấu thập phân, giữ chỗ |
+| `multiplication` | thừa số, tích, mảng, tính chất giao hoán, tách số, tính chất phân phối, phương pháp lưới, nhớ, tích riêng, dịch chuyển, mô hình diện tích, số nhân, chữ số thập phân, ước lượng |
+| `negatives` | số âm, trục số, vị trí, hướng, trừ, thừa số, tích, mẫu số chung, nghịch đảo, tử số |
+| `fractions` | tử số, mẫu số, phân số đơn vị, phân số bằng nhau, mẫu số chung, rút gọn, ước chung, phân số lớn hơn 1, hỗn số, trục số, số thập phân, phần trăm, dấu thập phân |
+| `fraction-ops` | mẫu số, tử số, mẫu số chung, phân số bằng nhau, bội chung nhỏ nhất, nghịch đảo, phân số nhỏ hơn 1, số bị chia, hỗn số, phân số lớn hơn 1 |
+| `factors-primes` | ước, bội, số nguyên tố, hợp số, phân tích ra thừa số nguyên tố, cây thừa số, kí hiệu lũy thừa, ước chung lớn nhất, bội chung nhỏ nhất, ƯCLN, BCNN, ước chung, bội chung |
+| `decimals` | dấu thập phân, phần mười, phần trăm, chữ số thập phân, số 0 ở cuối, giữ chỗ, tích, thừa số, hữu hạn, tuần hoàn, thừa số nguyên tố, mẫu số, số thập phân vô hạn tuần hoàn, số hữu tỉ, tử số |
+| `percentages` | phần trăm, mẫu số, toàn thể, số thập phân, số nhân, tỉ số phần trăm ngược, liên tiếp |
+| `order-ops` | thứ tự thực hiện phép tính, phép tính, tích, dấu ngoặc, lũy thừa, cơ số, từ trái sang phải, thay, nhóm |
+| `indices-intro` | cơ số, số mũ, hệ số, quy tắc lũy thừa, lũy thừa, cùng cơ số, không xác định, nghịch đảo, số mũ âm, căn, số mũ phân số, thay |
+| `algebra-expressions` | hệ số, biến, ẩn, biểu thức, hạng tử, hạng tử đồng dạng, rút gọn, hằng số, khai triển, dấu ngoặc, nhân tử, thay, tính giá trị, chu vi |
+| `algebra-expand` | tính chất phân phối, khai triển, hạng tử, hạng tử chéo, hệ số, hạng tử đồng dạng, phân tích thành nhân tử, tích, tổng, hiệu hai bình phương |
+| `linear-equations` | phương trình, biểu thức, phép toán ngược, cân bằng, hệ số, thứ tự ngược lại, thu gọn, khai triển, dấu ngoặc, nghiệm, phép thay |
+| `coordinates` | gốc tọa độ, góc phần tư, tọa độ, phương trình, bảng giá trị, đường thẳng, đường thẳng ngang, đường thẳng đứng, trục, giao điểm, hệ phương trình, các trục |
+| `straight-lines` | hệ số góc, độ cao chia độ dài ngang, tốc độ thay đổi, tung độ gốc, hoành độ gốc, song song, vuông góc, giao điểm, độ dịch chuyển |
+| `quadratics` | bậc hai, parabol, nghiệm, biệt thức, tính chất tích bằng 0, phân tích thành nhân tử, phương trình bậc nhất, hằng số, hoàn thành bình phương, điểm đỉnh, đỉnh, trục đối xứng |
+| `surds` | căn thức, số vô tỉ, căn bậc hai, quy tắc nhân căn, số chính phương, thừa số, căn thức đồng dạng, hệ số, rút gọn, trục căn thức ở mẫu, mẫu số, biểu thức liên hợp |
+| `completing-square` | bình phương hoàn chỉnh, hoàn thành bình phương, hệ số, dạng bình phương, hằng số, khai triển, điểm đỉnh, đỉnh, giá trị nhỏ nhất, giá trị lớn nhất, trục đối xứng, căn bậc hai, công thức nghiệm của phương trình bậc hai, nghiệm |
+| `electricity-circuits` | cường độ dòng điện, điện tích, ampe, ampe kế, hiệu điện thế, vôn, vôn kế, điện trở, ôm, nhiệt điện trở, điốt, nối tiếp, song song, điện trở tương đương |
+| `moles-calcs` | mol, hằng số Avogadro, khối lượng phân tử tương đối, khối lượng mol, nồng độ mol, đềximét khối, tỉ lệ mol, hệ số, phương trình cân bằng, chất phản ứng hết, chất dư, thương |
+| `equations-stoich` | phương trình hóa học cân bằng, bảo toàn, hệ số, chỉ số, mol, chất phản ứng hết, chất dư, số Avogadro, khối lượng phân tử tương đối |
+| `energy-changes` | entanpi, tỏa nhiệt, thu nhiệt, ΔH, entanpi liên kết, phép đo nhiệt lượng, nhiệt dung riêng, năng lượng hoạt hóa, chất xúc tác |
+| `cells` | màng tế bào, tế bào chất, bào quan, nhân tế bào, ti thể, thành tế bào, xenlulozơ, không bào, lục lạp, diệp lục, chuyên hóa, lõm hai mặt, huyết sắc tố, diện tích bề mặt, thể tích, trao đổi |
+| `photosynthesis` | quang hợp, lục lạp, diệp lục, glucozơ, yếu tố giới hạn, biến tính, tối ưu, hô hấp, điểm bù, trao đổi ròng, phép thử công bằng, đối chứng |

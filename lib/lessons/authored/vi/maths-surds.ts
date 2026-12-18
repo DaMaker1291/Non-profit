@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: surds, simplifying square roots, adding and multiplying surds, and rationalising denominators",
-    "level": "Key Stage 4 to GCSE Higher",
+    "reference": "Toán GCSE, số: căn thức, rút gọn căn bậc hai, cộng và nhân căn thức, trục căn thức ở mẫu",
+    "level": "THPT đến GCSE Nâng cao",
     "note": "Scope cited against the published GCSE mathematics subject content. All explanations, examples, practice, assessment and the exact-area transfer are original. No specification, textbook or examination text is reproduced."
   },
   "declaredStatus": "draft",

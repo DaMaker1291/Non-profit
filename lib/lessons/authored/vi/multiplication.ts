@@ -8,8 +8,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: multiplication and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
+    "reference": "Toán GCSE, số: phép nhân và cách viết phép nhân",
+    "level": "Tiểu học đến THCS",
     "note": "Objective phrased against the published subject content; no specification text is reproduced."
   },
   "declaredStatus": "draft",

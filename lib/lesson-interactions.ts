@@ -40,6 +40,7 @@ function criterion(
   const ha = language === "ha";
   const am = language === "am";
   const idLang = language === "id";
+  const viLang = language === "vi";
   const detail = given && given.trim()
     ? expected
       ? es
@@ -60,6 +61,8 @@ function criterion(
                 ? `${why} “${given.trim()}” ብለዋል፤ የተፃፈው መልስ “${expected}” ነው።`
                 : idLang
                 ? `${why} Anda menjawab “${given.trim()}”; jawaban acuan adalah “${expected}”.`
+                : viLang
+                ? `${why} Bạn trả lời “${given.trim()}”; đáp án mẫu là “${expected}”.`
                 : fr
               ? `${why} Tu as répondu « ${given.trim()} » ; la réponse attendue est « ${expected} ».`
               : `${why} You gave “${given.trim()}”; the authored answer is “${expected}”.`
@@ -81,6 +84,8 @@ function criterion(
                 ? `${why} “${given.trim()}” ብለዋል።`
                 : idLang
                 ? `${why} Anda menjawab “${given.trim()}”.`
+                : viLang
+                ? `${why} Bạn trả lời “${given.trim()}”.`
                 : fr
               ? `${why} Tu as répondu « ${given.trim()} ».`
               : `${why} You gave “${given.trim()}”.`
@@ -102,6 +107,8 @@ function criterion(
               ? `${why} ምንም አልገባም።`
               : idLang
               ? `${why} Tidak ada yang dimasukkan.`
+              : viLang
+              ? `${why} Không có nội dung nào được nhập.`
               : fr
             ? `${why} Aucune réponse n'a été saisie.`
             : `${why} Nothing was entered.`;
@@ -160,6 +167,7 @@ export function gradeGapFill(item: AssessmentItem, answers: InteractionPayload, 
   const ha = language === "ha";
   const am = language === "am";
   const idLang = language === "id";
+  const viLang = language === "vi";
   const criteria = spec.gaps.map((gap, index) => {
     const given = normaliseAnswer(answers[index] ?? "");
     const accepted = gap.accepted.map(normaliseAnswer);
@@ -184,6 +192,9 @@ export function gradeGapFill(item: AssessmentItem, answers: InteractionPayload, 
     // Indonesian accepted keys may include English spelling as well as Indonesian,
     // so do not print an expected key that could read as English.
     const expectedForIndonesian = idLang ? undefined : gap.accepted[0];
+    // Vietnamese accepted keys may include English spelling too; do not print a
+    // key that could read as English inside a Vietnamese sentence.
+    const expectedForVietnamese = viLang ? undefined : gap.accepted[0];
     return criterion(
       `gap-${gap.id}`,
       gap.label,
@@ -206,11 +217,13 @@ export function gradeGapFill(item: AssessmentItem, answers: InteractionPayload, 
             ? "ይህ ክፍተት እንደ ሙሉ መልስ ይመዘናል፤ ቁልፍ ቃል ይዟል በማለት አይደለም።"
             : idLang
             ? "Celah ini dinilai sebagai jawaban utuh, bukan dari ada tidaknya kata kunci."
+            : viLang
+            ? "Ô này được chấm như một câu trả lời trọn vẹn, không dựa vào việc có từ khóa hay không."
             : fr
             ? "Cet emplacement est noté comme une réponse complète, et non selon la présence d'un mot-clé."
             : "This gap is marked as a whole answer, not by whether it contains a keyword."),
       answers[index],
-      ar ? expectedForArabic : hi ? expectedForHindi : bn ? expectedForBengali : ha ? expectedForHausa : am ? expectedForAmharic : idLang ? expectedForIndonesian : gap.accepted[0],
+      ar ? expectedForArabic : hi ? expectedForHindi : bn ? expectedForBengali : ha ? expectedForHausa : am ? expectedForAmharic : idLang ? expectedForIndonesian : viLang ? expectedForVietnamese : gap.accepted[0],
       language,
     );
   });
@@ -233,6 +246,7 @@ export function gradeMatching(item: AssessmentItem, answers: InteractionPayload,
   const ha = language === "ha";
   const am = language === "am";
   const idLang = language === "id";
+  const viLang = language === "vi";
   let answered = 0;
   const criteria = spec.left.map((left, index) => {
     const given = answers[index] ?? "";
@@ -244,7 +258,7 @@ export function gradeMatching(item: AssessmentItem, answers: InteractionPayload,
       `match-${left.id}`,
       `${left.text} → ${wanted?.text ?? expected}`,
       given === expected,
-      es ? "Cada pareja gana su propia marca." : pt ? "Cada par ganha seu próprio ponto." : sw ? "Kila jozi inapata alama yake." : ar ? "كل زوج يحصل على علامته." : hi ? "हर जोड़ी को उसका अपना अंक मिलता है।" : bn ? "প্রতিটি জোড়া নিজের নম্বর পায়।" : ha ? "Kowane haɗi yana samun alamar kansa." : am ? "እያንዳንዱ ጥንድ የራሱን ነጥብ ያገኛል።" : idLang ? "Setiap pasangan mendapat nilainya sendiri." : fr ? "Chaque paire gagne son propre point." : "Each pairing earns its own mark.",
+      es ? "Cada pareja gana su propia marca." : pt ? "Cada par ganha seu próprio ponto." : sw ? "Kila jozi inapata alama yake." : ar ? "كل زوج يحصل على علامته." : hi ? "हर जोड़ी को उसका अपना अंक मिलता है।" : bn ? "প্রতিটি জোড়া নিজের নম্বর পায়।" : ha ? "Kowane haɗi yana samun alamar kansa." : am ? "እያንዳንዱ ጥንድ የራሱን ነጥብ ያገኛል።" : idLang ? "Setiap pasangan mendapat nilainya sendiri." : viLang ? "Mỗi cặp được tính điểm riêng." : fr ? "Chaque paire gagne son propre point." : "Each pairing earns its own mark.",
       chosen?.text,
       wanted?.text,
       language,
@@ -269,13 +283,14 @@ export function gradeOrdering(item: AssessmentItem, answers: InteractionPayload,
   const ha = language === "ha";
   const am = language === "am";
   const idLang = language === "id";
+  const viLang = language === "vi";
   const criteria = spec.correctOrder.map((id, position) => {
     const entry = spec.items.find((candidate) => candidate.id === id);
     const givenId = answers[position] ?? "";
     const given = spec.items.find((candidate) => candidate.id === givenId);
     return criterion(
       `order-${id}`,
-      es ? `Posición ${position + 1}: ${entry?.text ?? id}` : pt ? `Posição ${position + 1}: ${entry?.text ?? id}` : sw ? `Nafasi ${position + 1}: ${entry?.text ?? id}` : ar ? `الموضع ${position + 1}: ${entry?.text ?? id}` : hi ? `स्थान ${position + 1}: ${entry?.text ?? id}` : bn ? `স্থান ${position + 1}: ${entry?.text ?? id}` : am ? `ቦታ ${position + 1}: ${entry?.text ?? id}` : idLang ? `Posisi ${position + 1}: ${entry?.text ?? id}` : fr ? `Position ${position + 1} : ${entry?.text ?? id}` : `Position ${position + 1}: ${entry?.text ?? id}`,
+      es ? `Posición ${position + 1}: ${entry?.text ?? id}` : pt ? `Posição ${position + 1}: ${entry?.text ?? id}` : sw ? `Nafasi ${position + 1}: ${entry?.text ?? id}` : ar ? `الموضع ${position + 1}: ${entry?.text ?? id}` : hi ? `स्थान ${position + 1}: ${entry?.text ?? id}` : bn ? `স্থান ${position + 1}: ${entry?.text ?? id}` : am ? `ቦታ ${position + 1}: ${entry?.text ?? id}` : idLang ? `Posisi ${position + 1}: ${entry?.text ?? id}` : viLang ? `Vị trí ${position + 1}: ${entry?.text ?? id}` : fr ? `Position ${position + 1} : ${entry?.text ?? id}` : `Position ${position + 1}: ${entry?.text ?? id}`,
       givenId === id,
       es
         ? "Se otorga un punto por cada elemento colocado en su posición correcta."
@@ -295,6 +310,8 @@ export function gradeOrdering(item: AssessmentItem, answers: InteractionPayload,
             ? "በትክክለኛው ቦታ ለተዘጋጀው ክፍል አንድ ነጥብ ይሰጣል።"
             : idLang
             ? "Satu nilai diberikan untuk setiap bagian yang diletakkan di posisi yang benar."
+            : viLang
+            ? "Mỗi vị trí đúng được tính một điểm."
             : fr
             ? "Un point est accordé pour chaque élément placé à la bonne position."
             : "One mark is awarded for each item placed in its correct position.",
@@ -322,6 +339,7 @@ export function gradeDiagram(item: AssessmentItem, answers: InteractionPayload, 
   const ha = language === "ha";
   const am = language === "am";
   const idLang = language === "id";
+  const viLang = language === "vi";
   let answered = 0;
   const criteria = spec.labels.map((label, index) => {
     const given = answers[index] ?? "";
@@ -330,13 +348,13 @@ export function gradeDiagram(item: AssessmentItem, answers: InteractionPayload, 
     const wanted = spec.targets.find((target) => target.id === label.targetId);
     const describe = (id?: string) => {
       const position = spec.targets.findIndex((target) => target.id === id);
-      return position >= 0 ? `${es ? "posición" : pt ? "posição" : sw ? "nafasi" : ar ? "موضع" : hi ? "स्थान" : bn ? "স্থান" : ha ? "matsayi" : am ? "ቦታ" : idLang ? "posisi" : "position"} ${position + 1}` : id ?? "";
+      return position >= 0 ? `${es ? "posición" : pt ? "posição" : sw ? "nafasi" : ar ? "موضع" : hi ? "स्थान" : bn ? "স্থান" : ha ? "matsayi" : am ? "ቦታ" : idLang ? "posisi" : viLang ? "vị trí" : "position"} ${position + 1}` : id ?? "";
     };
     return criterion(
       `diagram-${label.id}`,
       `${label.text} → ${describe(label.targetId)}`,
       given === label.targetId,
-      es ? "Cada etiqueta gana su propia marca." : pt ? "Cada etiqueta ganha seu próprio ponto." : sw ? "Kila lebo inapata alama yake." : ar ? "كل تسمية تحصل على علامتها." : hi ? "हर लेबल को उसका अपना अंक मिलता है।" : bn ? "প্রতিটি লেবেল নিজের নম্বর পায়।" : ha ? "Kowace alama tana samun alamar kanta." : am ? "እያንዳንዱ መለያ የራሱን ነጥብ ያገኛል።" : idLang ? "Setiap label mendapat nilainya sendiri." : fr ? "Chaque étiquette gagne son propre point." : "Each label earns its own mark.",
+      es ? "Cada etiqueta gana su propia marca." : pt ? "Cada etiqueta ganha seu próprio ponto." : sw ? "Kila lebo inapata alama yake." : ar ? "كل تسمية تحصل على علامتها." : hi ? "हर लेबल को उसका अपना अंक मिलता है।" : bn ? "প্রতিটি লেবেল নিজের নম্বর পায়।" : ha ? "Kowace alama tana samun alamar kanta." : am ? "እያንዳንዱ መለያ የራሱን ነጥብ ያገኛል።" : idLang ? "Setiap label mendapat nilainya sendiri." : viLang ? "Mỗi nhãn được tính điểm riêng." : fr ? "Chaque étiquette gagne son propre point." : "Each label earns its own mark.",
       describe(given),
       describe(label.targetId),
       language,

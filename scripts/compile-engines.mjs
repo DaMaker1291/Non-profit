@@ -563,6 +563,8 @@ export const ENGINE_SOURCES = [
   "lib/lesson-frame-figures-am.ts",
   "lib/lesson-plan-figures-id.ts",
   "lib/lesson-frame-figures-id.ts",
+  "lib/lesson-plan-figures-vi.ts",
+  "lib/lesson-frame-figures-vi.ts",
   "lib/lessons/authored/bn/index.ts",
   "lib/lessons/authored/ha/index.ts",
   "lib/lessons/authored/am/index.ts",
