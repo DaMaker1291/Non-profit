@@ -814,6 +814,50 @@ ok(!/[\dA-Za-z\u0600-\u06FF\u0900-\u097F\u0980-\u09FF×÷→√%]/.test(N.spoken
 ok(N.spokenTextAm("3 × 4 = 12").includes("ሶስት ጊዜ አራት እኩል ነው አስር ሁለት"), "Amharic speech: formula words are spoken in Amharic");
 ok(/[\u1200-\u137F]/.test(N.spokenTextAm("የቦታ እሴት 452")) && !/times|minus/.test(N.spokenTextAm("የቦታ እሴት 452 × 2")), "Amharic speech: prose stays Ethiopic and symbols become Amharic words");
 
+// ── 2k. Indonesian taught lessons: frame rules and Indonesian audio ──
+ok(CFG.hasRecordedAudio("id"), "Indonesian audio: id is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "id") === "/audio/id/maths/place-value/start.m4a", "Indonesian audio: path is under /audio/id");
+const IDD = require("../.verify/lessons/authored/id/index.js");
+let indonesianReport = null;
+try { indonesianReport = JSON.parse(readFileSync(join(ROOT, "audit", "indonesian-audio.json"), "utf8")); } catch { indonesianReport = null; }
+ok(Boolean(indonesianReport), "Indonesian audio: audit/indonesian-audio.json exists");
+let indonesianLessons = 0;
+let indonesianFrames = 0;
+for (const lesson of IDD.INDONESIAN_LESSONS) {
+  indonesianLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `id/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "id");
+  indonesianFrames += frames.length;
+  ok(frames.length >= 12, `id/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `id/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `id/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(frame.audio.startsWith(`/audio/id/${lesson.subject}/`), `${where}: audio is a checked-in Indonesian public file`);
+    const file = publicFile(frame.audio);
+    ok(existsSync(file), `${where}: audio exists in the build (${frame.audio})`);
+    if (existsSync(file)) { const size = statSync(file).size; bytes += size; ok(size > 0, `${where}: audio is not empty`); }
+    ok(frame.speech.length > 0, `${where}: has spoken text`);
+    ok(/[a-z0-9]/i.test(frame.speech), `${where}: the spoken text has readable characters`);
+    const row = indonesianReport?.frames?.[where];
+    ok(Boolean(row?.bytes), `${where}: appears in the Indonesian audio audit`);
+  }
+  ok(bytes > 0 && bytes < 2.5 * 1024 * 1024, `id/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB`);
+}
+ok(indonesianLessons === 24, `Indonesian audio: all 24 draft lessons are checked (${indonesianLessons})`);
+ok(indonesianFrames >= indonesianLessons * 12, `Indonesian audio: the sequence is complete (${indonesianFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "id"));
+  ok(existsSync(audioFile), `id/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "id")})`);
+  const row = indonesianReport?.frames?.[`id/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.bytes), `id/${subject}: the instruction clip appears in the Indonesian audit`);
+}
+const idInstructions = CFG.markedCheckInstructions("maths", "id");
+ok(/Ini adalah ujian bertanda/.test(idInstructions), "Indonesian audio: marked-check instructions are in Indonesian");
+
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);
 for (const question of C.CHEMISTRY_PLACEMENT) {

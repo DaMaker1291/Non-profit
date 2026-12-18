@@ -40,9 +40,11 @@ import { hindiPlanFigure } from "@/lib/lesson-plan-figures-hi";
 import { bengaliNextLesson, bengaliTitleFor } from "@/lib/lessons/authored/bn";
 import { hausaNextLesson, hausaTitleFor } from "@/lib/lessons/authored/ha";
 import { amharicNextLesson, amharicTitleFor } from "@/lib/lessons/authored/am";
+import { indonesianNextLesson, indonesianTitleFor } from "@/lib/lessons/authored/id";
 import { bengaliPlanFigure } from "@/lib/lesson-plan-figures-bn";
 import { hausaPlanFigure } from "@/lib/lesson-plan-figures-ha";
 import { amharicPlanFigure } from "@/lib/lesson-plan-figures-am";
+import { indonesianPlanFigure } from "@/lib/lesson-plan-figures-id";
 import { ctitle } from "@/lib/content-i18n";
 import { assessmentItemMarks, isGradable, orderedAssessmentItems } from "@/lib/lesson-assessment";
 import { assessmentIntro, assessmentResultTemplates, nextLessonLabel } from "@/lib/lesson-assessment-i18n";
@@ -474,8 +476,10 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
                   ? hausaNextLesson(conceptId)?.conceptId ?? null
                   : language === "am"
                     ? amharicNextLesson(conceptId)?.conceptId ?? null
-                    : navigation?.next?.id ?? null;
-  const nextHref = nextLessonId ? `/concepts/${nextLessonId}${language === "es" ? "?lang=es" : language === "fr" ? "?lang=fr" : language === "pt" ? "?lang=pt" : language === "sw" ? "?lang=sw" : language === "ar" ? "?lang=ar" : language === "hi" ? "?lang=hi" : language === "bn" ? "?lang=bn" : language === "ha" ? "?lang=ha" : language === "am" ? "?lang=am" : ""}` : null;
+                    : language === "id"
+                      ? indonesianNextLesson(conceptId)?.conceptId ?? null
+                      : navigation?.next?.id ?? null;
+  const nextHref = nextLessonId ? `/concepts/${nextLessonId}${language === "es" ? "?lang=es" : language === "fr" ? "?lang=fr" : language === "pt" ? "?lang=pt" : language === "sw" ? "?lang=sw" : language === "ar" ? "?lang=ar" : language === "hi" ? "?lang=hi" : language === "bn" ? "?lang=bn" : language === "ha" ? "?lang=ha" : language === "am" ? "?lang=am" : language === "id" ? "?lang=id" : ""}` : null;
   const nextTitle = nextLessonId
     ? language === "es"
       ? spanishTitleFor(nextLessonId) ?? ctitle("es", nextLessonId)
@@ -495,7 +499,9 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
                     ? hausaTitleFor(nextLessonId) ?? ctitle("ha", nextLessonId)
                     : language === "am"
                       ? amharicTitleFor(nextLessonId) ?? ctitle("am", nextLessonId)
-                      : navigation?.next?.title ?? ""
+                      : language === "id"
+                        ? indonesianTitleFor(nextLessonId) ?? ctitle("id", nextLessonId)
+                        : navigation?.next?.title ?? ""
     : "";
   const passPercent = Math.round(PUBLIC_REVIEW_THRESHOLD * 100);
   const resultTemplates = assessmentResultTemplates(language);
@@ -512,7 +518,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     nextLabel: nextLessonLabel(language),
   };
 
-  const audioFigure = audioFigureFor(lesson, language === "ar" ? arabicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "hi" ? hindiPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "bn" ? bengaliPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "ha" ? hausaPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "am" ? amharicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "en" || language === "es" || language === "fr" || language === "pt" || language === "sw" ? planFor(conceptId)?.figure ?? null : null);
+  const audioFigure = audioFigureFor(lesson, language === "ar" ? arabicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "hi" ? hindiPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "bn" ? bengaliPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "ha" ? hausaPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "am" ? amharicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "id" ? indonesianPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "en" || language === "es" || language === "fr" || language === "pt" || language === "sw" ? planFor(conceptId)?.figure ?? null : null);
   const audioFrames = isAudioSubject(lesson.subject) && hasRecordedAudio(language) && audioFigure
     ? audioFramesFor(lesson, audioFigure, language)
     : [];
@@ -535,7 +541,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   const chromeData = {
     taughtYes: taughtLabels.yes,
     taughtNo: taughtLabels.notQuite,
-    taughtAnswerPrefix: language === "es" ? "La respuesta es " : language === "fr" ? "La réponse est " : language === "pt" ? "A resposta é " : language === "sw" ? "Jibu ni " : language === "ar" ? "الإجابة هي " : language === "hi" ? "उत्तर " : language === "bn" ? "উত্তর " : language === "ha" ? "Amsar ita ce " : language === "am" ? "መልሱ " : "The answer is ",
+    taughtAnswerPrefix: language === "es" ? "La respuesta es " : language === "fr" ? "La réponse est " : language === "pt" ? "A resposta é " : language === "sw" ? "Jibu ni " : language === "ar" ? "الإجابة هي " : language === "hi" ? "उत्तर " : language === "bn" ? "উত্তর " : language === "ha" ? "Amsar ita ce " : language === "am" ? "መልሱ " : language === "id" ? "Jawabannya " : "The answer is ",
     title: chrome.title,
     lead: chrome.lead,
     listenRecap: chrome.listenRecap,

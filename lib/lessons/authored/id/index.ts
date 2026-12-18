@@ -1,4 +1,5 @@
 import type { AuthoredLesson } from "../../../lesson-contract";
+import { applyIndonesianTaughtPath } from "./taught";
 
 import { INDONESIAN_LESSON as PLACE_VALUE } from "./place-value";
 import { INDONESIAN_LESSON as MULTIPLICATION } from "./multiplication";
@@ -61,7 +62,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   PHOTOSYNTHESIS,
 ];
 
-export const INDONESIAN_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS;
+export const INDONESIAN_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map(applyIndonesianTaughtPath);
 
 export const INDONESIAN_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   INDONESIAN_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),
@@ -104,4 +105,46 @@ export function indonesianLessonFor(conceptId: string): AuthoredLesson | null {
 
 export function indonesianTitleFor(conceptId: string): string | null {
   return INDONESIAN_TITLES[conceptId] ?? null;
+}
+
+
+export const INDONESIAN_BLURBS: Readonly<Record<string, string>> = {
+  "place-value": "Nilai sebuah angka ditentukan oleh tempatnya.",
+  multiplication: "Menjumlahkan kelompok yang sama berulang kali.",
+  negatives: "Bilangan di bawah nol dan cara menghitungnya.",
+  fractions: "Bagian yang sama dari satu keseluruhan; perbandingan dua bilangan.",
+  "fraction-ops": "Menambah, mengurangi, mengalikan dan membagi pecahan.",
+  "factors-primes": "Faktor, kelipatan, faktorisasi prima, FPB dan KPK.",
+  decimals: "Persepuluhan dan perseratusan ditulis dengan nilai tempat.",
+  percentages: "Bagian dari seratus: membandingkan, mengubah dan menghitung.",
+  "order-ops": "Urutan operasi untuk semua ekspresi.",
+  "indices-intro": "Indeks, pangkat dan hukum perkalian serta pembagian.",
+  "algebra-expressions": "Huruf untuk bilangan yang belum diketahui dan variabel.",
+  "algebra-expand": "Menjabarkan tanda kurung — dan kebalikannya.",
+  "linear-equations": "Menemukan yang belum diketahui dengan operasi kebalikan.",
+  coordinates: "Titik pada bidang; garis sebagai gambar persamaan.",
+  "straight-lines": "Gradien dan titik potong: y = mx + c.",
+  quadratics: "Menyelesaikan persamaan kuadrat.",
+  surds: "Akar yang tidak sempurna dan hukumnya.",
+  "completing-square": "Mengubah ekspresi menjadi kuadrat sempurna.",
+  "electricity-circuits": "Arus listrik, tegangan dan hambatan.",
+  "moles-calcs": "Mol, massa molar dan perhitungan kimia.",
+  "equations-stoich": "Menyetarakan persamaan kimia dan menghitung mol.",
+  "energy-changes": "Entalpi, perubahan panas dan diagram energi.",
+  cells: "Bagian sel dan fungsinya.",
+  photosynthesis: "Proses tumbuhan membuat makanan dengan cahaya.",
+};
+
+export function indonesianNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = INDONESIAN_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? INDONESIAN_LESSONS[index + 1] ?? null : null;
+}
+
+export function indonesianPreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = INDONESIAN_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? INDONESIAN_LESSONS[index - 1] ?? null : null;
+}
+
+export function indonesianBlurbFor(conceptId: string): string | null {
+  return INDONESIAN_BLURBS[conceptId] ?? null;
 }

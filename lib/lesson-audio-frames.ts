@@ -232,11 +232,11 @@ export function audioFramesFor(lesson: AuthoredLesson, planFigure: FigureInput, 
     // words. The English-only spokenText pass would otherwise turn them into
     // English words such as "times" and "two".
     const rawSpeech = line([frame.caption, notationForSpeech].filter(Boolean).join(". "));
-    const speech = vi ? rawSpeech : hi ? spokenTextHi(rawSpeech) : bn ? spokenTextBn(rawSpeech) : ha ? spokenTextHa(rawSpeech) : am ? spokenTextAm(rawSpeech) : ar ? spokenTextAr(rawSpeech) : es ? spokenTextEs(rawSpeech) : sw ? spokenTextSw(rawSpeech) : pt ? spokenTextPt(rawSpeech) : fr ? spokenTextFr(rawSpeech) : spokenText(rawSpeech);
+    const speech = vi || id ? rawSpeech : hi ? spokenTextHi(rawSpeech) : bn ? spokenTextBn(rawSpeech) : ha ? spokenTextHa(rawSpeech) : am ? spokenTextAm(rawSpeech) : ar ? spokenTextAr(rawSpeech) : es ? spokenTextEs(rawSpeech) : sw ? spokenTextSw(rawSpeech) : pt ? spokenTextPt(rawSpeech) : fr ? spokenTextFr(rawSpeech) : spokenText(rawSpeech);
     return {
       ...frame,
       figure,
-      speech: speech || (vi ? line(frame.caption) : hi ? spokenTextHi(frame.caption) : bn ? spokenTextBn(frame.caption) : ha ? spokenTextHa(frame.caption) : am ? spokenTextAm(frame.caption) : ar ? spokenTextAr(frame.caption) : es ? spokenTextEs(frame.caption) : sw ? spokenTextSw(frame.caption) : pt ? spokenTextPt(frame.caption) : fr ? spokenTextFr(frame.caption) : spokenText(frame.caption)),
+      speech: speech || (vi || id ? line(frame.caption) : hi ? spokenTextHi(frame.caption) : bn ? spokenTextBn(frame.caption) : ha ? spokenTextHa(frame.caption) : am ? spokenTextAm(frame.caption) : ar ? spokenTextAr(frame.caption) : es ? spokenTextEs(frame.caption) : sw ? spokenTextSw(frame.caption) : pt ? spokenTextPt(frame.caption) : fr ? spokenTextFr(frame.caption) : spokenText(frame.caption)),
       audio: lessonAudioPath(lesson.subject, lesson.conceptId, frame.id, language),
     };
   });

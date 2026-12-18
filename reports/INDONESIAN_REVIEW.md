@@ -89,3 +89,15 @@ English term in brackets helps or hurts.
    `id_ID/news_tts/medium` (CC BY-NC-SA 4.0) and is **unplayed by a human**. A
    reviewer should listen before classroom use and check how numbers, symbols,
    Latin letters and the captions with dropped parentheses sound.
+
+
+## Taught edition, audio, figures, wiring and checks (18 December 2026)
+
+**Status: machine draft, still not reviewed by a native Indonesian-speaking teacher.** The taught paths, audio, figures and interface wiring do not change that status. Every Indonesian lesson still carries a `machine` translation record, no reviewer, and the draft notice; no learning gain is claimed.
+
+- **Taught paths:** all 24 lessons now carry a full question-first taught path (`lib/lessons/authored/id/taught-01.ts` … `taught-12.ts`, wired by `applyIndonesianTaughtPath`): an opening problem, worked reasoning, a rule, an optional formula panel only where the English lesson has one, a quick check and a recap. The taught text was machine-translated from the English taught paths with Helsinki-NLP opus-mt-en-id and aligned to the terms in `reports/INDONESIAN_SOURCES.md`; the teacher must rewrite awkward idioms. New terms are recorded in `reports/INDONESIAN_SOURCES.md` for confirmation.
+- **Audio:** the 530 clips under `public/audio/id/` use the existing piper Indonesian voice `rhasspy/piper-voices/id_ID/news_tts/medium` (CC BY-NC-SA 4.0, non-commercial). The existing set was measured and decoded cleanly; clips whose taught hook/recap text changed were re-rendered with the same voice. No clip was played aloud; a native speaker must listen.
+- **Figures:** 24 frame figures and 21 plan figures carry Indonesian labels and captions matching the English and Amharic geometry and numbers.
+- **Wiring:** Indonesian pages use `lang="id"`, `dir="ltr"`, Indonesian labels, hints, recaps, taught-path chrome, structured/gap-fill/matching/ordering/diagram feedback, localized metadata and related links, the Indonesian draft line, and the Indonesian frame and plan figures beside the audio player.
+- **Checks run:** `npx tsc --noEmit`, `npm run verify`, `node scripts/lesson-audio-check.mjs` and `npm run build`; plus the local browser walk of all 24 Indonesian lessons at desktop, phone and 320 px and the live check against the deployed site. Results are reported in the release report. A live ear and a teacher's reading remain the two open reviews.
+- **What is NOT done:** no native Indonesian teacher has reviewed any lesson, word, figure label, feedback sentence or audio clip; no learner testing has been run; nobody has listened to the audio; the recorded audio is machine speech, not a human voice, and the draft status must stay until a teacher signs off.

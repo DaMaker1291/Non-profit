@@ -93,7 +93,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
         "spec": {
           "kind": "venn",
           "labelA": "Sel hewan",
-          "labelB": "Sel tumbuhan",
+          "labelB": "Tumbuhan",
           "onlyA": 0,
           "onlyB": 3,
           "both": 4,

@@ -1666,6 +1666,31 @@ const AM_TAUGHT: TaughtChrome = {
   tryEach: "እያንዳንዱን ይሞክሩ። ካስፈለገ ፍንጭ ይሰጣል፤ ከመሞከር በኋላም መልሱ ይታያል።",
 };
 
+const ID_TAUGHT: TaughtChrome = {
+  yourTurn: "Sekarang giliran Anda",
+  tryThisFirst: "Coba ini dulu",
+  chooseAnswer: "Pilih jawaban",
+  yourAnswer: "Jawaban Anda",
+  rule: "Aturan",
+  quickGo: "Cek cepat",
+  formula: "Rumus",
+  yes: "Benar.",
+  notQuite: "Belum tepat.",
+  answerIs: (answer) => `Jawabannya ${answer}.`,
+  chooseQuick: "Pilih jawaban untuk cek cepat",
+  checkYourself: "Periksa jawaban Anda",
+  ideaOf: (n, total) => `Gagasan ${n} / ${total}`,
+  watchOut: "Hati-hati",
+  wrongIdea: "Gagasan yang keliru",
+  whyItFails: "Mengapa itu gagal",
+  theFix: "Cara yang benar",
+  step: (n) => `Langkah ${n}`,
+  why: "Mengapa:",
+  answer: "Jawaban",
+  morePractice: "Latihan tambahan",
+  tryEach: "Coba setiap soal. Ada petunjuk bila perlu, dan jawaban tampil setelah mencoba.",
+};
+
 const HA_TAUGHT: TaughtChrome = {
   yourTurn: "Kai ne yanzu",
   tryThisFirst: "Gwada wannan da farko",
@@ -1693,5 +1718,5 @@ const HA_TAUGHT: TaughtChrome = {
 
 export function taughtChrome(language: string | undefined): TaughtChrome {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
-  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "bn" ? BN_TAUGHT : code === "ha" ? HA_TAUGHT : code === "am" ? AM_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
+  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "bn" ? BN_TAUGHT : code === "ha" ? HA_TAUGHT : code === "am" ? AM_TAUGHT : code === "id" ? ID_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
 }

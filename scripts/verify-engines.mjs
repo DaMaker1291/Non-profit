@@ -20717,6 +20717,7 @@ console.log("▸ Indonesian draft lessons");
   const assessment = require("../.verify/lesson-assessment.js");
   const frames = require("../.verify/lesson-audio-frames.js");
   const audioConfig = require("../.verify/lesson-audio-config.js");
+  const verify = require("../.verify/lesson-verify.js");
   const fs = require("node:fs");
   const path = require("node:path");
   const expected = [
@@ -20866,6 +20867,65 @@ console.log("▸ Indonesian draft lessons");
     Boolean(report) && report.language === "id" && report.unplayedByHuman === true && report.format?.codec === "aac" && report.format?.bitrate === "32k" &&
       report.totals?.measured === 530 && report.totals?.decoded === 530,
     "the Indonesian audio is recorded as mono AAC 32 kbps at 22.05 kHz, measured and decoded, unplayed by a human",
+  );
+  const idFrameFigures = require("../.verify/lesson-frame-figures-id.js");
+  const idPlanFigures = require("../.verify/lesson-plan-figures-id.js");
+  ok(
+    expected.every((cid) => Boolean(idFrameFigures.INDONESIAN_FRAME_FIGURES[cid]) && /[a-z]/.test(idFrameFigures.INDONESIAN_FRAME_FIGURES[cid].description)),
+    "every Indonesian lesson has a localized frame figure with an Indonesian description",
+  );
+  ok(
+    Object.keys(idFrameFigures.INDONESIAN_FRAME_FIGURES).length === 24,
+    "the Indonesian frame figure set has 24 entries",
+  );
+  ok(
+    expected.every((cid) => {
+      const plan = idPlanFigures.indonesianPlanFigure(cid, { spec: { kind: "none" }, caption: "x" });
+      return Boolean(plan) && (!idPlanFigures.INDONESIAN_PLAN_FIGURES[cid] || /[a-z]/.test(idPlanFigures.INDONESIAN_PLAN_FIGURES[cid].caption));
+    }),
+    "every Indonesian plan figure is localized with an Indonesian caption",
+  );
+  let idTaughtProblems = [];
+  for (const lesson of id.INDONESIAN_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      idTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) idTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) idTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) idTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) idTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) idTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) idTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    idTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    idTaughtProblems.length === 0,
+    `every Indonesian draft has the full question-first taught path${idTaughtProblems.length ? `: ${idTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const idTermDocs = `${fs.readFileSync("reports/INDONESIAN_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/INDONESIAN_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const idMissingTerms = new Set();
+  for (const lesson of id.INDONESIAN_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!idTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) idMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    idMissingTerms.size === 0,
+    `every Indonesian taught key term is recorded in reports/INDONESIAN_SOURCES.md or reports/INDONESIAN_REVIEW.md${idMissingTerms.size ? `: ${[...idMissingTerms].slice(0, 12).join(", ")}` : ""}`,
   );
 }
 

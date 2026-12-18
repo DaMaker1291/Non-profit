@@ -84,7 +84,9 @@ export function gradeStructuredAssessment(
                   ? localizeStructuredHausa(grade)
                   : language === "am"
                     ? localizeStructuredAmharic(grade)
-                    : grade;
+                    : language === "id"
+                      ? localizeStructuredIndonesian(grade)
+                      : grade;
 }
 
 /** The structured marker writes its generic criterion text in English. A
@@ -516,6 +518,53 @@ function localizeStructuredAmharic(grade: StructuredGrade): StructuredGrade {
         ...criterion,
         label: labelAm(criterion.label),
         why: whyAm(criterion.why),
+      })),
+    })),
+  };
+}
+
+/** Indonesian localiser for the generic structured-feedback text. Authored
+ *  Indonesian labels pass through unchanged. */
+function localizeStructuredIndonesian(grade: StructuredGrade): StructuredGrade {
+  const exact: Record<string, string> = {
+    "correct answer": "jawaban benar",
+    "No answer was given.": "Tidak ada jawaban yang diberikan.",
+    "The answer is correct.": "Jawabannya benar.",
+    "The answer is not correct.": "Jawabannya tidak benar.",
+    "No working was shown, so the method mark could not be awarded.":
+      "Tidak ada cara kerja yang ditunjukkan, jadi nilai metode tidak dapat diberikan.",
+    "This cell was left blank.": "Sel ini dibiarkan kosong.",
+    "The value in this cell is correct.": "Nilai di sel ini benar.",
+    "The value in this cell is not correct.": "Nilai di sel ini tidak benar.",
+    "This cell is not correct.": "Sel ini tidak benar.",
+  };
+  const whyId = (why: string): string => {
+    if (exact[why]) return exact[why];
+    const missingUnit = /^The answer is missing its unit \((.+)\)\.$/.exec(why);
+    if (missingUnit) return `Jawabannya kehilangan satuan (${missingUnit[1]}).`;
+    const workingShows = /^The working shows (.+)\.$/.exec(why);
+    if (workingShows) return `Cara kerjanya menunjukkan ${workingShows[1]}.`;
+    const workingMismatch = /^The working does not match a form of (.+) this question can check\.$/.exec(why);
+    if (workingMismatch) return `Cara kerjanya tidak cocok dengan salah satu bentuk ${workingMismatch[1]} yang dapat diperiksa soal ini.`;
+    const includes = /^The response includes (.+)\.$/.exec(why);
+    if (includes) return `Jawabannya mencakup ${includes[1]}.`;
+    const notIncludes = /^The response does not include (.+)\.$/.exec(why);
+    if (notIncludes) return `Jawabannya tidak mencakup ${notIncludes[1]}.`;
+    return why;
+  };
+  const labelId = (label: string): string => {
+    if (exact[label]) return exact[label];
+    const cell = /^cell (\d+)$/.exec(label);
+    return cell ? `sel ${cell[1]}` : label;
+  };
+  return {
+    ...grade,
+    parts: grade.parts.map((part) => ({
+      ...part,
+      criteria: part.criteria.map((criterion) => ({
+        ...criterion,
+        label: labelId(criterion.label),
+        why: whyId(criterion.why),
       })),
     })),
   };

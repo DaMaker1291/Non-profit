@@ -1,0 +1,505 @@
+import type { FigureSpec } from "./types";
+
+/** Indonesian versions of the plan figure shown beside the Indonesian lesson
+ *  audio. Geometry and numbers match the English and Amharic plan figures; only
+ *  labels and captions are Indonesian. Labels stay short for 320 px. */
+export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; readonly caption: string }> = {
+  "multiplication": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 4,
+          "label": "4"
+        }
+      ],
+      "emphasis": [
+        "12"
+      ]
+    },
+    "caption": "Empat baris berisi tiga kursi, digambar sebagai persegi panjang. Luasnya 3 × 4 = 12. Memutar persegi panjang yang sama menghasilkan 4 × 3 = 12 kursi yang sama, jadi urutan faktor tidak mengubah hasil kali."
+  },
+  "negatives": {
+    "spec": {
+      "kind": "number-line",
+      "min": -6,
+      "max": 10,
+      "from": 5,
+      "to": 8
+    },
+    "caption": "Mulai dari 5. Mengurangi −3 menghapus gerakan ke kiri, sehingga perjalanan justru bergerak ke kanan sampai 8 — tandanya membalik arah."
+  },
+  "fractions": {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 270,
+      "label": "3/4",
+      "slices": 4
+    },
+    "caption": "Tiga perempat dari satu lingkaran utuh. Lingkaran utuh bernilai 1. Bagian yang diarsir adalah tiga dari empat irisan sama besar. Seperempat adalah satu irisan. Tiga irisan membentuk 3/4, dan empat irisan mengisi lingkaran."
+  },
+  "fraction-ops": {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 240,
+      "slices": 6,
+      "label": "2/3 = 4/6",
+      "showDegrees": false
+    },
+    "caption": "Dua pertiga, dipotong menjadi seperenam: luas yang diarsir sama dengan empat dari enam irisan sama besar, karena membagi dua setiap pertiga menjadi dua kali lipat jumlah bagian dan setengah ukurannya. Jadi 2/3 = 4/6, dan sekarang 5/6 bisa ditambahkan langsung karena keduanya dihitung dalam seperenam."
+  },
+  "factors-primes": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 6,
+          "label": "6"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 6,
+          "label": "6"
+        }
+      ]
+    },
+    "caption": "Persegi panjang 6 × 6 memiliki luas 36: 6 × 6 = 36, jadi 6 adalah faktor dari 36. Pasangan faktor lain adalah 1 × 36, 2 × 18, 3 × 12, dan 4 × 9; setiap pasangan menghasilkan 36, dan faktorisasi primanya adalah 2² × 3²."
+  },
+  "order-ops": {
+    "spec": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "id": "expression",
+          "label": "3 + 4 × 2²",
+          "kind": "start"
+        },
+        {
+          "id": "indices",
+          "label": "indices pertama",
+          "detail": "2² = 4"
+        },
+        {
+          "id": "multiply",
+          "label": "kemudian perkalian",
+          "detail": "4 × 4 = 16"
+        },
+        {
+          "id": "add",
+          "label": "lalu tambahkan",
+          "detail": "3 + 16 = 19",
+          "kind": "end"
+        }
+      ],
+      "edges": [
+        {
+          "from": "expression",
+          "to": "indices"
+        },
+        {
+          "from": "indices",
+          "to": "multiply"
+        },
+        {
+          "from": "multiply",
+          "to": "add"
+        }
+      ]
+    },
+    "caption": "Urutan operasi bukan sekadar daftar rumus: ekspresi yang sama menghasilkan 19 jika pangkat dihitung dulu, lalu perkalian, terakhir penjumlahan. Mengubah urutan memberi jawaban berbeda, karena itu alurnya digambar dari atas ke bawah."
+  },
+  "indices-intro": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 2,
+          "label": "x"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 2,
+          "label": "x"
+        }
+      ]
+    },
+    "caption": "Persegi dengan sisi x memiliki luas x²: x × x = x². Mengalikan bilangan berpangkat dengan basis sama menambahkan indeks, sedangkan pangkat dari pangkat mengalikan indeksnya."
+  },
+  "algebra-expressions": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 4,
+          "label": "4"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ]
+    },
+    "caption": "3(x + 4) sebagai luas: tiga baris, masing-masing berisi x dan 4. Luasnya 3x dan 12 — 12 adalah suku yang hilang bila ditulis 3x + 4."
+  },
+  "algebra-expand": {
+    "spec": {
+      "kind": "rectangle",
+      "heightParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "widthParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 2,
+          "label": "2"
+        }
+      ]
+    },
+    "caption": "(x + 3)(x + 2) digambar sebagai empat bagian: x², 2x, 3x, dan 6. Suku tengah berasal dari dua bagian silang yang dijumlahkan; menjumlahkannya menghasilkan 5x, bukan 6x, sehingga hasilnya x² + 5x + 6."
+  },
+  "linear-equations": {
+    "spec": {
+      "kind": "balance",
+      "left": {
+        "bags": 3,
+        "units": 5
+      },
+      "right": {
+        "bags": 0,
+        "units": 20
+      }
+    },
+    "caption": "3x + 5 = 20 sebagai timbangan: tiga kantong dan lima beban di satu sisi, dua puluh beban di sisi lain. Ambil lima beban yang sama dari kedua sisi, lalu tiga kantong berisi lima belas, jadi satu kantong bernilai 5."
+  },
+  "coordinates": {
+    "spec": {
+      "kind": "axes",
+      "xMin": -1,
+      "xMax": 4,
+      "yMin": -1,
+      "yMax": 6,
+      "points": [
+        {
+          "at": [
+            0,
+            1
+          ]
+        },
+        {
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "at": [
+            2,
+            5
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "from": [
+            -1,
+            -1
+          ],
+          "to": [
+            2.5,
+            6
+          ]
+        }
+      ]
+    },
+    "caption": "y = 2x + 1 digambar: dari (0, 1), setiap langkah 1 ke kanan naik 2, sehingga titik-titiknya terletak pada satu garis lurus. Garis yang bergoyang berarti salah hitung pada tabel, bukan penemuan baru."
+  },
+  "straight-lines": {
+    "spec": {
+      "kind": "axes",
+      "xMin": -1,
+      "xMax": 4,
+      "yMin": -3,
+      "yMax": 6,
+      "lines": [
+        {
+          "from": [
+            -1,
+            -3
+          ],
+          "to": [
+            3,
+            5
+          ]
+        }
+      ],
+      "points": [
+        {
+          "at": [
+            0,
+            -1
+          ],
+          "label": "c"
+        }
+      ],
+      "gradient": {
+        "from": [
+          1,
+          1
+        ],
+        "to": [
+          3,
+          5
+        ]
+      }
+    },
+    "caption": "y = 2x − 1 dengan segitiga naik-bagi-turun: 4 ke atas untuk 2 ke kanan, jadi gradiennya 4 ÷ 2 = 2. Garis memotong sumbu vertikal di c = −1, satu langkah di bawah nol."
+  },
+  "quadratics": {
+    "spec": {
+      "kind": "axes",
+      "xMin": -6,
+      "xMax": 1,
+      "yMin": -2,
+      "yMax": 8,
+      "curve": {
+        "a": 1,
+        "b": 5,
+        "c": 6
+      },
+      "points": [
+        {
+          "at": [
+            -2,
+            0
+          ]
+        },
+        {
+          "at": [
+            -3,
+            0
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "from": [
+            -2.5,
+            -2
+          ],
+          "to": [
+            -2.5,
+            8
+          ],
+          "dashed": true
+        }
+      ]
+    },
+    "caption": "y = x² + 5x + 6 digambar dari koefisiennya: kurva memotong sumbu mendatar di −2 dan −3, dua akar yang diberikan oleh faktorisasi, dan titik baliknya berada pada garis putus-putus tepat di tengah keduanya. Pasangan jawaban yang tidak memotong sumbu seperti itu berarti aljabarnya salah."
+  },
+  "surds": {
+    "spec": {
+      "kind": "surd-square",
+      "total": 50,
+      "parts": 25
+    },
+    "caption": "Persegi berluas 50 dipotong menjadi 25 persegi sama besar: setiap persegi kecil berluas 2, jadi sisinya √2, dan persegi besar terdiri dari lima persegi kecil di setiap tepi. Karena itu √50 = 5√2 — akar adalah panjang tepi persegi yang digambar."
+  },
+  "completing-square": {
+    "spec": {
+      "kind": "rectangle",
+      "heightParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "widthParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "emphasis": [
+        "9"
+      ]
+    },
+    "caption": "x² + 6x digambar sebagai bangun: persegi x kali x ditambah dua strip 3 kali x (masing-masing 3x), dengan celah di sudut tempat keduanya belum bertemu. Angka 9 yang ditandai adalah sudut yang menutupnya, jadi x² + 6x + 9 = (x + 3)²."
+  },
+  "electricity-circuits": {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            4,
+            8
+          ]
+        }
+      ],
+      "gradient": {
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          4,
+          8
+        ]
+      }
+    },
+    "caption": "Grafik arus–tegangan untuk resistor tetap: garisnya lurus dan melalui titik asal, jadi V sebanding dengan I. Gradien garis ini adalah hambatan (8 V ÷ 4 A = 2 Ω)."
+  },
+  "moles-calcs": {
+    "spec": {
+      "kind": "chem",
+      "variant": "mole"
+    },
+    "caption": "Satu mol air berisi 6.02 × 10²³ molekul dan bermassa 18 g. Mol adalah hitungan partikel, bukan massa; massa molar adalah jembatan antara hitungan dan neraca."
+  },
+  "equations-stoich": {
+    "spec": {
+      "kind": "particles",
+      "left": [
+        {
+          "atoms": [
+            "H",
+            "H"
+          ],
+          "count": 2
+        },
+        {
+          "atoms": [
+            "O",
+            "O"
+          ],
+          "count": 1
+        }
+      ],
+      "right": [
+        {
+          "atoms": [
+            "O",
+            "H",
+            "H"
+          ],
+          "count": 2
+        }
+      ]
+    },
+    "caption": "2H₂ + O₂ → 2H₂O sebagai partikel. Kiri: dua molekul hidrogen (empat atom H) dan satu molekul oksigen (dua atom O). Kanan: dua molekul air, masing-masing satu O dan dua H — kembali empat H dan dua O. Atom hanya ditata ulang, tidak diciptakan; koefisien 2 menggandakan jumlah MOLEKUL, sehingga jumlah atom tidak berubah."
+  },
+  "energy-changes": {
+    "spec": {
+      "kind": "energy-profile",
+      "reaction": "H₂ + Cl₂ → 2HCl",
+      "activation": 150,
+      "delta": -185
+    },
+    "caption": "Profil reaksi untuk H₂ + Cl₂ → 2HCl, skema dan tidak sesuai skala. Sumbu vertikal adalah energi; R menandai reaktan dan P produk. Puncaknya adalah keadaan transisi, dan Eₐ adalah energi aktivasi — penghalang yang harus dilewati tumbukan. P berada di bawah R, jadi entalpi produk lebih kecil: ΔH negatif dan reaksinya eksoterm. Penghalang hanya digambar untuk menunjukkan gagasan, bukan nilai terukur."
+  },
+  "cells": {
+    "spec": {
+      "kind": "cell",
+      "variant": "plant"
+    },
+    "caption": "Sel tumbuhan, skema dan tidak sesuai skala. 1 inti sel, berisi DNA; 2 sitoplasma, tempat banyak reaksi terjadi; 3 vakuola besar yang tetap, berisi cairan sel; 4 kloroplas, berisi klorofil; 5 mitokondria, tempat respirasi aerobik melepaskan energi; 6 dinding sel selulosa, di luar membran. Dinding memberi bentuk dan dukungan; membran di dalamnya adalah penghalang selektif yang mengatur apa yang masuk dan keluar."
+  },
+  "photosynthesis": {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 10,
+      "yMin": 0,
+      "yMax": 8,
+      "xLabel": "intensitas cahaya",
+      "yLabel": "tingkat fotosintesis",
+      "points": [
+        {
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            2,
+            3
+          ]
+        },
+        {
+          "at": [
+            4,
+            5
+          ]
+        },
+        {
+          "at": [
+            6,
+            6
+          ]
+        },
+        {
+          "at": [
+            8,
+            6
+          ]
+        },
+        {
+          "at": [
+            10,
+            6
+          ]
+        }
+      ]
+    },
+    "caption": "Laju fotosintesis terhadap intensitas cahaya. Titik-titik naik selama cahaya menjadi faktor pembatas, lalu mendatar: setelah itu faktor lain, seperti karbon dioksida atau suhu, yang menentukan batas atas."
+  }
+};
+
+export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
+  conceptId: string,
+  figure: T | null | undefined,
+): T | { readonly spec: FigureSpec; readonly caption: string } | null | undefined {
+  if (!figure) return figure;
+  return INDONESIAN_PLAN_FIGURES[conceptId] ?? figure;
+}
