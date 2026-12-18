@@ -12,6 +12,7 @@ import {
   type AuthStatus, type Lifecycle, type ProfileStatus, type RouteDecision,
 } from "./app-state";
 import { DRAFT_LESSON_LANGS, LANGS, TEACHING_LANGS, isRtl, langMeta, translator } from "./i18n-core";
+import { draftLessonsLabel, lessonStatusLabel } from "./lesson-ui-i18n";
 import { loadLanguageDict } from "./i18n-client";
 import { clearKioskSession } from "./kiosk-session";
 import { clearOfflineLearner } from "./offline-pack";
@@ -796,10 +797,16 @@ export function LanguagePicker({ compact }: { compact?: boolean }) {
           {l.status === "draft" ? "◐" : ""}
         </option>
       ))}
-      <optgroup label="Draft lessons">
+      {/* The group name and the "(draft lesson)" suffix were hardcoded English:
+          a Spanish or Arabic page showed "Draft lessons" and "Hausa (draft
+          lesson)" inside its own language menu. English keeps the exact old
+          wording; other interface languages use the same draft status word the
+          lesson footer already uses (lessonStatusLabel). */}
+      <optgroup label={draftLessonsLabel(lang)}>
         {DRAFT_LESSON_LANGS.map((l) => (
           <option key={l.code} value={l.code}>
-            {l.native} (draft lesson)
+            {l.native}{" "}
+            {lang === "en" ? "(draft lesson)" : `(${lessonStatusLabel("draft", lang)})`}
           </option>
         ))}
       </optgroup>

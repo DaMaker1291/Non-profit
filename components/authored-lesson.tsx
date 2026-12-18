@@ -8,7 +8,8 @@ import { FormulaPanel } from "./formula-panel";
 import { lessonScope, lessonSections } from "@/lib/lesson-timing";
 import { clientAssessmentView } from "@/lib/lesson-assessment";
 import AttemptFirst from "./attempt-first";
-import { lessonStatusLabel, lessonUi } from "@/lib/lesson-ui-i18n";
+import { lessonStatusLabel, lessonUi, retrievalWhenLabel } from "@/lib/lesson-ui-i18n";
+import { taughtChrome } from "@/lib/lesson-studio-i18n";
 
 // THE AUTHORED LESSON, RENDERED.
 //
@@ -85,6 +86,10 @@ export function AuthoredLessonReading({
   language?: string;
 }) {
   const ui = lessonUi(language);
+  // The representation panel's label was the hardcoded English "Formula" on
+  // every translated authored lesson; it now uses the same per-language word
+  // as the walkthrough studio (taughtChrome).
+  const formulaLabel = taughtChrome(language).formula;
   const scope = lessonScope(lesson);
   const sections = lessonSections(lesson, complete, showObjectives);
   // Arabic contents links read in Arabic while the section ids stay unchanged;
@@ -104,11 +109,6 @@ export function AuthoredLessonReading({
     "lesson-summary": "ثلاثة أشياء تحتفظ بها",
     "lesson-about": "عن هذا الدرس",
   };
-  const AR_WHEN: Record<string, string> = {
-    "next-day": "اليوم التالي",
-    "week-later": "بعد أسبوع",
-    "month-later": "بعد شهر",
-  };
   const HI_SECTION_LABELS: Record<string, string> = {
     "lesson-objectives": "इस पाठ में क्या सिखाया गया है",
     "lesson-start": "यहाँ से शुरू करें",
@@ -123,11 +123,6 @@ export function AuthoredLessonReading({
     "lesson-retrieval": "इन पर बाद में लौटें",
     "lesson-summary": "याद रखने की तीन बातें",
     "lesson-about": "इस पाठ के बारे में",
-  };
-  const HI_WHEN: Record<string, string> = {
-    "next-day": "अगले दिन",
-    "week-later": "एक सप्ताह बाद",
-    "month-later": "एक महीने बाद",
   };
   const BN_SECTION_LABELS: Record<string, string> = {
     "lesson-objectives": "এই পাঠে কী শেখানো হয়েছে",
@@ -144,11 +139,6 @@ export function AuthoredLessonReading({
     "lesson-summary": "মনে রাখার কথা",
     "lesson-about": "এই পাঠ সম্পর্কে",
   };
-  const BN_WHEN: Record<string, string> = {
-    "next-day": "পরের দিন",
-    "week-later": "এক সপ্তাহ পরে",
-    "month-later": "এক মাস পরে",
-  };
   const AM_SECTION_LABELS: Record<string, string> = {
     "lesson-objectives": "ይህ ትምህርት የሚያስተምረው",
     "lesson-start": "ከዚህ ይጀምሩ",
@@ -163,11 +153,6 @@ export function AuthoredLessonReading({
     "lesson-retrieval": "ከዘገየ በኋላ ወደ እነዚህ ይመለሱ",
     "lesson-summary": "ሦስት ዋና ነጥቦች",
     "lesson-about": "ስለዚህ ትምህርት",
-  };
-  const AM_WHEN: Record<string, string> = {
-    "next-day": "በሚቀጥለው ቀን",
-    "week-later": "ከአንድ ሳምንት በኋላ",
-    "month-later": "ከአንድ ወር በኋላ",
   };
   const ID_SECTION_LABELS: Record<string, string> = {
     "lesson-objectives": "Apa yang diajarkan pelajaran ini",
@@ -184,11 +169,6 @@ export function AuthoredLessonReading({
     "lesson-summary": "Tiga hal yang perlu diingat",
     "lesson-about": "Tentang pelajaran ini",
   };
-  const ID_WHEN: Record<string, string> = {
-    "next-day": "Hari berikutnya",
-    "week-later": "Seminggu kemudian",
-    "month-later": "Sebulan kemudian",
-  };
   const VI_SECTION_LABELS: Record<string, string> = {
     "lesson-objectives": "Bài học này dạy những gì",
     "lesson-start": "Bắt đầu tại đây",
@@ -204,11 +184,6 @@ export function AuthoredLessonReading({
     "lesson-summary": "Ba điều cần nhớ",
     "lesson-about": "Về bài học này",
   };
-  const VI_WHEN: Record<string, string> = {
-    "next-day": "Ngày hôm sau",
-    "week-later": "Một tuần sau",
-    "month-later": "Một tháng sau",
-  };
   const HA_SECTION_LABELS: Record<string, string> = {
     "lesson-objectives": "Abin da wannan darasi ya koyar",
     "lesson-start": "Fara a nan",
@@ -223,11 +198,6 @@ export function AuthoredLessonReading({
     "lesson-retrieval": "Ka dawo wadannan daga baya",
     "lesson-summary": "Abubuwa uku da za ka rike",
     "lesson-about": "Game da wannan darasi",
-  };
-  const HA_WHEN: Record<string, string> = {
-    "next-day": "Washegari",
-    "week-later": "Bayan mako guda",
-    "month-later": "Bayan wata guda",
   };
   const sectionLabel = (section: { id: string; label: string }) =>
     language === "ar"
@@ -245,22 +215,9 @@ export function AuthoredLessonReading({
             : language === "vi"
               ? VI_SECTION_LABELS[section.id] ?? section.label
               : section.label;
-  const retrievalWhen = (when: string) =>
-    language === "ar"
-      ? AR_WHEN[when] ?? when
-      : language === "hi"
-        ? HI_WHEN[when] ?? when
-        : language === "bn"
-          ? BN_WHEN[when] ?? when
-          : language === "ha"
-            ? HA_WHEN[when] ?? when
-            : language === "am"
-              ? AM_WHEN[when] ?? when
-            : language === "id"
-              ? ID_WHEN[when] ?? when
-            : language === "vi"
-              ? VI_WHEN[when] ?? when
-              : when.replace("-", " ");
+  // Spacing tags ("next day", "week later", …) come from the shared table in
+  // lib/lesson-ui-i18n.ts, which TaughtLessonReading uses too.
+  const retrievalWhen = (when: string) => retrievalWhenLabel(language, when);
   const show = (id: string) => !only || only.includes(id);
   const attemptLabels = language === "es" ? {
     hintLabel: "Una pista, no la respuesta",
@@ -434,7 +391,12 @@ export function AuthoredLessonReading({
             return (
               <figure key={block.id} className="authored-block" data-block={block.kind}>
                 {drawn ? (
-                  <FormulaPanel notation={block.notation ?? ""} meaning={block.body} example={block.caption} />
+                  <FormulaPanel
+                    notation={block.notation ?? ""}
+                    meaning={block.body}
+                    example={block.caption}
+                    label={formulaLabel}
+                  />
                 ) : (
                   <>
                     <p className="reading" style={{ marginBottom: 8 }}>{block.body}</p>

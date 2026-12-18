@@ -1031,3 +1031,53 @@ export function accessibilityNeedLabel(need: AccessibilityNeed, language: string
     "colour-vision": "Uoni wa rangi",
   }[need];
 }
+
+// ── Retrieval spacing labels ────────────────────────────────────────────────
+// "Come back to this: next day / week later / month later". These tags used to
+// live in two separate private maps (authored-lesson.tsx for seven languages,
+// taught-lesson.tsx for Vietnamese and Indonesian only), so the retrieval list
+// on a taught lesson showed English tags on Spanish, French, Portuguese,
+// Swahili, Arabic, Hindi, Bengali, Hausa and Amharic pages, and the authored
+// lessons showed English tags on Spanish, French, Portuguese and Swahili. One
+// table now serves both renderers. The non-English tags below are drafts that
+// still await a native-speaker check, like the rest of the draft lessons.
+const RETRIEVAL_WHEN: Record<string, Record<string, string>> = {
+  en: { "next-day": "next day", "week-later": "week later", "month-later": "month later" },
+  es: { "next-day": "día siguiente", "week-later": "una semana después", "month-later": "un mes después" },
+  fr: { "next-day": "le lendemain", "week-later": "une semaine plus tard", "month-later": "un mois plus tard" },
+  pt: { "next-day": "no dia seguinte", "week-later": "uma semana depois", "month-later": "um mês depois" },
+  sw: { "next-day": "siku inayofuata", "week-later": "wiki moja baadaye", "month-later": "mwezi mmoja baadaye" },
+  ar: { "next-day": "اليوم التالي", "week-later": "بعد أسبوع", "month-later": "بعد شهر" },
+  hi: { "next-day": "अगले दिन", "week-later": "एक सप्ताह बाद", "month-later": "एक महीने बाद" },
+  bn: { "next-day": "পরের দিন", "week-later": "এক সপ্তাহ পরে", "month-later": "এক মাস পরে" },
+  ha: { "next-day": "Washegari", "week-later": "Bayan mako guda", "month-later": "Bayan wata guda" },
+  am: { "next-day": "በሚቀጥለው ቀን", "week-later": "ከአንድ ሳምንት በኋላ", "month-later": "ከአንድ ወር በኋላ" },
+  id: { "next-day": "Hari berikutnya", "week-later": "Seminggu kemudian", "month-later": "Sebulan kemudian" },
+  vi: { "next-day": "Ngày hôm sau", "week-later": "Một tuần sau", "month-later": "Một tháng sau" },
+};
+
+export function retrievalWhenLabel(language: string | undefined, when: string): string {
+  const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
+  return RETRIEVAL_WHEN[code]?.[when] ?? RETRIEVAL_WHEN.en[when] ?? when.replace("-", " ");
+}
+
+/** The "Draft lessons" group name in the language picker. The three draft
+ *  teaching languages (Hausa, Amharic, Vietnamese) are listed there with their
+ *  own status word from `lessonStatusLabel("draft", …)`. */
+export function draftLessonsLabel(language: string | undefined): string {
+  const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
+  switch (code) {
+    case "es": return "Lecciones en borrador";
+    case "fr": return "Leçons en brouillon";
+    case "pt": return "Lições em rascunho";
+    case "sw": return "Masomo ya rasimu";
+    case "ar": return "دروس مسودة";
+    case "hi": return "मसौदा पाठ";
+    case "bn": return "খসড়া পাঠ";
+    case "am": return "ረቂቅ ትምህርቶች";
+    case "ha": return "Darussan farko";
+    case "id": return "Pelajaran draf";
+    case "vi": return "Bài học nháp";
+    default: return "Draft lessons";
+  }
+}
