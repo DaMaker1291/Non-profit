@@ -17,6 +17,7 @@
 
 import { SWAHILI_FRAME_FIGURES } from "./lesson-frame-figures-sw";
 import { ARABIC_FRAME_FIGURES } from "./lesson-frame-figures-ar";
+import { HINDI_FRAME_FIGURES } from "./lesson-frame-figures-hi";
 
 /** Two prices side by side: the same cut, a different starting amount. */
 export interface PriceCardsSpec {
@@ -1529,5 +1530,6 @@ export const FRAME_FIGURES: Record<string, FrameFigure> = {
 export function frameFigureFor(conceptId: string, language = "en"): FrameFigure | undefined {
   if (language === "sw") return SWAHILI_FRAME_FIGURES[conceptId] ?? FRAME_FIGURES[conceptId];
   if (language === "ar") return ARABIC_FRAME_FIGURES[conceptId] ?? FRAME_FIGURES[conceptId];
+  if (language === "hi") return HINDI_FRAME_FIGURES[conceptId] ?? FRAME_FIGURES[conceptId];
   return FRAME_FIGURES[conceptId];
 }

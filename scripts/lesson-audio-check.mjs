@@ -568,6 +568,76 @@ ok(N.spokenTextAr("H₂O₂").includes("فوق أكسيد الهيدروجين")
 ok(N.spokenTextAr("3 × 4 = 12").includes("ثلاثة ضرب أربعة يساوي اثنا عشر"), "Arabic speech: numbers and symbols are spoken as Arabic words");
 ok(N.spokenTextAr("6.02 × 10²³").includes("أس ثلاثة وعشرون"), "Arabic speech: 10²³ is أس ثلاثة وعشرون");
 
+// ── 2g. Hindi taught lessons: the same frame rules, Hindi audio ──
+ok(CFG.hasRecordedAudio("hi"), "Hindi audio: hi is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "hi") === "/audio/hi/maths/place-value/start.m4a", "Hindi audio: path is under /audio/hi");
+const HI = require("../.verify/lessons/authored/hi/index.js");
+let hindiReport = null;
+try {
+  hindiReport = JSON.parse(readFileSync(join(ROOT, "audit", "hindi-audio.json"), "utf8"));
+} catch {
+  hindiReport = null;
+}
+ok(Boolean(hindiReport), "Hindi audio: audit/hindi-audio.json exists");
+let hindiLessons = 0;
+let hindiFrames = 0;
+for (const lesson of HI.HINDI_LESSONS) {
+  hindiLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `hi/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "hi");
+  hindiFrames += frames.length;
+  ok(frames.length >= 12, `hi/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `hi/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `hi/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(N.wordCount(frame.caption) <= CONFIG.maxWords + 8, `${where}: the caption is short (${N.wordCount(frame.caption)} words)`);
+    ok(Boolean(frame.figure?.spec?.kind), `${where}: has a picture or diagram`);
+    ok(frame.audio.startsWith(`/audio/hi/${lesson.subject}/`), `${where}: audio is a checked-in Hindi public file`);
+    ok(existsSync(publicFile(frame.audio)), `${where}: the audio file exists`);
+    ok(frame.audio.endsWith(".m4a"), `${where}: audio is the shared m4a format`);
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: caption is within the sentence rule`);
+    ok(Boolean(frame.speech?.trim()), `${where}: the frame has spoken text`);
+    ok(/[\u0900-\u097F]/.test(frame.speech), `${where}: the spoken text is Hindi`);
+    ok(!/[0-9A-Za-z⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉×÷→√%]/.test(frame.speech), `${where}: no digit, Latin letter or symbol survives into the Hindi voice`);
+    ok(!/[\u0600-\u06FF]/.test(frame.speech), `${where}: the Hindi voice says no Arabic-script words`);
+    ok(!frame.eyebrow || /[\u0900-\u097F]/.test(frame.eyebrow), `${where}: the eyebrow is Hindi`);
+    const row = hindiReport?.frames?.[where];
+    ok(Boolean(row?.pass), `${where}: passes the frame rules`);
+    if (row) {
+      bytes += row.bytes ?? 0;
+      ok((row.bytes ?? 0) > 0, `${where}: has a byte count`);
+      ok(row.rules?.loudness === true, `${where}: loudness is within -16 LUFS ±1`);
+      ok(row.rules?.truePeak === true, `${where}: true peak is below -1.5 dBFS`);
+      ok(row.rules?.gap === true, `${where}: gaps are capped at 0.28 s`);
+      ok(row.rules?.padding === true, `${where}: start and end padding match the frame rules`);
+      ok(row.rules?.clipping === true, `${where}: no clipping`);
+      ok((row.seconds ?? 0) > 0.2, `${where}: has a measured duration`);
+    }
+    ok(bytes < 2.5 * 1024 * 1024, `${where}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
+  }
+}
+ok(hindiLessons === 24, `Hindi audio: all 24 draft lessons are checked (${hindiLessons})`);
+ok(hindiFrames >= hindiLessons * 12, `Hindi audio: the sequence is complete (${hindiFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "hi"));
+  ok(existsSync(audioFile), `hi/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "hi")})`);
+  const row = hindiReport?.frames?.[`hi/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.pass), `hi/${subject}: the instruction clip passes the frame rules`);
+  ok(row?.rules?.wpm === true, `hi/${subject}: the instruction clip WPM is 120-145`);
+}
+const hiInstructions = CFG.markedCheckInstructions("maths", "hi");
+ok(hiInstructions.includes("अंकित मूल्यांकन") && hiInstructions.includes("गणित"), "Hindi audio: marked-check instructions are Hindi");
+ok(!/⁻|₂|→|[0-9A-Za-z]/.test(N.spokenTextHi("2e⁻ H₂O CO₂ →")), "Hindi speech: no symbol, digit or Latin letter survives into the voice");
+ok(N.spokenTextHi("H₂O").includes("पानी"), "Hindi speech: H₂O is पानी");
+ok(N.spokenTextHi("H₂O₂").includes("हाइड्रोजन परॉक्साइड") && !/पानी 2/.test(N.spokenTextHi("H₂O₂")), "Hindi speech: H₂O₂ is हाइड्रोजन परॉक्साइड, not पानी 2");
+ok(N.spokenTextHi("3 × 4 = 12").includes("तीन गुणा चार बराबर बारह"), "Hindi speech: numbers and symbols are spoken as Hindi words");
+ok(N.spokenTextHi("6.02 × 10²³").includes("की घात तेईस"), "Hindi speech: 10²³ is दस की घात तेईस");
+ok(N.spokenTextHi("\u0969 × \u096a = \u0967\u0968").includes("तीन गुणा चार बराबर बारह"), "Hindi speech: Devanagari digits are read as Hindi words");
+
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);
 for (const question of C.CHEMISTRY_PLACEMENT) {

@@ -76,7 +76,9 @@ export function gradeStructuredAssessment(
           ? localizeStructuredSwahili(grade)
           : language === "ar"
             ? localizeStructuredArabic(grade)
-            : grade;
+            : language === "hi"
+              ? localizeStructuredHindi(grade)
+              : grade;
 }
 
 /** The structured marker writes its generic criterion text in English. A
@@ -316,6 +318,54 @@ function localizeStructuredArabic(grade: StructuredGrade): StructuredGrade {
         ...criterion,
         label: labelAr(criterion.label),
         why: whyAr(criterion.why),
+      })),
+    })),
+  };
+}
+
+/** Same contract as the other localisers: the surrounding verdict and generic
+ *  criterion text must be Hindi, while authored labels already in Hindi pass
+ *  through unchanged. */
+function localizeStructuredHindi(grade: StructuredGrade): StructuredGrade {
+  const exact: Record<string, string> = {
+    "correct answer": "सही उत्तर",
+    "No answer was given.": "कोई उत्तर नहीं दिया गया।",
+    "The answer is correct.": "उत्तर सही है।",
+    "The answer is not correct.": "उत्तर सही नहीं है।",
+    "No working was shown, so the method mark could not be awarded.":
+      "कोई हल नहीं दिखाया गया, इसलिए विधि का अंक नहीं दिया जा सका।",
+    "This cell was left blank.": "यह कोष्ठक खाली छोड़ा गया।",
+    "The value in this cell is correct.": "इस कोष्ठक का मान सही है।",
+    "The value in this cell is not correct.": "इस कोष्ठक का मान सही नहीं है।",
+    "This cell is not correct.": "यह कोष्ठक सही नहीं है।",
+  };
+  const whyHi = (why: string): string => {
+    if (exact[why]) return exact[why];
+    const missingUnit = /^The answer is missing its unit \((.+)\)\.$/.exec(why);
+    if (missingUnit) return `उत्तर में उसकी इकाई (${missingUnit[1]}) नहीं है।`;
+    const workingShows = /^The working shows (.+)\.$/.exec(why);
+    if (workingShows) return `हल दिखाता है ${workingShows[1]}।`;
+    const workingMismatch = /^The working does not match a form of (.+) this question can check\.$/.exec(why);
+    if (workingMismatch) return `हल ${workingMismatch[1]} के किसी भी उस रूप से मेल नहीं खाता जिसे यह प्रश्न जाँच सकता है।`;
+    const includes = /^The response includes (.+)\.$/.exec(why);
+    if (includes) return `उत्तर में ${includes[1]} शामिल है।`;
+    const notIncludes = /^The response does not include (.+)\.$/.exec(why);
+    if (notIncludes) return `उत्तर में ${notIncludes[1]} शामिल नहीं है।`;
+    return why;
+  };
+  const labelHi = (label: string): string => {
+    if (exact[label]) return exact[label];
+    const cell = /^cell (\d+)$/.exec(label);
+    return cell ? `कोष्ठक ${cell[1]}` : label;
+  };
+  return {
+    ...grade,
+    parts: grade.parts.map((part) => ({
+      ...part,
+      criteria: part.criteria.map((criterion) => ({
+        ...criterion,
+        label: labelHi(criterion.label),
+        why: whyHi(criterion.why),
       })),
     })),
   };

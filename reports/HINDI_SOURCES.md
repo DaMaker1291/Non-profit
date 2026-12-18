@@ -141,6 +141,15 @@ The table gives the Hindi term used in the draft, the main English word, and the
 9. **BODMAS** — retained as the familiar Indian classroom acronym. A teacher may write the Hindi order words beside it.
 10. **Spelling of एन्थैल्पी and compound terms** — confirm against the state textbook in use.
 
+## Taught edition, audio, figures and wording notes
+
+- **Taught paths:** all 24 Hindi lessons carry a full question-first taught path (`lib/lessons/authored/hi/taught-01.ts` … `taught-12.ts`, wired by `applyHindiTaughtPath`). The taught wording uses the school Hindi terms in this report and in `reports/HINDI_REVIEW.md`; no new term was added. Each section has a try-it question with four choices, worked reasoning, a rule, an optional formula panel only where the English lesson has one, a quick check and a recap.
+- **Audio:** the Hindi audio uses the piper voice `rhasspy/piper-voices hi_IN/pratham medium` (`hi_IN-pratham-medium.onnx`), from the Hindi voice set in the piper-voices repository (<https://huggingface.co/rhasspy/piper-voices/tree/main/hi/hi_IN/pratham/medium>). The sibling `hi_IN/priyamvada medium` voice was also tried on the sample line; both loaded and spoke, and `pratham` was chosen because its sample measured faster, so it needs less tempo change to reach the frame WPM target. Clips are measured with ffmpeg only and never played on the rendering machine.
+- **Spoken form:** the spoken-text normaliser (`lib/lesson-audio.ts#spokenTextHi`) reads digits (including Devanagari digits), decimals, fractions, percentages, units, symbols, formulae and Latin variables as Hindi words; the written lesson keeps the English numbers, formulae and symbols unchanged. A native ear must still check pronunciation, stress, phrasing and the reading of formulae and numbers.
+- **Figures:** 24 frame figures (`lib/lesson-frame-figures-hi.ts`) and 21 plan/audio figures (`lib/lesson-plan-figures-hi.ts`) are localized with short Hindi labels and captions; the three prose maths plans without a plan figure fall back to the authored Hindi representation figure. Geometry, weights and numbers match English.
+- **Layout and digits:** Hindi pages are left to right (`lang="hi"`, `dir="ltr"`), with Devanagari script and Western digits 0-9 in prose as in the NCERT Hindi-medium books; Devanagari digits 0-9 (०-९) are accepted when a learner types a numeric answer in a marked check.
+- **Draft line:** Hindi pages show only the Hindi draft line `हिंदी एक मसौदा है; किसी मातृभाषी हिंदी शिक्षक ने अभी इसकी समीक्षा नहीं की है।` The English repeat is not printed on the Hindi page.
+
 ## Verification note
 
 The translation is a **machine draft** and is not reviewed by a native Hindi-speaking teacher. `reports/HINDI_REVIEW.md` lists one row per lesson with the terms and sentences that need that review. No learning gain is claimed.

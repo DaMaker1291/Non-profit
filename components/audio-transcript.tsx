@@ -34,7 +34,7 @@ export default function AudioTranscript({
   const pt = code === "pt";
   return (
     <section className="audio-transcript" aria-label={vi ? "Bài học nói bằng chữ" : id ? "Pelajaran lisan dalam teks" : am ? "የተነገረው ትምህርት በጽሑፍ" : ha ? "Darasin da aka yi magana a rubuce" : bn ? "বলা পাঠটি লেখায়" : hi ? "बोला गया पाठ शब्दों में" : ar ? "الدرس المنطوق كتابةً" : sw ? "Somo la kusikiliza kwa maandishi" : es ? "La lección hablada en palabras" : pt ? "A lição falada em palavras" : fr ? "La leçon parlée en mots" : "The spoken lesson in words"} lang={lang}>
-      <h2 className="audio-transcript-title">{pt && heading === "Read the spoken lesson" ? "Ler a lição falada" : sw && heading === "Read the spoken lesson" ? "Soma somo linalosikilizwa" : ar && heading === "Read the spoken lesson" ? "اقرأ الدرس المنطوق" : fr && heading === "Read the spoken lesson" ? "Lire la leçon parlée" : heading}</h2>
+      <h2 className="audio-transcript-title">{pt && heading === "Read the spoken lesson" ? "Ler a lição falada" : sw && heading === "Read the spoken lesson" ? "Soma somo linalosikilizwa" : ar && heading === "Read the spoken lesson" ? "اقرأ الدرس المنطوق" : hi && heading === "Read the spoken lesson" ? "बोला गया पाठ पढ़िए" : fr && heading === "Read the spoken lesson" ? "Lire la leçon parlée" : heading}</h2>
       <p className="small muted" style={{ margin: "2px 0 8px" }}>
         {vi
           ? "Mỗi bước được viết ra ở đây theo đúng thứ tự của giọng nói. Bạn có thể đọc toàn bộ bài học mà không cần phát âm thanh và không cần bấm Tiếp theo."

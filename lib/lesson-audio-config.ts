@@ -110,13 +110,14 @@ function localizedAudioRoot(subject: AudioSubject | string, language = "en"): st
   if (language === "pt") return `/audio/pt/${subject}`;
   if (language === "sw") return `/audio/sw/${subject}`;
   if (language === "ar") return `/audio/ar/${subject}`;
+  if (language === "hi") return `/audio/hi/${subject}`;
   return language === "bn" ? `/audio/bn/${subject}` : audioRoot(subject);
 }
 
 /** Languages with checked-in recorded frames. Other translated lessons only
  *  have the English audio root, so a public page must not play that as if it
  *  were the lesson's own language. */
-export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn", "es", "fr", "pt", "sw", "ar"];
+export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn", "es", "fr", "pt", "sw", "ar", "hi"];
 
 export function hasRecordedAudio(language = "en"): boolean {
   return RECORDED_AUDIO_LANGS.includes(language);
@@ -217,6 +218,14 @@ export function markedCheckInstructions(subject: AudioSubject | string, language
     return `هذا اختبار مُصحَّح في ${names[subject] ?? subject}. اسمع السؤال ثم اختر إجابة واحدة. ` +
       "يمكنك سماع السؤال والإجابات مرة أخرى بزر الصوت بجانبه. " +
       "تُصحَّح إجابتك فور اختيارها. ثم تشرح الصفحة معنى إجابتك.";
+  }
+  if (language === "hi") {
+    const names: Record<string, string> = {
+      maths: "गणित", chemistry: "रसायन विज्ञान", physics: "भौतिक विज्ञान", biology: "जीव विज्ञान", computing: "कंप्यूटिंग",
+    };
+    return `यह ${names[subject] ?? subject} का अंकित मूल्यांकन है। प्रश्न सुनिए और फिर एक उत्तर चुनिए। ` +
+      "आप प्रश्न और उत्तर फिर से सुन सकते हैं; उसके पास ध्वनि का बटन है। " +
+      "उत्तर चुनते ही उसकी जाँच हो जाती है। फिर पृष्ठ बताता है कि आपके उत्तर का क्या अर्थ है।";
   }
   return `This is the marked ${subject} check. Listen to the question, then choose one answer. ` +
     "You can hear the question and the answers again with the sound button beside it. " +

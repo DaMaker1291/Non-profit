@@ -23,6 +23,7 @@ import { HINDI_LESSON as EQUATIONS_STOICH } from "./chemistry-equations";
 import { HINDI_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes";
 import { HINDI_LESSON as CELLS } from "./biology-cells";
 import { HINDI_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
+import { applyHindiTaughtPath } from "./taught";
 
 // THE HINDI DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -62,7 +63,9 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   PHOTOSYNTHESIS,
 ];
 
-export const HINDI_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS;
+export const HINDI_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
+  applyHindiTaughtPath(lesson),
+);
 
 export const HINDI_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   HINDI_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),
@@ -105,4 +108,17 @@ export function hindiLessonFor(conceptId: string): AuthoredLesson | null {
 
 export function hindiTitleFor(conceptId: string): string | null {
   return HINDI_TITLES[conceptId] ?? null;
+}
+
+/** The next and previous lesson in the Hindi draft sequence. A Hindi page
+ *  must never send a learner to an English fallback merely because the English
+ *  genome has a neighbouring concept with no Hindi lesson yet. */
+export function hindiNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = HINDI_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? HINDI_LESSONS[index + 1] ?? null : null;
+}
+
+export function hindiPreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = HINDI_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? HINDI_LESSONS[index - 1] ?? null : null;
 }

@@ -19902,6 +19902,8 @@ console.log("▸ Hindi draft lessons");
   const translate = require("../.verify/lesson-translate.js");
   const answer = require("../.verify/answer.js");
   const assessment = require("../.verify/lesson-assessment.js");
+  const verify = require("../.verify/lesson-verify.js");
+  const fs = require("node:fs");
   const expected = [
     "place-value", "multiplication", "negatives", "fractions", "fraction-ops",
     "factors-primes", "decimals", "percentages", "order-ops", "indices-intro",
@@ -19995,6 +19997,89 @@ console.log("▸ Hindi draft lessons");
       "a marked numeric check accepts the answer in Devanagari digits too",
     );
   }
+  ok(
+    hi.hindiNextLesson(expected[0])?.conceptId === expected[1] &&
+      hi.hindiPreviousLesson(expected[1])?.conceptId === expected[0] &&
+      hi.hindiPreviousLesson(expected[0]) === null &&
+      hi.hindiNextLesson(expected[expected.length - 1]) === null,
+    "Hindi next and previous links stay inside the Hindi sequence",
+  );
+  const hiFrameFigures = require("../.verify/lesson-frame-figures-hi.js");
+  const hiPlanFigures = require("../.verify/lesson-plan-figures-hi.js");
+  const hiFigureFrames = require("../.verify/lesson-frame-figures.js");
+  ok(
+    expected.every((id) => {
+      const figure = hiFigureFrames.frameFigureFor(id, "hi");
+      return Boolean(figure?.spec?.kind) && /[\u0900-\u097F]/.test(figure.description ?? "");
+    }),
+    "every Hindi lesson has a localized frame figure with a Hindi description",
+  );
+  ok(
+    expected.every((id) => {
+      const figure = hiFrameFigures.HINDI_FRAME_FIGURES[id];
+      if (!figure) return false;
+      const strings = [];
+      const walk = (value, key) => {
+        if (typeof value === "string") {
+          if (key !== "kind") strings.push(value);
+        } else if (Array.isArray(value)) value.forEach((entry) => walk(entry, ""));
+        else if (value && typeof value === "object") Object.entries(value).forEach(([k, entry]) => walk(entry, k));
+      };
+      walk(figure.spec, "");
+      const english = /\b(?:low|high|price|value|start|end|first|second|before|after|total|more|less|light|dark|cube|mole|change|small|large|broken|formed|result|unit|units|moles|water|plant)\b/i;
+      return /[\u0900-\u097F]/.test(figure.description ?? "") && !strings.some((text) => english.test(text));
+    }),
+    "Hindi frame figures use Hindi labels and keep notation only where the lesson prints it",
+  );
+  ok(
+    expected.every((id) => {
+      const plan = hiPlanFigures.hindiPlanFigure(id, { spec: { kind: "none" }, caption: "x" });
+      return Boolean(plan) && (!hiPlanFigures.HINDI_PLAN_FIGURES[id] || /[\u0900-\u097F]/.test(hiPlanFigures.HINDI_PLAN_FIGURES[id].caption));
+    }),
+    "every Hindi plan figure is localized with a Hindi caption",
+  );
+  let hiTaughtProblems = [];
+  for (const lesson of hi.HINDI_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      hiTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) hiTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) hiTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) hiTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) hiTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) hiTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) hiTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    hiTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    hiTaughtProblems.length === 0,
+    `every Hindi draft has the full question-first taught path${hiTaughtProblems.length ? `: ${hiTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const hiTermDocs = `${fs.readFileSync("reports/HINDI_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/HINDI_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const hiMissingTerms = new Set();
+  for (const lesson of hi.HINDI_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!hiTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) hiMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    hiMissingTerms.size === 0,
+    `every Hindi taught key term is recorded in reports/HINDI_SOURCES.md or reports/HINDI_REVIEW.md${hiMissingTerms.size ? `: ${[...hiMissingTerms].slice(0, 12).join(", ")}` : ""}`,
+  );
 }
 
 console.log("▸ Bengali draft lessons");

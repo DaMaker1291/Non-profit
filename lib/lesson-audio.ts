@@ -1418,6 +1418,158 @@ export function spokenTextAr(text: string): string {
     .trim();
 }
 
+const HI_UNITS = ["शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ"];
+const HI_UNDER100 = [
+  "शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ",
+  "दस", "ग्यारह", "बारह", "तेरह", "चौदह", "पंद्रह", "सोलह", "सत्रह", "अठारह", "उन्नीस",
+  "बीस", "इक्कीस", "बाईस", "तेईस", "चौबीस", "पच्चीस", "छब्बीस", "सत्ताईस", "अट्ठाईस", "उनतीस",
+  "तीस", "इकतीस", "बत्तीस", "तैंतीस", "चौंतीस", "पैंतीस", "छत्तीस", "सैंतीस", "अड़तीस", "उनतालीस",
+  "चालीस", "इकतालीस", "बयालीस", "तैंतालीस", "चवालीस", "पैंतालीस", "छियालीस", "सैंतालीस", "अड़तालीस", "उनचास",
+  "पचास", "इक्यावन", "बावन", "तिरपन", "चौवन", "पचपन", "छप्पन", "सत्तावन", "अट्ठावन", "उनसठ",
+  "साठ", "इकसठ", "बासठ", "तिरसठ", "चौंसठ", "पैंसठ", "छियासठ", "सड़सठ", "अड़सठ", "उनहत्तर",
+  "सत्तर", "इकहत्तर", "बहत्तर", "तिहत्तर", "चौहत्तर", "पचहत्तर", "छिहत्तर", "सतहत्तर", "अठहत्तर", "उन्यासी",
+  "अस्सी", "इक्यासी", "बयासी", "तिरासी", "चौरासी", "पचासी", "छियासी", "सत्तासी", "अट्ठासी", "नवासी",
+  "नब्बे", "इक्यानवे", "बानवे", "तिरानवे", "चौरानवे", "पंचानवे", "छियानवे", "सत्तानवे", "अट्ठानवे", "निन्यानवे",
+];
+
+function hiUnder100(n: number): string {
+  return HI_UNDER100[n] ?? "";
+}
+
+function hiUnder1000(n: number): string {
+  if (n < 100) return hiUnder100(n);
+  const h = Math.floor(n / 100);
+  const rest = n % 100;
+  const head = h === 1 ? "एक सौ" : `${HI_UNITS[h]} सौ`;
+  return rest ? `${head} ${hiUnder100(rest)}` : head;
+}
+
+function hiIntegerWords(value: number): string {
+  let n = Math.floor(Math.abs(Number(value) || 0));
+  if (n === 0) return "शून्य";
+  const parts: string[] = [];
+  const crore = Math.floor(n / 10_000_000);
+  n %= 10_000_000;
+  const lakh = Math.floor(n / 100_000);
+  n %= 100_000;
+  const thousand = Math.floor(n / 1000);
+  n %= 1000;
+  if (crore) parts.push(`${hiIntegerWords(crore)} करोड़`);
+  if (lakh) parts.push(`${hiIntegerWords(lakh)} लाख`);
+  if (thousand) parts.push(`${hiIntegerWords(thousand)} हज़ार`);
+  if (n) parts.push(hiUnder1000(n));
+  const words = parts.join(" ");
+  return Number(value) < 0 ? `ऋण ${words}` : words;
+}
+
+function hiNumberWords(value: string): string {
+  const s = String(value);
+  if (!s.includes(".")) return hiIntegerWords(Number(s));
+  const [whole, frac] = s.split(".");
+  const fracWords = [...frac].map((d) => HI_UNITS[Number(d)] ?? "शून्य").join(" ");
+  return `${hiIntegerWords(Number(whole || "0"))} दशमलव ${fracWords}`;
+}
+
+const HI_FORMULAS: readonly (readonly [string, string])[] = [
+  ["H₂O₂", "हाइड्रोजन परॉक्साइड"],
+  ["H₂SO₄", "सल्फ्यूरिक अम्ल"],
+  ["CaCO₃", "कैल्शियम कार्बोनेट"],
+  ["CuSO₄", "कॉपर सल्फेट"],
+  ["C₆H₁₂O₆", "ग्लूकोज़"],
+  ["C₃H₈", "प्रोपेन"],
+  ["NaOH", "सोडियम हाइड्रॉक्साइड"],
+  ["H₂O", "पानी"],
+  ["CO₂", "कार्बन डाइऑक्साइड"],
+  ["O₂", "ऑक्सीजन"],
+  ["H₂", "हाइड्रोजन"],
+  ["N₂", "नाइट्रोजन"],
+  ["CH₄", "मीथेन"],
+  ["HCl", "हाइड्रोक्लोरिक अम्ल"],
+  ["NH₃", "अमोनिया"],
+  ["Cl₂", "क्लोरीन"],
+];
+
+const HI_LATIN_LETTERS: Readonly<Record<string, string>> = {
+  a: "ए", b: "बी", c: "सी", d: "डी", e: "ई", f: "एफ", g: "जी", h: "एच",
+  i: "आई", j: "जे", k: "के", l: "एल", m: "एम", n: "एन", o: "ओ", p: "पी",
+  q: "क्यू", r: "आर", s: "एस", t: "टी", u: "यू", v: "वी", w: "डब्ल्यू", x: "एक्स",
+  y: "वाई", z: "ज़ेड",
+};
+
+/** The sentence a Hindi voice says for an authored string. Devanagari digits are
+ *  read as Western digits first, then every number, symbol, unit, formula and
+ *  Latin letter becomes a spoken Hindi word; only Devanagari text and sentence
+ *  punctuation survive. Pure, like the other spoken-text formatters. */
+export function spokenTextHi(text: string): string {
+  let s = String(text ?? "");
+  s = s.replace(/[\u0966-\u096F]/g, (d) => String(d.charCodeAt(0) - 0x0966));
+  s = s.replace(/\u0970/g, "%");
+  for (const [formula, name] of HI_FORMULAS) s = s.split(formula).join(` ${name} `);
+  s = s.replace(/°C/g, " डिग्री सेल्सियस ");
+  s = s.replace(/dm³/g, " घन डेसीमीटर ").replace(/cm³/g, " घन सेंटीमीटर ");
+  s = s.replace(/dm²/g, " वर्ग डेसीमीटर ").replace(/cm²/g, " वर्ग सेंटीमीटर ");
+  s = s.replace(/m\/s²/g, " मीटर प्रति वर्ग सेकंड ").replace(/m\/s/g, " मीटर प्रति सेकंड ");
+  s = s.replace(/\bkJ\b/g, " किलोजूल ").replace(/\bkg\b/g, " किलोग्राम ");
+  s = s.replace(/\bcm\b/g, " सेंटीमीटर ").replace(/\bdm\b/g, " डेसीमीटर ");
+  s = s.replace(/\bmm\b/g, " मिलीमीटर ").replace(/\bkm\b/g, " किलोमीटर ");
+  s = s.replace(/\bmol\b/g, " मोल ").replace(/\bHz\b/g, " हर्ट्ज़ ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*V\b/g, "$1 वोल्ट ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*A\b/g, "$1 एम्पियर ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*Ω/g, "$1 ओम ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*J\b/g, "$1 जूल ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*N\b/g, "$1 न्यूटन ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*S\b/g, "$1 सेकंड ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*L\b/g, "$1 लीटर ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*g\b/g, "$1 ग्राम ");
+  const SUP: Readonly<Record<string, string>> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+  const SUB: Readonly<Record<string, string>> = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
+  s = s.replace(/([A-Za-z0-9)\]])\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_m, base: string, run: string) => {
+    const digits = [...run].map((c) => SUP[c] ?? "").join("");
+    return `${base} की घात ${hiNumberWords(digits)} `;
+  });
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => SUP[c] ?? "");
+  s = s.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUB[c] ?? "");
+  s = s.replace(/ₐ/g, "");
+  s = s.replace(/⁄/g, "/");
+  s = s.replace(/√/g, " वर्गमूल ");
+  s = s.replace(/[×·⋅*]/g, " गुणा ");
+  s = s.replace(/÷/g, " भाग ");
+  s = s.replace(/[−–—]/g, " माइनस ");
+  s = s.replace(/-/g, " माइनस ");
+  s = s.replace(/\+/g, " जोड़ ");
+  s = s.replace(/±/g, " धन या ऋण ");
+  s = s.replace(/=/g, " बराबर ");
+  s = s.replace(/≈/g, " लगभग बराबर ");
+  s = s.replace(/≠/g, " बराबर नहीं ");
+  s = s.replace(/≤/g, " छोटा या बराबर ");
+  s = s.replace(/≥/g, " बड़ा या बराबर ");
+  s = s.replace(/</g, " छोटा ");
+  s = s.replace(/>/g, " बड़ा ");
+  s = s.replace(/[→⇒]/g, " से ");
+  s = s.replace(/%/g, " प्रतिशत ");
+  s = s.replace(/°/g, " डिग्री ");
+  s = s.replace(/£/g, " पाउंड ");
+  s = s.replace(/\$/g, " डॉलर ");
+  s = s.replace(/€/g, " यूरो ");
+  s = s.replace(/π/g, " पाई ");
+  s = s.replace(/∞/g, " अनंत ");
+  s = s.replace(/Δ/g, " डेल्टा ");
+  s = s.replace(/Ω/g, " ओम ");
+  s = s.replace(/μ/g, " माइक्रो ");
+  s = s.replace(/[“”"'«»()\[\]{}]/g, " ");
+  s = s.replace(/[_^]/g, " ");
+  s = s.replace(/\//g, " बटा ");
+  s = s.replace(/\b(\d{1,3})(?:,(\d{3}))+(?!\d)/g, (m) => m.replace(/,/g, ""));
+  s = s.replace(/[A-Za-z]/g, (letter) => ` ${HI_LATIN_LETTERS[letter.toLowerCase()] ?? " "} `);
+  s = s.replace(/\d+(?:\.\d+)?/g, (v) => ` ${hiNumberWords(v)} `);
+  s = s.replace(/[^\u0900-\u097F\s.,;:?!।]/g, " ");
+  return s
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,;:?!।])/g, "$1")
+    .replace(/\.{2,}/g, ".")
+    .trim();
+}
+
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }
@@ -1430,11 +1582,11 @@ export function sentenceCount(text: string): number {
   let count = 0;
   for (let i = 0; i < clean.length; i += 1) {
     const char = clean[i];
-    if (char !== "." && char !== "!" && char !== "?" && char !== "؟") continue;
+    if (char !== "." && char !== "!" && char !== "?" && char !== "؟" && char !== "।") continue;
     const next = clean[i + 1];
     if (next !== undefined && !/\s/.test(next)) continue;
     const after = clean.slice(i + 1).trimStart()[0] ?? "";
-    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF]/.test(after)) continue;
+    if (after && !/[A-Z0-9([“‘"'\u0600-\u06FF\u0900-\u097F]/.test(after)) continue;
     count += 1;
   }
   return count || 1;
