@@ -555,6 +555,8 @@ export const ENGINE_SOURCES = [
   "lib/lessons/authored/ar/index.ts",
   "lib/lessons/authored/hi/index.ts",
   "lib/lesson-plan-figures-hi.ts",
+  "lib/lesson-plan-figures-bn.ts",
+  "lib/lesson-frame-figures-bn.ts",
   "lib/lessons/authored/bn/index.ts",
   "lib/lessons/authored/ha/index.ts",
   "lib/lessons/authored/am/index.ts",

@@ -1,0 +1,207 @@
+import type { FigureSpec } from "./types";
+
+/** Bengali versions of the plan figure shown beside the Bengali lesson audio.
+ *  Geometry and numbers match the English and Hindi plan figure; only labels
+ *  and the caption are translated into school Bengali. Labels stay short for
+ *  320 px. */
+export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; readonly caption: string }> = {
+  multiplication: {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 3, label: "3" }],
+      heightParts: [{ units: 4, label: "4" }],
+      emphasis: ["12"],
+    },
+    caption:
+      "তিনটি চেয়ারের চারটি সারি, আয়ত হিসেবে। এর ক্ষেত্রফল 3 × 4 = 12, আর একই আয়তকে শুইয়ে দিলে 4 × 3 পাওয়া যায় — একই বারোটি চেয়ার, তাই গুণকগুলোর ক্রম গুণফল বদলায় না।",
+  },
+  negatives: {
+    spec: { kind: "number-line", min: -6, max: 10, from: 5, to: 8 },
+    caption:
+      "5 থেকে শুরু করো। −3 বিয়োগ মানে বাঁ দিকে যাওয়ার চল সরিয়ে নেওয়া, তাই যাত্রা ডান দিকে 8 পর্যন্ত যায় — চিহ্নের কারণে দিক বদলে যায়।",
+  },
+  fractions: {
+    spec: { kind: "pie", sectorDegrees: 270, label: "3/4", slices: 4 },
+    caption:
+      "একটি পূর্ণ বৃত্তের তিন চতুর্থাংশ। পুরো বৃত্ত 1। ছায়াযুক্ত অংশ চারটি সমান ভাগের তিনটি। এক চতুর্থাংশ মানে একটি ভাগ। তিনটি ভাগ মিলে 3/4 হয়। চারটি ভাগ মিলে বৃত্ত পূর্ণ হয়।",
+  },
+  "fraction-ops": {
+    spec: { kind: "pie", sectorDegrees: 240, slices: 6, label: "2/3 = 4/6", showDegrees: false },
+    caption:
+      "2/3-কে ছয় ভাগে কাটা হয়েছে: একই ছায়াযুক্ত পরিমাণ ছয়টি সমান ভাগের চারটি, কারণ প্রতিটি 1/3-কে অর্ধেক করলে সংখ্যা দ্বিগুণ ও আকার অর্ধেক হয়। তাই 2/3 = 4/6 — এবং এখন 5/6 সরাসরি যোগ করা যায়, কারণ দুটিই ছয় ভাগে গোনা হয়।",
+  },
+  "factors-primes": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 6, label: "6" }],
+      heightParts: [{ units: 6, label: "6" }],
+    },
+    caption:
+      "6 × 6 আয়তের ক্ষেত্রফল 36: 6 × 6 = 36, তাই 6 দুইবার 36-এর গুণনীয়ক। অন্য গুণনীয়ক জোড়া 1 × 36, 2 × 18, 3 × 12 ও 4 × 9; প্রতিটি জোড়ার গুণফল 36, এবং 36-এর মৌলিক উৎপাদকে ভাঙা 2² × 3²।",
+  },
+  "order-ops": {
+    spec: {
+      kind: "flow",
+      nodes: [
+        { id: "expression", label: "3 + 4 × 2²", kind: "start" },
+        { id: "indices", label: "আগে ঘাত", detail: "2² = 4" },
+        { id: "multiply", label: "তারপর গুণ", detail: "4 × 4 = 16" },
+        { id: "add", label: "শেষে যোগ", detail: "3 + 16 = 19", kind: "end" },
+      ],
+      edges: [
+        { from: "expression", to: "indices" },
+        { from: "indices", to: "multiply" },
+        { from: "multiply", to: "add" },
+      ],
+    },
+    caption:
+      "হিসাবের ক্রম একটি ক্রম, তালিকা নয়: প্রথমে ঘাত, তারপর গুণ, শেষে যোগ করলে একই রাশি 19 দেয়। ক্রম বদলালে আলাদা উত্তর আসে, তাই প্রবাহ উপর থেকে নিচে আঁকা হয়েছে।",
+  },
+  "indices-intro": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 2, label: "x" }],
+      heightParts: [{ units: 2, label: "x" }],
+    },
+    caption:
+      "x বাহুর বর্গের ক্ষেত্রফল x²: x × x = x²। একই ভিত্তির ঘাতগুলো গুণ করলে সূচক যোগ হয়, আর ঘাতের ঘাতে সূচক গুণ হয়।",
+  },
+  "algebra-expressions": {
+    spec: {
+      kind: "rectangle",
+      widthParts: [{ units: 1, label: "x" }, { units: 4, label: "4" }],
+      heightParts: [{ units: 3, label: "3" }],
+    },
+    caption:
+      "3(x + 4) ক্ষেত্রফল হিসেবে: তিনটি সারি, প্রতিটিতে x ও 4। অংশগুলো 3x ও 12 — 12 সেই পদ যা 3x + 4 লিখলে বাদ পড়ে।",
+  },
+  "algebra-expand": {
+    spec: {
+      kind: "rectangle",
+      heightParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      widthParts: [{ units: 1, label: "x" }, { units: 2, label: "2" }],
+    },
+    caption:
+      "(x + 3)(x + 2) চার অংশে আঁকা: x², 2x, 3x ও 6। উত্তরের মাঝের পদ দুই পাশের অংশের যোগ, আর একটি বাদ দিলেই x² + 6 দেখায়।",
+  },
+  "linear-equations": {
+    spec: { kind: "balance", left: { bags: 3, units: 5 }, right: { bags: 0, units: 20 } },
+    caption:
+      "3x + 5 = 20 একটি দাঁড়িপাল্লা হিসেবে: এক দিকে তিনটি থলি ও 5, অন্য দিকে 20। দুই দিক থেকে 5 বিয়োগ করলে তিনটি থলির জন্য 15 থাকে — তাই একটি থলির মান 5।",
+  },
+  coordinates: {
+    spec: {
+      kind: "axes",
+      xMin: -1,
+      xMax: 4,
+      yMin: -1,
+      yMax: 6,
+      points: [{ at: [0, 1] }, { at: [1, 3] }, { at: [2, 5] }],
+      lines: [{ from: [-1, -1], to: [2.5, 6] }],
+    },
+    caption:
+      "y = 2x + 1 আঁকা হয়েছে: (0, 1) থেকে ডান দিকে প্রতি 1 পা গেলে 2 উপরে ওঠে, তাই বিন্দুগুলো একটি সরলরেখায়। বাঁকা রেখা মানে তালিকার হিসাবে ভুল, নতুন আবিষ্কার নয়।",
+  },
+  "straight-lines": {
+    spec: {
+      kind: "axes",
+      xMin: -1,
+      xMax: 4,
+      yMin: -3,
+      yMax: 6,
+      lines: [{ from: [-1, -3], to: [3, 5] }],
+      points: [{ at: [0, -1], label: "c" }],
+      gradient: { from: [1, 1], to: [3, 5] },
+    },
+    caption:
+      "y = 2x − 1 এবং তার উপর ঢালের ত্রিভুজ আঁকা: 2 ডানে ও 4 উপরে, তাই ঢাল 4 ÷ 2 = 2। রেখাটি উল্লম্ব অক্ষকে c-তে ছেদ করে, শূন্যের এক নিচে — এটাই x-এর পরে থাকা সংখ্যা, অন্য অক্ষের ছেদবিন্দু নয়।",
+  },
+  quadratics: {
+    spec: {
+      kind: "axes",
+      xMin: -6,
+      xMax: 1,
+      yMin: -2,
+      yMax: 8,
+      curve: { a: 1, b: 5, c: 6 },
+      points: [{ at: [-2, 0] }, { at: [-3, 0] }],
+      lines: [{ from: [-2.5, -2], to: [-2.5, 8], dashed: true }],
+    },
+    caption:
+      "y = x² + 5x + 6 তার উৎপাদক থেকে আঁকা: এটি অনুভূমিক অক্ষকে −2 ও −3-এ ছেদ করে, এটাই দুই মূল দেয় উৎপাদকে ভাঙা, এবং ঠিক মাঝের বিন্দু-রেখায় বাঁকে। যে উত্তরের জোড়া সেই রেখা দিয়ে যায় না, সেটাই সেই জোড়া যেখানে বীজগণিতে ভুল হয়েছে।",
+  },
+  surds: {
+    spec: { kind: "surd-square", total: 50, parts: 25 },
+    caption:
+      "50 ক্ষেত্রফলের বর্গ 25টি সমান বর্গে কাটা: প্রতিটি ছোট বর্গের ক্ষেত্রফল 2, তাই তার বাহু √2, আর বড় বর্গের প্রতিটি বাহুতে সেগুলোর পাঁচটি আছে। তাই √50 = 5√2 — বর্গমূল হলো বর্গের বাহু, আঁকা অবস্থায়।",
+  },
+  "completing-square": {
+    spec: {
+      kind: "rectangle",
+      heightParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      widthParts: [{ units: 1, label: "x" }, { units: 3, label: "3" }],
+      emphasis: ["9"],
+    },
+    caption:
+      "x² + 6x আকৃতি হিসেবে: x × x-এর বর্গ ও 3 × x-এর দুটি পটি (প্রতিটি 3x), এবং যেখানে তারা মেলে না সেখানে একটি খালি কোণ। চিহ্নিত 9 সেই কোণ পূরণ করে, তাই x² + 6x + 9 = (x + 3)²।",
+  },
+  "electricity-circuits": {
+    spec: {
+      kind: "axes",
+      xMin: 0,
+      xMax: 5,
+      yMin: 0,
+      yMax: 12,
+      lines: [{ from: [0, 0], to: [4, 8] }],
+      gradient: { from: [0, 0], to: [4, 8] },
+    },
+    caption:
+      "স্থির রোধের জন্য তড়িৎ প্রবাহ ও বিভব পার্থক্যের লেখচিত্র: রেখাটি মূলবিন্দু দিয়ে যায় ও সরল, তাই V, I-এর সমানুপাতী। এই রেখার ঢাল হলো রোধ (8 V ÷ 4 A = 2 Ω)।",
+  },
+  "moles-calcs": {
+    spec: { kind: "chem", variant: "mole" },
+    caption:
+      "পানির এক মোলে 6.02 × 10²³ অণু আছে এবং তার ভর 18 g। মোল কণার গণনা, ভর নয়; মোলার ভর গণনা ও দাঁড়িপাল্লার মধ্যে সেতু।",
+  },
+  "equations-stoich": {
+    spec: {
+      kind: "particles",
+      left: [{ atoms: ["H", "H"], count: 2 }, { atoms: ["O", "O"], count: 1 }],
+      right: [{ atoms: ["O", "H", "H"], count: 2 }],
+    },
+    caption:
+      "2H₂ + O₂ → 2H₂O কণা হিসেবে। বাঁ দিকে: হাইড্রোজেনের দুই অণু (চারটি H পরমাণু) ও অক্সিজেনের এক অণু (দুইটি O পরমাণু)। ডান দিকে: পানির দুই অণু, প্রতিটিতে একটি O ও দুটি H — আবার চারটি H ও দুইটি O। পরমাণু কেবল সাজানো হয়েছে, তৈরি বা নষ্ট হয়নি; সহগ 2 অণুর সংখ্যা দ্বিগুণ করে, তাই পরমাণুর গণনা বদলায় না।",
+  },
+  "energy-changes": {
+    spec: { kind: "energy-profile", reaction: "H₂ + Cl₂ → 2HCl", activation: 150, delta: -185 },
+    caption:
+      "H₂ + Cl₂ → 2HCl-এর শক্তি প্রোফাইল, উদাহরণ হিসেবে, মাপের জন্য নয়। উল্লম্ব অক্ষ শক্তি; R বিক্রিয়ক ও P উৎপাদ। শীর্ষটি সক্রিয়ণ অবস্থা, আর Eₐ সক্রিয়ণ শক্তি — যে বাধা সংঘর্ষকে পার হতে হয়। P, R-এর নিচে, তাই উৎপাদের এনথালপি কম: ΔH ঋণাত্মক এবং বিক্রিয়া তাপোৎপাদী। বাধাটি কেবল ভাব দেখানোর জন্য আঁকা, মাপা মান নয়।",
+  },
+  cells: {
+    spec: { kind: "cell", variant: "plant" },
+    caption:
+      "উদ্ভিদ কোষ, উদাহরণ হিসেবে, মাপের জন্য নয়। 1 নিউক্লিয়াস, যা DNA রাখে; 2 সাইটোপ্লাজম, যেখানে বেশি বিক্রিয়া হয়; 3 বড় স্থায়ী রসধারা; 4 ক্লোরোপ্লাস্ট, যাতে ক্লোরোফিল থাকে; 5 মাইটোকন্ড্রিয়া, যেখানে সবাত শ্বসন শক্তি দেয়; 6 সেলুলোজের কোষপ্রাচীর, কোষঝিল্লির বাইরে। প্রাচীর আকার ও সহায়তা দেয়; ভেতরের পাতলা ঝিল্লিই সেই দরজা যা ভেতরে-বাইরে যাওয়া জিনিস বেছে নেয়।",
+  },
+  photosynthesis: {
+    spec: {
+      kind: "axes",
+      xMin: 0,
+      xMax: 10,
+      yMin: 0,
+      yMax: 8,
+      xLabel: "আলোর তীব্রতা",
+      yLabel: "সালোকসংশ্লেষণের হার",
+      points: [{ at: [0, 0] }, { at: [2, 3] }, { at: [4, 5] }, { at: [6, 6] }, { at: [8, 6] }, { at: [10, 6] }],
+    },
+    caption:
+      "আলোর তীব্রতার সঙ্গে সালোকসংশ্লেষণের হার। আলো সীমায়ক থাকা অবস্থায় বিন্দুগুলো উপরে ওঠে, তারপর সমান হয়ে যায়: এরপর অন্য কোনো উপাদান, যেমন কার্বন ডাইঅক্সাইড বা তাপমাত্রা, সীমায়ক হয়।",
+  },
+};
+
+export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
+  conceptId: string,
+  figure: T | null | undefined,
+): T | { readonly spec: FigureSpec; readonly caption: string } | null | undefined {
+  if (!figure) return figure;
+  return BENGALI_PLAN_FIGURES[conceptId] ?? figure;
+}

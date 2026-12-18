@@ -20085,6 +20085,7 @@ console.log("▸ Hindi draft lessons");
 console.log("▸ Bengali draft lessons");
 {
   const bn = require("../.verify/lessons/authored/bn/index.js");
+  const verify = require("../.verify/lesson-verify.js");
   const authored = require("../.verify/lessons/authored/index.js");
   const translate = require("../.verify/lesson-translate.js");
   const answer = require("../.verify/answer.js");
@@ -20207,6 +20208,89 @@ console.log("▸ Bengali draft lessons");
       "a marked Bengali numeric check accepts the answer in Bengali digits too",
     );
   }
+  ok(
+    bn.bengaliNextLesson(expected[0])?.conceptId === expected[1] &&
+      bn.bengaliPreviousLesson(expected[1])?.conceptId === expected[0] &&
+      bn.bengaliPreviousLesson(expected[0]) === null &&
+      bn.bengaliNextLesson(expected[expected.length - 1]) === null,
+    "Bengali next and previous links stay inside the Bengali sequence",
+  );
+  const bnFrameFigures = require("../.verify/lesson-frame-figures-bn.js");
+  const bnPlanFigures = require("../.verify/lesson-plan-figures-bn.js");
+  const bnFigureFrames = require("../.verify/lesson-frame-figures.js");
+  ok(
+    expected.every((id) => {
+      const figure = bnFigureFrames.frameFigureFor(id, "bn");
+      return Boolean(figure?.spec?.kind) && /[\u0980-\u09FF]/.test(figure.description ?? "");
+    }),
+    "every Bengali lesson has a localized frame figure with a Bengali description",
+  );
+  ok(
+    expected.every((id) => {
+      const figure = bnFrameFigures.BENGALI_FRAME_FIGURES[id];
+      if (!figure) return false;
+      const strings = [];
+      const walk = (value, key) => {
+        if (typeof value === "string") {
+          if (key !== "kind") strings.push(value);
+        } else if (Array.isArray(value)) value.forEach((entry) => walk(entry, ""));
+        else if (value && typeof value === "object") Object.entries(value).forEach(([k, entry]) => walk(entry, k));
+      };
+      walk(figure.spec, "");
+      const english = /\b(?:low|high|price|value|start|end|first|second|before|after|total|more|less|light|dark|cube|mole|change|small|large|broken|formed|result|unit|units|moles|water|plant)\b/i;
+      return /[\u0980-\u09FF]/.test(figure.description ?? "") && !strings.some((text) => english.test(text));
+    }),
+    "Bengali frame figures use Bengali labels and keep notation only where the lesson prints it",
+  );
+  ok(
+    expected.every((id) => {
+      const plan = bnPlanFigures.bengaliPlanFigure(id, { spec: { kind: "none" }, caption: "x" });
+      return Boolean(plan) && (!bnPlanFigures.BENGALI_PLAN_FIGURES[id] || /[\u0980-\u09FF]/.test(bnPlanFigures.BENGALI_PLAN_FIGURES[id].caption));
+    }),
+    "every Bengali plan figure is localized with a Bengali caption",
+  );
+  let bnTaughtProblems = [];
+  for (const lesson of bn.BENGALI_LESSONS) {
+    const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
+    if (!english) continue;
+    if (!lesson.explanation.every((section) => section.taught)) {
+      bnTaughtProblems.push(`${lesson.conceptId}: not every explanation section has a taught path`);
+    }
+    for (const [index, section] of lesson.explanation.entries()) {
+      const taught = section.taught;
+      const englishTaught = english.explanation[index]?.taught;
+      if (!taught || !englishTaught) continue;
+      if ((taught.choices?.length ?? 0) !== 4) bnTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have 4 choices`);
+      if ((taught.quickGo.choices?.length ?? 0) !== 4) bnTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have 4 choices`);
+      if ((taught.choices ?? []).filter((choice) => choice.correct).length !== 1) bnTaughtProblems.push(`${lesson.conceptId} s${index + 1}: opening question does not have exactly one correct choice`);
+      if ((taught.quickGo.choices ?? []).filter((choice) => choice.correct).length !== 1) bnTaughtProblems.push(`${lesson.conceptId} s${index + 1}: quick go does not have exactly one correct choice`);
+      if (Boolean(taught.formula) !== Boolean(englishTaught.formula)) bnTaughtProblems.push(`${lesson.conceptId} s${index + 1}: formula panel presence differs from English`);
+      const haystack = taught.paragraphs.join(" ").toLowerCase();
+      for (const term of taught.keyTerms ?? []) {
+        if (!haystack.includes(term.toLowerCase())) bnTaughtProblems.push(`${lesson.conceptId} s${index + 1}: key term "${term}" is not in the explanation`);
+      }
+    }
+    bnTaughtProblems.push(
+      ...verify.auditLesson(lesson).filter((problem) => problem.problem.startsWith("taught")).map((problem) => `${lesson.conceptId}: ${problem.problem}`),
+    );
+  }
+  ok(
+    bnTaughtProblems.length === 0,
+    `every Bengali draft has the full question-first taught path${bnTaughtProblems.length ? `: ${bnTaughtProblems.slice(0, 8).join("; ")}` : ""}`,
+  );
+  const bnTermDocs = `${fs.readFileSync("reports/BENGALI_SOURCES.md", "utf8")}\n${fs.readFileSync("reports/BENGALI_REVIEW.md", "utf8")}`.toLowerCase().replace(/\s+/g, " ");
+  const bnMissingTerms = new Set();
+  for (const lesson of bn.BENGALI_LESSONS) {
+    for (const section of lesson.explanation) {
+      for (const term of section.taught?.keyTerms ?? []) {
+        if (!bnTermDocs.includes(term.toLowerCase().replace(/\s+/g, " "))) bnMissingTerms.add(term);
+      }
+    }
+  }
+  ok(
+    bnMissingTerms.size === 0,
+    `every Bengali taught key term is recorded in reports/BENGALI_SOURCES.md or reports/BENGALI_REVIEW.md${bnMissingTerms.size ? `: ${[...bnMissingTerms].slice(0, 12).join(", ")}` : ""}`,
+  );
 }
 
 console.log("▸ Hausa draft lessons");

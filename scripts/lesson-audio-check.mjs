@@ -638,6 +638,77 @@ ok(N.spokenTextHi("3 × 4 = 12").includes("तीन गुणा चार ब�
 ok(N.spokenTextHi("6.02 × 10²³").includes("की घात तेईस"), "Hindi speech: 10²³ is दस की घात तेईस");
 ok(N.spokenTextHi("\u0969 × \u096a = \u0967\u0968").includes("तीन गुणा चार बराबर बारह"), "Hindi speech: Devanagari digits are read as Hindi words");
 
+// ── 2h. Bengali taught lessons: the same frame rules, Bengali audio ──
+ok(CFG.hasRecordedAudio("bn"), "Bengali audio: bn is a recorded-audio language");
+ok(CFG.lessonAudioPath("maths", "place-value", "start", "bn") === "/audio/bn/maths/place-value/start.m4a", "Bengali audio: path is under /audio/bn");
+const BN = require("../.verify/lessons/authored/bn/index.js");
+let bengaliReport = null;
+try {
+  bengaliReport = JSON.parse(readFileSync(join(ROOT, "audit", "bengali-audio.json"), "utf8"));
+} catch {
+  bengaliReport = null;
+}
+ok(Boolean(bengaliReport), "Bengali audio: audit/bengali-audio.json exists");
+let bengaliLessons = 0;
+let bengaliFrames = 0;
+for (const lesson of BN.BENGALI_LESSONS) {
+  bengaliLessons += 1;
+  const figure = F.audioFigureFor(lesson, P.planFor(lesson.conceptId)?.figure ?? null);
+  ok(Boolean(figure?.spec), `bn/${lesson.subject}/${lesson.conceptId}: the lesson has a diagram for every frame`);
+  if (!figure) continue;
+  const frames = F.audioFramesFor(lesson, figure, "bn");
+  bengaliFrames += frames.length;
+  ok(frames.length >= 12, `bn/${lesson.subject}/${lesson.conceptId}: the audio lesson is a sequence (${frames.length} frames)`);
+  ok(frames.length <= 24, `bn/${lesson.subject}/${lesson.conceptId}: the audio lesson is paced (${frames.length} frames)`);
+  let bytes = 0;
+  for (const frame of frames) {
+    const where = `bn/${lesson.subject}/${lesson.conceptId}/${frame.id}`;
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: at most two sentences on screen`);
+    ok(N.wordCount(frame.caption) <= CONFIG.maxWords + 8, `${where}: the caption is short (${N.wordCount(frame.caption)} words)`);
+    ok(Boolean(frame.figure?.spec?.kind), `${where}: has a picture or diagram`);
+    ok(frame.audio.startsWith(`/audio/bn/${lesson.subject}/`), `${where}: audio is a checked-in Bengali public file`);
+    ok(existsSync(publicFile(frame.audio)), `${where}: the audio file exists`);
+    ok(frame.audio.endsWith(".m4a"), `${where}: audio is the shared m4a format`);
+    ok(N.sentenceCount(frame.caption) <= CONFIG.maxSentences, `${where}: caption is within the sentence rule`);
+    ok(Boolean(frame.speech?.trim()), `${where}: the frame has spoken text`);
+    ok(/[\u0980-\u09FF]/.test(frame.speech), `${where}: the spoken text is Bengali`);
+    ok(!/[0-9A-Za-z⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉×÷→√%]/.test(frame.speech), `${where}: no digit, Latin letter or symbol survives into the Bengali voice`);
+    ok(!/[\u0600-\u06FF\u0900-\u097F]/.test(frame.speech), `${where}: the Bengali voice says no Arabic or Devanagari words`);
+    ok(!frame.eyebrow || /[\u0980-\u09FF]/.test(frame.eyebrow), `${where}: the eyebrow is Bengali`);
+    const row = bengaliReport?.frames?.[where];
+    ok(Boolean(row?.pass), `${where}: passes the frame rules`);
+    if (row) {
+      bytes += row.bytes ?? 0;
+      ok((row.bytes ?? 0) > 0, `${where}: has a byte count`);
+      ok(row.rules?.loudness === true, `${where}: loudness is within -16 LUFS ±1`);
+      ok(row.rules?.truePeak === true, `${where}: true peak is below -1.5 dBFS`);
+      ok(row.rules?.gap === true, `${where}: gaps are capped at 0.28 s`);
+      ok(row.rules?.padding === true, `${where}: start and end padding match the frame rules`);
+      ok(row.rules?.clipping === true, `${where}: no clipping`);
+      ok((row.seconds ?? 0) > 0.2, `${where}: has a measured duration`);
+    }
+    ok(bytes < 2.5 * 1024 * 1024, `${where}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
+  }
+}
+ok(bengaliLessons === 24, `Bengali audio: all 24 draft lessons are checked (${bengaliLessons})`);
+ok(bengaliFrames >= bengaliLessons * 12, `Bengali audio: the sequence is complete (${bengaliFrames} frames)`);
+for (const subject of SUBJECTS) {
+  const audioFile = publicFile(CFG.markedCheckAudio(subject, "bn"));
+  ok(existsSync(audioFile), `bn/${subject}: the marked-check instructions are spoken (${CFG.markedCheckAudio(subject, "bn")})`);
+  const row = bengaliReport?.frames?.[`bn/${subject}/instructions/marked-check`];
+  ok(Boolean(row?.pass), `bn/${subject}: the instruction clip passes the frame rules`);
+  ok(row?.rules?.wpm === true, `bn/${subject}: the instruction clip WPM is 120-145`);
+}
+const bnInstructions = CFG.markedCheckInstructions("maths", "bn");
+ok(bnInstructions.includes("নম্বরসহ") && bnInstructions.includes("গণিত"), "Bengali audio: marked-check instructions are Bengali");
+ok(!/⁻|₂|→|[0-9A-Za-z]/.test(N.spokenTextBn("2e⁻ H₂O CO₂ →")), "Bengali speech: no symbol, digit or Latin letter survives into the voice");
+ok(N.spokenTextBn("H₂O").includes("পানি"), "Bengali speech: H₂O is পানি");
+ok(N.spokenTextBn("H₂O₂").includes("হাইড্রোজেন পারক্সাইড") && !/পানি 2/.test(N.spokenTextBn("H₂O₂")), "Bengali speech: H₂O₂ is হাইড্রোজেন পারক্সাইড, not পানি 2");
+ok(N.spokenTextBn("3 × 4 = 12").includes("তিন গুণ চার সমান বারো"), "Bengali speech: numbers and symbols are spoken as Bengali words");
+ok(N.spokenTextBn("6.02 × 10²³").includes("ঘাত তেইশ"), "Bengali speech: 10²³ is দশের ঘাত তেইশ");
+ok(N.spokenTextBn("\u09E9 × \u09EA = \u09E7\u09E8").includes("তিন গুণ চার সমান বারো"), "Bengali speech: Bengali digits are read as Bengali words");
+ok(N.spokenTextBn("40-এর 15%").includes("চল্লিশ এর পনেরো শতকরা"), "Bengali speech: a hyphen before a genitive suffix is not read as minus");
+
 // ── 3. The placement check and each subject's spoken instructions ───────────
 ok(C.CHEMISTRY_PLACEMENT.length === 6, `placement: six questions (${C.CHEMISTRY_PLACEMENT.length})`);
 for (const question of C.CHEMISTRY_PLACEMENT) {

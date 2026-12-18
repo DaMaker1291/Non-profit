@@ -29,7 +29,7 @@ import wave
 import numpy as np
 
 SR = 22050
-THRESHOLD = 10 ** (-50 / 20)
+THRESHOLD = 10 ** (-45 / 20)
 CLIP_LEVEL = 0.99999
 FFMPEG = "/opt/homebrew/bin/ffmpeg"
 PAD_START = 0.05

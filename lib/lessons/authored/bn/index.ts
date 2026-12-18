@@ -23,6 +23,7 @@ import { BENGALI_LESSON as EQUATIONS_STOICH } from "./chemistry-equations";
 import { BENGALI_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes";
 import { BENGALI_LESSON as CELLS } from "./biology-cells";
 import { BENGALI_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
+import { applyBengaliTaughtPath } from "./taught";
 
 // THE BENGALI DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -62,7 +63,9 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   PHOTOSYNTHESIS,
 ];
 
-export const BENGALI_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS;
+export const BENGALI_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
+  applyBengaliTaughtPath(lesson),
+);
 
 export const BENGALI_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   BENGALI_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),
@@ -105,4 +108,17 @@ export function bengaliLessonFor(conceptId: string): AuthoredLesson | null {
 
 export function bengaliTitleFor(conceptId: string): string | null {
   return BENGALI_TITLES[conceptId] ?? null;
+}
+
+/** The next and previous lesson in the Bengali draft sequence. A Bengali page
+ *  must never send a learner to an English fallback merely because the English
+ *  genome has a neighbouring concept with no Bengali lesson yet. */
+export function bengaliNextLesson(conceptId: string): AuthoredLesson | null {
+  const index = BENGALI_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index >= 0 ? BENGALI_LESSONS[index + 1] ?? null : null;
+}
+
+export function bengaliPreviousLesson(conceptId: string): AuthoredLesson | null {
+  const index = BENGALI_LESSONS.findIndex((lesson) => lesson.conceptId === conceptId);
+  return index > 0 ? BENGALI_LESSONS[index - 1] ?? null : null;
 }

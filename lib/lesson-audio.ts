@@ -1570,6 +1570,163 @@ export function spokenTextHi(text: string): string {
     .trim();
 }
 
+const BN_UNITS = ["শূন্য", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়"];
+const BN_UNDER100 = [
+  "শূন্য", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়",
+  "দশ", "এগারো", "বারো", "তেরো", "চৌদ্দ", "পনেরো", "ষোলো", "সতেরো", "আঠারো", "উনিশ",
+  "বিশ", "একুশ", "বাইশ", "তেইশ", "চব্বিশ", "পঁচিশ", "ছাব্বিশ", "সাতাশ", "আটাশ", "ঊনত্রিশ",
+  "ত্রিশ", "একত্রিশ", "বত্রিশ", "তেত্রিশ", "চৌত্রিশ", "পঁয়ত্রিশ", "ছত্রিশ", "সাঁইত্রিশ", "আটত্রিশ", "ঊনচল্লিশ",
+  "চল্লিশ", "একচল্লিশ", "বিয়াল্লিশ", "তেতাল্লিশ", "চুয়াল্লিশ", "পঁয়তাল্লিশ", "ছেচল্লিশ", "সাতচল্লিশ", "আটচল্লিশ", "ঊনপঞ্চাশ",
+  "পঞ্চাশ", "একান্ন", "বায়ান্ন", "তিপ্পান্ন", "চুয়ান্ন", "পঞ্চান্ন", "ছাপ্পান্ন", "সাতান্ন", "আটান্ন", "ঊনষাট",
+  "ষাট", "একষট্টি", "বাষট্টি", "তেষট্টি", "চৌষট্টি", "পঁয়ষট্টি", "ছেষট্টি", "সাতষট্টি", "আটষট্টি", "ঊনসত্তর",
+  "সত্তর", "একাত্তর", "বাহাত্তর", "তিয়াত্তর", "চুয়াত্তর", "পঁচাত্তর", "ছিয়াত্তর", "সাতাত্তর", "আটাত্তর", "ঊনআশি",
+  "আশি", "একাশি", "বিরাশি", "তিরাশি", "চুরাশি", "পঁচাশি", "ছিয়াশি", "সাতাশি", "আটাশি", "ঊননব্বই",
+  "নব্বই", "একানব্বই", "বিরানব্বই", "তিরানব্বই", "চুরানব্বই", "পঁচানব্বই", "ছিয়ানব্বই", "সাতানব্বই", "আটানব্বই", "নিরানব্বই",
+];
+
+function bnUnder100(n: number): string {
+  return BN_UNDER100[n] ?? "";
+}
+
+function bnUnder1000(n: number): string {
+  if (n < 100) return bnUnder100(n);
+  const h = Math.floor(n / 100);
+  const rest = n % 100;
+  const head = `${BN_UNITS[h]}শ`;
+  return rest ? `${head} ${bnUnder100(rest)}` : head;
+}
+
+function bnIntegerWords(value: number): string {
+  let n = Math.floor(Math.abs(Number(value) || 0));
+  if (n === 0) return "শূন্য";
+  const parts: string[] = [];
+  const crore = Math.floor(n / 10_000_000);
+  n %= 10_000_000;
+  const lakh = Math.floor(n / 100_000);
+  n %= 100_000;
+  const thousand = Math.floor(n / 1000);
+  n %= 1000;
+  if (crore) parts.push(`${bnIntegerWords(crore)} কোটি`);
+  if (lakh) parts.push(`${bnIntegerWords(lakh)} লক্ষ`);
+  if (thousand) parts.push(`${bnIntegerWords(thousand)} হাজার`);
+  if (n) parts.push(bnUnder1000(n));
+  const words = parts.join(" ");
+  return Number(value) < 0 ? `ঋণাত্মক ${words}` : words;
+}
+
+function bnNumberWords(value: string): string {
+  const s = String(value);
+  if (!s.includes(".")) return bnIntegerWords(Number(s));
+  const [whole, frac] = s.split(".");
+  const fracWords = [...frac].map((d) => BN_UNITS[Number(d)] ?? "শূন্য").join(" ");
+  return `${bnIntegerWords(Number(whole || "0"))} দশমিক ${fracWords}`;
+}
+
+const BN_FORMULAS: readonly (readonly [string, string])[] = [
+  ["H₂O₂", "হাইড্রোজেন পারক্সাইড"],
+  ["H₂SO₄", "সালফিউরিক অ্যাসিড"],
+  ["CaCO₃", "ক্যালসিয়াম কার্বনেট"],
+  ["CuSO₄", "কপার সালফেট"],
+  ["C₆H₁₂O₆", "গ্লুকোজ"],
+  ["C₃H₈", "প্রোপেন"],
+  ["NaOH", "সোডিয়াম হাইড্রোক্সাইড"],
+  ["H₂O", "পানি"],
+  ["CO₂", "কার্বন ডাইঅক্সাইড"],
+  ["O₂", "অক্সিজেন"],
+  ["H₂", "হাইড্রোজেন"],
+  ["N₂", "নাইট্রোজেন"],
+  ["CH₄", "মিথেন"],
+  ["HCl", "হাইড্রোক্লোরিক অ্যাসিড"],
+  ["NH₃", "অ্যামোনিয়া"],
+  ["Cl₂", "ক্লোরিন"],
+];
+
+const BN_LATIN_LETTERS: Readonly<Record<string, string>> = {
+  a: "এ", b: "বি", c: "সি", d: "ডি", e: "ই", f: "এফ", g: "জি", h: "এইচ",
+  i: "আই", j: "জে", k: "কে", l: "এল", m: "এম", n: "এন", o: "ও", p: "পি",
+  q: "কিউ", r: "আর", s: "এস", t: "টি", u: "ইউ", v: "ভি", w: "ডব্লিউ", x: "এক্স",
+  y: "ওয়াই", z: "জেড",
+};
+
+/** The sentence a Bengali voice says for an authored string. Bengali digits are
+ *  read as Western digits first, then every number, symbol, unit, formula and
+ *  Latin letter becomes a spoken Bengali word; only Bengali text and sentence
+ *  punctuation survive. Pure, like the other spoken-text formatters. */
+export function spokenTextBn(text: string): string {
+  let s = String(text ?? "");
+  s = s.replace(/[\u09E6-\u09EF]/g, (d) => String(d.charCodeAt(0) - 0x09E6));
+  s = s.replace(/৳/g, " টাকা ");
+  for (const [formula, name] of BN_FORMULAS) s = s.split(formula).join(` ${name} `);
+  s = s.replace(/°C/g, " ডিগ্রি সেলসিয়াস ");
+  s = s.replace(/dm³/g, " ঘন ডেসিমিটার ").replace(/cm³/g, " ঘন সেন্টিমিটার ");
+  s = s.replace(/dm²/g, " বর্গ ডেসিমিটার ").replace(/cm²/g, " বর্গ সেন্টিমিটার ");
+  s = s.replace(/m\/s²/g, " মিটার প্রতি বর্গ সেকেন্ড ").replace(/m\/s/g, " মিটার প্রতি সেকেন্ড ");
+  s = s.replace(/\bkJ\b/g, " কিলোজুল ").replace(/\bkg\b/g, " কিলোগ্রাম ");
+  s = s.replace(/\bcm\b/g, " সেন্টিমিটার ").replace(/\bdm\b/g, " ডেসিমিটার ");
+  s = s.replace(/\bmm\b/g, " মিলিমিটার ").replace(/\bkm\b/g, " কিলোমিটার ");
+  s = s.replace(/\bmol\b/g, " মোল ").replace(/\bHz\b/g, " হার্টজ ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*V\b/g, "$1 ভোল্ট ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*A\b/g, "$1 অ্যাম্পিয়ার ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*Ω/g, "$1 ওহম ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*J\b/g, "$1 জুল ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*N\b/g, "$1 নিউটন ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*S\b/g, "$1 সেকেন্ড ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*L\b/g, "$1 লিটার ");
+  s = s.replace(/(\d+(?:\.\d+)?)\s*g\b/g, "$1 গ্রাম ");
+  const SUP: Readonly<Record<string, string>> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+  const SUB: Readonly<Record<string, string>> = { "₀": "0", "₁": "1", "₂": "2", "₃": "3", "₄": "4", "₅": "5", "₆": "6", "₇": "7", "₈": "8", "₉": "9" };
+  s = s.replace(/([A-Za-z0-9)\]])\s*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_m, base: string, run: string) => {
+    const digits = [...run].map((c) => SUP[c] ?? "").join("");
+    return `${base}-এর ঘাত ${bnNumberWords(digits)} `;
+  });
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => SUP[c] ?? "");
+  s = s.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (c) => SUB[c] ?? "");
+  s = s.replace(/ₐ/g, "");
+  s = s.replace(/⁄/g, "/");
+  s = s.replace(/√/g, " বর্গমূল ");
+  s = s.replace(/[×·⋅*]/g, " গুণ ");
+  s = s.replace(/÷/g, " ভাগ ");
+  // A hyphen inside a Bengali word or before a genitive suffix is a joiner,
+  // not a minus sign (Bengali writes 40-এর, দশ-ভিত্তিক, চার-পাঁচ).
+  s = s.replace(/(\d)\s*-\s*([\u0980-\u09FF])/g, "$1 $2");
+  s = s.replace(/([\u0980-\u09FF])\s*-\s*([\u0980-\u09FF])/g, "$1 $2");
+  s = s.replace(/[−–—]/g, " মাইনাস ");
+  s = s.replace(/-/g, " মাইনাস ");
+  s = s.replace(/\+/g, " যোগ ");
+  s = s.replace(/±/g, " যোগ বা বিয়োগ ");
+  s = s.replace(/=/g, " সমান ");
+  s = s.replace(/≈/g, " প্রায় সমান ");
+  s = s.replace(/≠/g, " সমান নয় ");
+  s = s.replace(/≤/g, " ছোট বা সমান ");
+  s = s.replace(/≥/g, " বড় বা সমান ");
+  s = s.replace(/</g, " ছোট ");
+  s = s.replace(/>/g, " বড় ");
+  s = s.replace(/[→⇒]/g, " থেকে ");
+  s = s.replace(/%/g, " শতকরা ");
+  s = s.replace(/°/g, " ডিগ্রি ");
+  s = s.replace(/£/g, " পাউন্ড ");
+  s = s.replace(/\$/g, " ডলার ");
+  s = s.replace(/€/g, " ইউরো ");
+  s = s.replace(/π/g, " পাই ");
+  s = s.replace(/∞/g, " অসীম ");
+  s = s.replace(/Δ/g, " ডেল্টা ");
+  s = s.replace(/Ω/g, " ওহম ");
+  s = s.replace(/μ/g, " মাইক্রো ");
+  s = s.replace(/[“”"'«»()\[\]{}]/g, " ");
+  s = s.replace(/[_^]/g, " ");
+  s = s.replace(/\//g, " বটা ");
+  s = s.replace(/\b(\d{1,3})(?:,(\d{3}))+(?!\d)/g, (m) => m.replace(/,/g, ""));
+  s = s.replace(/[A-Za-z]/g, (letter) => ` ${BN_LATIN_LETTERS[letter.toLowerCase()] ?? " "} `);
+  s = s.replace(/\d+(?:\.\d+)?/g, (v) => ` ${bnNumberWords(v)} `);
+  s = s.replace(/।/g, " ");
+  s = s.replace(/[^\u0980-\u09FF\s.,;:?!]/g, " ");
+  return s
+    .replace(/\s+/g, " ")
+    .replace(/\s+([.,;:?!])/g, "$1")
+    .replace(/\.{2,}/g, ".")
+    .trim();
+}
+
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }

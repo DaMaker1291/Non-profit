@@ -1616,7 +1616,32 @@ const HI_TAUGHT: TaughtChrome = {
   tryEach: "हर एक को आज़माइए। ज़रूरत पर संकेत मिलता है, और कोशिश के बाद उत्तर दिखता है।",
 };
 
+const BN_TAUGHT: TaughtChrome = {
+  yourTurn: "তোমার পালা",
+  tryThisFirst: "আগে এটি চেষ্টা করো",
+  chooseAnswer: "একটি উত্তর বাছো",
+  yourAnswer: "তোমার উত্তর",
+  rule: "নিয়ম",
+  quickGo: "দ্রুত যাচাই",
+  formula: "সূত্র",
+  yes: "ঠিক আছে।",
+  notQuite: "পুরোপুরি নয়।",
+  answerIs: (answer) => `উত্তর ${answer}।`,
+  chooseQuick: "দ্রুত যাচাইয়ের জন্য একটি উত্তর বাছো",
+  checkYourself: "তোমার উত্তর যাচাই করো",
+  ideaOf: (n, total) => `ভাব ${n} / ${total}`,
+  watchOut: "সাবধান",
+  wrongIdea: "ভুল ধারণা",
+  whyItFails: "কেন এটি ব্যর্থ হয়",
+  theFix: "সঠিক উপায়",
+  step: (n) => `ধাপ ${n}`,
+  why: "কেন:",
+  answer: "উত্তর",
+  morePractice: "আরও অনুশীলন",
+  tryEach: "প্রতিটি চেষ্টা করো। দরকার হলে সংকেত আছে, আর চেষ্টার পর উত্তর দেখা যায়।",
+};
+
 export function taughtChrome(language: string | undefined): TaughtChrome {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
-  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
+  return code === "es" ? ES_TAUGHT : code === "pt" ? PT_TAUGHT : code === "sw" ? SW_TAUGHT : code === "ar" ? AR_TAUGHT : code === "hi" ? HI_TAUGHT : code === "bn" ? BN_TAUGHT : code === "fr" ? FR_TAUGHT : EN_TAUGHT;
 }
