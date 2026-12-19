@@ -502,7 +502,7 @@ export default async function PublicLessonPage(
       }} />
 
       <p className="eyebrow">
-        <Link href="/concepts">{lessonLang === "es" ? "Lecciones" : lessonLang === "fr" ? "Leçons" : lessonLang === "pt" ? "Lições" : lessonLang === "sw" ? "Masomo" : lessonLang === "ar" ? "الدروس" : lessonLang === "hi" ? "पाठ" : lessonLang === "bn" ? "পাঠ" : lessonLang === "ha" ? "Darussai" : lessonLang === "am" ? "ትምህርቶች" : lessonLang === "id" ? "Pelajaran" : "Lessons"}</Link> · {subjectName}
+        <Link href="/concepts">{lessonLang === "es" ? "Lecciones" : lessonLang === "fr" ? "Leçons" : lessonLang === "pt" ? "Lições" : lessonLang === "sw" ? "Masomo" : lessonLang === "ar" ? "الدروس" : lessonLang === "hi" ? "पाठ" : lessonLang === "bn" ? "পাঠ" : lessonLang === "ha" ? "Darussai" : lessonLang === "am" ? "ትምህርቶች" : lessonLang === "id" ? "Pelajaran" : lessonLang === "vi" ? "Bài học" : "Lessons"}</Link> · {subjectName}
       </p>
       <h1 lang={lessonLang}>{pageTitle}</h1>
       <p className="lede" style={{ maxWidth: 760 }}>{lessonLang === "ha" ? (hausaBlurbFor(c.id) ?? cblurb("ha", c.id)) : lessonLang === "am" ? (amharicBlurbFor(c.id) ?? cblurb("am", c.id)) : lessonLang === "id" ? (indonesianBlurbFor(c.id) ?? cblurb("id", c.id)) : lessonLang === "vi" ? (vietnameseBlurbFor(c.id) ?? cblurb("vi", c.id)) : cblurb(lessonLang, c.id)}</p>

@@ -710,18 +710,20 @@ export interface GradientLayout {
   riseLabel: string;
 }
 
-export function gradientLayout(g: { from: [number, number]; to: [number, number] }): GradientLayout {
+export function gradientLayout(g: { from: [number, number]; to: [number, number]; runWord?: string; riseWord?: string }): GradientLayout {
   const run = g.to[0] - g.from[0];
   const rise = g.to[1] - g.from[1];
   const num = (v: number) => (Number.isInteger(v) ? String(v) : String(Number(v.toFixed(3))));
+  const runWord = g.runWord ?? "run";
+  const riseWord = g.riseWord ?? "rise";
   return {
     from: g.from,
     to: g.to,
     corner: [g.to[0], g.from[1]],
     run,
     rise,
-    runLabel: `run ${num(Math.abs(run))}`,
-    riseLabel: `rise ${num(Math.abs(rise))}`,
+    runLabel: `${runWord} ${num(Math.abs(run))}`,
+    riseLabel: `${riseWord} ${num(Math.abs(rise))}`,
   };
 }
 

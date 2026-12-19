@@ -269,7 +269,7 @@ export type FigureSpec =
        *  drawn. The legs are labelled with their own lengths and NOT with the
        *  quotient: the division is the thing the lesson asks the learner to do,
        *  so printing it would answer the question the picture exists to raise. */
-      gradient?: { from: [number, number]; to: [number, number] };
+      gradient?: { from: [number, number]; to: [number, number]; runWord?: string; riseWord?: string };
       /** Fill the area between the curve and y = 0, for an integral. */
       shadeUnderCurve?: boolean;
       /** What each axis measures, when the drawing is teaching a relationship

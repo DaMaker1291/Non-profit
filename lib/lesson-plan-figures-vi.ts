@@ -273,7 +273,9 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
         "to": [
           3,
           5
-        ]
+        ],
+        "runWord": "ngang",
+        "riseWord": "lên"
       }
     },
     "caption": "y = 2x − 1 với tam giác lên-chia-xuống: 4 lên cho 2 ở bên phải, do đó hệ số góc là 4  2 = 2. Đường thẳng cắt trục tung tại c = −1, dưới 0 một bậc."
@@ -384,7 +386,9 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
         "to": [
           4,
           8
-        ]
+        ],
+        "runWord": "ngang",
+        "riseWord": "lên"
       }
     },
     "caption": "Grafik arus–tegangan untuk resistor tetap: garisnya lurus dan melalui titik asal, jadi V sebanding dengan I. Gradien garis ini adalah hambatan (8 V ÷ 4 A = 2 Ω)."

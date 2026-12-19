@@ -35,8 +35,19 @@ export const SUBJECT_LABELS: Record<SubjectId, string> = {
   computing: "subj.computing",
 };
 
+const VI_SUBJECT_LABELS: Record<SubjectId, string> = {
+  maths: "Toán",
+  physics: "Vật lý",
+  chemistry: "Hóa học",
+  biology: "Sinh học",
+  computing: "Tin học",
+};
+
 /** Translated subject name — falls back to the id when unknown. */
 export function subjectLabel(id: string, lang?: string): string {
+  if (lang === "vi") {
+    return VI_SUBJECT_LABELS[id as SubjectId] ?? id;
+  }
   const key = SUBJECT_LABELS[id as SubjectId];
   if (!key) return id;
   return translator(lang ?? "en")(key);

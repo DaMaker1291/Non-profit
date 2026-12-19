@@ -2067,6 +2067,7 @@
     "/progress": "prog.nav",
     "/mind": "mm.yourKnowledge",
     "/projects": "proj.eyebrow",
+    "/account": "acct.title",
   };
   function translateUi(dict) {
     if (!dict) return;
@@ -2078,7 +2079,16 @@
       if (svg) {
         var spans = $$("span", a).filter(function (span) { return !$("svg", span); });
         var target = spans.length ? spans[spans.length - 1] : null;
-        if (target) target.textContent = dict[key];
+        if (target) {
+          target.textContent = dict[key];
+        } else {
+          var textNodes = [];
+          for (var i = 0; i < a.childNodes.length; i++) {
+            var n = a.childNodes[i];
+            if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim()) textNodes.push(n);
+          }
+          if (textNodes.length) textNodes[textNodes.length - 1].nodeValue = dict[key];
+        }
       } else {
         a.textContent = dict[key];
       }
@@ -2096,6 +2106,16 @@
     if (theme && dict["theme.toggle"]) {
       theme.setAttribute("aria-label", dict["theme.toggle"]);
       theme.setAttribute("title", dict["theme.toggle"]);
+    }
+    if (dict["nav.more"]) {
+      $$(".nav-overflow summary").forEach(function (sum) {
+        var textNodes = [];
+        for (var i = 0; i < sum.childNodes.length; i++) {
+          var n = sum.childNodes[i];
+          if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim()) textNodes.push(n);
+        }
+        if (textNodes.length) textNodes[textNodes.length - 1].nodeValue = dict["nav.more"];
+      });
     }
   }
   // The language menu's "Draft lessons" group (Hausa, Amharic, Vietnamese) is

@@ -106,6 +106,54 @@ const FOOT = [
   { href: "/account", key: "acct.title", icon: "account" as IconName },
 ];
 
+/** Vietnamese navigation labels shown only on Vietnamese lesson pages
+ *  (`/concepts/*?lang=vi`), keeping the 15 interface languages untouched. */
+const VI_NAV_LABELS: Record<string, string> = {
+  "pack.lessonsTitle": "Bài học",
+  "nav.currTitle": "Chương trình của bạn",
+  "nav.teach": "Giáo viên",
+  "nav.accessTitle": "Truy cập và ngôn ngữ",
+  "nav.help": "Trợ giúp",
+  "nav.more": "Thêm",
+  "nav.moreAria": "Thêm mục",
+  "nav.mainAria": "Menu chính",
+  "nav.bottomAria": "Thanh điều hướng dưới",
+  "acct.title": "Tài khoản",
+  "nav.solve": "Giải bài",
+  "nav.offlineTitle": "Ngoại tuyến",
+  "nav.about": "Giới thiệu",
+  "common.free": "Miễn phí",
+  "nav.home": "Trang chủ",
+  "nav.learn": "Học",
+  "nav.papers": "Đề thi",
+  "prog.nav": "Tiến độ",
+  "mm.yourKnowledge": "Kiến thức",
+  "proj.eyebrow": "Dự án",
+  "teach.title": "Giáo viên",
+  "nav.subjects": "Môn học",
+  "nav.setup": "Thiết lập",
+  "a11y.skip": "Chuyển đến nội dung chính",
+};
+
+function useIsVietnameseLesson(path: string): boolean {
+  const [isVi, setIsVi] = useState(false);
+  useEffect(() => {
+    if (!path.startsWith("/concepts/")) {
+      setIsVi(false);
+      return;
+    }
+    const check = () => {
+      const sp = new URLSearchParams(window.location.search);
+      setIsVi(sp.get("lang") === "vi" || document.documentElement.lang === "vi");
+    };
+    check();
+    const obs = new MutationObserver(check);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    return () => obs.disconnect();
+  }, [path]);
+  return isVi;
+}
+
 /**
  * THE SIDEBAR and the PHONE BAR.
  *
@@ -122,6 +170,8 @@ export function Nav() {
   const { t, lang } = useI18n();
   const { state } = useProfile();
   const path = usePathname();
+  const isViLesson = useIsVietnameseLesson(path);
+  const label = (key: string) => (isViLesson && VI_NAV_LABELS[key]) ? VI_NAV_LABELS[key] : t(key);
   const active = (p: string) => (path === p || path.startsWith(p + "/") ? "active" : "");
   // The learner's own declared subjects, for the one-line summary under the
   // course card. Absent while the profile is in flight and for a visitor.
@@ -196,14 +246,14 @@ export function Nav() {
     <>
       {/* The first tab stop on every page. A sidebar, a top bar and a bottom
           bar are a lot of chrome to walk past with a keyboard. */}
-      <a href="#main" className="skip-link">{t("a11y.skip")}</a>
+      <a href="#main" className="skip-link">{label("a11y.skip")}</a>
 
       <aside className="sidebar">
         <Link href="/" className="sidebar-logo">
-          OpenMind <span className="stamp">{t("common.free")}</span>
+          OpenMind <span className="stamp">{label("common.free")}</span>
         </Link>
 
-        <nav className="sidebar-nav" aria-label={t("nav.mainAria")}>
+        <nav className="sidebar-nav" aria-label={label("nav.mainAria")}>
           {items.map((item) => (
               <Link
                 key={item.href}
@@ -212,7 +262,7 @@ export function Nav() {
                 aria-current={active(item.href) ? "page" : undefined}
               >
               <span className="glyph" aria-hidden="true"><Icon name={item.icon} /></span>
-              {t(item.key)}
+              {label(item.key)}
             </Link>
           ))}
         </nav>
@@ -228,13 +278,13 @@ export function Nav() {
             sentence in the margin. */}
         {visitor ? null : !(isTeacher && !course) ? (
           <div className="sidebar-course">
-            <p className="sidebar-group">{t("nav.currTitle")}</p>
+            <p className="sidebar-group">{label("nav.currTitle")}</p>
             <Link href="/curriculum" className={`course-line ${active("/curriculum")}`}>
-              <b>{course ? course.subject : t("nav.subjects")}</b>
+              <b>{course ? course.subject : label("nav.subjects")}</b>
               <span>
                 {course
                   ? [course.course, course.tier, course.grade].filter((x) => x && x.trim().length > 0).join(" · ")
-                  : t("nav.setup")}
+                  : label("nav.setup")}
               </span>
             </Link>
             <Link href={needsCourse ? "/concepts" : "/learn"} className="sidebar-subjects">
@@ -247,7 +297,7 @@ export function Nav() {
         <div className="sidebar-spacer" />
 
         {/* The foot of the sidebar: Help and Account, spelled out. */}
-        <nav className="sidebar-nav" aria-label={t("nav.help")}>
+        <nav className="sidebar-nav" aria-label={label("nav.help")}>
           {/* A visitor already has Help in the list above, so the foot carries
               the one destination that list does not: their account. */}
           {(visitor ? FOOT.filter((i) => i.href !== "/help") : FOOT).map((item) => (
@@ -258,13 +308,13 @@ export function Nav() {
               aria-current={active(item.href) ? "page" : undefined}
             >
               <span className="glyph" aria-hidden="true"><Icon name={item.icon} /></span>
-              {t(item.key)}
+              {label(item.key)}
             </Link>
           ))}
           <details className="nav-overflow">
-            <summary aria-label={t("nav.moreAria")}>
+            <summary aria-label={label("nav.moreAria")}>
               <span className="glyph" aria-hidden="true"><Icon name="more" /></span>
-              {t("nav.more")}
+              {label("nav.more")}
             </summary>
             <div className="nav-overflow-menu">
               {sidebarOverflow.map((item) => (
@@ -273,7 +323,7 @@ export function Nav() {
                   href={item.href}
                   className={active(item.href)}
                   aria-current={active(item.href) ? "page" : undefined}
-                >{t(item.key)}</Link>
+                >{label(item.key)}</Link>
               ))}
             </div>
           </details>
@@ -288,7 +338,7 @@ export function Nav() {
           width, but a landmark list read by a screen reader does not consult the
           stylesheet. Two landmarks called "Main menu" are two places the user
           cannot tell apart. `nav.bottomAria` names this one for what it is. */}
-      <nav className="bottomnav" aria-label={t("nav.bottomAria")}>
+      <nav className="bottomnav" aria-label={label("nav.bottomAria")}>
         {phoneItems.map((item) => (
           <Link
             key={item.href}
@@ -297,13 +347,13 @@ export function Nav() {
             aria-current={active(item.href) ? "page" : undefined}
           >
             <span className="glyph" aria-hidden="true"><Icon name={item.icon} /></span>
-            {t(item.key)}
+            {label(item.key)}
           </Link>
         ))}
         <details className="nav-overflow">
-          <summary aria-label={t("nav.moreAria")}>
+          <summary aria-label={label("nav.moreAria")}>
             <span className="glyph" aria-hidden="true"><Icon name="more" /></span>
-            {t("nav.more")}
+            {label("nav.more")}
           </summary>
           <div className="nav-overflow-menu">
             {phoneOverflow.map((item) => (
@@ -312,7 +362,7 @@ export function Nav() {
                 href={item.href}
                 className={active(item.href)}
                 aria-current={active(item.href) ? "page" : undefined}
-              >{t(item.key)}</Link>
+              >{label(item.key)}</Link>
             ))}
           </div>
         </details>
