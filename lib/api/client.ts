@@ -540,6 +540,17 @@ export interface LessonCheckResult {
   parts?: LessonCheckPart[];
 }
 
+/** The English authored lesson, fetched after first paint so the lesson page's
+ *  client bundle does not carry all 136 lessons. A 404 means this concept has
+ *  no authored lesson. */
+export async function englishLesson(conceptId: string): Promise<AuthoredLesson | null> {
+  const json = await send<{ lesson?: AuthoredLesson }>(
+    `/api/authored-lesson/${encodeURIComponent(conceptId)}`,
+    { method: "GET", tolerate: [404] },
+  );
+  return json.lesson ?? null;
+}
+
 /** The Swahili draft lesson, fetched only when the learner chose Swahili.
  *  This goes through the same transport as every other read; a page must not
  *  call `fetch` directly. A 404 means this concept has no Swahili draft. */

@@ -70,7 +70,6 @@ import { INSTRUCTIONAL_STAGE_LABEL_KEYS } from "@/lib/types";
 // contract carries per-language translation records and none is complete, so
 // showing an English authored lesson to a learner reading in French would be
 // the silent mixture the translation rule forbids.
-import { authoredLessonFor } from "@/lib/lessons/authored";
 import type { AuthoredLesson } from "@/lib/lesson-contract";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
 import { LessonStep, LessonSteps } from "@/components/lesson-steps";
@@ -183,6 +182,23 @@ export default function ConceptPage() {
   // import the 24 Swahili lessons; this page asks for one only when the learner
   // chose Swahili as the teaching language. Until it arrives the page keeps its
   // normal English/plan state, then re-renders with the draft and its notice.
+  // THE ENGLISH LESSON IS FETCHED AFTER FIRST PAINT TOO. Importing the authored
+  // index here put all 136 lessons in one client chunk (about 1.5 MB
+  // compressed) for every learner. Only this concept's lesson is requested.
+  const [englishLesson, setEnglishLesson] = useState<AuthoredLesson | null>(null);
+  useEffect(() => {
+    if (teachLang !== "en") {
+      setEnglishLesson(null);
+      return;
+    }
+    let alive = true;
+    api.englishLesson(conceptId)
+      .then((lesson) => {
+        if (alive && lesson) setEnglishLesson(lesson);
+      })
+      .catch(() => { /* offline: the plan lesson stays readable */ });
+    return () => { alive = false; };
+  }, [conceptId, teachLang]);
   const [swahiliLesson, setSwahiliLesson] = useState<AuthoredLesson | null>(null);
   useEffect(() => {
     if (teachLang !== "sw") {
@@ -391,7 +407,7 @@ export default function ConceptPage() {
     (teachLang === "hi" ? hindiLesson : null) ??
     (teachLang === "ar" ? arabicLesson : null) ??
     (teachLang === "es" ? spanishLesson : null) ??
-    authoredLessonFor(conceptId, teachLang) ??
+    (teachLang === "en" ? englishLesson : null) ??
     (teachLang === "sw" ? swahiliLesson : teachLang === "fr" ? frenchLesson : teachLang === "pt" ? portugueseLesson : null);
   // Derived once per lesson/language, not on every one-second session tick.
   const studio = useMemo(

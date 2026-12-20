@@ -464,7 +464,7 @@ export const HINDI_LESSON: AuthoredLesson = {
                 id: "a1",
                 marks: 1,
                 label: "0.41666... जिसमें 6 दोहराता है",
-                accept: ["0.41666...", "0.4166...", "0.416 आवर्ती", "0.41 6 आवर्ती"],
+                accept: ["0.41666...", "0.4166...", "0.416 recurring", "0.41 6 recurring"],
               },
             ],
             explanation:

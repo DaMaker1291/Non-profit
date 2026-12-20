@@ -275,6 +275,10 @@ export default function LessonAudioPlayer({
         </div>
       ) : null}
 
+      <p className="small muted audio-unverified" data-audio-unverified="1" role="note">
+        {ui.unverified}
+      </p>
+
       <p className="audio-hint small muted" data-audio-hint="1">
         {index < frames.length - 1 ? ui.hintNext : ui.hintEnd}
       </p>

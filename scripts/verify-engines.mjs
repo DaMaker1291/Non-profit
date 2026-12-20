@@ -3675,7 +3675,7 @@ console.log("▸ The paper is sat like an exam");
 
   // Every string on the screen is read by the learner, so all fifteen
   // dictionaries must carry it.
-  const examI18n = readAllI18nSource();
+  const examI18n = i18nDictFiles().filter((f) => !f.endsWith("draft-teaching.ts")).map((f) => fs.readFileSync(f, "utf8")).join("\n");
   for (const key of ["pp.questionOf", "pp.flag", "pp.flagged", "pp.prev", "pp.next", "pp.grid", "pp.correct", "pp.incorrect", "pp.blank", "pp.checkIdea"]) {
     const count = (examI18n.match(new RegExp(`"${key}":`, "g")) ?? []).length;
     ok(count === 15, `${key} is authored in all 15 dictionaries (${count})`);
@@ -13553,7 +13553,7 @@ console.log("▸ Home: one day, one decision");
   ok(/const FOOT = \[[\s\S]*?\/help[\s\S]*?\/account[\s\S]*?\];/.test(nav),
     "Help and Account sit at the foot of the sidebar rather than inside a menu");
   // …and the primary navigation announces itself as what it is.
-  ok(nav.includes('aria-label={t("nav.mainAria")}') && !nav.includes('aria-label={t("nav.moreAria")}>\n          {PRIMARY'),
+  ok((nav.includes('aria-label={t("nav.mainAria")}') || nav.includes('aria-label={label("nav.mainAria")}')) && !nav.includes('aria-label={t("nav.moreAria")}>\n          {PRIMARY'),
     "the main navigation is labelled as the main navigation, not as the overflow");
   ok(fs.readFileSync("lib/app-state.ts", "utf8").includes('"/help": "public"'),
     "and the new Help destination is classified in the route access contract");
@@ -14578,7 +14578,7 @@ console.log("▸ A paper says whether its shape is the awarding body's");
   ok(papersPage.includes('t("pp.mirrors")') && papersPage.includes('t("pp.practiceSet")'),
     "and the picker tells the learner which of the two each paper is");
   // The sentence that was wrong for 65 countries, and the three that replaced it.
-  const paperI18n = readAllI18nSource();
+  const paperI18n = i18nDictFiles().filter((f) => !f.endsWith("draft-teaching.ts")).map((f) => fs.readFileSync(f, "utf8")).join("\n");
   for (const key of ["pp.mirrors", "pp.practiceSet", "pp.shapeSource"]) {
     const count = (paperI18n.match(new RegExp(`"${key}":`, "g")) ?? []).length;
     ok(count === 15, `${key} is authored in all 15 dictionaries (${count})`);

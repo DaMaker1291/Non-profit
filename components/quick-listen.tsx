@@ -14,8 +14,8 @@ export default function QuickListen({ src }: { src?: string }) {
         Your browser cannot play this audio. The same words are printed in the lesson below.
       </audio>
       <p className="small muted" style={{ margin: "6px 0 0" }}>
-        English, computer voice. This control works before the rest of the page finishes loading; the
-        full lesson player is below.
+        English, computer voice. No person has listened to this recording yet. This control works
+        before the rest of the page finishes loading; the full lesson player is below.
       </p>
     </section>
   );

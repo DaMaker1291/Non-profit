@@ -109,7 +109,7 @@ export default function SubjectLesson({
           ? "हर चरण में दो वाक्य, एक चित्र और उसकी अपनी आवाज़ है। वही शब्द चित्र के नीचे छपे हैं और सब नीचे लिखे हैं। आवाज़ मशीन से बनी है और केवल हिंदी बोलती है। रिकॉर्डिंग एक मसौदा है; किसी मूल हिंदी शिक्षक ने इसे नहीं देखा है। जब तक आप चलाइए नहीं दबाते, कुछ नहीं चलता।"
           : fr
           ? "Deux phrases, une image et sa propre voix pour chaque étape. Les mêmes mots sont imprimés sous l'image et tous sont écrits plus bas. La voix est générée par ordinateur et ne parle que français. L'enregistrement est un brouillon ; aucun enseignant natif ne l'a encore vérifié. Rien ne se joue tant que tu n'as pas touché Lire."
-          : "Two sentences, one picture and its own voice for each frame. The same words are printed under the picture and all of them are written out below. The voice is computer-generated and speaks English only. Nothing plays until you tap Play."}
+          : "Two sentences, one picture and its own voice for each frame. The same words are printed under the picture and all of them are written out below. The voice is computer-generated and speaks English only. No person has listened to this recording yet. Nothing plays until you tap Play."}
       </p>
 
       {showTranscript && (

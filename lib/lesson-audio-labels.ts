@@ -17,6 +17,8 @@ export interface AudioPlayerLabels {
   readFrame: string;
   hintNext: string;
   hintEnd: string;
+  /** Shown with every player: the voice is synthetic and no person has heard it yet. */
+  unverified: string;
 }
 
 const EN: AudioPlayerLabels = {
@@ -34,6 +36,7 @@ const EN: AudioPlayerLabels = {
   readFrame: "Read this frame aloud",
   hintNext: "Tap Next when you are ready, or Play all to hear the whole lesson.",
   hintEnd: "That is the end of the spoken lesson.",
+  unverified: "Computer voice. No person has listened to this recording yet.",
 };
 
 const LABELS: Record<string, AudioPlayerLabels> = {
@@ -53,6 +56,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "Leer este cuadro en voz alta",
     hintNext: "Toca Siguiente cuando quieras, o Reproducir todo para oír toda la lección.",
     hintEnd: "Fin de la lección hablada.",
+    unverified: "Voz generada por ordenador. Ninguna persona ha escuchado aún esta grabación.",
   },
   fr: {
     frameOf: "Vignette {n} sur {total}",
@@ -69,6 +73,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "Lire cette vignette à voix haute",
     hintNext: "Touche Suivant quand tu veux, ou Tout lire pour entendre toute la leçon.",
     hintEnd: "C'est la fin de la leçon lue.",
+    unverified: "Voix générée par ordinateur. Aucune personne n'a encore écouté cet enregistrement.",
   },
   pt: {
     frameOf: "Quadro {n} de {total}",
@@ -85,6 +90,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "Ler este quadro em voz alta",
     hintNext: "Toque em Próximo quando quiser, ou Tocar tudo para ouvir a lição inteira.",
     hintEnd: "Fim da lição falada.",
+    unverified: "Voz gerada por computador. Nenhuma pessoa ouviu esta gravação ainda.",
   },
   ar: {
     frameOf: "اللقطة {n} من {total}",
@@ -101,6 +107,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "اقرأ هذه اللقطة بصوت عالٍ",
     hintNext: "اضغط التالي عندما تكون جاهزًا، أو تشغيل الكل لتسمع الدرس كله.",
     hintEnd: "هذه نهاية الدرس المنطوق.",
+    unverified: "صوت مولَّد بالحاسوب. لم يستمع أي شخص إلى هذا التسجيل بعد.",
   },
   hi: {
     frameOf: "दृश्य {n} / {total}",
@@ -117,6 +124,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "यह दृश्य पढ़कर सुनाइए",
     hintNext: "तैयार हों तो आगे दबाइए, या सब चलाइए से पूरा पाठ सुनिए।",
     hintEnd: "बोला गया पाठ यहीं खत्म होता है।",
+    unverified: "कंप्यूटर की आवाज़। किसी व्यक्ति ने अभी यह रिकॉर्डिंग नहीं सुनी है।",
   },
   bn: {
     frameOf: "দৃশ্য {n} / {total}",
@@ -133,6 +141,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "এই দৃশ্য পড়ে শোনান",
     hintNext: "প্রস্তুত হলে পরের চাপুন, বা সব চালান দিয়ে পুরো পাঠ শুনুন।",
     hintEnd: "বলা পাঠ এখানেই শেষ।",
+    unverified: "কম্পিউটারের কণ্ঠ। কোনো মানুষ এখনও এই রেকর্ডিং শোনেননি।",
   },
   sw: {
     frameOf: "Picha {n} kati ya {total}",
@@ -149,6 +158,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "Soma picha hii kwa sauti",
     hintNext: "Bonyeza Mbele ukiwa tayari, au Cheza zote kusikia somo lote.",
     hintEnd: "Huu ni mwisho wa somo la kusikiliza.",
+    unverified: "Sauti ya kompyuta. Hakuna mtu aliyeisikiliza rekodi hii bado.",
   },
   id: {
     frameOf: "Bingkai {n} dari {total}",
@@ -165,6 +175,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "Bacakan bingkai ini",
     hintNext: "Tekan Berikutnya saat siap, atau Putar semua untuk mendengar seluruh pelajaran.",
     hintEnd: "Itulah akhir pelajaran lisan.",
+    unverified: "Suara komputer. Belum ada orang yang mendengarkan rekaman ini.",
   },
   vi: {
     frameOf: "Khung {n} / {total}",
@@ -181,6 +192,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "Đọc khung này thành tiếng",
     hintNext: "Bấm Tiếp theo khi sẵn sàng, hoặc Phát tất cả để nghe cả bài.",
     hintEnd: "Đây là cuối bài học nói.",
+    unverified: "Giọng do máy tạo. Chưa có người nào nghe bản thu này.",
   },
   am: {
     frameOf: "ማዕቀፍ {n} ከ{total}",
@@ -197,6 +209,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "ይህን ማዕቀፍ ጮክ ብለው ያንብቡ",
     hintNext: "ሲዘጋጁ ቀጣይን ይጫኑ፣ ወይም ሁሉንም አጫውት ብለው ሙሉውን ትምህርት ያዳምጡ።",
     hintEnd: "የተነገረው ትምህርት መጨረሻ ይህ ነው።",
+    unverified: "የኮምፒውተር ድምጽ። እስካሁን ማንም ሰው ይህን ቅጂ አልሰማውም።",
   },
   ha: {
     frameOf: "Firam {n} cikin {total}",
@@ -213,6 +226,7 @@ const LABELS: Record<string, AudioPlayerLabels> = {
     readFrame: "Karanta wannan firam ɗin da babbar murya",
     hintNext: "Danna Gaba idan ka shirya, ko Kunna duka don jin dukkan darasin.",
     hintEnd: "Ƙarshen darasin magana ke nan.",
+    unverified: "Muryar na'ura. Babu wanda ya saurari wannan rikodin tukuna.",
   },
 };
 

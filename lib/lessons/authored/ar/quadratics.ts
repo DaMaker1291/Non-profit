@@ -321,7 +321,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
         "يفسر المميز السالب على أنه لا توجد جذور حقيقية.",
       ],
       check: {
-        accepted: ["لا جذور حقيقية", "0 real roots", "zero real roots"],
+        accepted: ["no real roots", "0 real roots", "zero real roots"],
       },
     },
     {

@@ -57,6 +57,49 @@ for (const id of concepts) {
     completeByLang[lang].push(id);
   }
 }
+// AUTHORED TRANSLATED LESSONS are whole lessons in their own language, stored
+// per language under lib/lessons/authored/<code>. Counting only lesson PLANS
+// here reported one translated pair while 11 languages each carried 24
+// authored translated lessons, so the report now measures both.
+const AUTHORED_SETS = [
+  ["sw", "SWAHILI_BY_CONCEPT"],
+  ["fr", "FRENCH_BY_CONCEPT"],
+  ["pt", "PORTUGUESE_BY_CONCEPT"],
+  ["es", "SPANISH_BY_CONCEPT"],
+  ["ar", "ARABIC_BY_CONCEPT"],
+  ["hi", "HINDI_BY_CONCEPT"],
+  ["bn", "BENGALI_BY_CONCEPT"],
+  ["ha", "HAUSA_BY_CONCEPT"],
+  ["am", "AMHARIC_BY_CONCEPT"],
+  ["id", "INDONESIAN_BY_CONCEPT"],
+  ["vi", "VIETNAMESE_BY_CONCEPT"],
+];
+const authoredByLang = {};
+const authoredPairs = [];
+let authoredReviewed = 0;
+for (const [code, exportName] of AUTHORED_SETS) {
+  const mod = require(`../.verify/lessons/authored/${code}/index.js`);
+  const by = mod[exportName] ?? {};
+  const ids = Object.keys(by);
+  authoredByLang[code] = ids;
+  ok(ids.length === 24, `${code} authored draft set has 24 lessons (${ids.length})`);
+  for (const id of ids) {
+    authoredPairs.push({ conceptId: id, language: code });
+    for (const tr of by[id].translations ?? []) {
+      if (tr.language === code && tr.status === "human-reviewed") authoredReviewed += 1;
+    }
+  }
+}
+ok(authoredReviewed === 0, "no authored translation claims human review without a reviewer record");
+const pairKeys = new Set(completePairs.map((p) => `${p.language}:${p.conceptId}`));
+for (const p of authoredPairs) {
+  const key = `${p.language}:${p.conceptId}`;
+  if (pairKeys.has(key)) continue;
+  pairKeys.add(key);
+  completePairs.push(p);
+  if (!completeByLang[p.language]) completeByLang[p.language] = [];
+  completeByLang[p.language].push(p.conceptId);
+}
 const reviewedPlans = concepts.filter((id) => planFor(id)?.review === "subject-reviewed");
 const humanReviewedTranslations = completePairs.filter((p) => planFor(p.conceptId, p.language)?.review === "subject-reviewed");
 const translatedConcepts = new Map();
@@ -138,10 +181,11 @@ const offlineTranslated = pilot.PILOT_SEQUENCE.filter((id) => teachingLanguages(
 const matrix = {
   generatedAt: new Date().toISOString(),
   command: "npm run verify:multilingual",
-  method: "Measured from lib/i18n.ts, lib/lesson-plans.ts, lib/exact-resources.ts and lib/pilot.ts. A missing translation is reported as missing.",
+  method: "Measured from lib/i18n.ts, lib/lesson-plans.ts, lib/lessons/authored/<code>/index.ts, lib/exact-resources.ts and lib/pilot.ts. A missing translation is reported as missing. Authored translated lessons count only when the whole lesson exists in that language.",
   summary: {
     interfaceLanguages: langCodes.length, rtlLanguages: rtl, concepts: concepts.length,
     completeTranslatedLessonPairs: completePairs.length, languagesWithCompleteLesson: fullLessonLanguages,
+    authoredTranslatedLessons: authoredPairs.length, languagesWithAuthoredLessons: Object.keys(authoredByLang),
     humanReviewedTranslations: humanReviewedTranslations.length, humanReviewedPlans: reviewedPlans.length,
     exactExternalResources: external.length, exactResourcesOffline: external.filter((r) => r.offlineAvailable).length,
     transcriptsVerified: external.filter((r) => r.transcript === "available").length,
@@ -152,12 +196,14 @@ const matrix = {
     const meta = langMeta(code);
     const dict = DICTS[code] ?? {};
     const translatedStrings = Object.keys(DICTS.en).filter((k) => dict[k] && dict[k] !== DICTS.en[k]).length;
-    const conceptIds = completeByLang[code] ?? [];
+    const authoredIds = authoredByLang[code] ?? [];
+    const conceptIds = authoredIds.length ? authoredIds : (completeByLang[code] ?? []);
     return {
       code, name: meta.name, native: meta.native, direction: meta.dir,
       interface: translatedStrings > 0 ? "translated-strings" : "missing",
       translatedInterfaceStrings: translatedStrings, navigation: "translated-labels", systemMessages: "translated-labels",
       lessonContent: conceptIds.length ? `complete:${conceptIds.length}` : "english-only", lessonConcepts: conceptIds,
+      authoredTranslatedLessons: authoredIds.length,
       subjectTerminology: "bilingual-terms-control-only",
       workedExamples: conceptIds.length ? `translated:${conceptIds.length}` : "english-only",
       questions: "english-only", assessmentInstructions: "english-only", markingFeedback: "english-only",
@@ -179,8 +225,9 @@ write("MULTILINGUAL_READINESS_REPORT.md", `${header}
 ## Headline
 
 - Interface languages: **${langCodes.length}** (${rtl.join(", ")} are RTL).
-- Complete translated lesson pairs: **${completePairs.length}** (${pairList}).
+- Complete translated lesson pairs: **${completePairs.length}** — ${authoredPairs.length} authored whole lessons across **${Object.keys(authoredByLang).length}** languages (${Object.entries(authoredByLang).map(([code, ids]) => `${code}:${ids.length}`).join(", ")}) plus plan-only pairs where no authored lesson exists.
 - Concepts with a complete plan in any non-English language: **${translatedConcepts.size}** of ${concepts.length}.
+- Languages with authored translated lessons: **${Object.keys(authoredByLang).length}** (8 interface languages and the 3 draft teaching languages vi, am, ha).
 - Translations with a human linguistic or subject review record: **${humanReviewedTranslations.length}**.
 - Complete plans with subject review: **${reviewedPlans.length}**.
 - Questions, assessment instructions and marking feedback: **English only**.
@@ -191,12 +238,12 @@ write("MULTILINGUAL_READINESS_REPORT.md", `${header}
 
 A learner can choose interface, teaching, examination, optional second-language and data-budget settings. None is inferred from country, script or interface language.
 
-The read stage follows the teaching language only where a complete translation exists. The complete translated teaching measured here is **${pairList}**. When no complete translation exists, the lesson is English and the recommendation says so; it is never relabelled as the requested language.
+The read stage follows the teaching language only where a complete translation exists. The authored translated lessons measured here cover **${authoredPairs.length}** lesson-language pairs in **${Object.keys(authoredByLang).length}** languages, and the full list of pairs is in the machine-readable matrix. When no complete translation exists for a concept, the lesson is English and the recommendation says so; it is never relabelled as the requested language.
 
 ## Honest limits
 
-1. Translated interface is not translated teaching. All fifteen dictionaries carry the learning-language labels; only the pairs above carry complete translated lesson prose.
-2. No human translation review has happened. The count is zero.
+1. Translated interface is not translated teaching. All fifteen dictionaries carry the learning-language labels; only the ${authoredPairs.length} authored lesson pairs above carry complete translated lesson prose, and each is a machine draft.
+2. No human translation review has happened. The count is zero, and every translated lesson is marked as a draft on its page.
 3. Questions, instructions and marking feedback are English.
 4. RTL is present in dictionary metadata but was not visually or assistively tested in this run.
 5. A direct link is not a reviewed lesson. Captions, transcripts and review status are separate measurements.
