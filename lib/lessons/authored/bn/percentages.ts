@@ -6,8 +6,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: percentages, percentage change and reverse percentages",
-    level: "Key Stage 2 to Key Stage 4",
+    reference: "GCSE গণিত, সংখ্যা: শতাংশ, শতাংশ পরিবর্তন এবং বিপরীত শতাংশ",
+    level: "মূল পর্যায় 2 থেকে মূল পর্যায় 4",
     note: "প্রকাশিত বিষয়বস্তুর সাথে মিলিয়ে লক্ষ্য লেখা হয়েছে; কোনো নির্দিষ্ট সিলেবাসের পাঠ পুনরুত্পাদন করা হয়নি।",
   },
   declaredStatus: "draft",

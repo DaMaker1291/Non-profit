@@ -9,8 +9,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, aljebra na grafu: grafu za mistari iliyonyooka, mteremko (gradient), kikato (intercept), milinganyo ya mistari, mistari sambamba na ya kona ya mraba (perpendicular), na viwango vya mabadiliko",
-    level: "Key Stage 3 hadi GCSE",
+      "Hisabati ya GCSE, aljebra na grafu: grafu za mistari iliyonyooka, mteremko (gradient), kikato (intercept), milinganyo ya mistari, mistari sambamba na ya kona ya mraba (perpendicular), na viwango vya mabadiliko",
+    level: "Hatua muhimu 3 hadi GCSE",
     note:
       "Wigo umetajwa dhidi ya maudhui rasmi ya hisabati ya GCSE yaliyochapishwa. Maelezo yote, mifano, mazoezi, tathmini na kulinganisha kwa gharama ni ya asili. Hakuna maandishi ya muhtasari au swali la mtihani yanayonakiliwa.",
   },

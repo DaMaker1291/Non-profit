@@ -8,8 +8,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, number: prime numbers, factors, multiples, common factors, common multiples, HCF, LCM and prime factorisation",
-    level: "Key Stage 2 to Key Stage 3",
+      "Lissafi na GCSE, lamba: manyan lambobi, dalilai, maɗaukaki, abubuwan gama gari, abubuwan gama-gari, HCF, LCM da babban ƙira",
+    level: "Maɓalli na 2 zuwa Maɓalli na 3",
     note: "An tsara manufar bisa ga abin da aka wallafa a cikin kayan karatu; ba a rubuta wani yanki na ka'ida ba.",
   },
   declaredStatus: "draft",

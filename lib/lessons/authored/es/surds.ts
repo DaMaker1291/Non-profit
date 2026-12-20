@@ -7,8 +7,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, número: radicales, simplificación de raíces cuadradas, suma y multiplicación de radicales y racionalización de denominadores",
-    level: "Key Stage 4 a GCSE Higher",
+      "Matemáticas GCSE, número: radicales, simplificación de raíces cuadradas, suma y multiplicación de radicales y racionalización de denominadores",
+    level: "De la etapa clave 4 a GCSE Higher",
     note:
       "Alcance citado según el contenido publicado de matemáticas del GCSE. Todas las explicaciones, ejemplos, práctica, evaluación y la transferencia de área exacta son originales. No se reproduce texto de especificación, libro de texto ni examen.",
   },

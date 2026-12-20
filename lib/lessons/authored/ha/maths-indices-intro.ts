@@ -9,8 +9,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, number: integer and fractional indices, roots, and the laws of indices for multiplying and dividing powers",
-    level: "Key Stage 3 to GCSE Foundation and Higher",
+      "GCSE Mathematics, lamba: integer da fractional fihirisa, Tushen, da dokokin fihirisa don ninkawa da rarraba iko",
+    level: "Maɓalli na 3 zuwa Gidauniyar GCSE da Mafi girma",
     note:
       "An ambaci iyakar karatun bisa ga abin da aka buga na GCSE a fannin lissafi na lambobi. Darasin yana fitar da ka'idodi maimakon ya nemi a haddace su, kuma yana kiyaye sharadin tushe ɗaya a fili. Ba a buga nassin ka'ida, littafin karatu ko darasin kasuwanci ba.",
   },

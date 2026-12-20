@@ -9,8 +9,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra: expanding single and double brackets, collecting like terms, factorising quadratic expressions and the difference of two squares",
-    level: "Key Stage 3 to GCSE",
+      "GCSE গণিত, বীজগণিত: একক এবং দ্বৈত বন্ধনী প্রসারিত করা, পদের মতো সংগ্রহ করা, দ্বিঘাত রাশির গুণনীয়ক এবং দুটি বর্গক্ষেত্রের পার্থক্য",
+    level: "GCSE-এর মূল পর্যায় 3",
     note:
       "প্রকাশিত GCSE গণিত বিষয়বস্তুর সঙ্গে পরিধি মেলানো হয়েছে। পাঠটি ক্ষেত্রফলের মডেল থেকে বিস্তৃতি বের করে এবং সব উদাহরণ, অনুশীলন, মূল্যায়ন ও স্থানান্তর কাজ নিজেই লেখে। কোনো সিলেবাস, পাঠ্যবই বা পরীক্ষার প্রশ্ন হুবহু নেওয়া হয়নি।",
   },

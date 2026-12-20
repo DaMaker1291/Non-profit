@@ -6,8 +6,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: adding, subtracting, multiplying and dividing fractions, including improper fractions and mixed numbers",
-    level: "Key Stage 2 to Key Stage 3",
+    reference: "GCSE গণিত, সংখ্যা: অনুপযুক্ত ভগ্নাংশ এবং মিশ্র সংখ্যা সহ ভগ্নাংশ যোগ, বিয়োগ, গুণ এবং ভাগ করা",
+    level: "মূল পর্যায় 2 থেকে কী পর্যায় 3",
     note: "প্রকাশিত বিষয়বস্তুর সাথে মিলিয়ে লক্ষ্য লেখা হয়েছে; কোনো নির্দিষ্ট সিলেবাসের পাঠ পুনরুত্পাদন করা হয়নি।",
   },
   declaredStatus: "draft",

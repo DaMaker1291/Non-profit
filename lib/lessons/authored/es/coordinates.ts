@@ -9,8 +9,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, álgebra y gráficas: coordenadas en los cuatro cuadrantes, gráficas de rectas e intersección de dos rectas",
-    level: "De Key Stage 3 a GCSE Foundation",
+      "Matemáticas GCSE, álgebra y gráficas: coordenadas en los cuatro cuadrantes, gráficas de rectas e intersección de dos rectas",
+    level: "De la etapa clave 3 a GCSE Foundation",
     note:
       "Alcance citado conforme al contenido publicado de matemáticas del GCSE. No se reproduce texto de especificación, libro de texto ni clase comercial.",
   },

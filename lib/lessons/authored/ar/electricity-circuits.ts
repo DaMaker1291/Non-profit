@@ -108,7 +108,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
       kind: "physics.units",
       body:
         "V هو فرق الجهد بالفولت (V)؛ I هو التيار بالأمبير (A)؛ R هي المقاومة بالأوم (Ω)؛ P هي القدرة بالواط (W). وتوضح الصيغة وحدة قياس كل كمية.",
-      notation: "V in volts (V) · I in amperes (A) · R in ohms (Ω) · P in watts (W)",
+      notation: "V بالفولت (V) · I بالأمبير (A) · R بالأوم (Ω) · P بالواط (W)",
       caption:
         "إجابة من أربعة ليست إجابة كاملة؛ فأربعة أوم إجابة، وأربعة فولت ادعاء مختلف عن الدائرة.",
     },

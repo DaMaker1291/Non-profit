@@ -7,8 +7,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.1.1",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: fractions",
-    level: "Key Stage 3 to Foundation GCSE",
+    reference: "GCSE Lissafi, lamba: ɓangarorin",
+    level: "Maɓalli na 3 zuwa Gidauniyar GCSE",
     note: "An daidaita manufar da abin da aka buga na darasin. Ba a kwafi rubutun wata ka'ida ba.",
   },
   declaredStatus: "draft",

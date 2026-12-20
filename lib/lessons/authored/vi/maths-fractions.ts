@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, số: phân số",
     "level": "THCS đến GCSE Nền tảng",
-    "note": "Objective phrased against the published subject content. No specification text is reproduced."
+    "note": "Mục tiêu được diễn đạt dựa trên nội dung chủ đề được xuất bản. Không có văn bản đặc tả nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

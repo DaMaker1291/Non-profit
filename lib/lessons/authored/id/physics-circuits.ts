@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "physics",
   "curriculum": {
-    "reference": "GCSE Physics, electricity: current, potential difference and resistance",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited from the published subject content; no specification text reproduced."
+    "reference": "Fisika GCSE, listrik: arus, beda potensial dan hambatan",
+    "level": "Tahap Kunci 3 menuju GCSE",
+    "note": "Ruang lingkup yang dikutip dari isi subjek yang diterbitkan; tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -133,14 +133,14 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "physics.model",
       "body": "Rangkaian seri menunjukkan satu jalur untuk arus yang sama melewati setiap komponen. Rangkaian paralel menunjukkan dua cabang dengan tegangan penuh yang sama, sehingga arus terbagi.",
-      "notation": "series: one path · parallel: two branches across the same supply",
+      "notation": "seri: satu jalur · paralel: dua cabang melintasi pasokan yang sama",
       "caption": "Pada rangkaian seri, arus punya satu rute sehingga sama di setiap komponen. Pada rangkaian paralel, arus terbagi di titik cabang lalu bergabung kembali."
     },
     {
       "id": "r4",
       "kind": "physics.graph",
       "body": "Grafik menunjukkan arus terhadap beda potensial untuk resistor dan bola lampu. Resistor memberi garis lurus melalui titik asal, sedangkan bola lampu memberi kurva yang makin landai saat lampu panas.",
-      "notation": "resistor: straight through origin · bulb: curve steepening then flattening",
+      "notation": "resistor: lurus melalui titik asal · bohlam: kurva menanjak lalu mendatar",
       "caption": "Gradien garis lurus adalah satu dibagi hambatan. Kurva bola lampu tidak salah; hambatannya naik saat suhu filamen naik."
     }
   ],

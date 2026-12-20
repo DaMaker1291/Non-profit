@@ -9,8 +9,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   version: "1.1.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, álgebra: equações do 2.º grau e gráficos",
-    level: "Key Stage 4, GCSE Higher",
+    reference: "Matemática GCSE, álgebra: equações do 2.º grau e gráficos",
+    level: "Etapa-chave 4, GCSE Higher",
     note:
       "Escopo citado a partir do conteúdo publicado de matemática do GCSE. Nenhum texto de especificação ou livro didático é reproduzido.",
   },

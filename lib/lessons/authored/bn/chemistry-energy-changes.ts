@@ -21,8 +21,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "chemistry",
   curriculum: {
     reference:
-      "GCSE Chemistry, energy changes: exothermic and endothermic reactions, bond energies, reaction profiles and calorimetry",
-    level: "Key Stage 3 to GCSE",
+      "GCSE রসায়ন, শক্তি পরিবর্তন: এক্সোথার্মিক এবং এন্ডোথার্মিক প্রতিক্রিয়া, বন্ধন শক্তি, প্রতিক্রিয়া প্রোফাইল এবং ক্যালোরিমিট্রি",
+    level: "GCSE-এর মূল পর্যায় 3",
     note:
       "শক্তির পরিবর্তনের প্রকাশিত বিষয়বস্তুর সঙ্গে পরিধি মিলিয়ে উল্লেখ করা হয়েছে। সব ব্যাখ্যা, উদাহরণ, অনুশীলন ও মূল্যায়ন মৌলিক; কোনো নিয়মবই, পরীক্ষার প্রশ্ন বা নম্বর বিন্যাস নকল করা হয়নি।",
   },

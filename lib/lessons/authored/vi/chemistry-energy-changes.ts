@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Hóa học GCSE, biến đổi năng lượng: phản ứng tỏa nhiệt và thu nhiệt, năng lượng liên kết, giản đồ phản ứng và phép đo nhiệt lượng",
     "level": "THCS đến GCSE",
-    "note": "Scope cited against the published subject content for energy changes. All explanations, examples, practice items and assessments are original; no specification text, examination question or mark scheme is reproduced."
+    "note": "Phạm vi được trích dẫn dựa trên nội dung chủ đề được công bố về sự thay đổi năng lượng. Tất cả các giải thích, ví dụ, bài thực hành và đánh giá đều là bản gốc; không có văn bản đặc tả, câu hỏi kiểm tra hoặc sơ đồ chấm điểm nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

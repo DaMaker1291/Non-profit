@@ -9,7 +9,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "GCSE Chemistry, kemia ya kiasi: moli, uzito wa formula kwa uwiano (relative formula mass), mkusanyiko, uzito wa vitu vinavyoitikia na vitu vinavyokosa kwanza",
-    level: "Key Stage 4 / GCSE",
+    level: "Hatua muhimu 4 / GCSE",
     note:
       "Wigo umetajwa dhidi ya maudhui ya kemia ya GCSE yaliyochapishwa kwa kemia ya kiasi. Kila maelezo, mfano, zoezi na tathmini ni ya asili; hakuna maandishi ya muhtasari, swali la mtihani au mpango wa alama ulionakiliwa.",
   },

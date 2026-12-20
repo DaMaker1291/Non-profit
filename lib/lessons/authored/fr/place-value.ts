@@ -9,8 +9,8 @@ export const FRENCH_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, nombre : valeur de position et système de numération",
-    level: "Key Stage 2 à Key Stage 3",
+    reference: "Mathématiques GCSE, nombre : valeur de position et système de numération",
+    level: "Étape clé 2 à étape clé 3",
     note: "Objectif rédigé à partir du contenu officiel de la discipline ; aucun texte du programme n'est reproduit.",
   },
   declaredStatus: "draft",

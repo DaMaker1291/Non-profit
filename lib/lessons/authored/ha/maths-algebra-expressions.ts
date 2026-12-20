@@ -8,8 +8,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, algebra: notation, collecting like terms and expanding brackets",
-    level: "Key Stage 3 to GCSE Foundation",
+    reference: "GCSE Mathematics, algebra: sanarwa, tattara kamar sharuddan da faɗaɗa brackets",
+    level: "Maɓalli na 3 zuwa GCSE Foundation",
     note:
       "An ambaci iyakar karatun bisa ga abin da aka buga na GCSE a fannin lissafi. Ba a buga nassin ka'ida ko littafin karatu ba.",
   },

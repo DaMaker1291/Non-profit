@@ -9,8 +9,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra: expanding single and double brackets, collecting like terms, factorising quadratic expressions and the difference of two squares",
-    level: "Key Stage 3 to GCSE",
+      "GCSE Mathematics, algebra: faɗaɗa maƙallan guda ɗaya da biyu, tattara kamar kalmomi, ƙirƙira kalmomi huɗu da bambancin murabba'i biyu.",
+    level: "Maɓalli na 3 zuwa GCSE",
     note:
       "An ambaci iyakar karatun bisa ga abin da aka buga na GCSE a fannin lissafi. Darasin yana fitar da faɗaɗawa daga hoton fage kuma yana rubuta dukan misalai, ayyuka, jarrabawa da ayyukan canjin hali da kansa. Ba a buga nassin ka'ida, littafin karatu ko nassin jarrabawa ba.",
   },

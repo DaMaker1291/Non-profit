@@ -11,8 +11,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "chemistry",
   curriculum: {
     reference:
-      "GCSE Chemistry, quantitative chemistry: the mole, relative formula mass, concentration, reacting masses and limiting reactants",
-    level: "Key Stage 4 / GCSE",
+      "GCSE রসায়ন, পরিমাণগত রসায়ন: তিল, আপেক্ষিক সূত্র ভর, ঘনত্ব, বিক্রিয়াকারী ভর এবং সীমিত বিক্রিয়ক",
+    level: "মূল পর্যায় 4 / GCSE",
     note:
       "পরিমাণগত রসায়নের প্রকাশিত GCSE বিষয়বস্তু অনুযায়ী পরিধি উল্লেখ করা হয়েছে। প্রতিটি ব্যাখ্যা, উদাহরণ, অনুশীলন ও মূল্যায়ন মৌলিক; কোনো সিলেবাসের লেখা, পরীক্ষার প্রশ্ন বা নম্বর বিন্যাস পুনরুৎপাদিত হয়নি।",
   },

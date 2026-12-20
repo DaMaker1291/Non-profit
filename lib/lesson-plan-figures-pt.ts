@@ -1,0 +1,505 @@
+import type { FigureSpec } from "./types";
+
+/** Portuguese versions of the plan figure shown beside the Portuguese lesson audio.
+ *  Geometry and numbers match the English plan figure; labels and the caption
+ *  are machine translations. No native Portuguese teacher has checked them. */
+export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; readonly caption: string }> = {
+  "multiplication": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 4,
+          "label": "4"
+        }
+      ],
+      "emphasis": [
+        "12"
+      ]
+    },
+    "caption": "Quatro fileiras de três cadeiras, desenhadas em forma de retângulo. Sua área é 3 × 4 = 12, e virar o mesmo retângulo de lado dá 4 × 3 - as mesmas doze cadeiras, razão pela qual a ordem dos fatores não altera o produto."
+  },
+  "negatives": {
+    "spec": {
+      "kind": "number-line",
+      "min": -6,
+      "max": 10,
+      "from": 5,
+      "to": 8
+    },
+    "caption": "Comece em 5. Retirar -3 é remover um movimento para a esquerda, então a jornada vai para a DIREITA até 8 - a seta não gira porque o sinal gira."
+  },
+  "fractions": {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 270,
+      "label": "3/4",
+      "slices": 4
+    },
+    "caption": "Três quartos de um todo. O círculo é o 1. A parte sombreada são três de suas quatro fatias iguais. Um quarto é uma fatia. Três deles perfazem 3/4. Quatro deles preencheriam o círculo."
+  },
+  "fraction-ops": {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 240,
+      "slices": 6,
+      "label": "2/3 = 4/6",
+      "showDegrees": false
+    },
+    "caption": "Dois terços, cortados em sextos: a mesma quantidade sombreada é quatro das seis fatias iguais, porque cortar cada terço ao meio dobra a contagem e reduz o tamanho pela metade. Portanto, 2/3 = 4/6 — e agora 5/6 pode ser adicionado diretamente, porque ambos são contados em sextos."
+  },
+  "factors-primes": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 6,
+          "label": "6"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 6,
+          "label": "6"
+        }
+      ]
+    },
+    "caption": "Um retângulo 6 por 6 tem área 36: 6 × 6 = 36, então 6 é um fator de 36 duas vezes. Outros pares de fatores são 1 × 36, 2 × 18, 3 × 12 e 4 × 9; cada par se multiplica por 36, e a fatoração primária é 2² × 3²."
+  },
+  "order-ops": {
+    "spec": {
+      "kind": "flow",
+      "nodes": [
+        {
+          "id": "expression",
+          "label": "3 + 4 × 2²",
+          "kind": "start"
+        },
+        {
+          "id": "indices",
+          "label": "índices primeiro",
+          "detail": "2² = 4"
+        },
+        {
+          "id": "multiply",
+          "label": "então multiplique",
+          "detail": "4 × 4 = 16"
+        },
+        {
+          "id": "add",
+          "label": "então adicione",
+          "detail": "3 + 16 = 19",
+          "kind": "end"
+        }
+      ],
+      "edges": [
+        {
+          "from": "expression",
+          "to": "indices"
+        },
+        {
+          "from": "indices",
+          "to": "multiply"
+        },
+        {
+          "from": "multiply",
+          "to": "add"
+        }
+      ]
+    },
+    "caption": "BIDMAS é uma ordem, não uma lista: a mesma expressão dá 19 quando o índice é avaliado primeiro, multiplicado em seguida e adicionado por último. Alterar essa ordem dá uma resposta diferente, e é por isso que a sequência é desenhada da esquerda para a direita na página."
+  },
+  "indices-intro": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 2,
+          "label": "x"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 2,
+          "label": "x"
+        }
+      ]
+    },
+    "caption": "Um quadrado de lado x tem área x²: x × x = x². Multiplicar potências da mesma base soma os índices, enquanto uma potência de uma potência os multiplica."
+  },
+  "algebra-expressions": {
+    "spec": {
+      "kind": "rectangle",
+      "widthParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 4,
+          "label": "4"
+        }
+      ],
+      "heightParts": [
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ]
+    },
+    "caption": "3(x + 4) como uma área: três linhas, cada uma contendo um x e um 4. As células lêem 3x e 12 – o 12 é o termo omitido quando alguém escreve 3x + 4."
+  },
+  "algebra-expand": {
+    "spec": {
+      "kind": "rectangle",
+      "heightParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "widthParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 2,
+          "label": "2"
+        }
+      ]
+    },
+    "caption": "(x + 3)(x + 2) desenhado como quatro leitos: x², 2x, 3x e 6. O termo médio da resposta são os dois leitos cruzados somados, e deixar um deles de fora é exatamente como x² + 6 aparece."
+  },
+  "linear-equations": {
+    "spec": {
+      "kind": "balance",
+      "left": {
+        "bags": 3,
+        "units": 5
+      },
+      "right": {
+        "bags": 0,
+        "units": 20
+      }
+    },
+    "caption": "3x + 5 = 20 como balança: três sacolas e cinco pesos contra vinte pesos. Retire os mesmos cinco de ambas as panelas e os três sacos ficam com quinze - então um saco equivale a 5."
+  },
+  "coordinates": {
+    "spec": {
+      "kind": "axes",
+      "xMin": -1,
+      "xMax": 4,
+      "yMin": -1,
+      "yMax": 6,
+      "points": [
+        {
+          "at": [
+            0,
+            1
+          ]
+        },
+        {
+          "at": [
+            1,
+            3
+          ]
+        },
+        {
+          "at": [
+            2,
+            5
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "from": [
+            -1,
+            -1
+          ],
+          "to": [
+            2.5,
+            6
+          ]
+        }
+      ]
+    },
+    "caption": "y = 2x + 1 plotado: de (0, 1) cada passo de 1 vai 2 para cima, então os pontos ficam em uma linha reta. Uma oscilação na linha seria um deslize aritmético na tabela, não uma descoberta."
+  },
+  "straight-lines": {
+    "spec": {
+      "kind": "axes",
+      "xMin": -1,
+      "xMax": 4,
+      "yMin": -3,
+      "yMax": 6,
+      "lines": [
+        {
+          "from": [
+            -1,
+            -3
+          ],
+          "to": [
+            3,
+            5
+          ]
+        }
+      ],
+      "points": [
+        {
+          "at": [
+            0,
+            -1
+          ],
+          "label": "c"
+        }
+      ],
+      "gradient": {
+        "from": [
+          1,
+          1
+        ],
+        "to": [
+          3,
+          5
+        ]
+      }
+    },
+    "caption": "y = 2x − 1 com o triângulo de subida/corrida desenhado nele: 2 transversalmente e 4 acima, então o gradiente é 4 ÷ 2 = 2. A linha encontra o eixo vertical em c, um passo abaixo de zero – esse é o número após o x, não o lugar onde ela cruza o outro eixo."
+  },
+  "quadratics": {
+    "spec": {
+      "kind": "axes",
+      "xMin": -6,
+      "xMax": 1,
+      "yMin": -2,
+      "yMax": 8,
+      "curve": {
+        "a": 1,
+        "b": 5,
+        "c": 6
+      },
+      "points": [
+        {
+          "at": [
+            -2,
+            0
+          ]
+        },
+        {
+          "at": [
+            -3,
+            0
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "from": [
+            -2.5,
+            -2
+          ],
+          "to": [
+            -2.5,
+            8
+          ],
+          "dashed": true
+        }
+      ]
+    },
+    "caption": "y = x² + 5x + 6 extraído de seus próprios coeficientes: cruza o eixo horizontal em −2 e −3, as duas raízes fornecidas pela fatoração, e gira na linha tracejada exatamente no meio do caminho entre elas. Um par de respostas sem esse cruzamento é um par que a álgebra errou."
+  },
+  "surds": {
+    "spec": {
+      "kind": "surd-square",
+      "total": 50,
+      "parts": 25
+    },
+    "caption": "Um quadrado de área 50 cortado em 25 quadrados iguais: cada quadrado pequeno tem área 2, então seu lado é √2, e o quadrado grande tem cinco deles ao longo de cada aresta. É por isso que √50 = 5√2 — a raiz é a aresta do quadrado desenhado."
+  },
+  "completing-square": {
+    "spec": {
+      "kind": "rectangle",
+      "heightParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "widthParts": [
+        {
+          "units": 1,
+          "label": "x"
+        },
+        {
+          "units": 3,
+          "label": "3"
+        }
+      ],
+      "emphasis": [
+        "9"
+      ]
+    },
+    "caption": "x² + 6x desenhado como uma forma: o quadrado x por x mais duas tiras 3 por x (3x cada), com um entalhe onde elas não se encontram. O 9 marcado é o canto que o fecha, então x² + 6x + 9 = (x + 3)²."
+  },
+  "electricity-circuits": {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            4,
+            8
+          ]
+        }
+      ],
+      "gradient": {
+        "from": [
+          0,
+          0
+        ],
+        "to": [
+          4,
+          8
+        ]
+      }
+    },
+    "caption": "Um gráfico corrente-tensão para um resistor fixo: a linha passa pela origem e é reta, então V é proporcional a I. O gradiente desta linha é a resistência (8 V ÷ 4 A = 2 Ω)."
+  },
+  "moles-calcs": {
+    "spec": {
+      "kind": "chem",
+      "variant": "mole"
+    },
+    "caption": "Um mol de água contém 6,02 × 10²³ moléculas e tem massa de 18 g. A toupeira é uma contagem de partículas, não uma massa; a massa molar é a ponte entre a contagem e o equilíbrio."
+  },
+  "equations-stoich": {
+    "spec": {
+      "kind": "particles",
+      "left": [
+        {
+          "atoms": [
+            "H",
+            "H"
+          ],
+          "count": 2
+        },
+        {
+          "atoms": [
+            "O",
+            "O"
+          ],
+          "count": 1
+        }
+      ],
+      "right": [
+        {
+          "atoms": [
+            "O",
+            "H",
+            "H"
+          ],
+          "count": 2
+        }
+      ]
+    },
+    "caption": "2H₂ + O₂ → 2H₂O como partículas. Esquerda: duas moléculas de hidrogênio (quatro átomos de H) e uma molécula de oxigênio (dois átomos de O). À direita: duas moléculas de água, cada uma com um O e dois H – quatro H e dois O novamente. Os átomos são reorganizados, não criados; o coeficiente 2 dobra a contagem de MOLÉCULAS e é por isso que a contagem de átomos permanece inalterada."
+  },
+  "energy-changes": {
+    "spec": {
+      "kind": "energy-profile",
+      "reaction": "H₂ + Cl₂ → 2HCl",
+      "activation": 150,
+      "delta": -185
+    },
+    "caption": "Perfil de reação para H₂ + Cl₂ → 2HCl, esquemático e sem escala. O eixo vertical é a energia; R marca os reagentes e P os produtos. O pico é o estado de transição e Eₐ é a energia de ativação – a barreira que uma colisão deve eliminar. P está abaixo de R, então os produtos têm menos entalpia: ΔH é negativo e a reação é exotérmica. A barreira é desenhada para mostrar a ideia, não como um valor medido."
+  },
+  "cells": {
+    "spec": {
+      "kind": "cell",
+      "variant": "plant"
+    },
+    "caption": "Uma célula vegetal, esquemática e fora de escala. 1 núcleo, contendo o DNA; 2 citoplasma, onde acontecem muitas reações; 3 grandes vacúolos permanentes, preenchidos com seiva celular; 4 cloroplasto, contendo clorofila; 5 mitocôndrias, onde a respiração aeróbica libera energia; 6 parede celular de celulose, fora da membrana. A parede dá forma e sustentação; a membrana logo no seu interior é a barreira seletivamente permeável que controla o que entra e o que sai."
+  },
+  "photosynthesis": {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 10,
+      "yMin": 0,
+      "yMax": 8,
+      "xLabel": "intensidade de luz",
+      "yLabel": "taxa de fotossíntese",
+      "points": [
+        {
+          "at": [
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            2,
+            3
+          ]
+        },
+        {
+          "at": [
+            4,
+            5
+          ]
+        },
+        {
+          "at": [
+            6,
+            6
+          ]
+        },
+        {
+          "at": [
+            8,
+            6
+          ]
+        },
+        {
+          "at": [
+            10,
+            6
+          ]
+        }
+      ]
+    },
+    "caption": "Taxa de fotossíntese em relação à intensidade da luz. Os pontos sobem enquanto a luz é limitante, depois achatam-se num patamar: além desse ponto, outro factor, como o dióxido de carbono ou a temperatura, está a definir o limite máximo."
+  }
+};
+
+export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
+  conceptId: string,
+  figure: T | null | undefined,
+): T | { readonly spec: FigureSpec; readonly caption: string } | null | undefined {
+  if (!figure) return figure;
+  return PORTUGUESE_PLAN_FIGURES[conceptId] ?? figure;
+}

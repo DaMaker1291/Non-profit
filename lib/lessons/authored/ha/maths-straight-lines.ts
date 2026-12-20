@@ -9,10 +9,10 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra and graphs: straight-line graphs, gradient, intercept, equations of lines, parallel and perpendicular lines, and rates of change",
-    level: "Key Stage 3 to GCSE",
+      "Lissafi na GCSE, algebra da jadawalai: jadawali madaidaiciya, gradient, tsaka-tsaki, daidaiton layi, layi ɗaya da layi ɗaya, da ƙimar canji",
+    level: "Maɓalli na 3 zuwa GCSE",
     note:
-      "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE mathematics. Dukan bayani, misalai, horo, kimantawa da kwatanta kuɗin sufuri na asali ne. Ba a ɗauko wani rubutu na ƙayyadaddun manhaja ko tambayar jarrabawa ba.",
+      "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE a fannin lissafi. Dukan bayani, misalai, horo, kimantawa da kwatanta kuɗin sufuri na asali ne. Ba a ɗauko wani rubutu na ƙayyadaddun manhaja ko tambayar jarrabawa ba.",
   },
   declaredStatus: "draft",
 

@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.1.0",
   "subject": "chemistry",
   "curriculum": {
-    "reference": "GCSE Chemistry, energy changes: exothermic and endothermic reactions, bond energies, reaction profiles and calorimetry",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published subject content for energy changes. All explanations, examples, practice items and assessments are original; no specification text, examination question or mark scheme is reproduced."
+    "reference": "GCSE ኬሚስትሪ፣ የኢነርጂ ለውጦች፡ ኤክሶተርሚክ እና ኤንዶተርሚክ ምላሾች፣ የቦንድ ኃይሎች፣ የምላሽ መገለጫዎች እና ካሎሪሜትሪ",
+    "level": "ቁልፍ ደረጃ 3 ወደ GCSE",
+    "note": "ለኃይል ለውጦች ከታተመው ርዕሰ ጉዳይ ይዘት አንጻር የተጠቀሰው ወሰን። ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ የተግባር እቃዎች እና ግምገማዎች ኦሪጅናል ናቸው። ምንም ዝርዝር ጽሑፍ ፣ የፈተና ጥያቄ ወይም የማርክ መርሃ ግብር አልተሰራም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -118,7 +118,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
             "label": "ΔH = −185 kJ"
           }
         },
-        "caption": "ሙቀት በሚለቅበት ምላሽ የምርቱ enthalpy ከምላሽ ሰጪዎቹ በ185 kJ ይቀንሳል።"
+        "caption": "ሙቀት በሚለቅበት ምላሽ የምርቱ ኤንታልፒ ከምላሽ መዛግብቱ በ185 ኪ."
       }
     },
     {
@@ -132,21 +132,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "chemistry.particle-model",
       "body": "ስዕሉ ሪአክታንቶች ወደ ምርቶች ለመቀየር የሽግግር ሁኔታን እንደሚያልፉ ያሳያል። በከፍተኛው ጫፍ ላይ ቅንጣቶች ትስስሮችን ለመፍታት በቂ ኃይል አላቸው፤ ይህ ሁኔታ የተረጋጋ ምርት አይደለም።",
-      "notation": "reactants → transition state → products",
+      "notation": "ምላሽ ሰጪዎች → የሽግግር ሁኔታ → ምርቶች",
       "caption": "እንቅፋት የንቃት ኃይል ነው. በንቃት እና በምርቱ ደረጃዎች መካከል ያለው ልዩነት ΔH ነው. አንድ ካታሊስት እንቅፋቱን ዝቅ ያደርገዋል. ልዩነቱን አይለውጥም."
     },
     {
       "id": "r4",
       "kind": "chemistry.formula",
       "body": "ΔH ማለት የኃይል ለውጥ በkJ/mol ነው፤ Σ ማለት ድምር ነው፣ አሃድ የለውም። ቀመሩ ΔH = Σ(የተሰበሩ ትስስሮች) − Σ(የተፈጠሩ ትስስሮች) ይላል፤ የተሰበሩት ትስስሮች ኃይል ድምር ከተፈጠሩት ትስስሮች ድምር ይቀነሳል።",
-      "notation": "ΔH = Σ(bonds broken) − Σ(bonds formed)",
-      "caption": "ለ H₂ + Cl₂ → 2HCl፣ 679 − 864 = −185 kJ/mol። ይህ የአንድ ምላሽ ግምታዊ ዋጋ ነው።"
+      "notation": "ΔH = Σ (ቦንዶች ተበላሽተዋል) - Σ (ቦንዶች ተፈጥረዋል)",
+      "caption": "ቦንዶችን በሚሰብሩበት ጊዜ 679 ኪጁ / ሞል ይወስዳል እና እነሱን ሲፈጥሩ 864 ኪጄ / ሞል, ΔH = 679 - 864 = -185 ኪጄ / ሞል ይሰጣል. መልሱ ግምት ነው ምክንያቱም ቦንድ ኤንታልፒዎች አማካኝ ናቸው."
     }
   ],
   "workedExamples": [
     {
       "id": "w1",
-      "prompt": "H₂ + Cl₂ → 2HCl kJ/mol H₂ ΔH ΔH ZXQ1QQZ ZXQ9QZ ZXQ7QZ ZXQ8QZ ZXQ10QZ ZXQ11QZ ZXQ12QZ ZXQ14QZ ZXQ15QZ ZXQ13QZ ZXQ16QZ ZXQ17QZ ZXQ243 እና HCl 432 kJ/mol kJ/molXQ6Qzer + ZXQ2QQZ +Z ZXQ3q3QZ → 2HCl kJ/mol ን ይጠቀሙ.",
+      "prompt": "ΔH ለH₂ + Cl₂ → 2HCl ይስሩ። H–H 436፣ Cl–Cl 243 እና H–Cl 432 kJ/mol ይጠቀሙ። ምላሹ ኤክሶተርሚክ ወይም ኢንዶተርሚክ እንደሆነ ይናገሩ።",
       "steps": [
         {
           "move": "በሪኢኤክታንስ ውስጥ የተሰበሩትን ትስስሮች ይዘርዝሩ-አንድ HH እና አንድ ClCl.",
@@ -209,7 +209,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "correction": "የኃይል ማስተላለፍ አቅጣጫን በመመርመር ምልክትውን ይምረጡ. ከቴርሞሜትር አይነቡት. ኤክስቶርሚክ ማለት ኃይል ስርዓቱን ይተዋል, ስለዚህ ΔH አሉታዊ ነው.",
       "contrast": {
         "wrong": "ድብልቅ ሞቃት ሆነ, ስለዚህ ΔH አዎንታዊ መሆን አለበት",
-        "right": "ድብልቅ ሞቃት ሆነ ምክንያቱም ሥርዓቱ enthalpy ፈትቷል, ስለዚህ ΔH አሉታዊ ነው"
+        "right": "ስርዓቱ ኤንታልፒ ስለተለቀቀ ድብልቅው የበለጠ ሞቃት ሆኗል ፣ ስለሆነም ΔH አሉታዊ ነው።"
       }
     },
     {
@@ -226,7 +226,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "guidedPractice": [
     {
       "id": "p1",
-      "prompt": "N₂ + 3H₂ → 2NH₃ ለ N₂ ΔH ZXQ1Q2QZ 3H₂ → 2NH₃ NN 945, HH 436 እና NH 391 kJ/mol ለመሰላሰል የቦንድ ኤንታሊዎችን ይጠቀሙ.",
+      "prompt": "ΔH ለN₂ + 3H₂ → 2NH₃ ለማስላት ቦንድ ኤንታልፒዎች ይጠቀሙ። N≡N 945፣ H–H 436 እና N–H 391 kJ/mol.",
       "hint": "ሦስት HH ትስስር የተሰበረ እና ስድስት NH ትስሮች የተፈጠሩ ይቁጠሩ; ሚዛናዊ ውፅዓት ውስጥ ጠቋሚዎች ሁለቱም ይቁጠሩ ይወስናሉ.",
       "answer": "የተሰበረ ቦንድ = 945 + 3 × 436 = 2253 kJ/mol. የተፈጠሩ ቦንድ = 6 × 391 = 2346 kJ/mol . ΔH = 2253 − 2346 = −93 kJ/mol, ስለዚህ ምላሹ ሙቀት የሚለቅ ነው.",
       "feedback": {
@@ -246,7 +246,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "p3",
-      "prompt": "የኤክስቶርሚክ ምላሽ በ 120 kJ / mol እና በ 50 kJ / mol ውስጥ ምርቶችን ይ containsል። የፕሮፋይሉ ጫፍ በ 270 kJ / mol ነው። የማግበር ኃይልን እና ΔH ን ይግለጹ። አንድ ማሟያ ምን እንደሚቀይር እና ምን እንደማይቀይር ያስረዳሉ።",
+      "prompt": "ውጫዊ ምላሽ በ 120 ኪ.ጂ. / ሞል እና ምርቶች በ 50 ኪ.ጂ. / ሞል. የመገለጫው ጫፍ 270 ኪ.ግ / ሞል ነው. የነቃ ኃይልን እና ΔH ይግለጹ። አንድ ማነቃቂያ ምን እንደሚለወጥ እና ምን እንደማያደርግ ያብራሩ።",
       "hint": "Ea ከሪአክታተሮች ወደ ከፍተኛው መውጣት ነው; ΔH የምርቶች ደረጃ ከሪአክቲተሮች ደረጃ ነው.",
       "answer": "ኤአ = 270 − 120 = 150 ኪጄ/ሞል ΔH = 50 − 120 = −70 ኪጄ/ሞል። አንድ ካታላይዝ ከፍተኛውን ዝቅ ያደርገዋል፣ ስለሆነም ኤአ ይወርዳል፣ ግን የንቃት ወይም የምርት ደረጃዎችን አይንቀሳቀስም፣ ስለሆነም ΔH በ −70 ኪጄ / ሞል ይቀራል።",
       "feedback": {
@@ -312,7 +312,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "marking": [
         "የቅልጡን መጠን ወይም ብዛት፣ የመጀመሪያውን የሙቀት መጠን እና ከፍተኛውን የሙቀት መጠን ከዚንክ በኋላ ይለካል።",
         "የቅልጡን ብዛት እና የሙቀት መጠን ከፍ በማድረግ q = m c ΔT ይጠቀማል እና ጁል ወደ ኪሎጁል ይቀይራል.",
-        "q ን በ copper (II) sulfate mole በ ይከፋፍላል እናም መፍትሄው ስለሞቀ ΔH ን አሉታዊ ምልክት ይሰጣል።",
+        "ምላሽ በሰጡት የመዳብ(II) ሰልፌት ሞሎች q ይከፋፍላል እና መፍትሄው ስለሞቀ ΔH አሉታዊ ምልክት ይሰጣል።",
         "የአካባቢውን ሙቀት ለመቀነስ የሚረዳ እንደ መከላከያ መያዣ ወይም መሸፈኛ ያሉ እውነተኛ ማሻሻያዎችን ይጠራል።"
       ]
     }

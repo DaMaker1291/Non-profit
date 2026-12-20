@@ -8,8 +8,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, algebra: notation, collecting like terms and expanding brackets",
-    level: "Key Stage 3 to GCSE Foundation",
+    reference: "GCSE গণিত, বীজগণিত: স্বরলিপি, পদের মতো সংগ্রহ করা এবং বন্ধনী প্রসারিত করা",
+    level: "GCSE ফাউন্ডেশনের মূল পর্যায় 3",
     note:
       "প্রকাশিত GCSE গণিত বিষয়বস্তুর সঙ্গে পরিধি মেলানো হয়েছে। কোনো সিলেবাস বা পাঠ্যবইয়ের লেখা হুবহু নেওয়া হয়নি।",
   },

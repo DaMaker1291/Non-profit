@@ -7,7 +7,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   ...BIOLOGY_CELLS,
   curriculum: {
     reference: "GCSE Biology, biolojia ya seli: muundo wa seli, seli maalum na eneo la uso",
-    level: "Key Stage 3 hadi GCSE",
+    level: "Hatua muhimu 3 hadi GCSE",
     note: "Wigo umeorodheshwa dhidi ya maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   objectives: [

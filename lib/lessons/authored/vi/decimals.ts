@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, số: số thập phân và giá trị theo vị trí của số thập phân",
     "level": "THCS đến GCSE Nâng cao",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "note": "Mục tiêu được diễn đạt dựa trên nội dung chủ đề được xuất bản; không có văn bản đặc tả nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

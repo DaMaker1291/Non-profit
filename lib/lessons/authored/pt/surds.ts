@@ -7,8 +7,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, números: radicais, simplificação de raízes quadradas, adição e multiplicação de radicais e racionalização de denominadores",
-    level: "Key Stage 4 ao GCSE Higher",
+      "Matemática GCSE, números: radicais, simplificação de raízes quadradas, adição e multiplicação de radicais e racionalização de denominadores",
+    level: "Etapa-chave 4 ao GCSE Higher",
     note:
       "Escopo citado conforme o conteúdo publicado de matemática do GCSE. Todas as explicações, exemplos, práticas, avaliações e a transferência com área exata são originais. Nenhum texto de especificação, livro didático ou prova é reproduzido.",
   },

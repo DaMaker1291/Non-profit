@@ -9,7 +9,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference: "Mathématiques GCSE, nombre : pourcentages, variation en pourcentage et pourcentages inverses",
-    level: "Key Stage 2 à Key Stage 4",
+    level: "Étape clé 2 à étape clé 4",
     note: "Objectif rédigé d'après le contenu officiel publié ; aucun texte de programme n'est reproduit.",
   },
   declaredStatus: "draft",

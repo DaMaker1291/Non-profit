@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, số: căn thức, rút gọn căn bậc hai, cộng và nhân căn thức, trục căn thức ở mẫu",
     "level": "THPT đến GCSE Nâng cao",
-    "note": "Scope cited against the published GCSE mathematics subject content. All explanations, examples, practice, assessment and the exact-area transfer are original. No specification, textbook or examination text is reproduced."
+    "note": "Phạm vi được trích dẫn dựa trên nội dung chủ đề toán học GCSE đã được công bố. Tất cả các giải thích, ví dụ, thực hành, đánh giá và chuyển giao khu vực chính xác đều là bản gốc. Không có thông số kỹ thuật, sách giáo khoa hoặc văn bản kiểm tra nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

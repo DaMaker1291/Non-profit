@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Hóa học GCSE, hóa học định lượng: phương trình hóa học và số mol",
     "level": "THCS đến GCSE",
-    "note": "Scope cited against the published subject content; no specification text reproduced."
+    "note": "Phạm vi trích dẫn đối với nội dung chủ đề đã công bố; không có văn bản đặc tả được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

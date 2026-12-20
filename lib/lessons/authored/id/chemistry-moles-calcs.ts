@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "chemistry",
   "curriculum": {
-    "reference": "GCSE Chemistry, quantitative chemistry: the mole, relative formula mass, concentration, reacting masses and limiting reactants",
-    "level": "Key Stage 4 / GCSE",
-    "note": "Scope cited against published GCSE subject content for quantitative chemistry. Every explanation, example, practice item and assessment is original; no specification text, examination question or mark scheme is reproduced."
+    "reference": "Kimia GCSE, kimia kuantitatif: mol, massa rumus relatif, konsentrasi, massa reaksi dan reaktan pembatas",
+    "level": "Tahap Kunci 4 / GCSE",
+    "note": "Ruang lingkup yang dikutip terhadap konten subjek GCSE yang diterbitkan untuk kimia kuantitatif. Setiap penjelasan, contoh, soal latihan dan penilaian adalah asli; tidak ada teks spesifikasi, soal ujian atau skema nilai yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [

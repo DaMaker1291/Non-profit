@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.1.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: quadratic equations and graphs",
-    "level": "Key Stage 4, GCSE Higher",
-    "note": "Scope cited against the published GCSE mathematics subject content. No specification or textbook text is reproduced."
+    "reference": "Matematika GCSE, aljabar: persamaan dan grafik kuadrat",
+    "level": "Tahap Kunci 4, GCSE Lebih Tinggi",
+    "note": "Ruang lingkup yang dikutip terhadap konten mata pelajaran matematika GCSE yang diterbitkan. Tidak ada spesifikasi atau teks buku teks yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -203,7 +203,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "correction": "Pindahkan setiap istilah ke satu sisi pertama. Perluas dan menyederhanakan. Kemudian faktorkan ekspresi yang sama dengan nol. Hanya kemudian mengatur setiap faktor menjadi nol.",
       "contrast": {
         "wrong": "(x + 2)(x + 3) = 6, jadi x = 4 atau x = 3",
-        "right": "x² + 5x + 6 = 6 x² + 5x = 0 ZXXXXX + 5 = 0 x = 0 x = −5 ZXQZ"
+        "right": "x² + 5x + 6 = 6 menjadi x² + 5x = 0, jadi x(x + 5) = 0 dan x = 0 atau x = −5"
       }
     },
     {

@@ -8,7 +8,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "physics",
   curriculum: {
     reference: "GCSE Physics, umeme: mkondo, tofauti ya uwezo na ukinzani",
-    level: "Key Stage 3 hadi GCSE",
+    level: "Hatua muhimu 3 hadi GCSE",
     note: "Wigo umetajwa kutoka maudhui ya somo yaliyochapishwa; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   declaredStatus: "draft",

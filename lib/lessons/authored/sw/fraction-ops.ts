@@ -9,8 +9,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, namba: kujumlisha, kutoa, kuzidisha na kugawanya sehemu, ikiwa ni pamoja na sehemu yenye kiasi kikubwa kuliko asili (improper fraction) na namba mchanganyiko (mixed number)",
-    level: "Key Stage 2 hadi Key Stage 3",
+      "Hisabati ya GCSE, namba: kujumlisha, kutoa, kuzidisha na kugawanya sehemu, ikiwa ni pamoja na sehemu yenye kiasi kikubwa kuliko asili (improper fraction) na namba mchanganyiko (mixed number)",
+    level: "Hatua muhimu 2 hadi Hatua muhimu 3",
     note: "Lengo limeandikwa kwa kuzingatia maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   declaredStatus: "draft",

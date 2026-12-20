@@ -7,8 +7,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, álgebra e gráficos: gráficos de retas, coeficiente angular, interseção, equações de retas, retas paralelas e perpendiculares e taxas de variação",
-    level: "Key Stage 3 ao GCSE",
+      "Matemática GCSE, álgebra e gráficos: gráficos de retas, coeficiente angular, interseção, equações de retas, retas paralelas e perpendiculares e taxas de variação",
+    level: "Etapa-chave 3 ao GCSE",
     note:
       "Escopo citado conforme o conteúdo publicado de matemática do GCSE. Todas as explicações, exemplos, práticas, avaliações e a comparação de tarifas são originais. Nenhum texto de especificação ou questão de prova é reproduzido.",
   },

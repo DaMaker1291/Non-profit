@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: solving linear equations",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published GCSE mathematics subject content. No specification or textbook text is reproduced."
+    "reference": "Matematika GCSE, aljabar: menyelesaikan persamaan linier",
+    "level": "Tahap Kunci 3 menuju GCSE",
+    "note": "Ruang lingkup yang dikutip terhadap konten mata pelajaran matematika GCSE yang diterbitkan. Tidak ada spesifikasi atau teks buku teks yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [

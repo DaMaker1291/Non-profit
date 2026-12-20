@@ -12,7 +12,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Physique GCSE, électricité : intensité, tension et résistance",
-    level: "Key Stage 3 à GCSE",
+    level: "Étape clé 3 à GCSE",
     note:
       "Programme cité d'après le contenu officiel de la matière ; aucun texte de programme n'est reproduit.",
   },

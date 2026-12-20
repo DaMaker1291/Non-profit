@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: completing the square, turning points and solving quadratic equations",
-    "level": "Key Stage 4, Higher",
-    "note": "Scope cited against the published GCSE mathematics subject content. The patio model, examples, practice, assessment, transfer and retrieval are original to OpenMind. No specification, textbook or examination text is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ አልጀብራ፡ ካሬውን ማጠናቀቅ፣ ነጥቦችን ማዞር እና ባለአራት እኩልታዎችን መፍታት",
+    "level": "ቁልፍ ደረጃ 4, ከፍተኛ",
+    "note": "ከታተመው የጂሲኤስኢ የሂሳብ ርዕሰ ጉዳይ ይዘት አንጻር የተጠቀሰው ወሰን። የግቢው ሞዴል፣ ምሳሌዎች፣ ልምምድ፣ ግምገማ፣ ማስተላለፍ እና ሰርስሮ ማውጣት ለOpenMind ኦሪጅናል ናቸው። ምንም ዝርዝር መግለጫ፣ የመማሪያ መጽሀፍ ወይም የምርመራ ጽሁፍ አልተሰራም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -134,7 +134,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "maths.graph",
       "body": "x ማለት የአግድም ቁጥር ነው፣ አሃድ የለውም፤ y ማለት የቁመት ቁጥር ነው፣ አሃድ የለውም፤ x² ካሬ ማለት ነው። ስዕሉ y = (x + 3)² − 4 ን ያሳያል፤ የመዞሪያ ነጥቡ (−3, −4) ነው።",
-      "notation": "y = (x + 3)² − 4 · turning point (−3, −4)",
+      "notation": "y = (x + 3)² - 4 · መዞሪያ ነጥብ (-3፣ -4)",
       "caption": "ሰፈሩ በ x = -3 ላይ ዜሮ ነው፣ ስለዚህ ዝቅተኛው ነጥብ እዚያ ነው። ከፓርኬቱ በኋላ ያለው -4 አጠቃላይ ጠመዝማዛውን በ 4 ዝቅ ያደርገዋል። ስለዚህ -4 ዝቅተኛው እሴት ነው።"
     }
   ],
@@ -145,7 +145,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "steps": [
         {
           "move": "x ን ግማሽ አድርግ. ግማሽ ከ 6 3 ነው. ስለዚህ የ ክፈፍ (x + 3) ነው.",
-          "why": "6x ሁለት 3x strips ነው. ግማሽ ረጅም x ጋር የተጨመረ ነው. የ ክፈፍ ይህ ግማሽ ይጠቀማል, አይደለም ሙሉ 6."
+          "why": "6x ሁለት 3x ሰቆች ነው። ግማሹ ኮፊሸን ወደ x የተጨመረውን ርዝመት ይሰጣል። ቅንፍ የሚጠቀመው ግማሹን እንጂ ሙሉውን 6 አይደለም።"
         },
         {
           "move": "ካሬው ግማሽ: 3² = 9. 9 ካሬው ውስጥ ይጨምሩ እና 9 ውጭ ይርቁ.",
@@ -222,7 +222,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "m2",
-      "belief": "x² + 6x + 5 x + 3)² − 9 (xZ + ZXQ7q7QZ − 9) ይሆናል። ምክንያቱ የተሰጠው 9 የተወሰደው ቁጥር ነው።",
+      "belief": "x² + 6x + 5 ይሆናል (x + 3)² - 9. የተሰጠው ምክንያት፡ 9 የተቀነሰው ቁጥር ነው።",
       "whyItFails": "የቁረጥ አጠገብ የተጨመረው ጥግ ያስወግዳል. ነገር ግን የመጀመሪያው +5 ተውጧል. ስለዚህ አገላለጽ ከእንግዲህ እርስዎ የጀመሩት ጋር እኩል አይደለም. x = 0 በሁለቱም ውስጥ ያስቀምጡ. የመጀመሪያው 5 ይሰጣል. (x + 3)² − 9 0.",
       "correction": "ካሬውን ከጨረስክ በኋላ የቀረውን ቁጥር ሁሉ ያዋህዱ። እዚህ −9 + 5 = −4። ስለዚህ ቅጹ (x + 3)² − 4) ነው። x = 0: 9 − 4 = 5፣ እንደፈለጉ።",
       "contrast": {

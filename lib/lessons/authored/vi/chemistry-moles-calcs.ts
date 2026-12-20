@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Hóa học GCSE, hóa học định lượng: số mol, khối lượng công thức tương đối, nồng độ, khối lượng phản ứng và chất phản ứng giới hạn",
     "level": "THPT / GCSE",
-    "note": "Scope cited against published GCSE subject content for quantitative chemistry. Every explanation, example, practice item and assessment is original; no specification text, examination question or mark scheme is reproduced."
+    "note": "Phạm vi được trích dẫn dựa trên nội dung chủ đề GCSE đã xuất bản dành cho hóa học định lượng. Mọi lời giải thích, ví dụ, bài thực hành và đánh giá đều là bản gốc; không có văn bản đặc tả, câu hỏi kiểm tra hoặc sơ đồ chấm điểm nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

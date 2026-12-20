@@ -15,8 +15,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra and graphs: coordinates in all four quadrants, straight-line graphs, and the intersection of two lines",
-    level: "Key Stage 3 to GCSE Foundation",
+      "GCSE গণিত, বীজগণিত এবং গ্রাফ: চারটি চতুর্ভুজের মধ্যে স্থানাঙ্ক, সরল-রেখার গ্রাফ এবং দুটি লাইনের ছেদ",
+    level: "GCSE ফাউন্ডেশনের মূল পর্যায় 3",
     note:
       "পরিসরটি প্রকাশিত GCSE গণিতের বিষয়বস্তুর সঙ্গে মিলিয়ে লেখা। কোনো নির্দেশিকা, পাঠ্যবই বা বাণিজ্যিক পাঠের লেখা হুবহু নেওয়া হয়নি।",
   },

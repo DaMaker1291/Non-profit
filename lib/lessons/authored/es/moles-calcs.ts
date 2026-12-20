@@ -10,7 +10,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "GCSE Chemistry, química cuantitativa: el mol, masa molar relativa, concentración, masas reaccionantes y reactivo limitante",
-    level: "Key Stage 4 / GCSE",
+    level: "Etapa clave 4 / GCSE",
     note:
       "Alcance citado según el contenido publicado de química cuantitativa del GCSE. Toda explicación, ejemplo, ejercicio y evaluación es original; no se reproduce texto de especificación, pregunta de examen ni criterio de calificación.",
   },

@@ -391,7 +391,7 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
         "riseWord": "lên"
       }
     },
-    "caption": "Grafik arus–tegangan untuk resistor tetap: garisnya lurus dan melalui titik asal, jadi V sebanding dengan I. Gradien garis ini adalah hambatan (8 V ÷ 4 A = 2 Ω)."
+    "caption": "Đồ thị cường độ dòng điện–hiệu điện thế của một điện trở cố định: đường thẳng đi qua gốc tọa độ, nên V tỉ lệ thuận với I. Hệ số góc của đường này là điện trở (8 V ÷ 4 A = 2 Ω)."
   },
   "moles-calcs": {
     "spec": {
@@ -413,8 +413,8 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
         },
         {
           "atoms": [
-            "ồ",
-            "ồ"
+            "O",
+            "O"
           ],
           "count": 1
         }
@@ -422,7 +422,7 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
       "right": [
         {
           "atoms": [
-            "ồ",
+            "O",
             "H",
             "H"
           ],
@@ -430,7 +430,7 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
         }
       ]
     },
-    "caption": "2H₂ + O₂ → 2H₂O ở dạng hạt. Bên trái: hai phân tử hydro (bốn nguyên tử H) và một phân tử oxy (hai nguyên tử O). Đúng: hai phân tử nước, mỗi phân tử có một O và hai H - lại là bốn H và hai O. Các nguyên tử chỉ được sắp xếp lại chứ không được tạo ra; hệ số 2 nhân đôi số lượng PHÂN TỬ nên số lượng nguyên tử không thay đổi."
+    "caption": "2H₂ + O₂ → 2H₂O ở dạng hạt. Bên trái: hai phân tử hydro (bốn nguyên tử H) và một phân tử oxy (hai nguyên tử O). Bên phải: hai phân tử nước, mỗi phân tử có một O và hai H - lại là bốn H và hai O. Các nguyên tử chỉ được sắp xếp lại chứ không được tạo ra; hệ số 2 nhân đôi số lượng PHÂN TỬ nên số lượng nguyên tử không thay đổi."
   },
   "energy-changes": {
     "spec": {

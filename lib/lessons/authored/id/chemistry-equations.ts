@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "chemistry",
   "curriculum": {
-    "reference": "GCSE Chemistry, quantitative chemistry: chemical equations and the mole",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published subject content; no specification text reproduced."
+    "reference": "Kimia GCSE, kimia kuantitatif: persamaan kimia dan mol",
+    "level": "Tahap Kunci 3 menuju GCSE",
+    "note": "Cakupan yang dikutip terhadap isi subjek yang diterbitkan; tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -126,7 +126,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r4",
       "kind": "chemistry.calculation",
       "body": "Mᵣ adalah massa rumus relatif, tanpa satuan; m adalah massa dalam gram; n adalah jumlah zat dalam mol. Urutan perhitungan menunjukkan n = m ÷ Mᵣ untuk mencari mol, lalu rasio persamaan yang setara, lalu m = n × Mᵣ untuk mencari massa zat lain.",
-      "notation": "n = m / Mᵣ → ratio from the balanced equation → m = n × Mᵣ",
+      "notation": "n = m / Mᵣ → rasio dari persamaan setara → m = n × Mᵣ",
       "caption": "Bagi massa zat pertama dengan Mᵣ untuk mendapat n. Gunakan perbandingan mol dari persamaan, lalu kalikan dengan Mᵣ zat kedua untuk mendapat massa dalam gram."
     }
   ],

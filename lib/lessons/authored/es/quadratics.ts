@@ -9,8 +9,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
   version: "1.1.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, álgebra: ecuaciones de segundo grado (en México, ecuaciones cuadráticas) y gráficas",
-    level: "Key Stage 4, GCSE Higher",
+    reference: "Matemáticas GCSE, álgebra: ecuaciones de segundo grado (en México, ecuaciones cuadráticas) y gráficas",
+    level: "Etapa clave 4, GCSE Higher",
     note:
       "Alcance citado conforme al contenido publicado de matemáticas del GCSE. No se reproduce texto de especificación ni de libro de texto.",
   },

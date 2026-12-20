@@ -6,8 +6,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, namba: asilimia, mabadiliko ya asilimia na asilimia ya kurudi nyuma",
-    level: "Key Stage 2 hadi Key Stage 4",
+    reference: "Hisabati ya GCSE, namba: asilimia, mabadiliko ya asilimia na asilimia ya kurudi nyuma",
+    level: "Hatua muhimu 2 hadi Hatua muhimu 4",
     note: "Lengo limeandikwa kwa kufuata maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   declaredStatus: "draft",

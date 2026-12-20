@@ -43,11 +43,29 @@ const VI_SUBJECT_LABELS: Record<SubjectId, string> = {
   computing: "Tin học",
 };
 
+const HA_SUBJECT_LABELS: Record<SubjectId, string> = {
+  maths: "Lissafi",
+  physics: "Kimiyyar lissafi",
+  chemistry: "Kimiyyar sinadarai",
+  biology: "Nazarin halittu",
+  computing: "Kwamfuta",
+};
+
+const AM_SUBJECT_LABELS: Record<SubjectId, string> = {
+  maths: "ሂሳብ",
+  physics: "ፊዚክስ",
+  chemistry: "ኬሚስትሪ",
+  biology: "ባዮሎጂ",
+  computing: "ኮምፒውተር",
+};
+
 /** Translated subject name — falls back to the id when unknown. */
 export function subjectLabel(id: string, lang?: string): string {
   if (lang === "vi") {
     return VI_SUBJECT_LABELS[id as SubjectId] ?? id;
   }
+  if (lang === "ha") return HA_SUBJECT_LABELS[id as SubjectId] ?? id;
+  if (lang === "am") return AM_SUBJECT_LABELS[id as SubjectId] ?? id;
   const key = SUBJECT_LABELS[id as SubjectId];
   if (!key) return id;
   return translator(lang ?? "en")(key);

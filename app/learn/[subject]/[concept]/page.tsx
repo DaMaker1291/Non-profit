@@ -84,6 +84,9 @@ import { hausaPlanFigure } from "@/lib/lesson-plan-figures-ha";
 import { amharicPlanFigure } from "@/lib/lesson-plan-figures-am";
 import { indonesianPlanFigure } from "@/lib/lesson-plan-figures-id";
 import { vietnamesePlanFigure } from "@/lib/lesson-plan-figures-vi";
+import { spanishPlanFigure } from "@/lib/lesson-plan-figures-es";
+import { frenchPlanFigure } from "@/lib/lesson-plan-figures-fr";
+import { portuguesePlanFigure } from "@/lib/lesson-plan-figures-pt";
 import { ProbabilitySimulation } from "@/components/probability-simulation";
 import { ProbabilityVennActivity } from "@/components/probability-venn-activity";
 import { ProbabilityTreeActivity } from "@/components/probability-tree-activity";
@@ -1002,7 +1005,7 @@ export default function ConceptPage() {
   // THE PICTURE A FRAME CARRIES. The plan's own figure when it has one; for the
   // seven maths plans that deliberately have none, the lesson's authored
   // representation figure. Nothing is drawn and no lesson word is changed.
-  const audioFigure = authoredLesson ? audioFigureFor(authoredLesson, teachLang === "en" ? plan?.figure ?? null : teachLang === "sw" ? swahiliPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "ar" ? arabicPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "hi" ? hindiPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "bn" ? bengaliPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "ha" ? hausaPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "am" ? amharicPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "id" ? indonesianPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "vi" ? vietnamesePlanFigure(conceptId, plan?.figure ?? null) : null) : null;
+  const audioFigure = authoredLesson ? audioFigureFor(authoredLesson, teachLang === "en" ? plan?.figure ?? null : teachLang === "sw" ? swahiliPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "ar" ? arabicPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "hi" ? hindiPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "bn" ? bengaliPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "ha" ? hausaPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "am" ? amharicPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "id" ? indonesianPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "vi" ? vietnamesePlanFigure(conceptId, plan?.figure ?? null) : teachLang === "es" ? spanishPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "fr" ? frenchPlanFigure(conceptId, plan?.figure ?? null) : teachLang === "pt" ? portuguesePlanFigure(conceptId, plan?.figure ?? null) : teachLang === "sw" ? plan?.figure ?? null : null) : null;
   // WHAT WE KNOW about this concept, from the LEDGER's projection — the same
   // rows Mind and the evidence record read, so "Application: Developing" means
   // the identical thing on all three surfaces. Null while the ledger is in

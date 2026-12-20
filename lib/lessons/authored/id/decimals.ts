@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: decimals and decimal place value",
-    "level": "Key Stage 3 to GCSE Higher",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Matematika GCSE, bilangan: desimal dan nilai tempat desimal",
+    "level": "Tahap Kunci 3 menuju GCSE Lebih Tinggi",
+    "note": "Ungkapan obyektif terhadap konten subjek yang diterbitkan; tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [

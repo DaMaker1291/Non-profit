@@ -9,8 +9,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "physics",
   curriculum: {
-    reference: "GCSE Physics, electricity: current, potential difference and resistance",
-    level: "Key Stage 3 to GCSE",
+    reference: "GCSE Physics, lantarki: halin yanzu, yuwuwar bambanci da juriya",
+    level: "Maɓalli na 3 zuwa GCSE",
     note: "An ambaci iyakar abin da ake koyarwa daga abin da aka buga na GCSE; ba a sake buga wani rubutu na tsari ba.",
   },
   declaredStatus: "draft",
@@ -137,7 +137,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "physics.model",
       body:
         "Hoton yana nuna jerin: hanya ɗaya, wutar lantarki ɗaya tana ratsa duka biyu. A haɗe kowace kwan fitila tana da reshe a kan wutar lantarki ɗaya, don haka ƙarfin wutar yana rabuwa.",
-      notation: "series: one path · parallel: two branches across the same supply",
+      notation: "jerin: hanya daya · layi daya: rassa biyu a fadin wadata iri daya",
       caption:
         "Kibiyoyin suna da muhimmanci. A jeri gudanarwar lantarki tana da hanya ɗaya. A rassa tana rabuwa a mahaɗa sannan ta sake haɗuwa. Ana rubuta alamar ƙarfin lantarki a kan kowane reshe. Ba a rubuta ta a kan dukan da'irar ba.",
     },
@@ -146,7 +146,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "physics.graph",
       body:
         "Jadawali yana nuna karfin wutar a kan bambancin wutar lantarki ga juriya da kwan fitila. Juriya tana ba da layi madaidaiciya daga asali; kwan fitila tana karkata yayin zafi, don haka juriyarta tana ƙaruwa.",
-      notation: "resistor: straight through origin · bulb: curve steepening then flattening",
+      notation: "resistor: kai tsaye ta asali · kwan fitila: lankwasa steepening sannan lallashi",
       caption:
         "Gangarar layin madaidaici ita ce 1 a kan tsayin daka. Gangara tana nufin tsaurin tashi. Bakan ba kuskure ba ne. Zaton zafin jiki ɗaya ya daina aiki.",
     },

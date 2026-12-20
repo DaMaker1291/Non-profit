@@ -7,8 +7,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: multiplication and written methods",
-    level: "Key Stage 2 to Key Stage 3",
+    reference: "GCSE Lissafi, lamba: ninkawa da hanyoyin rubutawa",
+    level: "Maɓalli na 2 zuwa Maɓalli na 3",
     note: "An daidaita manufar da abin da ake koyarwa a jami'a; ba a kwafi rubutun wata ka'ida ba.",
   },
   declaredStatus: "draft",

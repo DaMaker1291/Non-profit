@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.1.1",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: fractions",
-    "level": "Key Stage 3 to Foundation GCSE",
-    "note": "Objective phrased against the published subject content. No specification text is reproduced."
+    "reference": "Matematika GCSE, bilangan: pecahan",
+    "level": "Tahap Kunci 3 untuk Yayasan GCSE",
+    "note": "Ungkapan objektif terhadap konten subjek yang diterbitkan. Tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [

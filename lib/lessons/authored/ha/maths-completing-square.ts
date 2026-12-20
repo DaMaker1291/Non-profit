@@ -10,10 +10,10 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra: completing the square, turning points and solving quadratic equations",
-    level: "Key Stage 4, Higher",
+      "Lissafi na GCSE, algebra: kammala murabba'i, juyawa maki da warware ma'auni huɗu",
+    level: "Maɓalli na 4, Mafi girma",
     note:
-      "An nuna iyakar abin da ake koyarwa bisa ga abin da aka buga na GCSE mathematics. Samfurin baranda, misalai, atisaye, awo, aikin canja wuri da tunawa da su na asali ne na OpenMind. Ba a sake buga wani rubutu na tsari, littafi ko jarrabawa ba.",
+      "An nuna iyakar abin da ake koyarwa bisa ga abin da aka buga na GCSE a fannin lissafi. Samfurin baranda, misalai, atisaye, awo, aikin canja wuri da tunawa da su na asali ne na OpenMind. Ba a sake buga wani rubutu na tsari, littafi ko jarrabawa ba.",
   },
   declaredStatus: "draft",
 

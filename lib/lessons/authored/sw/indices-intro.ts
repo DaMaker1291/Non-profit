@@ -7,8 +7,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, namba: vipeo vya namba kamili na sehemu, mizizi, na kanuni za vipeo kwa kuzidisha na kugawanya vipeo",
-    level: "Key Stage 3 hadi GCSE Foundation na Higher",
+      "Hisabati ya GCSE, namba: vipeo vya namba kamili na sehemu, mizizi, na kanuni za vipeo kwa kuzidisha na kugawanya vipeo",
+    level: "Hatua muhimu 3 hadi GCSE Foundation na Higher",
     note:
       "Wigo umetajwa kwa kufuata maudhui rasmi ya somo la GCSE la hisabati kwa namba. Somo linaonyesha kanuni badala ya kudai kukumbuka, na linaweka wazi sharti la msingi sawa. Hakuna maandishi ya muhtasari, kitabu au somo la kibiashara yaliyonakiliwa.",
   },

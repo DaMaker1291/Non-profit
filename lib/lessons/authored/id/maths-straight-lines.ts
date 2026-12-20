@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra and graphs: straight-line graphs, gradient, intercept, equations of lines, parallel and perpendicular lines, and rates of change",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published GCSE mathematics subject content. All explanations, examples, practice, assessment and the tariff comparison are original. No specification text or examination question is reproduced."
+    "reference": "GCSE Matematika, aljabar dan grafik: grafik garis lurus, gradien, titik potong, persamaan garis, garis sejajar dan tegak lurus, dan laju perubahan",
+    "level": "Tahap Kunci 3 menuju GCSE",
+    "note": "Ruang lingkup yang dikutip terhadap konten mata pelajaran matematika GCSE yang diterbitkan. Semua penjelasan, contoh, praktek, penilaian dan perbandingan tarif adalah asli. Tidak ada teks spesifikasi atau soal ujian yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -106,7 +106,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r1",
       "kind": "maths.expression",
       "body": "x adalah nilai mendatar, tanpa satuan; y adalah nilai tegak, tanpa satuan. Persamaan y = 2x + 1 menunjukkan gradien 2 dan titik potong tegak 1, sehingga garis melalui (0, 1).",
-      "notation": "y = 2x + 1 · gradient 2 · y-intercept 1 · through (0, 1)",
+      "notation": "y = 2x + 1 · gradien 2 · perpotongan y 1 · melalui (0, 1)",
       "caption": "Gradien 2 berarti garis naik 2 satuan untuk setiap 1 satuan ke kanan. Garis memotong sumbu tegak di y = 1.",
       "figure": {
         "spec": {
@@ -147,7 +147,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "maths.graph",
       "body": "Segitiga kemiringan menunjukkan perubahan tegak dibagi perubahan mendatar. Dari (1, 3) ke (4, 9), naiknya 6 dan jalannya 3, sehingga gradiennya 6 ÷ 3 = 2.",
-      "notation": "points (1, 3) and (4, 9) · rise 6 · run 3 · gradient 6 ÷ 3 = 2",
+      "notation": "titik (1, 3) dan (4, 9) · naik 6 · lari 3 · kemiringan 6 − 3 = 2",
       "caption": "Sisi tegak segitiga adalah perubahan y, yaitu 6, dan sisi datar adalah perubahan x, yaitu 3. Perbandingan 6 ÷ 3 sama dengan gradien garis."
     },
     {

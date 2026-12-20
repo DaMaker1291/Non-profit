@@ -7,8 +7,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: place value and the number system",
-    level: "Key Stage 2 to Key Stage 3",
+    reference: "GCSE Lissafi, lamba: ƙimar wuri da tsarin lamba",
+    level: "Maɓalli na 2 zuwa Maɓalli na 3",
     note: "An daidaita manufar da abin da ake koyarwa a jami'a; ba a kwafi rubutun wata ka'ida ba.",
   },
   declaredStatus: "draft",
@@ -97,7 +97,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "maths.area-model",
       body:
         "Zanen gidan goma yana nuna 452 da faranti huɗu na ɗari, sanduna biyar na goma da kubes biyu. Ya nuna goma ɗaya suna yin sanda ɗaya, goma sanduna kuma faranti ɗaya.",
-      notation: "4 hundreds + 5 tens + 2 ones",
+      notation: "4 daruruwan + 5 dubun + 2 daya",
       caption:
         "Kubes ɗaya goma suna yin sanda ɗaya. Sanduna goma suna yin faranti ɗaya. Don haka kowane gida ya ninki gidan da ke damarsa sau goma. Shi ya sa ɗauka (carry) ke aiki.",
     },

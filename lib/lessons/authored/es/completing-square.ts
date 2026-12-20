@@ -9,8 +9,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, álgebra: completar el cuadrado, puntos de giro y resolución de ecuaciones de segundo grado",
-    level: "Key Stage 4, Higher",
+      "Matemáticas GCSE, álgebra: completar el cuadrado, puntos de giro y resolución de ecuaciones de segundo grado",
+    level: "Etapa clave 4, nivel superior",
     note:
       "Alcance citado según el contenido publicado de matemáticas del GCSE. El modelo del patio, los ejemplos, la práctica, la evaluación, la transferencia y el repaso son originales de OpenMind. No se reproduce texto de especificación, libro de texto ni examen.",
   },

@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: surds, simplifying square roots, adding and multiplying surds, and rationalising denominators",
-    "level": "Key Stage 4 to GCSE Higher",
-    "note": "Scope cited against the published GCSE mathematics subject content. All explanations, examples, practice, assessment and the exact-area transfer are original. No specification, textbook or examination text is reproduced."
+    "reference": "Matematika GCSE, bilangan: surds, menyederhanakan akar kuadrat, menjumlahkan dan mengalikan surds, dan merasionalisasi penyebut",
+    "level": "Tahap Kunci 4 menuju GCSE Lebih Tinggi",
+    "note": "Ruang lingkup yang dikutip terhadap konten mata pelajaran matematika GCSE yang diterbitkan. Semua penjelasan, contoh, praktek, penilaian dan pemindahan luasan eksak adalah asli. Tidak ada spesifikasi, buku teks atau teks ujian yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [

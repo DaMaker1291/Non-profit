@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: multiplication and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Matematika GCSE, bilangan: perkalian dan metode tertulis",
+    "level": "Tahap Kunci 2 hingga Tahap Kunci 3",
+    "note": "Ungkapan obyektif terhadap konten subjek yang diterbitkan; tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [

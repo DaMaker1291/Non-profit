@@ -9,8 +9,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, namba: namba za kwanza, vigawo, vizidishio, vigawo vya pamoja, vizidishio vya pamoja, HCF, LCM na uandikaji wa namba kama zao la namba za kwanza (prime factorisation)",
-    level: "Key Stage 2 hadi Key Stage 3",
+      "Hisabati ya GCSE, namba: namba za kwanza, vigawo, vizidishio, vigawo vya pamoja, vizidishio vya pamoja, HCF, LCM na uandikaji wa namba kama zao la namba za kwanza (prime factorisation)",
+    level: "Hatua muhimu 2 hadi Hatua muhimu 3",
     note: "Lengo limeandikwa kwa kuzingatia maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   declaredStatus: "draft",

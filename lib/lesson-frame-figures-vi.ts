@@ -421,7 +421,7 @@ export const VIETNAMESE_FRAME_FIGURES: Record<string, FrameFigure> = {
       "kind": "bars",
       "bars": [
         {
-          "label": "mờ",
+          "label": "yếu",
           "value": "chậm",
           "weight": 0.3
         },
@@ -432,7 +432,7 @@ export const VIETNAMESE_FRAME_FIGURES: Record<string, FrameFigure> = {
         },
         {
           "label": "rất sáng",
-          "value": "vẫn",
+          "value": "không đổi",
           "weight": 0.7
         }
       ]

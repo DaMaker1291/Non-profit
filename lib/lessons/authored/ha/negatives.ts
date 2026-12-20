@@ -7,8 +7,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: negative numbers, ordering and the four operations",
-    level: "Key Stage 3 to GCSE",
+    reference: "GCSE Lissafi, lamba: korau lambobi, oda da kuma hudu ayyuka",
+    level: "Maɓalli na 3 zuwa GCSE",
     note: "An daidaita manufar da abin da ake koyarwa a jami'a; ba a kwafi rubutun wata ka'ida ba.",
   },
   declaredStatus: "draft",

@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: adding, subtracting, multiplying and dividing fractions, including improper fractions and mixed numbers",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ ቁጥር፡ ክፍልፋዮችን መደመር፣ መቀነስ፣ ማባዛትና ማካፈል፣ ተገቢ ያልሆኑ ክፍልፋዮችን እና የተቀላቀሉ ቁጥሮችን ጨምሮ።",
+    "level": "ቁልፍ ደረጃ 2 ወደ ቁልፍ ደረጃ 3",
+    "note": "በታተመው የርዕሰ ጉዳይ ይዘት ላይ የተፃፈ ዓላማ; ምንም ዝርዝር መግለጫ አልተዘጋጀም።"
   },
   "declaredStatus": "draft",
   "objectives": [

@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: place value and the number system",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Matematika GCSE, bilangan: nilai tempat dan sistem bilangan",
+    "level": "Tahap Kunci 2 hingga Tahap Kunci 3",
+    "note": "Ungkapan obyektif terhadap konten subjek yang diterbitkan; tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -83,7 +83,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "maths.area-model",
       "body": "Model nilai tempat menunjukkan 4 ratus, 5 puluhan, dan 2 satuan. Sepuluh satuan membentuk 1 puluhan, dan sepuluh puluhan membentuk 1 ratusan.",
-      "notation": "4 hundreds + 5 tens + 2 ones",
+      "notation": "4 ratusan + 5 puluhan + 2 satuan",
       "caption": "Setiap kelompok berisi sepuluh unit dari kolom di kanannya. Itulah sebabnya nilai setiap kolom sepuluh kali lebih besar."
     },
     {

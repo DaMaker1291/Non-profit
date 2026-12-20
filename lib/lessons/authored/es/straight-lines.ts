@@ -9,8 +9,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, álgebra y gráficas: gráficas de rectas, pendiente, intersección, ecuaciones de rectas, rectas paralelas y perpendiculares y tasas de cambio",
-    level: "De Key Stage 3 a GCSE",
+      "Matemáticas GCSE, álgebra y gráficas: gráficas de rectas, pendiente, intersección, ecuaciones de rectas, rectas paralelas y perpendiculares y tasas de cambio",
+    level: "De la etapa clave 3 a GCSE",
     note:
       "Alcance citado conforme al contenido publicado de matemáticas del GCSE. Todas las explicaciones, ejemplos, prácticas, evaluaciones y la comparación de tarifas son originales. No se reproduce texto de especificación ni pregunta de examen.",
   },

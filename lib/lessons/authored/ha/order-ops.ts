@@ -8,8 +8,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: order of operations, brackets and powers",
-    level: "Key Stage 2 to Key Stage 3",
+    reference: "GCSE Lissafi, lamba: tsari na ayyuka, brackets da iko",
+    level: "Maɓalli na 2 zuwa Maɓalli na 3",
     note: "Manufar an kwatanta ta da abin da aka buga a fannin lissafi; ba a buga nassin ka'ida ko littafin karatu ba.",
   },
   declaredStatus: "draft",

@@ -7,8 +7,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: adding, subtracting, multiplying and dividing fractions, including improper fractions and mixed numbers",
-    level: "Key Stage 2 to Key Stage 3",
+    reference: "Lissafin GCSE, lamba: ƙara, ragi, ninkawa da rarraba ɓangarorin, gami da juzu'i marasa kyau da gaurayawan lambobi.",
+    level: "Maɓalli na 2 zuwa Maɓalli na 3",
     note: "An tsara manufar bisa ga abin da aka wallafa a cikin kayan karatu; ba a rubuta wani yanki na ka'ida ba.",
   },
   declaredStatus: "draft",

@@ -9,8 +9,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, álgebra: completar o quadrado, pontos de virada e resolução de equações do 2.º grau",
-    level: "Key Stage 4, Higher",
+      "Matemática GCSE, álgebra: completar o quadrado, pontos de virada e resolução de equações do 2.º grau",
+    level: "Etapa-chave 4, nível superior",
     note:
       "Escopo citado a partir do conteúdo publicado de matemática do GCSE. O modelo do pátio, os exemplos, os exercícios, a avaliação, a transferência e a retomada são originais da OpenMind. Nenhum texto de especificação, livro didático ou exame é reproduzido.",
   },

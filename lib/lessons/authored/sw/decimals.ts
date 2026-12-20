@@ -6,8 +6,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, namba: desimali na thamani ya nafasi ya desimali",
-    level: "Key Stage 3 hadi GCSE Higher",
+    reference: "Hisabati ya GCSE, namba: desimali na thamani ya nafasi ya desimali",
+    level: "Hatua muhimu 3 hadi GCSE Higher",
     note: "Lengo limeandikwa kwa kufuata maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   declaredStatus: "draft",

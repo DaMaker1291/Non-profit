@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "physics",
   "curriculum": {
-    "reference": "GCSE Physics, electricity: current, potential difference and resistance",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited from the published subject content; no specification text reproduced."
+    "reference": "GCSE ፊዚክስ፣ ኤሌትሪክ፡ የአሁኑ፣ እምቅ ልዩነት እና ተቃውሞ",
+    "level": "ቁልፍ ደረጃ 3 ወደ GCSE",
+    "note": "ከታተመው ርዕሰ ጉዳይ ይዘት የተጠቀሰው ወሰን; ምንም ዝርዝር መግለጫ እንደገና አልተሰራም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -79,7 +79,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "heading": "ተከታታይ እና ተመሳሳይ ውጤቶች ናቸው፣ ኮንቬንሽኖች አይደሉም",
       "paragraphs": [
-        "በቅደም ተከተል አንድ መንገድ አለ. የአሁኑ ሌላ ቦታ መሄድ የለበትም. ስለዚህ በዙሪያው ሁሉ ተመሳሳይ ነው. ተቃውሞዎች ይጨምራሉ, ምክንያቱም መሙያ በእያንዳንዱ እንቅፋት በኩል ይገፋፋሉ. በቅደም ተከተሉ ውስጥ በርካታ መንገዶች አሉ. የወቅቱ መለያየቶች በእነሱ መካከል ይከፈላሉ. አጠቃላይ ተቃውሞ ይቀንሳል. አዲስ መንገድ ለኃይል ፍሰት ቀላል ያደርገዋል. ስለዚህ አንድ ማዕዘናዊ ዑደት ከአንድ አቅርቦት የበለጠ currentን ይጎትታል.",
+        "በተከታታይ አንድ መንገድ አለ. አሁን ያለው ሌላ ቦታ የለውም። ስለዚህ በጠቅላላው ዙር ተመሳሳይ ነው. ተከላካዮቹ ይጨምራሉ, ምክንያቱም ክፍያው በእያንዳንዱ እንቅፋት ውስጥ በየተራ ይገፋል. በትይዩ ውስጥ በርካታ መንገዶች አሉ. አሁን ያለው በመካከላቸው ይከፋፈላል. አጠቃላይ ተቃውሞው ይወድቃል. አዲስ መንገድ ለክፍያ ፍሰት ቀላል ያደርገዋል። ስለዚህ ትይዩ ዑደት ከተመሳሳይ አቅርቦት የበለጠ የአሁኑን ይስባል።",
         "ሁለቱም ደንቦች ከሁለቱም ተመሳሳይ እውነታዎች የተገኙ ናቸው. ክፍያ በአንድ መስቀለኛ መንገድ ላይ ይቀመጣል. በአንድ ኩሎም ውስጥ ያለው ኃይል በሉፕ ዙሪያ ይቀመጣል. ደንቦቹን ማግኘት የሚችል ተማሪ አዲስ ጥያቄ ሊጀምር ይችላል. ያ ጥያቄ በጭራሽ ያልታየ ሊሆን ይችላል. 'ተከታታይ ያክላል' የሚለውን ቃል የተማረው ተማሪ ወደ ኋላ ለመመለስ ምንም ነገር የለውም. አንድ ጥምር ወረዳ ሁለቱንም ደንቦች በአንድ ጊዜ ይፈልጋል."
       ]
     }
@@ -126,22 +126,22 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "physics.units",
       "body": "V ቮልቴጅ በቮልት ነው፤ I ዥረት በአምፔር ነው፤ R ተቃውሞ በኦም (Ω) ነው፤ P ኃይል በዋት ነው። A አምፔር፣ W ዋት እና Ω ኦም ምልክቶች ናቸው፤ የክፍሎች ሰንጠረዡ እነዚህን ያሳያል።",
-      "notation": "V in volts (V) · I in amperes (A) · R in ohms (Ω) · P in watts (W)",
+      "notation": "V በቮልት (V) · I በ አምፔር (A) · R በኦኤም (Ω) · ፒ በዋት (ወ)",
       "caption": "4 ቮልት መልስ አይደለም 4 ኦም መልስ ነው 4 ቮልት ስለ ወረዳው የተለየ የይገባኛል ጥያቄ ነው"
     },
     {
       "id": "r3",
       "kind": "physics.model",
       "body": "ስዕሉ ተከታታይ እና ትይዩ ዑደቶችን ያሳያል። በተከታታይ ዑደት አንድ መንገድ ስላለ ዥረቱ በሁለቱም አምፖሎች አንድ ነው፤ በትይዩ ዑደት ደግሞ እያንዳንዱ አምፖል የራሱ መንገድ አለው።",
-      "notation": "series: one path · parallel: two branches across the same supply",
+      "notation": "ተከታታይ፡ አንድ መንገድ · ትይዩ፡ ሁለት ቅርንጫፎች በአንድ አቅርቦት ላይ",
       "caption": "ቀስቶች አስፈላጊ ናቸው. ተከታታይነት ያለው የአሁኑ አንድ መንገድ አለው. በቅደም ተከተል በወረዳው ላይ ይከፈላል እና እንደገና ይገናኛል. የቮልቴጅ መለያ በእያንዳንዱ ቅርንጫፍ ላይ ተጽፎበታል. በመላው የወረዳው ላይ አልተጻፈም."
     },
     {
       "id": "r4",
       "kind": "physics.graph",
       "body": "ስዕሉ ቋሚ ተቃውሞ በቮልቴጅና ዥረት መካከል ቀጥተኛ መስመር እንደሚሰጥ ያሳያል። አምፖል ሲሞቅ ተቃውሞው ስለሚጨምር መስመሩ ይጠማዘዛል።",
-      "notation": "resistor: straight through origin · bulb: curve steepening then flattening",
-      "caption": "ቀጥተኛው መስመር አንድ ነው, የመቋቋም. gradient ጠርዝ ማለት ነው. አጥር ስህተት አይደለም."
+      "notation": "ሪዚስተር፡ በቀጥታ በመነሻ · አምፖል፡ ከርቭ ሾጣጣ ከዚያም ጠፍጣፋ",
+      "caption": "የቀጥታ መስመር ቅልመት ከተቃውሞው በላይ ነው. ግራዲየንት ማለት ገደላማነት ማለት ነው። ኩርባው ስህተት አይደለም. የቋሚ-ሙቀት ግምት መያዙን አቁሟል."
     }
   ],
   "workedExamples": [
@@ -477,7 +477,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
           },
           {
             "id": "l2",
-            "text": "Resistor: የአሁኑን የሚቃወም አካል",
+            "text": "ተቃዋሚ: የአሁኑን የሚቃወም አካል",
             "targetId": "resistor"
           },
           {

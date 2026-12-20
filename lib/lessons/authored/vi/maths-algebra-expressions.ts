@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, đại số: kí hiệu, thu gọn hạng tử đồng dạng và khai triển dấu ngoặc",
     "level": "THCS đến GCSE Nền tảng",
-    "note": "Scope cited against the published GCSE mathematics subject content. No specification or textbook text is reproduced."
+    "note": "Phạm vi được trích dẫn dựa trên nội dung chủ đề toán học GCSE đã được công bố. Không có thông số kỹ thuật hoặc văn bản sách giáo khoa được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

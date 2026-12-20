@@ -127,7 +127,7 @@ export const HINDI_LESSON: AuthoredLesson = {
                 { label: "1/4", units: 1, shade: true },
                 { label: "1/4", units: 1 },
               ],
-              totalLabel: "4 parts · 3 shaded = 3/4",
+              totalLabel: "4 भाग · 3 छायांकित = 3/4",
             },
             {
               parts: [
@@ -140,7 +140,7 @@ export const HINDI_LESSON: AuthoredLesson = {
                 { label: "", units: 1 },
                 { label: "", units: 1 },
               ],
-              totalLabel: "8 parts · 6 shaded = 6/8",
+              totalLabel: "8 भाग · 6 छायांकित = 6/8",
             },
           ],
         },

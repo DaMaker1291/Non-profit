@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: completing the square, turning points and solving quadratic equations",
-    "level": "Key Stage 4, Higher",
-    "note": "Scope cited against the published GCSE mathematics subject content. The patio model, examples, practice, assessment, transfer and retrieval are original to OpenMind. No specification, textbook or examination text is reproduced."
+    "reference": "Matematika GCSE, aljabar: menyelesaikan kuadrat, titik balik, dan menyelesaikan persamaan kuadrat",
+    "level": "Tahap Kunci 4, Lebih Tinggi",
+    "note": "Ruang lingkup yang dikutip terhadap konten mata pelajaran matematika GCSE yang diterbitkan. Model teras, contoh, praktik, penilaian, transfer, dan pengambilan adalah asli OpenMind. Tidak ada spesifikasi, buku teks atau teks ujian yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [

@@ -7,8 +7,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "chemistry",
   curriculum: {
-    reference: "GCSE Chemistry, quantitative chemistry: chemical equations and the mole",
-    level: "Key Stage 3 to GCSE",
+    reference: "Chemistry GCSE, Chemistry mai ƙididdigewa: daidaiton sinadarai da tawadar Allah",
+    level: "Maɓalli na 3 zuwa GCSE",
     note: "An yi la'akari da iyakar darasin da abin da aka wallafa a kan darasin; ba a rubuta wani rubutu na musamman ba.",
   },
   declaredStatus: "draft",

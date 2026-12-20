@@ -9,8 +9,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, aljebra: kupanua mabano moja na mawili, kukusanya mihula inayofanana, kutenganisha semi za mraba kwa vigawo na tofauti ya miraba miwili",
-    level: "Key Stage 3 hadi GCSE",
+      "Hisabati ya GCSE, aljebra: kupanua mabano moja na mawili, kukusanya mihula inayofanana, kutenganisha semi za mraba kwa vigawo na tofauti ya miraba miwili",
+    level: "Hatua muhimu 3 hadi GCSE",
     note:
       "Wigo umetajwa dhidi ya maudhui rasmi ya hisabati ya GCSE yaliyochapishwa. Somo hili hutoa upanuzi kutoka kwa kielelezo cha eneo na huandika mifano, mazoezi, tathmini na kazi za uhamisho zote zenyewe. Hakuna maandishi ya muhtasari, kitabu au mtihani yanayonakiliwa.",
   },

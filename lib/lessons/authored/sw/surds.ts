@@ -9,8 +9,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, namba: namba za mizizi (surd), kurahisisha mizizi ya mraba, kujumlisha na kuzidisha namba za mizizi, na kuondoa mzizi kwenye asili (rationalising denominators)",
-    level: "Key Stage 4 hadi GCSE Higher",
+      "Hisabati ya GCSE, namba: namba za mizizi (surd), kurahisisha mizizi ya mraba, kujumlisha na kuzidisha namba za mizizi, na kuondoa mzizi kwenye asili (rationalising denominators)",
+    level: "Hatua muhimu 4 hadi GCSE Higher",
     note:
       "Wigo umetajwa dhidi ya maudhui rasmi ya hisabati ya GCSE yaliyochapishwa. Maelezo yote, mifano, mazoezi, tathmini na uhamisho wa eneo halisi ni ya asili. Hakuna maandishi ya muhtasari, kitabu au mtihani yanayonakiliwa.",
   },

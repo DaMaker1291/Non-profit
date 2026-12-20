@@ -12,7 +12,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Chimie GCSE, chimie quantitative : mole, masse molaire, concentration, masses réagissantes et réactif limitant",
-    level: "Key Stage 4 / GCSE",
+    level: "Étape clé 4 / GCSE",
     note:
       "Programme cité d'après le contenu officiel de chimie GCSE pour la chimie quantitative. Chaque explication, exemple, exercice et évaluation est original ; aucun texte de programme, question d'examen ou barème n'est reproduit.",
   },

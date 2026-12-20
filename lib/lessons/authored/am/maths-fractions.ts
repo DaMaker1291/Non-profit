@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.1.1",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: fractions",
-    "level": "Key Stage 3 to Foundation GCSE",
-    "note": "Objective phrased against the published subject content. No specification text is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ ቁጥር፡ ክፍልፋዮች",
+    "level": "ቁልፍ ደረጃ 3 ወደ ፋውንዴሽን GCSE",
+    "note": "የታተመውን የርዕሰ ጉዳይ ይዘት የሚጻረር ዓላማ። ምንም ዝርዝር መግለጫ አልተዘጋጀም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -383,7 +383,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "diagram": {
         "width": 360,
         "height": 150,
-        "caption": "አራት እኩል ቋሚ ክፍሎች የተከፋፈለ አራት አራት ማዕዘን. የግራ ሶስት ክፍሎች ጥላ ናቸው እና ቀኝ ክፍል unshaded ነው. ቦታ 1 አንድ ጥላ ክፍል (የአሞሌ አንድ ሩብ) ያመለክታል. ቦታ 2 unshaded ክፍል (የመጨረሻው ሩብ) ያመላክታል. ቦታ 3 አሞሌ በታች ምልክት (ሙሉ አራት እኩል ክፍሎች ተቆርጦ, ጠርጣሪ) ቦታ 4 አሞሌ በላይ ምልክት (የጥላ ክፍሎች ቆጠራ, ሦስት, የቁጥር).",
+        "caption": "አራት ማዕዘኑ በአራት እኩል ቋሚ ክፍሎች የተከፈለ። የግራ ሶስት ክፍሎች ጥላ ናቸው እና የቀኝ ክፍል ያልተሸፈነ ነው. አቀማመጥ 1 አንድ ነጠላ ጥላ ያለበትን ክፍል (የባር አንድ አራተኛ) ያመለክታል. አቀማመጥ 2 ያልተሸፈነውን ክፍል (የመጨረሻው ሩብ) ያመለክታል. ከአሞሌው በታች 3 ምልክቶችን ያስቀምጡ (ሙሉው ወደ አራት እኩል ክፍሎች ተቆርጧል, መለያው). ከአሞሌው በላይ 4 ምልክቶችን ያስቀምጡ (የተሸፈኑ ክፍሎች ተቆጥረዋል, ሶስት, አሃዛዊ).",
         "shapes": [
           {
             "kind": "rect",

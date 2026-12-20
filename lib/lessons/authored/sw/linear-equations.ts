@@ -8,10 +8,10 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, aljebra: kutatua mlinganyo wa mstari",
-    level: "Key Stage 3 hadi GCSE",
+    reference: "Hisabati ya GCSE, aljebra: kutatua mlinganyo wa mstari",
+    level: "Hatua muhimu 3 hadi GCSE",
     note:
-      "Wigo umetajwa kwa kuzingatia maudhui rasmi ya GCSE mathematics. Hakuna maandishi ya muhtasari au kitabu yaliyonakiliwa.",
+      "Wigo umetajwa kwa kuzingatia maudhui rasmi ya hisabati ya GCSE. Hakuna maandishi ya muhtasari au kitabu yaliyonakiliwa.",
   },
   declaredStatus: "draft",
 

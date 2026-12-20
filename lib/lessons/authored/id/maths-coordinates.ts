@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra and graphs: coordinates in all four quadrants, straight-line graphs, and the intersection of two lines",
-    "level": "Key Stage 3 to GCSE Foundation",
-    "note": "Scope cited against the published GCSE mathematics subject content. No specification, textbook or commercial lesson text is reproduced."
+    "reference": "GCSE Matematika, aljabar dan grafik: koordinat di keempat kuadran, grafik garis lurus, dan perpotongan dua garis",
+    "level": "Tahap Kunci 3 untuk Yayasan GCSE",
+    "note": "Ruang lingkup yang dikutip terhadap konten mata pelajaran matematika GCSE yang diterbitkan. Tidak ada spesifikasi, buku teks, atau teks pelajaran komersial yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -89,7 +89,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r1",
       "kind": "maths.expression",
       "body": "Pasangan bilangan menunjukkan perjalanan dari titik asal: angka pertama mengatur gerak mendatar, angka kedua mengatur gerak tegak. Tanda angka menunjukkan arahnya.",
-      "notation": "(3, -2) = 3 right, 2 down · (-3, 2) = 3 left, 2 up · (0, -4) = no horizontal move, 4 down",
+      "notation": "(3, -2) = 3 kanan, 2 bawah · (-3, 2) = 3 kiri, 2 atas · (0, -4) = tidak bergerak mendatar, 4 ke bawah",
       "caption": "Pada (3, -2), 3 berarti ke kanan dan -2 berarti ke bawah. Pada (0, -4), tidak ada gerak mendatar dan 4 langkah ke bawah.",
       "figure": {
         "spec": {

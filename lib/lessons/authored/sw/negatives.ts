@@ -8,8 +8,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, namba: namba hasi, kupanga na operesheni nne",
-    level: "Key Stage 3 hadi GCSE",
+    reference: "Hisabati ya GCSE, namba: namba hasi, kupanga na operesheni nne",
+    level: "Hatua muhimu 3 hadi GCSE",
     note: "Lengo limeandikwa kutoka maudhui ya somo yaliyochapishwa; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   declaredStatus: "draft",

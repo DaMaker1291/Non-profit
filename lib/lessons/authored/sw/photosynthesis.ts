@@ -7,7 +7,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   ...BIOLOGY_PHOTOSYNTHESIS,
   curriculum: {
     reference: "GCSE Biology, bioenergetics: usanisinuru na vipengele vinavyozuia (limiting factors)",
-    level: "Key Stage 3 hadi GCSE",
+    level: "Hatua muhimu 3 hadi GCSE",
     note: "Wigo umeorodheshwa dhidi ya maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   objectives: [

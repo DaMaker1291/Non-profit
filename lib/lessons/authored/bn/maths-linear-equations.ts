@@ -10,8 +10,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, algebra: solving linear equations",
-    level: "Key Stage 3 to GCSE",
+    reference: "GCSE গণিত, বীজগণিত: রৈখিক সমীকরণ সমাধান করা",
+    level: "GCSE-এর মূল পর্যায় 3",
     note:
       "পরিসরটি প্রকাশিত GCSE গণিতের বিষয়বস্তুর সঙ্গে মিলিয়ে লেখা। কোনো নির্দেশিকা বা পাঠ্যবইয়ের লেখা হুবহু নেওয়া হয়নি।",
   },

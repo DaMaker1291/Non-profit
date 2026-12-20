@@ -9,7 +9,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference: "Mathématiques GCSE, nombre : priorités opératoires, parenthèses et puissances",
-    level: "Key Stage 2 à Key Stage 3",
+    level: "Étape clé 2 à étape clé 3",
     note: "Objectif rédigé d'après le contenu officiel publié ; aucun texte de programme n'est reproduit.",
   },
   declaredStatus: "draft",

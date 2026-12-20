@@ -6,8 +6,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: multiplication and written methods",
-    level: "Key Stage 2 to Key Stage 3",
+    reference: "GCSE গণিত, সংখ্যা: গুণ এবং লিখিত পদ্ধতি",
+    level: "মূল পর্যায় 2 থেকে কী পর্যায় 3",
     note: "উদ্দেশ্যটি প্রকাশিত বিষয়বস্তুর সঙ্গে মিলিয়ে লেখা হয়েছে; কোনো নির্দেশিকার পাঠ হুবহু নেওয়া হয়নি।",
   },
   declaredStatus: "draft",

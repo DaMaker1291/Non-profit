@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: integer and fractional indices, roots, and the laws of indices for multiplying and dividing powers",
-    "level": "Key Stage 3 to GCSE Foundation and Higher",
-    "note": "Scope cited against the published GCSE mathematics subject content for number. The lesson derives the laws rather than asking for recall, and keeps the same-base condition explicit. No specification, textbook or commercial lesson text is reproduced."
+    "reference": "Matematika GCSE, bilangan: indeks bilangan bulat dan pecahan, akar, dan hukum indeks untuk perkalian dan pembagian pangkat",
+    "level": "Tahap Kunci 3 untuk GCSE Foundation dan Lebih Tinggi",
+    "note": "Cakupan yang dikutip terhadap konten mata pelajaran matematika GCSE yang diterbitkan untuk nomor. Pelajaran ini mengambil hukum daripada meminta untuk diingat kembali, dan menjaga kondisi dasar yang sama tetap eksplisit. Tidak ada spesifikasi, buku teks, atau teks pelajaran komersial yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -122,7 +122,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "maths.expression",
       "body": "Daftar pangkat menunjukkan pola yang sama saat indeks turun satu per satu. Setiap suku adalah suku sebelumnya dibagi 2, sehingga 2⁰ = 1, 2⁻¹ = 1/2, dan 2⁻² = 1/4.",
-      "notation": "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4 · each term is the one before divided by 2",
+      "notation": "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4 · tiap suku adalah suku sebelum dibagi 2",
       "caption": "Setiap langkah membagi dengan 2. Melewati 2¹ menghasilkan 2⁰ = 1, lalu 2⁻¹ = 1/2 dan 2⁻² = 1/4; indeks negatif menandai pembagian."
     },
     {

@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, đại số và đồ thị: đồ thị đường thẳng, hệ số góc, tung độ gốc, phương trình đường thẳng, đường song song và vuông góc, tốc độ thay đổi",
     "level": "THCS đến GCSE",
-    "note": "Scope cited against the published GCSE mathematics subject content. All explanations, examples, practice, assessment and the tariff comparison are original. No specification text or examination question is reproduced."
+    "note": "Phạm vi được trích dẫn dựa trên nội dung chủ đề toán học GCSE đã được công bố. Tất cả các giải thích, ví dụ, thực hành, đánh giá và so sánh thuế quan đều là bản gốc. Không có văn bản đặc tả hoặc câu hỏi kiểm tra nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

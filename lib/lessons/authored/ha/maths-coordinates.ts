@@ -9,10 +9,10 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra and graphs: coordinates in all four quadrants, straight-line graphs, and the intersection of two lines",
-    level: "Key Stage 3 to GCSE Foundation",
+      "GCSE Mathematics, algebra da jadawalai: daidaitawa a cikin duka quadrants huɗu, jadawali madaidaiciya, da tsakar layi na biyu.",
+    level: "Maɓalli na 3 zuwa GCSE Foundation",
     note:
-      "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE mathematics. Ba a ɗauko ƙayyadaddun manhaja, littafin karatu ko rubutun darasi na kasuwanci ba.",
+      "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE a fannin lissafi. Ba a ɗauko ƙayyadaddun manhaja, littafin karatu ko rubutun darasi na kasuwanci ba.",
   },
   declaredStatus: "draft",
 

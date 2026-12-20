@@ -7,8 +7,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, álgebra e gráficos: coordenadas nos quatro quadrantes, gráficos de retas e interseção de duas retas",
-    level: "Key Stage 3 ao GCSE Foundation",
+      "Matemática GCSE, álgebra e gráficos: coordenadas nos quatro quadrantes, gráficos de retas e interseção de duas retas",
+    level: "Etapa-chave 3 ao GCSE Foundation",
     note:
       "Escopo citado conforme o conteúdo publicado de matemática do GCSE. Nenhum texto de especificação, livro didático ou aula comercial é reproduzido.",
   },

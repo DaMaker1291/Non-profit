@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, số: tỉ số phần trăm, phần trăm thay đổi và phần trăm ngược",
     "level": "Tiểu học đến THPT",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "note": "Mục tiêu được diễn đạt dựa trên nội dung chủ đề được xuất bản; không có văn bản đặc tả nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

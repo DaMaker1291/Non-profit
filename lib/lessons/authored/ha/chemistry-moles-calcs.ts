@@ -11,8 +11,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "chemistry",
   curriculum: {
     reference:
-      "GCSE Chemistry, quantitative chemistry: the mole, relative formula mass, concentration, reacting masses and limiting reactants",
-    level: "Key Stage 4 / GCSE",
+      "Chemistry GCSE, Chemistry na ƙididdigewa: tawadar da tawadar Allah, adadin dabarar dangi, maida hankali, talakawa masu amsawa da iyakance masu amsawa.",
+    level: "Mataki na 4 / GCSE",
     note:
       "An ambaci iyakar abin da ake koyarwa bisa ga abin da aka buga na GCSE game da ilimin sinadari na awo. Kowane bayani, misali, atisaye da awo na asali ne; ba a sake buga wani rubutu na tsari, tambayar jarrabawa ko tsarin ba da maki ba.",
   },

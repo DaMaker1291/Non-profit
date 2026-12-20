@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: decimals and decimal place value",
-    "level": "Key Stage 3 to GCSE Higher",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ ቁጥር፡ አስርዮሽ እና የአስርዮሽ ቦታ ዋጋ",
+    "level": "ቁልፍ ደረጃ 3 ወደ GCSE ከፍተኛ",
+    "note": "በታተመው የርዕሰ ጉዳይ ይዘት ላይ የተፃፈ ዓላማ; ምንም ዝርዝር መግለጫ አልተዘጋጀም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -443,8 +443,8 @@ export const AMHARIC_LESSON: AuthoredLesson = {
                 "accept": [
                   "0.41666...",
                   "0.4166...",
-                  "0.416 recurring",
-                  "0.41 6 recurring"
+                  "0.416 ተደጋጋሚ",
+                  "0.41 6 ተደጋጋሚ"
                 ]
               }
             ],
@@ -466,7 +466,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "prompt": "5/12 ለምን እንደሚደጋገም አስረዳ። መልስህ ላይ 12ን ጠቅላላ ቁጥሮችን ተጠቅመህ መልስህ ላይ መልስ ስጥ።",
       "modelAnswer": "12 = 2 × 2 × 3. በቀላል ቅርፅ ያለው ክፍልፋይ የመጨረሻው አስራተኛ ቁጥር ያለው ሲሆን የሚጠራው ቁጥር 2 እና 5 በሚጠቀሙበት ጊዜ ብቻ ነው፣ ምክንያቱም እነዚህ የ 10, 100, 1000 እና ሌሎች አስራተኛ ቁጥር ያላቸው ሌሎች አስራተኛ ነገሮች ብቻ ናቸው። በ 12 ውስጥ ያለው 3 ክፍልፋይ ሊሰረዝ አይችልም ምክንያቱም 5 እና 12 ምንም ዓይነት የጋራ ነገር ስለሌላቸው፣ ስለሆነም የአሥር ቁጥር ቁጥር 12 ባለብዙ ነው። ስለዚህ ክፍፍል በጭራሽ ወደ ዜሮ ቀሪ ቁጥር አይደርስም እናም አስራተኛው እንደገና ይደግማል: 5/12 = 0.",
       "marking": [
-        "12 = 2 squared times 3 ይጽፋል ወይም የመጀመሪያዎቹን 2, 2 እና 3 (1 ምልክት) ያወጣል።",
+        "12 = 2 ስኩዌር ጊዜ 3 ይጽፋል ወይም ዋናዎቹን 2, 2 እና 3 (1 ምልክት) ይዘረዝራል.",
         "አንድ የመጨረሻ አሥርተኛ ቁጥር ከ 2s እና 5s (1 ምልክት) ብቻ የተገነባ ጠርጣሪን እንደሚፈልግ ይገልጻል።",
         "የ 3ኛው ምክንያት የ 10ኛውን ቁጥር እንደገና እንዲቀይር ያደርገዋል የሚል ድምዳሜ ላይ ደርሷል፤ 5/12 ቀላሉ መልክ (1 ምልክት) ላይ ይገኛል በማለት ይገልጻል።"
       ]

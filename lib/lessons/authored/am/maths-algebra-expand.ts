@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: expanding single and double brackets, collecting like terms, factorising quadratic expressions and the difference of two squares",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published GCSE mathematics subject content. The lesson derives the expansion from an area model and writes all examples, practice, assessment and transfer tasks itself. No specification, textbook or examination text is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ አልጀብራ፡ ነጠላ እና ድርብ ቅንፎችን ማስፋፋት፣ እንደ ቃላት መሰብሰብ፣ ባለአራት አባባሎችን መፍጠር እና የሁለት ካሬዎች ልዩነት",
+    "level": "ቁልፍ ደረጃ 3 ወደ GCSE",
+    "note": "ከታተመው የጂሲኤስኢ የሂሳብ ርዕሰ ጉዳይ ይዘት አንጻር የተጠቀሰው ወሰን። ትምህርቱ መስፋፋቱን ከአካባቢው ሞዴል ያገኛል እና ሁሉንም ምሳሌዎች, ልምምድ, ግምገማ እና የማስተላለፊያ ስራዎችን እራሱ ይጽፋል. ምንም ዝርዝር መግለጫ፣ የመማሪያ መጽሀፍ ወይም የምርመራ ጽሁፍ አልተሰራም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -87,7 +87,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "heading": "የፋክቶሪንግ ከቦታው ተመሳሳይ አራት ማዕዘን ያነባል",
       "paragraphs": [
         "x2 + 5x + 6 ን በማስመሰል ጥያቄን ይጠይቃል. ምን ሁለት ቁጥሮች ቋሚ እና መካከለኛ ጠቋሚ ሊሆኑ ይችላሉ? ቋሚ 6 የሁለቱ ቁጥሮች ውጤት ነው. መካከለኛ ጠቀሜታ 5 የእነሱ ድምር ነው. 2 × 3 = 6 እና 2 + 3 = 5 እኩል ነው. ስለዚህ አገላለጽ (x + 2) ((x + 3) ነው. የጭንቆሮዎቹ ቅደም ተከተል ለውጥ የለውም. ማባዛት ተለዋዋጭ ነው. ግን ሁለቱም ቁጥሮች ሁለቱንም ሁኔታዎች ማሟላት አለባቸው.",
-        "አንድ ጥንድ አንድን ሁኔታ ብቻ የሚያሟላ ነው አንድ factorization አይደለም. ጥንድ 1 እና 6 ወደ 6 ይጨምራል 7, አይደለም 5. ስለዚህ (x + 1)(x + 6) ወደ x2 + 7x + 6 ይስፋፋል. ይህ እኛ የጀመርንበት አገላለጽ አይደለም. መካከለኛ ጠቀሜታ ሁለተኛው ፈተና ነው. ይህ ደግሞ በጣም ብዙ ጊዜ የተተወ ፈተና ነው. እጩውን ወደ ኋላ ማስፋፋት አስተማማኝ ቼክ ነው. የመጀመሪያው አገላለጽ የሚመለስ ከሆነ, ምክንያቶች ትክክል ናቸው.",
+        "አንድ ሁኔታን ብቻ የሚያሟላ ጥንድ ፋብሪካ አይደለም. ጥንዶች 1 እና 6 ወደ 6 ይባዛሉ ወደ 7 ይጨመራል እንጂ 5 አይደለም. ስለዚህ (x + 1) (x + 6) ወደ x² + 7x + 6 ይሰፋል. የጀመርነው አነጋገር አይደለም. የመካከለኛው ኮፊሸን ሁለተኛው ፈተና ነው. ብዙ ጊዜ የተዘለለ ፈተናም ነው። እጩውን ወደ ኋላ ማስፋት አስተማማኝ ቼክ ነው። ዋናው አገላለጽ ከተመለሰ ምክንያቶቹ ትክክል ናቸው።",
         "ምልክቶች ፍለጋውን ያጠላሉ። አንድ አዎንታዊ ቋሚ ማለት ሁለቱ ቁጥሮች አንድ ምልክት ይጋራሉ ማለት ነው። ድምርቸው ከዚያ ተመሳሳይ ምልክት ይይዛል ማለት ነው። አሉታዊ ቋሚ ማለት ሁለቱም ቁጥሮች ተቃራኒ ምልክቶች አሏቸው ማለት ነው። የመካከለኛው ጠቋሚ ከዚያ የትኛው ምልክት መጠን የበለጠ እንደሆነ ይናገራል። x2 − x − 6 ን ይያዙ። ምርቱ አሉታዊ ነው እና ድምርም አሉታዊ ነው። ስለዚህ አሉታዊው ቁጥር መጠን ትልቅ ነው። -3 እና + 2 - 6 እና - 1 ይሰጠዋል። ስለሆነም (x − 3) ((x + 2)።"
       ]
     },
@@ -145,7 +145,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "maths.expression",
       "body": "x ማለት የማይታወቅ ቁጥር ነው፣ አሃድ የለውም፤ x² ማለት x ካሬ ነው። ቀመሩ x² + 7x + 12 = (x + 3)(x + 4) ይላል፤ 3 × 4 = 12 እና 3 + 4 = 7 ናቸው።",
-      "notation": "x² + 7x + 12 = (x + 3)(x + 4) because 3 × 4 = 12 and 3 + 4 = 7",
+      "notation": "x² + 7x + 12 = (x + 3) (x + 4) ምክንያቱም 3 × 4 = 12 እና 3 + 4 = 7",
       "caption": "2 እና 6 ባልና ሚስት ደግሞ 12 ጋር ይጨምራሉ. ወደ 8 ይጨምራል, ስለዚህ (x + 2) ((x + 6) ውድቅ ነው. እጩውን ወደ ኋላ ማስፋፋት ሁለቱም ሁኔታዎች የተሟሉ መሆናቸውን ማረጋገጥ ነው."
     },
     {
@@ -194,7 +194,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
         },
         {
           "move": "4 እና 5 ይምረጡ, መስጠት (x + 4)(x + 5).",
-          "why": "ይህ ምርት እና ድምር ሁለቱም የሚያሟላ ብቻ ነው. ስለዚህ ይህ ነው factorization, አንድ ቅርብ ማጣት አይደለም."
+          "why": "ይህ ሁለቱንም ምርቱን እና ድምርን የሚያሟላ ብቸኛው ጥንድ ነው. ስለዚህ ፋብሪካው ነው እንጂ በቅርብ የሚሳሳት አይደለም።"
         },
         {
           "move": "(x + 4) ((x + 5) ለማረጋገጥ. ምርቶች x2, 5x, 4x እና 20 ናቸው. እነሱ x2 + 9x + 20 ይሰበስባሉ.",

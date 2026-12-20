@@ -12,8 +12,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "chemistry",
   curriculum: {
-    reference: "GCSE Chemistry, quantitative chemistry: chemical equations and the mole",
-    level: "Key Stage 3 to GCSE",
+    reference: "জিসিএসই রসায়ন, পরিমাণগত রসায়ন: রাসায়নিক সমীকরণ এবং তিল",
+    level: "GCSE-এর মূল পর্যায় 3",
     note: "পরিধি প্রকাশিত বিষয়বস্তুর সঙ্গে মিলিয়ে উল্লেখ করা হয়েছে; কোনো নির্দিষ্ট পাঠ্যবইয়ের লেখা নকল করা হয়নি।",
   },
   declaredStatus: "draft",

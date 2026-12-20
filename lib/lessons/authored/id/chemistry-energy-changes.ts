@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.1.0",
   "subject": "chemistry",
   "curriculum": {
-    "reference": "GCSE Chemistry, energy changes: exothermic and endothermic reactions, bond energies, reaction profiles and calorimetry",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published subject content for energy changes. All explanations, examples, practice items and assessments are original; no specification text, examination question or mark scheme is reproduced."
+    "reference": "Kimia GCSE, perubahan energi: reaksi eksotermik dan endotermik, energi ikatan, profil reaksi dan kalorimetri",
+    "level": "Tahap Kunci 3 menuju GCSE",
+    "note": "Ruang lingkup yang dikutip terhadap konten subjek yang diterbitkan untuk perubahan energi. Semua penjelasan, contoh, soal latihan dan penilaian adalah asli; tidak ada teks spesifikasi, soal ujian atau skema nilai yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [

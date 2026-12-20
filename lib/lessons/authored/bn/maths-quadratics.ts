@@ -10,8 +10,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.1.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, algebra: quadratic equations and graphs",
-    level: "Key Stage 4, GCSE Higher",
+    reference: "GCSE গণিত, বীজগণিত: দ্বিঘাত সমীকরণ এবং গ্রাফ",
+    level: "মূল পর্যায় 4, GCSE উচ্চতর",
     note:
       "পরিসরটি প্রকাশিত GCSE গণিতের বিষয়বস্তুর সঙ্গে মিলিয়ে লেখা। কোনো নির্দেশিকা বা পাঠ্যবইয়ের লেখা হুবহু নেওয়া হয়নি।",
   },

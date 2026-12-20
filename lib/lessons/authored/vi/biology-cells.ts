@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Sinh học GCSE, sinh học tế bào: cấu trúc tế bào, tế bào chuyên hóa và diện tích bề mặt",
     "level": "THCS đến GCSE",
-    "note": "Scope cited against the published subject content; no specification text is reproduced."
+    "note": "Phạm vi trích dẫn đối với nội dung chủ đề đã công bố; không có văn bản đặc tả nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

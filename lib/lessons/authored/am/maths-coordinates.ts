@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra and graphs: coordinates in all four quadrants, straight-line graphs, and the intersection of two lines",
-    "level": "Key Stage 3 to GCSE Foundation",
-    "note": "Scope cited against the published GCSE mathematics subject content. No specification, textbook or commercial lesson text is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ አልጀብራ እና ግራፎች፡ መጋጠሚያዎች በአራቱም ኳድራንት፣ ቀጥታ መስመር ግራፎች እና የሁለት መስመሮች መገናኛ",
+    "level": "ቁልፍ ደረጃ 3 ወደ GCSE ፋውንዴሽን",
+    "note": "ከታተመው የጂሲኤስኢ የሂሳብ ርዕሰ ጉዳይ ይዘት አንጻር የተጠቀሰው ወሰን። ምንም ዝርዝር መግለጫ፣ የመማሪያ መጽሀፍ ወይም የንግድ ትምህርት ጽሑፍ አልተሰራም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -89,7 +89,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r1",
       "kind": "maths.expression",
       "body": "ስዕሉ እያንዳንዱ ጥንድ ከመነሻው ወደጎት እንዴት እንደሚወስድ ያሳያል። የመጀመሪያው ቁጥር በአግድም እና ሁለተኛው በቁመት መንቀሳቀስን ይነግራል።",
-      "notation": "(3, -2) = 3 right, 2 down · (-3, 2) = 3 left, 2 up · (0, -4) = no horizontal move, 4 down",
+      "notation": "(3, -2) = 3 ቀኝ, 2 ታች · (-3, 2) = 3 ግራ, 2 ወደ ላይ · (0, -4) = ምንም አግድም እንቅስቃሴ የለም, 4 ታች",
       "caption": "ቁጥርዎችን መለወጥ ጉዞውን ይቀይረዋል። (3, -2) ከታች በስተቀኝ እና (-3, 2) ከላይኛው በስተግራ ነው። ዜሮ በዚያ ዘንግ ላይ ምንም እንቅስቃሴ የለም ማለት ነው። ለዚህም ነው (0, -4) በኳድራንት ውስጥ ሳይሆን በዋና ዘንግ ላይ የሚቀመጥ።",
       "figure": {
         "spec": {
@@ -122,14 +122,14 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "maths.expression",
       "body": "x ማለት የአግድም አቀማመጥ ቁጥር ነው፣ አሃድ የለውም፤ y ማለት የቁመት አቀማመጥ ቁጥር ነው፣ አሃድ የለውም። ቀመሩ y = 2x + 1 ይላል፤ ለx = 2 የy እሴት 5 ነው።",
-      "notation": "y = 2x + 1 · x = -1, 0, 1, 2 · y = -1, 1, 3, 5 · test (2, 4): 2(2) + 1 = 5, not 4",
+      "notation": "y = 2x + 1 · x = -1, 0, 1, 2 · y = -1, 1, 3, 5 · ሙከራ (2, 4): 2(2) + 1 = 5, አይደለም 4",
       "caption": "ነጥብ (2, 5) መስመር ላይ ነው. ደንቡ x = 2 5 ያስገኛል. (2, 4) ከዚህ በታች አንድ ዩኒት ነው እና ተመሳሳይ ፈተና ይወድቃል. መቋረጫ (0, 1) x = 0 ውስጥ ሰንጠረዥ ረድፍ ነው."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
       "body": "x ማለት የአግድም አቀማመጥ ቁጥር ነው፣ አሃድ የለውም፤ y ማለት የቁመት አቀማመጥ ቁጥር ነው፣ አሃድ የለውም። ስዕሉ y = 3 እና x = −2 መስመሮች በ(−2, 3) እንደሚገናኙ ያሳያል።",
-      "notation": "y = 3: (0, 3), (2, 3), (-1, 3) · x = -2: (-2, 0), (-2, 3), (-2, -1) · intersection (-2, 3)",
+      "notation": "y = 3: (0, 3), (2, 3), (-1, 3) · x = -2: (-2, 0), (-2, 3), (-2, -1) · መገናኛ (-2, 3)",
       "caption": "በ y = 3 ላይ ያለው እያንዳንዱ ነጥብ ቁመት 3 አለው, x ምንም ይሁን ምን. ይህ ጠርዝ ያደርገዋል. x = -2 ላይ ያለው እያንዳንዱ ነጥብ x = -2 አለው, ቁመት ምንም ይሁን ምን. እነሱ አንድ ጊዜ ይገናኛሉ, በ (-2, 3). ይህ ሁለቱም የሚያሟላ አንድ ጥንድ ነው."
     }
   ],
@@ -167,7 +167,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
         },
         {
           "move": "ባልና ሚስቱ (-1, -3), (0, -1), (1, 1) እና (2, 3) ናቸው።",
-          "why": "እያንዳንዱ ጥንድ (x, y) ነው, በዚያ ቅደም ተከተል. ነጥቦች በ x ውስጥ 1 እያንዳንዱ እርምጃ 2 ወደ y ያክላል ምክንያቱም collinear ናቸው. አንድ wobble አንድ ረድፍ ስህተት ነው ማለት ነው."
+          "why": "እያንዳንዱ ጥንድ (x፣ y) ነው፣ በቅደም ተከተል። ነጥቦቹ ኮሊኔር ናቸው ምክንያቱም የ1 በ x እያንዳንዱ እርምጃ 2 ወደ y ስለሚጨምር። መንቀጥቀጥ ማለት ረድፍ ስህተት ነው ማለት ነው።"
         },
         {
           "move": "መስመሩ በ (0, -1) ላይ አግድም ዘንግን ይሻገራል። ይህ x = 0 በሚሆንበት ጊዜ የ y ዋጋ ነው።",
@@ -218,7 +218,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "correction": "የትኛው ቅንጅት በዜሮ የተወሰነ እንደሆነ ይጠይቁ። ከዚያም ሌላውን ዘንግ ይጥሩት። አግድም ዘንግ x = 0 ነው። አግድም ዘንግ y = 0 ነው። ነጥቡን ይምረጡ እና በሚቀመጠው ዘንግ ይመልከቱ። በቁጥሩ ውስጥ ባለው ቦታ ላይ ተመርኩሱ.",
       "contrast": {
         "wrong": "(0, 3) በ x-አክሲ ላይ ነው",
-        "right": "(0, 3) በ y-አxis ላይ ነው; (3, 0) በ x-አxis ላይ"
+        "right": "(0, 3) በ y-ዘንግ ላይ ነው; (3፣ 0) በ x-ዘንግ ላይ ነው።"
       }
     },
     {

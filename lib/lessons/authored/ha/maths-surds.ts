@@ -10,10 +10,10 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, number: surds, simplifying square roots, adding and multiplying surds, and rationalising denominators",
-    level: "Key Stage 4 to GCSE Higher",
+      "Lissafi na GCSE, lamba: surds, sauƙaƙa tushen murabba'i, ƙarawa da haɓaka surd, da ƙididdige ƙima.",
+    level: "Maɓalli na 4 zuwa GCSE Mafi Girma",
     note:
-      "An nuna iyakar abin da ake koyarwa bisa ga abin da aka buga na GCSE mathematics. Dukkan bayani, misalai, atisaye, awo da kuma aikin auna yanki daidai na asali ne na OpenMind. Ba a sake buga wani rubutu na tsari, littafi ko jarrabawa ba.",
+      "An nuna iyakar abin da ake koyarwa bisa ga abin da aka buga na GCSE a fannin lissafi. Dukkan bayani, misalai, atisaye, awo da kuma aikin auna yanki daidai na asali ne na OpenMind. Ba a sake buga wani rubutu na tsari, littafi ko jarrabawa ba.",
   },
   declaredStatus: "draft",
 

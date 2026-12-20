@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.1.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: quadratic equations and graphs",
-    "level": "Key Stage 4, GCSE Higher",
-    "note": "Scope cited against the published GCSE mathematics subject content. No specification or textbook text is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ አልጀብራ፡ ኳድራቲክ እኩልታዎች እና ግራፎች",
+    "level": "ቁልፍ ደረጃ 4፣ GCSE ከፍተኛ",
+    "note": "ከታተመው የጂሲኤስኢ የሂሳብ ርዕሰ ጉዳይ ይዘት አንጻር የተጠቀሰው ወሰን። ምንም ዝርዝር መግለጫ ወይም የመማሪያ ጽሑፍ አልተዘጋጀም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -20,11 +20,11 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "statement": "አንድ ካሬቲክ ሁለት, አንድ ወይም ምንም እውነተኛ መፍትሔዎች አሉት እንደሆነ ይወስኑ. ለመወሰን ልዩነት ይጠቀሙ. ይህ ስሌት ወደ ግራፊክ አገናኝ.",
-      "evidence": "ለ x² -4 x +5 = ዜሮ፣ ተማሪው ልዩነቱን እንደ negative4 ያስከፍላል፣ እውነተኛ ሥሮች እንደሌሉ ይገልጻል፣ እና ምሳሌው የ x-axisን አያቋርጥም ይላል።"
+      "evidence": "ለ x² ሲቀነስ አራት x ሲደመር አምስት እኩል ዜሮ፣ ተማሪው አድሎአዊውን እንደ አሉታዊ አራት ያሰላል፣ ምንም እውነተኛ ሥሮች እንደሌሉ ይገልጻል፣ እና ፓራቦላ የ x-ዘንግ አያልፍም ይላል።"
     },
     {
       "statement": "አንድን ቅርጽ ወይም እውነተኛ ሁኔታ ወደ ካሬቲክ ይለውጡ. ሁኔታው የማይፈቅድበትን መፍትሔ ይክዱ.",
-      "evidence": "ርዝመቱ ከስፋትዋ አምስት ሴንቲሜትር በላይ እና ስፋትዋ ሃያ አራት ካሬ ሴንቲሜትር ከሆነ አንድ አራት አራት አራት አራት አራት አራት ስፋት ያለው አራት ማዕዘን ረጅም ስፋት ያለው ተማሪ x x x plus five is twenty four ይሠራል፣ ይፈታዋል፣ እና ረጅም ስፋት አሉታዊ ሊሆን ስለማይችል አሉታዊውን ሥር ይጥላል።"
+      "evidence": "ርዝመቱ ከስፋቱ አምስት ሴንቲሜትር ለሚበልጥ እና ስፋቱ ሃያ አራት ስኩዌር ሴንቲሜትር ለሆነ አራት ማእዘን ተማሪው x ጊዜ x ሲደመር አምስት ሃያ አራት እኩል ይሆናል፣ ፈትቶታል እና አሉታዊውን ስር ውድቅ ያደርጋል ምክንያቱም ርዝመቱ አሉታዊ ሊሆን አይችልም።"
     }
   ],
   "priorKnowledge": {
@@ -230,7 +230,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "guidedPractice": [
     {
       "id": "p1",
-      "prompt": "x² + 7x + 12 = 0 x² + 7x + 12 = 0 ZXQ7QZ ZXQ7Q4QZ = 0 + 12 = 0 Z XQ",
+      "prompt": "x² + 7x + 12 = 0 ፍጠር እና ፍታ።",
       "hint": "ሁለት ቁጥሮች ለማግኘት 12 ጋር ይባዙ እና ሰባት ጋር ያክሉ. በመጀመሪያ የ ክፈፎች ጻፍ, ከዚያም እያንዳንዱ ክፈፍ ወደ ዜሮ ያዘጋጁ.",
       "answer": "(x + 3)(x + 4) = 0, ስለዚህ x = −3 ወይም x = −4.",
       "feedback": {
@@ -285,7 +285,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "a2",
       "kind": "short-answer",
-      "prompt": "x² − 7x + 10 = 0 ZXQ9QZ ZXQ7QZ ZXQ8QZ ZXQ0Q1QZ 7x + 10 = 0 ZxQ1Q1QZ Z XQ1Q1Q1Q2QZ Z XQ3Q3Q3Q4QZ Z XQ4Q4Q4Q3Z Z",
+      "prompt": "x² - 7x + 10 = 0 ይፍቱ።",
       "modelAnswer": "x = 2 ወይም x = 5",
       "marking": [
         "(x − 2) ((x − 5) = 0 ነው",
@@ -321,7 +321,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "a4",
       "kind": "constructed-response",
       "prompt": "y = x² − 5x + 6 ግራፊክ አንድ ምሳሌ ነው. ሁለት x-መቋረጫዎቹን ይግለጹ. ሁለት እውነተኛ ሥሮች ለማረጋገጥ ልዩነቱን ይጠቀሙ. የስምምነት ዘንዶውን እኩልነት ይስጡ.",
-      "modelAnswer": "የ x-intercepts x = 2 እና x = 3 ናቸው. ልዩነቱ b2 − 4ac = 25 − 24 = 1. ይህ አዎንታዊ ነው, ስለዚህ ሁለት የተለያዩ እውነተኛ ሥሮች አሉ. ምሳሌው x-አሽኑን ሁለት ጊዜ ይሻገራል. የሲሜትሪው አሽከርካሪ በመሠረቶቹ መካከል ግማሽ መንገድ ነው. ይህ x = (2 + 3) / 2 = 2.",
+      "modelAnswer": "ማምረቻ (x - 2) (x - 3) ይሰጣል. ስለዚህ የ የ x መቋረጫ ነጥቦች x = 2 እና x = 3 ናቸው. አድሎአዊው b² - 4ac = 25 - 24 = 1. አዎንታዊ ነው, ስለዚህም ሁለት የተለያዩ እውነተኛ ሥሮች አሉ. ፓራቦላ የ x-ዘንግ ሁለት ጊዜ ይሻገራል. የሲሜትሪ ዘንግ ከሥሮቹ መካከል ግማሽ ነው. እሱም x = (2 + 3) / 2 = 2.5.",
       "marking": [
         "ሁለት የ x-መቀላቀል 2 እና 3 ን ያካሂዳል ወይም በሌላ መንገድ ያገኛል.",
         "ልዩነቱን እንደ 1 ይለካል እና እንደ ሁለት እውነተኛ ሥሮች አዎንታዊ ዋጋን ያነባል።",
@@ -358,7 +358,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "retrieval": [
     {
       "id": "x1",
-      "prompt": "x² + 8x + 15 = 0 x² + 8x + 15 = 0 ZXQ7QZ ZXQ7Q4QZ = 0 + 15 = 0 Z XQ",
+      "prompt": "x² + 8x + 15 = 0 ፍጠር እና ፍታ።",
       "answer": "(x + 3)(x + 5) = 0, ስለዚህ x = −3 ወይም x = −5.",
       "when": "next-day"
     },
@@ -384,7 +384,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "accessibility": [
     {
       "need": "screen-reader",
-      "alternative": "እያንዳንዱ አገላለጽ በቃላት እንዲሁም በምልክቶች የተገለጸ ሲሆን ስሙም በሰንጠረዥ ውስጥ የሚገኝ ሲሆን የግራፉ ሥሮች ደግሞ በ x-axis ላይ እንደ እሴቶች ተገልጸዋል።"
+      "alternative": "እያንዳንዱ አገላለጽ በቃላት እና በምልክቶች ፣ በቅንፍ የተሰየመ ፣ እና የግራፉ ሥሮች በ x-ዘንግ ላይ ያሉ እሴቶች ተገልጸዋል።"
     },
     {
       "need": "dyslexia",

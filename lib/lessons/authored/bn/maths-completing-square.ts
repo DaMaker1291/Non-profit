@@ -10,8 +10,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra: completing the square, turning points and solving quadratic equations",
-    level: "Key Stage 4, Higher",
+      "GCSE গণিত, বীজগণিত: বর্গক্ষেত্র সম্পূর্ণ করা, বাঁক বিন্দু এবং দ্বিঘাত সমীকরণ সমাধান করা",
+    level: "মূল পর্যায় 4, উচ্চতর",
     note:
       "GCSE গণিতের প্রকাশিত বিষয়বস্তু অনুযায়ী পরিধি উল্লেখ করা হয়েছে। বারান্দার মডেল, উদাহরণ, অনুশীলন, মূল্যায়ন, প্রসঙ্গ-কার্য ও পুনঃস্মরণ OpenMind-এর মৌলিক রচনা। কোনো সিলেবাস, পাঠ্যবই বা পরীক্ষার প্রশ্নের লেখা পুনরুৎপাদিত হয়নি।",
   },

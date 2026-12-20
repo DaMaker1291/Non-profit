@@ -6,8 +6,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, namba: mpangilio wa shughuli, mabano na vipeo",
-    level: "Key Stage 2 hadi Key Stage 3",
+    reference: "Hisabati ya GCSE, namba: mpangilio wa shughuli, mabano na vipeo",
+    level: "Hatua muhimu 2 hadi Hatua muhimu 3",
     note: "Lengo limeandikwa kwa kufuata maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   declaredStatus: "draft",

@@ -11,7 +11,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference: "Mathématiques GCSE, nombre : nombres décimaux et valeur positionnelle",
-    level: "Key Stage 3 à GCSE niveau supérieur",
+    level: "Étape clé 3 à GCSE niveau supérieur",
     note: "Objectif rédigé d'après le contenu officiel publié ; aucun texte de programme n'est reproduit.",
   },
   declaredStatus: "draft",

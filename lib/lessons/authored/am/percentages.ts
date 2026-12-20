@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: percentages, percentage change and reverse percentages",
-    "level": "Key Stage 2 to Key Stage 4",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ ቁጥር፡ መቶኛ፣ መቶኛ ለውጥ እና መቶኛ መቀልበስ",
+    "level": "ቁልፍ ደረጃ 2 ወደ ቁልፍ ደረጃ 4",
+    "note": "በታተመው የርዕሰ ጉዳይ ይዘት ላይ የተፃፈ ዓላማ; ምንም ዝርዝር መግለጫ አልተዘጋጀም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -83,7 +83,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r1",
       "kind": "maths.area-model",
       "body": "ስዕሉ የ100 ካሬ ገመድ ያሳያል፤ 15 ካሬዎች ጥላ ናቸው። ስለዚህ ከ40 ውስጥ 15% ማለት 6 ነው።",
-      "notation": "15% of 40 = 6",
+      "notation": "15% ከ 40 = 6",
       "caption": "15 ካሬዎች ከ100 ውስጥ 15% ናቸው። ከ40 ውስጥ እያንዳንዱ ካሬ 0.4 ስለሆነ 15 ካሬዎች 6 ናቸው።",
       "figure": {
         "spec": {
@@ -126,7 +126,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "maths.expression",
       "body": "ስዕሉ 15% ን በ10% እና 5% ከፍሎ ያሳያል። የ40 አሥር ክፍል 4 እና ግማሹ 2 ስለሆነ 4 + 2 = 6 ነው።",
-      "notation": "15% of 40 = 10% + 5% = 4 + 2 = 6",
+      "notation": "15% ከ 40 = 10% + 5% = 4 + 2 = 6",
       "caption": "የ40 አሥር በመቶ 4 ነው፤ አምስት በመቶ ደግሞ ግማሹ 2 ነው። ሁለቱን ሲደምሩ 6 ያገኛሉ።"
     },
     {

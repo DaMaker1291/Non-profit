@@ -137,7 +137,7 @@ export const HINDI_LESSON: AuthoredLesson = {
             { value: 1, label: "1" },
           ],
           marks: [{ value: 2 / 3, label: "2/3" }],
-          jump: { from: 0, to: 2 / 3, label: "four sixths" },
+          jump: { from: 0, to: 2 / 3, label: "चार छठा" },
         },
         caption:
           "तीर 0 से 2/3 तक छठे हिस्से गिनता है। उनमें से चार ठीक-ठीक आते हैं। 2/3 का निशान चौथे टिक पर पड़ता है। इसलिए यह गिनती 2/3 ÷ 1/6 का उत्तर देती है। आप दूरी नापते हैं। आप कुछ भी पलटते नहीं।",

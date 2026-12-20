@@ -18,8 +18,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra and graphs: straight-line graphs, gradient, intercept, equations of lines, parallel and perpendicular lines, and rates of change",
-    level: "Key Stage 3 to GCSE",
+      "GCSE গণিত, বীজগণিত এবং গ্রাফ: সরলরেখার গ্রাফ, গ্রেডিয়েন্ট, ইন্টারসেপ্ট, রেখার সমীকরণ, সমান্তরাল এবং লম্ব রেখা এবং পরিবর্তনের হার",
+    level: "GCSE-এর মূল পর্যায় 3",
     note:
       "পরিসরটি প্রকাশিত GCSE গণিতের বিষয়বস্তুর সঙ্গে মিলিয়ে লেখা। সব ব্যাখ্যা, উদাহরণ, অনুশীলন, মূল্যায়ন ও দর-তুলনা মৌলিক। কোনো নির্দেশিকা বা পরীক্ষার প্রশ্ন হুবহু নেওয়া হয়নি।",
   },

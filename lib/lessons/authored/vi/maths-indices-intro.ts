@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, số: lũy thừa nguyên và phân số, căn, quy tắc lũy thừa khi nhân và chia",
     "level": "THCS đến GCSE Nền tảng và Nâng cao",
-    "note": "Scope cited against the published GCSE mathematics subject content for number. The lesson derives the laws rather than asking for recall, and keeps the same-base condition explicit. No specification, textbook or commercial lesson text is reproduced."
+    "note": "Phạm vi được trích dẫn dựa trên nội dung chủ đề toán học GCSE đã xuất bản về số. Bài học rút ra các quy luật thay vì yêu cầu nhớ lại và giữ rõ ràng điều kiện cơ sở giống nhau. Không có thông số kỹ thuật, sách giáo khoa hoặc văn bản bài học thương mại nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

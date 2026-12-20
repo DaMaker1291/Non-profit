@@ -8,8 +8,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "chemistry",
   curriculum: {
     reference:
-      "GCSE Chemistry, energy changes: exothermic and endothermic reactions, bond energies, reaction profiles and calorimetry",
-    level: "Key Stage 3 to GCSE",
+      "Chemistry GCSE, canjin makamashi: exothermic da halayen endothermic, kuzarin haɗin gwiwa, bayanan martaba da calorimetry",
+    level: "Maɓalli na 3 zuwa GCSE",
     note:
       "An ambaci iyakar darasin a kan abin da aka wallafa game da canjin makamashi. Duk bayani, misalai, ayyukan horo da jarrabawa na asali ne; ba a kwafi wani rubutu na musamman, tambayar jarrabawa ko tsarin ba da maki ba.",
   },

@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, đại số và đồ thị: tọa độ trong bốn góc phần tư, đồ thị đường thẳng và giao điểm của hai đường thẳng",
     "level": "THCS đến GCSE Nền tảng",
-    "note": "Scope cited against the published GCSE mathematics subject content. No specification, textbook or commercial lesson text is reproduced."
+    "note": "Phạm vi được trích dẫn dựa trên nội dung chủ đề toán học GCSE đã được công bố. Không có thông số kỹ thuật, sách giáo khoa hoặc văn bản bài học thương mại nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

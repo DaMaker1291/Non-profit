@@ -8,8 +8,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, aljebra: kukamilisha mraba, vigeuko na kutatua milinganyo ya mraba",
-    level: "Key Stage 4, Higher",
+      "Hisabati ya GCSE, aljebra: kukamilisha mraba, vigeuko na kutatua milinganyo ya mraba",
+    level: "Hatua muhimu 4, Higher",
     note:
       "Wigo umetajwa dhidi ya maudhui ya hisabati ya GCSE yaliyochapishwa. Mfano wa patio, mifano, mazoezi, tathmini, uhamishaji na marudio ni ya asili ya OpenMind. Hakuna maandishi ya muhtasari, kitabu cha kiada au mtihani yaliyonakiliwa.",
   },

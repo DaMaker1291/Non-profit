@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra: expanding single and double brackets, collecting like terms, factorising quadratic expressions and the difference of two squares",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published GCSE mathematics subject content. The lesson derives the expansion from an area model and writes all examples, practice, assessment and transfer tasks itself. No specification, textbook or examination text is reproduced."
+    "reference": "Matematika GCSE, aljabar: memperluas tanda kurung tunggal dan ganda, mengumpulkan suku-suku sejenis, memfaktorkan ekspresi kuadrat dan selisih dua kuadrat",
+    "level": "Tahap Kunci 3 menuju GCSE",
+    "note": "Ruang lingkup yang dikutip terhadap konten mata pelajaran matematika GCSE yang diterbitkan. Pelajaran ini memperoleh perluasan dari model area dan menulis semua contoh, latihan, penilaian dan tugas transfer itu sendiri. Tidak ada spesifikasi, buku teks atau teks ujian yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -145,7 +145,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "maths.expression",
       "body": "x adalah bilangan yang belum diketahui, tanpa satuan. Faktorisasi menunjukkan x² + 7x + 12 = (x + 3)(x + 4) karena 3 × 4 = 12 dan 3 + 4 = 7, dengan x² berarti x kuadrat.",
-      "notation": "x² + 7x + 12 = (x + 3)(x + 4) because 3 × 4 = 12 and 3 + 4 = 7",
+      "notation": "x² + 7x + 12 = (x + 3)(x + 4) karena 3 × 4 = 12 dan 3 + 4 = 7",
       "caption": "Pasangan 3 dan 4 memberi hasil kali 12 dan jumlah 7. Pasangan 2 dan 6 juga memberi hasil kali 12, tetapi jumlahnya 8, jadi (x + 2)(x + 6) bukan jawabannya."
     },
     {

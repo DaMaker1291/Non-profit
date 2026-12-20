@@ -30,6 +30,9 @@ import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { vietnameseNextLesson, vietnameseTitleFor } from "@/lib/lessons/authored/vi";
 import { vietnamesePlanFigure } from "@/lib/lesson-plan-figures-vi";
+import { spanishPlanFigure } from "@/lib/lesson-plan-figures-es";
+import { frenchPlanFigure } from "@/lib/lesson-plan-figures-fr";
+import { portuguesePlanFigure } from "@/lib/lesson-plan-figures-pt";
 import { spanishNextLesson, spanishTitleFor } from "@/lib/lessons/authored/es";
 import { frenchNextLesson, frenchTitleFor } from "@/lib/lessons/authored/fr";
 import { portugueseNextLesson, portugueseTitleFor } from "@/lib/lessons/authored/pt";
@@ -523,7 +526,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
     nextLabel: nextLessonLabel(language),
   };
 
-  const audioFigure = audioFigureFor(lesson, language === "ar" ? arabicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "hi" ? hindiPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "bn" ? bengaliPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "ha" ? hausaPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "am" ? amharicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "id" ? indonesianPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "vi" ? vietnamesePlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "en" || language === "es" || language === "fr" || language === "pt" || language === "sw" ? planFor(conceptId)?.figure ?? null : null);
+  const audioFigure = audioFigureFor(lesson, language === "ar" ? arabicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "hi" ? hindiPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "bn" ? bengaliPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "ha" ? hausaPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "am" ? amharicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "id" ? indonesianPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "vi" ? vietnamesePlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "es" ? spanishPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "fr" ? frenchPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "pt" ? portuguesePlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "en" || language === "sw" ? planFor(conceptId)?.figure ?? null : null);
   const audioFrames = isAudioSubject(lesson.subject) && hasRecordedAudio(language) && audioFigure
     ? audioFramesFor(lesson, audioFigure, language)
     : [];

@@ -6,8 +6,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: negative numbers, ordering and the four operations",
-    level: "Key Stage 3 to GCSE",
+    reference: "GCSE গণিত, সংখ্যা: ঋণাত্মক সংখ্যা, ক্রম এবং চারটি অপারেশন",
+    level: "GCSE-এর মূল পর্যায় 3",
     note: "উদ্দেশ্যটি প্রকাশিত বিষয়বস্তুর সঙ্গে মিলিয়ে লেখা হয়েছে; কোনো নির্দেশিকার পাঠ হুবহু নেওয়া হয়নি।",
   },
   declaredStatus: "draft",

@@ -9,7 +9,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   subject: "physics",
   curriculum: {
     reference: "GCSE Physics, eletricidade: corrente, diferença de potencial e resistência",
-    level: "Key Stage 3 até GCSE",
+    level: "Etapa-chave 3 até GCSE",
     note: "Escopo citado a partir do conteúdo publicado; nenhum texto de especificação é reproduzido.",
   },
   declaredStatus: "draft",

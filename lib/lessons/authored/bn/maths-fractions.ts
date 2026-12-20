@@ -6,8 +6,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.1.1",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: fractions",
-    level: "Key Stage 3 to Foundation GCSE",
+    reference: "GCSE গণিত, সংখ্যা: ভগ্নাংশ",
+    level: "মূল পর্যায় 3 ফাউন্ডেশন GCSE",
     note: "উদ্দেশ্যটি প্রকাশিত বিষয়বস্তুর সঙ্গে মিলিয়ে লেখা হয়েছে। কোনো নির্দেশিকার পাঠ হুবহু নেওয়া হয়নি।",
   },
   declaredStatus: "draft",

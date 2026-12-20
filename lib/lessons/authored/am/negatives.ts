@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: negative numbers, ordering and the four operations",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ ቁጥር፡ አሉታዊ ቁጥሮች፣ ቅደም ተከተል እና አራቱ ኦፕሬሽኖች",
+    "level": "ቁልፍ ደረጃ 3 ወደ GCSE",
+    "note": "በታተመው የርዕሰ ጉዳይ ይዘት ላይ የተፃፈ ዓላማ; ምንም ዝርዝር መግለጫ አልተዘጋጀም።"
   },
   "declaredStatus": "draft",
   "objectives": [

@@ -6,8 +6,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: decimals and decimal place value",
-    level: "Key Stage 3 to GCSE Higher",
+    reference: "GCSE গণিত, সংখ্যা: দশমিক এবং দশমিক স্থান মান",
+    level: "মূল পর্যায় 3 থেকে GCSE উচ্চতর",
     note: "প্রকাশিত বিষয়বস্তুর সাথে মিলিয়ে লক্ষ্য লেখা হয়েছে; কোনো নির্দিষ্ট সিলেবাসের পাঠ পুনরুত্পাদন করা হয়নি।",
   },
   declaredStatus: "draft",
@@ -463,7 +463,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
                 id: "a1",
                 marks: 1,
                 label: "0.41666... যেখানে 6 পুনরাবৃত্ত",
-                accept: ["0.41666...", "0.4166...", "0.416 recurring", "0.41 6 recurring"],
+                accept: ["0.41666...", "0.4166...", "0.416 পুনরাবৃত্ত", "0.41 6 পুনরাবৃত্ত"],
               },
             ],
             explanation:

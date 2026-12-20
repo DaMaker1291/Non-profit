@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "chemistry",
   "curriculum": {
-    "reference": "GCSE Chemistry, quantitative chemistry: chemical equations and the mole",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published subject content; no specification text reproduced."
+    "reference": "GCSE ኬሚስትሪ፣ መጠናዊ ኬሚስትሪ፡ የኬሚካል እኩልታዎች እና ሞል",
+    "level": "ቁልፍ ደረጃ 3 ወደ GCSE",
+    "note": "በታተመው ርዕሰ ጉዳይ ይዘት ላይ የተጠቀሰው ወሰን; ምንም ዝርዝር መግለጫ እንደገና አልተሰራም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -89,7 +89,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "kind": "chemistry.equation",
       "body": "C ካርቦን፣ H ሃይድሮጅን እና O ኦክሲጅን ናቸው፤ አሃድ የለውም። ቀመሩ CH₄ + 2O₂ → CO₂ + 2H₂O ይላል፤ ሁለቱም ጎኖች አንድ ካርቦን፣ አራት ሃይድሮጅን እና አራት ኦክሲጅን አላቸው።",
       "notation": "CH₄ + 2O₂ → CO₂ + 2H₂O",
-      "caption": "የ Coefficients መጠን ናቸው. O₂ ፊት ለፊት ሁለት ቀይር እና ኦክስጅን ከእንግዲህ ወዲህ ሚዛን የለውም. H₂O ውስጥ ንዑስ ስክሪፕት ቀይር እና እርስዎ ውኃ ሳይሆን ሃይድሮጂን ፔሮክሳይድ አላቸው.",
+      "caption": "ከፊት ያሉት ቁጥሮች መጠኖች ናቸው፡ በ O₂ ፊት ያለውን 2 መለወጥ ኦክስጅንን ሚዛን አያመጣም። በ H₂O ውስጥ ትንሹን 2 መለወጥ ሃይድሮጅን ፐርኦክሳይድ ይሰጣል እንጂ ውሃ አይሰጥም።",
       "figure": {
         "spec": {
           "kind": "bar",
@@ -119,14 +119,14 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "chemistry.particle-model",
       "body": "C ካርቦን፣ H ሃይድሮጅን እና O ኦክሲጅን ናቸው፤ አሃድ የለውም። ስዕሉ አንድ CH₄ እና ሁለት O₂ ሞለኪውሎች አንድ CO₂ እና ሁለት H₂O ሞለኪውሎችን እንደሚሰጡ ያሳያል፤ እያንዳንዱ አቶም ተጠብቋል።",
-      "notation": "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (particle counts)",
+      "notation": "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (የቅንጣት ብዛት)",
       "caption": "ምንም ነገር አይፈጠርም ምንም ነገር አይጠፋም አቶም እንደገና ተደራጅቷል የምልክት አሃዝ ይህንን ምስል ወደ አንድ መስመር ያጭድ"
     },
     {
       "id": "r4",
       "kind": "chemistry.calculation",
       "body": "n ማለት መጠን በሞል ነው፤ m ማለት ብዛት በግራም ነው፤ Mᵣ አንጻራዊ የሞላር ብዛት ነው፣ አሃድ የለውም። ቀመሩ ሦስት እርምጃዎችን ይላል፤ n = m / Mᵣ ብዛትን ወደ ሞል ይለውጣል፤ የሬሾውን ውጤት በMᵣ በማባዛት ብዛትን ያገኛሉ።",
-      "notation": "n = m / Mᵣ → ratio from the balanced equation → m = n × Mᵣ",
+      "notation": "n = m / Mᵣ → ሬሾ ከተመጣጣኝ እኩልታ → m = n × Mᵣ",
       "caption": "የቅፅል ብዛት በንፅፅር ቀመር ብዛት ይከፋፍሉ እና ሞልስ ይደርሳሉ. የቅፅልውን ሬሾ ይተግብሩ. ወደ ግራም ለመመለስ በሌላ ቀመር ቀመር ብዛት እጥፍ ይጨምሩ. የመጀመሪያውን እርምጃ ማለፍ ይህ ጽሑፍ የሚከላከል ስህተት ነው."
     }
   ],
@@ -193,7 +193,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "m3",
-      "belief": "የ Coefficients ስብስቦች ናቸው. ስለዚህ 4.4 g ፕሮፓን አራት እጥፍ የበለጠ ውሃ ይሰጣል.",
+      "belief": "ቅንጅቶቹ ብዙኃን ናቸው። ስለዚህ 4.4 ግራም ፕሮፔን አራት እጥፍ የሚሆን ውሃ ይሰጣል.",
       "whyItFails": "የቁጥር ጠቋሚዎች ቅንጣቶችን ይቈጥራሉ የተለያዩ ቅንጣቶች የተለያዩ ጭፍሮች አላቸው አራት ሞል ውሃ 72 ግራም ይመዝናል አንድ ሞል ፕሮፓን 44 ግራም ይመዝናል ስለዚህ የጅምላ ሬሾ አራት ወደ አንድ አይደለም አንድ ሞል ሬሾ እንደ የጅምላ ሬሾ መያዝ የተሳሳተ መጠን እና አሃዶች ይሰጣል",
       "correction": "በመጀመሪያ ወደ ሞልስ ይቀይሩ. ሬሾውን ይተግብሩ. ከዚያም ወደ ጅምላ ይለውጡ. ሦስቱ እርምጃዎች አማራጭ አይደሉም. እያንዳንዱ እርስዎ የሚይዙትን ምንዛሬ ይለውጣል.",
       "contrast": {
@@ -239,7 +239,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "a1",
       "kind": "constructed-response",
       "prompt": "A ተማሪው ሜታንን በማቃጠል ላይ ሚዛን ይኖረዋል CH₄ + O₂ → CO₂ + H₂O₂. የአቶም ቁጥሮች ይዛመዳሉ.",
-      "modelAnswer": "የ subscript ለውጥ ውኃ ወደ ሃይድሮጂን ፔሮክሳይድ ይለውጣል. ይህ የተለየ ንጥረ ነገር ነው. ሚዛናዊነት የትኞቹ ኬሚካሎች የሚገኙት ሊለወጥ አይገባም. ስለዚህ ቀመር H₂O ይቆያል. ከፊት ለፊቱ ያለው ጠቋሚ ወደ ሁለት ይወጣል. የተስተካከለ ውፅዓት CH₄ + 2O₂ → CO₂ + 2H₂O ነው.",
+      "modelAnswer": "የንዑስ ስክሪፕት ለውጥ ውሃን ወደ ሃይድሮጂን ፔርኦክሳይድ ይለውጣል. ያ የተለየ ንጥረ ነገር ነው። ማመጣጠን የትኞቹ ኬሚካሎች እንዳሉ መለወጥ የለበትም። ስለዚህ ቀመሩ H₂O ይቆያል። ከፊት ለፊቱ ያለው ቅንጅት በምትኩ ወደ ሁለት ይደርሳል. የተስተካከለው እኩልታ CH₄ + 2O₂ → CO₂ + 2H₂O ነው።",
       "marking": [
         "አንድ ንዑስ ጽሑፍ የሱሱቅ ማንነት አካል መሆኑን እና H₂O₂ የተለየ ውህድ መሆኑን ይገልጻል።",
         "ሚዛናዊ በሆነ ጊዜ መቀየር የሚቻለው ጠቋሚዎችን ብቻ ነው።",

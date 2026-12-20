@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, đại số: hoàn thành bình phương, điểm đỉnh và giải phương trình bậc hai",
     "level": "THPT, Nâng cao",
-    "note": "Scope cited against the published GCSE mathematics subject content. The patio model, examples, practice, assessment, transfer and retrieval are original to OpenMind. No specification, textbook or examination text is reproduced."
+    "note": "Phạm vi được trích dẫn dựa trên nội dung chủ đề toán học GCSE đã được công bố. Mô hình hiên, ví dụ, thực hành, đánh giá, chuyển giao và truy xuất là nguyên bản của OpenMind. Không có thông số kỹ thuật, sách giáo khoa hoặc văn bản kiểm tra nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

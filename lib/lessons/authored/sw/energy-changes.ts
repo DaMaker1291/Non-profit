@@ -8,7 +8,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "GCSE Chemistry, mabadiliko ya nishati: mimenuko ya kutoa joto na kufyonza joto, nishati ya vifungo, profaili ya mmenyuko na upimaji wa joto (calorimetry)",
-    level: "Key Stage 3 hadi GCSE",
+    level: "Hatua muhimu 3 hadi GCSE",
     note:
       "Wigo umeorodheshwa dhidi ya maudhui rasmi ya mabadiliko ya nishati. Maelezo, mifano, mazoezi na tathmini zote ni asilia; hakuna maandishi ya muhtasari, swali la mtihani au mpango wa alama yaliyonakiliwa.",
   },

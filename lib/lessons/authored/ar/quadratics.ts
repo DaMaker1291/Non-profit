@@ -315,13 +315,13 @@ export const ARABIC_LESSON: AuthoredLesson = {
       kind: "short-answer",
       prompt:
         "كم جذرًا حقيقيًا للمعادلة x² − 4x + 5 = 0؟ استخدم المميز.",
-      modelAnswer: "no real roots",
+      modelAnswer: "لا جذور حقيقية",
       marking: [
         "يعوض a = 1 وb = −4 وc = 5 في b² − 4ac.",
         "يفسر المميز السالب على أنه لا توجد جذور حقيقية.",
       ],
       check: {
-        accepted: ["no real roots", "0 real roots", "zero real roots"],
+        accepted: ["لا جذور حقيقية", "0 real roots", "zero real roots"],
       },
     },
     {

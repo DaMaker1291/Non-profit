@@ -6,7 +6,7 @@ import { MATHS_LINEAR_EQUATIONS as EN } from "../maths-linear-equations";
 export const SPANISH_LESSON: AuthoredLesson = {
   ...EN,
   curriculum: {
-    reference: "GCSE Mathematics y LOMLOE: ecuaciones de primer grado y resolución de ecuaciones",
+    reference: "Matemáticas GCSE y LOMLOE: ecuaciones de primer grado y resolución de ecuaciones",
     level: "Últimos cursos de primaria y secundaria obligatoria",
     note: "Alcance citado conforme al contenido publicado de matemáticas del GCSE. No se reproduce texto de currículo ni de libro de texto.",
   },

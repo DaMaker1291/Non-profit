@@ -8,8 +8,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: order of operations, brackets and powers",
-    level: "Key Stage 2 to Key Stage 3",
+    reference: "GCSE গণিত, সংখ্যা: অপারেশনের ক্রম, বন্ধনী এবং ক্ষমতা",
+    level: "মূল পর্যায় 2 থেকে কী পর্যায় 3",
     note: "লক্ষ্যটি প্রকাশিত GCSE গণিত বিষয়বস্তুর সঙ্গে মিলিয়ে লেখা হয়েছে; কোনো নির্দিষ্ট সিলেবাসের পাঠ হুবহু নেওয়া হয়নি।",
   },
   declaredStatus: "draft",

@@ -9,8 +9,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, aljebra na grafu: ratibu (coordinates) katika robo zote nne, grafu za mistari iliyonyooka, na makutano ya mistari miwili",
-    level: "Key Stage 3 hadi GCSE Foundation",
+      "Hisabati ya GCSE, aljebra na grafu: ratibu (coordinates) katika robo zote nne, grafu za mistari iliyonyooka, na makutano ya mistari miwili",
+    level: "Hatua muhimu 3 hadi GCSE Foundation",
     note:
       "Wigo umetajwa dhidi ya maudhui rasmi ya hisabati ya GCSE yaliyochapishwa. Hakuna maandishi ya muhtasari, kitabu au somo la kibiashara yanayonakiliwa.",
   },

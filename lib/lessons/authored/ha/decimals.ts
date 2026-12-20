@@ -7,8 +7,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, number: decimals and decimal place value",
-    level: "Key Stage 3 to GCSE Higher",
+    reference: "Lissafin GCSE, lamba: Decimals da ƙimar wuri na goma",
+    level: "Maɓalli na 3 zuwa GCSE Mafi Girma",
     note: "An tsara manufar bisa ga abin da aka wallafa a cikin kayan karatu; ba a rubuta wani yanki na ka'ida ba.",
   },
   declaredStatus: "draft",

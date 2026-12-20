@@ -8,9 +8,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "biology",
   "curriculum": {
-    "reference": "GCSE Biology, bioenergetics: photosynthesis and limiting factors",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published subject content; no specification text reproduced."
+    "reference": "Biologi GCSE, bioenergi: fotosintesis dan faktor pembatas",
+    "level": "Tahap Kunci 3 menuju GCSE",
+    "note": "Cakupan yang dikutip terhadap isi subjek yang diterbitkan; tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",
   "objectives": [

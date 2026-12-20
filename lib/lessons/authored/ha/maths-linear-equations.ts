@@ -8,10 +8,10 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, algebra: solving linear equations",
-    level: "Key Stage 3 to GCSE",
+    reference: "GCSE Lissafi, algebra: warware ma'auni na layi",
+    level: "Maɓalli na 3 zuwa GCSE",
     note:
-      "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE mathematics. Ba a ɗauko wani rubutu na ƙayyadaddun manhaja ko littafin karatu ba.",
+      "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE a fannin lissafi. Ba a ɗauko wani rubutu na ƙayyadaddun manhaja ko littafin karatu ba.",
   },
   declaredStatus: "draft",
 

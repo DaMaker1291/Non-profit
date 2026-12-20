@@ -9,8 +9,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, number: integer and fractional indices, roots, and the laws of indices for multiplying and dividing powers",
-    level: "Key Stage 3 to GCSE Foundation and Higher",
+      "GCSE গণিত, সংখ্যা: পূর্ণসংখ্যা এবং ভগ্নাংশ সূচক, শিকড়, এবং গুণ এবং বিভাজনের জন্য সূচকের আইন",
+    level: "GCSE ফাউন্ডেশন এবং উচ্চতরের মূল পর্যায় 3",
     note:
       "সংখ্যা অংশে প্রকাশিত GCSE গণিত বিষয়বস্তুর সঙ্গে পরিধি মেলানো হয়েছে। পাঠটি সূত্র মুখস্থ করতে বলে না, বরং প্রতিটি নিয়ম বের করে; একই ভিত্তির শর্ত স্পষ্ট রাখে। কোনো সিলেবাস, পাঠ্যবই বা বাণিজ্যিক পাঠের লেখা হুবহু নেওয়া হয়নি।",
   },

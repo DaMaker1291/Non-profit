@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Vật lí GCSE, điện: cường độ dòng điện, hiệu điện thế và điện trở",
     "level": "THCS đến GCSE",
-    "note": "Scope cited from the published subject content; no specification text reproduced."
+    "note": "Phạm vi trích dẫn từ nội dung đề tài đã công bố; không có văn bản đặc tả được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

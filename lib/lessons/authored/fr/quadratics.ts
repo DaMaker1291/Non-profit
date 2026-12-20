@@ -11,7 +11,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference: "Mathématiques GCSE, algèbre : équations du second degré et graphiques",
-    level: "Key Stage 4, GCSE niveau supérieur",
+    level: "Étape clé 4, GCSE niveau supérieur",
     note:
       "Programme cité d'après le contenu officiel de mathématiques GCSE. Aucun texte de programme ou de manuel n'est reproduit.",
   },

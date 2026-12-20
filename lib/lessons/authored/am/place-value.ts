@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: place value and the number system",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "GCSE ሂሳብ፣ ቁጥር፡ የቦታ ዋጋ እና የቁጥር ስርዓት",
+    "level": "ቁልፍ ደረጃ 2 ወደ ቁልፍ ደረጃ 3",
+    "note": "በታተመው የርዕሰ ጉዳይ ይዘት ላይ የተፃፈ ዓላማ; ምንም ዝርዝር መግለጫ አልተዘጋጀም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -83,7 +83,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "maths.area-model",
       "body": "ስዕሉ 452 ን በ4 መቶዎች፣ 5 አሥሮች እና 2 አንዶች ያሳያል። እያንዳንዱ አምድ ከቀኝ በኩል 10 እጥፍ ዋጋ አለው።",
-      "notation": "4 hundreds + 5 tens + 2 ones",
+      "notation": "4 መቶዎች + 5 አስሮች + 2 አንዶች",
       "caption": "10 አንዶች አንድ አሥር ያደርጋሉ፤ 10 አሥሮች አንድ መቶ ያደርጋሉ። ስለዚህ እያንዳንዱ አምድ 10 እጥፍ ዋጋ አለው።"
     },
     {

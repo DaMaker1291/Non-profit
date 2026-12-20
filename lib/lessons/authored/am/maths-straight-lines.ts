@@ -8,9 +8,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, algebra and graphs: straight-line graphs, gradient, intercept, equations of lines, parallel and perpendicular lines, and rates of change",
-    "level": "Key Stage 3 to GCSE",
-    "note": "Scope cited against the published GCSE mathematics subject content. All explanations, examples, practice, assessment and the tariff comparison are original. No specification text or examination question is reproduced."
+    "reference": "የጂሲኤስኢ ሂሳብ፣ አልጀብራ እና ግራፎች፡ ቀጥታ መስመር ግራፎች፣ ቅልመት፣ መጥለፍ፣ የመስመሮች እኩልታዎች፣ ትይዩ እና ቋሚ መስመሮች እና የለውጥ መጠኖች",
+    "level": "ቁልፍ ደረጃ 3 ወደ GCSE",
+    "note": "ከታተመው የጂሲኤስኢ የሂሳብ ርዕሰ ጉዳይ ይዘት አንጻር የተጠቀሰው ወሰን። ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምድ፣ ግምገማ እና የታሪፍ ንጽጽር ኦሪጅናል ናቸው። ምንም የዝርዝር መግለጫ ጽሑፍ ወይም የፍተሻ ጥያቄ እንደገና አልተሰራም።"
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -20,7 +20,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "statement": "የ y-መቋረጫውን እና የ y-መቁረጫውን በ y = mx + c ይጥሉ. የ y-መቀረጫውን ከ x-መቁረጡ ለይቶ ይያዙ.",
-      "evidence": "y = 3x − 4 ለተማሪው ደረጃው 3 መሆኑን እና መስመሩ በ −4 ላይ አግድም ዘንግን እንደሚሻገር ይገልጻል፣ እና 3x − 4 = 0 በ 4/3 ላይ አግድም አክስን እንደሚሻገር ለማወቅ 3xXQ7Qz 4 = 0።"
+      "evidence": "ለ y = 3x - 4 ተማሪው ቅልመት 3 እንደሆነ እና መስመሩ የቋሚውን ዘንግ በ -4 አቋርጦ -4 እና 3x - 4 = 0 ሲፈታ አግድም ዘንግ በ 4/3 አቋርጧል።"
     },
     {
       "statement": "ሁለት ነጥቦች በኩል ቀጥታ መስመር ያለውን ውፅዓት ይፈልጉ. አንድ ነጥብ እና የተሰጠ ቅነሳ ከ ይፈልጉ.",
@@ -106,7 +106,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r1",
       "kind": "maths.expression",
       "body": "x ማለት የአግድም ቁጥር ነው፣ አሃድ የለውም፤ y ማለት የቁመት ቁጥር ነው፣ አሃድ የለውም። ቀመሩ y = 2x + 1 ይላል፤ ቁልቁለቱ 2 እና የy መቁረጫ 1 ነው።",
-      "notation": "y = 2x + 1 · gradient 2 · y-intercept 1 · through (0, 1)",
+      "notation": "y = 2x + 1 · ቅልመት 2 · y-መጠለፍ 1 · እስከ (0፣ 1)",
       "caption": "መስመር በአንድ በኩል ለእያንዳንዱ አንድነት ሁለት ዩኒት ከፍ ይላል. በቀኝ ዘንግ ላይ 1. ሌላውን መስቀል በተናጠል ይፈልጉ. 2x + 1 = 0 እና x = −1/2 ይፍቱ.",
       "figure": {
         "spec": {
@@ -147,14 +147,14 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "maths.graph",
       "body": "ስዕሉ በሁለት ነጥቦች መካከል የቁመት ለውጥ 6 እና የአግድም ለውጥ 3 መሆኑን ያሳያል። ቁልቁለቱ 6 ÷ 3 = 2 ነው፤ ይህ የሶስት ማዕዘኑ ቁልቁል ነው።",
-      "notation": "points (1, 3) and (4, 9) · rise 6 · run 3 · gradient 6 ÷ 3 = 2",
+      "notation": "ነጥቦች (1፣ 3) እና (4፣ 9) · መነሳት 6 · ሩጫ 3 · ቅልመት 6 ÷ 3 = 2",
       "caption": "የሦስት ማዕዘን መስመርን አይለውጥም. ክፍፍል ቀላል እንዲሆን ያደርጋል. ስድስት በሦስት ተመሳሳይ ቅኝት ነው ሁለት በ አንድ."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
       "body": "x ማለት የአግድም ቁጥር ነው፣ አሃድ የለውም፤ y ማለት የቁመት ቁጥር ነው፣ አሃድ የለውም። ቀመሩ y = 2x + 1 ይላል፤ የቋሚ መስመር ቁልቁለት የ2 አንድ በተከፋፈለ አሉታዊ ነው፤ ስለዚህ −1/2 ነው።",
-      "notation": "y = 2x + 1 · perpendicular gradient = −1/2 · 2 × (−1/2) = −1",
+      "notation": "y = 2x + 1 · ቀጥ ያለ ቅልመት = -1/2 · 2 × (-1/2) = -1",
       "caption": "ቀጥተኛ መስመሮች ቁልቁለታቸው ውጤት −1 ሲሆን ተጣጥመዋል። 2 × (−1/2) = −1 ስለሆነ ሁለቱ ቁልቁለቶች ቀጥተኛ ናቸው።"
     },
     {
@@ -198,7 +198,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
           "why": "ቋሚ የ y ዋጋ ነው x 0 ነው. ይህ ልክ ቀጥታ ዘንግ ላይ መስቀለኛ ነው."
         },
         {
-          "move": "−3x + 12 = 0 = −12 x = 4 −3x ZXQ0Q6QZ = ZQQ7QZ x = 4 12 = 0 ZxQ5Q6QZ Z XQQ6Q6Q6Z ZXQ7XZ ZXQ8X8Q8Q8Q8Z ZXQ9X9QZ 4 ዘንጋው ዘንጋው ዘንግ ዘንጋው ዘነጋው ዘንጋውን ዘንጋው ዘኑጋው ዘንጋንጋው ዘንጊን ዘንጋው ዘንንጋንጋው ዘነግ የዝጋን ዘንጋን ዘንጋው (4,0) ዘንጋን ዘነጋን ዘንጋ የዝ ዘንጋን ዘንግ ዘንጋን ዘጋን ዘን ዘንጋን የዝ ዘንጋ የዝዝ ዘን ዘንጋዝ ዘን ዘንግ የዝ ዘንጋዝ ዘጋን ዘን የዝ ዘን ዘን ዘንግ የሚሆን ዘን ዘን ዘጋን ዘጋን የዝ ዘጋን ዘ ዘን ዘን ዘ ዘን ዘ ዘንጋን ዘ ዘን የዝ ዘ ዘ",
+          "move": "መፍታት -3x + 12 = 0. ከዚያም -3x = -12 እና x = 4. መስመሩ የጠፍጣፋውን ዘንግ በ (4, 0) ያቋርጣል.",
           "why": "የ ጠፍጣፋው ዘንግ ላይ መስቀሉ y ዜሮ ነው. አንተ መፈታት አለበት. አንተ ቋሚ ከ ማንበብ አይችልም."
         }
       ],
@@ -312,7 +312,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "modelAnswer": "ቋሚው -8 የ y-መቋረጫ ነው. x = 0 በሚሆንበት ጊዜ የ y ዋጋ ነው. ስለዚህ መስመሩ ቀጥ ያለ ዘንግን በ (0, -8) ይሻገራል። x-መቋረጡ y = 0 በሚሆንባቸው ቦታዎች ላይ ነው. 4x = 8 = 0 ይፍቱ. ከዚያም 4x = 8 እና x = 2. መስመሩ ጠፍጣፋውን ዘንግ በ (2, 0) ይሻገራል። ተማሪው ቋሚውን እንደ የተሳሳተ መቋረጫ ያነባል. ሁለቱ መቋረጫዎች ለተለያዩ ጥያቄዎች መልስ ይሰጣሉ. እነሱ ብዙውን ጊዜ የተለያዩ ነጥቦች ናቸው.",
       "marking": [
         "−8 ን እንደ y-መቋረጫ ይለያል እና በ x = 0 ላይ ያለውን ዋጋ እንደሆነ ያብራራል።",
-        "4x − 8 = 0 x = 2 ለማግኘት 4x − 8 = 0 x = 2 ZXQ9Z ZXQ5X5QZ xZ x ZXQ5q6QZ 2 ZXQ9ZZ = ZXQ6XZ ZXQ7XZ ZXQ6YZ ZXQ6VZ 2 ZXQ7YZ ZXQ7VZ ZXQ5YZ ZXQ5VZ = ZXQ6",
+        "x = 2 ለማግኘት 4x - 8 = 0 በትክክል ይፈታል።",
         "ሁለቱም መስተጋብሮች እንደ ቅንጅቶች ይጠቀማል ወይም ዘሮችን በግልጽ ይለዩታል."
       ]
     },
@@ -341,7 +341,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "marking": [
         "የ ግሬዲየንት እንደ 2 እና የ y-መቀላቀል እንደ (0, −1) ያነባል.",
         "X-መቋረጫ 0.5 ለማግኘት 2x − 1 = 0 ይፍታ.",
-        "gradient በ x ውስጥ ለእያንዳንዱ +1 በ y ውስጥ +2 ለውጥ ሆኖ ያብራራል."
+        "ቅልመትን በ y ውስጥ ለእያንዳንዱ +1 እንደ +2 ለውጥ ያብራራል።"
       ]
     }
   ],

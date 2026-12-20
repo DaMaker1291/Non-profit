@@ -470,7 +470,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
                 id: "a1",
                 marks: 1,
                 label: "0.41666... مع تكرار الرقم 6",
-                accept: ["0.41666...", "0.4166...", "0.416 recurring", "0.41 6 recurring"],
+                accept: ["0.41666...", "0.4166...", "0.416 متكرر", "0.41 6 متكرر"],
               },
             ],
             explanation:

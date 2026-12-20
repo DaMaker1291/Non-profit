@@ -19,6 +19,9 @@ import { hausaPlanFigure } from "@/lib/lesson-plan-figures-ha";
 import { amharicPlanFigure } from "@/lib/lesson-plan-figures-am";
 import { indonesianPlanFigure } from "@/lib/lesson-plan-figures-id";
 import { vietnamesePlanFigure } from "@/lib/lesson-plan-figures-vi";
+import { spanishPlanFigure } from "@/lib/lesson-plan-figures-es";
+import { frenchPlanFigure } from "@/lib/lesson-plan-figures-fr";
+import { portuguesePlanFigure } from "@/lib/lesson-plan-figures-pt";
 import { audioFramesFor, audioFigureFor } from "@/lib/lesson-audio-frames";
 import LessonStudio from "@/components/lesson-studio";
 import PublicLessonAccountCta from "@/components/public-lesson-account-cta";
@@ -339,9 +342,15 @@ export default async function PublicLessonPage(
                   ? indonesianPlanFigure(c?.id ?? "", plan?.figure ?? null)
                   : lessonLang === "vi"
                     ? vietnamesePlanFigure(c?.id ?? "", plan?.figure ?? null)
-                    : lessonLang === "en" || lessonLang === "es" || lessonLang === "fr" || lessonLang === "pt"
-          ? plan?.figure ?? null
-          : null,
+                    : lessonLang === "es"
+                      ? spanishPlanFigure(c?.id ?? "", plan?.figure ?? null)
+                      : lessonLang === "fr"
+                        ? frenchPlanFigure(c?.id ?? "", plan?.figure ?? null)
+                        : lessonLang === "pt"
+                          ? portuguesePlanFigure(c?.id ?? "", plan?.figure ?? null)
+                          : lessonLang === "en" || lessonLang === "sw"
+                            ? plan?.figure ?? null
+                            : null,
   );
   const audioFrames = audioFigure ? audioFramesFor(lesson, audioFigure, lessonLang) : [];
 

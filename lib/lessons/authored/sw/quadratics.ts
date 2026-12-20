@@ -7,8 +7,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   version: "1.1.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, aljebra: milinganyo ya mraba na grafu",
-    level: "Key Stage 4, GCSE Higher",
+    reference: "Hisabati ya GCSE, aljebra: milinganyo ya mraba na grafu",
+    level: "Hatua muhimu 4, GCSE Higher",
     note:
       "Wigo umetajwa dhidi ya maudhui ya hisabati ya GCSE yaliyochapishwa. Hakuna maandishi ya muhtasari au kitabu cha kiada yaliyonakiliwa.",
   },

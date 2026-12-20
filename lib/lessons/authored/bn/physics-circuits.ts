@@ -9,8 +9,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "physics",
   curriculum: {
-    reference: "GCSE Physics, electricity: current, potential difference and resistance",
-    level: "Key Stage 3 to GCSE",
+    reference: "GCSE পদার্থবিদ্যা, বিদ্যুৎ: বর্তমান, সম্ভাব্য পার্থক্য এবং প্রতিরোধ",
+    level: "GCSE-এর মূল পর্যায় 3",
     note: "প্রকাশিত বিষয়বস্তু অনুযায়ী পরিধি উল্লেখ করা হয়েছে; কোনো সিলেবাসের লেখা পুনরুৎপাদিত হয়নি।",
   },
   declaredStatus: "draft",
@@ -342,7 +342,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
               label: "বিভব ÷ রোধ",
             },
             explanation:
-              "তড়িৎ প্রবাহ হলো ভোল্টেজ ÷ রোধ। তাই 12 V ÷ 4 Ω = 3 A। অ্যাম্পিয়ার এককটি উত্তরের সঙ্গেbelongs করে। তড়িৎ প্রবাহই হিসাব করা রাশি, ভোল্টেজ নয়।",
+              "তড়িৎ প্রবাহ হলো ভোল্টেজ ÷ রোধ। তাই 12 V ÷ 4 Ω = 3 A। অ্যাম্পিয়ার এককটি উত্তরের সঙ্গে মিলে যায়। তড়িৎ প্রবাহই হিসাব করা রাশি, ভোল্টেজ নয়।",
           },
           {
             id: "b",

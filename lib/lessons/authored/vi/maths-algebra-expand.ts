@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Toán GCSE, đại số: khai triển dấu ngoặc đơn và kép, thu gọn hạng tử đồng dạng, phân tích thành nhân tử biểu thức bậc hai và hiệu hai bình phương",
     "level": "THCS đến GCSE",
-    "note": "Scope cited against the published GCSE mathematics subject content. The lesson derives the expansion from an area model and writes all examples, practice, assessment and transfer tasks itself. No specification, textbook or examination text is reproduced."
+    "note": "Phạm vi được trích dẫn dựa trên nội dung chủ đề toán học GCSE đã được công bố. Bài học rút ra sự mở rộng từ một mô hình khu vực và viết tất cả các ví dụ, bài tập thực hành, đánh giá và chuyển giao. Không có thông số kỹ thuật, sách giáo khoa hoặc văn bản kiểm tra nào được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

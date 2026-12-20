@@ -12,7 +12,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Mathématiques GCSE, algèbre : complétion du carré, sommet et résolution d'équations du second degré",
-    level: "Key Stage 4, niveau supérieur",
+    level: "Étape clé 4, niveau supérieur",
     note:
       "Programme cité d'après le contenu officiel de mathématiques GCSE. Le modèle de patio, les exemples, les exercices, l'évaluation, le transfert et le rappel sont originaux et appartiennent à OpenMind. Aucun texte de programme, de manuel ou d'examen n'est reproduit.",
   },

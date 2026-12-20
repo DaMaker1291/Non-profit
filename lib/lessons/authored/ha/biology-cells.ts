@@ -7,8 +7,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "biology",
   curriculum: {
-    reference: "GCSE Biology, cell biology: cell structure, specialised cells and surface area",
-    level: "Key Stage 3 to GCSE",
+    reference: "GCSE Ilimin Halittar Halittar Halitta, Ilimin Halittar Tantanin halitta: Tsarin tantanin halitta, ƙwararrun ƙwayoyin sel da farfajiya",
+    level: "Maɓalli na 3 zuwa GCSE",
     note: "An ambaci iyakar darasin a kan abin da aka wallafa; ba a rubuta wani rubutu na musamman ba.",
   },
   declaredStatus: "draft",

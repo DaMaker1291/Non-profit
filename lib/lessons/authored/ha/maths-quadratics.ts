@@ -8,10 +8,10 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.1.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, algebra: quadratic equations and graphs",
-    level: "Key Stage 4, GCSE Higher",
+    reference: "GCSE Mathematics, algebra: ma'auni huɗu da jadawali",
+    level: "Maɓalli na 4, GCSE Mafi Girma",
     note:
-      "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE mathematics. Ba a ɗauko wani rubutu na ƙayyadaddun manhaja ko littafin karatu ba.",
+      "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE a fannin lissafi. Ba a ɗauko wani rubutu na ƙayyadaddun manhaja ko littafin karatu ba.",
   },
   declaredStatus: "draft",
 

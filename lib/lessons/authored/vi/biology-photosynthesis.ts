@@ -10,7 +10,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "curriculum": {
     "reference": "Sinh học GCSE, năng lượng sinh học: quang hợp và các yếu tố giới hạn",
     "level": "THCS đến GCSE",
-    "note": "Scope cited against the published subject content; no specification text reproduced."
+    "note": "Phạm vi trích dẫn đối với nội dung chủ đề đã công bố; không có văn bản đặc tả được sao chép."
   },
   "declaredStatus": "draft",
   "objectives": [

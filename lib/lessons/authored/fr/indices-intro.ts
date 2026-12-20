@@ -10,7 +10,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Mathématiques GCSE, nombre : exposants entiers et fractionnaires, racines et lois des exposants pour multiplier et diviser des puissances",
-    level: "Key Stage 3 à GCSE Foundation et Higher",
+    level: "Étape clé 3 à GCSE Foundation et niveau supérieur",
     note:
       "Périmètre cité d'après le contenu officiel publié de mathématiques GCSE pour le domaine des nombres. La leçon démontre les lois au lieu de demander de les mémoriser, et garde explicite la condition de même base. Aucun texte de programme, de manuel ou de leçon commerciale n'est reproduit.",
   },

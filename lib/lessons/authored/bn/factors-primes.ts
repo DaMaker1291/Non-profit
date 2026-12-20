@@ -7,8 +7,8 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, number: prime numbers, factors, multiples, common factors, common multiples, HCF, LCM and prime factorisation",
-    level: "Key Stage 2 to Key Stage 3",
+      "GCSE গণিত, সংখ্যা: মৌলিক সংখ্যা, গুণনীয়ক, গুণিতক, সাধারণ গুণনীয়ক, সাধারণ গুণিতক, HCF, LCM এবং মৌলিক গুণিতককরণ",
+    level: "মূল পর্যায় 2 থেকে কী পর্যায় 3",
     note: "প্রকাশিত বিষয়বস্তুর সাথে মিলিয়ে লক্ষ্য লেখা হয়েছে; কোনো নির্দিষ্ট সিলেবাসের পাঠ পুনরুত্পাদন করা হয়নি।",
   },
   declaredStatus: "draft",

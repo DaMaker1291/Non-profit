@@ -3187,7 +3187,8 @@ html.access-calm .hand-underline svg path { stroke-dashoffset: 0; }
   }
   .topbar-logo { grid-area: logo; justify-self: start; }
   .topbar > .btn { grid-area: account; justify-self: end; }
-  .topbar > .lang-compact { grid-area: lang; justify-self: start; }
+  .topbar > .lang-compact { grid-area: lang; justify-self: start; max-width: 12rem; }
+  .topbar select { max-width: 12rem; }
   .topbar > .theme-btn { grid-area: theme; justify-self: end; }
   .topbar-where,
   .topbar-search,

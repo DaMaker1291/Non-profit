@@ -7,7 +7,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   ...CHEMISTRY_EQUATIONS,
   curriculum: {
     reference: "GCSE Chemistry, kemia ya upimaji: milinganyo ya kemikali na moli",
-    level: "Key Stage 3 hadi GCSE",
+    level: "Hatua muhimu 3 hadi GCSE",
     note: "Wigo umeorodheshwa dhidi ya maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   objectives: [

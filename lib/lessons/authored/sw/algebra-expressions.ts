@@ -9,10 +9,10 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, aljebra: nukuu, kukusanya mihula inayofanana na kupanua mabano",
-    level: "Key Stage 3 hadi GCSE Foundation",
+      "Hisabati ya GCSE, aljebra: nukuu, kukusanya mihula inayofanana na kupanua mabano",
+    level: "Hatua muhimu 3 hadi GCSE Foundation",
     note:
-      "Wigo umetajwa kwa kuzingatia maudhui rasmi ya GCSE mathematics. Hakuna maandishi ya muhtasari au kitabu yaliyonakiliwa.",
+      "Wigo umetajwa kwa kuzingatia maudhui rasmi ya hisabati ya GCSE. Hakuna maandishi ya muhtasari au kitabu yaliyonakiliwa.",
   },
   declaredStatus: "draft",
 
