@@ -32,6 +32,7 @@ export interface PrintLabels {
   transferHeading: (n: number) => string;
   retrievalHeading: (n: number) => string;
   retrievalNote: string;
+  whenLabel: (when: string) => string;
   summaryHeading: (n: number) => string;
   answerPrefix: string;
   whyPrefix: string;
@@ -89,6 +90,7 @@ export const PRINT_LABELS_EN: PrintLabels = {
   transferHeading: () => "Use it in a new situation",
   retrievalHeading: () => "Remember it later",
   retrievalNote: "These questions are for a later lesson, not today.",
+  whenLabel: (when) => when.replace("-", " "),
   summaryHeading: () => "Summary",
   answerPrefix: "Answer:",
   whyPrefix: "Why:",
@@ -127,6 +129,9 @@ export interface AnswerKeyLabels {
   retrievalHeading: (n: number) => string;
   modelAnswerPrefix: string;
   markingGuidancePrefix: string;
+  probesPrefix: string;
+  hintGivenPrefix: string;
+  kindLabel: (kind: string) => string;
   footer: string;
   openWorksheetLabel: string;
   openGuideLabel: string;
@@ -144,6 +149,21 @@ export const ANSWER_KEY_LABELS_EN: AnswerKeyLabels = {
   retrievalHeading: () => "Retrieval",
   modelAnswerPrefix: "Model answer:",
   markingGuidancePrefix: "Marking guidance:",
+  probesPrefix: "Probes:",
+  hintGivenPrefix: "Hint given:",
+  kindLabel: (kind) => {
+    const names: Record<string, string> = {
+      "short-answer": "Short answer",
+      "constructed-response": "Written answer",
+      structured: "Structured",
+      "gap-fill": "Gap fill",
+      matching: "Matching",
+      ordering: "Ordering",
+      diagram: "Diagram",
+      code: "Code",
+    };
+    return names[kind] ?? kind;
+  },
   footer: "OpenMind-authored. Marking criteria are the same criteria the digital assessment uses.",
   openWorksheetLabel: "Pupil worksheet",
   openGuideLabel: "Teacher guide",

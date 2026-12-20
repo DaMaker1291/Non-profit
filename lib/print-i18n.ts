@@ -10,6 +10,7 @@ import { lessonStatusLabel, lessonUi } from "./lesson-ui-i18n";
 import { studioChrome, taughtChrome } from "./lesson-studio-i18n";
 import { assessmentEyebrow } from "./lesson-assessment-i18n";
 import type { AuthoredLesson } from "./lesson-contract";
+import { PRINT_CHROME } from "./print-chrome";
 import {
   ANSWER_KEY_LABELS_EN,
   PRINT_LABELS_EN,
@@ -42,6 +43,7 @@ function cleanBack(raw: string): string {
 }
 
 export function localizedLabels(lang: PrintLang): PrintLabels {
+  const chrome = PRINT_CHROME[lang];
   const ui = lessonUi(lang);
   const studio = studioChrome(lang);
   const taught = taughtChrome(lang);
@@ -65,10 +67,11 @@ export function localizedLabels(lang: PrintLang): PrintLabels {
     ...PRINT_LABELS_EN,
     kicker: `OpenMind · ${ui.printable}`,
     versionWord: ui.version,
+    notScored: chrome.notScored,
     reviewLabel: (review) => statusLabel(lang, review),
-    nameLabel: name ? `${name}:` : PRINT_LABELS_EN.nameLabel,
-    classLabel: className ? `${className}:` : PRINT_LABELS_EN.classLabel,
-    dateLabel: dateLabel ?? PRINT_LABELS_EN.dateLabel,
+    nameLabel: name ? `${name}:` : chrome.name,
+    classLabel: className ? `${className}:` : chrome.class,
+    dateLabel: dateLabel ?? chrome.date,
     objectivesHeading: ui.objectives,
     evidencePrefix: evidencePrefix ?? PRINT_LABELS_EN.evidencePrefix,
     priorHeading: ui.before,
@@ -88,10 +91,11 @@ export function localizedLabels(lang: PrintLang): PrintLabels {
     transferHeading: (n) => ui.transfer(n),
     retrievalHeading: (n) => ui.retrieval(n),
     retrievalNote: ui.retrievalNote,
+    whenLabel: (when) => (when === "next-day" ? chrome.nextDay : when === "week-later" ? chrome.weekLater : when === "month-later" ? chrome.monthLater : when.replace("-", " ")),
     summaryHeading: (n) => ui.summary(n),
     answerWord: ui.answer,
-    markLabel: markLabel ? (n) => markLabel.replace(/\{n\}/g, String(n)) : PRINT_LABELS_EN.markLabel,
-    assessmentRule: assessmentRule ? (n) => assessmentRule.replace(/\{n\}/g, String(n)) : PRINT_LABELS_EN.assessmentRule,
+    markLabel: markLabel ? (n) => markLabel.replace(/\{n\}/g, String(n)) : (n) => chrome.markSuffix.replace(/[\[\]]/g, "").replace(/\{n\}/g, String(n)),
+    assessmentRule: assessmentRule ? (n) => assessmentRule.replace(/\{n\}/g, String(n)) : (n) => chrome.rule.replace(/\{n\}/g, String(n)),
     answerPrefix: `${ui.answer}:`,
     whyPrefix: `${ui.why}:`,
     workingPrefix: working ? `${working}:` : PRINT_LABELS_EN.workingPrefix,
@@ -103,26 +107,43 @@ export function localizedLabels(lang: PrintLang): PrintLabels {
     wordBankPrefix: PRINT_LABELS_EN.wordBankPrefix,
     answerLetterHeading: PRINT_LABELS_EN.answerLetterHeading,
     orderBox: PRINT_LABELS_EN.orderBox,
-    labelsPrefix: PRINT_LABELS_EN.labelsPrefix,
-    diagramInstruction: PRINT_LABELS_EN.diagramInstruction,
+    labelsPrefix: chrome.labels,
+    diagramInstruction: chrome.diagram,
     readOff: PRINT_LABELS_EN.readOff,
     gridAria: PRINT_LABELS_EN.gridAria,
-    provenanceNote: provenanceNote ?? PRINT_LABELS_EN.provenanceNote,
-    markingGuidancePrefix: markingGuidance ?? PRINT_LABELS_EN.markingGuidancePrefix,
-    openAnswerKey: openAnswerKey ?? answerKey ?? PRINT_LABELS_EN.openAnswerKey,
-    teacherSignInRequired: teacherSignIn ?? PRINT_LABELS_EN.teacherSignInRequired,
-    backLabel: back || PRINT_LABELS_EN.backLabel,
-    printLabel: print ?? PRINT_LABELS_EN.printLabel,
-    teacherGuideLabel: teacherGuide ?? PRINT_LABELS_EN.teacherGuideLabel,
-    teacherAnswerKeyLabel: teacherAnswerKey ?? answerKey ?? PRINT_LABELS_EN.teacherAnswerKeyLabel,
+    provenanceNote: provenanceNote ?? chrome.provenance,
+    markingGuidancePrefix: markingGuidance ?? chrome.teacherMarking,
+    openAnswerKey: openAnswerKey ?? chrome.openKey,
+    teacherSignInRequired: teacherSignIn ?? chrome.signIn,
+    backLabel: back || chrome.back,
+    printLabel: print ?? chrome.print,
+    teacherGuideLabel: teacherGuide ?? chrome.tg,
+    teacherAnswerKeyLabel: teacherAnswerKey ?? answerKey ?? chrome.ak,
     teacherLedLabel: ui.teacher,
   };
 }
 
 export function localizedAnswerKeyLabels(lang: PrintLang): AnswerKeyLabels {
+  const chrome = PRINT_CHROME[lang];
   const ui = lessonUi(lang);
+  const kinds: Record<string, string> = {
+    "short-answer": chrome.kindShort,
+    "constructed-response": chrome.kindConstructed,
+    structured: chrome.kindStructured,
+    "gap-fill": chrome.kindGap,
+    matching: chrome.kindMatching,
+    ordering: chrome.kindOrdering,
+    diagram: chrome.kindDiagram,
+    code: chrome.kindCode,
+  };
   return {
     ...ANSWER_KEY_LABELS_EN,
+    kicker: chrome.ka,
+    intro: chrome.ik,
+    probesPrefix: chrome.probes,
+    hintGivenPrefix: chrome.hintGiven,
+    kindLabel: (kind) => kinds[kind] ?? kind,
+    footer: chrome.fk,
     meta: (version, review) => `${ui.version} ${version} · ${statusLabel(lang, review)}`,
     priorHeading: ui.before,
     guidedHeading: ui.guided,
@@ -130,13 +151,15 @@ export function localizedAnswerKeyLabels(lang: PrintLang): AnswerKeyLabels {
     transferHeading: (n) => ui.transfer(n),
     retrievalHeading: (n) => ui.retrieval(n),
     modelAnswerPrefix: `${ui.modelAnswer}:`,
+    markingGuidancePrefix: dictText(lang, "print.markingGuidance") ?? chrome.mg,
     openWorksheetLabel: ui.printable,
-    openGuideLabel: dictText(lang, "print.teacherGuide") ?? ANSWER_KEY_LABELS_EN.openGuideLabel,
-    printKeyLabel: dictText(lang, "print.saveKeyPdf") ?? ANSWER_KEY_LABELS_EN.printKeyLabel,
+    openGuideLabel: dictText(lang, "print.teacherGuide") ?? chrome.tg,
+    printKeyLabel: dictText(lang, "print.saveKeyPdf") ?? chrome.print,
   };
 }
 
 export function localizedTeacherGuideLabels(lang: PrintLang): TeacherGuideLabels {
+  const chrome = PRINT_CHROME[lang];
   const ui = lessonUi(lang);
   const studio = studioChrome(lang);
   const taught = taughtChrome(lang);
@@ -150,16 +173,27 @@ export function localizedTeacherGuideLabels(lang: PrintLang): TeacherGuideLabels
   const markSuffix = dictText(lang, "print.markSuffix");
   return {
     ...TEACHER_GUIDE_LABELS_EN,
+    kicker: chrome.kg,
     versionWord: ui.version,
     reviewStatePrefix: "",
     reviewLabel: (review) => statusLabel(lang, review),
+    classroomConditionPrefix: chrome.cc,
     overviewHeading: ui.overview,
+    beforeLessonHeading: chrome.bl,
+    boardPlanHeading: chrome.bp,
+    runHeading: chrome.rh,
+    runNote: chrome.rn,
+    teacherDoesHeading: chrome.td,
     minHeading: minWord ?? TEACHER_GUIDE_LABELS_EN.minHeading,
     stepHeading: stepWord ?? TEACHER_GUIDE_LABELS_EN.stepHeading,
+    groupsHeading: chrome.gh,
     groupHeading: groupWord ?? TEACHER_GUIDE_LABELS_EN.groupHeading,
     focusHeading: focusWord ?? TEACHER_GUIDE_LABELS_EN.focusHeading,
+    taskHeading: chrome.tk,
+    checkHeading: chrome.wc,
     priorHeading: ui.before,
-    expectedAnswerPrefix: studio.answerPrefix,
+    askPrefix: chrome.ask,
+    expectedAnswerPrefix: chrome.exp,
     explanationHeading: ui.explanation,
     workedHeading: ui.worked,
     whyPrefix: taught.why,
@@ -174,23 +208,38 @@ export function localizedTeacherGuideLabels(lang: PrintLang): TeacherGuideLabels
     hintPrefix: `${studio.hintTitle}:`,
     assessmentHeading: (total, marksWord) => `${assessmentEyebrow(lang)} · ${total} ${marksWord}`,
     marksWord: marks,
-    markSuffix: markSuffix ? (n) => markSuffix.replace(/\{n\}/g, String(n)) : TEACHER_GUIDE_LABELS_EN.markSuffix,
+    assessmentNote: chrome.an,
+    markSuffix: markSuffix ? (n) => markSuffix.replace(/\{n\}/g, String(n)) : (n) => chrome.markSuffix.replace(/\{n\}/g, String(n)),
+    exitTicketHeading: chrome.et,
     followUpHeading: (n) => ui.retrieval(n),
     summaryHeading: (n) => ui.summary(n),
     resourcesHeading: ui.provenance,
+    resourcesIntro: chrome.ri,
+    whyTeachHeading: chrome.wt,
+    researchNotePrefix: chrome.rnote,
+    reviewedText: chrome.reviewed,
+    notReviewedText: chrome.notReviewed,
+    nextResearchStepPrefix: chrome.nextStep,
+    typeHeading: chrome.ty,
+    resourceHeading: chrome.rs,
+    publisherRightsHeading: chrome.pr,
     sourceHeading: sourceWord ?? TEACHER_GUIDE_LABELS_EN.sourceHeading,
+    notRecordedHeading: chrome.nrh,
+    notRecordedNote: chrome.nrn,
+    footerGenerated: chrome.fg,
     openWorksheetLabel: ui.printable,
-    openKeyLabel: keyWord ?? TEACHER_GUIDE_LABELS_EN.openKeyLabel,
-    openGuideLabel: dictText(lang, "print.teacherGuide") ?? TEACHER_GUIDE_LABELS_EN.openGuideLabel,
-    printGuideLabel: dictText(lang, "print.saveGuidePdf") ?? TEACHER_GUIDE_LABELS_EN.printGuideLabel,
-    printKeyLabel: dictText(lang, "print.saveKeyPdf") ?? TEACHER_GUIDE_LABELS_EN.printKeyLabel,
+    openKeyLabel: keyWord ?? chrome.ak,
+    openGuideLabel: dictText(lang, "print.teacherGuide") ?? chrome.tg,
+    printGuideLabel: dictText(lang, "print.saveGuidePdf") ?? chrome.print,
+    printKeyLabel: dictText(lang, "print.saveKeyPdf") ?? chrome.print,
     teacherLedLabel: ui.teacher,
     stepLabel: (step) => {
-      if (step === "Prior knowledge") return ui.before;
-      if (step === "Explain") return ui.explanation;
-      if (step === "Worked example") return ui.worked;
-      if (step === "Guided practice and group task") return ui.guided;
-      if (step === "Independent assessment") return assessmentEyebrow(lang);
+      if (step === "Prior knowledge") return chrome.stepPrior;
+      if (step === "Explain") return chrome.stepExplain;
+      if (step === "Worked example") return chrome.stepWorked;
+      if (step === "Guided practice and group task") return chrome.stepGuided;
+      if (step === "Independent assessment") return chrome.stepAssessment;
+      if (step === "Exit ticket and close") return chrome.stepExit;
       return step;
     },
   };

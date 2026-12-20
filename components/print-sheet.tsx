@@ -286,7 +286,7 @@ export function WorksheetSheet({ sheet, keyHref, labels = PRINT_LABELS_EN, subje
         <section className="print-break-avoid">
           <h2>{L.retrievalHeading(sheet.retrieval.length)}</h2>
           <p className="print-small">{L.retrievalNote}</p>
-          <ol>{sheet.retrieval.map((r) => <li key={r.id}>{r.prompt} <span className="print-small">({r.when.replace("-", " ")})</span></li>)}</ol>
+          <ol>{sheet.retrieval.map((r) => <li key={r.id}>{r.prompt} <span className="print-small">{L.whenLabel(r.when)}</span></li>)}</ol>
         </section>
       ) : null}
 
@@ -305,6 +305,14 @@ export function WorksheetSheet({ sheet, keyHref, labels = PRINT_LABELS_EN, subje
   );
 }
 
+const KIND_KEYS = new Set(["short-answer", "constructed-response", "structured", "gap-fill", "matching", "ordering", "diagram", "code"]);
+
+function localizedMarking(line: string, L: AnswerKeyLabels): string {
+  if (line.startsWith("Probes: ")) return `${L.probesPrefix} ${line.slice("Probes: ".length)}`;
+  if (line.startsWith("Hint given: ")) return `${L.hintGivenPrefix} ${line.slice("Hint given: ".length)}`;
+  return line;
+}
+
 function KeyEntries({ heading, entries, labels: L }: { heading: string; entries: (KeyEntry & { details?: string[] })[]; labels: AnswerKeyLabels }) {
   if (entries.length === 0) return null;
   return (
@@ -312,10 +320,10 @@ function KeyEntries({ heading, entries, labels: L }: { heading: string; entries:
       <h2>{heading}</h2>
       {entries.map((e) => (
         <article key={e.id} className="print-item print-break-avoid">
-          <p><strong>{e.label}</strong></p>
+          <p><strong>{KIND_KEYS.has(e.label) ? L.kindLabel(e.label) : e.label}</strong></p>
           <p><strong>{L.modelAnswerPrefix}</strong> {e.answer}</p>
           {e.details && e.details.length > 0 ? <ul>{e.details.map((d, i) => <li key={i}>{d}</li>)}</ul> : null}
-          {e.marking.length > 0 ? <p className="print-small"><strong>{L.markingGuidancePrefix}</strong> {e.marking.join(" · ")}</p> : null}
+          {e.marking.length > 0 ? <p className="print-small"><strong>{L.markingGuidancePrefix}</strong> {e.marking.map((m) => localizedMarking(m, L)).join(" · ")}</p> : null}
         </article>
       ))}
     </section>
