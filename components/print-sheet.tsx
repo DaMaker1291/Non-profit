@@ -1,4 +1,5 @@
 import { LessonFigure } from "./lesson-figure";
+import { PRINT_LABELS_EN, type PrintLabels } from "@/lib/print-labels";
 import type { LessonDiagramShape } from "@/lib/lesson-contract";
 import type { KeyEntry, PrintAnswerKey, PrintWorksheet, WorksheetAssessment } from "@/lib/lesson-print";
 
@@ -41,7 +42,7 @@ function Diagram({ item }: { item: Extract<WorksheetAssessment, { kind: "diagram
   );
 }
 
-function CoordinateGrid({ grid }: { grid: { xMin: number; xMax: number; yMin: number; yMax: number } }) {
+function CoordinateGrid({ grid, labels }: { grid: { xMin: number; xMax: number; yMin: number; yMax: number }; labels: PrintLabels }) {
   const W = 430;
   const H = 320;
   const pad = 26;
@@ -50,7 +51,7 @@ function CoordinateGrid({ grid }: { grid: { xMin: number; xMax: number; yMin: nu
   const xStep = (grid.xMax - grid.xMin) / 8;
   const yStep = (grid.yMax - grid.yMin) / 8;
   return (
-    <svg className="print-grid" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Blank coordinate grid for your answer">
+    <svg className="print-grid" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={labels.gridAria}>
       {Array.from({ length: 9 }, (_, i) => <line key={`v${i}`} x1={pad + i * ((W - pad * 2) / 8)} y1={pad} x2={pad + i * ((W - pad * 2) / 8)} y2={H - pad} stroke="#b9c1bb" strokeWidth={1} />)}
       {Array.from({ length: 9 }, (_, i) => <line key={`h${i}`} x1={pad} y1={pad + i * ((H - pad * 2) / 8)} x2={W - pad} y2={pad + i * ((H - pad * 2) / 8)} stroke="#b9c1bb" strokeWidth={1} />)}
       {grid.xMin <= 0 && grid.xMax >= 0 ? <line x1={x(0)} y1={pad} x2={x(0)} y2={H - pad} stroke="#1d2a24" strokeWidth={1.6} /> : null}
@@ -67,15 +68,15 @@ function CoordinateGrid({ grid }: { grid: { xMin: number; xMax: number; yMin: nu
   );
 }
 
-function WorksheetAssessmentItem({ item }: { item: WorksheetAssessment }) {
+function WorksheetAssessmentItem({ item, labels: L }: { item: WorksheetAssessment; labels: PrintLabels }) {
   return (
     <article className="print-item">
       <div className="print-item-head">
         <strong>{item.prompt}</strong>
-        <span className="print-marks">{item.scored ? `${item.marks} mark${item.marks === 1 ? "" : "s"}` : "Not scored"}</span>
+        <span className="print-marks">{item.scored ? L.markLabel(item.marks) : L.notScored}</span>
       </div>
       {item.kind === "short-answer" || item.kind === "constructed-response" ? (
-        <AnswerLines count={item.lines} />
+        <AnswerLines count={item.lines} label={L.answerWord} />
       ) : null}
       {item.kind === "structured" ? (
         <div className="print-parts">
@@ -95,11 +96,11 @@ function WorksheetAssessmentItem({ item }: { item: WorksheetAssessment }) {
                   </tbody>
                 </table>
               ) : null}
-              {p.grid ? <CoordinateGrid grid={p.grid} /> : null}
-              {p.readOff ? <p className="print-small">Use the graph you drew in part ({p.readOff.from}) at x = {p.readOff.at}.</p> : null}
-              {p.methodPrompt ? <p className="print-small">Working: {p.methodPrompt}</p> : null}
-              <AnswerLines count={Math.max(3, p.marks + 2)} label={`Working for part ${p.id}`} />
-              {p.unit ? <p className="print-small">Unit: {p.unit}</p> : null}
+              {p.grid ? <CoordinateGrid grid={p.grid} labels={L} /> : null}
+              {p.readOff ? <p className="print-small">{L.readOff(p.readOff.from, p.readOff.at)}</p> : null}
+              {p.methodPrompt ? <p className="print-small">{L.workingPrefix} {p.methodPrompt}</p> : null}
+              <AnswerLines count={Math.max(3, p.marks + 2)} label={L.workingPrefix} />
+              {p.unit ? <p className="print-small">{L.unitPrefix} {p.unit}</p> : null}
             </div>
           ))}
         </div>
@@ -107,9 +108,9 @@ function WorksheetAssessmentItem({ item }: { item: WorksheetAssessment }) {
       {item.kind === "code" ? (
         <div>
           <pre className="print-code">{item.starterCode}</pre>
-          <p className="print-small">Checks: {item.testNames.join("; ") || "Write the program described above."}</p>
+          <p className="print-small">{L.checksPrefix} {item.testNames.join("; ") || L.checksFallback}</p>
           <table className="print-table">
-            <thead><tr><th>Line / step</th><th>Value or output</th></tr></thead>
+            <thead><tr><th>{L.lineStepHeading}</th><th>{L.valueOutputHeading}</th></tr></thead>
             <tbody>{Array.from({ length: item.traceRows }, (_, i) => <tr key={i}><td>{i + 1}</td><td /></tr>)}</tbody>
           </table>
         </div>
@@ -119,13 +120,13 @@ function WorksheetAssessmentItem({ item }: { item: WorksheetAssessment }) {
           <p className="print-template">{item.template}</p>
           {item.labels.length > 0 ? <ol className="print-bank">{item.labels.map((l) => <li key={l}>{l}</li>)}</ol> : null}
           {item.wordBank.length > 0 ? (
-            <p className="print-small"><strong>Word bank:</strong> {item.wordBank.join(" · ")}</p>
+            <p className="print-small"><strong>{L.wordBankPrefix}</strong> {item.wordBank.join(" · ")}</p>
           ) : null}
         </div>
       ) : null}
       {item.kind === "matching" ? (
         <table className="print-table print-matching">
-          <thead><tr><th>{item.leftHeading}</th><th>Answer letter</th><th>{item.rightHeading}</th></tr></thead>
+          <thead><tr><th>{item.leftHeading}</th><th>{L.answerLetterHeading}</th><th>{item.rightHeading}</th></tr></thead>
           <tbody>
             {item.left.map((l, i) => (
               <tr key={l.id}>
@@ -139,14 +140,14 @@ function WorksheetAssessmentItem({ item }: { item: WorksheetAssessment }) {
       ) : null}
       {item.kind === "ordering" ? (
         <ol className="print-bank">
-          {item.items.map((x) => <li key={x.id}>{x.text} <span className="print-order-box">order ____</span></li>)}
+          {item.items.map((x) => <li key={x.id}>{x.text} <span className="print-order-box">{L.orderBox}</span></li>)}
         </ol>
       ) : null}
       {item.kind === "diagram" ? (
         <div>
           <Diagram item={item} />
-          <p className="print-small"><strong>Labels:</strong> {item.labels.map((l, i) => `${String.fromCharCode(65 + i)}. ${l.text}`).join(" · ")}</p>
-          <p className="print-small">Write the letter of the correct label beside each numbered position.</p>
+          <p className="print-small"><strong>{L.labelsPrefix}</strong> {item.labels.map((l, i) => `${String.fromCharCode(65 + i)}. ${l.text}`).join(" · ")}</p>
+          <p className="print-small">{L.diagramInstruction}</p>
           <div className="print-label-grid">
             {item.targets.map((t, i) => <span key={t.id}>{i + 1}. ____________</span>)}
           </div>
@@ -156,47 +157,48 @@ function WorksheetAssessmentItem({ item }: { item: WorksheetAssessment }) {
   );
 }
 
-export function WorksheetSheet({ sheet, keyHref }: { sheet: PrintWorksheet; keyHref: string }) {
+export function WorksheetSheet({ sheet, keyHref, labels = PRINT_LABELS_EN, subjectName }: { sheet: PrintWorksheet; keyHref: string; labels?: PrintLabels; subjectName?: string }) {
+  const L = labels;
   return (
     <div className="print-sheet">
       <header className="print-header">
-        <p className="print-kicker">OpenMind · printable lesson</p>
+        <p className="print-kicker">{L.kicker}</p>
         <h1>{sheet.title}</h1>
         <p className="print-meta">
-          {sheet.subject} · {sheet.curriculum.reference} · {sheet.curriculum.level} · version {sheet.version} · {sheet.review.replace(/_/g, " ")}
+          {subjectName ?? sheet.subject} · {sheet.curriculum.reference} · {sheet.curriculum.level} · {L.versionWord} {sheet.version} · {L.reviewLabel(sheet.review)}
         </p>
         <div className="print-namebar">
-          <span>Name: ______________________________</span>
-          <span>Class: ______________</span>
-          <span>Date: ______________</span>
+          <span>{L.nameLabel} ______________________________</span>
+          <span>{L.classLabel} ______________</span>
+          <span>{L.dateLabel} ______________</span>
         </div>
       </header>
 
       <section>
-        <h2>Learning objectives</h2>
-        <ul>{sheet.objectives.map((o, i) => <li key={i}><strong>{o.statement}</strong><br /><span className="print-small">You will show this by: {o.evidence}</span></li>)}</ul>
+        <h2>{L.objectivesHeading}</h2>
+        <ul>{sheet.objectives.map((o, i) => <li key={i}><strong>{o.statement}</strong><br /><span className="print-small">{L.evidencePrefix} {o.evidence}</span></li>)}</ul>
       </section>
 
       {sheet.priorKnowledge.length > 0 ? (
         <section className="print-break-avoid">
-          <h2>Before you start</h2>
+          <h2>{L.priorHeading}</h2>
           {sheet.priorKnowledge.map((q) => (
             <div key={q.id} className="print-item">
               <p>{q.question}</p>
-              <AnswerLines count={2} label="Prior knowledge answer" />
+              <AnswerLines count={2} label={L.answerWord} />
             </div>
           ))}
         </section>
       ) : null}
 
       <section>
-        <h2>Why this matters</h2>
+        <h2>{L.whyHeading}</h2>
         <p>{sheet.introduction.hook}</p>
         <p>{sheet.introduction.why}</p>
       </section>
 
       <section>
-        <h2>The explanation</h2>
+        <h2>{L.explanationHeading}</h2>
         {sheet.explanation.map((e, i) => (
           <div key={i} className="print-block">
             <h3>{e.heading}</h3>
@@ -207,7 +209,7 @@ export function WorksheetSheet({ sheet, keyHref }: { sheet: PrintWorksheet; keyH
 
       {sheet.representations.length > 0 ? (
         <section>
-          <h2>Diagrams and representations</h2>
+          <h2>{L.representationsHeading(sheet.representations.length)}</h2>
           {sheet.representations.map((r) => (
             <div key={r.id} className="print-block print-break-avoid">
               {r.figure ? <LessonFigure spec={r.figure.spec} caption={r.figure.caption} /> : null}
@@ -220,27 +222,27 @@ export function WorksheetSheet({ sheet, keyHref }: { sheet: PrintWorksheet; keyH
       ) : null}
 
       <section>
-        <h2>Worked examples</h2>
+        <h2>{L.workedHeading}</h2>
         {sheet.workedExamples.map((w) => (
           <article key={w.id} className="print-block print-break-avoid">
             <p><strong>{w.prompt}</strong></p>
             <ol className="print-steps">
-              {w.steps.map((s, i) => <li key={i}><strong>{s.move}</strong><br /><span className="print-small">Why: {s.why}</span></li>)}
+              {w.steps.map((s, i) => <li key={i}><strong>{s.move}</strong><br /><span className="print-small">{L.whyPrefix} {s.why}</span></li>)}
             </ol>
-            <p className="print-answer-line"><strong>Answer:</strong> {w.answer}</p>
+            <p className="print-answer-line"><strong>{L.answerPrefix}</strong> {w.answer}</p>
           </article>
         ))}
       </section>
 
       {sheet.misconceptions.length > 0 ? (
         <section>
-          <h2>Common mistakes — and why they fail</h2>
+          <h2>{L.misconceptionHeading}</h2>
           {sheet.misconceptions.map((m) => (
             <article key={m.id} className="print-block print-break-avoid">
-              <p><strong>Wrong belief:</strong> {m.belief}</p>
-              <p><strong>Why it fails:</strong> {m.whyItFails}</p>
-              <p><strong>Correct reasoning:</strong> {m.correction}</p>
-              <p className="print-small">Wrong: {m.contrast.wrong} · Right: {m.contrast.right}</p>
+              <p><strong>{L.wrongBeliefPrefix}</strong> {m.belief}</p>
+              <p><strong>{L.whyFailsPrefix}</strong> {m.whyItFails}</p>
+              <p><strong>{L.correctReasoningPrefix}</strong> {m.correction}</p>
+              <p className="print-small">{L.wrongWord}: {m.contrast.wrong} · {L.rightWord}: {m.contrast.right}</p>
             </article>
           ))}
         </section>
@@ -248,12 +250,12 @@ export function WorksheetSheet({ sheet, keyHref }: { sheet: PrintWorksheet; keyH
 
       {sheet.guidedPractice.length > 0 ? (
         <section>
-          <h2>Guided practice</h2>
+          <h2>{L.guidedHeading}</h2>
           {sheet.guidedPractice.map((g) => (
             <article key={g.id} className="print-item">
               <p><strong>{g.prompt}</strong></p>
-              <p className="print-small">Hint: {g.hint}</p>
-              <AnswerLines count={4} label="Guided practice answer" />
+              <p className="print-small">{L.hintPrefix} {g.hint}</p>
+              <AnswerLines count={4} label={L.answerWord} />
             </article>
           ))}
         </section>
@@ -261,20 +263,20 @@ export function WorksheetSheet({ sheet, keyHref }: { sheet: PrintWorksheet; keyH
 
       {sheet.assessment.length > 0 ? (
         <section className="print-page-break">
-          <h2>Assessment</h2>
-          <p className="print-small">Answer every question. Show working where it earns marks. Total: {sheet.assessment.reduce((n, a) => n + a.marks, 0)} marks.</p>
-          {sheet.assessment.map((a) => <WorksheetAssessmentItem key={a.id} item={a} />)}
+          <h2>{L.assessmentHeading}</h2>
+          <p className="print-small">{L.assessmentRule(sheet.assessment.reduce((n, a) => n + a.marks, 0))}</p>
+          {sheet.assessment.map((a) => <WorksheetAssessmentItem key={a.id} item={a} labels={L} />)}
         </section>
       ) : null}
 
       {sheet.transfer.length > 0 ? (
         <section>
-          <h2>Use it in a new situation</h2>
+          <h2>{L.transferHeading(sheet.transfer.length)}</h2>
           {sheet.transfer.map((t) => (
             <article key={t.id} className="print-item">
               <p><strong>{t.prompt}</strong></p>
               <p className="print-small">{t.whyItTransfers}</p>
-              <AnswerLines count={6} label="Transfer answer" />
+              <AnswerLines count={6} label={L.answerWord} />
             </article>
           ))}
         </section>
@@ -282,22 +284,22 @@ export function WorksheetSheet({ sheet, keyHref }: { sheet: PrintWorksheet; keyH
 
       {sheet.retrieval.length > 0 ? (
         <section className="print-break-avoid">
-          <h2>Remember it later</h2>
-          <p className="print-small">These questions are for a later lesson, not today.</p>
+          <h2>{L.retrievalHeading(sheet.retrieval.length)}</h2>
+          <p className="print-small">{L.retrievalNote}</p>
           <ol>{sheet.retrieval.map((r) => <li key={r.id}>{r.prompt} <span className="print-small">({r.when.replace("-", " ")})</span></li>)}</ol>
         </section>
       ) : null}
 
       {sheet.summary.length > 0 ? (
         <section className="print-break-avoid">
-          <h2>Summary</h2>
+          <h2>{L.summaryHeading(sheet.summary.length)}</h2>
           <ul>{sheet.summary.map((s, i) => <li key={i}>{s}</li>)}</ul>
         </section>
       ) : null}
 
       <footer className="print-footer">
         <p>{sheet.provenanceNote}</p>
-        <p className="print-small">Teacher marking guidance: <a href={keyHref}>open the separate answer key</a> (teacher sign-in required).</p>
+        <p className="print-small">{L.markingGuidancePrefix} <a href={keyHref}>{L.openAnswerKey}</a> {L.teacherSignInRequired}</p>
       </footer>
     </div>
   );

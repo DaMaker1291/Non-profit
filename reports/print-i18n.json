@@ -1,0 +1,774 @@
+{
+  "generatedAt": "2026-12-20T03:01:50.474770Z",
+  "kbps": 50,
+  "latencyMs": 300,
+  "rows": [
+    {
+      "lang": "vi",
+      "width": 320,
+      "route": "/print/maths/fractions?lang=vi",
+      "readableMs": 1305,
+      "titleMs": 1305,
+      "loadedMs": 2332,
+      "transfer": 11954,
+      "decoded": 45004,
+      "resources": 1,
+      "js": 0,
+      "htmlLang": "vi",
+      "htmlDir": "ltr",
+      "title": "Phân số",
+      "scrollWidth": 320,
+      "sheetScrollWidth": 278,
+      "sheetClientWidth": 278,
+      "textLength": 13663,
+      "pdfPages": 10,
+      "pdfBytes": 300371,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-vi-320.png"
+    },
+    {
+      "lang": "vi",
+      "width": 360,
+      "route": "/print/maths/fractions?lang=vi",
+      "readableMs": 1317,
+      "titleMs": 1318,
+      "loadedMs": 2136,
+      "transfer": 11420,
+      "decoded": 44575,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "vi",
+      "htmlDir": "ltr",
+      "title": "Phân số",
+      "scrollWidth": 360,
+      "sheetScrollWidth": 318,
+      "sheetClientWidth": 318,
+      "textLength": 13663,
+      "pdfPages": 11,
+      "pdfBytes": 395858,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-vi-360.png"
+    },
+    {
+      "lang": "ar",
+      "width": 320,
+      "route": "/print/maths/fractions?lang=ar",
+      "readableMs": 1313,
+      "titleMs": 1313,
+      "loadedMs": 2535,
+      "transfer": 11780,
+      "decoded": 46640,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "ar",
+      "htmlDir": "rtl",
+      "title": "الكسور",
+      "scrollWidth": 320,
+      "sheetScrollWidth": 278,
+      "sheetClientWidth": 278,
+      "textLength": 11547,
+      "pdfPages": 10,
+      "pdfBytes": 512311,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-ar-320.png"
+    },
+    {
+      "lang": "ar",
+      "width": 360,
+      "route": "/print/maths/fractions?lang=ar",
+      "readableMs": 1307,
+      "titleMs": 1308,
+      "loadedMs": 2534,
+      "transfer": 11780,
+      "decoded": 46640,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "ar",
+      "htmlDir": "rtl",
+      "title": "الكسور",
+      "scrollWidth": 360,
+      "sheetScrollWidth": 318,
+      "sheetClientWidth": 318,
+      "textLength": 11547,
+      "pdfPages": 10,
+      "pdfBytes": 512311,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-ar-360.png"
+    },
+    {
+      "lang": "am",
+      "width": 320,
+      "route": "/print/maths/fractions?lang=am",
+      "readableMs": 1308,
+      "titleMs": 1309,
+      "loadedMs": 2533,
+      "transfer": 12240,
+      "decoded": 49666,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "am",
+      "htmlDir": "ltr",
+      "title": "ክፍልፋዮች",
+      "scrollWidth": 320,
+      "sheetScrollWidth": 278,
+      "sheetClientWidth": 278,
+      "textLength": 9753,
+      "pdfPages": 11,
+      "pdfBytes": 405766,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-am-320.png"
+    },
+    {
+      "lang": "am",
+      "width": 360,
+      "route": "/print/maths/fractions?lang=am",
+      "readableMs": 1296,
+      "titleMs": 1296,
+      "loadedMs": 2511,
+      "transfer": 12240,
+      "decoded": 49666,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "am",
+      "htmlDir": "ltr",
+      "title": "ክፍልፋዮች",
+      "scrollWidth": 360,
+      "sheetScrollWidth": 318,
+      "sheetClientWidth": 318,
+      "textLength": 9753,
+      "pdfPages": 11,
+      "pdfBytes": 405766,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-am-360.png"
+    },
+    {
+      "lang": "bn",
+      "width": 320,
+      "route": "/print/maths/fractions?lang=bn",
+      "readableMs": 1304,
+      "titleMs": 1305,
+      "loadedMs": 2537,
+      "transfer": 11791,
+      "decoded": 57514,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "bn",
+      "htmlDir": "ltr",
+      "title": "ভগ্নাংশ",
+      "scrollWidth": 320,
+      "sheetScrollWidth": 278,
+      "sheetClientWidth": 278,
+      "textLength": 12357,
+      "pdfPages": 10,
+      "pdfBytes": 498534,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-bn-320.png"
+    },
+    {
+      "lang": "bn",
+      "width": 360,
+      "route": "/print/maths/fractions?lang=bn",
+      "readableMs": 1316,
+      "titleMs": 1317,
+      "loadedMs": 2540,
+      "transfer": 11791,
+      "decoded": 57514,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "bn",
+      "htmlDir": "ltr",
+      "title": "ভগ্নাংশ",
+      "scrollWidth": 360,
+      "sheetScrollWidth": 318,
+      "sheetClientWidth": 318,
+      "textLength": 12357,
+      "pdfPages": 10,
+      "pdfBytes": 498534,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-bn-360.png"
+    },
+    {
+      "lang": "es",
+      "width": 320,
+      "route": "/print/maths/fractions?lang=es",
+      "readableMs": 1307,
+      "titleMs": 1308,
+      "loadedMs": 2128,
+      "transfer": 10945,
+      "decoded": 41656,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "es",
+      "htmlDir": "ltr",
+      "title": "Fracciones",
+      "scrollWidth": 320,
+      "sheetScrollWidth": 278,
+      "sheetClientWidth": 278,
+      "textLength": 14818,
+      "pdfPages": 12,
+      "pdfBytes": 374360,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-es-320.png"
+    },
+    {
+      "lang": "es",
+      "width": 360,
+      "route": "/print/maths/fractions?lang=es",
+      "readableMs": 1310,
+      "titleMs": 1311,
+      "loadedMs": 2131,
+      "transfer": 10945,
+      "decoded": 41656,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "es",
+      "htmlDir": "ltr",
+      "title": "Fracciones",
+      "scrollWidth": 360,
+      "sheetScrollWidth": 318,
+      "sheetClientWidth": 318,
+      "textLength": 14818,
+      "pdfPages": 12,
+      "pdfBytes": 374360,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-es-360.png"
+    },
+    {
+      "lang": "fr",
+      "width": 320,
+      "route": "/print/maths/fractions?lang=fr",
+      "readableMs": 1307,
+      "titleMs": 1308,
+      "loadedMs": 2117,
+      "transfer": 11045,
+      "decoded": 42494,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "fr",
+      "htmlDir": "ltr",
+      "title": "Fractions",
+      "scrollWidth": 320,
+      "sheetScrollWidth": 278,
+      "sheetClientWidth": 278,
+      "textLength": 15295,
+      "pdfPages": 12,
+      "pdfBytes": 375885,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-fr-320.png"
+    },
+    {
+      "lang": "fr",
+      "width": 360,
+      "route": "/print/maths/fractions?lang=fr",
+      "readableMs": 1287,
+      "titleMs": 1287,
+      "loadedMs": 2300,
+      "transfer": 11045,
+      "decoded": 42494,
+      "resources": 0,
+      "js": 0,
+      "htmlLang": "fr",
+      "htmlDir": "ltr",
+      "title": "Fractions",
+      "scrollWidth": 360,
+      "sheetScrollWidth": 318,
+      "sheetClientWidth": 318,
+      "textLength": 15295,
+      "pdfPages": 12,
+      "pdfBytes": 375885,
+      "screenshot": "screenshots/print-i18n-2026-12-20/fractions-fr-360.png"
+    }
+  ],
+  "untranslated": {
+    "languages": [
+      "vi",
+      "ar",
+      "am",
+      "bn",
+      "es",
+      "fr",
+      "ha",
+      "hi",
+      "id",
+      "pt",
+      "sw"
+    ],
+    "translatedConceptIds": [
+      "place-value",
+      "multiplication",
+      "negatives",
+      "fractions",
+      "fraction-ops",
+      "factors-primes",
+      "decimals",
+      "percentages",
+      "order-ops",
+      "indices-intro",
+      "algebra-expressions",
+      "algebra-expand",
+      "linear-equations",
+      "coordinates",
+      "straight-lines",
+      "quadratics",
+      "surds",
+      "completing-square",
+      "electricity-circuits",
+      "moles-calcs",
+      "equations-stoich",
+      "energy-changes",
+      "cells",
+      "photosynthesis"
+    ],
+    "translatedCountPerLanguage": 24,
+    "untranslatedCountPerLanguage": 112,
+    "note": "Every one of the 11 teaching languages has the same 24 translated lessons; the remaining authored lessons stay English.",
+    "lessons": {
+      "acids-bases": {
+        "subject": "chemistry",
+        "title": "Acids, bases & salts"
+      },
+      "addition": {
+        "subject": "maths",
+        "title": "Addition"
+      },
+      "ai-basics": {
+        "subject": "computing",
+        "title": "AI & machine learning"
+      },
+      "algebraic-fractions": {
+        "subject": "maths",
+        "title": "Algebraic fractions"
+      },
+      "algorithms-search": {
+        "subject": "computing",
+        "title": "Searching algorithms"
+      },
+      "algorithms-sort": {
+        "subject": "computing",
+        "title": "Sorting algorithms"
+      },
+      "analysis-tests": {
+        "subject": "chemistry",
+        "title": "Chemical analysis"
+      },
+      "angles-lines": {
+        "subject": "maths",
+        "title": "Angles & polygons"
+      },
+      "area-perimeter": {
+        "subject": "maths",
+        "title": "Area & perimeter"
+      },
+      "astrophysics": {
+        "subject": "physics",
+        "title": "Space & astrophysics"
+      },
+      "atoms-elements": {
+        "subject": "chemistry",
+        "title": "Atoms & elements"
+      },
+      "atoms-nucleus": {
+        "subject": "physics",
+        "title": "Atomic structure"
+      },
+      "averages": {
+        "subject": "maths",
+        "title": "Averages & spread"
+      },
+      "bearings": {
+        "subject": "maths",
+        "title": "Bearings & navigation"
+      },
+      "binary-data": {
+        "subject": "computing",
+        "title": "Binary & data representation"
+      },
+      "binomial": {
+        "subject": "maths",
+        "title": "Binomial expansion"
+      },
+      "biodiversity": {
+        "subject": "biology",
+        "title": "Biodiversity & human impact"
+      },
+      "bounds": {
+        "subject": "maths",
+        "title": "Error bounds & limits of accuracy"
+      },
+      "breathing-gas": {
+        "subject": "biology",
+        "title": "Gas exchange"
+      },
+      "calculus-diff": {
+        "subject": "maths",
+        "title": "Differentiation"
+      },
+      "calculus-int": {
+        "subject": "maths",
+        "title": "Integration"
+      },
+      "circle-area-arc": {
+        "subject": "maths",
+        "title": "Arcs, sectors & circles"
+      },
+      "circle-geometry-adv": {
+        "subject": "maths",
+        "title": "Advanced circle geometry"
+      },
+      "circle-theorems": {
+        "subject": "maths",
+        "title": "Circle theorems"
+      },
+      "circulation": {
+        "subject": "biology",
+        "title": "Circulatory system"
+      },
+      "complexity": {
+        "subject": "computing",
+        "title": "Computational thinking & Big-O"
+      },
+      "compounds-mixtures": {
+        "subject": "chemistry",
+        "title": "Compounds & mixtures"
+      },
+      "conditionals": {
+        "subject": "computing",
+        "title": "Conditionals"
+      },
+      "covalent-bonding": {
+        "subject": "chemistry",
+        "title": "Covalent bonding"
+      },
+      "cybersecurity": {
+        "subject": "computing",
+        "title": "Cybersecurity"
+      },
+      "data-charts": {
+        "subject": "maths",
+        "title": "Data representation"
+      },
+      "databases-sql": {
+        "subject": "computing",
+        "title": "Databases"
+      },
+      "dictionaries": {
+        "subject": "computing",
+        "title": "Dictionaries & hashing"
+      },
+      "diffusion": {
+        "subject": "biology",
+        "title": "Diffusion, osmosis & transport"
+      },
+      "digestion": {
+        "subject": "biology",
+        "title": "Digestion"
+      },
+      "division": {
+        "subject": "maths",
+        "title": "Division"
+      },
+      "ecosystems": {
+        "subject": "biology",
+        "title": "Ecosystems & cycles"
+      },
+      "electrolysis": {
+        "subject": "chemistry",
+        "title": "Electrolysis"
+      },
+      "electron-shells": {
+        "subject": "chemistry",
+        "title": "Electron configuration"
+      },
+      "em-induction": {
+        "subject": "physics",
+        "title": "Electromagnetic induction"
+      },
+      "energy-conservation": {
+        "subject": "physics",
+        "title": "Energy"
+      },
+      "enzymes": {
+        "subject": "biology",
+        "title": "Enzymes"
+      },
+      "equilibria": {
+        "subject": "chemistry",
+        "title": "Reversible reactions & equilibrium"
+      },
+      "evolution": {
+        "subject": "biology",
+        "title": "Evolution & selection"
+      },
+      "financial-maths": {
+        "subject": "maths",
+        "title": "Financial mathematics"
+      },
+      "forces-basics": {
+        "subject": "physics",
+        "title": "Forces"
+      },
+      "functions": {
+        "subject": "maths",
+        "title": "Functions & notation"
+      },
+      "functions-code": {
+        "subject": "computing",
+        "title": "Functions & decomposition"
+      },
+      "genetics": {
+        "subject": "biology",
+        "title": "Genetics & inheritance"
+      },
+      "gravity-fields": {
+        "subject": "physics",
+        "title": "Gravity & orbits"
+      },
+      "growth-decay": {
+        "subject": "maths",
+        "title": "Exponential growth & decay"
+      },
+      "hormones": {
+        "subject": "biology",
+        "title": "Hormones & homeostasis"
+      },
+      "immune-health": {
+        "subject": "biology",
+        "title": "Health, disease & immunity"
+      },
+      "inequalities": {
+        "subject": "maths",
+        "title": "Inequalities"
+      },
+      "ionic-bonding": {
+        "subject": "chemistry",
+        "title": "Ionic bonding"
+      },
+      "iteration": {
+        "subject": "maths",
+        "title": "Numerical iteration"
+      },
+      "kinematics": {
+        "subject": "maths",
+        "title": "Kinematics"
+      },
+      "light-optics": {
+        "subject": "physics",
+        "title": "Light & optics"
+      },
+      "lists-arrays": {
+        "subject": "computing",
+        "title": "Lists & arrays"
+      },
+      "loci-constructions": {
+        "subject": "maths",
+        "title": "Loci & constructions"
+      },
+      "logic-maths": {
+        "subject": "maths",
+        "title": "Logic & truth tables"
+      },
+      "logs": {
+        "subject": "maths",
+        "title": "Logarithms"
+      },
+      "loops": {
+        "subject": "computing",
+        "title": "Loops"
+      },
+      "magnetism": {
+        "subject": "physics",
+        "title": "Magnetism"
+      },
+      "matrices-intro": {
+        "subject": "maths",
+        "title": "Matrices"
+      },
+      "metallic-bonding": {
+        "subject": "chemistry",
+        "title": "Metals & alloys"
+      },
+      "microscopy": {
+        "subject": "biology",
+        "title": "Microscopy"
+      },
+      "mixture-problems": {
+        "subject": "maths",
+        "title": "Word problems & modelling"
+      },
+      "momentum": {
+        "subject": "physics",
+        "title": "Momentum & collisions"
+      },
+      "motion-graphs": {
+        "subject": "physics",
+        "title": "Motion"
+      },
+      "nervous-system": {
+        "subject": "biology",
+        "title": "Nervous system"
+      },
+      "networks": {
+        "subject": "computing",
+        "title": "Networks & the internet"
+      },
+      "newton-laws": {
+        "subject": "physics",
+        "title": "Newton's laws"
+      },
+      "number-bases": {
+        "subject": "maths",
+        "title": "Number bases & binary"
+      },
+      "organic-intro": {
+        "subject": "chemistry",
+        "title": "Organic chemistry"
+      },
+      "periodic-table": {
+        "subject": "chemistry",
+        "title": "The periodic table"
+      },
+      "polynomials": {
+        "subject": "maths",
+        "title": "Polynomials & factor theorem"
+      },
+      "pressure-fluids": {
+        "subject": "physics",
+        "title": "Pressure & density"
+      },
+      "probability-basics": {
+        "subject": "maths",
+        "title": "Probability"
+      },
+      "proof": {
+        "subject": "maths",
+        "title": "Proof & reasoning"
+      },
+      "proportion": {
+        "subject": "maths",
+        "title": "Proportion"
+      },
+      "proportional-graphs": {
+        "subject": "maths",
+        "title": "Proportional graphs"
+      },
+      "pythagoras": {
+        "subject": "maths",
+        "title": "Pythagoras' theorem"
+      },
+      "quadratic-graphs": {
+        "subject": "maths",
+        "title": "Quadratic graphs"
+      },
+      "radioactivity": {
+        "subject": "physics",
+        "title": "Radioactivity"
+      },
+      "rates-reaction": {
+        "subject": "chemistry",
+        "title": "Rates of reaction"
+      },
+      "ratio": {
+        "subject": "maths",
+        "title": "Ratio"
+      },
+      "recursion": {
+        "subject": "computing",
+        "title": "Recursion"
+      },
+      "respiration": {
+        "subject": "biology",
+        "title": "Respiration"
+      },
+      "rounding": {
+        "subject": "maths",
+        "title": "Rounding & estimation"
+      },
+      "scatter-correlation": {
+        "subject": "maths",
+        "title": "Correlation & regression basics"
+      },
+      "sequences": {
+        "subject": "maths",
+        "title": "Sequences"
+      },
+      "sets-venn": {
+        "subject": "maths",
+        "title": "Sets & Venn diagrams"
+      },
+      "sim-equations-quad": {
+        "subject": "maths",
+        "title": "Simultaneous with quadratics"
+      },
+      "simultaneous": {
+        "subject": "maths",
+        "title": "Simultaneous equations"
+      },
+      "sound-acoustics": {
+        "subject": "physics",
+        "title": "Sound"
+      },
+      "standard-form": {
+        "subject": "maths",
+        "title": "Standard form"
+      },
+      "statistics-data": {
+        "subject": "computing",
+        "title": "Data analysis & statistics"
+      },
+      "subtraction": {
+        "subject": "maths",
+        "title": "Subtraction"
+      },
+      "thermal-physics": {
+        "subject": "physics",
+        "title": "Thermal physics"
+      },
+      "transformations": {
+        "subject": "maths",
+        "title": "Transformations"
+      },
+      "tree-diagrams": {
+        "subject": "maths",
+        "title": "Tree diagrams & combined events"
+      },
+      "trig-identity": {
+        "subject": "maths",
+        "title": "Trig identities & graphs"
+      },
+      "trig-ratios": {
+        "subject": "maths",
+        "title": "Trigonometry"
+      },
+      "trig-rule": {
+        "subject": "maths",
+        "title": "Sine & cosine rules"
+      },
+      "variables": {
+        "subject": "computing",
+        "title": "Variables & types"
+      },
+      "vectors": {
+        "subject": "maths",
+        "title": "Vectors"
+      },
+      "volume": {
+        "subject": "maths",
+        "title": "Volume & surface area"
+      },
+      "waves-basics": {
+        "subject": "physics",
+        "title": "Waves"
+      },
+      "web-stack": {
+        "subject": "computing",
+        "title": "How the web works"
+      },
+      "what-is-code": {
+        "subject": "computing",
+        "title": "What is code?"
+      },
+      "work-power": {
+        "subject": "physics",
+        "title": "Work, power & efficiency"
+      }
+    },
+    "fallbackCheck": {
+      "route": "/print/physics/motion-graphs?lang=vi",
+      "htmlLang": "en",
+      "title": "Motion",
+      "status": 200
+    },
+    "englishUnchangedCheck": {
+      "defaultEqualsLangEn": true
+    }
+  }
+}

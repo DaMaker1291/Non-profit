@@ -134,4 +134,37 @@ h1{overflow-wrap:break-word}
 @container (max-width:280px){
   .authored-figure[data-figure="scatter"] svg text{font-size:20px}
 }
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.eyebrow::before{content:"";flex:0 0 auto;width:3px;height:14px;border-radius:1px;background:var(--ui-strong)}
+.lede{font-family:var(--font-read);font-size:clamp(17px,1.7vw,19px);line-height:1.65;color:var(--text-soft);max-width:68ch;margin:0 0 var(--s3);text-wrap:pretty}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:var(--s3);box-shadow:var(--shadow-1)}
+.card.soft{background:var(--surface-sunken);box-shadow:none}
+.lesson-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.lesson-list li{font-size:.9375rem;line-height:1.5}
+.guide-context{border-left:4px solid #222;padding:7px 10px;margin:10px 0 4px;font-size:10.5pt;background:#f4f5f4}
+.guide-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:10.5pt}
+.guide-table th,.guide-table td{border:1px solid #555;padding:7px 8px;text-align:left;vertical-align:top}
+.guide-table th{background:#f0f2f0;font-weight:700}
+.guide-table td:first-child{width:44px;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.guide-table td:nth-child(2){width:22%}
+.guide-groups td:first-child{width:15%}
+.guide-groups td:nth-child(2){width:20%}
+.teacher-guide section{break-inside:auto}
+.teacher-guide .guide-table tr{break-inside:avoid}
+.print-sheet .guide-context,.print-sheet .guide-table{color:#111}
+@media (max-width:640px){
+  .print-sheet .guide-table td:first-child{white-space:normal}
+  .guide-table th:nth-child(1){width:16%}
+  .guide-table th:nth-child(2){width:26%}
+  .guide-groups th:nth-child(1){width:20%}
+  .guide-groups th:nth-child(2){width:20%}
+  .guide-groups th:nth-child(3){width:36%}
+  .card{padding:16px}
+}
+@media print{
+  .toolbar,.eyebrow{display:none !important}
+  .print-sheet .guide-table th,.print-sheet .guide-table td{border-color:#555}
+}
 `;

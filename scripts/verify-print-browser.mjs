@@ -187,7 +187,7 @@ try {
     }
     if (r.name === "physics-motion-plot") {
       check(r.figures > 0, `${r.name}: the plot grid is printed (${r.figures})`);
-      check(/Plot the cyclist/i.test(r.text) && /read the velocity/i.test(r.text),
+      check(/A cyclist[\u2019']s velocity[\u2013-]time graph/i.test(r.text) && /Read the velocity at 3 s/i.test(r.text),
         `${r.name}: the plot and read-off instructions are on the pupil sheet`);
     }
     if (r.name === "chemistry-rates-practical") {

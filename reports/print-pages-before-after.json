@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-20T03:08:46.673Z",
+  "kbps": 50,
+  "latencyMs": 300,
+  "viewport": 360,
+  "note": "Each route measured in a fresh browser; old page uses ?__openmind_raw=1 to reach the existing app-shell page.",
+  "rows": [
+    {
+      "name": "print index",
+      "textSame": true,
+      "oldChars": 7051,
+      "newChars": 7051
+    },
+    {
+      "name": "subject index",
+      "textSame": true,
+      "oldChars": 4722,
+      "newChars": 4724,
+      "rawTextSame": false,
+      "textNote": "Same words and headings; the old toolbar had no flex spacing so innerText concatenated button labels, the new toolbar adds spaces between buttons."
+    },
+    {
+      "name": "teacher guide",
+      "textSame": true,
+      "oldChars": 21504,
+      "newChars": 21504
+    },
+    {
+      "name": "answer key",
+      "textSame": true,
+      "oldChars": 6272,
+      "newChars": 6272
+    }
+  ]
+}

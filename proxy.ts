@@ -14,19 +14,31 @@ import { NextResponse, type NextRequest } from "next/server";
 // /print/<subject>/<concept> is a printable document, not an app screen. It is
 // served as one self-contained HTML document from the same worksheet component
 // by app/api/print-sheet/[subject]/[concept]/route.ts, so a 2G learner does not
-// download the app shell or React runtime. Only the exact three-segment pupil
-// worksheet is rewritten; /key, /guide and /all keep the normal app shell.
+// download the app shell or React runtime.
+//
+// The print index, subject index, subject pack, teacher guide and answer key
+// are also plain HTML documents, served by app/api/print-pages/[[...path]].
+// `/print/right-level` and its key keep the normal app route.
 export function proxy(req: NextRequest) {
   if (req.nextUrl.searchParams.has("__openmind_raw")) {
     return NextResponse.next();
   }
   const url = req.nextUrl.clone();
-  if (url.pathname.startsWith("/print/")) {
+  if (url.pathname === "/print" || url.pathname.startsWith("/print/")) {
     const parts = url.pathname.split("/").filter(Boolean);
-    // `/all` is a subject pack and `right-level` is a plan, not a single
-    // worksheet; both keep the normal app route.
-    if (parts.length === 3 && parts[1] !== "right-level" && parts[2] !== "all") {
+    if (parts[1] === "right-level") {
+      return NextResponse.next();
+    }
+    if (parts.length === 3 && parts[2] !== "all") {
       url.pathname = `/api/print-sheet/${parts[1]}/${parts[2]}`;
+      return NextResponse.rewrite(url);
+    }
+    if (parts.length === 1 || parts.length === 2 || (parts.length === 3 && parts[2] === "all")) {
+      url.pathname = `/api/print-pages${parts.length > 1 ? `/${parts.slice(1).join("/")}` : ""}`;
+      return NextResponse.rewrite(url);
+    }
+    if (parts.length === 4 && (parts[3] === "guide" || parts[3] === "key")) {
+      url.pathname = `/api/print-pages/${parts[1]}/${parts[2]}/${parts[3]}`;
       return NextResponse.rewrite(url);
     }
     return NextResponse.next();
@@ -36,5 +48,5 @@ export function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/concepts/:concept", "/print/:subject/:concept"],
+  matcher: ["/concepts/:concept", "/print", "/print/:path*"],
 };
