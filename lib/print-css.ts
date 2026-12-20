@@ -156,11 +156,13 @@ h1{overflow-wrap:break-word}
 .print-sheet .guide-context,.print-sheet .guide-table{color:#111}
 @media (max-width:640px){
   .print-sheet .guide-table td:first-child{white-space:normal}
-  .guide-table th:nth-child(1){width:16%}
-  .guide-table th:nth-child(2){width:26%}
-  .guide-groups th:nth-child(1){width:20%}
-  .guide-groups th:nth-child(2){width:20%}
-  .guide-groups th:nth-child(3){width:36%}
+  .print-sheet .guide-table{font-size:9.5pt}
+  .print-sheet .guide-table th,.print-sheet .guide-table td{overflow-wrap:break-word;word-break:normal}
+  .guide-table th:nth-child(1),.guide-table td:nth-child(1){width:46px}
+  .guide-table th:nth-child(2),.guide-table td:nth-child(2){width:32%}
+  .guide-groups th:nth-child(1),.guide-groups td:nth-child(1){width:21%}
+  .guide-groups th:nth-child(2),.guide-groups td:nth-child(2){width:21%}
+  .guide-groups th:nth-child(3),.guide-groups td:nth-child(3){width:36%}
   .card{padding:16px}
 }
 @media print{

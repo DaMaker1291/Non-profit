@@ -1,0 +1,729 @@
+{
+  "generatedAt": "2026-12-20T03:43:11.403Z",
+  "base": "http://127.0.0.1:4181",
+  "live": false,
+  "results": [
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions?lang=vi",
+      "lang": "vi",
+      "kind": "worksheet",
+      "width": 360,
+      "elapsedMs": 2334,
+      "screenshot": "vi-worksheet-360.png",
+      "second": null,
+      "dir": "ltr",
+      "scrollWidth": 360,
+      "sheetScroll": 318,
+      "sheetClient": 318,
+      "fcp": 1244,
+      "dcl": 2175,
+      "load": 2176,
+      "transfer": 11523,
+      "scripts": 0,
+      "h1": "Phân số",
+      "headings": [
+        "Sau bài học, bạn có thể",
+        "Trước khi bắt đầu",
+        "Vì sao",
+        "Ý tưởng, từng bước một"
+      ],
+      "toolbar": [
+        "Quay lại",
+        "Print / save as PDF",
+        "Teacher guide",
+        "Teacher answer key",
+        "Chế độ giáo viên / nhóm"
+      ],
+      "sample": "OPENMIND · PHIẾU BÀI TẬP CÓ THỂ IN Phân số Toán · Toán GCSE, số: phân số · THCS đến GCSE Nền tảng · Phiên bản 1.1.1 · bản nháp Name: ______________________________ Class: ______________ Date: ______________ Sau bài học, bạn có thể Xác định "
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions?lang=vi",
+      "lang": "vi",
+      "kind": "worksheet",
+      "width": 320,
+      "elapsedMs": 2359,
+      "screenshot": "vi-worksheet-320.png",
+      "second": null,
+      "dir": "ltr",
+      "scrollWidth": 320,
+      "sheetScroll": 278,
+      "sheetClient": 278,
+      "fcp": 1244,
+      "dcl": 2188,
+      "load": 2190,
+      "transfer": 11523,
+      "scripts": 0,
+      "h1": "Phân số",
+      "headings": [
+        "Sau bài học, bạn có thể",
+        "Trước khi bắt đầu",
+        "Vì sao",
+        "Ý tưởng, từng bước một"
+      ],
+      "toolbar": [
+        "Quay lại",
+        "Print / save as PDF",
+        "Teacher guide",
+        "Teacher answer key",
+        "Chế độ giáo viên / nhóm"
+      ],
+      "sample": "OPENMIND · PHIẾU BÀI TẬP CÓ THỂ IN Phân số Toán · Toán GCSE, số: phân số · THCS đến GCSE Nền tảng · Phiên bản 1.1.1 · bản nháp Name: ______________________________ Class: ______________ Date: ______________ Sau bài học, bạn có thể Xác định "
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions/guide?lang=vi",
+      "lang": "vi",
+      "kind": "guide",
+      "width": 360,
+      "elapsedMs": 2743,
+      "screenshot": "vi-guide-360.png",
+      "second": "vi-guide-360-lower.png",
+      "dir": "ltr",
+      "scrollWidth": 360,
+      "sheetScroll": 318,
+      "sheetClient": 318,
+      "fcp": 1228,
+      "dcl": 2663,
+      "load": 2663,
+      "transfer": 13226,
+      "scripts": 0,
+      "h1": "Phân số",
+      "headings": [
+        "Tổng quan bài học",
+        "Before the lesson",
+        "Board plan",
+        "Suggested run of show — 40 minutes"
+      ],
+      "toolbar": [
+        "Phiếu bài tập có thể in",
+        "Answer key",
+        "Chế độ giáo viên / nhóm",
+        "Print / save guide as PDF"
+      ],
+      "sample": "OPENMIND · TEACHER GUIDE · NOT FOR PUPILS Phân số Toán · Toán GCSE, số: phân số · THCS đến GCSE Nền tảng · Phiên bản 1.1.1 · bản nháp Classroom condition: Shared devices. One device per group, rotated between pupils. Tổng quan bài học Xác đ"
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions/guide?lang=vi",
+      "lang": "vi",
+      "kind": "guide",
+      "width": 320,
+      "elapsedMs": 2574,
+      "screenshot": "vi-guide-320.png",
+      "second": "vi-guide-320-lower.png",
+      "dir": "ltr",
+      "scrollWidth": 320,
+      "sheetScroll": 278,
+      "sheetClient": 278,
+      "fcp": 1064,
+      "dcl": 2486,
+      "load": 2486,
+      "transfer": 13226,
+      "scripts": 0,
+      "h1": "Phân số",
+      "headings": [
+        "Tổng quan bài học",
+        "Before the lesson",
+        "Board plan",
+        "Suggested run of show — 40 minutes"
+      ],
+      "toolbar": [
+        "Phiếu bài tập có thể in",
+        "Answer key",
+        "Chế độ giáo viên / nhóm",
+        "Print / save guide as PDF"
+      ],
+      "sample": "OPENMIND · TEACHER GUIDE · NOT FOR PUPILS Phân số Toán · Toán GCSE, số: phân số · THCS đến GCSE Nền tảng · Phiên bản 1.1.1 · bản nháp Classroom condition: Shared devices. One device per group, rotated between pupils. Tổng quan bài học Xác đ"
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions?lang=ar",
+      "lang": "ar",
+      "kind": "worksheet",
+      "width": 360,
+      "elapsedMs": 2408,
+      "screenshot": "ar-worksheet-360.png",
+      "second": null,
+      "dir": "rtl",
+      "scrollWidth": 360,
+      "sheetScroll": 318,
+      "sheetClient": 318,
+      "fcp": 1116,
+      "dcl": 2289,
+      "load": 2290,
+      "transfer": 11860,
+      "scripts": 0,
+      "h1": "الكسور",
+      "headings": [
+        "في النهاية ستستطيع",
+        "قبل أن تبدأ",
+        "لماذا",
+        "الفكرة خطوة بخطوة"
+      ],
+      "toolbar": [
+        "رجوع",
+        "طباعة",
+        "Teacher guide",
+        "مفتاح الإجابات",
+        "وضع المعلم / المجموعة"
+      ],
+      "sample": "OPENMIND · ورقة عمل للطباعة الكسور الرياضيات · الرياضيات، العدد: الكسور · من المرحلة الإعدادية إلى ⁦GCSE⁩ الأساسي · الإصدار 1.1.1 · مسودة اسمك: ______________________________ اسم الصف: ______________ Date: ______________ في النهاية ستستطيع "
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions?lang=ar",
+      "lang": "ar",
+      "kind": "worksheet",
+      "width": 320,
+      "elapsedMs": 2589,
+      "screenshot": "ar-worksheet-320.png",
+      "second": null,
+      "dir": "rtl",
+      "scrollWidth": 320,
+      "sheetScroll": 278,
+      "sheetClient": 278,
+      "fcp": 1272,
+      "dcl": 2464,
+      "load": 2464,
+      "transfer": 11860,
+      "scripts": 0,
+      "h1": "الكسور",
+      "headings": [
+        "في النهاية ستستطيع",
+        "قبل أن تبدأ",
+        "لماذا",
+        "الفكرة خطوة بخطوة"
+      ],
+      "toolbar": [
+        "رجوع",
+        "طباعة",
+        "Teacher guide",
+        "مفتاح الإجابات",
+        "وضع المعلم / المجموعة"
+      ],
+      "sample": "OPENMIND · ورقة عمل للطباعة الكسور الرياضيات · الرياضيات، العدد: الكسور · من المرحلة الإعدادية إلى ⁦GCSE⁩ الأساسي · الإصدار 1.1.1 · مسودة اسمك: ______________________________ اسم الصف: ______________ Date: ______________ في النهاية ستستطيع "
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions/guide?lang=ar",
+      "lang": "ar",
+      "kind": "guide",
+      "width": 360,
+      "elapsedMs": 2801,
+      "screenshot": "ar-guide-360.png",
+      "second": "ar-guide-360-lower.png",
+      "dir": "rtl",
+      "scrollWidth": 360,
+      "sheetScroll": 318,
+      "sheetClient": 318,
+      "fcp": 1280,
+      "dcl": 2698,
+      "load": 2698,
+      "transfer": 13438,
+      "scripts": 0,
+      "h1": "الكسور",
+      "headings": [
+        "نظرة عامة على الدرس",
+        "Before the lesson",
+        "Board plan",
+        "Suggested run of show — 40 minutes"
+      ],
+      "toolbar": [
+        "ورقة عمل للطباعة",
+        "مفتاح الإجابات",
+        "وضع المعلم / المجموعة",
+        "Print / save guide as PDF"
+      ],
+      "sample": "OPENMIND · TEACHER GUIDE · NOT FOR PUPILS الكسور الرياضيات · الرياضيات، العدد: الكسور · من المرحلة الإعدادية إلى ⁦GCSE⁩ الأساسي · الإصدار 1.1.1 · مسودة Classroom condition: Shared devices. One device per group, rotated between pupils. نظرة "
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions/guide?lang=ar",
+      "lang": "ar",
+      "kind": "guide",
+      "width": 320,
+      "elapsedMs": 2586,
+      "screenshot": "ar-guide-320.png",
+      "second": "ar-guide-320-lower.png",
+      "dir": "rtl",
+      "scrollWidth": 320,
+      "sheetScroll": 278,
+      "sheetClient": 278,
+      "fcp": 1060,
+      "dcl": 2488,
+      "load": 2488,
+      "transfer": 13438,
+      "scripts": 0,
+      "h1": "الكسور",
+      "headings": [
+        "نظرة عامة على الدرس",
+        "Before the lesson",
+        "Board plan",
+        "Suggested run of show — 40 minutes"
+      ],
+      "toolbar": [
+        "ورقة عمل للطباعة",
+        "مفتاح الإجابات",
+        "وضع المعلم / المجموعة",
+        "Print / save guide as PDF"
+      ],
+      "sample": "OPENMIND · TEACHER GUIDE · NOT FOR PUPILS الكسور الرياضيات · الرياضيات، العدد: الكسور · من المرحلة الإعدادية إلى ⁦GCSE⁩ الأساسي · الإصدار 1.1.1 · مسودة Classroom condition: Shared devices. One device per group, rotated between pupils. نظرة "
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions?lang=am",
+      "lang": "am",
+      "kind": "worksheet",
+      "width": 360,
+      "elapsedMs": 2400,
+      "screenshot": "am-worksheet-360.png",
+      "second": null,
+      "dir": "ltr",
+      "scrollWidth": 360,
+      "sheetScroll": 318,
+      "sheetClient": 318,
+      "fcp": 1100,
+      "dcl": 2264,
+      "load": 2265,
+      "transfer": 12347,
+      "scripts": 0,
+      "h1": "ክፍልፋዮች",
+      "headings": [
+        "እስከመጨረሻው ማድረግ የሚችሉት",
+        "ከመጀመርዎ በፊት",
+        "ለምን",
+        "ሐሳቡ ደረጃ በደረጃ"
+      ],
+      "toolbar": [
+        "በስተኋላ",
+        "Print / save as PDF",
+        "Teacher guide",
+        "Teacher answer key",
+        "በመምህር የሚመራ / የቡድን ሁኔታ"
+      ],
+      "sample": "OPENMIND · ሊታተም የሚችል የሥራ ወረቀት ክፍልፋዮች ሂሳብ · የጂሲኤስኢ ሂሳብ፣ ቁጥር፡ ክፍልፋዮች · ቁልፍ ደረጃ 3 ወደ ፋውንዴሽን GCSE · ስሪት 1.1.1 · ረቂቅ Name: ______________________________ Class: ______________ Date: ______________ እስከመጨረሻው ማድረግ የሚችሉት ከሁለት ጥቂቶቹ የትኛው ትልቅ እንደሆነ ወስን"
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions?lang=am",
+      "lang": "am",
+      "kind": "worksheet",
+      "width": 320,
+      "elapsedMs": 2578,
+      "screenshot": "am-worksheet-320.png",
+      "second": null,
+      "dir": "ltr",
+      "scrollWidth": 320,
+      "sheetScroll": 278,
+      "sheetClient": 278,
+      "fcp": 1248,
+      "dcl": 2444,
+      "load": 2444,
+      "transfer": 12347,
+      "scripts": 0,
+      "h1": "ክፍልፋዮች",
+      "headings": [
+        "እስከመጨረሻው ማድረግ የሚችሉት",
+        "ከመጀመርዎ በፊት",
+        "ለምን",
+        "ሐሳቡ ደረጃ በደረጃ"
+      ],
+      "toolbar": [
+        "በስተኋላ",
+        "Print / save as PDF",
+        "Teacher guide",
+        "Teacher answer key",
+        "በመምህር የሚመራ / የቡድን ሁኔታ"
+      ],
+      "sample": "OPENMIND · ሊታተም የሚችል የሥራ ወረቀት ክፍልፋዮች ሂሳብ · የጂሲኤስኢ ሂሳብ፣ ቁጥር፡ ክፍልፋዮች · ቁልፍ ደረጃ 3 ወደ ፋውንዴሽን GCSE · ስሪት 1.1.1 · ረቂቅ Name: ______________________________ Class: ______________ Date: ______________ እስከመጨረሻው ማድረግ የሚችሉት ከሁለት ጥቂቶቹ የትኛው ትልቅ እንደሆነ ወስን"
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions/guide?lang=am",
+      "lang": "am",
+      "kind": "guide",
+      "width": 360,
+      "elapsedMs": 2814,
+      "screenshot": "am-guide-360.png",
+      "second": "am-guide-360-lower.png",
+      "dir": "ltr",
+      "scrollWidth": 360,
+      "sheetScroll": 318,
+      "sheetClient": 318,
+      "fcp": 1280,
+      "dcl": 2700,
+      "load": 2701,
+      "transfer": 13912,
+      "scripts": 0,
+      "h1": "ክፍልፋዮች",
+      "headings": [
+        "የትምህርቱ አጠቃላይ እይታ",
+        "Before the lesson",
+        "Board plan",
+        "Suggested run of show — 40 minutes"
+      ],
+      "toolbar": [
+        "ሊታተም የሚችል የሥራ ወረቀት",
+        "Answer key",
+        "በመምህር የሚመራ / የቡድን ሁኔታ",
+        "Print / save guide as PDF"
+      ],
+      "sample": "OPENMIND · TEACHER GUIDE · NOT FOR PUPILS ክፍልፋዮች ሂሳብ · የጂሲኤስኢ ሂሳብ፣ ቁጥር፡ ክፍልፋዮች · ቁልፍ ደረጃ 3 ወደ ፋውንዴሽን GCSE · ስሪት 1.1.1 · ረቂቅ Classroom condition: Shared devices. One device per group, rotated between pupils. የትምህርቱ አጠቃላይ እይታ ከሁለት ጥቂቶቹ የትኛው ት"
+    },
+    {
+      "url": "http://127.0.0.1:4181/print/maths/fractions/guide?lang=am",
+      "lang": "am",
+      "kind": "guide",
+      "width": 320,
+      "elapsedMs": 2576,
+      "screenshot": "am-guide-320.png",
+      "second": "am-guide-320-lower.png",
+      "dir": "ltr",
+      "scrollWidth": 320,
+      "sheetScroll": 278,
+      "sheetClient": 278,
+      "fcp": 1068,
+      "dcl": 2490,
+      "load": 2490,
+      "transfer": 13912,
+      "scripts": 0,
+      "h1": "ክፍልፋዮች",
+      "headings": [
+        "የትምህርቱ አጠቃላይ እይታ",
+        "Before the lesson",
+        "Board plan",
+        "Suggested run of show — 40 minutes"
+      ],
+      "toolbar": [
+        "ሊታተም የሚችል የሥራ ወረቀት",
+        "Answer key",
+        "በመምህር የሚመራ / የቡድን ሁኔታ",
+        "Print / save guide as PDF"
+      ],
+      "sample": "OPENMIND · TEACHER GUIDE · NOT FOR PUPILS ክፍልፋዮች ሂሳብ · የጂሲኤስኢ ሂሳብ፣ ቁጥር፡ ክፍልፋዮች · ቁልፍ ደረጃ 3 ወደ ፋውንዴሽን GCSE · ስሪት 1.1.1 · ረቂቅ Classroom condition: Shared devices. One device per group, rotated between pupils. የትምህርቱ አጠቃላይ እይታ ከሁለት ጥቂቶቹ የትኛው ት"
+    }
+  ],
+  "allLanguages": {
+    "vi": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "vi",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 45110
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "vi",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 44259,
+        "h1": "Phân số"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "vi",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 22705
+      }
+    },
+    "ar": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "ar",
+          "rtl"
+        ],
+        "scripts": 0,
+        "bytes": 47250
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "ar",
+          "rtl"
+        ],
+        "scripts": 0,
+        "bytes": 45156,
+        "h1": "الكسور"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "ar",
+          "rtl"
+        ],
+        "scripts": 0,
+        "bytes": 23338
+      }
+    },
+    "am": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "am",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 50382
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "am",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 48390,
+        "h1": "ክፍልፋዮች"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "am",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 24888
+      }
+    },
+    "bn": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "bn",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 58416
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "bn",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 54722,
+        "h1": "ভগ্নাংশ"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "bn",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 28136
+      }
+    },
+    "es": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "es",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 42131
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "es",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 41356,
+        "h1": "Fracciones"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "es",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 21294
+      }
+    },
+    "fr": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "fr",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 42995
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "fr",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 42367,
+        "h1": "Fractions"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "fr",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 21566
+      }
+    },
+    "ha": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "ha",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 42516
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "ha",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 41887,
+        "h1": "Juzu&#x27;i"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "ha",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 21558
+      }
+    },
+    "hi": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "hi",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 60027
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "hi",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 56702,
+        "h1": "भिन्न"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "hi",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 28252
+      }
+    },
+    "id": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "id",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 41996
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "id",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 41142,
+        "h1": "Pecahan"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "id",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 21424
+      }
+    },
+    "pt": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "pt",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 41674
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "pt",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 40915,
+        "h1": "Frações"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "pt",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 21101
+      }
+    },
+    "sw": {
+      "worksheet": {
+        "status": 200,
+        "lang": [
+          "sw",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 41746
+      },
+      "guide": {
+        "status": 200,
+        "lang": [
+          "sw",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 41159,
+        "h1": "Sehemu"
+      },
+      "key": {
+        "status": 200,
+        "lang": [
+          "sw",
+          "ltr"
+        ],
+        "scripts": 0,
+        "bytes": 21343
+      }
+    }
+  }
+}

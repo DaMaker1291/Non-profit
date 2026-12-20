@@ -1,7 +1,6 @@
-import { getConcept } from "@/lib/genome";
-import { authoredLessonFor } from "@/lib/lessons/authored";
 import { accountFromRequest } from "@/lib/server/auth";
 import { isTeachingRole } from "@/lib/server/authority";
+import { resolvePrintLesson } from "@/lib/print-locale";
 import {
   buildAnswerKeyHtml,
   buildAuthRequiredHtml,
@@ -51,8 +50,8 @@ export async function GET(
 
   if (path.length === 3 && (path[2] === "guide" || path[2] === "key")) {
     const [subject, concept, kind] = path;
-    const lesson = authoredLessonFor(concept);
-    const meta = getConcept(concept);
+    const resolved = resolvePrintLesson(concept, url.searchParams.get("lang"));
+    const lesson = resolved.lesson;
     if (!lesson || lesson.subject !== subject) {
       return html(buildPrintNotFoundHtml(), 404, PRIVATE_CACHE);
     }
@@ -62,17 +61,28 @@ export async function GET(
       return html(buildAuthRequiredHtml(kind), 200, PRIVATE_CACHE);
     }
 
-    const title = meta?.title ?? concept;
     const page =
       kind === "guide"
         ? buildTeacherGuideHtml({
             lesson,
-            title,
+            title: resolved.title,
             subject,
             concept,
             context: url.searchParams.get("context") ?? undefined,
+            lang: resolved.language,
+            dir: resolved.dir,
+            labels: resolved.guideLabels,
+            subjectName: resolved.translated ? resolved.subjectName : undefined,
           })
-        : buildAnswerKeyHtml({ lesson, title, subject, concept });
+        : buildAnswerKeyHtml({
+            lesson,
+            title: resolved.title,
+            subject,
+            concept,
+            lang: resolved.language,
+            dir: resolved.dir,
+            labels: resolved.answerKeyLabels,
+          });
     return html(page, 200, PRIVATE_CACHE);
   }
 

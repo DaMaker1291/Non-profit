@@ -10,7 +10,8 @@ import { getConcept } from "./genome";
 import { lessonStatusLabel, lessonUi } from "./lesson-ui-i18n";
 import { assessmentEyebrow } from "./lesson-assessment-i18n";
 import { subjectLabel } from "./subjects";
-import { PRINT_LABELS_EN, type PrintLabels } from "./print-labels";
+import { PRINT_LABELS_EN, ANSWER_KEY_LABELS_EN, TEACHER_GUIDE_LABELS_EN, type PrintLabels, type AnswerKeyLabels, type TeacherGuideLabels } from "./print-labels";
+import { localizedAnswerKeyLabels, localizedLabels as buildLocalizedLabels, localizedTeacherGuideLabels } from "./print-i18n";
 import { vietnameseLessonFor, vietnameseTitleFor } from "./lessons/authored/vi";
 import { arabicLessonFor, arabicTitleFor } from "./lessons/authored/ar";
 import { amharicLessonFor, amharicTitleFor } from "./lessons/authored/am";
@@ -58,6 +59,8 @@ export interface ResolvedPrintLesson {
   /** True only when a complete existing translation was found and used. */
   translated: boolean;
   labels: PrintLabels;
+  answerKeyLabels: AnswerKeyLabels;
+  guideLabels: TeacherGuideLabels;
   subjectName: string;
 }
 
@@ -80,7 +83,9 @@ export function resolvePrintLesson(conceptId: string, requested: string | null |
         language,
         dir: language === "ar" ? "rtl" : "ltr",
         translated: true,
-        labels: localizedLabels(language),
+        labels: buildLocalizedLabels(language),
+        answerKeyLabels: localizedAnswerKeyLabels(language),
+        guideLabels: localizedTeacherGuideLabels(language),
         subjectName: subjectLabel(translatedLesson.subject, language),
       };
     }
@@ -93,44 +98,9 @@ export function resolvePrintLesson(conceptId: string, requested: string | null |
     dir: "ltr",
     translated: false,
     labels: PRINT_LABELS_EN,
+    answerKeyLabels: ANSWER_KEY_LABELS_EN,
+    guideLabels: TEACHER_GUIDE_LABELS_EN,
     subjectName: subjectLabel(english?.subject ?? "", "en"),
-  };
-}
-
-/** Localized worksheet labels using only strings that already exist in the
- *  lesson UI / assessment / subject dictionaries. Anything without an existing
- *  translation stays at its English default from PRINT_LABELS_EN. */
-export function localizedLabels(language: PrintTranslatedLanguage): PrintLabels {
-  const ui = lessonUi(language);
-  return {
-    ...PRINT_LABELS_EN,
-    kicker: `OpenMind · ${ui.printable}`,
-    versionWord: ui.version,
-    reviewLabel: (review) => {
-      const status = review as AuthoredLesson["declaredStatus"];
-      try {
-        return lessonStatusLabel(status, language);
-      } catch {
-        return review.replace(/_/g, " ");
-      }
-    },
-    objectivesHeading: ui.objectives,
-    priorHeading: ui.before,
-    whyHeading: ui.why,
-    explanationHeading: ui.explanation,
-    representationsHeading: (n) => ui.representations(n),
-    workedHeading: ui.worked,
-    misconceptionHeading: ui.wrongMove,
-    guidedHeading: ui.guided,
-    assessmentHeading: assessmentEyebrow(language),
-    transferHeading: (n) => ui.transfer(n),
-    retrievalHeading: (n) => ui.retrieval(n),
-    summaryHeading: (n) => ui.summary(n),
-    answerWord: ui.answer,
-    answerPrefix: `${ui.answer}:`,
-    whyPrefix: `${ui.why}:`,
-    wrongWord: ui.wrong,
-    rightWord: ui.right,
   };
 }
 

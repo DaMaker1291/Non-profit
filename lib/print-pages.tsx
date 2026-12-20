@@ -11,8 +11,8 @@ import { SUBJECT_IDS } from "@/lib/subjects";
 import { worksheetFor, answerKeyFor } from "@/lib/lesson-print";
 import { teacherGuideFor } from "@/lib/teacher-guide";
 import { lessonResourceSet } from "@/lib/resource-set";
-import { breadcrumbSchema } from "@/lib/seo";
 import { PRINT_CSS } from "@/lib/print-css";
+import type { AnswerKeyLabels, PrintLabels, TeacherGuideLabels } from "@/lib/print-labels";
 
 const SUBJECT_NAMES: Record<string, string> = {
   maths: "Mathematics",
@@ -35,13 +35,17 @@ function documentHtml({
   description,
   robots,
   body,
+  lang = "en",
+  dir = "ltr",
 }: {
   title: string;
   description?: string;
   robots?: string;
   body: string;
+  lang?: string;
+  dir?: "ltr" | "rtl";
 }): string {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title>${description ? `<meta name="description" content="${escapeHtml(description)}">` : ""}${robots ? `<meta name="robots" content="${robots}">` : ""}<link rel="icon" href="/icon.svg" type="image/svg+xml"><style>${PRINT_CSS}</style></head><body>${body}</body></html>`;
+  return `<!doctype html><html lang="${escapeHtml(lang)}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title>${description ? `<meta name="description" content="${escapeHtml(description)}">` : ""}${robots ? `<meta name="robots" content="${robots}">` : ""}<link rel="icon" href="/icon.svg" type="image/svg+xml"><style>${PRINT_CSS}</style></head><body>${body}</body></html>`;
 }
 
 function printButton(label: string): string {
@@ -61,20 +65,13 @@ export function buildPrintIndexHtml(): string {
     name: SUBJECT_NAMES[id] ?? id,
     lessons: lessonsFor(id),
   })).filter((s) => s.lessons.length > 0);
-  const jsonLd = JSON.stringify(
-    breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Printable lessons", path: "/print" },
-    ]),
-  ).replace(/</g, "\\u003c");
-
   const sections = bySubject
     .map(({ id, name, lessons }) => `<section style="margin-bottom:26px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin-bottom:6px">${escapeHtml(name)}</h2><div style="display:flex;gap:8px"><a class="btn secondary" href="/print/${id}">Subject index</a><a class="btn ghost" href="/print/${id}/all">Print all worksheets</a></div></div><ul class="lesson-list">${lessons
       .map((lesson) => `<li><a href="/print/${id}/${lesson.conceptId}">${escapeHtml(lesson.title)}</a><span class="small muted"> · <a href="/print/${id}/${lesson.conceptId}/key">teacher key</a> · <a href="/teach/${id}/${lesson.conceptId}">teacher-led</a></span></li>`)
       .join("")}</ul></section>`)
     .join("");
 
-  const body = `<main class="page-shell" style="max-width:980px"><script type="application/ld+json">${jsonLd}</script><p class="eyebrow">Printable lessons</p><h1>Teach and assess without a device per pupil</h1><p class="lede" style="max-width:760px">Every authored lesson has a pupil worksheet and a separate teacher answer key generated from the same lesson definition. Worksheets print without answers. Keys require a teacher account.</p><p class="small muted" style="margin-top:0">Prefer a screen? Every lesson also <a href="/concepts">reads online in full</a>, with free practice beside it.</p><div class="card soft" style="margin-bottom:20px"><p style="margin:0"><strong>Using paper only:</strong> open a subject, then print the whole subject pack if you want a unit set. Each lesson starts on a new sheet.</p><p style="margin:8px 0 0"><strong>Using one teacher computer:</strong> open a lesson’s teacher-led mode for a projector run with class prompts and group tasks.</p></div>${sections}</main>`;
+  const body = `<main class="page-shell" style="max-width:980px"><p class="eyebrow">Printable lessons</p><h1>Teach and assess without a device per pupil</h1><p class="lede" style="max-width:760px">Every authored lesson has a pupil worksheet and a separate teacher answer key generated from the same lesson definition. Worksheets print without answers. Keys require a teacher account.</p><p class="small muted" style="margin-top:0">Prefer a screen? Every lesson also <a href="/concepts">reads online in full</a>, with free practice beside it.</p><div class="card soft" style="margin-bottom:20px"><p style="margin:0"><strong>Using paper only:</strong> open a subject, then print the whole subject pack if you want a unit set. Each lesson starts on a new sheet.</p><p style="margin:8px 0 0"><strong>Using one teacher computer:</strong> open a lesson’s teacher-led mode for a projector run with class prompts and group tasks.</p></div>${sections}</main>`;
 
   return documentHtml({
     title: "Printable lessons and worksheets · OpenMind",
@@ -151,22 +148,36 @@ export function buildTeacherGuideHtml({
   subject,
   concept,
   context,
+  lang = "en",
+  dir = "ltr",
+  labels,
+  subjectName,
 }: {
   lesson: AuthoredLesson;
   title: string;
   subject: string;
   concept: string;
   context?: string;
+  lang?: string;
+  dir?: "ltr" | "rtl";
+  labels: TeacherGuideLabels;
+  subjectName?: string;
 }): string {
   const guide = teacherGuideFor(lesson, title, context);
   const resources = lessonResourceSet(concept);
-  const sheet = renderToStaticMarkup(<TeacherGuideSheet guide={guide} resources={resources ?? undefined} />);
+  const sheet = renderToStaticMarkup(
+    <TeacherGuideSheet guide={guide} resources={resources ?? undefined} labels={labels} subjectName={subjectName} />,
+  );
   const base = `/print/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}`;
-  const body = `<main class="print-page page-shell"><div class="print-toolbar print-hide"><a class="btn ghost" href="${base}">Pupil worksheet</a><a class="btn ghost" href="${base}/key">Answer key</a><a class="btn ghost" href="/teach/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}?context=${encodeURIComponent(guide.context.id)}">Teacher-led mode</a>${printButton("Print / save guide as PDF")}</div>${sheet}</main>`;
+  const langQuery = lang !== "en" ? `?lang=${encodeURIComponent(lang)}` : "";
+  const teachQuery = `context=${encodeURIComponent(guide.context.id)}${lang !== "en" ? `&lang=${encodeURIComponent(lang)}` : ""}`;
+  const body = `<main class="print-page page-shell"><div class="print-toolbar print-hide"><a class="btn ghost" href="${base}${langQuery}">${escapeHtml(labels.openWorksheetLabel)}</a><a class="btn ghost" href="${base}/key${langQuery}">${escapeHtml(labels.openKeyLabel)}</a><a class="btn ghost" href="/teach/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}?${teachQuery}">${escapeHtml(labels.teacherLedLabel)}</a>${printButton(labels.printGuideLabel)}</div>${sheet}</main>`;
   return documentHtml({
     title: `${title} — teacher guide · OpenMind`,
     robots: "noindex, nofollow",
     body,
+    lang,
+    dir,
   });
 }
 
@@ -175,20 +186,29 @@ export function buildAnswerKeyHtml({
   title,
   subject,
   concept,
+  lang = "en",
+  dir = "ltr",
+  labels,
 }: {
   lesson: AuthoredLesson;
   title: string;
   subject: string;
   concept: string;
+  lang?: string;
+  dir?: "ltr" | "rtl";
+  labels: AnswerKeyLabels;
 }): string {
   const key = answerKeyFor(lesson, title);
-  const sheet = renderToStaticMarkup(<AnswerKeySheet answerKey={key} />);
+  const sheet = renderToStaticMarkup(<AnswerKeySheet answerKey={key} labels={labels} />);
   const base = `/print/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}`;
-  const body = `<main class="print-page page-shell"><div class="print-toolbar print-hide"><a class="btn ghost" href="${base}">Pupil worksheet</a><a class="btn ghost" href="${base}/guide">Teacher guide</a>${printButton("Print / save key as PDF")}</div>${sheet}</main>`;
+  const langQuery = lang !== "en" ? `?lang=${encodeURIComponent(lang)}` : "";
+  const body = `<main class="print-page page-shell"><div class="print-toolbar print-hide"><a class="btn ghost" href="${base}${langQuery}">${escapeHtml(labels.openWorksheetLabel)}</a><a class="btn ghost" href="${base}/guide${langQuery}">${escapeHtml(labels.openGuideLabel)}</a>${printButton(labels.printKeyLabel)}</div>${sheet}</main>`;
   return documentHtml({
     title: `${title} — teacher answer key · OpenMind`,
     robots: "noindex, nofollow",
     body,
+    lang,
+    dir,
   });
 }
 

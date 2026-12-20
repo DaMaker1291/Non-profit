@@ -1,5 +1,5 @@
 import { LessonFigure } from "./lesson-figure";
-import { PRINT_LABELS_EN, type PrintLabels } from "@/lib/print-labels";
+import { PRINT_LABELS_EN, ANSWER_KEY_LABELS_EN, type PrintLabels, type AnswerKeyLabels } from "@/lib/print-labels";
 import type { LessonDiagramShape } from "@/lib/lesson-contract";
 import type { KeyEntry, PrintAnswerKey, PrintWorksheet, WorksheetAssessment } from "@/lib/lesson-print";
 
@@ -305,7 +305,7 @@ export function WorksheetSheet({ sheet, keyHref, labels = PRINT_LABELS_EN, subje
   );
 }
 
-function KeyEntries({ heading, entries }: { heading: string; entries: (KeyEntry & { details?: string[] })[] }) {
+function KeyEntries({ heading, entries, labels: L }: { heading: string; entries: (KeyEntry & { details?: string[] })[]; labels: AnswerKeyLabels }) {
   if (entries.length === 0) return null;
   return (
     <section>
@@ -313,30 +313,31 @@ function KeyEntries({ heading, entries }: { heading: string; entries: (KeyEntry 
       {entries.map((e) => (
         <article key={e.id} className="print-item print-break-avoid">
           <p><strong>{e.label}</strong></p>
-          <p><strong>Model answer:</strong> {e.answer}</p>
+          <p><strong>{L.modelAnswerPrefix}</strong> {e.answer}</p>
           {e.details && e.details.length > 0 ? <ul>{e.details.map((d, i) => <li key={i}>{d}</li>)}</ul> : null}
-          {e.marking.length > 0 ? <p className="print-small"><strong>Marking guidance:</strong> {e.marking.join(" · ")}</p> : null}
+          {e.marking.length > 0 ? <p className="print-small"><strong>{L.markingGuidancePrefix}</strong> {e.marking.join(" · ")}</p> : null}
         </article>
       ))}
     </section>
   );
 }
 
-export function AnswerKeySheet({ answerKey }: { answerKey: PrintAnswerKey }) {
+export function AnswerKeySheet({ answerKey, labels = ANSWER_KEY_LABELS_EN }: { answerKey: PrintAnswerKey; labels?: AnswerKeyLabels }) {
+  const L = labels;
   return (
     <div className="print-sheet print-key">
       <header className="print-header">
-        <p className="print-kicker">OpenMind · teacher answer key · not for pupils</p>
+        <p className="print-kicker">{L.kicker}</p>
         <h1>{answerKey.title}</h1>
-        <p className="print-meta">Version {answerKey.version} · review state: {answerKey.review.replace(/_/g, " ")}</p>
+        <p className="print-meta">{L.meta(answerKey.version, answerKey.review)}</p>
       </header>
-      <p className="print-small">This key is generated from the same authored lesson as the pupil worksheet. It may be printed or saved as a PDF; it is not part of the pupil handout.</p>
-      <KeyEntries heading="Prior knowledge" entries={answerKey.priorKnowledge} />
-      <KeyEntries heading="Guided practice" entries={answerKey.guidedPractice} />
-      <KeyEntries heading="Assessment" entries={answerKey.assessment} />
-      <KeyEntries heading="Transfer challenge" entries={answerKey.transfer} />
-      <KeyEntries heading="Retrieval" entries={answerKey.retrieval} />
-      <footer className="print-footer"><p>OpenMind-authored. Marking criteria are the same criteria the digital assessment uses.</p></footer>
+      <p className="print-small">{L.intro}</p>
+      <KeyEntries heading={L.priorHeading} entries={answerKey.priorKnowledge} labels={L} />
+      <KeyEntries heading={L.guidedHeading} entries={answerKey.guidedPractice} labels={L} />
+      <KeyEntries heading={L.assessmentHeading} entries={answerKey.assessment} labels={L} />
+      <KeyEntries heading={L.transferHeading(answerKey.transfer.length)} entries={answerKey.transfer} labels={L} />
+      <KeyEntries heading={L.retrievalHeading(answerKey.retrieval.length)} entries={answerKey.retrieval} labels={L} />
+      <footer className="print-footer"><p>{L.footer}</p></footer>
     </div>
   );
 }

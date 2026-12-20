@@ -16,7 +16,7 @@
 import { renderToStaticMarkup } from "react-dom/server.edge";
 import { WorksheetSheet } from "@/components/print-sheet";
 import type { PrintWorksheet } from "@/lib/lesson-print";
-import type { PrintLabels } from "@/lib/print-labels";
+import { PRINT_LABELS_EN, type PrintLabels } from "@/lib/print-labels";
 import { PRINT_CSS } from "@/lib/print-css";
 
 function escapeHtml(value: string): string {
@@ -34,9 +34,8 @@ export function buildWorksheetHtml({
   title,
   lang = "en",
   dir = "ltr",
-  labels,
+  labels = PRINT_LABELS_EN,
   subjectName,
-  printLabel = "Print / save as PDF",
 }: {
   sheet: PrintWorksheet;
   subject: string;
@@ -46,13 +45,14 @@ export function buildWorksheetHtml({
   dir?: "ltr" | "rtl";
   labels?: PrintLabels;
   subjectName?: string;
-  printLabel?: string;
 }): string {
   const base = `/print/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}`;
+  const L = labels;
+  const langQuery = lang !== "en" ? `?lang=${encodeURIComponent(lang)}` : "";
   const pageTitle = `${title} — printable worksheet · OpenMind`;
   const description = `A printable pupil worksheet for ${title}, with space to show working. The teacher answer key is separate and generated from the same lesson.`;
   const sheetHtml = renderToStaticMarkup(
-    <WorksheetSheet sheet={sheet} keyHref={`${base}/key`} labels={labels} subjectName={subjectName} />,
+    <WorksheetSheet sheet={sheet} keyHref={`${base}/key${langQuery}`} labels={labels} subjectName={subjectName} />,
   );
-  return `<!doctype html><html lang="${escapeHtml(lang)}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(pageTitle)}</title><meta name="description" content="${escapeHtml(description)}"><link rel="icon" href="/icon.svg" type="image/svg+xml"><style>${PRINT_CSS}</style></head><body><main class="print-page page-shell"><div class="print-toolbar print-hide"><a class="btn ghost" href="/learn/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}">Back to lesson</a><button type="button" class="btn secondary print-hide" onclick="window.print()">${escapeHtml(printLabel)}</button><a class="btn secondary" href="${base}/guide">Teacher guide</a><a class="btn secondary" href="${base}/key">Teacher answer key</a><a class="btn ghost" href="/teach/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}">Teacher-led mode</a></div>${sheetHtml}</main></body></html>`;
+  return `<!doctype html><html lang="${escapeHtml(lang)}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(pageTitle)}</title><meta name="description" content="${escapeHtml(description)}"><link rel="icon" href="/icon.svg" type="image/svg+xml"><style>${PRINT_CSS}</style></head><body><main class="print-page page-shell"><div class="print-toolbar print-hide"><a class="btn ghost" href="/learn/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}${langQuery}">${escapeHtml(L.backLabel)}</a><button type="button" class="btn secondary print-hide" onclick="window.print()">${escapeHtml(L.printLabel)}</button><a class="btn secondary" href="${base}/guide${langQuery}">${escapeHtml(L.teacherGuideLabel)}</a><a class="btn secondary" href="${base}/key${langQuery}">${escapeHtml(L.teacherAnswerKeyLabel)}</a><a class="btn ghost" href="/teach/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}${langQuery}">${escapeHtml(L.teacherLedLabel)}</a></div>${sheetHtml}</main></body></html>`;
 }
