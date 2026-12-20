@@ -348,7 +348,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "short-answer",
       prompt:
         "Tushe na gaske nawa ne x² − 4x + 5 = 0 yake da su? Yi amfani da mai rarrabewa.",
-      modelAnswer: "no real roots",
+      modelAnswer: "babu tushe na gaske",
       marking: [
         "Ya saka a = 1, b = −4 da c = 5 a b² − 4ac.",
         "Ya fassara mai rarrabewa mara kyau a matsayin babu tushen gaske.",

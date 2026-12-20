@@ -119,7 +119,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "chemistry.particle-model",
       "body": "C adalah karbon, H adalah hidrogen, dan O adalah oksigen, semuanya tanpa satuan. Model partikel menunjukkan 1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O, dengan atom yang sama ditata ulang.",
-      "notation": "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (particle counts)",
+      "notation": "1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O (jumlah partikel)",
       "caption": "Gambar partikel menunjukkan satu molekul metana dan dua molekul oksigen di kiri. Di kanan ada satu molekul karbon dioksida dan dua molekul air; semua atom hanya berpindah susunan."
     },
     {

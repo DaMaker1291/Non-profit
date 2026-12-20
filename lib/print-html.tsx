@@ -49,7 +49,7 @@ export function buildWorksheetHtml({
   const base = `/print/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}`;
   const L = labels;
   const langQuery = lang !== "en" ? `?lang=${encodeURIComponent(lang)}` : "";
-  const pageTitle = `${title} — printable worksheet · OpenMind`;
+  const pageTitle = lang !== "en" ? `${title} — ${L.kicker}` : `${title} — printable worksheet · OpenMind`;
   const description = `A printable pupil worksheet for ${title}, with space to show working. The teacher answer key is separate and generated from the same lesson.`;
   const sheetHtml = renderToStaticMarkup(
     <WorksheetSheet sheet={sheet} keyHref={`${base}/key${langQuery}`} labels={labels} subjectName={subjectName} />,

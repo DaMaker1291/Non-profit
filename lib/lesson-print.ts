@@ -18,6 +18,27 @@
 import type { AuthoredLesson, AssessmentItem, LessonDiagramShape } from "./lesson-contract";
 import type { SubjectId } from "./types";
 import type { StructuredPart } from "./structured-items";
+import { ctitle } from "./content-i18n";
+import { PRINT_CHROME, type PrintLang } from "./print-chrome";
+import { printPhrase } from "./print-phrases";
+
+function keyPhrase(lang: PrintLang | undefined, key: string, en: string, vars?: Record<string, string | number>): string {
+  if (!lang) {
+    let out = en;
+    if (vars) for (const [name, value] of Object.entries(vars)) out = out.replace(new RegExp(`\\{${name}\\}`, "g"), String(value));
+    return out;
+  }
+  return printPhrase(lang, key, vars);
+}
+
+function keyWhen(lang: PrintLang | undefined, when: string): string {
+  if (!lang) return when.replace("-", " ");
+  const c = PRINT_CHROME[lang];
+  if (when === "next-day") return c.nextDay;
+  if (when === "week-later") return c.weekLater;
+  if (when === "month-later") return c.monthLater;
+  return when.replace("-", " ");
+}
 
 export interface WorksheetObjective {
   statement: string;
@@ -335,29 +356,33 @@ export function worksheetFor(lesson: AuthoredLesson, title = lesson.conceptId): 
   };
 }
 
-function keyDetails(item: AssessmentItem): KeyEntry {
+function keyDetails(item: AssessmentItem, lang?: PrintLang): KeyEntry {
   const details: string[] = [];
+  const marks = (n: number) => {
+    if (lang) return PRINT_CHROME[lang].markSuffix.replace(/\{n\}/g, String(n));
+    return `[${n} mark${n === 1 ? "" : "s"}]`;
+  };
   if (item.structured) {
     for (const p of item.structured.parts) {
       const answer = p.table
         ? p.table.rows
-            .map((row) => `${row.label ?? "row"}: ${row.cells.map((c) => c.answer ?? c.given ?? "—").join(" | ")}`)
+            .map((row) => `${row.label ?? keyPhrase(lang, "rowFallback", "row")}: ${row.cells.map((c) => c.answer ?? c.given ?? "—").join(" | ")}`)
             .join("; ")
         : p.graph
-          ? `line y = ${p.graph.m}x ${p.graph.c >= 0 ? "+" : "−"} ${Math.abs(p.graph.c)} on the printed grid`
+          ? `y = ${p.graph.m}x ${p.graph.c >= 0 ? "+" : "−"} ${Math.abs(p.graph.c)} ${keyPhrase(lang, "onGrid", "on the printed grid")}`
           : p.plot
-            ? `plot and join: ${p.plot.points.map((q) => `(${q.x}, ${q.y})`).join(", ")}`
+            ? `${keyPhrase(lang, "plotJoin", "plot and join:")} ${p.plot.points.map((q) => `(${q.x}, ${q.y})`).join(", ")}`
             : p.readOff
-              ? `read from the learner's line in part (${p.readOff.from}) at x = ${p.readOff.at}, within ±${p.readOff.tolerance}`
+              ? keyPhrase(lang, "readFrom", "read from the learner's line in part ({from}) at x = {at}, within ±{tol}", { from: p.readOff.from, at: p.readOff.at, tol: p.readOff.tolerance })
               : [p.accepted?.join(" / "), p.answer !== undefined ? String(p.answer) : "", p.algebra?.accepted.join(" / ")]
                   .filter(Boolean)
                   .join("; ");
-      details.push(`(${p.id}) ${p.prompt} — ${answer || "see marking criteria"} [${p.marks} mark${p.marks === 1 ? "" : "s"}]`);
+      details.push(`(${p.id}) ${p.prompt} — ${answer || keyPhrase(lang, "seeCriteria", "see marking criteria")} ${marks(p.marks)}`);
     }
   }
   if (item.gaps) {
     item.gaps.gaps.forEach((g, i) => {
-      details.push(`Gap ${i + 1} — ${g.label}: ${g.accepted.join(" / ")}`);
+      details.push(`${keyPhrase(lang, "gapWord", "Gap {n}", { n: i + 1 })} — ${g.label}: ${g.accepted.join(" / ")}`);
     });
   }
   if (item.matching) {
@@ -368,16 +393,16 @@ function keyDetails(item: AssessmentItem): KeyEntry {
   }
   if (item.ordering) {
     const text = new Map(item.ordering.items.map((i) => [i.id, i.text]));
-    details.push(`Correct order: ${item.ordering.correctOrder.map((id, i) => `${i + 1}. ${text.get(id) ?? id}`).join("  ")}`);
+    details.push(`${keyPhrase(lang, "correctOrder", "Correct order:")} ${item.ordering.correctOrder.map((id, i) => `${i + 1}. ${text.get(id) ?? id}`).join("  ")}`);
   }
   if (item.diagram) {
     const targetNumber = new Map(item.diagram.targets.map((t, i) => [t.id, i + 1]));
     for (const label of item.diagram.labels) {
-      details.push(`${label.text} → position ${targetNumber.get(label.targetId) ?? "?"}`);
+      details.push(`${label.text} → ${keyPhrase(lang, "position", "position {n}", { n: targetNumber.get(label.targetId) ?? "?" })}`);
     }
   }
   if (item.code) {
-    for (const test of item.code.tests) details.push(`${test.name}: stdout = ${JSON.stringify(test.expectedStdout)}`);
+    for (const test of item.code.tests) details.push(`${test.name}: ${keyPhrase(lang, "stdout", "stdout =")} ${JSON.stringify(test.expectedStdout)}`);
   }
   return {
     id: item.id,
@@ -388,7 +413,10 @@ function keyDetails(item: AssessmentItem): KeyEntry {
   };
 }
 
-export function answerKeyFor(lesson: AuthoredLesson, title = lesson.conceptId): PrintAnswerKey {
+export function answerKeyFor(lesson: AuthoredLesson, title = lesson.conceptId, lang?: PrintLang): PrintAnswerKey {
+  const chrome = lang ? PRINT_CHROME[lang] : null;
+  const probes = chrome ? chrome.probes : "Probes:";
+  const hintGiven = chrome ? chrome.hintGiven : "Hint given:";
   return {
     conceptId: lesson.conceptId,
     title,
@@ -398,15 +426,15 @@ export function answerKeyFor(lesson: AuthoredLesson, title = lesson.conceptId): 
       id: q.id,
       label: q.question,
       answer: q.answer,
-      marking: q.targets.length > 0 ? [`Probes: ${q.targets.join(", ")}`] : [],
+      marking: q.targets.length > 0 ? [`${probes} ${q.targets.map((t) => (lang ? ctitle(lang, t) : t)).join(", ")}`] : [],
     })),
     guidedPractice: lesson.guidedPractice.map((g) => ({
       id: g.id,
       label: g.prompt,
       answer: g.answer,
-      marking: [`Hint given: ${g.hint}`],
+      marking: [`${hintGiven} ${g.hint}`],
     })),
-    assessment: lesson.assessment.map(keyDetails),
+    assessment: lesson.assessment.map((item) => keyDetails(item, lang)),
     transfer: lesson.transfer.map((t) => ({
       id: t.id,
       label: t.prompt,
@@ -415,7 +443,7 @@ export function answerKeyFor(lesson: AuthoredLesson, title = lesson.conceptId): 
     })),
     retrieval: lesson.retrieval.map((r) => ({
       id: r.id,
-      label: `${r.prompt} (${r.when})`,
+      label: `${r.prompt} ${keyWhen(lang, r.when)}`,
       answer: r.answer,
       marking: [],
     })),

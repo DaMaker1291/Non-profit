@@ -212,7 +212,7 @@ export const SWAHILI_TAUGHT_08: Record<string, TaughtLesson> = {
       {
         heading: "Kukamilisha mraba na kibaguzi hujibu maswali tofauti",
         paragraphs: [
-          "Kukamilisha mraba huandika msemo wa mraba tena kama (x + p)² + q, unaoonyesha kigeuko chake (turning point). Kilele (vertex) ni kigeuko cha parabola, na mstari wa wima unaopita humo ni mhimili wa ulinganifu. Kwa y = (x + 3)² − 4, mabano ni sifuri kwa x = −3, ambapo y hufikia kiwango chake cha chini cha −4, kwa hiyo kigeuko ni (−3, −4).",
+          "Kukamilisha mraba huandika msemo wa mraba tena kama (x + p)² + q, unaoonyesha kigeuko chake. Kilele  ni kigeuko cha parabola, na mstari wa wima unaopita humo ni mhimili wa ulinganifu. Kwa y = (x + 3)² − 4, mabano ni sifuri kwa x = −3, ambapo y hufikia kiwango chake cha chini cha −4, kwa hiyo kigeuko ni (−3, −4).",
           "Kibaguzi hujibu swali lingine: ni mizizi mingapi halisi ipo. Hakitoi kigeuko. Kibaguzi chanya kinamaanisha mizizi miwili, sifuri inamaanisha mzizi mmoja unaorudiwa, na kibaguzi hasi kinamaanisha hakuna mizizi halisi. Ikiwa mraba unatolewa, kama katika 5 − (x − 2)², kigeuko ni kiwango cha juu: thamani 5 kwa x = 2. Chagua kukamilisha mraba kwa maswali ya kigeuko na kibaguzi kwa kuhesabu mizizi.",
         ],
         keyTerms: ["kukamilisha mraba", "kigeuko", "kilele", "kibaguzi"],

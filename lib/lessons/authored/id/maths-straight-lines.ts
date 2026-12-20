@@ -154,7 +154,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "maths.expression",
       "body": "x adalah nilai mendatar, tanpa satuan; y adalah nilai tegak, tanpa satuan. Persamaan y = 2x + 1 menunjukkan gradien 2, sehingga gradien tegak lurusnya −1/2 karena 2 × (−1/2) = −1.",
-      "notation": "y = 2x + 1 · perpendicular gradient = −1/2 · 2 × (−1/2) = −1",
+      "notation": "y = 2x + 1 · gradien tegak lurus = −1/2 · 2 × (−1/2) = −1",
       "caption": "Gradien tegak lurus adalah kebalikan yang tandanya dibalik: dari 2 menjadi −1/2. Hasil kali kedua gradien adalah −1."
     },
     {

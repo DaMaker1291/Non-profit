@@ -146,7 +146,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "chemistry.formula",
       "body": "c ማለት ውህደት በሞል በdm³ ነው፤ n ማለት መጠን በሞል ነው፤ V ማለት መጠን በdm³ ነው። ቀመሩ c = n ÷ V ይላል፤ dm³ ኪዩብ ዲሲሜትር ማለት ነው፤ 1 dm³ = 1000 cm³ ነው።",
-      "notation": "c = n ÷ V n = c × V V in dm³ cm³ ÷ 1000 = dm³",
+      "notation": "c = n ÷ V n = c × V V (dm³) cm³ ÷ 1000 = dm³",
       "caption": "25.0 cm³ = 0.0250 dm³. ስለዚህ 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol. 25 dm³ መጠቀም ሺህ እጥፍ በጣም ትልቅ ይሆናል."
     },
     {

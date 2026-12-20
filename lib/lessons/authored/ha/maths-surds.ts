@@ -142,7 +142,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "maths.expression",
       body:
         "Ka'idar tana nuna tushen murabba'i: √18+√8=3√2+2√2=5√2, amma √2+√3 ba sa haɗuwa.",
-      notation: "√18 + √8 = 3√2 + 2√2 = 5√2   ·   √2 + √3 cannot be combined",
+      notation: "√18 + √8 = 3√2 + 2√2 = 5√2   ·   √2 + √3 ba za a iya haɗawa ba",
       caption:
         "Jimlar farko tana da kwafin surd ɗaya guda biyar. Ta biyu tana da surds biyu daban. Jimlar su ba tushen jimlar ba ce.",
     },

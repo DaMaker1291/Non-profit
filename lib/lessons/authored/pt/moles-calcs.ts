@@ -361,7 +361,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "p3",
       prompt:
-        "Para C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, 0,10 mol de propano queima completamente. Calcule a quantidade de dióxido de carbono formada e sua massa. Use M(CO₂) = 44 g/mol.",
+        "Para C₃H₈ + 5O₂ → 3CO₂ + 4H₂O, 0,10 mol de propano queima completamente. Calcule a quantidade de dióxido de carbono formada e sua massa. Considere M(CO₂) = 44 g/mol.",
       hint:
         "O coeficiente do CO₂ é 3, enquanto o do propano é 1. Aplique essa proporção antes de converter em massa.",
       answer:
@@ -437,7 +437,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       id: "a5",
       kind: "short-answer",
-      prompt: "Qual é a massa de 0,25 mol de dióxido de carbono, CO₂? Use M(CO₂) = 44 g/mol.",
+      prompt: "Qual é a massa de 0,25 mol de dióxido de carbono, CO₂? Considere M(CO₂) = 44 g/mol.",
       modelAnswer: "11 g",
       marking: [
         "Usa m = n × M.",

@@ -73,7 +73,7 @@ export function TeacherGuideSheet({
           <thead><tr><th>{L.groupHeading}</th><th>{L.focusHeading}</th><th>{L.taskHeading}</th><th>{L.checkHeading}</th></tr></thead>
           <tbody>
             {guide.groups.map((g) => (
-              <tr key={g.level}><td><strong>{g.level}</strong></td><td>{g.focus}</td><td>{g.task}</td><td>{g.check}</td></tr>
+              <tr key={g.level}><td><strong>{L.groupLevelLabel ? L.groupLevelLabel(g.level) : g.level}</strong></td><td>{g.focus}</td><td>{g.task}</td><td>{g.check}</td></tr>
             ))}
           </tbody>
         </table>
@@ -164,13 +164,13 @@ export function TeacherGuideSheet({
       {guide.followUp.length > 0 ? (
         <section>
           <h2>{L.followUpHeading(guide.followUp.length)}</h2>
-          <ul>{guide.followUp.map((f, i) => <li key={i}>{f.prompt} <span className="print-small">({f.when.replace("-", " ")})</span></li>)}</ul>
+          <ul>{guide.followUp.map((f, i) => <li key={i}>{f.prompt} <span className="print-small">{L.whenLabel(f.when)}</span></li>)}</ul>
         </section>
       ) : null}
 
       {guide.summary.length > 0 ? (
         <section className="print-break-avoid">
-          <h2>Close the lesson</h2>
+          <h2>{L.closeLessonHeading}</h2>
           <ul>{guide.summary.map((s, i) => <li key={i}>{s}</li>)}</ul>
         </section>
       ) : null}
@@ -179,7 +179,8 @@ export function TeacherGuideSheet({
         <section>
           <h2>{L.resourcesHeading}</h2>
           <p className="print-small">{L.resourcesIntro}</p>
-          {resources.researchNote ? (
+          {L.showSourceNotes === false ? <p className="print-small">{L.externalSourceNote}</p> : null}
+          {L.showSourceNotes !== false && resources.researchNote ? (
             <div className="print-block print-break-avoid">
               <h3>{L.whyTeachHeading}</h3>
               <p>{resources.researchNote.decision}</p>
@@ -197,19 +198,19 @@ export function TeacherGuideSheet({
             return (
               <table className="guide-table">
                 <thead>
-                  <tr><th>{L.typeHeading}</th><th>{L.resourceHeading}</th><th>{L.publisherRightsHeading}</th><th>{L.sourceHeading}</th></tr>
+                  <tr><th>{L.typeHeading}</th><th>{L.resourceHeading}</th><th>{L.showSourceNotes === false ? L.publisherHeading : L.publisherRightsHeading}</th><th>{L.sourceHeading}</th></tr>
                 </thead>
                 <tbody>
                   {listed.map((resource) => (
                     <tr key={resource.id}>
-                      <td>{RESOURCE_TYPE_LABEL[resource.type]}</td>
+                      <td>{L.resourceTypeLabel ? L.resourceTypeLabel(resource.type) : RESOURCE_TYPE_LABEL[resource.type]}</td>
                       <td>
                         <strong>{resource.title}</strong>
-                        <br /><span className="print-small">{resource.description}</span>
+                        {L.showSourceNotes !== false ? <><br /><span className="print-small">{resource.description}</span></> : null}
                       </td>
                       <td>
                         {resource.publisher}
-                        <br /><span className="print-small">{resource.rights.permissions} · {resource.rights.licence}</span>
+                        {L.showSourceNotes !== false ? <><br /><span className="print-small">{resource.rights.permissions} · {resource.rights.licence}</span></> : null}
                       </td>
                       <td>
                         <span className="print-small" style={{ overflowWrap: "anywhere", wordBreak: "break-word" }}>
@@ -222,7 +223,7 @@ export function TeacherGuideSheet({
               </table>
             );
           })()}
-          {resources.gaps.length > 0 ? (
+          {L.showSourceNotes !== false && resources.gaps.length > 0 ? (
             <div className="print-block print-break-avoid">
               <h3>{L.notRecordedHeading}</h3>
               <ul className="print-small">{resources.gaps.map((gap) => <li key={gap}>{gap}</li>)}</ul>

@@ -134,7 +134,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "maths.graph",
       "body": "x adalah bilangan mendatar, tanpa satuan; y adalah bilangan tegak, tanpa satuan. Grafik menunjukkan y = (x + 3)² − 4, x kuadrat yang digeser 3 satuan ke kiri dan 4 satuan ke bawah, dengan titik balik di (−3, −4).",
-      "notation": "y = (x + 3)² − 4 · turning point (−3, −4)",
+      "notation": "y = (x + 3)² − 4 · titik balik (−3, −4)",
       "caption": "Bentuk (x + 3)² bernilai nol pada x = −3, sehingga titik terendah ada di x = −3. Angka −4 menggeser seluruh grafik turun 4 satuan, jadi nilai minimumnya −4."
     }
   ],

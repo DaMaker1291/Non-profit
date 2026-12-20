@@ -143,7 +143,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
       kind: "chemistry.formula",
       body:
         "c هي التركيز بالمول لكل ديسيمتر مكعب (mol/dm³)؛ n هو عدد المولات بلا وحدة؛ V هو الحجم بالديسيمتر المكعب (dm³)، والرمز ³ يعني مكعب. وتقول المعادلة إن c = n ÷ V وn = c × V.",
-      notation: "c = n ÷ V        n = c × V        V in dm³        cm³ ÷ 1000 = dm³",
+      notation: "c = n ÷ V        n = c × V        V (dm³)        cm³ ÷ 1000 = dm³",
       caption:
         "25.0 cm³ = 0.0250 dm³، لذا 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol. استعمال 25 dm³ يجعل الناتج أكبر ألف مرة.",
     },

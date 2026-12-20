@@ -236,7 +236,7 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
     hook:
       "Patio ni mraba, mita x kwa mita x. Vipande viwili sawa vya upana wa mita 3 vinaenda kando ya pande mbili. Kona ya mita 3 kwa mita 3 inakosekana. Kwa nini kona hiyo ndiyo kipande kinachokamilisha mraba?",
     why:
-      "Kukamilisha mraba si kukariri orodha ya hatua. Nusu ya kizidishi cha x ni upana wa kila kipande, na kupiga upana huo mraba hutoa kona inayokosekana. Kuandika umbo lililokamilishwa huonyesha kigeuko (turning point) na hutatua milinganyo ya mraba.",
+      "Kukamilisha mraba si kukariri orodha ya hatua. Nusu ya kizidishi cha x ni upana wa kila kipande, na kupiga upana huo mraba hutoa kona inayokosekana. Kuandika umbo lililokamilishwa huonyesha kigeuko na hutatua milinganyo ya mraba.",
     sections: [
       {
         heading: "Mraba na vipande viwili sawa huacha pengo",
@@ -349,10 +349,10 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
       {
         heading: "Mraba uliokamilishwa huonyesha kigeuko",
         paragraphs: [
-          "Mraba huwa hauna hasi kamwe. Kwa y = (x + 3)² − 4, thamani ndogo zaidi ya (x + 3)² ni sifuri, inayopatikana kwenye x = −3. Hivyo msemo wote una kiwango cha chini cha −4 kwenye x hiyo, ambayo inatoa kigeuko (turning point) au kilele (−3, −4). Mstari wima unaopita kwenye kigeuko ni mhimili wa ulinganifu, hapa x = −3, na mkunjo huakisi kila upande.",
+          "Mraba huwa hauna hasi kamwe. Kwa y = (x + 3)² − 4, thamani ndogo zaidi ya (x + 3)² ni sifuri, inayopatikana kwenye x = −3. Hivyo msemo wote una kiwango cha chini cha −4 kwenye x hiyo, ambayo inatoa kigeuko au kilele (−3, −4). Mstari wima unaopita kwenye kigeuko ni mhimili wa ulinganifu, hapa x = −3, na mkunjo huakisi kila upande.",
           "Kama mraba unatolewa, kigeuko ni kiwango cha juu. Kwa y = 5 − (x − 2)², mraba ni angalau sifuri na unatolewa, kwa hiyo thamani kubwa zaidi ni 5 wakati x = 2. Alama iliyo mbele ya mabano huamua kama ni kiwango cha chini au cha juu, na alama iliyo ndani ya mabano hutoa ratibu ya x ya kilele ikiwa na alama kinyume.",
         ],
-        keyTerms: ["kigeuko (turning point)", "kilele", "mhimili wa ulinganifu"],
+        keyTerms: ["kigeuko", "kilele", "mhimili wa ulinganifu"],
         question: "Ni thamani ipi ndogo zaidi ya y = (x + 3)² − 4?",
         choices: [
           c(
@@ -463,7 +463,7 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
     summary: [
       "x² + bx ni mraba wenye upande x pamoja na vipande viwili sawa. Nusu ya b ni upana wa kipande, na mraba wake ni kona inayokosekana.",
       "Kukamilisha mraba, ongeza kona ndani ya mabano na utoe namba ile ile nje. Kisha unganisha vigezo visivyobadilika.",
-      "Umbo (x + p)² + q lina kigeuko (turning point) kwenye (−p, q). Mraba huwa hauna hasi kamwe.",
+      "Umbo (x + p)² + q lina kigeuko kwenye (−p, q). Mraba huwa hauna hasi kamwe.",
       "Kutatua kwa njia hii hutengeneza mraba kamili (perfect square) na kuchukua mizizi yote miwili ya mlinganyo.",
     ],
   },

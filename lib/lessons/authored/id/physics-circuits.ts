@@ -126,7 +126,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "physics.units",
       "body": "V adalah tegangan dalam volt (V); I adalah arus dalam ampere (A); R adalah hambatan dalam ohm (Ω); P adalah daya dalam watt (W). Tabel satuan menunjukkan lambang setiap besaran dan satuannya.",
-      "notation": "V in volts (V) · I in amperes (A) · R in ohms (Ω) · P in watts (W)",
+      "notation": "V dalam volt (V) · I dalam ampere (A) · R dalam ohm (Ω) · P dalam watt (W)",
       "caption": "V diukur dalam volt (V), I dalam ampere (A), R dalam ohm (Ω), dan P dalam watt (W). Satuan ini membuat jawaban dapat diperiksa dan dibandingkan."
     },
     {

@@ -122,14 +122,14 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "maths.expression",
       "body": "x adalah bilangan mendatar, tanpa satuan; y adalah bilangan tegak, tanpa satuan. Persamaan y = 2x + 1 menunjukkan setiap x memberi satu y, dan (2, 4) tidak memenuhi karena 2(2) + 1 = 5.",
-      "notation": "y = 2x + 1 · x = -1, 0, 1, 2 · y = -1, 1, 3, 5 · test (2, 4): 2(2) + 1 = 5, not 4",
+      "notation": "y = 2x + 1 · x = -1, 0, 1, 2 · y = -1, 1, 3, 5 · uji (2, 4): 2(2) + 1 = 5, bukan 4",
       "caption": "x = 2 memberi y = 2(2) + 1 = 5, jadi titik (2, 5) ada di garis. Titik (2, 4) gagal karena nilai y-nya 5."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
       "body": "x adalah nilai mendatar, tanpa satuan; y adalah nilai tegak, tanpa satuan. Persamaan y = 3 menunjukkan garis mendatar, x = −2 menunjukkan garis tegak, dan keduanya berpotongan di (−2, 3).",
-      "notation": "y = 3: (0, 3), (2, 3), (-1, 3) · x = -2: (-2, 0), (-2, 3), (-2, -1) · intersection (-2, 3)",
+      "notation": "y = 3: (0, 3), (2, 3), (-1, 3) · x = -2: (-2, 0), (-2, 3), (-2, -1) · titik potong (-2, 3)",
       "caption": "Setiap titik pada y = 3 memiliki tinggi 3, berapa pun x-nya. Setiap titik pada x = −2 memiliki posisi mendatar −2; garis itu bertemu di (−2, 3)."
     }
   ],

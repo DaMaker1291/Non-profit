@@ -225,6 +225,14 @@ export interface TeacherGuideLabels {
   notRecordedHeading: string;
   notRecordedNote: string;
   footerGenerated: string;
+  closeLessonHeading: string;
+  whenLabel: (when: string) => string;
+  publisherHeading: string;
+  externalSourceNote: string;
+  resourceTypeLabel?: (type: string) => string;
+  /** False on a translated sheet: English source descriptions and notes are omitted. */
+  showSourceNotes?: boolean;
+  groupLevelLabel?: (level: string) => string;
   openWorksheetLabel: string;
   openKeyLabel: string;
   openGuideLabel: string;
@@ -289,6 +297,11 @@ export const TEACHER_GUIDE_LABELS_EN: TeacherGuideLabels = {
   notRecordedHeading: "Not recorded for this concept",
   notRecordedNote: "A missing type is left out rather than replaced with a general link.",
   footerGenerated: "Generated from the same authored lesson as the pupil worksheet and the digital lesson. Assessment answers are in the separate teacher answer key.",
+  closeLessonHeading: "Close the lesson",
+  whenLabel: (when) => when.replace("-", " "),
+  publisherHeading: "Publisher and rights",
+  externalSourceNote: "",
+  showSourceNotes: true,
   openWorksheetLabel: "Pupil worksheet",
   openKeyLabel: "Answer key",
   openGuideLabel: "Teacher guide",

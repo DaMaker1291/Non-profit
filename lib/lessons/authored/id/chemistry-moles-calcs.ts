@@ -121,7 +121,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r1",
       "kind": "chemistry.formula",
       "body": "n adalah jumlah zat dalam mol; m adalah massa dalam gram (g); M adalah massa molar dalam g/mol; Mᵣ adalah massa rumus relatif, tanpa satuan. Persamaan menunjukkan n = m ÷ M, sehingga massa dibagi massa molar memberi jumlah zat.",
-      "notation": "n = m ÷ M m = n × M M in g/mol Mᵣ is dimensionless",
+      "notation": "n = m ÷ M m = n × M M dalam g/mol Mᵣ tanpa satuan",
       "caption": "Untuk natrium hidroksida, Mᵣ = 23 + 16 + 1 = 40, jadi M = 40 g/mol. Massa 8.0 g dibagi 40 g/mol memberi n = 0.20 mol.",
       "figure": {
         "spec": {
@@ -146,7 +146,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "chemistry.formula",
       "body": "c adalah konsentrasi dalam mol/dm³; n adalah jumlah zat dalam mol; V adalah volume dalam dm³ (desimeter kubik). Persamaan c = n ÷ V menunjukkan konsentrasi sama dengan jumlah zat dibagi volume, dan 1 dm³ = 1000 cm³ (sentimeter kubik).",
-      "notation": "c = n ÷ V n = c × V V in dm³ cm³ ÷ 1000 = dm³",
+      "notation": "c = n ÷ V n = c × V V (dm³) cm³ ÷ 1000 = dm³",
       "caption": "25.0 cm³ = 0.0250 dm³. Konsentrasi 0.100 mol/dm³ dikali volume 0.0250 dm³ menghasilkan n = 0.00250 mol."
     },
     {
@@ -160,14 +160,14 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r4",
       "kind": "chemistry.particle-model",
       "body": "C adalah karbon, H adalah hidrogen, dan O adalah oksigen, semuanya tanpa satuan. Persamaan menunjukkan 1 mol H₂O dan 1 mol CO₂ sama-sama memuat 6.02 × 10²³ satuan rumus (sepuluh pangkat dua puluh tiga), tetapi massanya berbeda karena massa rumus relatifnya berbeda.",
-      "notation": "1 mol H₂O = 6.02 × 10²³ formula units ≈ 18 g · 1 mol CO₂ = 6.02 × 10²³ formula units ≈ 44 g",
+      "notation": "1 mol H₂O = 6.02 × 10²³ satuan rumus ≈ 18 g · 1 mol CO₂ = 6.02 × 10²³ satuan rumus ≈ 44 g",
       "caption": "Satu mol zat apa pun memuat jumlah partikel yang sama. Massa 1 mol H₂O sekitar 18 g dan 1 mol CO₂ sekitar 44 g karena massa rumus relatifnya berbeda."
     },
     {
       "id": "r5",
       "kind": "chemistry.calculation",
       "body": "H adalah hidrogen dan O adalah oksigen, keduanya tanpa satuan. Persamaan menunjukkan 2H₂ + O₂ → 2H₂O; jika 4.0 mol H₂ bereaksi dengan 1.0 mol O₂, O₂ habis lebih dulu dan 2.0 mol H₂O terbentuk.",
-      "notation": "2H₂ + O₂ → 2H₂O · 4.0 mol H₂ ÷ 2 = 2.0 · 1.0 mol O₂ ÷ 1 = 1.0 · O₂ is limiting · 2.0 mol H₂O forms",
+      "notation": "2H₂ + O₂ → 2H₂O · 4.0 mol H₂ ÷ 2 = 2.0 · 1.0 mol O₂ ÷ 1 = 1.0 · O₂ pembatas · 2.0 mol H₂O terbentuk",
       "caption": "Oksigen habis lebih dulu, jadi reaksi berhenti setelah 2.0 mol H₂O terbentuk. Masih ada 2.0 mol H₂ yang tersisa sebagai reaktan berlebih."
     }
   ],

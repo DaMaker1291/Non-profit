@@ -128,21 +128,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "biology.structure-function",
       "body": "Diagram menunjukkan sel palisade di lapisan atas daun yang padat kloroplas. Posisi tinggi ini membuat sel menangkap cahaya paling dulu.",
-      "notation": "palisade mesophyll: chloroplast-dense, upper layer",
+      "notation": "mesofil palisade: padat kloroplas, lapisan atas",
       "caption": "Sel palisade tersusun rapat di bagian atas daun, dekat cahaya. Jika kloroplas berada di lapisan bawah, jumlah cahaya yang ditangkap jauh lebih sedikit."
     },
     {
       "id": "r3",
       "kind": "biology.structure-function",
       "body": "Diagram menunjukkan stomata di bagian bawah daun dan ruang udara di antara sel spons. Gas mendapat jalur pendek yang lembap untuk berdifusi masuk dan keluar daun.",
-      "notation": "stoma + air space: short diffusion path, large surface area",
+      "notation": "stoma + ruang udara: jalur difusi pendek, luas permukaan besar",
       "caption": "Difusi memerlukan gradien dan jalur pendek. Struktur daun menyediakan keduanya, sehingga daun yang tebal dan kering berfotosintesis lebih buruk."
     },
     {
       "id": "r4",
       "kind": "biology.experiment",
       "body": "Eksperimen menunjukkan pengaruh jarak lampu: tanaman air diletakkan pada 10, 20, 30, dan 40 cm, lalu gelembung oksigen dihitung per menit. Suhu dan karbon dioksida dijaga tetap, dan tanaman beristirahat sebelum setiap hitungan.",
-      "notation": "distance 10, 20, 30, 40 cm · bubbles per minute recorded · other factors controlled",
+      "notation": "jarak 10, 20, 30, 40 cm · gelembung per menit dicatat · faktor lain dikendalikan",
       "caption": "Jumlah gelembung per menit menunjukkan laju fotosintesis. Mengubah suhu atau karbon dioksida juga akan mengubah hasil, jadi faktor itu harus dijaga tetap."
     }
   ],

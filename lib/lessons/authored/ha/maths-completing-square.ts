@@ -138,7 +138,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "maths.graph",
       body:
         "x da y su ne haɗin zanen, babu raka'a; x² shi ne murabba'i (x sau kanta). Ka'idar tana cewa y=(x+3)²−4, don haka juyawar lanƙwasa tana a (−3,−4).",
-      notation: "y = (x + 3)² − 4   ·   turning point (−3, −4)",
+      notation: "y = (x + 3)² − 4   ·   wurin juyawa (−3, −4)",
       caption:
         "Murabba'in sifili ne a x = −3, don haka mafi ƙasƙanci yana nan. −4 da ke bayan baka yana matsar da dukan baka ƙasa da 4. Don haka −4 shi ne mafi ƙanƙantar daraja.",
     },

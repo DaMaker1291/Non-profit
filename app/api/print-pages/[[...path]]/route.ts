@@ -58,7 +58,7 @@ export async function GET(
 
     const account = await accountFromRequest(req);
     if (!account || !isTeachingRole(account.role)) {
-      return html(buildAuthRequiredHtml(kind), 200, PRIVATE_CACHE);
+      return html(buildAuthRequiredHtml(kind, resolved.language === "en" ? undefined : resolved.language), 200, PRIVATE_CACHE);
     }
 
     const page =

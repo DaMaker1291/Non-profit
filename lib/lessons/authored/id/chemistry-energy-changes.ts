@@ -132,14 +132,14 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "chemistry.particle-model",
       "body": "Diagram menunjukkan reaktan menuju keadaan transisi lalu produk, dengan ΔH sebagai perubahan entalpi. Keadaan transisi adalah puncak energi tempat ikatan lama mulai putus, sehingga reaksi yang melepaskan energi pun bisa lambat.",
-      "notation": "reactants → transition state → products",
+      "notation": "pereaksi → keadaan transisi → produk",
       "caption": "Energi aktivasi adalah penghalang dari reaktan ke puncak. Selisih energi reaktan dan produk adalah ΔH, dan katalis menurunkan penghalang tanpa mengubah ΔH."
     },
     {
       "id": "r4",
       "kind": "chemistry.formula",
       "body": "ΔH adalah perubahan entalpi dalam kJ/mol; Σ adalah jumlah, tanpa satuan. Rumus ΔH = Σ(ikatan putus) − Σ(ikatan terbentuk) menunjukkan jumlah energi ikatan yang terputus dikurangi jumlah energi ikatan yang terbentuk.",
-      "notation": "ΔH = Σ(bonds broken) − Σ(bonds formed)",
+      "notation": "ΔH = Σ(ikatan putus) − Σ(ikatan terbentuk)",
       "caption": "Untuk H₂ + Cl₂ → 2HCl, energi ikatan yang putus 679 kJ/mol dan yang terbentuk 864 kJ/mol. Jadi ΔH = 679 − 864 = −185 kJ/mol; nilai ini perkiraan karena energi ikatan adalah rata-rata."
     }
   ],

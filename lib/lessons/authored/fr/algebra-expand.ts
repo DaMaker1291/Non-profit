@@ -211,7 +211,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     },
     {
       id: "w2",
-      prompt: "Factorise x² + 9x + 20.",
+      prompt: "Factoriser x² + 9x + 20.",
       steps: [
         {
           move: "Écris les couples de facteurs de 20 : 1 et 20, 2 et 10, 4 et 5.",
@@ -238,7 +238,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     },
     {
       id: "w3",
-      prompt: "Factorise 16x² − 25.",
+      prompt: "Factoriser 16x² − 25.",
       steps: [
         {
           move: "Vois 16x² comme le carré de 4x. Vois 25 comme le carré de 5.",
@@ -328,7 +328,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     },
     {
       id: "p3",
-      prompt: "Factorise x² − 2x − 15.",
+      prompt: "Factoriser x² − 2x − 15.",
       hint:
         "La constante est négative : les deux nombres ont des signes opposés. Leur somme vaut −2, donc le nombre négatif a la plus grande valeur absolue.",
       answer: "(x − 5)(x + 3)",
@@ -369,7 +369,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "a3",
       kind: "short-answer",
-      prompt: "Factorise 25x² − 49.",
+      prompt: "Factoriser 25x² − 49.",
       modelAnswer: "(5x + 7)(5x − 7)",
       marking: [
         "Reconnaît que les deux termes sont des carrés et utilise des signes opposés dans les deux parenthèses.",
@@ -406,7 +406,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     },
     {
       id: "x2",
-      prompt: "Factorise x² + 8x + 15.",
+      prompt: "Factoriser x² + 8x + 15.",
       answer:
         "(x + 3)(x + 5). Le couple 3 et 5 donne 15 et 8, et le développement des facteurs redonne l'expression de départ.",
       when: "week-later",

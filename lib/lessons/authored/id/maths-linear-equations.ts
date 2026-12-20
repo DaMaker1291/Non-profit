@@ -227,7 +227,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     },
     {
       "id": "p3",
-      "prompt": "Solve 2(x + 3) = 14.",
+      "prompt": "Selesaikan 2(x + 3) = 14.",
       "hint": "Anda dapat membagi kedua sisi dengan 2 pertama, atau menjabarkan kurung. Pilih satu rute dan periksa hasil.",
       "answer": "Pembagian dengan 2 memberikan x + 3 = 7, jadi x = 4. Sebagai alternatif, menjabarkan memberi 2x + 6 = 14, kemudian 2x = 8 dan x = 4. Cek: 2(4 + 3) = 14.",
       "feedback": {

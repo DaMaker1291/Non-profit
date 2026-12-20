@@ -128,7 +128,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "physics.units",
       body:
         "V, I, R da P su ne wutar lantarki a volt, karfin wutar a ampere, juriya a ohm, da iko a watt; A, W da Ω su ne ampere, watt da ohm. Key ɗin yana nuna.",
-      notation: "V in volts (V) · I in amperes (A) · R in ohms (Ω) · P in watts (W)",
+      notation: "V a volt (V) · I a ampere (A) · R a ohm (Ω) · P a watt (W)",
       caption:
         "Amsar huɗu ba amsa ba ce. Ohm huɗu amsa ce. Volt huɗu zai zama wani magana daban game da da'irar.",
     },

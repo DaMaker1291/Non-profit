@@ -87,7 +87,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r1",
       "kind": "biology.structure-function",
       "body": "Diagram menunjukkan bagian utama sel hewan: membran mengatur keluar-masuk zat, sitoplasma tempat reaksi, inti menyimpan materi genetik, mitokondria melepas energi, dan ribosom menyusun protein.",
-      "notation": "membrane · cytoplasm · nucleus · mitochondria · ribosomes",
+      "notation": "membran · sitoplasma · nukleus · mitokondria · ribosom",
       "caption": "Setiap bagian sel memiliki tugas sendiri. Membran memilih zat yang masuk dan keluar, bukan sekadar dinding ruangan.",
       "figure": {
         "spec": {
@@ -106,21 +106,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "biology.process",
       "body": "Diagram menunjukkan oksigen bergerak dari luar yang konsentrasinya tinggi ke dalam sel yang rendah. Karbon dioksida bergerak keluar karena konsentrasinya lebih tinggi di dalam.",
-      "notation": "oxygen: high outside → low inside · carbon dioxide: high inside → low outside",
+      "notation": "oksigen: tinggi di luar → rendah di dalam · karbon dioksida: tinggi di dalam → rendah di luar",
       "caption": "Difusi berjalan menurun sepanjang gradien konsentrasi. Sel yang tipis mempersingkat jalur, sehingga pertukaran gas lebih cepat."
     },
     {
       "id": "r3",
       "kind": "biology.structure-function",
       "body": "Diagram menunjukkan sel rambut akar yang panjang dan tipis memiliki permukaan luas. Luas permukaan yang besar memungkinkan air dan ion mineral diserap lebih cepat dari tanah.",
-      "notation": "long extension → large surface area → faster absorption",
+      "notation": "tonjolan panjang → luas permukaan besar → penyerapan lebih cepat",
       "caption": "Perpanjangan panjang menambah sedikit volume, tetapi banyak menambah luas permukaan. Inilah sebabnya bentuk sel ini cocok untuk menyerap air."
     },
     {
       "id": "r4",
       "kind": "biology.structure-function",
       "body": "Diagram menunjukkan dinding sel dari selulosa yang kuat dan vakuola yang menyimpan air serta menjaga tekanan turgor (tekanan air yang menahan dinding). Tekanan vakuola menekan membran ke dinding, sehingga sel tumbuhan tetap tegak tanpa kerangka.",
-      "notation": "cell wall: cellulose · vacuole: water storage and turgor",
+      "notation": "dinding sel: selulosa · vakuola: penyimpanan air dan turgor",
       "caption": "Saat tumbuhan kehilangan air, vakuola berkurang dan tekanan air pada dinding turun. Dinding selulosa tetap ada, tetapi jaringan menjadi lunak dan tumbuhan layu."
     }
   ],

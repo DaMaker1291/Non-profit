@@ -13,6 +13,8 @@ import { teacherGuideFor } from "@/lib/teacher-guide";
 import { lessonResourceSet } from "@/lib/resource-set";
 import { PRINT_CSS } from "@/lib/print-css";
 import type { AnswerKeyLabels, PrintLabels, TeacherGuideLabels } from "@/lib/print-labels";
+import type { PrintLang } from "@/lib/print-chrome";
+import { printPhrase } from "@/lib/print-phrases";
 
 const SUBJECT_NAMES: Record<string, string> = {
   maths: "Mathematics",
@@ -127,18 +129,21 @@ export function buildPrintAllHtml(subject: string): string | null {
   });
 }
 
-export function buildAuthRequiredHtml(kind: "guide" | "key"): string {
+export function buildAuthRequiredHtml(kind: "guide" | "key", lang?: PrintLang): string {
   const isGuide = kind === "guide";
-  const title = isGuide ? "Teacher guide" : "Teacher answer key";
-  const heading = isGuide ? "Sign in as a teacher to open the lesson plan" : "Sign in as a teacher to open the marking copy";
+  const tr = (key: string, en: string) => (lang ? printPhrase(lang, key) : en);
+  const title = isGuide ? tr("titleGuide", "Teacher guide") : tr("titleKey", "Teacher answer key");
+  const heading = isGuide ? tr("authGuideTitle", "Sign in as a teacher to open the lesson plan") : tr("authKeyTitle", "Sign in as a teacher to open the marking copy");
   const paragraph = isGuide
-    ? "The pupil worksheet is available without an account. The teacher guide and the answer key are separate so neither is handed out with the worksheet."
-    : "The pupil worksheet is available without an account. The answer key is separate so it can be printed for marking without being handed out.";
+    ? tr("authGuideBody", "The pupil worksheet is available without an account. The teacher guide and the answer key are separate so neither is handed out with the worksheet.")
+    : tr("authKeyBody", "The pupil worksheet is available without an account. The answer key is separate so it can be printed for marking without being handed out.");
 
   return documentHtml({
     title: `${title} · OpenMind`,
     robots: "noindex, nofollow",
-    body: `<main class="page-shell" style="max-width:620px;padding:48px 20px"><p class="eyebrow">${title}</p><h1>${heading}</h1><p>${paragraph}</p><a class="btn primary" href="/teacher">Go to the teacher console</a></main>`,
+    lang: lang ?? "en",
+    dir: lang === "ar" ? "rtl" : "ltr",
+    body: `<main class="page-shell" style="max-width:620px;padding:48px 20px"><p class="eyebrow">${title}</p><h1>${heading}</h1><p>${paragraph}</p><a class="btn primary" href="/teacher">${tr("goTeacher", "Go to the teacher console")}</a></main>`,
   });
 }
 
@@ -163,7 +168,7 @@ export function buildTeacherGuideHtml({
   labels: TeacherGuideLabels;
   subjectName?: string;
 }): string {
-  const guide = teacherGuideFor(lesson, title, context);
+  const guide = teacherGuideFor(lesson, title, context, lang !== "en" ? (lang as PrintLang) : undefined);
   const resources = lessonResourceSet(concept);
   const sheet = renderToStaticMarkup(
     <TeacherGuideSheet guide={guide} resources={resources ?? undefined} labels={labels} subjectName={subjectName} />,
@@ -173,7 +178,7 @@ export function buildTeacherGuideHtml({
   const teachQuery = `context=${encodeURIComponent(guide.context.id)}${lang !== "en" ? `&lang=${encodeURIComponent(lang)}` : ""}`;
   const body = `<main class="print-page page-shell"><div class="print-toolbar print-hide"><a class="btn ghost" href="${base}${langQuery}">${escapeHtml(labels.openWorksheetLabel)}</a><a class="btn ghost" href="${base}/key${langQuery}">${escapeHtml(labels.openKeyLabel)}</a><a class="btn ghost" href="/teach/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}?${teachQuery}">${escapeHtml(labels.teacherLedLabel)}</a>${printButton(labels.printGuideLabel)}</div>${sheet}</main>`;
   return documentHtml({
-    title: `${title} — teacher guide · OpenMind`,
+    title: `${title} — ${lang !== "en" ? printPhrase(lang as PrintLang, "titleGuide") : "teacher guide"} · OpenMind`,
     robots: "noindex, nofollow",
     body,
     lang,
@@ -198,13 +203,13 @@ export function buildAnswerKeyHtml({
   dir?: "ltr" | "rtl";
   labels: AnswerKeyLabels;
 }): string {
-  const key = answerKeyFor(lesson, title);
+  const key = answerKeyFor(lesson, title, lang !== "en" ? (lang as PrintLang) : undefined);
   const sheet = renderToStaticMarkup(<AnswerKeySheet answerKey={key} labels={labels} />);
   const base = `/print/${encodeURIComponent(subject)}/${encodeURIComponent(concept)}`;
   const langQuery = lang !== "en" ? `?lang=${encodeURIComponent(lang)}` : "";
   const body = `<main class="print-page page-shell"><div class="print-toolbar print-hide"><a class="btn ghost" href="${base}${langQuery}">${escapeHtml(labels.openWorksheetLabel)}</a><a class="btn ghost" href="${base}/guide${langQuery}">${escapeHtml(labels.openGuideLabel)}</a>${printButton(labels.printKeyLabel)}</div>${sheet}</main>`;
   return documentHtml({
-    title: `${title} — teacher answer key · OpenMind`,
+    title: `${title} — ${lang !== "en" ? printPhrase(lang as PrintLang, "titleKey") : "teacher answer key"} · OpenMind`,
     robots: "noindex, nofollow",
     body,
     lang,

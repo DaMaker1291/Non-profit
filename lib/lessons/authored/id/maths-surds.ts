@@ -138,7 +138,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "r2",
       "kind": "maths.expression",
       "body": "Aturan akar menunjukkan √18 + √8 = 3√2 + 2√2 = 5√2, karena kedua suku memuat √2 yang sama. Suku √2 dan √3 tidak dapat dijumlahkan karena akarnya berbeda.",
-      "notation": "√18 + √8 = 3√2 + 2√2 = 5√2 · √2 + √3 cannot be combined",
+      "notation": "√18 + √8 = 3√2 + 2√2 = 5√2 · √2 + √3 tidak dapat digabungkan",
       "caption": "Sederhanakan setiap akar lebih dulu: √18 = 3√2 dan √8 = 2√2. Suku dengan akar sama dijumlahkan, sedangkan √2 dan √3 tetap terpisah."
     },
     {

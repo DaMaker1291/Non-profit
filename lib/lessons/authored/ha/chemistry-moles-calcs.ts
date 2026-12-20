@@ -137,7 +137,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "chemistry.formula",
       body:
         "n shi ne adadi a mol; m shi ne nauyi a g; M shi ne jimlar nauyi a g/mol; Mᵣ shi ne adadi babu raka'a; g shi ne gram. Ka'idar tana cewa n=m÷M da m=n×M.",
-      notation: "n = m ÷ M        m = n × M        M in g/mol        Mᵣ is dimensionless",
+      notation: "n = m ÷ M        m = n × M        M a g/mol        Mᵣ ba shi da sikeli",
       caption:
         "Domin sodium hydroxide, Mr = 23 + 16 + 1 = 40. Don haka M = 40 g/mol. Sannan 8.0 g ÷ 40 g/mol = 0.20 mol. Komawa baya: 0.20 mol × 40 g/mol = 8.0 g.",
       figure: {
@@ -157,7 +157,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "chemistry.formula",
       body:
         "c shi ne adadi a mol/dm³; n shi ne adadi a mol; V shi ne girma a dm³, wato kubu. Ka'idar tana cewa c=n÷V da n=c×V.",
-      notation: "c = n ÷ V        n = c × V        V in dm³        cm³ ÷ 1000 = dm³",
+      notation: "c = n ÷ V        n = c × V        V a dm³        cm³ ÷ 1000 = dm³",
       caption:
         "25.0 cm³ = 0.0250 dm³. Don haka 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol. Amfani da 25 dm³ zai yi girma sau dubu.",
     },
@@ -177,7 +177,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       body:
         "C shi ne carbon; H shi ne hydrogen; O shi ne oxygen, duk babu raka'a. Hoton yana nuna mol ɗaya na ruwa da carbon dioxide kowanne yana ɗauke da 6.02×10²³ barbashi, wato iko na goma; ruwa yana kusan g 18, carbon dioxide kuma g 44.",
       notation:
-        "1 mol H₂O = 6.02 × 10²³ formula units ≈ 18 g   ·   1 mol CO₂ = 6.02 × 10²³ formula units ≈ 44 g",
+        "1 mol H₂O = 6.02 × 10²³ sassan dabara ≈ 18 g   ·   1 mol CO₂ = 6.02 × 10²³ sassan dabara ≈ 44 g",
       caption:
         "Ƙidaya ɗaya ce. Nauyin kowane ƙwayar zarra ba ɗaya ba ne. Don haka mol yana haɗa ƙidayar ƙwayoyin zarra da nauyin da ake iya aunawa. Ba nauyi na dindindin ba ne kansa.",
     },
@@ -187,7 +187,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       body:
         "H shi ne hydrogen; O shi ne oxygen. Ka'idar tana nuna rabon mol: 4.0 mol H₂÷2=2.0 da 1.0 mol O₂÷1=1.0, don haka O₂ shi ne mai iyaka kuma mol 2.0 na ruwa ke samuwa.",
       notation:
-        "2H₂ + O₂ → 2H₂O   ·   4.0 mol H₂ ÷ 2 = 2.0   ·   1.0 mol O₂ ÷ 1 = 1.0   ·   O₂ is limiting   ·   2.0 mol H₂O forms",
+        "2H₂ + O₂ → 2H₂O   ·   4.0 mol H₂ ÷ 2 = 2.0   ·   1.0 mol O₂ ÷ 1 = 1.0   ·   O₂ shi ne mai iyakancewa   ·   2.0 mol H₂O ya samu",
       caption:
         "Oxygen yana ƙarewa farko. Don haka samfurin yana tsayawa a mol 2.0, ko da hydrogen yana nan. Mol 2.0 na hydrogen da ya rage shi ne abin da ya wuce buƙata.",
     },

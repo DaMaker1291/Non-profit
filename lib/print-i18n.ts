@@ -11,6 +11,7 @@ import { studioChrome, taughtChrome } from "./lesson-studio-i18n";
 import { assessmentEyebrow } from "./lesson-assessment-i18n";
 import type { AuthoredLesson } from "./lesson-contract";
 import { PRINT_CHROME } from "./print-chrome";
+import { printPhrase } from "./print-phrases";
 import {
   ANSWER_KEY_LABELS_EN,
   PRINT_LABELS_EN,
@@ -21,6 +22,42 @@ import {
 } from "./print-labels";
 
 export type PrintLang = "vi" | "ar" | "am" | "bn" | "es" | "fr" | "ha" | "hi" | "id" | "pt" | "sw";
+
+const GROUP_LEVEL_LABELS: Record<PrintLang, Record<string, string>> = {
+  es: { Foundational: "Inicial", Developing: "En desarrollo", Applying: "Aplicación", Extending: "Ampliación" },
+  fr: { Foundational: "Fondamental", Developing: "En développement", Applying: "Application", Extending: "Approfondissement" },
+  pt: { Foundational: "Inicial", Developing: "Em desenvolvimento", Applying: "Aplicação", Extending: "Ampliação" },
+  ar: { Foundational: "تأسيسي", Developing: "نامٍ", Applying: "تطبيقي", Extending: "توسيعي" },
+  hi: { Foundational: "आधारभूत", Developing: "विकासशील", Applying: "अनुप्रयोग", Extending: "विस्तार" },
+  bn: { Foundational: "ভিত্তি", Developing: "বিকাশমান", Applying: "প্রয়োগ", Extending: "প্রসারণ" },
+  sw: { Foundational: "Msingi", Developing: "Kuendeleza", Applying: "Kutumia", Extending: "Kupanua" },
+  id: { Foundational: "Dasar", Developing: "Berkembang", Applying: "Penerapan", Extending: "Perluasan" },
+  vi: { Foundational: "Nền tảng", Developing: "Đang phát triển", Applying: "Vận dụng", Extending: "Mở rộng" },
+  am: { Foundational: "መሠረታዊ", Developing: "እያደገ", Applying: "ተግባራዊ", Extending: "ማስፋፊያ" },
+  ha: { Foundational: "Tushe", Developing: "Ci gaba", Applying: "Aiwatarwa", Extending: "Faɗaɗawa" },
+};
+
+const RESOURCE_TYPE_PHRASE: Record<string, string> = {
+  "core-lesson": "typeCoreLesson",
+  lesson: "typeLesson",
+  practice: "typePractice",
+  "revision-guide": "typeRevisionGuide",
+  tutorial: "typeTutorial",
+  video: "typeVideo",
+  reading: "typeReading",
+  activity: "typeActivity",
+  article: "typeArticle",
+  reference: "typeReference",
+  simulation: "typeSimulation",
+  diagram: "typeDiagram",
+  worksheet: "typeWorksheet",
+  "teacher-guide": "typeTeacherGuide",
+  "answer-key": "typeAnswerKey",
+  "offline-pack": "typeOfflinePack",
+  "research-paper": "typeResearchPaper",
+  "curriculum-source": "typeCurriculumSource",
+  assessment: "typeAssessment",
+};
 
 /** A string from the full interface dictionary, or from the draft machine
  *  translation dictionary for vi/am/ha. Undefined means keep English. */
@@ -73,7 +110,7 @@ export function localizedLabels(lang: PrintLang): PrintLabels {
     classLabel: className ? `${className}:` : chrome.class,
     dateLabel: dateLabel ?? chrome.date,
     objectivesHeading: ui.objectives,
-    evidencePrefix: evidencePrefix ?? PRINT_LABELS_EN.evidencePrefix,
+    evidencePrefix: evidencePrefix ?? printPhrase(lang, "evidencePrefix"),
     priorHeading: ui.before,
     whyHeading: ui.why,
     explanationHeading: ui.explanation,
@@ -98,19 +135,19 @@ export function localizedLabels(lang: PrintLang): PrintLabels {
     assessmentRule: assessmentRule ? (n) => assessmentRule.replace(/\{n\}/g, String(n)) : (n) => chrome.rule.replace(/\{n\}/g, String(n)),
     answerPrefix: `${ui.answer}:`,
     whyPrefix: `${ui.why}:`,
-    workingPrefix: working ? `${working}:` : PRINT_LABELS_EN.workingPrefix,
-    unitPrefix: PRINT_LABELS_EN.unitPrefix,
-    checksPrefix: PRINT_LABELS_EN.checksPrefix,
-    checksFallback: PRINT_LABELS_EN.checksFallback,
-    lineStepHeading: PRINT_LABELS_EN.lineStepHeading,
-    valueOutputHeading: PRINT_LABELS_EN.valueOutputHeading,
-    wordBankPrefix: PRINT_LABELS_EN.wordBankPrefix,
-    answerLetterHeading: PRINT_LABELS_EN.answerLetterHeading,
-    orderBox: PRINT_LABELS_EN.orderBox,
+    workingPrefix: working ? `${working}:` : printPhrase(lang, "workingPrefix"),
+    unitPrefix: printPhrase(lang, "unitPrefix"),
+    checksPrefix: printPhrase(lang, "checksPrefix"),
+    checksFallback: printPhrase(lang, "checksFallback"),
+    lineStepHeading: printPhrase(lang, "lineStepHeading"),
+    valueOutputHeading: printPhrase(lang, "valueOutputHeading"),
+    wordBankPrefix: printPhrase(lang, "wordBankPrefix"),
+    answerLetterHeading: printPhrase(lang, "answerLetterHeading"),
+    orderBox: printPhrase(lang, "orderBox"),
     labelsPrefix: chrome.labels,
     diagramInstruction: chrome.diagram,
-    readOff: PRINT_LABELS_EN.readOff,
-    gridAria: PRINT_LABELS_EN.gridAria,
+    readOff: (from, at) => printPhrase(lang, "readOff", { from, at }),
+    gridAria: printPhrase(lang, "gridAria"),
     provenanceNote: provenanceNote ?? chrome.provenance,
     markingGuidancePrefix: markingGuidance ?? chrome.teacherMarking,
     openAnswerKey: openAnswerKey ?? chrome.openKey,
@@ -227,6 +264,13 @@ export function localizedTeacherGuideLabels(lang: PrintLang): TeacherGuideLabels
     notRecordedHeading: chrome.nrh,
     notRecordedNote: chrome.nrn,
     footerGenerated: chrome.fg,
+    closeLessonHeading: printPhrase(lang, "closeLesson"),
+    whenLabel: (when) => (when === "next-day" ? chrome.nextDay : when === "week-later" ? chrome.weekLater : when === "month-later" ? chrome.monthLater : when),
+    publisherHeading: printPhrase(lang, "publisherHeading"),
+    externalSourceNote: printPhrase(lang, "externalSourceNote"),
+    resourceTypeLabel: (type) => printPhrase(lang, RESOURCE_TYPE_PHRASE[type] ?? "typeLesson"),
+    showSourceNotes: false,
+    groupLevelLabel: (level) => GROUP_LEVEL_LABELS[lang][level] ?? level,
     openWorksheetLabel: ui.printable,
     openKeyLabel: keyWord ?? chrome.ak,
     openGuideLabel: dictText(lang, "print.teacherGuide") ?? chrome.tg,

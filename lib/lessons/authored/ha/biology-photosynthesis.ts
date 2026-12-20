@@ -125,7 +125,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       kind: "biology.structure-function",
       body:
         "Zanen yana nuna palisade mesophyll shi ne saman ganyen, cike da chloroplast (sassan kore da ke shan haske). Wannan shi ne shi farko da ke samun haske.",
-      notation: "palisade mesophyll: cike da chloroplast, saman shimfiɗa",
+      notation: "saman ganye: yawan kloroplas, shimfiɗar sama",
       caption:
         "Tsarin yana yi wa aikin hidima. Chloroplast a ƙasa zai kamo haske kaɗan ƙwarai. Ginin ganye zai ci kuɗi ɗaya.",
     },
@@ -365,9 +365,9 @@ export const HAUSA_LESSON: AuthoredLesson = {
         leftHeading: "Tsari ko abu",
         rightHeading: "Aiki a photosynthesis",
         left: [
-          { id: "m1", text: "Chlorophyll" },
+          { id: "m1", text: "Klorofil" },
           { id: "m2", text: "Stomata" },
-          { id: "m3", text: "Chloroplast" },
+          { id: "m3", text: "Kloroplas" },
           { id: "m4", text: "Xylem" },
           { id: "m5", text: "Glucose" },
         ],
