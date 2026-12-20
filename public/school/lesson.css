@@ -52,11 +52,12 @@
   --radius-input: 10px;
   --shadow-1: 0 1px 2px rgba(24, 50, 71, 0.06);
   --shadow-2: 0 2px 6px rgba(24, 50, 71, 0.06), 0 10px 28px rgba(24, 50, 71, 0.08);
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans",
-    "Noto Sans Devanagari", sans-serif;
-  --font-read: "Charter", "Bitstream Charter", "Sitka Text", "Iowan Old Style",
-    "Palatino Linotype", Palatino, Cambria, Georgia, "Noto Serif", serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Noto Sans", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Bengali",
+    "Noto Sans Ethiopic", "Nirmala UI", "Ebrima", "Nyala", "Geeza Pro", "Kefa",
+    "Bangla Sangam MN", "Kohinoor Devanagari", "Helvetica Neue", Arial, sans-serif;
+  --font-read: "Times New Roman", "Noto Serif", "Liberation Serif", "DejaVu Serif", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Ethiopic", "Geeza Pro", "Kefa", "Bangla Sangam MN", "Kohinoor Devanagari", "Nirmala UI", "Ebrima", "Nyala", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", "Noto Sans Mono", monospace;
   /* ~70 characters at 18px. 720px set 86, which read as a wall. */
   --prose-max: 560px;
 }
@@ -796,7 +797,7 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
     grid-template-columns: 1fr 1fr;
     column-gap: 7mm;
     row-gap: 0;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-read);
     color: #000;
   }
   .print-head { grid-column: 1 / -1; border-bottom: 1.5pt solid #000; padding-bottom: 1.5mm; margin-bottom: 2.5mm; }
@@ -804,7 +805,7 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
   .print-head p { margin: 0; font-size: 8.2pt; }
   .print-col { min-width: 0; }
   .print-sheet h2 {
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-read);
     font-size: 9.6pt;
     line-height: 1.15;
     margin: 2.8mm 0 1.2mm;
@@ -816,11 +817,11 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
   .print-sheet ol, .print-sheet ul { margin: 0 0 1.5mm; padding-left: 4mm; }
   .print-sheet li { margin-bottom: 1mm; }
   .print-q { margin: 0 0 1.8mm; break-inside: avoid; }
-  .print-q b { font-family: Georgia, "Times New Roman", serif; }
+  .print-q b { font-family: var(--font-read); }
   .print-opts { display: block; margin-top: 0.4mm; font-size: 7.8pt; }
   .print-answer-key { font-size: 7.5pt; columns: 1; }
   .print-check { border-left: 1pt solid #000; padding-left: 2mm; font-size: 7.9pt; }
-  .print-check b { font-family: Georgia, "Times New Roman", serif; }
+  .print-check b { font-family: var(--font-read); }
   .print-name { display: flex; gap: 4mm; margin: 0 0 2mm; font-size: 8pt; }
   .print-name span { flex: 1; border-bottom: 0.6pt solid #000; min-height: 4mm; }
   /* PRINT FRACTIONS INLINE. A stacked fraction is clear on a screen, but in
@@ -835,7 +836,7 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
   body[data-print="worksheet"] .print-sheet { display: none !important; }
   body[data-print="worksheet"] .worksheet-sheet {
     display: block;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: var(--font-read);
     color: #000;
     font-size: 7.4pt;
     line-height: 1.2;
@@ -846,7 +847,7 @@ html[data-reader-easy="on"] .steps li { padding-bottom: calc(var(--s2) * 1.2); }
   .ws-grid { columns: 2; column-gap: 7mm; }
   .ws-q { break-inside: avoid; margin: 0 0 1.6mm; }
   .ws-q p { margin: 0 0 0.5mm; }
-  .ws-q b { font-family: Georgia, "Times New Roman", serif; }
+  .ws-q b { font-family: var(--font-read); }
   .ws-opts { font-size: 7.1pt; }
   .ws-work { border-bottom: 0.5pt solid #000; height: 4.2mm; margin: 0 0 0.8mm; }
   .ws-answers { border-top: 0.6pt solid #000; margin-top: 1.5mm; padding-top: 1mm; font-size: 6.8pt; }

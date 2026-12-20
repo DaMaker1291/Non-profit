@@ -2825,5 +2825,7 @@
         }
       }
     }
-  }
+  },
+  "supersededBy": "reports/print-i18n-draft-translations-fonts-2026-12-20.json",
+  "supersededNote": "The always-English staticStrings list and the vi/am/ha untranslated label lists in this file are superseded by the later draft vi/am/ha print keys and Times New Roman font fix. Guide/answer-key prose still listed as always English remains English."
 }

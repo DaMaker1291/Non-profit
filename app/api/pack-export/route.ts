@@ -147,7 +147,7 @@ export async function GET(req: Request): Promise<NextResponse> {
 <title>OpenMind — ${esc(cls.name)}</title>
 <style>
   :root { color-scheme: light; }
-  body { font: 15px/1.5 Georgia, "Times New Roman", serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #111; }
+  body { font: 15px/1.5 "Times New Roman", "Noto Serif", "Liberation Serif", "DejaVu Serif", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Ethiopic", "Geeza Pro", "Kefa", "Bangla Sangam MN", "Kohinoor Devanagari", "Nirmala UI", "Ebrima", "Nyala", serif; max-width: 720px; margin: 24px auto; padding: 0 16px; color: #111; }
   h1 { font-size: 22px; margin: 0 0 2px; }
   h2 { font-size: 17px; margin: 28px 0 8px; border-bottom: 1px solid #999; padding-bottom: 4px; }
   .sub { color: #555; margin: 0 0 20px; }

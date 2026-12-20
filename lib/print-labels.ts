@@ -48,6 +48,7 @@ export interface PrintLabels {
   diagramInstruction: string;
   readOff: (from: string, at: number) => string;
   gridAria: string;
+  provenanceNote: string;
   markingGuidancePrefix: string;
   openAnswerKey: string;
   teacherSignInRequired: string;
@@ -104,6 +105,7 @@ export const PRINT_LABELS_EN: PrintLabels = {
   diagramInstruction: "Write the letter of the correct label beside each numbered position.",
   readOff: (from, at) => `Use the graph you drew in part (${from}) at x = ${at}.`,
   gridAria: "Blank coordinate grid for your answer",
+  provenanceNote: "OpenMind-authored lesson. Printed from the same authored definition as the digital lesson; no answer key appears on this sheet.",
   markingGuidancePrefix: "Teacher marking guidance:",
   openAnswerKey: "open the separate answer key",
   teacherSignInRequired: "(teacher sign-in required).",

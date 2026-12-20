@@ -5,6 +5,7 @@
 // the helper returns undefined and the caller keeps the English default.
 import "./i18n"; // register the server dictionaries
 import { DICTS, hasDict } from "./i18n-core";
+import { DRAFT_TEACHING_CHROME } from "./i18n-dicts/draft-teaching";
 import { lessonStatusLabel, lessonUi } from "./lesson-ui-i18n";
 import { studioChrome, taughtChrome } from "./lesson-studio-i18n";
 import { assessmentEyebrow } from "./lesson-assessment-i18n";
@@ -20,10 +21,11 @@ import {
 
 export type PrintLang = "vi" | "ar" | "am" | "bn" | "es" | "fr" | "ha" | "hi" | "id" | "pt" | "sw";
 
-/** A string from the full interface dictionary, if this language has one. */
+/** A string from the full interface dictionary, or from the draft machine
+ *  translation dictionary for vi/am/ha. Undefined means keep English. */
 export function dictText(lang: PrintLang, key: string): string | undefined {
-  if (!hasDict(lang)) return undefined;
-  const value = DICTS[lang]?.[key];
+  const full = hasDict(lang) ? DICTS[lang]?.[key] : undefined;
+  const value = full ?? DRAFT_TEACHING_CHROME[lang]?.[key];
   return typeof value === "string" && value.trim().length > 0 ? value : undefined;
 }
 
@@ -47,7 +49,17 @@ export function localizedLabels(lang: PrintLang): PrintLabels {
   const className = dictText(lang, "teach.name");
   const working = dictText(lang, "work.label");
   const answerKey = dictText(lang, "pack.keyTitle");
-  const print = dictText(lang, "teach.pinsPrint");
+  const print = dictText(lang, "print.savePdf") ?? dictText(lang, "teach.pinsPrint");
+  const dateLabel = dictText(lang, "print.dateLabel");
+  const evidencePrefix = dictText(lang, "print.evidencePrefix");
+  const teacherGuide = dictText(lang, "print.teacherGuide");
+  const teacherAnswerKey = dictText(lang, "print.teacherAnswerKey");
+  const openAnswerKey = dictText(lang, "print.openAnswerKey");
+  const markLabel = dictText(lang, "print.markLabel");
+  const assessmentRule = dictText(lang, "print.assessmentRule");
+  const markingGuidance = dictText(lang, "print.markingGuidance");
+  const teacherSignIn = dictText(lang, "print.teacherSignIn");
+  const provenanceNote = dictText(lang, "print.provenanceNote");
   const back = dictText(lang, "learn.back") ?? cleanBack(studio.back);
   return {
     ...PRINT_LABELS_EN,
@@ -56,9 +68,9 @@ export function localizedLabels(lang: PrintLang): PrintLabels {
     reviewLabel: (review) => statusLabel(lang, review),
     nameLabel: name ? `${name}:` : PRINT_LABELS_EN.nameLabel,
     classLabel: className ? `${className}:` : PRINT_LABELS_EN.classLabel,
-    dateLabel: PRINT_LABELS_EN.dateLabel,
+    dateLabel: dateLabel ?? PRINT_LABELS_EN.dateLabel,
     objectivesHeading: ui.objectives,
-    evidencePrefix: PRINT_LABELS_EN.evidencePrefix,
+    evidencePrefix: evidencePrefix ?? PRINT_LABELS_EN.evidencePrefix,
     priorHeading: ui.before,
     whyHeading: ui.why,
     explanationHeading: ui.explanation,
@@ -73,12 +85,13 @@ export function localizedLabels(lang: PrintLang): PrintLabels {
     guidedHeading: ui.guided,
     hintPrefix: `${studio.hintTitle}:`,
     assessmentHeading: assessmentEyebrow(lang),
-    assessmentRule: PRINT_LABELS_EN.assessmentRule,
     transferHeading: (n) => ui.transfer(n),
     retrievalHeading: (n) => ui.retrieval(n),
     retrievalNote: ui.retrievalNote,
     summaryHeading: (n) => ui.summary(n),
     answerWord: ui.answer,
+    markLabel: markLabel ? (n) => markLabel.replace(/\{n\}/g, String(n)) : PRINT_LABELS_EN.markLabel,
+    assessmentRule: assessmentRule ? (n) => assessmentRule.replace(/\{n\}/g, String(n)) : PRINT_LABELS_EN.assessmentRule,
     answerPrefix: `${ui.answer}:`,
     whyPrefix: `${ui.why}:`,
     workingPrefix: working ? `${working}:` : PRINT_LABELS_EN.workingPrefix,
@@ -94,13 +107,14 @@ export function localizedLabels(lang: PrintLang): PrintLabels {
     diagramInstruction: PRINT_LABELS_EN.diagramInstruction,
     readOff: PRINT_LABELS_EN.readOff,
     gridAria: PRINT_LABELS_EN.gridAria,
-    markingGuidancePrefix: PRINT_LABELS_EN.markingGuidancePrefix,
-    openAnswerKey: answerKey ?? PRINT_LABELS_EN.openAnswerKey,
-    teacherSignInRequired: PRINT_LABELS_EN.teacherSignInRequired,
+    provenanceNote: provenanceNote ?? PRINT_LABELS_EN.provenanceNote,
+    markingGuidancePrefix: markingGuidance ?? PRINT_LABELS_EN.markingGuidancePrefix,
+    openAnswerKey: openAnswerKey ?? answerKey ?? PRINT_LABELS_EN.openAnswerKey,
+    teacherSignInRequired: teacherSignIn ?? PRINT_LABELS_EN.teacherSignInRequired,
     backLabel: back || PRINT_LABELS_EN.backLabel,
     printLabel: print ?? PRINT_LABELS_EN.printLabel,
-    teacherGuideLabel: PRINT_LABELS_EN.teacherGuideLabel,
-    teacherAnswerKeyLabel: answerKey ?? PRINT_LABELS_EN.teacherAnswerKeyLabel,
+    teacherGuideLabel: teacherGuide ?? PRINT_LABELS_EN.teacherGuideLabel,
+    teacherAnswerKeyLabel: teacherAnswerKey ?? answerKey ?? PRINT_LABELS_EN.teacherAnswerKeyLabel,
     teacherLedLabel: ui.teacher,
   };
 }
@@ -117,8 +131,8 @@ export function localizedAnswerKeyLabels(lang: PrintLang): AnswerKeyLabels {
     retrievalHeading: (n) => ui.retrieval(n),
     modelAnswerPrefix: `${ui.modelAnswer}:`,
     openWorksheetLabel: ui.printable,
-    openGuideLabel: ANSWER_KEY_LABELS_EN.openGuideLabel,
-    printKeyLabel: ANSWER_KEY_LABELS_EN.printKeyLabel,
+    openGuideLabel: dictText(lang, "print.teacherGuide") ?? ANSWER_KEY_LABELS_EN.openGuideLabel,
+    printKeyLabel: dictText(lang, "print.saveKeyPdf") ?? ANSWER_KEY_LABELS_EN.printKeyLabel,
   };
 }
 
@@ -133,6 +147,7 @@ export function localizedTeacherGuideLabels(lang: PrintLang): TeacherGuideLabels
   const sourceWord = dictText(lang, "pp.shapeSource");
   const keyWord = dictText(lang, "pack.keyTitle");
   const focusWord = dictText(lang, "teach.focus");
+  const markSuffix = dictText(lang, "print.markSuffix");
   return {
     ...TEACHER_GUIDE_LABELS_EN,
     versionWord: ui.version,
@@ -159,13 +174,16 @@ export function localizedTeacherGuideLabels(lang: PrintLang): TeacherGuideLabels
     hintPrefix: `${studio.hintTitle}:`,
     assessmentHeading: (total, marksWord) => `${assessmentEyebrow(lang)} · ${total} ${marksWord}`,
     marksWord: marks,
+    markSuffix: markSuffix ? (n) => markSuffix.replace(/\{n\}/g, String(n)) : TEACHER_GUIDE_LABELS_EN.markSuffix,
     followUpHeading: (n) => ui.retrieval(n),
     summaryHeading: (n) => ui.summary(n),
     resourcesHeading: ui.provenance,
     sourceHeading: sourceWord ?? TEACHER_GUIDE_LABELS_EN.sourceHeading,
     openWorksheetLabel: ui.printable,
     openKeyLabel: keyWord ?? TEACHER_GUIDE_LABELS_EN.openKeyLabel,
-    openGuideLabel: TEACHER_GUIDE_LABELS_EN.openGuideLabel,
+    openGuideLabel: dictText(lang, "print.teacherGuide") ?? TEACHER_GUIDE_LABELS_EN.openGuideLabel,
+    printGuideLabel: dictText(lang, "print.saveGuidePdf") ?? TEACHER_GUIDE_LABELS_EN.printGuideLabel,
+    printKeyLabel: dictText(lang, "print.saveKeyPdf") ?? TEACHER_GUIDE_LABELS_EN.printKeyLabel,
     teacherLedLabel: ui.teacher,
     stepLabel: (step) => {
       if (step === "Prior knowledge") return ui.before;

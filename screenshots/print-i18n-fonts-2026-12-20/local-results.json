@@ -1,0 +1,314 @@
+{
+  "vi_print": {
+    "h1": "Phân số",
+    "h1Fonts": [
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 7
+      }
+    ],
+    "bodyFonts": [
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 96
+      },
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPSMT",
+        "isCustomFont": false,
+        "glyphCount": 2
+      },
+      {
+        "familyName": "Menlo",
+        "postScriptName": "Menlo-Regular",
+        "isCustomFont": false,
+        "glyphCount": 250
+      }
+    ],
+    "paragraphText": "Xác định phân số nào lớn hơn trong hai phân số. Nói lý do tại sao, sử dụng kích thước của các mảnh.\nBạn sẽ thể hiện điều này bằng cách: Cho ba phần tám và hai phần năm, người học viết rằng ba phần tám nhỏ hơn vì mười lăm phần bốn mươi nhỏ hơn mười sáu phần bốn mươi - hoặc so sánh mỗi phần tám với một nửa - chứ không phải vì tám lớn hơn bốn.",
+    "toolbar": [
+      "Quay lại",
+      "In / lưu thành PDF",
+      "Hướng dẫn của giáo viên",
+      "Đáp án của giáo viên",
+      "Chế độ giáo viên / nhóm"
+    ],
+    "namebar": "Tên của bạn: ______________________________\nTên lớp: ______________\nNgày: ______________",
+    "scripts": 0,
+    "overflow": [
+      360,
+      360
+    ],
+    "fonts": {
+      "h1": "\"Times New Roman\", \"Noto Serif\", \"Liberation Serif\", \"DejaVu Serif\", \"Noto Sans Arabic\", \"Noto Sans Devanagari\", \"Noto Sans Bengali\", \"Noto Sans Ethiopic\", \"Geeza Pro\", Kefa, \"Bangla Sangam MN\", \"Kohinoor Devanagari\", \"Nirmala UI\", Ebrima, Nyala, serif",
+      "body": "\"Times New Roman\", \"Noto Serif\", \"Liberation Serif\", \"DejaVu Serif\", \"Noto Sans Arabic\", \"Noto Sans Devanagari\", \"Noto Sans Bengali\", \"Noto Sans Ethiopic\", \"Geeza Pro\", Kefa, \"Bangla Sangam MN\", \"Kohinoor Devanagari\", \"Nirmala UI\", Ebrima, Nyala, serif"
+    }
+  },
+  "vi_lesson": {
+    "h1": "Phân số",
+    "h1Fonts": [
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 7
+      }
+    ],
+    "bodyFonts": [
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPSMT",
+        "isCustomFont": false,
+        "glyphCount": 291
+      }
+    ],
+    "title": "Phân số — bài học tiếng Việt (bản nháp)",
+    "scripts": 6,
+    "overflow": [
+      360,
+      360
+    ]
+  },
+  "am_print": {
+    "h1": "ክፍልፋዮች",
+    "h1Fonts": [
+      {
+        "familyName": "Kefa",
+        "postScriptName": "Kefa-Bold",
+        "isCustomFont": false,
+        "glyphCount": 6
+      }
+    ],
+    "bodyFonts": [
+      {
+        "familyName": "Kefa",
+        "postScriptName": "Kefa-Regular",
+        "isCustomFont": false,
+        "glyphCount": 118
+      },
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 4
+      },
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPSMT",
+        "isCustomFont": false,
+        "glyphCount": 2
+      },
+      {
+        "familyName": "Menlo",
+        "postScriptName": "Menlo-Regular",
+        "isCustomFont": false,
+        "glyphCount": 22
+      },
+      {
+        "familyName": "Kefa",
+        "postScriptName": "Kefa-Bold",
+        "isCustomFont": false,
+        "glyphCount": 24
+      }
+    ],
+    "dir": "ltr",
+    "scripts": 0,
+    "overflow": [
+      360,
+      360
+    ],
+    "namebar": "ስምዎ: ______________________________\nየክፍል ስም: ______________\nቀን: ______________"
+  },
+  "bn_print": {
+    "h1": "ভগ্নাংশ",
+    "h1Fonts": [
+      {
+        "familyName": "Bangla Sangam MN",
+        "postScriptName": "BanglaSangamMN-Bold",
+        "isCustomFont": false,
+        "glyphCount": 5
+      }
+    ],
+    "bodyFonts": [
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 13
+      },
+      {
+        "familyName": "Menlo",
+        "postScriptName": "Menlo-Regular",
+        "isCustomFont": false,
+        "glyphCount": 52
+      },
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPSMT",
+        "isCustomFont": false,
+        "glyphCount": 2
+      },
+      {
+        "familyName": "Bangla Sangam MN",
+        "postScriptName": "BanglaSangamMN-Bold",
+        "isCustomFont": false,
+        "glyphCount": 59
+      },
+      {
+        "familyName": "Kohinoor Bangla",
+        "postScriptName": "KohinoorBangla-Regular",
+        "isCustomFont": false,
+        "glyphCount": 139
+      }
+    ],
+    "dir": "ltr",
+    "scripts": 0,
+    "overflow": [
+      360,
+      360
+    ],
+    "namebar": "আপনার নাম: ______________________________\nক্লাসের নাম: ______________\nDate: ______________"
+  },
+  "hi_print": {
+    "h1": "भिन्न",
+    "h1Fonts": [
+      {
+        "familyName": "Kohinoor Devanagari",
+        "postScriptName": "KohinoorDevanagari-Bold",
+        "isCustomFont": false,
+        "glyphCount": 3
+      }
+    ],
+    "bodyFonts": [
+      {
+        "familyName": "Kohinoor Devanagari",
+        "postScriptName": "KohinoorDevanagari-Bold",
+        "isCustomFont": false,
+        "glyphCount": 60
+      },
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 17
+      },
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPSMT",
+        "isCustomFont": false,
+        "glyphCount": 2
+      },
+      {
+        "familyName": "Bangla Sangam MN",
+        "postScriptName": "BanglaSangamMN-Bold",
+        "isCustomFont": false,
+        "glyphCount": 2
+      },
+      {
+        "familyName": "Menlo",
+        "postScriptName": "Menlo-Regular",
+        "isCustomFont": false,
+        "glyphCount": 64
+      },
+      {
+        "familyName": "Devanagari MT",
+        "postScriptName": "DevanagariMT",
+        "isCustomFont": false,
+        "glyphCount": 130
+      }
+    ],
+    "dir": "ltr",
+    "scripts": 0,
+    "overflow": [
+      360,
+      360
+    ],
+    "namebar": "आपका नाम: ______________________________\nकक्षा का नाम: ______________\nDate: ______________"
+  },
+  "ar_print": {
+    "h1": "الكسور",
+    "h1Fonts": [
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 6
+      }
+    ],
+    "bodyFonts": [
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 52
+      },
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPSMT",
+        "isCustomFont": false,
+        "glyphCount": 2
+      },
+      {
+        "familyName": "Menlo",
+        "postScriptName": "Menlo-Regular",
+        "isCustomFont": false,
+        "glyphCount": 52
+      },
+      {
+        "familyName": "Courier New",
+        "postScriptName": "CourierNewPSMT",
+        "isCustomFont": false,
+        "glyphCount": 116
+      }
+    ],
+    "dir": "rtl",
+    "scripts": 0,
+    "overflow": [
+      360,
+      360
+    ],
+    "namebar": "اسمك: ______________________________\nاسم الصف: ______________\nDate: ______________"
+  },
+  "ha_print": {
+    "h1": "Juzu'i",
+    "h1Fonts": [
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 6
+      }
+    ],
+    "bodyFonts": [
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPS-BoldMT",
+        "isCustomFont": false,
+        "glyphCount": 87
+      },
+      {
+        "familyName": "Times New Roman",
+        "postScriptName": "TimesNewRomanPSMT",
+        "isCustomFont": false,
+        "glyphCount": 2
+      },
+      {
+        "familyName": "Menlo",
+        "postScriptName": "Menlo-Regular",
+        "isCustomFont": false,
+        "glyphCount": 263
+      }
+    ],
+    "dir": "ltr",
+    "scripts": 0,
+    "overflow": [
+      360,
+      360
+    ],
+    "namebar": "Sunanka: ______________________________\nSunan aji: ______________\nKwanan wata: ______________"
+  }
+}

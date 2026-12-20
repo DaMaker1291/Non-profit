@@ -10,8 +10,8 @@ export const PRINT_CSS = String.raw`
   --rule:var(--line);--ui-stroke:var(--line);--ui-strong:var(--ink);--ui-muted:var(--pencil);
   --shadow-1:0 1px 2px rgba(24,50,71,.06);--shadow-2:0 2px 6px rgba(24,50,71,.06),0 10px 28px rgba(24,50,71,.08);
   --s1:8px;--s2:16px;--s3:24px;--t13-5:13.5px;--t14:14px;--t15:15px;--t16:16px;--t17:17px;--radius-btn:9px;
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","Noto Sans Hebrew",sans-serif;
-  --font-read:"Charter","Bitstream Charter","Sitka Text","Iowan Old Style","Palatino Linotype",Palatino,Cambria,Georgia,"Noto Serif",serif;
+  --font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans Ethiopic","Nirmala UI","Ebrima","Nyala","Geeza Pro","Kefa","Bangla Sangam MN","Kohinoor Devanagari","Helvetica Neue",Arial,sans-serif;
+  --font-read:"Times New Roman", "Noto Serif", "Liberation Serif", "DejaVu Serif", "Noto Sans Arabic", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Ethiopic", "Geeza Pro", "Kefa", "Bangla Sangam MN", "Kohinoor Devanagari", "Nirmala UI", "Ebrima", "Nyala", serif;
   --text:var(--ink);--text-soft:var(--ink-soft);--text-muted:var(--pencil);--text-on-strong:var(--paper);
   --surface-sunken:var(--paper-deep)
 }
@@ -52,14 +52,14 @@ h1{font-size:clamp(28px,3.4vw,36px);margin:0 0 var(--s2);line-height:1.12;letter
 .btn.ghost:hover{background:var(--surface-sunken);color:var(--text);border-color:var(--ui-muted);box-shadow:none}
 .print-page{max-width:940px;margin:0 auto;padding:24px 20px 64px}
 .print-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.print-sheet{background:#fff;color:#111;border:1px solid #d8dcd9;border-radius:4px;padding:38px 44px 46px;font-family:Georgia,"Times New Roman",serif;font-size:12.5pt;line-height:1.5}
+.print-sheet{background:#fff;color:#111;border:1px solid #d8dcd9;border-radius:4px;padding:38px 44px 46px;font-family:var(--font-read);font-size:12.5pt;line-height:1.5}
 .print-sheet h1{font-size:25pt;line-height:1.12;margin:2px 0 6px;color:#111}
 .print-sheet h2{font-size:15pt;margin:26px 0 10px;padding-bottom:3px;border-bottom:1.5px solid #222;color:#111}
 .print-sheet h3{font-size:12.5pt;margin:14px 0 4px;color:#111}
 .print-sheet p{margin:7px 0;color:#111}
 .print-sheet li{margin:5px 0;color:#111}
 .print-sheet a{color:#111;text-decoration:underline}
-.print-kicker,.print-meta,.print-small{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.print-kicker,.print-meta,.print-small{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono","Noto Sans Mono",monospace}
 .print-kicker{font-size:8.5pt;letter-spacing:.12em;text-transform:uppercase;margin:0}
 .print-meta{font-size:8.5pt;color:#444;margin:0 0 12px}
 .print-small{font-size:9.5pt;color:#333}
@@ -67,7 +67,7 @@ h1{font-size:clamp(28px,3.4vw,36px);margin:0 0 var(--s2);line-height:1.12;letter
 .print-block{margin:12px 0 18px}
 .print-item{border-top:1px solid #ddd;padding:12px 0 8px;margin:0;break-inside:avoid}
 .print-item-head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;break-after:avoid}
-.print-marks{white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9pt}
+.print-marks{white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono","Noto Sans Mono",monospace;font-size:9pt}
 .print-answer{margin:8px 0 10px}
 .print-rule{border-bottom:1px solid #aaa;height:26px}
 .print-parts{margin-top:8px}
@@ -77,10 +77,10 @@ h1{font-size:clamp(28px,3.4vw,36px);margin:0 0 var(--s2);line-height:1.12;letter
 .print-table th{background:#f0f2f0;font-weight:700}
 .print-table td{min-height:28px;height:28px}
 .print-blank-cell{min-width:54px}
-.print-code,.print-notation{background:#f4f5f4;border:1px solid #bbb;padding:10px;white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5pt}
+.print-code,.print-notation{background:#f4f5f4;border:1px solid #bbb;padding:10px;white-space:pre-wrap;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono","Noto Sans Mono",monospace;font-size:9.5pt}
 .print-template{font-size:13pt;line-height:2}
 .print-bank{margin:8px 0;padding-left:22px}
-.print-order-box{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9pt;margin-left:8px}
+.print-order-box{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono","Noto Sans Mono",monospace;font-size:9pt;margin-left:8px}
 .print-figure{margin:12px 0}
 .print-grid{display:block;width:100%;max-width:430px;height:auto;margin:10px 0;border:1px solid #999;background:#fff}
 .print-figure figcaption{font-size:9.5pt;color:#333;margin-top:4px}
@@ -147,7 +147,7 @@ h1{overflow-wrap:break-word}
 .guide-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:10.5pt}
 .guide-table th,.guide-table td{border:1px solid #555;padding:7px 8px;text-align:left;vertical-align:top}
 .guide-table th{background:#f0f2f0;font-weight:700}
-.guide-table td:first-child{width:44px;white-space:nowrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.guide-table td:first-child{width:44px;white-space:nowrap;font-family:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono","Noto Sans Mono",monospace}
 .guide-table td:nth-child(2){width:22%}
 .guide-groups td:first-child{width:15%}
 .guide-groups td:nth-child(2){width:20%}

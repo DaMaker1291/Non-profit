@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-12-20",
+  "scope": "Draft Vietnamese, Amharic and Hausa print labels plus Vietnamese-safe font stacks for printable worksheets and screen lessons.",
+  "supersedes": "reports/print-i18n-polish-2026-12-20.json (whose always-English staticStrings list predates these draft entries)",
+  "status": {
+    "kind": "draft machine translation",
+    "reviewed": false,
+    "note": "These are machine-drafted strings with the same status as the draft vi/am/ha lessons. No native-speaker or teacher review is recorded. A native Vietnamese, Amharic or Hausa teacher must check them before they are called reviewed."
+  },
+  "rootCause": {
+    "symptom": "Vietnamese heading showed \"Phân số\" as \"Phân sô´\"; body showed \"Viết\", \"một\", \"số\" with the tone mark pushed after the circumflex letter.",
+    "cause": "The reading font stack started with \"Charter\" and then \"Times New Roman\"; the printable page previously started with Georgia. Chrome on macOS uses Charter/Georgia/Bitstream Charter/Sitka Text/Iowan Old Style/Palatino/Cambria glyph positioning that shifts stacked Vietnamese tone marks to the right (for example \"số\" -> \"sô´\"). Charter was not a safe first choice even though it is installed. Menlo/monospace and system-ui/Times New Roman render the marks correctly.",
+    "fix": "Put \"Times New Roman\" first in the serif reading stack, followed by Noto Serif, Liberation Serif, DejaVu Serif and the existing Noto/script faces. Removed Georgia and Charter from the active Latin serif stack. Mono stack unchanged (ui-monospace, SF Mono, Menlo, ...), which rendered Vietnamese correctly. Applied to app/globals.css (screen lessons and app print sheet), lib/print-css.ts (plain-HTML worksheet), public/school/lesson.css and app/api/pack-export/route.ts.",
+    "fontStackRead": "\"Times New Roman\", \"Noto Serif\", \"Liberation Serif\", \"DejaVu Serif\", \"Noto Sans Arabic\", \"Noto Sans Devanagari\", \"Noto Sans Bengali\", \"Noto Sans Ethiopic\", \"Geeza Pro\", \"Kefa\", \"Bangla Sangam MN\", \"Kohinoor Devanagari\", \"Nirmala UI\", \"Ebrima\", \"Nyala\", serif"
+  },
+  "draftTranslations": {
+    "vi": {
+      "requestedVisibleLabels": {
+        "onb.name": "Tên của bạn",
+        "teach.name": "Tên lớp",
+        "print.dateLabel": "Ngày:",
+        "print.evidencePrefix": "Bạn sẽ thể hiện điều này bằng cách:",
+        "print.savePdf": "In / lưu thành PDF",
+        "print.teacherGuide": "Hướng dẫn của giáo viên",
+        "print.teacherAnswerKey": "Đáp án của giáo viên"
+      },
+      "requestedShortLabels": {
+        "Working": "Bài làm",
+        "Min": "Phút",
+        "Step": "Bước",
+        "Group": "Nhóm",
+        "Focus": "Trọng tâm",
+        "marks": "điểm",
+        "Source": "Nguồn",
+        "Answer key": "Đáp án",
+        "open the separate answer key": "mở đáp án riêng"
+      },
+      "newDraftPrintKeys": {
+        "print.dateLabel": "Ngày:",
+        "print.evidencePrefix": "Bạn sẽ thể hiện điều này bằng cách:",
+        "print.savePdf": "In / lưu thành PDF",
+        "print.teacherGuide": "Hướng dẫn của giáo viên",
+        "print.teacherAnswerKey": "Đáp án của giáo viên",
+        "print.openAnswerKey": "mở đáp án riêng",
+        "print.saveGuidePdf": "In / lưu hướng dẫn thành PDF",
+        "print.saveKeyPdf": "In / lưu đáp án thành PDF",
+        "print.markLabel": "{n} điểm",
+        "print.markSuffix": "[{n} điểm]",
+        "print.assessmentRule": "Trả lời mọi câu hỏi. Trình bày cách làm ở câu được tính điểm. Tổng cộng: {n} điểm.",
+        "print.markingGuidance": "Hướng dẫn chấm của giáo viên:",
+        "print.teacherSignIn": "(cần đăng nhập giáo viên).",
+        "print.provenanceNote": "Bài học do OpenMind biên soạn. In từ cùng định nghĩa đã biên soạn như bài học số; không có đáp án nào xuất hiện trên tờ này."
+      }
+    },
+    "am": {
+      "requestedVisibleLabels": {
+        "onb.name": "ስምዎ",
+        "teach.name": "የክፍል ስም",
+        "print.dateLabel": "ቀን:",
+        "print.evidencePrefix": "ይህን በዚህ ያሳያሉ፦",
+        "print.savePdf": "አትም / እንደ PDF ያስቀምጡ",
+        "print.teacherGuide": "የመምህር መመሪያ",
+        "print.teacherAnswerKey": "የመምህር መልስ ቁልፍ"
+      },
+      "requestedShortLabels": {
+        "Working": "አሠራር",
+        "Min": "ደቂቃ",
+        "Step": "ደረጃ",
+        "Group": "ቡድን",
+        "Focus": "ትኩረት",
+        "marks": "ነጥቦች",
+        "Source": "ምንጭ",
+        "Answer key": "የመልስ ቁልፍ",
+        "open the separate answer key": "የተለየውን የመልስ ቁልፍ ይክፈቱ"
+      },
+      "newDraftPrintKeys": {
+        "print.dateLabel": "ቀን:",
+        "print.evidencePrefix": "ይህን በዚህ ያሳያሉ፦",
+        "print.savePdf": "አትም / እንደ PDF ያስቀምጡ",
+        "print.teacherGuide": "የመምህር መመሪያ",
+        "print.teacherAnswerKey": "የመምህር መልስ ቁልፍ",
+        "print.openAnswerKey": "የተለየውን የመልስ ቁልፍ ይክፈቱ",
+        "print.saveGuidePdf": "አትም / መመሪያውን እንደ PDF ያስቀምጡ",
+        "print.saveKeyPdf": "አትም / ቁልፉን እንደ PDF ያስቀምጡ",
+        "print.markLabel": "{n} ነጥብ",
+        "print.markSuffix": "[{n} ነጥብ]",
+        "print.assessmentRule": "ሁሉንም ጥያቄዎች ይመልሱ። ነጥብ የሚሰጥበትን ሂደት ያሳዩ። ጠቅላላ፦ {n} ነጥብ።",
+        "print.markingGuidance": "የመምህር ምዘና መመሪያ፦",
+        "print.teacherSignIn": "(የመምህር መግቢያ ያስፈልጋል)።",
+        "print.provenanceNote": "በOpenMind የተዘጋጀ ትምህርት። ከዲጂታል ትምህርቱ ጋር ከተዘጋጀው ተመሳሳይ ትርጓሜ ታትሟል፤ በዚህ ገጽ ላይ ምንም የመልስ ቁልፍ አይታይም።"
+      }
+    },
+    "ha": {
+      "requestedVisibleLabels": {
+        "onb.name": "Sunanka",
+        "teach.name": "Sunan aji",
+        "print.dateLabel": "Kwanan wata:",
+        "print.evidencePrefix": "Za ka nuna wannan ta:",
+        "print.savePdf": "Bugawa / ajiye a matsayin PDF",
+        "print.teacherGuide": "Jagorar malami",
+        "print.teacherAnswerKey": "Maɓallin amsoshi na malami"
+      },
+      "requestedShortLabels": {
+        "Working": "Aiki",
+        "Min": "Minti",
+        "Step": "Mataki",
+        "Group": "Ƙungiya",
+        "Focus": "Hankali",
+        "marks": "maki",
+        "Source": "Tushe",
+        "Answer key": "Maɓallin amsoshi",
+        "open the separate answer key": "buɗe maɓallin amsoshi na daban"
+      },
+      "newDraftPrintKeys": {
+        "print.dateLabel": "Kwanan wata:",
+        "print.evidencePrefix": "Za ka nuna wannan ta:",
+        "print.savePdf": "Bugawa / ajiye a matsayin PDF",
+        "print.teacherGuide": "Jagorar malami",
+        "print.teacherAnswerKey": "Maɓallin amsoshi na malami",
+        "print.openAnswerKey": "buɗe maɓallin amsoshi na daban",
+        "print.saveGuidePdf": "Bugawa / ajiye jagora a matsayin PDF",
+        "print.saveKeyPdf": "Bugawa / ajiye maɓalli a matsayin PDF",
+        "print.markLabel": "{n} maki",
+        "print.markSuffix": "[{n} maki]",
+        "print.assessmentRule": "Amsa kowace tambaya. Nuna aikin da yake samun maki. Jimillar: {n} maki.",
+        "print.markingGuidance": "Jagorar malami don ba da maki:",
+        "print.teacherSignIn": "(ana buƙatar shiga malami).",
+        "print.provenanceNote": "Darsin da OpenMind ya rubuta. An buga shi daga ma'anar da aka rubuta kamar darasin dijital; babu maɓallin amsoshi a wannan takarda."
+      }
+    }
+  },
+  "requestedLabelsNotTranslated": [],
+  "untranslatedNotRequested": {
+    "vi_am_ha": [
+      "Guide kicker: OpenMind · teacher guide · not for pupils",
+      "Answer-key kicker: OpenMind · teacher answer key · not for pupils",
+      "Answer-key intro: This key is generated from the same authored lesson as the pupil worksheet. It may be printed or saved as a PDF; it is not part of the pupil handout.",
+      "Answer-key marking lead-in: Marking guidance:",
+      "Answer-key footer: OpenMind-authored. Marking criteria are the same criteria the digital assessment uses.",
+      "Teacher-guide label and context prose: Classroom condition: Shared devices. One device per group, rotated between pupils."
+    ],
+    "other_languages": "Bengali, Hindi and Arabic worksheets still show \"Date:\" and \"You will show this by:\" English, as reported previously; this task added draft entries for vi/am/ha only.",
+    "note": "All requested visible labels and short labels were translated for vi/am/ha as draft machine translation. The remaining strings above are guide/answer-key page prose outside that requested list; they stay English."
+  },
+  "checks": {
+    "typecheck": "pass",
+    "build": "pass",
+    "multilingual-check": "pass (366 assertions, 0 failures)",
+    "no-sound-guard": "pass",
+    "design-quality": "pass",
+    "verify-low-bandwidth": "pass; at 50 kbps worksheet 0.3 KiB readable / 1304 ms, 10.5 KiB loaded / 2220 ms; print index 7.8 KiB / 1311-1817 ms",
+    "verify-print-browser": "pass (120 passed, 0 failed)",
+    "localFonts": {
+      "vi_print_h1": [
+        "Times New Roman"
+      ],
+      "vi_print_body": [
+        "Times New Roman",
+        "Menlo"
+      ],
+      "vi_lesson_h1": [
+        "Times New Roman"
+      ],
+      "vi_lesson_body": [
+        "Times New Roman"
+      ],
+      "am_h1": [
+        "Kefa"
+      ],
+      "bn_h1": [
+        "Bangla Sangam MN"
+      ],
+      "hi_h1": [
+        "Kohinoor Devanagari"
+      ],
+      "ar_h1": [
+        "Times New Roman"
+      ],
+      "ha_h1": [
+        "Times New Roman"
+      ]
+    }
+  },
+  "localEvidence": "screenshots/print-i18n-fonts-2026-12-20/ (vi-heading-360.png, vi-paragraph-360.png, vi-worksheet.pdf, vi-worksheet-pdf-01.png, vi-lesson-360.png, local-results.json)"
+}

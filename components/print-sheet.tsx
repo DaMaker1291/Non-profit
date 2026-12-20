@@ -298,7 +298,7 @@ export function WorksheetSheet({ sheet, keyHref, labels = PRINT_LABELS_EN, subje
       ) : null}
 
       <footer className="print-footer">
-        <p>{sheet.provenanceNote}</p>
+        <p>{L.provenanceNote || sheet.provenanceNote}</p>
         <p className="print-small">{L.markingGuidancePrefix} <a href={keyHref}>{L.openAnswerKey}</a> {L.teacherSignInRequired}</p>
       </footer>
     </div>
