@@ -493,7 +493,61 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
       ]
     },
     "caption": "Laju fotosintesis terhadap intensitas cahaya. Titik-titik naik selama cahaya menjadi faktor pembatas, lalu mendatar: setelah itu faktor lain, seperti karbon dioksida atau suhu, yang menentukan batas atas."
-  }
+  },
+  "circle-area-arc":   {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 90,
+      "slices": 4,
+      "label": "seperempat",
+      "showDegrees": false
+    },
+    "caption": "Sektor adalah sebagian dari seluruh lingkaran. Sektor 90° adalah seperempat luas dan seperempat keliling: luas = (90/360)πr², panjang busur = (90/360) × 2πr."
+  },
+  "work-power":   {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "xLabel": "waktu (s)",
+      "yLabel": "usaha yang dilakukan (J)",
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "caption": "Daya adalah usaha yang dilakukan per detik. Garis ini menunjukkan 10 J dipindahkan dalam 5 s, jadi dayanya 2 W; gradien garis adalah daya, dan garis yang lebih curam berarti usaha yang sama dilakukan dalam waktu lebih singkat."
+  },
+  "sound-acoustics":   {
+    "spec": {
+      "kind": "wave",
+      "cycles": 3,
+      "amplitude": 42,
+      "xLabel": "jarak",
+      "yLabel": "tekanan",
+      "markers": [
+        {
+          "at": 0.083,
+          "label": "rapatan"
+        },
+        {
+          "at": 0.25,
+          "label": "regangan"
+        }
+      ]
+    },
+    "caption": "Bunyi adalah gelombang tekanan: partikel berkumpul di rapatan dan merenggang di regangan. Gelombang membawa energi melalui medium tanpa membawa partikelnya, itulah sebabnya polanya bergerak tetapi udaranya tidak."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

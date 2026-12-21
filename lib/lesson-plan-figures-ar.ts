@@ -195,6 +195,60 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     caption:
       "سرعة البناء الضوئي مقابل شدة الضوء. ترتفع النقاط عندما يكون الضوء هو المحدد، ثم تستوي: بعد ذلك يكون عامل آخر، مثل ثاني أكسيد الكربون أو درجة الحرارة، هو المحدد.",
   },
+  "circle-area-arc":   {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 90,
+      "slices": 4,
+      "label": "ربع",
+      "showDegrees": false
+    },
+    "caption": "القطاع جزء من الدائرة الكاملة. القطاع الذي قياسه 90° يمثل ربع المساحة وربع المحيط: المساحة = (90/360)πr²، وطول القوس = (90/360) × 2πr."
+  },
+  "work-power":   {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "xLabel": "الزمن (s)",
+      "yLabel": "الشغل المنجز (J)",
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "caption": "القدرة هي الشغل المنجز في الثانية. يوضح هذا المستقيم نقل 10 J خلال 5 s، لذلك القدرة تساوي 2 W؛ الميل هو القدرة، والمستقيم الأكثر انحدارًا يعني إنجاز الشغل نفسه في زمن أقل."
+  },
+  "sound-acoustics":   {
+    "spec": {
+      "kind": "wave",
+      "cycles": 3,
+      "amplitude": 42,
+      "xLabel": "المسافة",
+      "yLabel": "الضغط",
+      "markers": [
+        {
+          "at": 0.083,
+          "label": "انضغاط"
+        },
+        {
+          "at": 0.25,
+          "label": "تخلخل"
+        }
+      ]
+    },
+    "caption": "الصوت موجة ضغط: تتقارب الجسيمات عند الانضغاط وتتباعد عند التخلخل. تنقل الموجة الطاقة عبر الوسط دون أن تحمل الجسيمات معها، ولهذا يتحرك النمط بينما لا يتحرك الهواء."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -497,7 +497,61 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
       ]
     },
     "caption": "Tốc độ quang hợp so với cường độ ánh sáng. Các điểm tăng lên miễn là ánh sáng là yếu tố giới hạn, sau đó chững lại: sau đó các yếu tố khác, chẳng hạn như cacbon đioxit hoặc nhiệt độ, xác định giới hạn trên."
-  }
+  },
+  "circle-area-arc":   {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 90,
+      "slices": 4,
+      "label": "một phần tư",
+      "showDegrees": false
+    },
+    "caption": "Hình quạt tròn là một phần của cả đường tròn. Với góc 90°, nó bằng một phần tư diện tích và một phần tư chu vi: diện tích = (90/360)πr², độ dài cung = (90/360) × 2πr."
+  },
+  "work-power":   {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "xLabel": "thời gian (s)",
+      "yLabel": "công thực hiện (J)",
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "caption": "Công suất là công thực hiện trong một giây. Đường thẳng này cho thấy 10 J được truyền trong 5 s, nên công suất là 2 W; độ dốc chính là công suất, và đường dốc hơn nghĩa là cùng một công được thực hiện trong thời gian ngắn hơn."
+  },
+  "sound-acoustics":   {
+    "spec": {
+      "kind": "wave",
+      "cycles": 3,
+      "amplitude": 42,
+      "xLabel": "khoảng cách",
+      "yLabel": "áp suất",
+      "markers": [
+        {
+          "at": 0.083,
+          "label": "nén"
+        },
+        {
+          "at": 0.25,
+          "label": "giãn"
+        }
+      ]
+    },
+    "caption": "Âm thanh là sóng áp suất: các hạt tập trung lại ở vùng nén và tách xa nhau ở vùng giãn. Sóng truyền năng lượng qua môi trường mà không mang theo các hạt, vì vậy hình dạng sóng di chuyển còn không khí thì không."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -493,7 +493,61 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
       ]
     },
     "caption": "Taxa de fotossíntese em relação à intensidade da luz. Os pontos sobem enquanto a luz é limitante, depois achatam-se num patamar: além desse ponto, outro factor, como o dióxido de carbono ou a temperatura, está a definir o limite máximo."
-  }
+  },
+  "circle-area-arc":   {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 90,
+      "slices": 4,
+      "label": "quarto",
+      "showDegrees": false
+    },
+    "caption": "Um setor é uma fração do círculo inteiro. Um setor de 90° é um quarto da área e um quarto da circunferência: área = (90/360)πr², comprimento do arco = (90/360) × 2πr."
+  },
+  "work-power":   {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "xLabel": "tempo (s)",
+      "yLabel": "trabalho realizado (J)",
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "caption": "Potência é o trabalho realizado por segundo. Esta reta mostra 10 J transferidos em 5 s, então a potência é 2 W; a inclinação é a potência, e uma reta mais inclinada significaria o mesmo trabalho feito em menos tempo."
+  },
+  "sound-acoustics":   {
+    "spec": {
+      "kind": "wave",
+      "cycles": 3,
+      "amplitude": 42,
+      "xLabel": "distância",
+      "yLabel": "pressão",
+      "markers": [
+        {
+          "at": 0.083,
+          "label": "compressão"
+        },
+        {
+          "at": 0.25,
+          "label": "rarefação"
+        }
+      ]
+    },
+    "caption": "O som é uma onda de pressão: as partículas se aglomeram numa compressão e se afastam numa rarefação. A onda transporta energia pelo meio sem levar as partículas junto, por isso o padrão se move, mas o ar não."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

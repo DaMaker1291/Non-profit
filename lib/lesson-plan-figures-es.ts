@@ -493,7 +493,61 @@ export const SPANISH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
       ]
     },
     "caption": "Tasa de fotosíntesis frente a la intensidad de la luz. Los puntos se elevan mientras la luz es limitada, luego se aplanan hasta llegar a una meseta: más allá de ese punto, otro factor, como el dióxido de carbono o la temperatura, está fijando el techo."
-  }
+  },
+  "circle-area-arc":   {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 90,
+      "slices": 4,
+      "label": "cuarto",
+      "showDegrees": false
+    },
+    "caption": "Un sector es una fracción del círculo completo. Un sector de 90° es un cuarto del área y un cuarto de la circunferencia: área = (90/360)πr², longitud de arco = (90/360) × 2πr."
+  },
+  "work-power":   {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "xLabel": "tiempo (s)",
+      "yLabel": "trabajo realizado (J)",
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "caption": "La potencia es el trabajo realizado por segundo. Esta recta muestra 10 J transferidos en 5 s, así que la potencia es 2 W; la pendiente es la potencia, y una recta más empinada significaría que el mismo trabajo se hace en menos tiempo."
+  },
+  "sound-acoustics":   {
+    "spec": {
+      "kind": "wave",
+      "cycles": 3,
+      "amplitude": 42,
+      "xLabel": "distancia",
+      "yLabel": "presión",
+      "markers": [
+        {
+          "at": 0.083,
+          "label": "compresión"
+        },
+        {
+          "at": 0.25,
+          "label": "rarefacción"
+        }
+      ]
+    },
+    "caption": "El sonido es una onda de presión: las partículas se juntan en una compresión y se separan en una rarefacción. La onda transporta energía por el medio sin llevarse las partículas, por eso el patrón se mueve pero el aire no."
+  },
 };
 
 export function spanishPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

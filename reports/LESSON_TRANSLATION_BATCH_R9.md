@@ -61,3 +61,18 @@ per language. They now require the same number in every language (at least
    one batch, not the full job.
 4. No real-browser check was done on `/learn` with a signed-in learner for
    the new lessons. The live check uses the public lesson pages.
+
+## Fix from the live browser check
+
+The first live check showed the new lessons' page text in the right
+language, with the draft notice, but the diagram labels were still English
+(for example "quarter", "time (s)", "work done (J)", "compression",
+"rarefaction"). Those labels come from the shared lesson-plan figure files,
+`lib/lesson-plan-figures-<language>.ts`, which had no entry for the three
+new concepts and so fell back to the English plan figure.
+
+All 11 figure files now hold translated labels and captions for
+`sound-acoustics`, `circle-area-arc` and `work-power`, with the same
+geometry, numbers and formulas as the English figures. Like the lessons,
+these figure captions are machine drafts with no native check.
+`npx tsc --noEmit` passes after the change.

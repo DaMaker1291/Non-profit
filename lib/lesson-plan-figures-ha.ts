@@ -196,6 +196,60 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     caption:
       "Saurin gina abinci da haske tare da ƙarfin haske. Yayin da haske yake iyakancewa, wuraren suna hawa sama, sannan suna daidaitawa: bayan haka wani abu ne, kamar carbon dioxide ko zafin jiki, yake iyakancewa.",
   },
+  "circle-area-arc":   {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 90,
+      "slices": 4,
+      "label": "kwata",
+      "showDegrees": false
+    },
+    "caption": "Sashin da'ira wani kaso ne na dukan da'irar. Sashen 90° shine kwata na yanki kuma kwata na kewaye: yanki = (90/360)πr², tsawon baka = (90/360) × 2πr."
+  },
+  "work-power":   {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "xLabel": "lokaci (s)",
+      "yLabel": "aikin da aka yi (J)",
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "caption": "Ƙarfi shine aikin da ake yi a cikin daƙiƙa ɗaya. Wannan layin yana nuna cewa an tura 10 J cikin 5 s, don haka ƙarfi shine 2 W; gangaren layin shine ƙarfi, kuma gangare mafi girma zai nuna an yi aiki ɗaya cikin lokaci kaɗan."
+  },
+  "sound-acoustics":   {
+    "spec": {
+      "kind": "wave",
+      "cycles": 3,
+      "amplitude": 42,
+      "xLabel": "nisa",
+      "yLabel": "matsi",
+      "markers": [
+        {
+          "at": 0.083,
+          "label": "matsewa"
+        },
+        {
+          "at": 0.25,
+          "label": "faɗaɗawa"
+        }
+      ]
+    },
+    "caption": "Sauti igiyar matsi ce: barbashi suna taruwa a matsewa kuma suna watsewa a faɗaɗawa. Igiyar tana ɗaukar makamashi ta cikin matsakaici ba tare da ɗaukar barbashin ba, shi ya sa tsarin yana motsi amma iska ba ta motsawa."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

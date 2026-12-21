@@ -493,7 +493,61 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
       ]
     },
     "caption": "Taux de photosynthèse en fonction de l'intensité lumineuse. Les points s'élèvent lorsque la lumière est limitante, puis s'aplatissent jusqu'à atteindre un plateau : au-delà de ce point, un autre facteur, tel que le dioxyde de carbone ou la température, fixe le plafond."
-  }
+  },
+  "circle-area-arc":   {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 90,
+      "slices": 4,
+      "label": "quart",
+      "showDegrees": false
+    },
+    "caption": "Un secteur est une fraction du cercle entier. Un secteur de 90° représente un quart de l'aire et un quart de la circonférence : aire = (90/360)πr², longueur de l'arc = (90/360) × 2πr."
+  },
+  "work-power":   {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "xLabel": "temps (s)",
+      "yLabel": "travail effectué (J)",
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "caption": "La puissance est le travail effectué par seconde. Cette droite montre 10 J transférés en 5 s, donc la puissance est de 2 W ; la pente est la puissance, et une droite plus pentue signifierait que le même travail est effectué en moins de temps."
+  },
+  "sound-acoustics":   {
+    "spec": {
+      "kind": "wave",
+      "cycles": 3,
+      "amplitude": 42,
+      "xLabel": "distance",
+      "yLabel": "pression",
+      "markers": [
+        {
+          "at": 0.083,
+          "label": "compression"
+        },
+        {
+          "at": 0.25,
+          "label": "raréfaction"
+        }
+      ]
+    },
+    "caption": "Le son est une onde de pression : les particules se rapprochent lors d'une compression et s'écartent lors d'une raréfaction. L'onde transporte de l'énergie à travers le milieu sans emporter les particules, c'est pourquoi le motif se déplace mais pas l'air."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

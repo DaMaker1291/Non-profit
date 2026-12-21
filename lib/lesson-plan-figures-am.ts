@@ -196,6 +196,60 @@ export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     caption:
       "የፎቶሲንቴሲስ ፍጥነት ከብርሃን ጥንካሬ ጋር። ብርሃን ወሳኝ እያለ ነጥቦቹ ወደ ላይ ይወጣሉ፣ ከዚያም ቀጥታ ይሆናሉ፦ ከዚያ በኋላ እንደ ካርቦን ዳይኦክሳይድ ወይም የሙቀት መጠን ያለ ሌላ ነገር ወሳኝ ይሆናል።",
   },
+  "circle-area-arc":   {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 90,
+      "slices": 4,
+      "label": "ሩብ",
+      "showDegrees": false
+    },
+    "caption": "ሴክተር የሙሉ ክብ ክፋይ ነው። የ90° ሴክተር የስፋቱ ሩብ እና የዙሪያው ሩብ ነው፦ ስፋት = (90/360)πr²፣ የቅስት ርዝመት = (90/360) × 2πr።"
+  },
+  "work-power":   {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "xLabel": "ጊዜ (s)",
+      "yLabel": "የተሠራ ሥራ (J)",
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "caption": "ፓወር በአንድ ሴክንድ የሚሠራ ሥራ ነው። ይህ መስመር 10 J በ5 s ውስጥ መተላለፉን ያሳያል፣ ስለዚህ ፓወር 2 W ነው፤ ቁልቁለቱ ፓወር ነው፣ የበለጠ ቁልቁል ያለው መስመር ደግሞ ተመሳሳይ ሥራ በአጭር ጊዜ መሠራቱን ያሳያል።"
+  },
+  "sound-acoustics":   {
+    "spec": {
+      "kind": "wave",
+      "cycles": 3,
+      "amplitude": 42,
+      "xLabel": "ርቀት",
+      "yLabel": "ግፊት",
+      "markers": [
+        {
+          "at": 0.083,
+          "label": "መጭመቅ"
+        },
+        {
+          "at": 0.25,
+          "label": "መስፋፋት"
+        }
+      ]
+    },
+    "caption": "ድምፅ የግፊት ሞገድ ነው፦ ቅንጣቶች በመጭመቅ ጊዜ ይቀራረባሉ፣ በመስፋፋት ጊዜ ይለያያሉ። ሞገዱ ኃይልን በመካከለኛው ውስጥ ያስተላልፋል ቅንጣቶቹን ግን አይወስድም፣ ስለዚህ ንድፉ ይንቀሳቀሳል አየሩ ግን አይንቀሳቀስም።"
+  },
 };
 
 export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

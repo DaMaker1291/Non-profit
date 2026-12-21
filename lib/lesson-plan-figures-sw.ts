@@ -195,6 +195,60 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     caption:
       "Kasi ya usanisinuru dhidi ya ukali wa mwanga. Pointi hupanda wakati mwanga ni kikwazo, kisha hutambaa: baada ya hapo kipengele kingine, kama kaboni dioksidi au halijoto, ndicho kinachozuia.",
   },
+  "circle-area-arc":   {
+    "spec": {
+      "kind": "pie",
+      "sectorDegrees": 90,
+      "slices": 4,
+      "label": "robo",
+      "showDegrees": false
+    },
+    "caption": "Sekta ni sehemu ya duara zima. Sekta ya 90° ni robo ya eneo na robo ya mzingo: eneo = (90/360)πr², urefu wa tao = (90/360) × 2πr."
+  },
+  "work-power":   {
+    "spec": {
+      "kind": "axes",
+      "xMin": 0,
+      "xMax": 5,
+      "yMin": 0,
+      "yMax": 12,
+      "xLabel": "muda (s)",
+      "yLabel": "kazi iliyofanywa (J)",
+      "lines": [
+        {
+          "from": [
+            0,
+            0
+          ],
+          "to": [
+            5,
+            10
+          ]
+        }
+      ]
+    },
+    "caption": "Nguvu ni kazi inayofanywa kwa sekunde moja. Mstari huu unaonyesha kwamba 10 J zilihamishwa kwa 5 s, kwa hiyo nguvu ni 2 W; mteremko ni nguvu, na mstari wenye mteremko mkubwa zaidi ungeonyesha kazi hiyo hiyo ikifanywa kwa muda mfupi."
+  },
+  "sound-acoustics":   {
+    "spec": {
+      "kind": "wave",
+      "cycles": 3,
+      "amplitude": 42,
+      "xLabel": "umbali",
+      "yLabel": "shinikizo",
+      "markers": [
+        {
+          "at": 0.083,
+          "label": "mgandamizo"
+        },
+        {
+          "at": 0.25,
+          "label": "upanuzi"
+        }
+      ]
+    },
+    "caption": "Sauti ni wimbi la shinikizo: chembe hukusanyika pamoja kwenye mgandamizo na kutawanyika kwenye upanuzi. Wimbi hupeleka nishati kupitia njia bila kubeba chembe pamoja nalo, ndiyo sababu muundo husogea lakini hewa haisogei."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
