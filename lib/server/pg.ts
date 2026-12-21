@@ -106,6 +106,16 @@ export function databaseConfigured(env: Record<string, string | undefined> = pro
 let pool: Pool | null = null;
 let poolFor = "";
 
+/** Read a positive integer setting and clamp it. An empty, misspelled or
+ *  out-of-range value must not become NaN/0 in the pool config: a NaN max or
+ *  timeout makes every acquire wait forever or fail, which looks like the
+ *  database is down when only the environment variable is wrong. */
+function poolInt(name: string, fallback: number, min: number, max: number): number {
+  const raw = Number(process.env[name]);
+  if (!Number.isFinite(raw)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(raw)));
+}
+
 export function getPool(env: Record<string, string | undefined> = process.env): Pool {
   const url = databaseUrl(env);
   if (!url) {
@@ -127,10 +137,14 @@ export function getPool(env: Record<string, string | undefined> = process.env): 
     // A small pool: this deployment is a single web instance serving a
     // classroom, and the database's own limit is the scarce resource. Ten is
     // enough for a class answering at once and leaves room for the ops tools.
-    max: Number(process.env.OPENMIND_PG_POOL_MAX ?? 10),
+    max: poolInt("OPENMIND_PG_POOL_MAX", 10, 1, 50),
     // A request must never hang on a dead host: the learner sees a 503 in
     // seconds rather than a spinner that never resolves.
-    connectionTimeoutMillis: Number(process.env.OPENMIND_PG_CONNECT_TIMEOUT_MS ?? 8000),
+    connectionTimeoutMillis: poolInt("OPENMIND_PG_CONNECT_TIMEOUT_MS", 8000, 500, 60_000),
+    // A stuck query must not hold a pool slot forever. Under a class-sized
+    // burst this is what keeps the other learners from waiting on one slow
+    // statement; it is a client-side timeout, so it also works through a pooler.
+    query_timeout: poolInt("OPENMIND_PG_QUERY_TIMEOUT_MS", 15_000, 1_000, 120_000),
     idleTimeoutMillis: 30_000,
     // Named in `pg_stat_activity`, because the first question during an incident
     // is "which deployment opened this connection?".
