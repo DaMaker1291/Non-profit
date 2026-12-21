@@ -47,7 +47,30 @@ It does not claim what was not measured.
 | `node scripts/print-english-check.mjs` | 0 English leaks over 264 pairs / 816 pages / 113,266 segments |
 | `node scripts/answer-key-check.mjs` | 15,271 passed, 0 failed, 400 lessons |
 | `npx tsc --noEmit` | passes |
-| `npm run build` | passes (see deploy record for the shipped commit) |
+| `npm run build` | passes |
+
+## Live check after deploy (commit `da8fcaa5`)
+
+- Pushed to `main` and deployed to Vercel: "Ready".
+- `/api/health`: commit `da8fcaa5`, store PostgreSQL, durability `durable`,
+  `writesPermitted: true`.
+- `/api/ready`: `ready: true`, AI provider `offline`.
+- Load test (read-only): 30, 80, 150 and 250 concurrent readers, all
+  requests 200, 0 errors; at 250: 6,111 requests, p95 1.36 s, max 3.56 s.
+  See `reports/LOAD_TEST_2026-12-21.md`.
+- Headless Chromium on the live site, read-only, fresh browser profile:
+  - `/` at 320, 360, 768 and 1440 px: HTTP 200, no sideways scroll, no
+    console or page errors. H1 "Free learning that works without a signal."
+  - `/concepts` at 320, 360, 1440: 200, no sideways scroll, no errors.
+  - `/concepts/fractions` (English and `?lang=fr`): 200, H1 "Fractions",
+    no errors. `?lang=sw`: 200, H1 "Sehemu", and the page prints that the
+    Swahili text is a machine draft with no native teacher review yet.
+  - `/learn/maths` in a fresh profile goes to the account screen
+    ("Create your account"): first-run gate works.
+  - Screenshots looked at: `/` and `/concepts/fractions?lang=sw` at 360 px.
+    Both render cleanly, bottom tab bar fits, text is readable.
+- Not done live: sign-up and sign-in, saving an answer, teacher classroom
+  flow, offline reload on a phone, six-width full `verify:ui` walk.
 
 ## Honest limits — what is NOT ready
 
