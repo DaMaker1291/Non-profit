@@ -558,6 +558,16 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     },
     "caption": "Mulai dari 7 dan tambahkan 5. Panah bergerak lima tempat ke kanan dan mendarat di 12. Penjumlahan adalah gerakan di sepanjang garis, dan tanda angka menentukan arahnya."
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "Mulai dari 12 dan kurangi 5. Panah bergerak lima posisi ke kiri dan mendarat di angka 7. Mengurangi bilangan positif adalah pergerakan ke kiri, dan mengurangi bilangan negatif akan memutar arahnya."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

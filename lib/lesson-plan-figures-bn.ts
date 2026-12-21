@@ -260,6 +260,16 @@ export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "7 থেকে শুরু করো এবং 5 যোগ করো। তীরটি পাঁচটি ঘর ডানে সরে যায় এবং 12 তে গিয়ে থামে। যোগ হলো রেখা বরাবর একটি সরণ, এবং সংখ্যার চিহ্নটি দিক নির্ধারণ করে।"
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "12 থেকে শুরু করুন এবং 5 বিয়োগ করুন। তীরচিহ্নটি পাঁচটি ঘর বামদিকে সরে 7-এ এসে থামে। একটি ধনাত্মক সংখ্যা বিয়োগ করা মানে বামদিকে সরে যাওয়া, এবং একটি ঋণাত্মক সংখ্যা বিয়োগ করলে তা দিক পরিবর্তন করে।"
+  },
 };
 
 export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

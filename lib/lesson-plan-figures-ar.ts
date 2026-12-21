@@ -259,6 +259,16 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     },
     "caption": "ابدأ من 7 وأضف 5. يتحرك السهم خمسة أماكن إلى اليمين ويستقر عند 12. الجمع هو حركة على طول الخط، وإشارة العدد تحدد الاتجاه."
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "ابدأ عند 12 واطرح 5. يتحرك السهم خمس أماكن إلى اليسار ويستقر عند 7. طرح رقم موجب هو حركة إلى اليسار، وطرح رقم سالب يعكس الاتجاه."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

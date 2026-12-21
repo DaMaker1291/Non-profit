@@ -260,6 +260,16 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     },
     "caption": "Fara a 7 sannan ƙara 5. Kibiya tana motsawa wurare biyar zuwa dama kuma ta sauka a 12. Ƙari shine motsi tare da layi, kuma alamar lambar tana saita alkibla."
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "Fara a 12 kuma rage 5. Kibiya tana motsawa wurare biyar zuwa hagu kuma tana sauka a 7. Ragewa lamba mai kyau ita ce motsi zuwa hagu, kuma ragewa lamba marar kyau tana juya shi."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

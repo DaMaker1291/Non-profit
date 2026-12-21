@@ -558,6 +558,16 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     },
     "caption": "Comece em 7 e adicione 5. A seta move-se cinco lugares para a direita e aterra no 12. A adição é um movimento ao longo da linha, e o sinal do número define a direção."
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "Comece em 12 e subtraia 5. A seta move-se cinco lugares para a esquerda e aterra em 7. Subtrair um número positivo é um movimento para a esquerda, e subtrair um número negativo inverte o sentido."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

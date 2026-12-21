@@ -260,6 +260,16 @@ export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "በ 7 ይጀምሩ እና 5 ይጨምሩ። ቀስቱ ወደ ቀኝ አምስት ቦታዎችን ይንቀሳቀሳል እና 12 ላይ ያርፋል። መደመር በመስመሩ ላይ የሚደረግ እንቅስቃሴ ነው፣ እና የቁጥሩ ምልክት አቅጣጫውን ይወስናል።"
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "ከ 12 ይጀምሩ እና 5 ን ይቀንሱ። ቀስቱ ወደ ግራ አምስት ቦታዎችን ይንቀሳቀሳል እና 7 ላይ ያርፋል። አዎንታዊ ቁጥርን መቀነስ ወደ ግራ የሚደረግ እንቅስቃሴ ነው፣ እና አሉታዊ ቁጥርን መቀነስ አቅጣጫውን ይለውጠዋል።"
+  },
 };
 
 export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -558,6 +558,16 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     },
     "caption": "Commencez à 7 et ajoutez 5. La flèche se déplace de cinq places vers la droite et arrive sur 12. L'addition est un déplacement le long de la ligne, et le signe du nombre définit la direction."
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "Commencez à 12 et soustrayez 5. La flèche se déplace de cinq places vers la gauche et atterrit sur 7. Soustraire un nombre positif est un déplacement vers la gauche, et soustraire un nombre négatif inverse la direction."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -558,6 +558,16 @@ export const SPANISH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "Empieza en 7 y suma 5. La flecha se mueve cinco lugares a la derecha y aterriza en 12. La suma es un movimiento a lo largo de la línea, y el signo del número establece la dirección."
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "Empieza en 12 y resta 5. La flecha se mueve cinco lugares a la izquierda y aterriza en 7. Restar un número positivo es un movimiento hacia la izquierda, y restar un número negativo lo hace girar."
+  },
 };
 
 export function spanishPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

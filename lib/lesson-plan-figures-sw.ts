@@ -259,6 +259,16 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "Anza kwenye 7 na ongeza 5. Mshale unasogea sehemu tano kuelekea kulia na kutua kwenye 12. Kuongeza ni mwendo kando ya mstari, na ishara ya namba huweka mwelekeo."
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "Anza saa 12 na utoe 5. Mshale unasogea nafasi tano kushoto na kutua saa 7. Kutoa namba chanya ni msogeo wa kushoto, na kutoa namba hasi huigeuza."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

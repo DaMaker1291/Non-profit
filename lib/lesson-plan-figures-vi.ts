@@ -562,6 +562,16 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     },
     "caption": "Bắt đầu tại 7 và cộng thêm 5. Mũi tên di chuyển năm vị trí sang phải và dừng tại 12. Phép cộng là một bước di chuyển dọc theo trục số, và dấu của số quy định hướng di chuyển."
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "Bắt đầu từ 12 và trừ đi 5. Mũi tên di chuyển sang trái năm đơn vị và dừng lại ở 7. Trừ một số dương là di chuyển sang trái, còn trừ một số âm sẽ đảo ngược hướng đó."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -547,4 +547,4 @@ export const HAUSA_LESSON: AuthoredLesson = {
   ]
 };
 
-export const HAUSA_TITLE = "Addition";
+export const HAUSA_TITLE = "Ƙari";

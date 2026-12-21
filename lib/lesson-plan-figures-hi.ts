@@ -259,6 +259,16 @@ export const HINDI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     },
     "caption": "7 से शुरू करें और 5 जोड़ें। तीर पांच स्थान दाईं ओर जाता है और 12 पर रुकता है। जोड़ना रेखा पर एक गति है, और संख्या का चिह्न दिशा निर्धारित करता है।"
   },
+  "subtraction":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 12,
+      "to": 7
+    },
+    "caption": "12 से शुरू करें और 5 घटाएं। तीर बाईं ओर पांच स्थान चलता है और 7 पर उतरता है। एक धनात्मक संख्या घटाना बाईं ओर की चाल है, और एक ऋणात्मक संख्या घटाने से दिशा पलट जाती है।"
+  },
 };
 
 export function hindiPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
