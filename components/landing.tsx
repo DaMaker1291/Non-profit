@@ -240,7 +240,7 @@ export function Landing({
         </p>
         <p className="small" style={{ marginTop: 6 }}>
           <Link href="/catalogue" style={{ fontWeight: 650 }}>
-            Honest catalogue: every lesson, exam source and language draft →
+            {t("home.catalogueLink")}
           </Link>
         </p>
       </section>

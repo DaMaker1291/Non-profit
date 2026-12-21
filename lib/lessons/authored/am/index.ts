@@ -112,6 +112,9 @@ export function amharicLessonFor(conceptId: string): AuthoredLesson | null {
 }
 
 export const AMHARIC_BLURBS: Readonly<Record<string, string>> = {
+  addition: "ብዛቶችን ወደ አንድ ድምር ማጣመር።",
+  subtraction: "አንድን ብዛት መቀነስ ወይም ልዩነቱን ማግኘት።",
+  division: "ወደ እኩል ቡድኖች መከፋፈል።",
   "place-value": "የአንድ አሃዝ ዋጋ በሚገኝበት ቦታ ይወሰናል።",
   multiplication: "እኩል ቡድኖችን ደጋግሞ መደመር።",
   negatives: "ከዜሮ በታች ያሉ ቁጥሮችና ሥሌቶቻቸው።",

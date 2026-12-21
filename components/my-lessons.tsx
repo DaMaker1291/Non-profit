@@ -8,7 +8,7 @@
 // closed. A delete removes the record and its audio in one step.
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { loadLocalProfileId } from "@/lib/client";
+import { loadLocalProfileId, useI18n } from "@/lib/client";
 import { deleteStoredLesson, listStoredLessons, type StoredLesson } from "@/lib/lesson-store";
 
 function formatBytes(bytes: number): string {
@@ -18,6 +18,7 @@ function formatBytes(bytes: number): string {
 }
 
 export default function MyLessons({ compact = false }: { compact?: boolean }) {
+  const { t } = useI18n();
   const [ready, setReady] = useState(false);
   const [learnerId, setLearnerId] = useState<string | null>(null);
   const [lessons, setLessons] = useState<StoredLesson[]>([]);
@@ -47,21 +48,21 @@ export default function MyLessons({ compact = false }: { compact?: boolean }) {
       aria-labelledby="my-lessons-title"
       style={{ marginBottom: 18 }}
     >
-      <p className="eyebrow" style={{ margin: 0 }}>On this phone</p>
-      <h2 id="my-lessons-title" style={{ margin: "4px 0 2px", fontSize: 20 }}>My lessons</h2>
+      <p className="eyebrow" style={{ margin: 0 }}>{t("my.eyebrow")}</p>
+      <h2 id="my-lessons-title" style={{ margin: "4px 0 2px", fontSize: 20 }}>{t("my.title")}</h2>
       {!learnerId ? (
         <p className="small muted" style={{ margin: 0 }}>
-          <Link href="/onboarding">Set up a free profile</Link> to save a lesson for no signal.
+          <Link href="/onboarding">{t("my.setupLink")}</Link> {t("my.setupRest")}
         </p>
       ) : lessons.length === 0 ? (
         <p className="small muted" style={{ margin: 0 }}>
-          No lessons saved yet. Open a lesson and press <b>Save lesson for offline</b>.
+          {t("my.none")} <b>{t("my.saveCta")}</b>.
         </p>
       ) : (
         <>
           <p className="small muted" style={{ margin: "0 0 8px" }}>
-            {lessons.length} saved lesson{lessons.length === 1 ? "" : "s"}
-            {total > 0 ? ` · ${formatBytes(total)}` : ""} · opens with no connection
+            {t("my.saved").replace("{n}", String(lessons.length))}
+            {total > 0 ? ` · ${formatBytes(total)}` : ""}
           </p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 8 }}>
             {lessons.map((lesson) => (
@@ -74,9 +75,9 @@ export default function MyLessons({ compact = false }: { compact?: boolean }) {
                   type="button"
                   className="btn ghost small"
                   onClick={() => { if (learnerId) void deleteStoredLesson(learnerId, lesson.conceptId).then(() => { setLessons((was) => was.filter((l) => l.key !== lesson.key)); window.dispatchEvent(new Event("openmind:lesson-saved")); }); }}
-                  aria-label={`Delete ${lesson.title} from this phone`}
+                  aria-label={t("my.deleteAria").replace("{title}", lesson.title)}
                 >
-                  Delete
+                  {t("my.delete")}
                 </button>
               </li>
             ))}

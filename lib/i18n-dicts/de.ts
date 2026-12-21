@@ -1891,6 +1891,16 @@ const dict: Dict = {
   "home.learnerTested": "mit Lernenden getestete Lektionen",
   "home.subjectRange": "Mathematik reicht von der Grundschule bis zur Oberstufe; Chemie ist ein Bereich auf GCSE-Niveau. Diese Summen messen unterschiedliche Bereiche, keine gleichwertigen Kurse.",
   "home.validationNote": "Die {plans} Unterrichtspläne in allen fünf Fächern enthalten generierte ergänzende Abdeckung. Jede Lektion ist eine Basislektion für ein allgemeines Publikum: Es wird keine Prüfung durch Lehrkräfte, keine stufenspezifische Fassung und kein Test mit Lernenden behauptet.",
+  "my.eyebrow": "Auf diesem Telefon",
+  "my.title": "Meine Lektionen",
+  "my.setupLink": "Kostenloses Profil einrichten",
+  "my.setupRest": "um eine Lektion ohne Netz zu speichern.",
+  "my.none": "Noch keine Lektionen gespeichert. Öffne eine Lektion und tippe auf",
+  "my.saveCta": "Lektion für offline speichern",
+  "my.saved": "Gespeicherte Lektionen: {n} · öffnen ohne Verbindung",
+  "my.delete": "Löschen",
+  "my.deleteAria": "{title} von diesem Telefon löschen",
+  "home.catalogueLink": "Ehrlicher Katalog: jede Lektion, Prüfungsquelle und Sprachfassung →",
 };
 
 export default dict;

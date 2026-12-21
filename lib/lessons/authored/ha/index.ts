@@ -123,6 +123,9 @@ export const HAUSA_TITLES: Readonly<Record<string, string>> = {
 
 
 export const HAUSA_BLURBS: Readonly<Record<string, string>> = {
+  addition: "Haɗa adadi zuwa jimilla.",
+  subtraction: "Cire adadi ɗaya, ko nemo bambanci.",
+  division: "Rarraba abu cikin ƙungiyoyi daidai.",
   "place-value": "Ma'anar lamba ya dogara da wurin da take.",
   multiplication: "Maimaita tarawa na ƙungiyoyi daidai.",
   negatives: "Lambobi ƙasa da sifili da yadda ake lissafinsu.",

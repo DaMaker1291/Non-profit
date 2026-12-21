@@ -577,7 +577,7 @@ export default async function PublicLessonPage(
           The rest is true and worth keeping, so it is one tap away under "How
           this page works" — and the suite refuses the method words on this
           screen, so the paragraph cannot come back. */}
-      <section className="card soft public-lesson-note" aria-label={lessonLang === "vi" ? "Cách dùng bài học này" : lessonLang === "pt" ? "Como usar esta lição" : lessonLang === "sw" ? "Jinsi ya kutumia somo hili" : lessonLang === "ar" ? "كيف تستعمل هذا الدرس" : lessonLang === "hi" ? "इस पाठ को कैसे पढ़ें" : lessonLang === "bn" ? "এই পাঠটি কীভাবে ব্যবহার করবেন" : lessonLang === "ha" ? "Yadda ake amfani da wannan darasi" : lessonLang === "am" ? "ይህን ትምህርት እንዴት እንደሚጠቀሙ" : lessonLang === "id" ? "Cara menggunakan pelajaran ini" : lessonLang === "fr" ? "Comment utiliser cette leçon" : "How to use this lesson"}>
+      <section className="card soft public-lesson-note" aria-label={lessonLang === "vi" ? "Cách dùng bài học này" : lessonLang === "es" ? "Cómo usar esta lección" : lessonLang === "pt" ? "Como usar esta lição" : lessonLang === "sw" ? "Jinsi ya kutumia somo hili" : lessonLang === "ar" ? "كيف تستعمل هذا الدرس" : lessonLang === "hi" ? "इस पाठ को कैसे पढ़ें" : lessonLang === "bn" ? "এই পাঠটি কীভাবে ব্যবহার করবেন" : lessonLang === "ha" ? "Yadda ake amfani da wannan darasi" : lessonLang === "am" ? "ይህን ትምህርት እንዴት እንደሚጠቀሙ" : lessonLang === "id" ? "Cara menggunakan pelajaran ini" : lessonLang === "fr" ? "Comment utiliser cette leçon" : "How to use this lesson"}>
         <p className="reading" style={{ margin: 0 }}>
           {lessonLang === "bn" ? (
             <>

@@ -1846,6 +1846,16 @@ const dict: Dict = {
   "home.learnerTested": "学习者试用过的课程",
   "home.subjectRange": "数学涵盖小学到高中；化学是 GCSE 层面的领域。这些总数衡量的是不同范围，不是同等课程。",
   "home.validationNote": "{plans} 份课程计划涵盖五个科目，包含生成的补充内容。每门课程都是面向普通受众的基准课程：不声称教育者审核、阶段专属版本或学习者试用。",
+  "my.eyebrow": "在这部手机上",
+  "my.title": "我的课程",
+  "my.setupLink": "创建免费档案",
+  "my.setupRest": "，即可保存课程，无网络也能打开。",
+  "my.none": "还没有保存的课程。打开一节课，然后点按",
+  "my.saveCta": "离线保存课程",
+  "my.saved": "已保存课程：{n} · 无网络也能打开",
+  "my.delete": "删除",
+  "my.deleteAria": "从这部手机删除 {title}",
+  "home.catalogueLink": "如实目录：每节课程、考试来源和语言草稿 →",
 };
 
 export default dict;

@@ -1891,6 +1891,16 @@ const dict: Dict = {
   "home.learnerTested": "lições testadas com alunos",
   "home.subjectRange": "A matemática vai do primário ao secundário; a química é uma área de nível GCSE. Os totais medem intervalos diferentes, não cursos equivalentes.",
   "home.validationNote": "Os {plans} planos de aula das cinco disciplinas incluem cobertura suplementar gerada. Todas as lições são lições base para público geral: não se afirma qualquer revisão docente, variante por etapa ou teste com alunos.",
+  "my.eyebrow": "Neste telemóvel",
+  "my.title": "As minhas lições",
+  "my.setupLink": "Crie um perfil gratuito",
+  "my.setupRest": "para guardar uma lição e usá-la sem rede.",
+  "my.none": "Ainda não há lições guardadas. Abra uma lição e carregue em",
+  "my.saveCta": "Guardar lição sem rede",
+  "my.saved": "Lições guardadas: {n} · abrem sem ligação",
+  "my.delete": "Apagar",
+  "my.deleteAria": "Apagar {title} deste telemóvel",
+  "home.catalogueLink": "Catálogo honesto: cada lição, fonte de exame e rascunho de idioma →",
 };
 
 export default dict;

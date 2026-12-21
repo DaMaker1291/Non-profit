@@ -1846,6 +1846,16 @@ const dict: Dict = {
   "home.learnerTested": "araling sinubukan ng mag-aaral",
   "home.subjectRange": "Saklaw ng matematika ang elementarya hanggang sekondarya; ang kimika ay larangang GCSE. Ang mga kabuuan ay sumusukat ng magkaibang saklaw, hindi magkatulad na kurso.",
   "home.validationNote": "Kasama sa {plans} na plano ng aralin sa limang asignatura ang nabuong karagdagang saklaw. Bawat aralin ay batayang aralin para sa pangkalahatang madla: walang sinasabing pagsusuri ng guro, partikular na bersyon ng yugto, o pagsubok ng mag-aaral.",
+  "my.eyebrow": "Sa teleponong ito",
+  "my.title": "Mga aralin ko",
+  "my.setupLink": "Gumawa ng libreng profile",
+  "my.setupRest": "upang i-save ang aralin at mabuksan nang walang signal.",
+  "my.none": "Wala pang naka-save na aralin. Buksan ang isang aralin at pindutin ang",
+  "my.saveCta": "I-save ang aralin para sa offline",
+  "my.saved": "Mga naka-save na aralin: {n} · bumubukas nang walang koneksyon",
+  "my.delete": "Tanggalin",
+  "my.deleteAria": "Tanggalin ang {title} sa teleponong ito",
+  "home.catalogueLink": "Tapat na katalogo: bawat aralin, pinagmulan ng pagsusulit at draft ng wika →",
 };
 
 export default dict;

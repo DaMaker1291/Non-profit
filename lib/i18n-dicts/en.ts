@@ -1574,6 +1574,16 @@ const dict: Dict = {
   "home.learnerTested": "learner-tested lessons",
   "home.subjectRange": "Maths covers primary to A-level; chemistry is a GCSE-level strand. These totals measure different ranges, not like-for-like courses.",
   "home.validationNote": "The {plans} lesson plans across all five subjects include generated supplemental coverage. Every lesson is a general-audience base lesson: no educator review, stage-specific variant or learner trial is claimed.",
+  "my.eyebrow": "On this phone",
+  "my.title": "My lessons",
+  "my.setupLink": "Set up a free profile",
+  "my.setupRest": "to save a lesson for no signal.",
+  "my.none": "No lessons saved yet. Open a lesson and press",
+  "my.saveCta": "Save lesson for offline",
+  "my.saved": "Saved lessons: {n} · opens with no connection",
+  "my.delete": "Delete",
+  "my.deleteAria": "Delete {title} from this phone",
+  "home.catalogueLink": "Honest catalogue: every lesson, exam source and language draft →",
 };
 
 export default dict;

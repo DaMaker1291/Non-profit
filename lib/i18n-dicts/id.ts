@@ -1846,6 +1846,16 @@ const dict: Dict = {
   "home.learnerTested": "pelajaran yang diuji dengan pelajar",
   "home.subjectRange": "Matematika mencakup sekolah dasar hingga menengah atas; kimia adalah bidang tingkat GCSE. Total ini mengukur rentang berbeda, bukan kursus yang setara.",
   "home.validationNote": "Rencana pelajaran {plans} di kelima mata pelajaran mencakup cakupan tambahan yang dihasilkan. Setiap pelajaran adalah pelajaran dasar untuk audiens umum: tidak ada klaim tinjauan pendidik, varian khusus tahap, atau uji pelajar.",
+  "my.eyebrow": "Di ponsel ini",
+  "my.title": "Pelajaran saya",
+  "my.setupLink": "Buat profil gratis",
+  "my.setupRest": "agar pelajaran tersimpan dan bisa dibuka tanpa sinyal.",
+  "my.none": "Belum ada pelajaran tersimpan. Buka pelajaran lalu tekan",
+  "my.saveCta": "Simpan pelajaran untuk offline",
+  "my.saved": "Pelajaran tersimpan: {n} · terbuka tanpa koneksi",
+  "my.delete": "Hapus",
+  "my.deleteAria": "Hapus {title} dari ponsel ini",
+  "home.catalogueLink": "Katalog jujur: setiap pelajaran, sumber ujian, dan draf bahasa →",
 };
 
 export default dict;

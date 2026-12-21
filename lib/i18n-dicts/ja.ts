@@ -1846,6 +1846,16 @@ const dict: Dict = {
   "home.learnerTested": "学習者で試したレッスン",
   "home.subjectRange": "数学は初等教育から高校まで、化学は GCSE レベルの分野です。合計は異なる範囲を数えており、同等のコースではありません。",
   "home.validationNote": "{plans} 件の授業計画は5科目すべてで生成された補足範囲が含まれます。すべてのレッスンは一般向けの基本レッスンです。教育者によるレビュー、段階別の版、学習者による試行は主張していません。",
+  "my.eyebrow": "この端末に保存",
+  "my.title": "保存したレッスン",
+  "my.setupLink": "無料プロフィールを作成",
+  "my.setupRest": "すると、通信がなくても使えるようレッスンを保存できます。",
+  "my.none": "保存したレッスンはまだありません。レッスンを開いて",
+  "my.saveCta": "レッスンをオフライン用に保存",
+  "my.saved": "保存済みレッスン：{n} · 接続なしで開けます",
+  "my.delete": "削除",
+  "my.deleteAria": "{title} をこの端末から削除",
+  "home.catalogueLink": "正直なカタログ：すべてのレッスン、試験資料、言語の下書き →",
 };
 
 export default dict;

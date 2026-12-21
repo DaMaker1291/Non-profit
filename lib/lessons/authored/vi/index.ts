@@ -115,6 +115,9 @@ export function vietnameseTitleFor(conceptId: string): string | null {
 
 
 export const VIETNAMESE_BLURBS: Readonly<Record<string, string>> = {
+  "addition": "Gộp các đại lượng thành một tổng.",
+  "subtraction": "Bớt đi một đại lượng, hoặc tìm hiệu.",
+  "division": "Chia thành các nhóm bằng nhau.",
   "place-value": "Giá trị của một chữ số tùy vào vị trí của nó.",
   "multiplication": "Cộng nhiều nhóm bằng nhau lại.",
   "negatives": "Các số dưới 0 và cách tính với chúng.",

@@ -1846,6 +1846,16 @@ const dict: Dict = {
   "home.learnerTested": "masomo yaliyojaribiwa na wanafunzi",
   "home.subjectRange": "Hisabati inashughulikia elimu ya msingi hadi sekondari; kemia ni eneo la GCSE. Jumla hizi zinapima wigo tofauti, si kozi zinazolingana.",
   "home.validationNote": "Mipango {plans} ya masomo katika masomo yote matano inajumuisha mafunzo ya ziada yaliyotengenezwa. Kila somo ni somo la msingi la hadhira ya jumla: hakuna mapitio ya mwalimu, toleo la hatua mahususi au jaribio la wanafunzi linalodaiwa.",
+  "my.eyebrow": "Kwenye simu hii",
+  "my.title": "Masomo yangu",
+  "my.setupLink": "Fungua wasifu wa bure",
+  "my.setupRest": "ili kuhifadhi somo na kulifungua bila mtandao.",
+  "my.none": "Hakuna somo lililohifadhiwa bado. Fungua somo na ubonyeze",
+  "my.saveCta": "Hifadhi somo kwa matumizi bila mtandao",
+  "my.saved": "Masomo yaliyohifadhiwa: {n} · hufunguka bila mtandao",
+  "my.delete": "Futa",
+  "my.deleteAria": "Futa {title} kwenye simu hii",
+  "home.catalogueLink": "Katalogi ya kweli: kila somo, chanzo cha mtihani na rasimu ya lugha →",
 };
 
 export default dict;
