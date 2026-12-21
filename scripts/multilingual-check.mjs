@@ -75,6 +75,7 @@ const AUTHORED_SETS = [
   ["vi", "VIETNAMESE_BY_CONCEPT"],
 ];
 const authoredByLang = {};
+const authoredCounts = {};
 const authoredPairs = [];
 let authoredReviewed = 0;
 for (const [code, exportName] of AUTHORED_SETS) {
@@ -82,7 +83,7 @@ for (const [code, exportName] of AUTHORED_SETS) {
   const by = mod[exportName] ?? {};
   const ids = Object.keys(by);
   authoredByLang[code] = ids;
-  ok(ids.length === 24, `${code} authored draft set has 24 lessons (${ids.length})`);
+  authoredCounts[code] = ids.length;
   for (const id of ids) {
     authoredPairs.push({ conceptId: id, language: code });
     for (const tr of by[id].translations ?? []) {
@@ -90,6 +91,12 @@ for (const [code, exportName] of AUTHORED_SETS) {
     }
   }
 }
+const authoredSetSizes = Object.values(authoredCounts);
+const authoredPerLang = authoredSetSizes[0] ?? 0;
+ok(
+  authoredPerLang >= 24 && authoredSetSizes.every((n) => n === authoredPerLang),
+  `each language carries the same authored draft set (${authoredPerLang} lessons); found ${JSON.stringify(authoredCounts)}`,
+);
 ok(authoredReviewed === 0, "no authored translation claims human review without a reviewer record");
 const pairKeys = new Set(completePairs.map((p) => `${p.language}:${p.conceptId}`));
 for (const p of authoredPairs) {

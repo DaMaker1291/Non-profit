@@ -25,6 +25,7 @@ import { VIETNAMESE_LESSON as EQUATIONS_STOICH } from "./chemistry-equations";
 import { VIETNAMESE_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes";
 import { VIETNAMESE_LESSON as CELLS } from "./biology-cells";
 import { VIETNAMESE_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
+import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 
 // THE VIETNAMESE DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -60,6 +61,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   ENERGY_CHANGES,
   CELLS,
   PHOTOSYNTHESIS,
+  ...R9_LESSONS,
 ];
 
 export const VIETNAMESE_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map(applyVietnameseTaughtPath);
@@ -73,6 +75,7 @@ export const VIETNAMESE_LESSON_IDS: readonly string[] = VIETNAMESE_LESSONS.map((
 /** The lesson title in Vietnamese. The genome title stays English, so a Vietnamese
  *  page would otherwise open with an English heading above Vietnamese teaching. */
 export const VIETNAMESE_TITLES: Readonly<Record<string, string>> = {
+  ...R9_TITLES,
   "place-value": "Giá trị theo vị trí",
   "multiplication": "Phép nhân",
   "negatives": "Số nguyên âm",

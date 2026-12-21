@@ -25,6 +25,7 @@ import { AMHARIC_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes";
 import { AMHARIC_LESSON as CELLS } from "./biology-cells";
 import { AMHARIC_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
 import { applyAmharicTaughtPath } from "./taught";
+import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 
 // THE AMHARIC DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -60,6 +61,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   ENERGY_CHANGES,
   CELLS,
   PHOTOSYNTHESIS,
+  ...R9_LESSONS,
 ];
 
 export const AMHARIC_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
@@ -75,6 +77,7 @@ export const AMHARIC_LESSON_IDS: readonly string[] = AMHARIC_LESSONS.map((lesson
 /** The lesson title in Amharic. The genome title stays English, so an Amharic
  *  page would otherwise open with an English heading above Amharic teaching. */
 export const AMHARIC_TITLES: Readonly<Record<string, string>> = {
+  ...R9_TITLES,
   "place-value": "የቦታ እሴት",
   "multiplication": "ማባዛት",
   "negatives": "አሉታዊ ቁጥሮች",

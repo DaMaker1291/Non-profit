@@ -24,6 +24,7 @@ import { SWAHILI_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { SWAHILI_LESSON as CELLS } from "./cells";
 import { SWAHILI_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
 import { applySwahiliTaughtPath } from "./taught";
+import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 
 // THE SWAHILI DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -61,6 +62,7 @@ const BASE_SWAHILI_LESSONS: readonly AuthoredLesson[] = [
   ENERGY_CHANGES,
   CELLS,
   PHOTOSYNTHESIS,
+  ...R9_LESSONS,
 ];
 
 export const SWAHILI_LESSONS: readonly AuthoredLesson[] = BASE_SWAHILI_LESSONS.map(applySwahiliTaughtPath);
@@ -74,6 +76,7 @@ export const SWAHILI_LESSON_IDS: readonly string[] = SWAHILI_LESSONS.map((lesson
 /** The lesson title in Swahili. The genome title stays English, so a Swahili
  *  page would otherwise open with an English heading above Swahili teaching. */
 export const SWAHILI_TITLES: Readonly<Record<string, string>> = {
+  ...R9_TITLES,
   "place-value": "Thamani ya nafasi",
   multiplication: "Kuzidisha",
   negatives: "Namba hasi",

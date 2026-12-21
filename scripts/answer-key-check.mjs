@@ -97,16 +97,27 @@ function checkLesson(lesson, label) {
 for (const lesson of AUTHORED_LESSONS) checkLesson(lesson, `en/${lesson.conceptId}`);
 perLanguage.en = AUTHORED_LESSONS.length;
 
+const langCounts = {};
 for (const [code, exportName] of LANGS) {
   const mod = require(`../.verify/lessons/authored/${code}/index.js`);
   const by = mod[exportName] ?? {};
   const ids = Object.keys(by);
   perLanguage[code] = ids.length;
-  ok(ids.length === 24, `${code}: expected 24 translated lessons, found ${ids.length}`);
+  langCounts[code] = ids.length;
   for (const id of ids) checkLesson(by[id], `${code}/${id}`);
 }
+// Every language must carry the same complete set: at least the original 24
+// and the same total after each batch. A language that silently falls behind
+// would otherwise pass while serving fewer translated lessons.
+const counts = Object.values(langCounts);
+const expectedPerLang = counts[0] ?? 0;
+ok(
+  expectedPerLang >= 24 && counts.every((c) => c === expectedPerLang),
+  `all ${LANGS.length} languages must carry the same number of translated lessons (${expectedPerLang}); found ${JSON.stringify(langCounts)}`,
+);
 
 const totalLessons = Object.values(perLanguage).reduce((a, b) => a + b, 0);
+const translatedLessons = totalLessons - AUTHORED_LESSONS.length;
 const report = `# Teacher guide and answer key check — 21 December 2026
 
 Checked by \`node scripts/answer-key-check.mjs\`.
@@ -114,7 +125,7 @@ Checked by \`node scripts/answer-key-check.mjs\`.
 ## Result
 
 - **${passed} checks passed, ${failures.length} failed.**
-- Lessons checked: **${totalLessons}** (${AUTHORED_LESSONS.length} English authored lessons plus ${LANGS.length} draft languages × 24 translated lessons = ${LANGS.length * 24}).
+- Lessons checked: **${totalLessons}** (${AUTHORED_LESSONS.length} English authored lessons plus ${LANGS.length} draft languages × ${expectedPerLang} translated lessons = ${expectedPerLang * LANGS.length}).
 - Per language: ${Object.entries(perLanguage).map(([k, v]) => `${k}:${v}`).join(", ")}.
 
 ## What this proves
@@ -130,7 +141,7 @@ For every checked lesson, the built answer key and teacher guide are generated f
 ## What this does not prove
 
 - It does not prove the lesson's own answer is mathematically or scientifically right. Subject accuracy is reviewed separately by the lesson and assessment gates (\`npm run verify\`, \`scripts/assessment-marking-check.mjs\`, \`scripts/lesson-full-audit.mjs\`).
-- It does not judge translation quality. All 264 translated lessons are machine drafts. A native teacher must check the wording, including the answers in the printed key.
+- It does not judge translation quality. All ${translatedLessons} translated lessons are machine drafts. A native teacher must check the wording, including the answers in the printed key.
 - A translated answer may differ in wording from the English answer. The gate checks that the key matches its own translated lesson, not the English wording.
 
 ## Failures

@@ -24,6 +24,7 @@ import { PORTUGUESE_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { PORTUGUESE_LESSON as CELLS } from "./cells";
 import { PORTUGUESE_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
 import { applyPortugueseTaughtPath } from "./taught";
+import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 
 // THE PORTUGUESE DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -61,6 +62,7 @@ const BASE_PORTUGUESE_LESSONS: readonly AuthoredLesson[] = [
   ENERGY_CHANGES,
   CELLS,
   PHOTOSYNTHESIS,
+  ...R9_LESSONS,
 ];
 
 export const PORTUGUESE_LESSONS: readonly AuthoredLesson[] = BASE_PORTUGUESE_LESSONS.map(applyPortugueseTaughtPath);
@@ -75,6 +77,7 @@ export const PORTUGUESE_LESSON_IDS: readonly string[] = PORTUGUESE_LESSONS.map((
  *  Portuguese page would otherwise open with an English heading above
  *  Portuguese teaching. */
 export const PORTUGUESE_TITLES: Readonly<Record<string, string>> = {
+  ...R9_TITLES,
   "place-value": "Valor posicional",
   multiplication: "Multiplicação",
   negatives: "Números inteiros",
