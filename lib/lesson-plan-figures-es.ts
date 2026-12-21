@@ -548,6 +548,16 @@ export const SPANISH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "El sonido es una onda de presión: las partículas se juntan en una compresión y se separan en una rarefacción. La onda transporta energía por el medio sin llevarse las partículas, por eso el patrón se mueve pero el aire no."
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "Empieza en 7 y suma 5. La flecha se mueve cinco lugares a la derecha y aterriza en 12. La suma es un movimiento a lo largo de la línea, y el signo del número establece la dirección."
+  },
 };
 
 export function spanishPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

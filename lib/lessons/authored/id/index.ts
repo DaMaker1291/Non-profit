@@ -26,6 +26,7 @@ import { INDONESIAN_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes"
 import { INDONESIAN_LESSON as CELLS } from "./biology-cells";
 import { INDONESIAN_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
+import { R10_LESSONS, R10_TITLES } from "./batch-r10";
 
 // THE INDONESIAN DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -62,6 +63,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
   ...R9_LESSONS,
+  ...R10_LESSONS,
 ];
 
 export const INDONESIAN_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map(applyIndonesianTaughtPath);
@@ -75,6 +77,7 @@ export const INDONESIAN_LESSON_IDS: readonly string[] = INDONESIAN_LESSONS.map((
 /** The lesson title in Indonesian. The genome title stays English, so an Indonesian
  *  page would otherwise open with an English heading above Indonesian teaching. */
 export const INDONESIAN_TITLES: Readonly<Record<string, string>> = {
+  ...R10_TITLES,
   ...R9_TITLES,
   "place-value": "Nilai tempat",
   "multiplication": "Perkalian",

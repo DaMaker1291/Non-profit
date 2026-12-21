@@ -25,6 +25,7 @@ import { HINDI_LESSON as CELLS } from "./biology-cells";
 import { HINDI_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
 import { applyHindiTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
+import { R10_LESSONS, R10_TITLES } from "./batch-r10";
 
 // THE HINDI DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -63,6 +64,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
   ...R9_LESSONS,
+  ...R10_LESSONS,
 ];
 
 export const HINDI_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
@@ -78,6 +80,7 @@ export const HINDI_LESSON_IDS: readonly string[] = HINDI_LESSONS.map((lesson) =>
 /** The lesson title in Hindi. The genome title stays English, so a Hindi
  *  page would otherwise open with an English heading above Hindi teaching. */
 export const HINDI_TITLES: Readonly<Record<string, string>> = {
+  ...R10_TITLES,
   ...R9_TITLES,
   "place-value": "स्थानीय मान",
   multiplication: "गुणा",

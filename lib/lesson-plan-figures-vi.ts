@@ -552,6 +552,16 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     },
     "caption": "Âm thanh là sóng áp suất: các hạt tập trung lại ở vùng nén và tách xa nhau ở vùng giãn. Sóng truyền năng lượng qua môi trường mà không mang theo các hạt, vì vậy hình dạng sóng di chuyển còn không khí thì không."
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "Bắt đầu tại 7 và cộng thêm 5. Mũi tên di chuyển năm vị trí sang phải và dừng tại 12. Phép cộng là một bước di chuyển dọc theo trục số, và dấu của số quy định hướng di chuyển."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

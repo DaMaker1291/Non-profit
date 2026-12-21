@@ -548,6 +548,16 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     },
     "caption": "Le son est une onde de pression : les particules se rapprochent lors d'une compression et s'écartent lors d'une raréfaction. L'onde transporte de l'énergie à travers le milieu sans emporter les particules, c'est pourquoi le motif se déplace mais pas l'air."
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "Commencez à 7 et ajoutez 5. La flèche se déplace de cinq places vers la droite et arrive sur 12. L'addition est un déplacement le long de la ligne, et le signe du nombre définit la direction."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -25,6 +25,7 @@ import { PORTUGUESE_LESSON as CELLS } from "./cells";
 import { PORTUGUESE_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
 import { applyPortugueseTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
+import { R10_LESSONS, R10_TITLES } from "./batch-r10";
 
 // THE PORTUGUESE DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -63,6 +64,7 @@ const BASE_PORTUGUESE_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
   ...R9_LESSONS,
+  ...R10_LESSONS,
 ];
 
 export const PORTUGUESE_LESSONS: readonly AuthoredLesson[] = BASE_PORTUGUESE_LESSONS.map(applyPortugueseTaughtPath);
@@ -77,6 +79,7 @@ export const PORTUGUESE_LESSON_IDS: readonly string[] = PORTUGUESE_LESSONS.map((
  *  Portuguese page would otherwise open with an English heading above
  *  Portuguese teaching. */
 export const PORTUGUESE_TITLES: Readonly<Record<string, string>> = {
+  ...R10_TITLES,
   ...R9_TITLES,
   "place-value": "Valor posicional",
   multiplication: "Multiplicação",

@@ -38,6 +38,7 @@ import { HAUSA_TAUGHT_11 } from "./taught-11";
 import { HAUSA_TAUGHT_12 } from "./taught-12";
 import { applyHausaTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
+import { R10_LESSONS, R10_TITLES } from "./batch-r10";
 
 // THE HAUSA DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -76,6 +77,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
   ...R9_LESSONS,
+  ...R10_LESSONS,
 ];
 
 export const HAUSA_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
@@ -91,6 +93,7 @@ export const HAUSA_LESSON_IDS: readonly string[] = HAUSA_LESSONS.map((lesson) =>
 /** The lesson title in Hausa. The genome title stays English, so a Hausa
  *  page would otherwise open with an English heading above Hausa teaching. */
 export const HAUSA_TITLES: Readonly<Record<string, string>> = {
+  ...R10_TITLES,
   ...R9_TITLES,
   "place-value": "Darajar wuri",
   multiplication: "Ninkawa",

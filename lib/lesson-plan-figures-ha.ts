@@ -250,6 +250,16 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     },
     "caption": "Sauti igiyar matsi ce: barbashi suna taruwa a matsewa kuma suna watsewa a faɗaɗawa. Igiyar tana ɗaukar makamashi ta cikin matsakaici ba tare da ɗaukar barbashin ba, shi ya sa tsarin yana motsi amma iska ba ta motsawa."
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "Fara a 7 sannan ƙara 5. Kibiya tana motsawa wurare biyar zuwa dama kuma ta sauka a 12. Ƙari shine motsi tare da layi, kuma alamar lambar tana saita alkibla."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

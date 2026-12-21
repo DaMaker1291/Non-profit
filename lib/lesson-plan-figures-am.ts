@@ -250,6 +250,16 @@ export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "ድምፅ የግፊት ሞገድ ነው፦ ቅንጣቶች በመጭመቅ ጊዜ ይቀራረባሉ፣ በመስፋፋት ጊዜ ይለያያሉ። ሞገዱ ኃይልን በመካከለኛው ውስጥ ያስተላልፋል ቅንጣቶቹን ግን አይወስድም፣ ስለዚህ ንድፉ ይንቀሳቀሳል አየሩ ግን አይንቀሳቀስም።"
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "በ 7 ይጀምሩ እና 5 ይጨምሩ። ቀስቱ ወደ ቀኝ አምስት ቦታዎችን ይንቀሳቀሳል እና 12 ላይ ያርፋል። መደመር በመስመሩ ላይ የሚደረግ እንቅስቃሴ ነው፣ እና የቁጥሩ ምልክት አቅጣጫውን ይወስናል።"
+  },
 };
 
 export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -249,6 +249,16 @@ export const HINDI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     },
     "caption": "ध्वनि एक दाब तरंग है: संपीडन पर कण पास-पास आ जाते हैं और विरलन पर दूर-दूर हो जाते हैं। तरंग माध्यम से ऊर्जा ले जाती है, पर कणों को साथ नहीं ले जाती; इसीलिए पैटर्न आगे बढ़ता है, वायु नहीं।"
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "7 से शुरू करें और 5 जोड़ें। तीर पांच स्थान दाईं ओर जाता है और 12 पर रुकता है। जोड़ना रेखा पर एक गति है, और संख्या का चिह्न दिशा निर्धारित करता है।"
+  },
 };
 
 export function hindiPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

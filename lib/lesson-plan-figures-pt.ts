@@ -548,6 +548,16 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     },
     "caption": "O som é uma onda de pressão: as partículas se aglomeram numa compressão e se afastam numa rarefação. A onda transporta energia pelo meio sem levar as partículas junto, por isso o padrão se move, mas o ar não."
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "Comece em 7 e adicione 5. A seta move-se cinco lugares para a direita e aterra no 12. A adição é um movimento ao longo da linha, e o sinal do número define a direção."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

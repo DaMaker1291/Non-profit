@@ -249,6 +249,16 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     },
     "caption": "الصوت موجة ضغط: تتقارب الجسيمات عند الانضغاط وتتباعد عند التخلخل. تنقل الموجة الطاقة عبر الوسط دون أن تحمل الجسيمات معها، ولهذا يتحرك النمط بينما لا يتحرك الهواء."
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "ابدأ من 7 وأضف 5. يتحرك السهم خمسة أماكن إلى اليمين ويستقر عند 12. الجمع هو حركة على طول الخط، وإشارة العدد تحدد الاتجاه."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

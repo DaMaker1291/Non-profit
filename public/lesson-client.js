@@ -2071,7 +2071,7 @@
   };
   function translateUi(dict) {
     if (!dict) return;
-    $$(".sidebar-nav a, .bottomnav a").forEach(function (a) {
+    $$(".sidebar a, .bottomnav a").forEach(function (a) {
       var href = a.getAttribute("href") || "";
       var key = NAV_KEYS[href];
       if (!key || !dict[key]) return;
@@ -2115,7 +2115,37 @@
           if (n.nodeType === 3 && n.nodeValue && n.nodeValue.trim()) textNodes.push(n);
         }
         if (textNodes.length) textNodes[textNodes.length - 1].nodeValue = dict["nav.more"];
+        if (dict["nav.moreAria"]) sum.setAttribute("aria-label", dict["nav.moreAria"]);
       });
+    }
+    // Shared header and footer strings. The server renders the shell in English
+    // and this script is the only thing that localises it on the plain lesson
+    // page, so every visible or spoken label in that shell must be set here.
+    var skip = $(".skip-link");
+    if (skip && dict["a11y.skip"]) skip.textContent = dict["a11y.skip"];
+    var stamp = $(".sidebar-logo .stamp");
+    if (stamp && dict["common.free"]) stamp.textContent = dict["common.free"];
+    var sidebar = $(".sidebar-nav");
+    if (sidebar && dict["nav.mainAria"]) sidebar.setAttribute("aria-label", dict["nav.mainAria"]);
+    var bottom = $(".bottomnav");
+    if (bottom && dict["nav.bottomAria"]) bottom.setAttribute("aria-label", dict["nav.bottomAria"]);
+    var access = $(".access-btn");
+    if (access && dict["access.open"]) {
+      access.setAttribute("aria-label", dict["access.open"]);
+      access.setAttribute("title", dict["access.open"]);
+    }
+    var footSpans = $$(".footer .container > span");
+    if (footSpans.length) {
+      if (dict["footer.brand"]) footSpans[0].textContent = "OpenMind — " + dict["footer.brand"];
+      if (footSpans[1]) {
+        var langCount = $$("select.lang-compact > option").length || 15;
+        var parts = [
+          dict["footer.noAccounts"],
+          dict["home.offline"],
+          dict["home.languages"] ? dict["home.languages"].replace(/\{languages\}/g, String(langCount)) : null
+        ].filter(Boolean);
+        if (parts.length === 3) footSpans[1].textContent = parts.join(" · ");
+      }
     }
   }
   // The language menu's "Draft lessons" group (Hausa, Amharic, Vietnamese) is

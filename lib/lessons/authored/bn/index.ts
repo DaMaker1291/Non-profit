@@ -25,6 +25,7 @@ import { BENGALI_LESSON as CELLS } from "./biology-cells";
 import { BENGALI_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
 import { applyBengaliTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
+import { R10_LESSONS, R10_TITLES } from "./batch-r10";
 
 // THE BENGALI DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -63,6 +64,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
   ...R9_LESSONS,
+  ...R10_LESSONS,
 ];
 
 export const BENGALI_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
@@ -78,6 +80,7 @@ export const BENGALI_LESSON_IDS: readonly string[] = BENGALI_LESSONS.map((lesson
 /** The lesson title in Bengali. The genome title stays English, so a Bengali
  *  page would otherwise open with an English heading above Bengali teaching. */
 export const BENGALI_TITLES: Readonly<Record<string, string>> = {
+  ...R10_TITLES,
   ...R9_TITLES,
   "place-value": "স্থানীয় মান",
   multiplication: "গুণ",

@@ -548,6 +548,16 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     },
     "caption": "Bunyi adalah gelombang tekanan: partikel berkumpul di rapatan dan merenggang di regangan. Gelombang membawa energi melalui medium tanpa membawa partikelnya, itulah sebabnya polanya bergerak tetapi udaranya tidak."
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "Mulai dari 7 dan tambahkan 5. Panah bergerak lima tempat ke kanan dan mendarat di 12. Penjumlahan adalah gerakan di sepanjang garis, dan tanda angka menentukan arahnya."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

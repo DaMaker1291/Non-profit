@@ -25,6 +25,7 @@ import { SPANISH_LESSON as CELLS } from "./cells";
 import { SPANISH_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
 import { applySpanishTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
+import { R10_LESSONS, R10_TITLES } from "./batch-r10";
 
 // THE SPANISH DRAFT SET — the 24 full authored lessons, in app order.
 //
@@ -63,6 +64,7 @@ const BASE_SPANISH_LESSONS: readonly AuthoredLesson[] = [
   CELLS,
   PHOTOSYNTHESIS,
   ...R9_LESSONS,
+  ...R10_LESSONS,
 ];
 
 export const SPANISH_LESSONS: readonly AuthoredLesson[] = BASE_SPANISH_LESSONS.map(applySpanishTaughtPath);
@@ -76,6 +78,7 @@ export const SPANISH_LESSON_IDS: readonly string[] = SPANISH_LESSONS.map((lesson
 /** The lesson title in Spanish. The genome title stays English, so a Spanish
  *  page would otherwise open with an English heading above Spanish teaching. */
 export const SPANISH_TITLES: Readonly<Record<string, string>> = {
+  ...R10_TITLES,
   ...R9_TITLES,
   "place-value": "Valor posicional",
   multiplication: "Multiplicación",

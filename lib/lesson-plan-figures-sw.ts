@@ -249,6 +249,16 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "Sauti ni wimbi la shinikizo: chembe hukusanyika pamoja kwenye mgandamizo na kutawanyika kwenye upanuzi. Wimbi hupeleka nishati kupitia njia bila kubeba chembe pamoja nalo, ndiyo sababu muundo husogea lakini hewa haisogei."
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "Anza kwenye 7 na ongeza 5. Mshale unasogea sehemu tano kuelekea kulia na kutua kwenye 12. Kuongeza ni mwendo kando ya mstari, na ishara ya namba huweka mwelekeo."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

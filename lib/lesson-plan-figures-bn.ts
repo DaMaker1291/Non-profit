@@ -250,6 +250,16 @@ export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "শব্দ একটি চাপ তরঙ্গ: সংকোচনে কণাগুলো কাছাকাছি আসে এবং প্রসারণে দূরে সরে যায়। তরঙ্গ মাধ্যমের মধ্য দিয়ে শক্তি বহন করে, কিন্তু কণাগুলোকে সঙ্গে নিয়ে যায় না; তাই প্যাটার্নটি এগোয়, বাতাস নয়।"
   },
+  "addition":   {
+    "spec": {
+      "kind": "number-line",
+      "min": 0,
+      "max": 15,
+      "from": 7,
+      "to": 12
+    },
+    "caption": "7 থেকে শুরু করো এবং 5 যোগ করো। তীরটি পাঁচটি ঘর ডানে সরে যায় এবং 12 তে গিয়ে থামে। যোগ হলো রেখা বরাবর একটি সরণ, এবং সংখ্যার চিহ্নটি দিক নির্ধারণ করে।"
+  },
 };
 
 export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
