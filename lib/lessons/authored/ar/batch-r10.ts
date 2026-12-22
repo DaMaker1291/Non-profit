@@ -23,4 +23,7 @@ export const R10_TITLES: Readonly<Record<string, string>> = {
   "addition": Addition_TITLE,
   "subtraction": Subtraction_TITLE,
   "division": Division_L_TITLE,
+  "ratio": Ratio_L_TITLE,
+  "proportion": Proportion_L_TITLE,
+  "rounding": Rounding_L_TITLE,
 };

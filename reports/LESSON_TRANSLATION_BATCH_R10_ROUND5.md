@@ -81,6 +81,10 @@ Work done in batch 1:
   `scripts/print-english-check.mjs` gained the pure unit conversion
   `1.5 m : 50 cm → 150 cm : 50 cm → 150 : 50 → 3 : 1` and the French
   same-spelling strings `3 parts` and `2 parts`.
+- Lesson titles for ratio, proportion and rounding are now in every
+  language's `R10_TITLES` map. Hausa, Amharic and Vietnamese also got
+  localized concept-card blurbs for these three lessons so the page heading
+  and the next-lesson card are not English on `/concepts/<concept>?lang=ha|am|vi`.
 - No new audio was added (no licensed voice for the new draft text). No
   sound was played on this Mac.
 
