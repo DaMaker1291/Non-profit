@@ -108,6 +108,11 @@ const ALLOWED_SAME_SPELLING = new Set([
   "250 cm³ = 0.250 dm³. c = n ÷ V = 0.0500 ÷ 0.250 = 0.200 mol/dm³.",
   "50.0 cm³ = 0.0500 dm³. n = c × V = 0.200 × 0.0500 = 0.0100 mol.",
   "HCF = 6; LCM = 90",
+  // Formula/unit conversion with no English prose; the same symbols in every language.
+  "1.5 m : 50 cm → 150 cm : 50 cm → 150 : 50 → 3 : 1",
+  // French "parts" is the same spelling as English.
+  "3 parts",
+  "2 parts",
 ]);
 
 const KNOWN_ENGLISH_PHRASES = [

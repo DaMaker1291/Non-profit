@@ -572,6 +572,14 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "Le cercle entier vaut 12, partagé en trois parts égales. Une part vaut 4, donc 12 ÷ 3 = 4. La division cherche combien vaut un groupe lorsque le tout est partagé équitablement."
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "Le cercle représente le tout, découpé en cinq parts égales. Deux parts sont grisées et trois ne le sont pas ; ainsi, le rapport entre la part grisée et la part non grisée est de 2:3."
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "27 est situé à trois unités de 30 et à sept unités de 20, il est donc arrondi à 30. La dizaine la plus proche est l'extrémité la plus proche de l'intervalle, et non simplement le nombre suivant."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

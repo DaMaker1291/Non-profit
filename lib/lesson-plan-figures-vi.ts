@@ -576,6 +576,14 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "Cả hình tròn là 12, được chia thành ba phần bằng nhau. Mỗi phần là 4, vì vậy 12 ÷ 3 = 4. Phép chia cho biết mỗi nhóm có bao nhiêu khi một tổng thể được chia đều."
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "Hình tròn là một tổng thể được chia thành năm phần bằng nhau. Hai phần được tô màu và ba phần không được tô màu, do đó tỉ lệ giữa phần được tô màu và phần không được tô màu là 2:3."
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "Số 27 cách 30 ba đơn vị và cách 20 bảy đơn vị, nên nó được làm tròn thành 30. Số chục gần nhất là đầu mút gần hơn của khoảng, không đơn thuần là số tiếp theo trên trục số."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

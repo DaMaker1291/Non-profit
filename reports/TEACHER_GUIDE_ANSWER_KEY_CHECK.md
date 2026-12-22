@@ -4,9 +4,9 @@ Checked by `node scripts/answer-key-check.mjs`.
 
 ## Result
 
-- **17615 checks passed, 0 failed.**
-- Lessons checked: **466** (136 English authored lessons plus 11 draft languages × 30 translated lessons = 330).
-- Per language: en:136, es:30, fr:30, pt:30, sw:30, ar:30, hi:30, bn:30, ha:30, am:30, id:30, vi:30.
+- **18814 checks passed, 0 failed.**
+- Lessons checked: **499** (136 English authored lessons plus 11 draft languages × 33 translated lessons = 363).
+- Per language: en:136, es:33, fr:33, pt:33, sw:33, ar:33, hi:33, bn:33, ha:33, am:33, id:33, vi:33.
 
 ## What this proves
 
@@ -21,7 +21,7 @@ For every checked lesson, the built answer key and teacher guide are generated f
 ## What this does not prove
 
 - It does not prove the lesson's own answer is mathematically or scientifically right. Subject accuracy is reviewed separately by the lesson and assessment gates (`npm run verify`, `scripts/assessment-marking-check.mjs`, `scripts/lesson-full-audit.mjs`).
-- It does not judge translation quality. All 330 translated lessons are machine drafts. A native teacher must check the wording, including the answers in the printed key.
+- It does not judge translation quality. All 363 translated lessons are machine drafts. A native teacher must check the wording, including the answers in the printed key.
 - A translated answer may differ in wording from the English answer. The gate checks that the key matches its own translated lesson, not the English wording.
 
 ## Failures

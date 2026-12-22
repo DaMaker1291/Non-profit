@@ -274,6 +274,14 @@ export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "পুরো বৃত্তটি হলো ১২, যা তিনটি সমান টুকরোয় কাটা। একটি টুকরো হলো ৪, তাই ১২ ÷ 3 = 4। ভাগ হলো এমন একটি প্রক্রিয়া যা জানতে চায় একটি সম্পূর্ণ বস্তুকে সমানভাবে ভাগ করলে প্রতি গ্রুপে কত থাকে।"
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "বৃত্তটি সম্পূর্ণ অংশ, যা পাঁচটি সমান ভাগে বিভক্ত। দুটি ভাগ শেড করা এবং তিনটি নয়, তাই শেড করা ও শেড না করা অংশের অনুপাত ২:৩।"
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "২৭ সংখ্যাটি ৩০ থেকে তিন ঘর এবং ২০ থেকে সাত ঘর দূরে অবস্থিত, তাই এটি ৩০-এ রাউন্ড হয়। নিকটতম দশ হলো ব্যবধানের কাছের প্রান্ত, কেবল পরবর্তী সংখ্যাটি নয়।"
+  },
 };
 
 export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

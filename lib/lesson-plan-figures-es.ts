@@ -572,6 +572,14 @@ export const SPANISH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "El círculo completo es 12, cortado en tres rebanadas iguales. Una rebanada es 4, por lo que 12 ÷ 3 = 4. La división pregunta cuánto hay en un grupo cuando un todo se divide equitativamente."
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "El círculo es el todo, dividido en cinco partes iguales. Dos partes están sombreadas y tres no, por lo que la proporción entre las partes sombreadas y las no sombreadas es de 2:3."
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "27 se sitúa a tres lugares de 30 y a siete lugares de 20, por lo que se redondea a 30. La decena más cercana es el extremo más próximo del intervalo, no simplemente el siguiente número."
+  },
 };
 
 export function spanishPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -2,6 +2,9 @@ import type { AuthoredLesson } from "../../../lesson-contract";
 
 import { SWAHILI_LESSON as Addition, SWAHILI_TITLE as Addition_TITLE } from "./addition";
 import { SWAHILI_LESSON as Subtraction, SWAHILI_TITLE as Subtraction_TITLE } from "./subtraction";
+import { SWAHILI_LESSON as Rounding_L, SWAHILI_TITLE as Rounding_L_TITLE } from "./rounding";
+import { SWAHILI_LESSON as Proportion_L, SWAHILI_TITLE as Proportion_L_TITLE } from "./proportion";
+import { SWAHILI_LESSON as Ratio_L, SWAHILI_TITLE as Ratio_L_TITLE } from "./ratio";
 import { SWAHILI_LESSON as Division_L, SWAHILI_TITLE as Division_L_TITLE } from "./division";
 
 // Added lesson translations (round 3). Each file is a machine draft in the language of
@@ -11,6 +14,9 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Addition,
   Subtraction,
   Division_L,
+  Ratio_L,
+  Proportion_L,
+  Rounding_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {

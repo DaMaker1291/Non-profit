@@ -274,6 +274,14 @@ export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "ጠቅላላ ክበቡ 12 ነው፣ በሶስት እኩል ክፍሎች ተቆርጧል። አንዱ ክፍል 4 ነው፣ ስለዚህ 12 ÷ 3 = 4። መካፈል ማለት ሙሉ ቁጥር በእኩል ሲከፈል በአንዱ ቡድን ውስጥ ምን ያህል እንደሚኖር መጠየቅ ነው።"
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "ክበቡ ሙሉውን ክፍል ይወክላል፣ በአምስት እኩል ክፍሎች የተከፈለ ነው። ሁለት ክፍሎች የተሸፈኑ ሲሆኑ ሶስቱ ግን አልተሸፈኑም፤ ስለዚህ የተሸፈኑት እና ያልተሸፈኑት ድርሻዎች በ 2:3 ጥምርታ ውስጥ ናቸው።"
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "27 ከ30 በሦስት ደረጃዎች፣ ከ20 ደግሞ በሰባት ደረጃዎች ራቅ ብሎ ስለሚገኝ ወደ 30 ይጠጋጋል። በአቅራቢያ የሚገኝ አስር ማለት በጊዜው መጀመሪያና መጨረሻ መካከል የቀረበው ነጥብ እንጂ በቀላሉ የሚቀጥለው ቁጥር አይደለም።"
+  },
 };
 
 export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

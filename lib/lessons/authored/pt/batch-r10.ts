@@ -2,6 +2,9 @@ import type { AuthoredLesson } from "../../../lesson-contract";
 
 import { PORTUGUESE_LESSON as Addition, PORTUGUESE_TITLE as Addition_TITLE } from "./addition";
 import { PORTUGUESE_LESSON as Subtraction, PORTUGUESE_TITLE as Subtraction_TITLE } from "./subtraction";
+import { PORTUGUESE_LESSON as Rounding_L, PORTUGUESE_TITLE as Rounding_L_TITLE } from "./rounding";
+import { PORTUGUESE_LESSON as Proportion_L, PORTUGUESE_TITLE as Proportion_L_TITLE } from "./proportion";
+import { PORTUGUESE_LESSON as Ratio_L, PORTUGUESE_TITLE as Ratio_L_TITLE } from "./ratio";
 import { PORTUGUESE_LESSON as Division_L, PORTUGUESE_TITLE as Division_L_TITLE } from "./division";
 
 // Added lesson translations (round 3). Each file is a machine draft in the language of
@@ -11,6 +14,9 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Addition,
   Subtraction,
   Division_L,
+  Ratio_L,
+  Proportion_L,
+  Rounding_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {

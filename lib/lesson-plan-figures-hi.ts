@@ -273,6 +273,14 @@ export const HINDI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "पूरा वृत्त 12 है, जिसे तीन बराबर भागों में काटा गया है। एक भाग 4 है, इसलिए 12 ÷ 3 = 4। भाग का अर्थ है कि जब किसी कुल मात्रा को बराबर भागों में बाँटा जाए, तो प्रत्येक समूह में कितनी मात्रा आती है।"
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "यह वृत्त एक पूर्ण इकाई है, जिसे पाँच बराबर भागों में काटा गया है। दो भाग छायांकित हैं और तीन भाग छायांकित नहीं हैं, इसलिए छायांकित और बिना छायांकित भागों का अनुपात 2:3 है।"
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "27, 30 से तीन स्थान दूर और 20 से सात स्थान दूर है, इसलिए इसे पूर्णांकित करने पर 30 प्राप्त होता है। निकटतम दहाई अंतराल का वह सिरा है जो अधिक करीब है, न कि केवल अगली संख्या।"
+  },
 };
 
 export function hindiPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

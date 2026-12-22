@@ -274,6 +274,14 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "Dukan da'irar 12 ce, an raba ta zuwa sassa uku daidai. Sashe ɗaya 4 ne, don haka 12 ÷ 3 = 4. Rarraba yana tambayar nawa ne ke cikin rukuni ɗaya idan an raba gaba ɗaya daidai."
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "Da'irar ita ce duka, an raba ta kashi biyar daidai. Kashi biyu an yi musu rini kuma uku ba a yi musu ba, don haka rabon da aka yi wa rini da wanda ba a yi wa ba yana cikin rabon 2:3."
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "27 tana da tazara guda uku daga 30 kuma guda bakwai daga 20, don haka ana karkata ta zuwa 30. Goman da ta fi kusa ita ce gefen da ya fi kusa a wannan tazara, ba kawai lamba ta gaba ba."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

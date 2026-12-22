@@ -2,6 +2,9 @@ import type { AuthoredLesson } from "../../../lesson-contract";
 
 import { HINDI_LESSON as Addition, HINDI_TITLE as Addition_TITLE } from "./addition";
 import { HINDI_LESSON as Subtraction, HINDI_TITLE as Subtraction_TITLE } from "./subtraction";
+import { HINDI_LESSON as Rounding_L, HINDI_TITLE as Rounding_L_TITLE } from "./rounding";
+import { HINDI_LESSON as Proportion_L, HINDI_TITLE as Proportion_L_TITLE } from "./proportion";
+import { HINDI_LESSON as Ratio_L, HINDI_TITLE as Ratio_L_TITLE } from "./ratio";
 import { HINDI_LESSON as Division_L, HINDI_TITLE as Division_L_TITLE } from "./division";
 
 // Added lesson translations (round 3). Each file is a machine draft in the language of
@@ -11,6 +14,9 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Addition,
   Subtraction,
   Division_L,
+  Ratio_L,
+  Proportion_L,
+  Rounding_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {

@@ -572,6 +572,14 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "Seluruh lingkaran bernilai 12, dipotong menjadi tiga bagian yang sama besar. Satu bagian bernilai 4, jadi 12 ÷ 3 = 4. Pembagian menanyakan berapa banyak isi dalam satu kelompok ketika keseluruhan dibagi sama rata."
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "Lingkaran ini adalah keseluruhan, dibagi menjadi lima bagian yang sama besar. Dua bagian diarsir dan tiga tidak diarsir, sehingga bagian yang diarsir dan tidak diarsir memiliki rasio 2:3."
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "27 berada tiga langkah dari 30 dan tujuh langkah dari 20, jadi dibulatkan menjadi 30. Puluhan terdekat adalah ujung interval yang lebih dekat, bukan sekadar angka berikutnya."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -572,6 +572,14 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "O círculo inteiro vale 12, dividido em três partes iguais. Uma parte vale 4, logo 12 ÷ 3 = 4. A divisão pergunta quanto fica em cada grupo quando um todo é dividido igualmente."
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "O círculo é o todo, dividido em cinco partes iguais. Duas partes estão sombreadas e três não, portanto as partes sombreadas e não sombreadas estão na razão 2:3."
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "27 está a três unidades de 30 e a sete unidades de 20, por isso arredonda para 30. A dezena mais próxima é a extremidade do intervalo que está mais perto, não simplesmente o próximo número da sequência."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

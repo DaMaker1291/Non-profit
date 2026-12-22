@@ -273,6 +273,14 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "الدائرة الكاملة هي 12، مقسمة إلى ثلاث شرائح متساوية. الشريحة الواحدة هي 4، لذا 12 ÷ 3 = 4. تسأل القسمة عن مقدار ما يوضع في مجموعة واحدة عندما يتم تقسيم الكل بالتساوي."
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "تمثل الدائرة الكل، وهي مقسمة إلى خمسة أجزاء متساوية. جزآن مظللان وثلاثة أجزاء غير مظللة، لذا فإن نسبة الأجزاء المظللة إلى غير المظللة هي 2:3."
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "يقع العدد 27 على بعد ثلاث خطوات من 30 وسبع خطوات من 20، لذا يُقرَّب إلى 30. أقرب عشرة هي الطرف الأقرب في الفترة، وليس مجرد العدد التالي في الترتيب."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

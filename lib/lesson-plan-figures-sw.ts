@@ -273,6 +273,14 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
     "caption": "Dira zima ni 12, imekatwa katika vipande vitatu sawa. Kipande kimoja ni 4, kwa hivyo 12 ÷ 3 = 4. Mgawanyiko unauliza ni kiasi gani kinakaa katika kundi moja wakati zima linapogawanywa kwa usawa."
   },
+  "ratio": {
+    "spec": {"kind":"pie","sectorDegrees":144,"slices":5,"label":"2 : 3","showDegrees":false},
+    "caption": "Duru hii ndiyo nzima, iliyokatwa katika sehemu tano sawa. Sehemu mbili zimepakwa rangi na tatu hazijapakwa, kwa hivyo sehemu zilizopakwa na zisizopakwa ziko katika uwiano wa 2:3."
+  },
+  "rounding": {
+    "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
+    "caption": "27 iko umbali wa nafasi tatu kutoka 30 na nafasi saba kutoka 20, kwa hivyo inakamilishwa hadi 30. Makumi ya karibu zaidi ni mwisho wa muda ambao uko karibu, siyo namba inayofuata tu kando ya mstari."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
