@@ -269,6 +269,10 @@ export const HINDI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     },
     "caption": "12 से शुरू करें और 5 घटाएं। तीर बाईं ओर पांच स्थान चलता है और 7 पर उतरता है। एक धनात्मक संख्या घटाना बाईं ओर की चाल है, और एक ऋणात्मक संख्या घटाने से दिशा पलट जाती है।"
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "पूरा वृत्त 12 है, जिसे तीन बराबर भागों में काटा गया है। एक भाग 4 है, इसलिए 12 ÷ 3 = 4। भाग का अर्थ है कि जब किसी कुल मात्रा को बराबर भागों में बाँटा जाए, तो प्रत्येक समूह में कितनी मात्रा आती है।"
+  },
 };
 
 export function hindiPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

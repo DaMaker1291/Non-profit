@@ -568,6 +568,10 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     },
     "caption": "Comece em 12 e subtraia 5. A seta move-se cinco lugares para a esquerda e aterra em 7. Subtrair um número positivo é um movimento para a esquerda, e subtrair um número negativo inverte o sentido."
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "O círculo inteiro vale 12, dividido em três partes iguais. Uma parte vale 4, logo 12 ÷ 3 = 4. A divisão pergunta quanto fica em cada grupo quando um todo é dividido igualmente."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

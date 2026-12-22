@@ -568,6 +568,10 @@ export const SPANISH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "Empieza en 12 y resta 5. La flecha se mueve cinco lugares a la izquierda y aterriza en 7. Restar un número positivo es un movimiento hacia la izquierda, y restar un número negativo lo hace girar."
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "El círculo completo es 12, cortado en tres rebanadas iguales. Una rebanada es 4, por lo que 12 ÷ 3 = 4. La división pregunta cuánto hay en un grupo cuando un todo se divide equitativamente."
+  },
 };
 
 export function spanishPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

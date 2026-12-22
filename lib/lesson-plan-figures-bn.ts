@@ -270,6 +270,10 @@ export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "12 থেকে শুরু করুন এবং 5 বিয়োগ করুন। তীরচিহ্নটি পাঁচটি ঘর বামদিকে সরে 7-এ এসে থামে। একটি ধনাত্মক সংখ্যা বিয়োগ করা মানে বামদিকে সরে যাওয়া, এবং একটি ঋণাত্মক সংখ্যা বিয়োগ করলে তা দিক পরিবর্তন করে।"
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "পুরো বৃত্তটি হলো ১২, যা তিনটি সমান টুকরোয় কাটা। একটি টুকরো হলো ৪, তাই ১২ ÷ 3 = 4। ভাগ হলো এমন একটি প্রক্রিয়া যা জানতে চায় একটি সম্পূর্ণ বস্তুকে সমানভাবে ভাগ করলে প্রতি গ্রুপে কত থাকে।"
+  },
 };
 
 export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

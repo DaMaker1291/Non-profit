@@ -270,6 +270,10 @@ export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "ከ 12 ይጀምሩ እና 5 ን ይቀንሱ። ቀስቱ ወደ ግራ አምስት ቦታዎችን ይንቀሳቀሳል እና 7 ላይ ያርፋል። አዎንታዊ ቁጥርን መቀነስ ወደ ግራ የሚደረግ እንቅስቃሴ ነው፣ እና አሉታዊ ቁጥርን መቀነስ አቅጣጫውን ይለውጠዋል።"
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "ጠቅላላ ክበቡ 12 ነው፣ በሶስት እኩል ክፍሎች ተቆርጧል። አንዱ ክፍል 4 ነው፣ ስለዚህ 12 ÷ 3 = 4። መካፈል ማለት ሙሉ ቁጥር በእኩል ሲከፈል በአንዱ ቡድን ውስጥ ምን ያህል እንደሚኖር መጠየቅ ነው።"
+  },
 };
 
 export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

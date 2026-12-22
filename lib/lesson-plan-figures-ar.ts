@@ -269,6 +269,10 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     },
     "caption": "ابدأ عند 12 واطرح 5. يتحرك السهم خمس أماكن إلى اليسار ويستقر عند 7. طرح رقم موجب هو حركة إلى اليسار، وطرح رقم سالب يعكس الاتجاه."
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "الدائرة الكاملة هي 12، مقسمة إلى ثلاث شرائح متساوية. الشريحة الواحدة هي 4، لذا 12 ÷ 3 = 4. تسأل القسمة عن مقدار ما يوضع في مجموعة واحدة عندما يتم تقسيم الكل بالتساوي."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

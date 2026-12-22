@@ -269,6 +269,10 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     },
     "caption": "Anza saa 12 na utoe 5. Mshale unasogea nafasi tano kushoto na kutua saa 7. Kutoa namba chanya ni msogeo wa kushoto, na kutoa namba hasi huigeuza."
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "Dira zima ni 12, imekatwa katika vipande vitatu sawa. Kipande kimoja ni 4, kwa hivyo 12 ÷ 3 = 4. Mgawanyiko unauliza ni kiasi gani kinakaa katika kundi moja wakati zima linapogawanywa kwa usawa."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

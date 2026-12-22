@@ -568,6 +568,10 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     },
     "caption": "Commencez à 12 et soustrayez 5. La flèche se déplace de cinq places vers la gauche et atterrit sur 7. Soustraire un nombre positif est un déplacement vers la gauche, et soustraire un nombre négatif inverse la direction."
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "Le cercle entier vaut 12, partagé en trois parts égales. Une part vaut 4, donc 12 ÷ 3 = 4. La division cherche combien vaut un groupe lorsque le tout est partagé équitablement."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

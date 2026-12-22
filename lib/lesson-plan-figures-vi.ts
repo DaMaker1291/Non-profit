@@ -572,6 +572,10 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     },
     "caption": "Bắt đầu từ 12 và trừ đi 5. Mũi tên di chuyển sang trái năm đơn vị và dừng lại ở 7. Trừ một số dương là di chuyển sang trái, còn trừ một số âm sẽ đảo ngược hướng đó."
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "Cả hình tròn là 12, được chia thành ba phần bằng nhau. Mỗi phần là 4, vì vậy 12 ÷ 3 = 4. Phép chia cho biết mỗi nhóm có bao nhiêu khi một tổng thể được chia đều."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

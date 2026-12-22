@@ -568,6 +568,10 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     },
     "caption": "Mulai dari 12 dan kurangi 5. Panah bergerak lima posisi ke kiri dan mendarat di angka 7. Mengurangi bilangan positif adalah pergerakan ke kiri, dan mengurangi bilangan negatif akan memutar arahnya."
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "Seluruh lingkaran bernilai 12, dipotong menjadi tiga bagian yang sama besar. Satu bagian bernilai 4, jadi 12 ÷ 3 = 4. Pembagian menanyakan berapa banyak isi dalam satu kelompok ketika keseluruhan dibagi sama rata."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

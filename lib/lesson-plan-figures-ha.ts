@@ -270,6 +270,10 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     },
     "caption": "Fara a 12 kuma rage 5. Kibiya tana motsawa wurare biyar zuwa hagu kuma tana sauka a 7. Ragewa lamba mai kyau ita ce motsi zuwa hagu, kuma ragewa lamba marar kyau tana juya shi."
   },
+  "division": {
+    "spec": {"kind":"pie","sectorDegrees":120,"slices":3,"label":"12 ÷ 3 = 4","showDegrees":false},
+    "caption": "Dukan da'irar 12 ce, an raba ta zuwa sassa uku daidai. Sashe ɗaya 4 ne, don haka 12 ÷ 3 = 4. Rarraba yana tambayar nawa ne ke cikin rukuni ɗaya idan an raba gaba ɗaya daidai."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
