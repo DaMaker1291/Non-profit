@@ -626,4 +626,4 @@ export const FRENCH_LESSON: AuthoredLesson = {
   ]
 };
 
-export const FRENCH_TITLE = "Ratio";
+export const FRENCH_TITLE = "Ratios";
