@@ -285,6 +285,14 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"حرك الفاصلة 4 منازل","detail":"أس العشرة يحدد عدد المنازل"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "العدد نفسه، بطريقتان. يحدد أس العشرة مقدار تحرك الفاصلة. تحرك الفاصلة 4 منازل لليمين يحول 3.2 إلى 32,000. أما الأس السالب فيحرك الفاصلة لليسار، مما ينتج عدداً صغيراً."
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "يشير السهم إلى كل قيمة أكبر من 2. الدائرة المفتوحة عند 2 توضح أن 2 نفسها ليست ضمن المجموعة. الدائرة المظللة كانت ستتضمنها."
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "مستقيمان يتقاطعان عند (2, 3). تقع هذه النقطة على كلا المستقيمين، لذا فإن x = 2 و y = 3 هما حل المعادلتين معًا. لا توجد أي نقطة أخرى على كلا المستقيمين. هذا الزوج هو الحل الوحيد."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -286,6 +286,14 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"matsar da digon wuri wurare 4","detail":"maɗaukakin goma yana ƙidaya wuraren"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "Lamba ɗaya, hanyoyi biyu. Maɗaukakin goma yana faɗin nisan da digon ke matsawa. Wurare huɗu tabbatattu suna juya 3.2 zuwa 32,000. Maɗaukaki korau yana matsar da digon zuwa hagu a maimakon haka, kuma hakan yana samar da ƙaramin lamba."
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "Kibiyar tana nuna kowanne adadi da ya fi 2 girma. Da'irar da ba ta cika ba a 2 tana nuna cewa 2 kansa baya cikin rukunin. Da'irar da ta cika za ta haɗa shi."
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "Layuka biyu da suka haɗu a (2, 3). Wannan wurin yana kan layukan duka biyu, don haka x = 2 da y = 3 suna warware duka daidaiton biyu a lokaci guda. Babu wani wurin da yake kan layukan biyu. Wannan biyun su ne mafita guda ɗaya kawai."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

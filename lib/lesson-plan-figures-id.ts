@@ -584,6 +584,14 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"geser titik 4 tempat","detail":"pangkat sepuluh menunjukkan banyaknya tempat pergeseran"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "Satu bilangan, dua cara. Pangkat sepuluh menunjukkan seberapa jauh titik bergeser. Empat tempat positif mengubah 3.2 menjadi 32,000. Pangkat negatif menggeser titik ke kiri, dan itu menghasilkan bilangan kecil."
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "Anak panah ini menandai setiap nilai yang lebih besar dari 2. Lingkaran terbuka pada 2 menunjukkan bahwa 2 itu sendiri tidak termasuk dalam himpunan. Lingkaran penuh akan menyertakannya."
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "Dua garis yang berpotongan di (2, 3). Titik tersebut terletak pada kedua garis, sehingga x = 2 dan y = 3 menyelesaikan kedua persamaan sekaligus. Tidak ada titik lain yang berada pada kedua garis tersebut. Pasangan ini adalah satu-satunya penyelesaian."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

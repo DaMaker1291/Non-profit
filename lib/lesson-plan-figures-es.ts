@@ -584,6 +584,14 @@ export const SPANISH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"mueve el punto 4 lugares","detail":"la potencia de diez cuenta los lugares"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "Un número, dos formas. La potencia de diez indica cuánto se desplaza el punto. Cuatro lugares positivos convierten 3.2 en 32,000. Una potencia negativa desplaza el punto hacia la izquierda, lo que resulta en un número pequeño."
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "La flecha marca todos los valores mayores que 2. El círculo abierto en 2 muestra que 2 no forma parte del conjunto. Un círculo relleno lo incluiría."
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "Dos rectas que se cruzan en (2, 3). Ese punto pertenece a ambas rectas, por lo que x = 2 y y = 3 resuelven ambas ecuaciones a la vez. Ningún otro punto está en ambas rectas. Este par es la única solución."
+  },
 };
 
 export function spanishPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -286,6 +286,14 @@ export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"দশমিক বিন্দু ৪ ঘর সরিয়ে নাও","detail":"১০-এর সূচকটি কত ঘর সরাতে হবে তা নির্দেশ করে"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "একটি সংখ্যা, দুই রূপ। ১০-এর সূচক নির্দেশ করে দশমিক বিন্দু কত ঘর সরবে। ৪ ঘর ধনাত্মক হওয়ার কারণে 3.2 সংখ্যাটি 32,000-এ পরিণত হয়। একটি ঋণাত্মক সূচক দশমিক বিন্দুকে বাম দিকে সরিয়ে দেয় এবং এটি একটি ছোট সংখ্যা তৈরি করে।"
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "তীরচিহ্নটি ২-এর চেয়ে বড় প্রতিটি মান নির্দেশ করে। ২-এর ঘরের খোলা বৃত্তটি দেখায় যে ২ নিজে সেটটির মধ্যে নেই। একটি ভরা বৃত্ত এটিকে অন্তর্ভুক্ত করত।"
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "দুটি সরলরেখা যা (2, 3) বিন্দুতে ছেদ করে। এই বিন্দুটি উভয় রেখার উপরেই অবস্থিত, তাই x = 2 এবং y = 3 উভয় সমীকরণকে একসাথে সিদ্ধ করে। অন্য কোনো বিন্দু উভয় রেখায় নেই। এই জোড়াটিই একমাত্র সমাধান।"
+  },
 };
 
 export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

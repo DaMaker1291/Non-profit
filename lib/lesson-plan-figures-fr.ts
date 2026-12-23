@@ -584,6 +584,14 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3,2 × 10⁴","kind":"start"},{"id":"move","label":"déplacer la virgule de 4 rangs","detail":"la puissance de dix indique le nombre de rangs"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "Un nombre, deux écritures. La puissance de dix indique le déplacement de la virgule. Quatre rangs vers la droite transforment 3,2 en 32 000. Une puissance négative déplace la virgule vers la gauche, ce qui donne un nombre petit."
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "La flèche indique toutes les valeurs supérieures à 2. Le cercle vide en 2 montre que 2 lui-même ne fait pas partie de l'ensemble. Un cercle plein l'inclurait."
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "Deux droites qui se coupent au point (2, 3). Ce point appartient aux deux droites, donc x = 2 et y = 3 sont la solution des deux équations en même temps. Aucun autre point n'est sur les deux droites. Ce couple est l'unique solution."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

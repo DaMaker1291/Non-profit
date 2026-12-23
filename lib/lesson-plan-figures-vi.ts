@@ -588,6 +588,14 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"dịch chuyển dấu thập phân 4 hàng","detail":"số mũ của 10 cho biết số hàng cần dịch chuyển"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "Một số, hai cách viết. Số mũ của 10 cho biết dấu thập phân dịch chuyển bao xa. Bốn hàng theo chiều dương biến 3.2 thành 32,000. Số mũ âm dịch chuyển dấu thập phân sang trái, và điều đó tạo ra một số nhỏ."
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "Mũi tên đánh dấu mọi giá trị lớn hơn 2. Vòng tròn rỗng tại 2 cho thấy chính số 2 không nằm trong tập hợp. Một vòng tròn đặc sẽ bao gồm cả số đó."
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "Hai đường thẳng cắt nhau tại (2, 3). Điểm đó nằm trên cả hai đường thẳng, nên x = 2 và y = 3 là nghiệm của cả hai phương trình cùng một lúc. Không có điểm nào khác nằm trên cả hai đường thẳng. Cặp giá trị này là nghiệm duy nhất."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

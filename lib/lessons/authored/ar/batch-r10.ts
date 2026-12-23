@@ -2,6 +2,8 @@ import type { AuthoredLesson } from "../../../lesson-contract";
 
 import { ARABIC_LESSON as Addition, ARABIC_TITLE as Addition_TITLE } from "./addition";
 import { ARABIC_LESSON as Subtraction, ARABIC_TITLE as Subtraction_TITLE } from "./subtraction";
+import { ARABIC_LESSON as Simultaneous_L, ARABIC_TITLE as Simultaneous_L_TITLE } from "./simultaneous";
+import { ARABIC_LESSON as Inequalities_L, ARABIC_TITLE as Inequalities_L_TITLE } from "./inequalities";
 import { ARABIC_LESSON as Standard_Form_L, ARABIC_TITLE as Standard_Form_L_TITLE } from "./standard-form";
 import { ARABIC_LESSON as Rounding_L, ARABIC_TITLE as Rounding_L_TITLE } from "./rounding";
 import { ARABIC_LESSON as Proportion_L, ARABIC_TITLE as Proportion_L_TITLE } from "./proportion";
@@ -19,6 +21,8 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Proportion_L,
   Rounding_L,
   Standard_Form_L,
+  Inequalities_L,
+  Simultaneous_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {
@@ -29,4 +33,6 @@ export const R10_TITLES: Readonly<Record<string, string>> = {
   "proportion": Proportion_L_TITLE,
   "rounding": Rounding_L_TITLE,
   "standard-form": Standard_Form_L_TITLE,
+  "inequalities": Inequalities_L_TITLE,
+  "simultaneous": Simultaneous_L_TITLE,
 };

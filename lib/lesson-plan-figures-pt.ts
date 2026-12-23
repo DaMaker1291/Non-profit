@@ -584,6 +584,14 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3,2 × 10⁴","kind":"start"},{"id":"move","label":"mova a vírgula 4 casas","detail":"a potência de dez conta as casas"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "Um número, duas formas. A potência de dez indica quanto a vírgula se desloca. Quatro casas positivas transformam 3,2 em 32.000. Uma potência negativa desloca a vírgula para a esquerda, o que resulta em um número pequeno."
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "A seta marca todos os valores maiores que 2. O círculo aberto no 2 mostra que o próprio 2 não pertence ao conjunto. Um círculo preenchido incluiria esse valor."
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "Duas retas que se cruzam em (2, 3). Esse ponto pertence a ambas as retas, logo x = 2 e y = 3 resolvem as duas equações ao mesmo tempo. Nenhum outro ponto está em ambas as retas. Esse par é a única solução."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

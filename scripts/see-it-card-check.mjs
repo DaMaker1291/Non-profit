@@ -172,8 +172,8 @@ const UNIT_WORDS = [
   "इकाई रहित", "कोई इकाई नहीं", "बिना इकाई", "संख्या", "गिनती", "मात्रा", "कुल", "अनुपात", "भिन्न", "गुणा",
   "এককহীন", "একক নেই", "কোনো একক নেই", "সংখ্যা", "গণনা", "পরিমাণ", "মোট", "অনুপাত", "সংখ্যক",
   "بلا وحدة", "بدون وحدة", "بلا وحدات", "عدد", "كمية", "مجموع", "نسبة", "نسبة خالصة", "معدل", "فرق",
-  "hakuna kipimo", "bila kipimo", "isiyo na kipimo", "idadi", "hesabu", "jumla", "uwiano", "kiasi", "mara",
-  "babu raka'a", "maras raka'a", "ba tare da raka'a", "lambar", "adadi", "jimlar", "jimla", "rabo", "yawa", "sau",
+  "hakuna kipimo", "bila kipimo", "isiyo na kipimo", "vipimo", "bila vipimo", "idadi", "hesabu", "jumla", "uwiano", "kiasi", "mara",
+  "babu raka'a", "maras raka'a", "ba tare da raka'a", "nauni", "ba a amfani da nauni", "babu nauni", "na'ura", "ba tare da na'ura", "lambar", "adadi", "jimlar", "jimla", "rabo", "yawa", "sau",
   "አሃድ", "አሃድ የለውም", "ያለ አሃድ", "ቁጥር", "ብዛት", "ድምር", "ጥምርታ", "መቁጠሪያ", "ዲግሪ", "ሜትር", "ሰከንድ", "ኒውተን", "ጁል", "ዋት", "ቮልት", "አምፔር", "ኦም", "ሞል", "ግራም", "ኪሎግራም",
   // Catalan/Portuguese/French/Indonesian/etc common unit names
   "voltios?", "amperios?", "ohmios?", "julios?", "vatios?", "newtons?", "metros?", "segundos?", "grados?", "grados? celsius",
@@ -187,7 +187,7 @@ const UNIT_WORDS = [
   "فولت", "أمبير", "أوم", "جول", "واط", "نيوتن", "متر", "ثانية", "درجة", "مئوية", "كلفن", "باسكال", "هرتز", "مول", "جرام", "كيلوجرام", "كيلوغرام",
   "volt", "ampea", "om", "juli", "wati", "nyutoni", "mita", "sekunde", "digiri", "selsiasi", "kelvin", "paskali", "hetzi", "moli", "gramu", "kilogramu",
   "volt", "amp", "ohm", "joule", "watt", "newton", "mita", "dakika", "digiri", "selsius", "kelvin", "pascal", "hertz", "mol", "gram", "kilogram",
-  "ቮልት", "አምፒየር", "ኦም", "ጁል", "ዋት", "ኒውተን", "ሜትር", "ሰከንድ", "ዲግሪ", "ሴልሺየስ", "ኬልቪን", "ፓስካል", "ሄርትዝ", "ሞል", "ግራም", "ኪሎግራም",
+  "ቮልት", "አምፒየር", "ኦም", "ጁል", "ዋት", "ኒውተን", "ሜትር", "ሰከንድ", "ዲግሪ", "ሴልሺየስ", "ኬልቪን", "ፓስካል", "ሄርትዝ", "ሞል", "ግራም", "ኪሎግራም", "መለኪያ", "መለኪያዎች",
 ];
 const UNIT_RE = new RegExp(
   `(?:${UNIT_WORDS.map((w) => (w.includes("?") ? w : w.replace(/[.*+^${}()|[\]\\]/g, "\\$&"))).join("|")}|(?<![A-Za-z])(?:m|s|g|kg|km|cm|mm|dm|N|J|W|V|A|Pa|Hz|kJ|MJ|kW|mV|mol|Ω|°C|°|%|£|\\$)(?![A-Za-z]))`,
@@ -204,19 +204,19 @@ const DEF_VERB = {
   id: /\b(?:adalah|ialah|berarti|menyatakan|bermakna|disebut|sama dengan)\b/i,
   vi: /(?:^|\s)(?:là|nghĩa là|có nghĩa|biểu thị|cho biết|được gọi là|bằng)(?:\s|$)/iu,
   hi: /(?:है|हैं|का अर्थ|मतलब|दर्शाता|दर्शाते|बराबर|कहलाता|कहलाते|समान)/u,
-  bn: /(?:হলো|হল|হয়|মানে|বোঝায়|প্রকাশ করে|সমান|নাম)/u,
+  bn: /(?:হলো|হল|হয়|মানে|বোঝায়|দেখ|থাকে|রাখে|প্রকাশ করে|সমান|নাম)/u,
   ar: /(?:هو|هي|هما|يعني|تعني|يساوي|تساوي|يمثل|تمثل|بمعنى|أي)/u,
   sw: /\b(?:ni|ndio|inamaanisha|humaanisha|inawakilisha|ni sawa na|kwa maana)\b/i,
-  ha: /\b(?:shi ne|ita ce|su ne|suna nufin|yana nufin|tana nufin|ma'ana|wato|yake)\b/i,
-  am: /(?:ነው|ናቸው|ማለት|ይለዋል|ይወክላል|ይወክላሉ|እኩል|ይባላል|ማለቱ)/u,
+  ha: /\b(?:shi ne|ita ce|su ne|ce|ne|suna nufin|yana nufin|tana nufin|ma'ana|wato|yake)\b/i,
+  am: /(?:ነው|ናቸው|ማለት|ይለዋል|ይወክላል|ይወክላሉ|እኩል|ይባላል|ማለቱ|ሲሆኑ|ሆኑ)/u,
 };
 
 const MEANING_RE =
-  /\b(?:says?|means?|tells?|states?|shows?|gives?|describes?|represents?|explains?|reads?|returns?|prints?|adds?|counts?|checks?|finds?|stores?|loops?|repeats?|searches?|holds?|keeps?|updates?|sets?|uses?|runs?|sends?|builds?|joins?|converts?|escapes?|validates?|protects?|compares?|links?|measures?|defines?|is the (?:formula|equation|rule|relationship))\b|(?:dice|dicen|muestra|muestran|indica|indican|explica|explican|se lee|dit|disent|montre|montrent|indique|indiquent|explique|expliquent|dizem|mostra|mostram|indicam|explicam|mengatakan|menunjukkan|menjelaskan|nói|cho biết|cho thấy|biểu thị|trình bày|कहता|कहती|दिखाता|दिखाती|बताता|बताती|বলে|দেখায়|বোঝায়|يقول|تقول|توضح|يوضح|تبين|يبين|inasema|inaonyesha|inaeleza|yana cewa|tana cewa|yana nuna|tana nuna|suna nuna|yana nufin|tana nufin|ይላል|ትላለች|ያሳያል|ማለት|ያሳያሉ)/i;
+  /\b(?:says?|means?|tells?|states?|shows?|gives?|describes?|represents?|explains?|reads?|returns?|prints?|adds?|counts?|checks?|finds?|stores?|loops?|repeats?|searches?|holds?|keeps?|updates?|sets?|uses?|runs?|sends?|builds?|joins?|converts?|escapes?|validates?|protects?|compares?|links?|measures?|defines?|is the (?:formula|equation|rule|relationship))\b|(?:dice|dicen|muestra|muestran|indica|indican|explica|explican|resulta|resultan|obtiene|obtienen|da|dan|se lee|dit|disent|montre|montrent|indique|indiquent|explique|expliquent|donne|donnent|obtient|obtiennent|maintient|conservent|garde|dizem|mostra|mostram|indicam|explicam|resulta|resultam|dá|dão|obtém|obtêm|mengatakan|menunjukkan|menjelaskan|menghasilkan|menyatakan|memberi|memberikan|nói|cho biết|cho thấy|cho ta|cho ra|ta được|cho kết quả|biểu thị|biểu diễn|thỏa mãn|trình bày|cho |giữ|कहता|कहती|दिखाता|दिखाती|बताता|बताती|दर्शाता|दर्शाती|दर्शाते|मिलता|मिलती|मिलते|प्राप्त|देता|देती|जिससे|अतः|रहता|रहती|रखता|रखती|बनाए|বলে|দেখায়|বোঝায়|নির্দেশ|পাও|যায়|যায়|দেয়|দেখানো|দেখ|থাকে|রাখে|ফলে|يقول|تقول|توضح|يوضح|تبين|يبين|يعطي|تعطي|ينتج|تنتج|نتج|يظهر|تظهر|يحافظ|تحافظ|يبقى|تبقى|inasema|inaonyesha|inaeleza|unaonyesha|huonyesha|linaonyesha|kunatoa|unatoa|inatoa|unamaanisha|huandika|inaandika|kunafanya|kufanya|kubaki|huweka|inabaki|yana cewa|tana cewa|yana nuna|tana nuna|suna nuna|yana ba da|tana ba da|ana samun|yana bayar|tana bayar|yana nufin|tana nufin|ይላል|ትላለች|ያሳያል|ማለት|ያሳያሉ|ይሰጣል|ይሰጣሉ|የሚሰጠው|የሚያሳይ|ያደርጋል|ያደርጋሉ|ይቀጥል|ይቀጥላል|ያቆያል)/i;
 
 const PY_POWER_RE = /[²³⁴⁵⁶⁷⁸⁹⁰]|\^|\*\*|⁻¹|⁻²/;
 const POWER_WORDS_RE =
-  /\b(?:squared|cubed|multiplied by itself|times itself|raised to|power|powers|exponent|indices|index|inverse)\b|cuadrado|cuadrada|al cubo|cubo|elevado|potencia|exponente|carré|carrée|au carré|puissance|exposant|quadrado|quadrada|cubo|potência|expoente|kuadrat|kubik|pangkat|bilangan pokok|bình phương|lập phương|lũy thừa|số mũ|वर्ग|घन|घात|बिजली|বর্গ|ঘন|ঘাত|مربع|مكعب|أس|قوة|أسس|mraba|mchemraba|kipeo|murabba'i|kubu|iko|maɗaukaki|maɗaukarin|ካሬ|ኪዩብ|ኃይል|ኃይሎች|አርእስት|ደረጃ|ስልጣን|ቁራጭ/i;
+  /\b(?:squared|cubed|multiplied by itself|times itself|raised to|power|powers|exponent|indices|index|inverse)\b|cuadrado|cuadrada|al cubo|cubo|elevado|potencia|exponente|carré|carrée|au carré|puissance|exposant|quadrado|quadrada|cubo|potência|expoente|kuadrat|kubik|pangkat|bilangan pokok|bình phương|lập phương|lũy thừa|số mũ|वर्ग|घन|घात|बिजली|বর্গ|ঘন|ঘাত|مربع|مكعب|أس|قوة|أسس|mraba|mchemraba|kipeo|murabba'i|kubu|iko|maɗaukaki|maɗaukarin|vipeo|ካሬ|ኪዩብ|ኃይል|ኃይሎች|አርእስት|ደረጃ|ስልጣን|ቁራጭ/i;
 
 const HARD_SYMBOL_RULES = [
   { token: "ρ", re: /\b(?:density|resistivity|rho)\b|densidad|densité|densidade|massa jenis|kerapatan|khối lượng riêng|घनत्व|ঘনত্ব|كثافة|msongamano|yawan jiki|እፍጋት/i, label: "rho must be named as density/resistivity" },

@@ -285,6 +285,14 @@ export const HINDI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"दशमलव को 4 स्थान खिसकाएँ","detail":"दस की घात स्थानों की संख्या बताती है"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "एक ही संख्या, दो तरीके। दस की घात बताती है कि दशमलव कितनी दूर खिसकता है। चार धनात्मक स्थान 3.2 को 32,000 में बदल देते हैं। एक ऋणात्मक घात दशमलव को बाईं ओर खिसकाती है, जिससे एक छोटी संख्या बनती है।"
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "तीर का निशान 2 से बड़ी हर एक संख्या को दर्शाता है। 2 पर बना खुला वृत्त दिखाता है कि 2 स्वयं इस समूह में शामिल नहीं है। एक भरा हुआ वृत्त इसे शामिल करता।"
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "दो रेखाएँ जो (2, 3) पर प्रतिच्छेद करती हैं। वह बिंदु दोनों रेखाओं पर स्थित है, इसलिए x = 2 और y = 3 दोनों समीकरणों को एक साथ हल करते हैं। कोई अन्य बिंदु दोनों रेखाओं पर नहीं है। यह युग्म ही एकमात्र हल है।"
+  },
 };
 
 export function hindiPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

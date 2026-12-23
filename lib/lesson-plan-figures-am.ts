@@ -286,6 +286,14 @@ export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"ነጥቡን 4 ቦታዎች ያንቀሳቅሱ","detail":"የ10 ኃይል ቦታዎቹን ይቆጥራል"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "አንድ ቁጥር፣ ሁለት መንገዶች። የ10 ኃይል ነጥቡ ምን ያህል እንደሚንቀሳቀስ ይነግራል። አራት አዎንታዊ ቦታዎች 3.2ን ወደ 32,000 ይቀይራሉ። አሉታዊ ኃይል ግን ነጥቡን ወደ ግራ ያንቀሳቅሰዋል፣ ይህም ትንሽ ቁጥር ይፈጥራል።"
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "ቀስቱ ከ 2 የሚበልጡ እሴቶችን በሙሉ ያሳያል። በ 2 ላይ ያለው ክፍት ክብ 2 ራሱ በስብስቡ ውስጥ እንደሌለ ያሳያል። የተሞላ ክብ ቢሆን ኖሮ 2ን ያካትት ነበር።"
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "በ (2, 3) ላይ የሚገናኙ ሁለት መስመሮች። ይህ ነጥብ በሁለቱም መስመሮች ላይ ስለሚገኝ፣ x = 2 እና y = 3 ሁለቱንም እኩልታዎች በአንድ ጊዜ ይፈታሉ። ሌላ ነጥብ በሁለቱም መስመሮች ላይ የለም። ይህ ጥንድ ብቸኛው መፍትሄ ነው።"
+  },
 };
 
 export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

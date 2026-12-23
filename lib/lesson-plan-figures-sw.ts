@@ -285,6 +285,14 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"sogeza nukta nafasi 4","detail":"kipeo cha kumi huhesabu nafasi hizo"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
     "caption": "Namba moja, njia mbili. Kipeo cha kumi huonyesha umbali ambao nukta inasogea. Nafasi nne chanya huibadilisha 3.2 kuwa 32,000. Kipeo hasi husogeza nukta kushoto badala yake, na hiyo hutengeneza namba ndogo."
   },
+  "inequalities": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":1,"points":[{"at":[2,0.5],"label":"2","open":true}],"lines":[{"from":[2,0.5],"to":[6,0.5],"arrow":true,"label":"x > 2"}],"xLabel":"x"},
+    "caption": "Mshale unaonyesha kila thamani kubwa kuliko 2. Duara lililo wazi kwenye 2 linaonyesha kuwa 2 yenyewe haimo kwenye kundi hili. Duara lililojazwa lingejumuisha."
+  },
+  "simultaneous": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
+    "caption": "Mistari miwili inayokatana katika (2, 3). Pointi hiyo ipo kwenye mistari yote miwili, kwa hivyo x = 2 na y = 3 vinatatua milinganyo yote miwili kwa wakati mmoja. Hakuna pointi nyingine iliyo kwenye mistari yote miwili. Jozi hiyo ndiyo suluhisho pekee."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
