@@ -490,3 +490,38 @@ Each row lists the Vietnamese key terms that appear in the taught path for that 
 | `energy-changes` | entanpi, tỏa nhiệt, thu nhiệt, ΔH, entanpi liên kết, phép đo nhiệt lượng, nhiệt dung riêng, năng lượng hoạt hóa, chất xúc tác |
 | `cells` | màng tế bào, tế bào chất, bào quan, nhân tế bào, ti thể, thành tế bào, xenlulozơ, không bào, lục lạp, diệp lục, chuyên hóa, lõm hai mặt, huyết sắc tố, diện tích bề mặt, thể tích, trao đổi |
 | `photosynthesis` | quang hợp, lục lạp, diệp lục, glucozơ, yếu tố giới hạn, biến tính, tối ưu, hô hấp, điểm bù, trao đổi ròng, phép thử công bằng, đối chứng |
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `dạng chuẩn`
+- `số thập phân thông thường`
+- `các quy tắc lũy thừa`
+- `lũy thừa của 10`
+- `bậc độ lớn`
+- `chữ số có nghĩa`
+- `bất đẳng thức`
+- `tập nghiệm`
+- `biên giới`
+- `đổi chiều bất đẳng thức`
+- `sự đối xứng`
+- `bất đẳng thức kép`
+- `khoảng`
+- `nghiệm nguyên`
+- `ràng buộc`
+- `độc lập`
+- `khử`
+- `phương pháp thế`
+- `biến chính`
+- `đường thẳng song song`
+- `vô số nghiệm`
+- `trùng nhau`
+- `số hạng`
+- `sự khác biệt chung`
+- `tỷ lệ chung`
+- `thuật ngữ thứ n`
+- `chuỗi hình học`
+- `dãy bậc hai`
+- `hiệu thứ hai`

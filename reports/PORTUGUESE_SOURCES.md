@@ -216,3 +216,33 @@ The main regional differences are:
 | energy-changes | variação de entalpia; entalpia; energia de ligação; energia de ativação; calorimetria; capacidade térmica específica | entalpia de ligação; diagrama de energia; calor específico |
 | cells | célula; membrana plasmática; citoplasma; organelas; cloroplasto; mitocôndria | organelos (Portugal/Mozambique/Cabo Verde); procariontes/eucariontes / células procarióticas/eucarióticas |
 | photosynthesis | fotossíntese; clorofila; cloroplasto; fatores limitantes; estômatos; xilema; floema | factores (pre-AO Mozambique); fase fotoquímica e fase química |
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `notação científica`
+- `número comum`
+- `potência de dez`
+- `ordem de magnitude`
+- `algarismos significativos`
+- `desigualdade`
+- `conjunto solução`
+- `inverter a desigualdade`
+- `reflexão`
+- `inequação simultânea`
+- `intervalo`
+- `soluções inteiras`
+- `restrição`
+- `número inteiro`
+- `independentes`
+- `eliminação`
+- `infinitas soluções`
+- `coincidentes`
+- `diferença comum`
+- `proporção comum`
+- `enésimo termo`
+- `sequência geométrica`
+- `sequência quadrática`
+- `segunda diferença`

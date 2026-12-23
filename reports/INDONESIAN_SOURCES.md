@@ -154,3 +154,39 @@ choices**, not verified school terms unless a reviewer confirms them.
 - **Taught-path key terms to confirm:** `akar`, `ampere`, `amperemeter`, `angka desimal`, `arah`, `asal`, `aturan hasil kali`, `berakhir`, `berulang`, `bilangan campuran`, `desimal`, `desimal berulang`, `digit`, `dinding sel`, `dioda`, `diskriminan`, `dividen`, `eksoterm`, `ekspresi`, `endoterm`, `energi aktivasi`, `faktor`, `faktor persekutuan`, `faktor prima`, `FPB`, `garis bilangan`, `garis lurus`, `garis vertikal`, `geser`, `glukosa`, `hambatan`, `hasil bagi`, `hasil kali`, `hasil kali parsial`, `hemoglobin`, `hitung nilai`, `indeks`, `indeks negatif`, `indeks pecahan`, `inti sel`, `jabarkan`, `jumlah`, `kalorimetri`, `kebalikan`, `kelebihan`, `keliling`, `kelipatan`, `kelipatan persekutuan`, `kiri ke kanan`, `klorofil`, `kloroplas`, `koefisien`, `kolom`, `konsentrasi`, `konstanta`, `konstanta Avogadro`, `kontrol`, `koordinat`, `KPK`, `kuadran`, `kuadrat`, `kurung`, `laju`, `luas permukaan`, `maksimum`, `massa molar`, `massa rumus relatif`, `melengkapkan kuadrat sempurna`, `membran`, `merasionalkan`, `minimum`, `mitokondria`, `mol`, `muatan`, `negatif`, `nilai tempat`, `ohm`, `operasi`, `operasi kebalikan`, `parabola`, `paralel`, `pecahan`, `pecahan wajar`, `pembilang`, `pengelompokan`, `penguraian`, `penyebut`, `perbandingan mol`, `perbedaan potensial`, `pereaksi pembatas`, `perkiraan`, `persamaan`, `persamaan linear`, `persamaan setara`, `persen`, `persentase`, `persentase terbalik`, `persepuluh`, `pertukaran`, `pertukaran bersih`, `pohon faktor`, `posisi`, `rasional`, `sederhanakan`, `sel`, `selisih dua kuadrat`, `selulosa`, `seratus`, `seri`, `sistem persamaan linear`, `sitoplasma`, `subskrip`, `substitusi`, `suku`, `sumbu`, `sumbu simetri`, `susunan`, `tabel nilai`, `tegak lurus`, `tidak diketahui`, `titik balik`, `titik desimal`, `titik kompensasi`, `titik potong`, `titik potong-x`, `urutan operasi`, `variabel`, `volt`, `voltmeter`, `volume`, `ΔH`.
 - **Figures:** 24 frame figures and 21 plan figures carry Indonesian labels and captions matching the English and Amharic geometry and numbers.
 - **Audio:** the 530 clips under `public/audio/id/` use the existing piper Indonesian voice `rhasspy/piper-voices/id_ID/news_tts/medium` (CC BY-NC-SA 4.0, non-commercial). No clip was played aloud.
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `bentuk standar`
+- `bilangan biasa`
+- `hukum indeks`
+- `pangkat sepuluh`
+- `bentuk baku`
+- `orde besaran`
+- `angka penting`
+- `pertidaksamaan`
+- `himpunan penyelesaian`
+- `balik tanda pertidaksamaan`
+- `pencerminan`
+- `pertidaksamaan majemuk`
+- `interval`
+- `solusi bilangan bulat`
+- `kendala`
+- `bilangan bulat`
+- `persamaan linear simultan`
+- `independen`
+- `solusi`
+- `eliminasi`
+- `subjek`
+- `garis sejajar`
+- `tak terhingga banyaknya solusi`
+- `berhimpit`
+- `selisih yang sama`
+- `perbandingan yang sama`
+- `istilah ke-n`
+- `barisan geometri`
+- `barisan kuadrat`
+- `selisih kedua`

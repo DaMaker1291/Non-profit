@@ -161,3 +161,45 @@ description rather than an attested school term, the teacher question says so.
 - **Taught-path key terms recorded for the native teacher to confirm:** `HCF`, `LCM`, `V = I R`, `abin da ba a sani ba`, `adadi`, `adadi gauraye`, `adadi na goma`, `adadi na goma mai maimaitawa`, `aikin juyawa`, `ampere`, `an keɓe su`, `baka`, `bambancin murabba'i biyu`, `bambancin ƙarfin lantarki`, `biconcave`, `calorimetry`, `canji mai ninka`, `catalyst`, `cellulose`, `chlorophyll`, `chloroplast`, `cika murabba'i`, `cikakken murabba'i`, `cikin ɗari`, `coefficient`, `coulomb`, `daidaitaccen lissafin sinadari`, `daidaitawa`, `daidaito`, `daidaito na layi`, `daidaiton murabba'i`, `darajar wuri`, `digon goma`, `dokar sifili a ninkawa`, `enthalpy`, `enthalpy na haɗi`, `enzyme`, `fatu`, `faɗaɗa`, `faɗaɗawa`, `firfirin waje`, `gangara`, `gida`, `ginshiƙai`, `ginshiƙi`, `girma`, `glucose`, `goma`, `gudanarwar lantarki`, `gwaji mai adalci`, `haemoglobin`, `hanyar jadawali`, `haɗin jeri`, `haɗin rassa`, `jerin gida`, `juyawa`, `juzu'i`, `juzu'i da ya fi ɗaya`, `juzu'i daidai`, `juzu'i mai daidaito`, `juzu'i mai ƙarewa`, `juzu'i mara kyau`, `juzu'i na rukuni`, `juzu'in juyawa`, `ka'idar rarrabawa`, `kashi`, `kashi ɗaya cikin goma`, `katangar ƙwayar halitta`, `kawar da surd daga ƙasa`, `kewaye`, `kimantawa`, `kiyayewa`, `koli`, `kusurwa`, `kwata`, `lalacewa`, `lamba`, `lamba mara kyau`, `lamba maras canji`, `lamba maras x`, `lambar Avogadro`, `lambar farko`, `lambar haɗe`, `lambar maras daidaito da juzu'i`, `lambar sama`, `lambar ƙasa`, `lambar ƙasa ɗaya`, `lambobin farko`, `layi madaidaici`, `layin daidaitawa`, `layin kwance`, `layin lambobi`, `layin tsakiyar siffa`, `layin tsaye`, `mafari`, `magana`, `maganganun aljebra`, `mai canji`, `mai fitar da zafi`, `mai iyakancewa`, `mai ninka`, `mai rarrabewa`, `mai riƙe wuri`, `mai shan zafi`, `maida hankali`, `makamashin fara aiki`, `mara kyau`, `masu kama da juna`, `maɓallan lamba`, `maɓalli`, `maɓallin lamba`, `maɓallin lamba na kowa`, `maɓallin murabba'i`, `maɗaukaki`, `mitochondria`, `mol`, `murabba'i`, `musayar abu`, `nauyin mol`, `nauyin tsari na dangi`, `ninkawa`, `ninkin giciye`, `ninkin lamba`, `nucleus`, `numfashi`, `ohm`, `organelle`, `parabola`, `photosynthesis`, `rabawa`, `raka'a`, `rarrabawar lambobin farko`, `ruwan ƙwayar halitta`, `saka a cikin baka`, `samfur`, `samfur ɗaya`, `samfurin yanki`, `samfurin ɓangare`, `sauƙaƙawa`, `shugabanci`, `sifili a ƙarshe`, `sinadarin da ya fara ƙarewa`, `subscript`, `substitution`, `surd`, `surd mai alaƙa`, `surd masu kama`, `tarawa`, `tsarin ayyukan lissafi`, `tsayayyen lamba`, `tsayin daka`, `tushe`, `tushen kubu`, `tushen murabba'i`, `volt`, `voltmeter`, `wuraren goma`, `wuri`, `wurin ajiya`, `wurin daidaitawa`, `wurin haɗuwa`, `wurin juyawa`, `yankewa`, `yankewar x`, `yankewar y`, `ƙaramin ninkin lamba na kowa`, `ƙarfin ɗaukar zafi na musamman`, `ɓangare`, `ɓangarori masu kama`, `ɗauka`, `ɗebewa`, `ɗiga biyu daidai`, `ΔH`.
 - **Figures:** 24 frame figures and 21 plan figures carry Hausa labels and captions that match the English, Hindi and Bengali geometry and numbers. The new figure words are listed with the taught terms above.
 - **Audio:** the 530 clips under `public/audio/ha/` are rendered with the existing community piper model `adab-tech/murya-piper-hausa-tts` (speaker F2, CC BY-NC-SA 4.0) and the existing `scripts/render-hausa-audio.mjs`; no clip was played aloud. The model licence is non-commercial; check it before any commercial use.
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `tsarin lissafi na asali (standard form)`
+- `lambar da ke ninka mai canji (coefficient)`
+- `maɗaukaki (exponent)`
+- `lamba ta yau da kullun`
+- `dokokin maɗaukaki (index laws)`
+- `maɗaukakin goma (power of ten)`
+- `tsarin standard form`
+- `ma'aunin girma`
+- `lambobi masu muhimmanci`
+- `rashin daidaito`
+- `jerin amsoshi`
+- `juya rashin daidaito`
+- `rashin daidaito mai haɗuwa`
+- `tazara`
+- `lambobin da ke magance matsalar`
+- `sharadi`
+- `lamba gaba ɗaya`
+- `daidaitoci masu tafiya tare (simultaneous equations)`
+- `masu 'yanci (independent)`
+- `magani (solution)`
+- `cirewa (elimination)`
+- `maye gurbin (substitute)`
+- `maye gurbi`
+- `maganar aljebra`
+- `abin magana`
+- `layi masu tafiya tare da rashin haɗuwa`
+- `amsoshi marasa iyaka`
+- `masu haɗuwa guda`
+- `ajali`
+- `bambancin gama gari`
+- `rabo gama gari`
+- `kalmar nth`
+- `ƙididdiga`
+- `jeri na geometric`
+- `jeri huɗu`
+- `bambanci na biyu`

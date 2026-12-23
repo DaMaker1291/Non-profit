@@ -153,3 +153,38 @@ The table gives the Hindi term used in the draft, the main English word, and the
 ## Verification note
 
 The translation is a **machine draft** and is not reviewed by a native Hindi-speaking teacher. `reports/HINDI_REVIEW.md` lists one row per lesson with the terms and sentences that need that review. No learning gain is claimed.
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `मानक रूप`
+- `सामान्य संख्या`
+- `घातांक नियम`
+- `दस की घात`
+- `कोटि (order of magnitude)`
+- `सार्थक अंक (significant figures)`
+- `असमिका`
+- `हल समुच्चय`
+- `असमिका को पलटना`
+- `परावर्तन`
+- `संयुक्त असमिका`
+- `अंतराल`
+- `पूर्णांक हल`
+- `बाधा`
+- `पूर्ण संख्या`
+- `युगपत समीकरण (simultaneous equations)`
+- `स्वतंत्र (independent)`
+- `हल (solution)`
+- `विलोपन`
+- `प्रतिस्थापित`
+- `प्रतिस्थापन`
+- `कर्ता`
+- `अपरिमित रूप से अनेक हल`
+- `सामान्य अंतर`
+- `सामान्य अनुपात`
+- `nवाँ पद`
+- `ज्यामितीय अनुक्रम`
+- `द्विघात अनुक्रम`
+- `दूसरा अंतर`

@@ -230,3 +230,37 @@ and puts the African or older term in brackets once, for example
 `équation de la réaction (équation-bilan)`. Where no official programme term
 was confirmed, the lesson uses the standard dictionary or teaching term and the
 review file flags it. No term was invented.
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `notation scientifique`
+- `nombre ordinaire`
+- `règles de calcul sur les puissances`
+- `puissance de dix`
+- `ordre de grandeur`
+- `chiffres significatifs`
+- `inéquation`
+- `ensemble des solutions`
+- `changer le sens de l'inégalité`
+- `symétrie par rapport à zéro`
+- `nombre négatif`
+- `inégalité composée`
+- `solutions entières`
+- `contrainte`
+- `nombre entier`
+- `limite`
+- `équations simultanées`
+- `indépendantes`
+- `élimination`
+- `droites parallèles`
+- `infinité de solutions`
+- `confondues`
+- `différence commune`
+- `raison commune`
+- `nième terme`
+- `séquence géométrique`
+- `séquence quadratique`
+- `deuxième différence`

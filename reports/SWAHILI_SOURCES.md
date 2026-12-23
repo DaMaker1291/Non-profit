@@ -191,3 +191,40 @@ Swahili description and keeps the English word in brackets, for example
 form. Every such place is listed in `reports/SWAHILI_REVIEW.md` so a native
 Swahili-speaking teacher can replace the draft wording with the term used in
 their local TIE/KICD textbook. No term was invented to fill a gap.
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `mfumo sanifu`
+- `namba ya kawaida`
+- `sheria za vipeo`
+- `kipeo cha kumi`
+- `mpangilio wa ukubwa`
+- `tarakimu zenye maana`
+- `ukosefu wa usawa`
+- `seti ya suluhisho`
+- `mpaka`
+- `badilisha ishara ya ukosefu wa usawa`
+- `mgeuko`
+- `ukosefu wa usawa wa viwango viwili`
+- `kipindi`
+- `masuluhisho ya namba kamili`
+- `kizuizi`
+- `namba nzima`
+- `milango ya pande mbili`
+- `huru`
+- `suluhisho`
+- `uondoaji`
+- `kigeu kikuu`
+- `mistari sambamba`
+- `suluhisho zisizo na kikomo`
+- `zinazofanana`
+- `neno`
+- `tofauti ya kawaida`
+- `uwiano wa kawaida`
+- `muhula wa nth`
+- `mfuatano wa kijiometri`
+- `mlolongo wa quadratic`
+- `tofauti ya pili`

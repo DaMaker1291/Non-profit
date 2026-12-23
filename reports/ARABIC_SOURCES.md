@@ -77,3 +77,41 @@ The Arabic audio clips in `public/audio/ar/` were rendered offline with the pipe
 ## Honesty note
 
 These sources support terminology and scope only. They are not evidence that the draft lessons improve learning, and no source has reviewed or endorsed the lessons. `reports/ARABIC_REVIEW.md` lists every item a native Arabic-speaking teacher must check.
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `الصيغة العلمية`
+- `عدد عادي`
+- `قوانين الأسس`
+- `قوة العشرة`
+- `الصورة العلمية`
+- `رتبة المقدار`
+- `الأرقام المعنوية`
+- `متباينة`
+- `مجموعة الحل`
+- `عكس المتباينة`
+- `انعكاس`
+- `عدد سالب`
+- `متباينة مركبة`
+- `فترة`
+- `حلول الأعداد الصحيحة`
+- `قيد`
+- `عدد صحيح`
+- `حد فاصل`
+- `المعادلات الآنية`
+- `مستقلة`
+- `الحذف`
+- `الموضوع`
+- `مستقيمات متوازية`
+- `عدد لا نهائي من الحلول`
+- `منطبقة`
+- `مصطلح`
+- `اختلاف مشترك`
+- `نسبة مشتركة`
+- `الحد ⁦n⁩`
+- `المتوالية الهندسية`
+- `المتتابعة التربيعية`
+- `فرق ثاني`

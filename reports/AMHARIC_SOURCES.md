@@ -146,3 +146,45 @@ choices**, not verified school terms unless a reviewer confirms them.
 - **Taught-path terms added for the native teacher to confirm:** `ምርት`, `ቅንፍ`, `መሠረት`, `ከግራ ወደ ቀኝ`, `መደመር`, `መረጃ ጠቋሚ`, `ጠቀሜታ ጠቋሚ`, `መከፋፈል`, `ግብረመልስ`, `የከፊል መረጃ ጠቋሚ`, `ካሬ ሥር`, `ኩብ ሥር`, `ያልታወቀ`, `ተለዋዋጭ`, `ቃላት`, `ተመሳሳይ ቃላት`, `ቋሚ`, `ማስፋፋት`, `የቦታ ሞዴል`, `መተካት`, `የስርጭት ሕግ`, `ወደ ቅንፍ መመለስ`, `የሁለት ካሬዎች ልዩነት`, `ተቃራኒ ክወና`, `ጠቋሚ`, `መነሻ`, `ኳድራንት`, `ቅንጅት`, `አግድም መስመር`, `የመገናኛ ነጥብ`, `መቋረጫ`, `x-መቋረጫ`, `ትይዩ`, `በቀኝ አንግል የሚገናኙ`, `ሥር`, `ፓራቦላ`, `የዜሮ ምርት ንብረት`, `ካሬውን ማጠናቀቅ`, `ኢራሽናል ቁጥር`, `ፍጹም ካሬ`, `የምርት ደንብ`, `ተመሳሳይ ሱርዶች`, `ምክንያታዊ ማድረግ`, `ተጣማሪ ሱርድ`, `የካሬዎች ልዩነት`, `ሰንጠረዦች`, `ካሬውን ለማሟላት`, `የትርጉም ነጥቡ`, `የሲሜትሪ ዘንግ`, `ትንሹ እሴት`, `የአሁኑ`, `አምፔር`, `ኩሎም`, `የኃይል ልዩነት`, `ቮልት`, `ቮልትሜትር`, `ተቃውሞ`, `ኦም`, `የኦም ሕግ`, `ተከታታይ`, `የአቮጋድሮ ቋሚ`, `መጠን`, `ውህደት`, `ሚዛናዊ እኩልታ`, `የሞል ጥምርታ`, `ገዳቢ ንጥረ ነገር`, `አሃድ`, `የኋላ ስሌት`, `ሚዛናዊ የኬሚካል እኩልታ`, `ጥበቃ`, `ንዑስ ጽሑፍ`, `ገደብ የሚሰጥ ንጥረ ነገር`, `የአቮጋድሮ ቁጥር`, `ኤንታልፒ`, `ሙቀት የሚለቅ`, `የቦንድ ኢንታልፒ`, `ኤንዶርሚክ`, `ካሎሪሜትሪ`, `የተወሰነ የሙቀት አቅም`, `የንቃት ኃይል`, `ካታሊስት`, `ሸራሸራ`, `ሳይቶፕላዝም`, `ኦርጋኔል`, `ኑክሌይ`, `ሚቶኮንድሪያ`, `ሴል ግድግዳ`, `ሴሉሎዝ`, `ቫኪዩል`, `ልዩ ሴሎች`, `ቢኮንካቭ`, `ሄሞግሎቢን`, `ወለል`, `ልውውጥ`, `ግሉኮዝ`, `ገደብ ያለው ምክንያት`, `ኢንዛይም`, `የሙቀት መጠን`, `ትንፋሽ`, `ፍትሃዊ ሙከራ`, `የካርቦን ዳይኦክሳይድ`.
 - **Figures:** 24 frame figures and 21 plan figures carry Amharic labels and captions matching the English, Hausa and Bengali geometry and numbers. The new figure words are listed with the taught terms above.
 - **Audio:** the 530 clips under `public/audio/am/` are rendered with the existing Meta MMS-TTS voice `facebook/mms-tts-amh` (CC-BY-NC 4.0, non-commercial). The short notation-only clips were re-rendered with Amharic formula speech so they no longer read bare Latin symbols and digits. No clip was played aloud.
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `መደበኛ ቅርጽ`
+- `ኮፊሸንት`
+- `ኤክስፖነት`
+- `የአስርዮሽ ነጥብ`
+- `ተራ ቁጥር`
+- `የኢንዴክስ ህጎች`
+- `የዐስር ኃይል`
+- `ስታንዳርድ ፎርም`
+- `የቁጥር መጠን ቅደም ተከተል`
+- `ኤክስፖነንት`
+- `ጉልህ አሃዞች`
+- `አመጣጣኝነት`
+- `የመፍትሔ ስብስብ`
+- `ድንበር`
+- `የአለመመጣጠን ምልክት መቀልበስ`
+- `ነጸብራቅ`
+- `አሉታዊ ቁጥር`
+- `የተወሳሰበ ኢ-እኩልታ`
+- `ክፍተት`
+- `የሙሉ ቁጥር መፍትሄዎች`
+- `ሙሉ ቁጥር`
+- `በተመሳሳይ የሚፈቱ እኩልታዎች`
+- `ገለልተኛ`
+- `መፍትሄ`
+- `ማስወገድ`
+- `ብቻውን የሚቀመጥ ተለዋዋጭ`
+- `ትይዩ መስመሮች`
+- `እጅግ በጣም ብዙ መፍትሄዎች`
+- `አንድ ላይ የሚገጥሙ (coincident)`
+- `ቃል`
+- `የጋራ ልዩነት`
+- `የጋራ ሬሾ`
+- `nth ቃል`
+- `የጂኦሜትሪክ ቅደም ተከተል`
+- `ባለአራት ቅደም ተከተል`
+- `ሁለተኛ ልዩነት`

@@ -196,3 +196,31 @@ wrong idea), **Por qué falla** (Why it fails), **La corrección** (The fix),
 …) and **Más práctica** (More practice). These are interface wording, not
 curriculum terms; they are flagged for the native teacher in
 `reports/SPANISH_REVIEW.md`.
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `número ordinario`
+- `potencia de diez`
+- `orden de magnitud`
+- `cifras significativas`
+- `desigualdad`
+- `conjunto solución`
+- `frontera`
+- `invertir la desigualdad`
+- `reflexión`
+- `desigualdad compuesta`
+- `intervalo`
+- `soluciones enteras`
+- `restricción`
+- `independiente`
+- `despeje`
+- `infinitas soluciones`
+- `diferencia común`
+- `razón común`
+- `enésimo término`
+- `secuencia geométrica`
+- `secuencia cuadrática`
+- `segunda diferencia`

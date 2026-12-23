@@ -213,3 +213,39 @@ Use these spellings throughout, including headings, captions, stems and feedback
 - **Figures:** 24 frame figures (`lib/lesson-frame-figures-bn.ts`) and 21 plan/audio figures (`lib/lesson-plan-figures-bn.ts`) are localized with short Bengali labels and captions; the three prose maths plans without a plan figure fall back to the authored Bengali representation figure. Geometry, weights and numbers match English.
 - **Layout and digits:** Bengali pages are left to right (`lang="bn"`, `dir="ltr"`), with Bengali script and Western digits 0-9 in prose as the draft decision above records; Bengali digits ০-৯ are accepted when a learner types a numeric answer in a marked check.
 - **Draft line:** Bengali pages show only the Bengali draft line `বাংলা একটি খসড়া; একজন মাতৃভাষী বাংলা শিক্ষক এখনও এটি যাচাই করেননি।` The English repeat is not printed on the Bengali page.
+
+
+## Machine-draft key terms added for review (sequences and recent drafts, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated drafts and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `আদর্শ আকার`
+- `সাধারণ সংখ্যা`
+- `সূচকের নিয়ম`
+- `দশের পাওয়ার`
+- `আদর্শ রূপ`
+- `অর্ডারের মাত্রা`
+- `তাৎপর্যপূর্ণ অঙ্ক`
+- `অসমতা`
+- `সমাধান সেট`
+- `সীমানা`
+- `অসমতার চিহ্ন উল্টানো`
+- `প্রতিফলন`
+- `যৌগিক অসমতা`
+- `ব্যবধি`
+- `পূর্ণসংখ্যা সমাধান`
+- `শর্ত`
+- `যুগপৎ সমীকরণ`
+- `স্বাধীন`
+- `সমাধান`
+- `অপনয়ন`
+- `প্রতিস্থাপন`
+- `সমান্তরাল রেখা`
+- `অসীম সংখ্যক সমাধান`
+- `সমাপতিত`
+- `সাধারণ পার্থক্য`
+- `সাধারণ অনুপাত`
+- `nম পদ`
+- `জ্যামিতিক ক্রম`
+- `দ্বিঘাত ক্রম`
+- `দ্বিতীয় পার্থক্য`
