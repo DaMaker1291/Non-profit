@@ -66,7 +66,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
           "Dans 4, 7, 10, 13, la règle est d'ajouter 3, donc les termes suivants sont 16 et 19 ; il s'agit d'une suite arithmétique avec une différence commune. Dans 3, 6, 12, 24, la règle est de multiplier par 2, donc les termes suivants sont 48 et 96 ; c'est une suite géométrique avec une raison commune. Dans 1, 4, 9, 16, les différences sont 3, 5 et 7, donc aucune des deux règles ne correspond."
         ],
         "keyTerms": [
-          "term",
+          "terme",
           "différence commune",
           "raison commune"
         ],
@@ -141,7 +141,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "position",
-          "nième mandat",
+          "nième terme",
           "coefficient"
         ],
         "question": "Trouvez le nième terme de 5, 9, 13, 17.",
