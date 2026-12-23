@@ -891,6 +891,12 @@ function AssessmentRow({
                 <Link className="small" href={`/try/${lesson.conceptId}`}>{es ? "Probar otra pregunta calificada →" : pt ? "Tentar outra pergunta avaliada →" : sw ? "Jaribu swali lingine lililo na alama →" : fr ? "Essayer une autre question notée →" : ar ? "جرّب سؤالًا مُصحَّحًا آخر ←" : hi ? "एक और अंकित प्रश्न आज़माइए →" : bn ? "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →" : id ? "Coba soal bertanda lain →" : vi ? "Thử một câu hỏi có chấm điểm khác →" : am ? "ሌላ የነጥብ ጥያቄ ይሞክሩ →" : ha ? "Gwada wata tambaya mai maki →" : "Try another marked question →"}</Link>
                 {!verdict.correct && <a className="small" href="#lesson-misconceptions">{es ? "Repasar el error frecuente ↑" : pt ? "Rever o erro comum ↑" : sw ? "Pitia kosa la kawaida ↑" : fr ? "Revoir l'erreur fréquente ↑" : ar ? "راجع الخطوة الخاطئة ↑" : hi ? "गलत कदम देखिए ↑" : bn ? "ভুল ধাপ দেখুন ↑" : id ? "Tinjau langkah yang salah ↑" : vi ? "Xem lại bước làm sai ↑" : am ? "የተሳሳተውን እርምጃ ይመልከቱ ↑" : ha ? "Duba matakin da ba daidai ba ↑" : "Review the wrong move ↑"}</a>}
               </div>
+              {verdict.feedback && (
+                <p className="reading lesson-text small" style={{ marginTop: 8 }} data-lesson-feedback="1">
+                  <strong>{es ? (verdict.correct ? "Por qué está bien: " : "Por qué todavía no está bien: ") : pt ? (verdict.correct ? "Por que está certo: " : "Por que ainda não está certo: ") : sw ? (verdict.correct ? "Kwa nini ni sahihi: " : "Kwa nini bado si sahihi: ") : fr ? (verdict.correct ? "Pourquoi c'est juste : " : "Pourquoi ce n'est pas encore juste : ") : ar ? (verdict.correct ? "لماذا هذا صحيح: " : "لماذا ليس صحيحًا بعد: ") : hi ? (verdict.correct ? "यह सही क्यों है: " : "यह अभी सही क्यों नहीं है: ") : bn ? (verdict.correct ? "এটি কেন সঠিক: " : "এটি এখনও সঠিক নয় কেন: ") : id ? (verdict.correct ? "Mengapa ini benar: " : "Mengapa ini belum benar: ") : vi ? (verdict.correct ? "Vì sao đúng: " : "Vì sao chưa đúng: ") : am ? (verdict.correct ? "ለምን ትክክል ነው: " : "ለምን እስካሁን ትክክል አይደለም: ") : ha ? (verdict.correct ? "Dalilin da yasa wannan daidai yake: " : "Dalilin da yasa wannan bai dace ba tukuna: ") : (verdict.correct ? "Why this is right: " : "Why this is not yet right: ")}</strong>
+                  {verdict.correct ? verdict.feedback.correct : verdict.feedback.incorrect}
+                </p>
+              )}
               <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
                 {verdict.modelAnswer}
               </p>

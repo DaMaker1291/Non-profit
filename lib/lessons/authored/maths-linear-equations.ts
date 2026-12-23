@@ -289,6 +289,11 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
         "Divides both sides by 6 to obtain x = 5.",
       ],
       check: { accepted: ["x = 5", "x=5", "5"] },
+      feedback: {
+        correct: "Adding 5 to both sides gives 6x = 30, and dividing by 6 gives x = 5.",
+        incorrect:
+          "Undo the −5 first by adding 5 to both sides to get 6x = 30, then divide by 6 to reach x = 5. Dividing before adding gives x − 5 = 25/6, which is not the solution.",
+      },
     },
     {
       id: "a3",
@@ -300,6 +305,12 @@ export const MATHS_LINEAR_EQUATIONS: AuthoredLesson = {
         "Subtracts 7 and divides by 2 to obtain x = 6.",
       ],
       check: { accepted: ["x = 6", "x=6", "6"] },
+      feedback: {
+        correct:
+          "Subtracting 2x from both sides gives 2x + 7 = 19; subtracting 7 and dividing by 2 gives x = 6.",
+        incorrect:
+          "Collect the x-terms first: subtract 2x from both sides to get 2x + 7 = 19. Then subtract 7 and divide by 2 to reach x = 6. Removing only the +7 first leaves x on both sides.",
+      },
     },
   ],
 

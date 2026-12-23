@@ -318,6 +318,11 @@ export const BIOLOGY_CELLS: AuthoredLesson = {
       check: {
         accepted: ["mitochondrion", "mitochondria", "the mitochondrion", "the mitochondria"],
       },
+      feedback: {
+        correct: "The mitochondrion carries out aerobic respiration, releasing energy from glucose.",
+        incorrect:
+          "The mitochondrion is the organelle that releases energy from glucose. The nucleus stores genetic instructions and the ribosome makes proteins, so neither releases energy from glucose.",
+      },
     },
     {
       id: "a4",

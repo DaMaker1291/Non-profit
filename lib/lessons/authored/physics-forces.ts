@@ -296,6 +296,12 @@ export const PHYSICS_FORCES: AuthoredLesson = {
       check: {
         accepted: ["3 m/s²", "3.0 m/s²", "3 m/s2", "3.0 m/s2"],
       },
+      feedback: {
+        correct:
+          "Newton's second law rearranges to a = F ÷ m, so a = 15 N ÷ 5.0 kg = 3.0 m/s².",
+        incorrect:
+          "Use a = F ÷ m, not F × m: 15 N ÷ 5.0 kg = 3.0 m/s². An answer of 75 comes from multiplying, and a number without m/s² is missing the unit of acceleration.",
+      },
     },
     {
       id: "a3",

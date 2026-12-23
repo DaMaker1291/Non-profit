@@ -595,7 +595,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "p1",
       "prompt": "Resuelve y = x + 2 y y = x².",
-      "hint": "Sustituye x + 2 por y. Reordenalo a x² − x − 2 = 0, factorízalo y luego usa la recta para hallar cada y.",
+      "hint": "Sustituye x + 2 por y. Reordénalo a x² − x − 2 = 0, factorízalo y luego usa la recta para hallar cada y.",
       "answer": "(2, 4) y (−1, 1)",
       "feedback": {
         "correct": "x + 2 = x² da x² − x − 2 = 0. Sus factores son (x − 2)(x + 1), por lo que x = 2 o x = −1. La recta da y = 4 y y = 1. Ambos puntos satisfacen y = x².",
@@ -605,7 +605,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "p2",
       "prompt": "Resuelve y = 2x y y = x² + 1. ¿Cuántas intersecciones hay?",
-      "hint": "Sustituye 2x por y. Reordenalo a x² − 2x + 1 = 0 e identifica el trinomio cuadrado perfecto.",
+      "hint": "Sustituye 2x por y. Reordénalo a x² − 2x + 1 = 0 e identifica el trinomio cuadrado perfecto.",
       "answer": "Una intersección en (1, 2), porque (x − 1)² = 0 tiene una raíz repetida.",
       "feedback": {
         "correct": "2x = x² + 1 da x² − 2x + 1 = 0. Esto es (x − 1)², por lo que x = 1 y y = 2. El discriminante es cero, por lo que la recta toca a la curva en un solo punto.",
@@ -638,9 +638,15 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "accepted": [
           "(3, 9) y (−2, 4)",
           "(3,9),(-2,4)",
+          "(3, 9), (−2, 4)",
           "x = 3, y = 9; x = −2, y = 4",
-          "(3, 9) and (−2, 4)"
+          "(3, 9) and (−2, 4)",
+          "x = 3 e y = 9; x = −2 e y = 4"
         ]
+      },
+      "feedback": {
+        "correct": "Al igualar x + 6 = x² se obtiene x² − x − 6 = 0, que factoriza como (x − 3)(x + 2) = 0; la recta da (3, 9) y (−2, 4).",
+        "incorrect": "Iguala x + 6 con x² y lleva todo a un lado: x² − x − 6 = 0. Factoriza (x − 3)(x + 2) = 0 para obtener x = 3 y x = −2, y sustituye cada x en y = x + 6 para hallar los puntos (3, 9) y (−2, 4)."
       }
     },
     {
@@ -666,13 +672,19 @@ export const SPANISH_LESSON: AuthoredLesson = {
       ],
       "check": {
         "accepted": [
-          "(1, 2) y (4, 5). Los valores de y deben obtenerse sustituyendo cada x en la misma recta: 1 + 1 = 2 y 4 + 1 = 5. El alumno usó cada x como su propia y, lo cual no es la regla de la recta.",
           "(1, 2) y (4, 5)",
           "(1,2),(4,5)",
+          "(1, 2), (4, 5)",
           "x = 1, y = 2; x = 4, y = 5",
+          "corrige a (1, 2) y (4, 5)",
+          "las parejas correctas son (1, 2) y (4, 5)",
           "(1, 2) and (4, 5). The y-values must come from substituting each x into the same line: 1 + 1 = 2 and 4 + 1 = 5. The learner used each x as its own y, which is not the line's rule.",
           "(1, 2) and (4, 5)"
         ]
+      },
+      "feedback": {
+        "correct": "Sustituiste cada x en la recta: 1 + 1 = 2 y 4 + 1 = 5, así que las parejas son (1, 2) y (4, 5).",
+        "incorrect": "La y no se copia de la x: usa y = x + 1. Para x = 1, y = 2; para x = 4, y = 5. Las parejas correctas son (1, 2) y (4, 5), no (1, 1) y (4, 4)."
       }
     }
   ],

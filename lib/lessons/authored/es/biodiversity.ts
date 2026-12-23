@@ -128,7 +128,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       }
     },
     {
-      "heading": "Variety proporciona un seguro, no una garantía.",
+      "heading": "La variedad proporciona un seguro, no una garantía.",
       "paragraphs": [
         "Una comunidad con muchas especies no es automáticamente estable, pero a menudo tiene más capacidad para absorber una perturbación. Diferentes especies responden al calor, la sequía, las enfermedades o un cambio en el nivel del agua de diferentes maneras, por lo que una comunidad con una gama más amplia de respuestas tiene menos probabilidades de perder todas sus funciones a la vez. Los ecologistas describen esto como diversidad de respuestas. La redundancia funcional añade otra capa: varias especies pueden desempeñar una función similar, como la polinización o la descomposición, por lo que la pérdida de una no elimina inmediatamente el proceso por completo. La protección es parcial y una comunidad aún puede cruzar un umbral si la perturbación es grave o sostenida.",
         "El mismo argumento se aplica dentro de una especie. La variación genética permite que algunos individuos toleren una nueva enfermedad, un período más cálido o un cambio en el suministro de alimentos, y su descendencia puede transmitir esos alelos. Las poblaciones muy pequeñas pierden variación debido a la deriva genética y pueden sufrir endogamia, lo que puede reducir la fertilidad y la supervivencia de la descendencia. La diversidad también sustenta los servicios ecosistémicos: polinización, control de plagas, formación de suelos, regulación de inundaciones, almacenamiento de carbono y suministro de alimentos, madera y medicinas. Se trata de beneficios prácticos, no meramente estéticos, aunque el valor que la gente otorga a una especie o paisaje también es una razón legítima para protegerlo."
@@ -201,30 +201,30 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "heading": "Una encuesta es evidencia sólo cuando se establece su método.",
       "paragraphs": [
         "La riqueza de especies se puede estimar registrando las especies presentes en una muestra, pero el resultado depende del área muestreada, la época del año, el esfuerzo dedicado a la búsqueda y la habilidad del observador. Una sola visita a un bosque en invierno perderá muchas plantas e insectos que se encontrarían en un estudio de verano. Los cuadrantes hacen que el muestreo sea más comparable cuando se colocan al azar, se usan repetidamente y se aplican a la misma área en la misma época del año. La ubicación aleatoria es importante porque un observador que elige una posición de encuadre puede elegir inconscientemente un parche rico en flores o evitar un lecho de ortigas, lo que sesga la estimación.",
-        "Se puede utilizar un cuadrante para contar personas o estimar el porcentaje de cobertura. Si cada uno de los cuadrantes mide medio metro cuadrado, el recuento medio por cuadrante aún no es una densidad por metro cuadrado; debe dividirse por el área del cuadrante. Por ejemplo, una media de quince margaritas en un cuadrado de medio metro cuadrado da treinta margaritas por metro cuadrado. Las repeticiones reducen el efecto de un parche inusual, pero no eliminan la necesidad de describir de dónde provienen las muestras. Una encuesta que informa sólo un recuento total de especies, sin área, estación, esfuerzo o método, no puede respaldar una comparación sólida entre dos lugares."
+        "Se puede utilizar un cuadrante para contar individuos o estimar el porcentaje de cobertura. Si cada uno de los cuadrantes mide medio metro cuadrado, el recuento medio por cuadrante aún no es una densidad por metro cuadrado; debe dividirse por el área del cuadrante. Por ejemplo, una media de quince margaritas en un cuadrante de medio metro cuadrado da treinta margaritas por metro cuadrado. Las repeticiones reducen el efecto de un parche inusual, pero no eliminan la necesidad de describir de dónde provienen las muestras. Una encuesta que informa sólo un recuento total de especies, sin área, estación, esfuerzo o método, no puede respaldar una comparación sólida entre dos lugares."
       ],
       "taught": {
         "paragraphs": [
           "La riqueza de especies se puede estimar registrando las especies presentes en una muestra, pero el resultado depende del área muestreada, la época del año, el esfuerzo dedicado a la búsqueda y la habilidad del observador.",
           "Los cuadrantes hacen que el muestreo sea más comparable cuando se colocan al azar, se usan repetidamente y se aplican a la misma área en la misma época del año. El muestreo aleatorio es importante porque un observador que elige una posición de encuadre puede elegir inconscientemente un parche rico en flores o evitar un lecho de ortigas.",
-          "Se puede utilizar un cuadrante para contar personas o estimar el porcentaje de cobertura. Si cada uno de los cuadrantes mide medio metro cuadrado, el recuento medio por cuadrante aún no es una densidad por metro cuadrado; debe dividirse por el área del cuadrante. Por ejemplo, una media de quince margaritas en un cuadrado de medio metro cuadrado da treinta margaritas por metro cuadrado."
+          "Se puede utilizar un cuadrante para contar individuos o estimar el porcentaje de cobertura. Si cada uno de los cuadrantes mide medio metro cuadrado, el recuento medio por cuadrante aún no es una densidad por metro cuadrado; debe dividirse por el área del cuadrante. Por ejemplo, una media de quince margaritas en un cuadrante de medio metro cuadrado da treinta margaritas por metro cuadrado."
         ],
         "keyTerms": [
           "cuadrantes",
           "muestreo aleatorio",
           "densidad"
         ],
-        "question": "El recuento medio es de 15 margaritas por cuadrado de 0,5 m². ¿Cuál es la densidad por m²?",
+        "question": "El recuento medio es de 15 margaritas por cuadrante de 0,5 m². ¿Cuál es la densidad por m²?",
         "choices": [
           {
             "text": "30 por m²",
             "correct": true,
-            "why": "Densidad = recuento medio ÷ área del cuadrado = 15 ÷ 0,5 = 30 por m²."
+            "why": "Densidad = recuento medio ÷ área del cuadrante = 15 ÷ 0,5 = 30 por m²."
           },
           {
             "text": "15 por m²",
             "correct": false,
-            "why": "Esa es la media por cuadrado, no por metro cuadrado. Divida por 0,5 para obtener 30 por m²."
+            "why": "Esa es la media por cuadrante, no por metro cuadrado. Divida por 0,5 para obtener 30 por m²."
           },
           {
             "text": "7,5 por m²",
@@ -237,7 +237,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
             "why": "Eso divide el área por el conteo. Densidad = recuento ÷ área = 30 por m²."
           }
         ],
-        "why": "Densidad = recuento medio ÷ área del cuadrado = 15 ÷ 0,5 = 30 por m².",
+        "why": "Densidad = recuento medio ÷ área del cuadrante = 15 ÷ 0,5 = 30 por m².",
         "rule": "Una encuesta es evidencia sólo cuando se indican su área, estación, esfuerzo y método, y los cuadrantes se colocan al azar.",
         "quickGo": {
           "prompt": "¿Por qué deberían colocarse los cuadrantes al azar?",
@@ -377,18 +377,18 @@ export const SPANISH_LESSON: AuthoredLesson = {
   "workedExamples": [
     {
       "id": "w1",
-      "prompt": "Un estudiante observa margaritas en un prado con cuatro cuadrados, cada uno de los cuales cubre medio metro cuadrado. Las cuentas son 14, 16, 12 y 18. Estima el número medio de margaritas por metro cuadrado.",
+      "prompt": "Un estudiante observa margaritas en un prado con cuatro cuadrantes, cada uno de los cuales cubre medio metro cuadrado. Las cuentas son 14, 16, 12 y 18. Estima el número medio de margaritas por metro cuadrado.",
       "steps": [
         {
           "move": "Verifique que las cuatro muestras cubran la misma área y hayan sido tomadas de la misma manera.",
-          "why": "Una media sólo puede compararse cuando las muestras son comparables. Si un cuadrado fuera un metro cuadrado y los otros medio metro cuadrado, su conteo representaría el doble del área del terreno e inflaría la estimación."
+          "why": "Una media sólo puede compararse cuando las muestras son comparables. Si un cuadrante fuera de un metro cuadrado y los otros de medio metro cuadrado, su recuento representaría el doble del área del terreno e inflaría la estimación."
         },
         {
           "move": "Suma los cuatro conteos y divide por cuatro para encontrar el número medio por cuadrante.",
-          "why": "Los cuatro recuentos son observaciones separadas de la muestra del mismo tamaño. Su media es la mejor estimación simple del número en un cuadrado típico de medio metro cuadrado y es 15."
+          "why": "Los cuatro recuentos son observaciones separadas de la muestra del mismo tamaño. Su media es la mejor estimación simple del número en un cuadrante típico de medio metro cuadrado y es 15."
         },
         {
-          "move": "Divida el recuento medio por el área de un cuadrado para convertirlo a densidad por metro cuadrado.",
+          "move": "Divida el recuento medio por el área de un cuadrante para convertirlo a densidad por metro cuadrado.",
           "why": "Quince margaritas ocupan medio metro cuadrado, por lo que en un metro cuadrado cabrían el doble si el hábitat fuera uniforme. El cálculo es 15 dividido por 0,5, lo que da 30."
         }
       ],
@@ -404,7 +404,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         },
         {
           "move": "Compare cuán uniformemente se dividen los individuos entre las especies.",
-          "why": "Hace diez años, las especies más comunes representaban una quinta parte de las capturas, mientras que las otras diecinueve especies se repartían las cuatro quintas partes. Ahora una especie posee el 85 por ciento, por lo que las demás están comprimidas en una proporción mucho menor. La equidad ha caído drásticamente aunque la riqueza no."
+          "why": "Hace diez años, las especies más comunes representaban una quinta parte de las capturas, mientras que las otras diecinueve especies se repartían las cuatro quintas partes. Ahora una especie posee el 85 por ciento, por lo que las demás están comprimidas en una proporción mucho menor. La uniformidad ha caído drásticamente aunque la riqueza no."
         },
         {
           "move": "Relacione la pérdida de uniformidad con una posible consecuencia ecológica y diga qué evidencia la probaría.",
@@ -453,7 +453,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "Mantener separado el número de especies del equilibrio de sus abundancias. ¿Cuál de esas dos medidas no cambia por la dominancia de una especie?",
       "answer": "El estanque A tiene la mayor diversidad de especies porque sus individuos están divididos de manera más equitativa entre las cinco especies. La riqueza de especies es la misma en ambos estanques, porque ambos contienen cinco especies.",
       "feedback": {
-        "correct": "You separated richness from evenness. The number of species is identical; the difference is in how the individuals are distributed.",
+        "correct": "Separaste la riqueza de la uniformidad. El número de especies es el mismo; la diferencia está en cómo se distribuyen los individuos.",
         "incorrect": "El recuento de especies por sí solo no puede diferenciar estos estanques. Compare la proporción de individuos en cada especie, así como el número de especies."
       }
     },
@@ -463,7 +463,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "Una población pequeña tiene menos parejas no emparentadas y una carretera puede detener el movimiento. Piense tanto en la causa de la pérdida como en una forma de mantener los alelos disponibles.",
       "answer": "Con sólo 25 individuos, es probable que la población pierda variación debido a la deriva genética y la endogamia, y el camino impide el flujo de genes de las poblaciones vecinas. Un banco de semillas podría almacenar semillas de las plantas restantes, mientras que un corredor o una translocación cuidadosamente planificada podrían permitir el movimiento entre fragmentos; ambos necesitan seguimiento.",
       "feedback": {
-        "correct": "You linked population size and isolation to genetic diversity, then proposed a measure that addresses the loss rather than only the habitat.",
+        "correct": "Relacionaste el tamaño de la población y el aislamiento con la diversidad genética, y propusiste una medida que aborda la pérdida y no sólo el hábitat.",
         "incorrect": "La pregunta es sobre la variación dentro de la especie, no sobre el número de especies. Considere cuántas parejas no emparentadas quedan y si el camino impide el flujo de genes."
       }
     },
@@ -473,7 +473,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "El nitrato es un nutriente. Siga el crecimiento de las algas y luego pregunte qué sucede con el oxígeno cuando esas algas mueren.",
       "answer": "El nitrato puede provocar la proliferación de algas y, cuando las algas mueren, los descomponedores las descomponen y utilizan el oxígeno del agua. Los niveles de oxígeno caen, por lo que los peces y otros animales que necesitan oxígeno disuelto pueden asfixiarse.",
       "feedback": {
-        "correct": "You followed the nutrient through the bloom and the decomposers to the oxygen supply, which is the mechanism rather than just a list of effects.",
+        "correct": "Seguiste el nutriente a través de la proliferación de algas y los descomponedores hasta el oxígeno, que es el mecanismo y no sólo una lista de efectos.",
         "incorrect": "El nitrato no envenena a los peces directamente en esta secuencia. Trace lo que hace crecer el nutriente agregado y qué sucede con el oxígeno cuando ese crecimiento muere."
       }
     }
@@ -482,19 +482,19 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "a1",
       "kind": "constructed-response",
-      "prompt": "Un estudio de aves en dos bosques registró estos recuentos durante las mismas cuatro mañanas. Bosque A: 22 herrerillos azules, 20 carboneros comunes, 18 petirrojos y 16 mirlos. Bosque B: 60 herrerillos azules, 6 carboneros comunes, 5 petirrojos y 5 mirlos. Ambas maderas contienen las mismas cuatro especies. Explica qué bosque tiene mayor diversidad de especies. Diga qué evidencia adicional necesita antes de decir que es mejor para las aves.",
-      "modelAnswer": "Ambas maderas tienen la misma riqueza de especies, ya que ambas contienen cuatro especies. El bosque A tiene la mayor diversidad de especies porque sus individuos están divididos de manera mucho más equitativa entre las cuatro especies; Woodland B está dominado por herrerillos azules. Antes de considerar que un bosque es mejor para las aves, necesitaría pruebas sobre la reproducción, no sólo un recuento: estudios repetidos en la misma temporada, registros de nidos y juveniles, el área y estructura de cada bosque, y si las aves sobreviven y regresan. Un conteo de cuatro mañanas también podría pasar por alto especies que están presentes pero son tranquilas o escasas.",
+      "prompt": "Un estudio de aves en dos bosques registró estos recuentos durante las mismas cuatro mañanas. Bosque A: 22 herrerillos azules, 20 carboneros comunes, 18 petirrojos y 16 mirlos. Bosque B: 60 herrerillos azules, 6 carboneros comunes, 5 petirrojos y 5 mirlos. Ambos bosques contienen las mismas cuatro especies. Explica qué bosque tiene mayor diversidad de especies. Diga qué evidencia adicional necesita antes de decir que es mejor para las aves.",
+      "modelAnswer": "Ambos bosques tienen la misma riqueza de especies, ya que ambos contienen cuatro especies. El bosque A tiene la mayor diversidad de especies porque sus individuos están divididos de manera mucho más equitativa entre las cuatro especies; el bosque B está dominado por herrerillos azules. Antes de considerar que un bosque es mejor para las aves, necesitaría pruebas sobre la reproducción, no sólo un recuento: estudios repetidos en la misma temporada, registros de nidos y juveniles, el área y estructura de cada bosque, y si las aves sobreviven y regresan. Un conteo de cuatro mañanas también podría pasar por alto especies que están presentes pero son tranquilas o escasas.",
       "marking": [
         "Afirma que la riqueza de especies es igual porque ambos bosques contienen cuatro especies.",
         "Identifica al Bosque A como más diverso porque su abundancia es más pareja, no porque tenga más especies.",
-        "Explica que para juzgar el valor de la madera para las aves se necesitan pruebas de abundancia y reproducción, no sólo un recuento.",
+        "Explica que para juzgar el valor del bosque para las aves se necesitan pruebas de abundancia y reproducción, no sólo un recuento.",
         "Nombra al menos una fuente adicional de evidencia, como estudios repetidos o estacionales, registros de anidación, estructura del hábitat o supervivencia."
       ]
     },
     {
       "id": "a2",
       "kind": "short-answer",
-      "prompt": "Un cuadrado que cubre 0,25 metros cuadrados contiene 18 margaritas. Estima la densidad de margaritas en margaritas por metro cuadrado.",
+      "prompt": "Un cuadrante que cubre 0,25 metros cuadrados contiene 18 margaritas. Estima la densidad de margaritas en margaritas por metro cuadrado.",
       "modelAnswer": "72 margaritas por metro cuadrado",
       "marking": [
         "Divide el recuento por el área del cuadrante en lugar de informar 18 como densidad.",
@@ -507,17 +507,27 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "72 daisies per square meter",
           "72 per square metre",
           "72 per square meter",
+          "72 margaritas por metro cuadrado",
+          "72 margaritas por m2",
+          "72 margaritas por m²",
+          "72 margaritas/m2",
+          "72 margaritas/m²",
+          "72 por metro cuadrado",
           "72/m2"
         ]
+      },
+      "feedback": {
+        "correct": "Dividiste 18 entre 0,25: 18 ÷ 0,25 = 72 margaritas por metro cuadrado.",
+        "incorrect": "El cuadrante cubre 0,25 m², así que divide el recuento por esa área: 18 ÷ 0,25 = 72 margaritas por metro cuadrado. Multiplicar 18 por 0,25 da 4,5, un número mucho menor que las 18 margaritas del cuadrante."
       }
     },
     {
       "id": "a3",
       "kind": "short-answer",
-      "prompt": "Dos bosques contienen cada uno seis especies. En Woodland X, la especie tiene un número similar de individuos. En Woodland Y, una especie constituye la mayoría de los individuos. ¿Qué bosque tiene mayor diversidad de especies?",
-      "modelAnswer": "Woodland X, porque sus especies están representadas de manera más uniforme.",
+      "prompt": "Dos bosques contienen cada uno seis especies. En el bosque X, cada especie tiene un número similar de individuos. En el bosque Y, una especie constituye la mayoría de los individuos. ¿Qué bosque tiene mayor diversidad de especies?",
+      "modelAnswer": "El bosque X, porque sus especies están representadas de manera más uniforme.",
       "marking": [
-        "Elige Woodland X en lugar de Woodland Y.",
+        "Elige el bosque X en lugar del bosque Y.",
         "Da la uniformidad, o el equilibrio de la abundancia, como razón más que la riqueza de especies."
       ],
       "check": {
@@ -527,8 +537,20 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "X",
           "the first woodland",
           "woodland x because it is more even",
-          "woodland x because the individuals are more evenly distributed"
+          "woodland x because the individuals are more evenly distributed",
+          "bosque x",
+          "el bosque x",
+          "x",
+          "el primero",
+          "el primer bosque",
+          "bosque x porque es más uniforme",
+          "bosque x porque sus especies están más uniformemente representadas",
+          "bosque x porque los individuos están distribuidos de manera más uniforme"
         ]
+      },
+      "feedback": {
+        "correct": "El bosque X tiene la misma riqueza que el bosque Y, pero sus individuos están repartidos de forma más uniforme, por lo que su diversidad de especies es mayor.",
+        "incorrect": "Ambos bosques tienen seis especies, así que la riqueza no decide. En el bosque X las especies tienen números similares y en el bosque Y una especie domina; la mayor uniformidad del bosque X le da mayor diversidad de especies."
       }
     },
     {
@@ -567,7 +589,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     },
     {
       "id": "x2",
-      "prompt": "Un cuadrado de 0,5 metros cuadrados contiene una media de 9 escarabajos. ¿Cuál es la densidad estimada por metro cuadrado?",
+      "prompt": "Un cuadrante de 0,5 metros cuadrados contiene una media de 9 escarabajos. ¿Cuál es la densidad estimada por metro cuadrado?",
       "answer": "18 escarabajos por metro cuadrado, porque 9 dividido por 0,5 da 18.",
       "when": "week-later"
     },

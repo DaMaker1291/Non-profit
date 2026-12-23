@@ -532,6 +532,9 @@ export interface LessonCheckResult {
   duplicate?: boolean;
   modelAnswer: string;
   marking: string[];
+  /** Authored item-level feedback, returned only after the item is answered so
+   *  the key is never sent with the question. */
+  feedback?: { correct: string; incorrect: string };
   /** Present for a structured item: the total and the independently marked
    *  parts. A partial result is still `correct: false`, but the score says how
    *  much was earned and is what the evidence ledger records. */

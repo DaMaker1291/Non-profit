@@ -333,6 +333,11 @@ export const CHEMISTRY_PERIODIC_TABLE: AuthoredLesson = {
         "States 2, not 12 (the total electron count) or 3 (the number of occupied shells).",
       ],
       check: { accepted: ["2", "two", "2 electrons", "two electrons"] },
+      feedback: {
+        correct: "The last number, 2, is the outer shell: magnesium has two electrons in its third shell.",
+        incorrect:
+          "The outer shell is the last number in 2,8,2, which is 2. Adding all the numbers gives 12, the total electron count, not the outer-shell electrons; 3 is the number of occupied shells.",
+      },
     },
   ],
 

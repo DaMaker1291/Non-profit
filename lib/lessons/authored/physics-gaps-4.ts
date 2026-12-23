@@ -870,6 +870,12 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
         "Computes about 2.05 × 10²⁰ N, reported as 2.1 × 10²⁰ N.",
       ],
       check: { accepted: ["2.1 × 10²⁰ N", "2.1 x 10^20 N", "2.05 × 10²⁰ N", "2.05 x 10^20 N"] },
+      feedback: {
+        correct:
+          "Substituting into F = Gm₁m₂/r² with r = 3.8 × 10⁸ m squared gives about 2.05 × 10²⁰ N, which is 2.1 × 10²⁰ N to two significant figures.",
+        incorrect:
+          "Use F = Gm₁m₂/r² and square the separation: (3.8 × 10⁸)² = 1.444 × 10¹⁷. The result is about 2.05 × 10²⁰ N, so 2.1 × 10²⁰ N to two significant figures. Forgetting to square r, or dropping the 10²⁴ and 10²² powers, changes the answer by many orders of magnitude.",
+      },
     },
     {
       id: "a2",
@@ -882,6 +888,12 @@ export const PHYSICS_GRAVITY_FIELDS = defineGapLesson({
         "Divides 9.8 by 9 to get about 1.09 N/kg, reported as 1.1 N/kg.",
       ],
       check: { accepted: ["1.1 N/kg", "1.09 N/kg", "1.1 N kg^-1", "1.1"] },
+      feedback: {
+        correct:
+          "Field strength obeys an inverse-square law: at three radii, g = 9.8 ÷ 3² = 9.8 ÷ 9 ≈ 1.09 N/kg, or 1.1 N/kg.",
+        incorrect:
+          "The field falls with the square of the distance, not the distance itself. Three radii give g = 9.8 ÷ 9 ≈ 1.1 N/kg, not 9.8 ÷ 3 = 3.3 N/kg.",
+      },
     },
     {
       id: "a3",

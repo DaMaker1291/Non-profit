@@ -67,6 +67,8 @@
       "recorded as a wrong first attempt; evidence, not a failure": "registrado como un primer intento incorrecto; es evidencia, no un fallo",
       "Correct": "Correcto",
       "Not yet": "Todavía no",
+      "Why this is right: ": "Por qué está bien: ",
+      "Why this is not yet right: ": "Por qué todavía no está bien: ",
       "Try this item again": "Intentar esta pregunta otra vez",
       "Try another marked question →": "Probar otra pregunta calificada →",
       "Review the wrong move ↑": "Repasar el error frecuente ↑",
@@ -105,6 +107,8 @@
       "recorded as a wrong first attempt; evidence, not a failure": "enregistré comme une première tentative fausse ; une preuve, pas un échec",
       "Correct": "Juste",
       "Not yet": "Pas encore",
+      "Why this is right: ": "Pourquoi c'est juste : ",
+      "Why this is not yet right: ": "Pourquoi ce n'est pas encore juste : ",
       "Try this item again": "Réessayer cette question",
       "Try another marked question →": "Essayer une autre question notée →",
       "Review the wrong move ↑": "Revoir l'erreur fréquente ↑",
@@ -143,6 +147,8 @@
       "recorded as a wrong first attempt; evidence, not a failure": "registrado como uma primeira tentativa errada; é evidência, não falha",
       "Correct": "Certo",
       "Not yet": "Ainda não",
+      "Why this is right: ": "Por que está certo: ",
+      "Why this is not yet right: ": "Por que ainda não está certo: ",
       "Try this item again": "Tentar esta pergunta de novo",
       "Try another marked question →": "Tentar outra pergunta avaliada →",
       "Review the wrong move ↑": "Rever o erro comum ↑",
@@ -181,6 +187,8 @@
       "recorded as a wrong first attempt; evidence, not a failure": "limerekodiwa kama jaribio la kwanza lisilo sahihi; ni ushahidi, si kushindwa",
       "Correct": "Sahihi",
       "Not yet": "Bado",
+      "Why this is right: ": "Kwa nini ni sahihi: ",
+      "Why this is not yet right: ": "Kwa nini bado si sahihi: ",
       "Try this item again": "Jaribu swali hili tena",
       "Try another marked question →": "Jaribu swali lingine lenye alama →",
       "Review the wrong move ↑": "Pitia hatua isiyo sahihi ↑",
@@ -1170,6 +1178,13 @@
       return "<li>" + esc(line) + "</li>";
     }).join("");
   }
+  function feedbackHtml(verdict) {
+    if (!verdict || !verdict.feedback) return "";
+    var label = verdict.correct
+      ? tr("Why this is right: ", "لماذا هذا صحيح: ", "यह सही क्यों है: ", "এটি কেন সঠিক: ", "Dalilin da yasa wannan daidai yake: ", "ለምን ትክክል ነው: ", "Mengapa ini benar: ", "Vì sao đúng: ")
+      : tr("Why this is not yet right: ", "لماذا ليس صحيحًا بعد: ", "यह अभी सही क्यों नहीं है: ", "এটি এখনও সঠিক নয় কেন: ", "Dalilin da yasa wannan bai dace ba tukuna: ", "ለምን እስካሁን ትክክል አይደለም: ", "Mengapa ini belum benar: ", "Vì sao chưa đúng: ");
+    return '<p class="reading lesson-text small" style="margin-top:8px" data-lesson-feedback="1"><strong>' + esc(label) + '</strong>' + esc(verdict.correct ? verdict.feedback.correct : verdict.feedback.incorrect) + '</p>';
+  }
   function errorLine(text) {
     var p = document.createElement("p");
     p.className = "reading small";
@@ -1405,6 +1420,7 @@
             '<a class="small" href="/try/' + encodeURIComponent(conceptId) + '">' + esc(tr("Try another marked question →", "جرّب سؤالًا مُصحَّحًا آخر ←", "एक और अंकित प्रश्न आज़माइए →", "আরেকটি নম্বরসহ প্রশ্ন চেষ্টা করুন →", "Gwada wata tambaya mai maki →", "ሌላ የነጥብ ጥያቄ ይሞክሩ →", "Coba soal bertanda lain →", "Thử một câu hỏi có chấm điểm khác →")) + "</a>" +
             (!verdict.correct ? '<a class="small" href="#lesson-misconceptions">' + esc(tr("Review the wrong move ↑", "راجع الخطوة الخاطئة ↑", "गलत कदम देखिए ↑", "ভুল ধাপ দেখুন ↑", "Duba matakin da ba daidai ba ↑", "የተሳሳተውን እርምጃ ይመልከቱ ↑", "Tinjau langkah yang salah ↑", "Xem lại bước làm sai ↑")) + "</a>" : "") +
           "</div>" +
+          feedbackHtml(verdict) +
           '<p class="reading lesson-text small" style="margin-top:6px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
           '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
         host.appendChild(verdictEl);
@@ -1575,6 +1591,7 @@
             }).join("");
             return '<div data-interaction-result="' + esc(part.partId) + '" style="margin-top:8px"><ul class="reading small muted" style="margin-top:4px">' + rows + "</ul></div>";
           }).join("") : "") +
+          feedbackHtml(verdict) +
           '<p class="reading lesson-text small" style="margin-top:8px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
           '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
         host.appendChild(verdictEl);
@@ -1799,6 +1816,7 @@
             }).join("");
             return '<div data-structured-result="' + esc(part.partId) + '" style="margin-top:8px"><p class="reading small" style="margin:0"><strong>(' + esc(part.partId) + ") " + part.awarded + " / " + part.marks + '</strong> <span class="muted">' + (part.correct ? esc(tr("correct", "صحيح", "सही", "সঠিক", "daidai", "ትክክል", "benar", "đúng")) : esc(tr("not yet", "ليس بعد", "अभी नहीं", "এখনও নয়", "ba tukuna ba", "እስካሁን አይደለም", "belum tepat", "chưa đúng"))) + '</span></p><ul class="reading small muted" style="margin-top:4px">' + criteria + "</ul></div>";
           }).join("") +
+          feedbackHtml(verdict) +
           '<p class="reading lesson-text small" style="margin-top:8px;white-space:pre-wrap">' + esc(verdict.modelAnswer || "") + "</p>" +
           '<ul class="reading small muted" style="margin-top:6px">' + markingList(verdict) + "</ul>";
         host.appendChild(verdictEl);

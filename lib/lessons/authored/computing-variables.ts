@@ -300,6 +300,11 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
         "Gives 7 rather than 4 or 3.",
       ],
       check: { accepted: ["7", "seven"] },
+      feedback: {
+        correct: "The right-hand side uses the old value: 4 + 3 = 7, and then x is set to 7.",
+        incorrect:
+          "The right-hand side is worked out before the assignment: 4 + 3 = 7, so x becomes 7. The answer is not 4 (the old value kept) or 3 (the amount added).",
+      },
     },
     {
       id: "a3",
@@ -324,6 +329,12 @@ export const COMPUTING_VARIABLES: AuthoredLesson = {
           "string 80",
           "eighty as a string",
         ],
+      },
+      feedback: {
+        correct:
+          "Tracing each assignment gives '4' → 4 → 8 → '80', so the final value is the string '80'.",
+        incorrect:
+          "Trace the types as well as the values: int('4') gives 4, 4 + 4 gives 8, and str(8) + '0' joins text to give the string '80'. The final value is text, not the number 80.",
       },
     },
     {

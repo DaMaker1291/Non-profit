@@ -548,6 +548,12 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
         "Halves it to get 136 m with the unit.",
       ],
       check: { accepted: ["136 m", "136m"] },
+      feedback: {
+        correct:
+          "The sound travels to the wall and back, so 340 × 0.8 = 272 m is the round trip; the wall is half of that, 136 m.",
+        incorrect:
+          "0.8 s is the time to go to the wall and return, so halve the distance: 340 × 0.8 = 272 m, then 272 ÷ 2 = 136 m. Stopping at 272 m gives twice the distance to the wall.",
+      },
     },
     {
       id: "a2",
@@ -560,6 +566,11 @@ export const PHYSICS_SOUND_ACOUSTICS = defineGapLesson({
         "Divides 340 by 250 to get 1.36 m with the unit.",
       ],
       check: { accepted: ["1.36 m", "1.36m"] },
+      feedback: {
+        correct: "Rearranging v = fλ gives λ = v ÷ f = 340 ÷ 250 = 1.36 m.",
+        incorrect:
+          "Wave speed is v = fλ, so divide speed by frequency: λ = 340 ÷ 250 = 1.36 m. Multiplying 340 by 250 gives a much too large number.",
+      },
     },
     {
       id: "a4",

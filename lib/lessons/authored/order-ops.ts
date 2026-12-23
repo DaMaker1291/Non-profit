@@ -264,6 +264,11 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
         "Gives the result as 7.",
       ],
       check: { accepted: ["7"] },
+      feedback: {
+        correct: "Division comes before addition, so 6 ÷ 2 = 3 and 4 + 3 = 7.",
+        incorrect:
+          "Do the division first: 6 ÷ 2 = 3, then 4 + 3 = 7. Adding first gives 10 ÷ 2 = 5, which breaks the order of operations.",
+      },
     },
     {
       id: "a2",
@@ -288,6 +293,11 @@ export const MATHS_ORDER_OPS: AuthoredLesson = {
         "Multiplies 3 × 4 = 12, then adds 5 to the product to get 17.",
       ],
       check: { accepted: ["17"] },
+      feedback: {
+        correct: "The power comes first: 2² = 4, then 3 × 4 = 12, then 5 + 12 = 17.",
+        incorrect:
+          "Apply the order: powers, then multiplication, then addition. 2² = 4, 3 × 4 = 12, 5 + 12 = 17. Doing 5 + 3 first gives 8 × 4 = 32, and doing 3 × 2 first gives 6² = 36.",
+      },
     },
   ],
 

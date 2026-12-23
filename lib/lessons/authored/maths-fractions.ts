@@ -412,6 +412,12 @@ export const MATHS_FRACTIONS: AuthoredLesson = {
       check: {
         accepted: ["8/12", "eight twelfths", "eight-twelfths"],
       },
+      feedback: {
+        correct:
+          "You multiplied both the numerator and the denominator by 4: two thirds = (2 × 4)/(3 × 4) = 8/12, so the value is unchanged.",
+        incorrect:
+          "A denominator of 12 means multiplying 3 by 4, so the numerator must also be multiplied by 4. Two times 4 is 8, which gives 8/12, not 6/12 or 2/12.",
+      },
     },
     {
       id: "a5",

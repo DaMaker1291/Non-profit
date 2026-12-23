@@ -1066,6 +1066,7 @@ export async function POST(req: Request): Promise<NextResponse> {
           duplicate: !recorded,
           modelAnswer: item.modelAnswer,
           marking: item.marking,
+          ...(item.feedback ? { feedback: item.feedback } : {}),
           ...(structuredGrade
             ? {
                 awarded: structuredGrade.awarded,

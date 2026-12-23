@@ -326,6 +326,12 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       check: {
         accepted: ["x = 2 or x = 5", "x=2 or x=5", "2 or 5", "2, 5"],
       },
+      feedback: {
+        correct:
+          "Factorising gives (x − 2)(x − 5) = 0, so x = 2 or x = 5; checking 2² − 14 + 10 = 0 confirms both.",
+        incorrect:
+          "Find two numbers that multiply to +10 and add to −7: −2 and −5. So (x − 2)(x − 5) = 0 and x = 2 or x = 5. Signs the other way, (x + 2)(x + 5), would give +7x.",
+      },
     },
     {
       id: "a3",
@@ -339,6 +345,12 @@ export const MATHS_QUADRATICS: AuthoredLesson = {
       ],
       check: {
         accepted: ["no real roots", "0 real roots", "zero real roots"],
+      },
+      feedback: {
+        correct:
+          "b² − 4ac = (−4)² − 4 × 1 × 5 = 16 − 20 = −4, which is negative, so there are no real roots.",
+        incorrect:
+          "Substitute a = 1, b = −4 and c = 5 into b² − 4ac: 16 − 20 = −4. A negative discriminant means the parabola never meets the x-axis, so there are no real roots, not two.",
       },
     },
     {

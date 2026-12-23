@@ -58,7 +58,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "heading": "Una secuencia está ordenada y una regla explica el orden.",
       "paragraphs": [
         "Una secuencia es una lista de números en un orden fijo. Cada número es un término. El orden importa: 2, 5, 8 es una secuencia diferente de 8, 5, 2. Una regla de término a término dice cómo pasar de un término al siguiente. En 4, 7, 10, 13 la regla es sumar 3. Los siguientes términos son 16 y 19. En 3, 6, 12, 24 la regla es multiplicar por 2. Los siguientes términos son 48 y 96. El primero es aritmética, porque la diferencia es constante. El segundo es geométrico, porque la razón es constante.",
-        "Escribir la regla con palabras es matemática, no un calentamiento. Una regla que dice sumar 3 predice cada término posterior. Una lista de cuatro términos no predice nada más allá de sí misma. Resta para encontrar la diferencia entre términos. Divide un término por el anterior para encontrar la razón. Las secuencias aritméticas tienen una diferencia común. Las secuencias geométricas tienen una proporción común. Algunas secuencias no son ninguna de las dos cosas. Los números cuadrados 1, 4, 9, 16 tienen diferencias 3, 5, 7. Esas diferencias cambian, por lo que ninguna suma encaja."
+        "Escribir la regla con palabras es matemática, no un calentamiento. Una regla que dice sumar 3 predice cada término posterior. Una lista de cuatro términos no predice nada más allá de sí misma. Resta para encontrar la diferencia entre términos. Divide un término por el anterior para encontrar la razón. Las secuencias aritméticas tienen una diferencia común. Las secuencias geométricas tienen una razón común. Algunas secuencias no son ninguna de las dos cosas. Los números cuadrados 1, 4, 9, 16 tienen diferencias 3, 5, 7. Esas diferencias cambian, por lo que ninguna suma encaja."
       ],
       "taught": {
         "paragraphs": [
@@ -157,12 +157,12 @@ export const SPANISH_LESSON: AuthoredLesson = {
             "why": "Esto da 4, 8, 12, 16, uno menos que cada término. Suma 1 para que coincida con el primer término 5."
           },
           {
-            "text": "4norte - 1",
+            "text": "4n − 1",
             "correct": false,
             "why": "Esto da 3 en n = 1, no 5. El ajuste debe sumar 1, dando 4n + 1."
           },
           {
-            "text": "norte + 4",
+            "text": "n + 4",
             "correct": false,
             "why": "En n = 1 esto da 5, pero en n = 2 da 6 en lugar de 9. El paso debe ser 4, no 1."
           }
@@ -178,7 +178,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "prompt": "Encuentra el enésimo término de 6, 10, 14, 18.",
           "choices": [
             {
-              "text": "4norte + 2",
+              "text": "4n + 2",
               "correct": true,
               "why": "La diferencia es 4, así que empieza con 4n. En n = 1, 4n da 4, así que suma 2 para obtener 6."
             },
@@ -188,12 +188,12 @@ export const SPANISH_LESSON: AuthoredLesson = {
               "why": "Esto da 4, 8, 12, 16, que es dos menos que cada término. La regla es 4n + 2."
             },
             {
-              "text": "4norte − 2",
+              "text": "4n − 2",
               "correct": false,
               "why": "Esto da 2 en n = 1, no 6. En su lugar, suma 2 para obtener 4n + 2."
             },
             {
-              "text": "4norte + 6",
+              "text": "4n + 6",
               "correct": false,
               "why": "En n = 1 esto da 10, no 6. El ajuste necesario es +2, dando 4n + 2."
             }
@@ -205,8 +205,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "heading": "No todas las secuencias son aritméticas",
       "paragraphs": [
-        "Las secuencias geométricas se multiplican por una proporción fija. La secuencia 3, 6, 12, 24 tiene razón 2. Su enésimo término es 3 × 2ⁿ⁻¹. El primer término es 3 y cada posición posterior se duplica una vez más. El exponente es n − 1 porque el primer término aún no se ha duplicado. Una secuencia geométrica puede crecer rápidamente. Su gráfico se curva hacia arriba en lugar de formar una línea recta.",
-        "Las sucesiones cuadráticas tienen una segunda diferencia constante. Para 1, 4, 9, 16 las primeras diferencias son 3, 5, 7. Las segundas diferencias son 2, 2, por lo que la regla tiene un término n². Un alumno que ajuste 4n + algo a una cuadrática no encontrará trabajos constantes. Inspeccione las diferencias primero. Una primera diferencia constante significa aritmética. Una segunda diferencia constante significa cuadrática. Una proporción constante significa geométrica."
+        "Las secuencias geométricas se multiplican por una razón fija. La secuencia 3, 6, 12, 24 tiene razón 2. Su enésimo término es 3 × 2ⁿ⁻¹. El primer término es 3 y cada posición posterior se duplica una vez más. El exponente es n − 1 porque el primer término aún no se ha duplicado. Una secuencia geométrica puede crecer rápidamente. Su gráfico se curva hacia arriba en lugar de formar una línea recta.",
+        "Las sucesiones cuadráticas tienen una segunda diferencia constante. Para 1, 4, 9, 16 las primeras diferencias son 3, 5, 7. Las segundas diferencias son 2, 2, por lo que la regla tiene un término n². Un alumno que ajuste 4n + algo a una cuadrática no encontrará trabajos constantes. Inspeccione las diferencias primero. Una primera diferencia constante significa aritmética. Una segunda diferencia constante significa cuadrática. Una razón constante significa geométrica."
       ],
       "taught": {
         "paragraphs": [
@@ -221,9 +221,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "question": "¿De qué tipo es la secuencia 3, 6, 12, 24?",
         "choices": [
           {
-            "text": "Geométrica con proporción 2.",
+            "text": "Geométrica con razón 2.",
             "correct": true,
-            "why": "Cada término se multiplica por 2: 6 ÷ 3 = 12 ÷ 6 = 24 ÷ 12 = 2, por lo que la relación es constante."
+            "why": "Cada término se multiplica por 2: 6 ÷ 3 = 12 ÷ 6 = 24 ÷ 12 = 2, por lo que la razón es constante."
           },
           {
             "text": "Aritmética con diferencia 3.",
@@ -349,7 +349,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         },
         {
           "move": "Suma 5 a 12 para obtener 17. Comprueba 17 + 5 = 22. El término que falta es 17.",
-          "why": "El término que falta está un paso después de 12, por lo que la diferencia lo da. El próximo trimestre confirma que continúa la misma diferencia."
+          "why": "El término que falta está un paso después de 12, por lo que la diferencia lo da. El término siguiente confirma que continúa la misma diferencia."
         },
         {
           "move": "La diferencia es 5, así que empieza con 5n. En n = 1, 5n = 5 pero el primer término es 2, así que resta 3. La regla es 5n − 3. Comprueba n = 4: 5 × 4 − 3 = 17.",
@@ -374,7 +374,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "id": "m2",
       "belief": "Una secuencia que crece rápidamente es aritmética si las diferencias parecen un patrón.",
       "whyItFails": "Las sucesiones aritméticas tienen una primera diferencia constante. La secuencia 3, 6, 12, 24 tiene diferencias 3, 6 y 12. Esas no son constantes. Su razón es 2 cada vez, por lo que es geométrica. Sumar para ajustar los espacios predeciría 36 a continuación. La regla da 48.",
-      "correction": "Pruebe las diferencias y las proporciones. Una diferencia constante significa aritmética. Una proporción constante significa geométrica. Si ninguna de las dos es constante, busque una cuadrática o de otro tipo.",
+      "correction": "Pruebe las diferencias y las razones. Una diferencia constante significa aritmética. Una razón constante significa geométrica. Si ninguna de las dos es constante, busque una cuadrática o de otro tipo.",
       "contrast": {
         "wrong": "3, 6, 12, 24 suma cantidades crecientes, por lo que es aritmética",
         "right": "3, 6, 12, 24 se multiplica por 2 cada vez, por lo que es geométrico"
@@ -384,7 +384,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "id": "m3",
       "belief": "El décimo término surge de sustituir el valor del término en la regla, no su posición.",
       "whyItFails": "La entrada a una regla de enésimo término es la posición, no el término. Para 4n + 1, el décimo término es 4 × 10 + 1 = 41. Sustituyendo 41 se obtiene 165, que es el término en la posición 41. La confusión invierte la dirección de la regla.",
-      "correction": "Decide si el número que tienes es un puesto o un término. Para encontrar un término, sustituya su posición por n. Para encontrar una posición, resuelve la regla igual a ese término.",
+      "correction": "Decide si el número que tienes es una posición o un término. Para encontrar un término, sustituya su posición por n. Para encontrar una posición, resuelve la regla igual a ese término.",
       "contrast": {
         "wrong": "el décimo término de 4n + 1 es 4(41) + 1 = 165",
         "right": "el décimo término es 4(10) + 1 = 41"
@@ -396,9 +396,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "id": "p1",
       "prompt": "Encuentra el enésimo término de 6, 10, 14, 18. Úsalo para encontrar el vigésimo término.",
       "hint": "La diferencia común es 4, así que empieza con 4n. Compare 4n en n = 1 con el primer término. Luego ajuste.",
-      "answer": "4norte + 2; el término 20 es 4 × 20 + 2 = 82",
+      "answer": "4n + 2; el término 20 es 4 × 20 + 2 = 82",
       "feedback": {
-        "correct": "The difference gave the coefficient. The first term gave the adjustment. Substituting n = 20 gave the distant term without listing it.",
+        "correct": "La diferencia dio el coeficiente y el primer término dio el ajuste. Al sustituir n = 20 obtuviste el término lejano sin escribir la lista.",
         "incorrect": "La diferencia es 4, pero 4n da 4 en n = 1. Entonces la regla es 4n + 2. El término 20 es 82, no 80. El ajuste se aplica en todas las posiciones."
       }
     },
@@ -408,7 +408,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "Divida un término por el término anterior. Si la razón es constante, multiplica el último término por él dos veces.",
       "answer": "162 y 486, porque la razón común es 3",
       "feedback": {
-        "correct": "You tested the ratio, not the difference. That recognised a geometric sequence, and you applied the multiplier twice.",
+        "correct": "Comprobaste la razón y no la diferencia. Así reconociste una secuencia geométrica y aplicaste el multiplicador dos veces.",
         "incorrect": "Los términos se multiplican por 3 cada vez. 6 ÷ 2 = 3, 18 ÷ 6 = 3 y 54 ÷ 18 = 3. Los siguientes términos son 162 y 486, no 58 y 62."
       }
     },
@@ -416,9 +416,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "id": "p3",
       "prompt": "Encuentra el enésimo término de 10, 16, 22, 28. Úsalo para encontrar el término 50.",
       "hint": "La diferencia común es 6, así que empieza con 6n. Compare 6n en n = 1 con el primer término. Luego ajuste.",
-      "answer": "6norte + 4; el término 50 es 6 × 50 + 4 = 304",
+      "answer": "6n + 4; el término 50 es 6 × 50 + 4 = 304",
       "feedback": {
-        "correct": "The difference gave the coefficient. The first term gave the adjustment. Substituting n = 50 reached the distant term directly.",
+        "correct": "La diferencia dio el coeficiente y el primer término dio el ajuste. Al sustituir n = 50 llegaste directamente al término lejano.",
         "incorrect": "La diferencia es 6 y 6n da 6 en n = 1. Entonces la regla es 6n + 4. El término quincuagésimo es 304, no 300."
       }
     }
@@ -437,6 +437,10 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "accepted": [
           "58"
         ]
+      },
+      "feedback": {
+        "correct": "Sustituiste n = 12 en 5n − 2: 5 × 12 − 2 = 60 − 2 = 58.",
+        "incorrect": "El duodécimo término usa n = 12, no n = 10: 5 × 12 − 2 = 60 − 2 = 58. Multiplicar 5 por 10 y restar 2 da 48, que es el décimo término."
       }
     },
     {
@@ -456,13 +460,17 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "prompt": "Encuentra el siguiente término de 80, 40, 20, 10.",
       "modelAnswer": "5",
       "marking": [
-        "Reconoce la proporción común de 1/2 en lugar de una diferencia constante.",
+        "Reconoce la razón común de 1/2 en lugar de una diferencia constante.",
         "Multiplica 10 por 1/2 para obtener 5."
       ],
       "check": {
         "accepted": [
           "5"
         ]
+      },
+      "feedback": {
+        "correct": "Cada término es la mitad del anterior: la razón es 1/2, así que 10 ÷ 2 = 5.",
+        "incorrect": "La secuencia no resta una cantidad fija: cada término es la mitad del anterior. La razón es 1/2, así que 10 ÷ 2 = 5, y no se obtiene restando una diferencia como 10 − 5."
       }
     }
   ],
@@ -470,7 +478,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "t1",
       "prompt": "Un patrón de mosaico utiliza 5 mosaicos en la figura 1, 8 mosaicos en la figura 2 y 11 mosaicos en la figura 3. Encuentre la regla del enésimo término para el número de mosaicos. Úselo para la figura 20. Encuentre la primera figura que use más de 100 mosaicos.",
-      "whyItTransfers": "El alumno tiene que pasar de un patrón de crecimiento visual a una secuencia aritmética, luego usar la regla en dos direcciones: hacia adelante hasta una figura distante y hacia atrás para encontrar qué posición cruza primero un límite. La última pregunta no puede responderse continuando con la lista, razón por la cual la regla de posición a mandato es la herramienta.",
+      "whyItTransfers": "El alumno tiene que pasar de un patrón de crecimiento visual a una secuencia aritmética, luego usar la regla en dos direcciones: hacia adelante hasta una figura distante y hacia atrás para encontrar qué posición cruza primero un límite. La última pregunta no puede responderse continuando con la lista, razón por la cual la regla de posición a término es la herramienta.",
       "answer": "La diferencia común es 3, por lo que la regla es 3n + 2: en n = 1, 3n es 3 y la primera cifra tiene 5, por lo que el ajuste es +2. La figura 20 tiene 3 × 20 + 2 = 62 mosaicos. Para más de 100, resuelve 3n + 2 > 100, entonces 3n > 98 y n > 32,67; la primera posición completa es n = 33, con 3 × 33 + 2 = 101 fichas. La figura 32 tiene 98 mosaicos, por lo que la figura 33 es la primera en superar los 100.",
       "marking": [
         "Encuentra la diferencia común 3 y escribe 3n + 2, comparándola con al menos una cifra.",
@@ -522,7 +530,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     },
     {
       "need": "colour-vision",
-      "alternative": "Tanto la tabla como el gráfico se describen por sus valores y su diferencia o proporción constante, por lo que ningún patrón depende únicamente del color."
+      "alternative": "Tanto la tabla como el gráfico se describen por sus valores y su diferencia o razón constante, por lo que ningún patrón depende únicamente del color."
     }
   ],
   "provenance": [
