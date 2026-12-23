@@ -68,7 +68,7 @@ export const MATHS_TAUGHT: Record<string, TaughtLesson> = {
         heading: "A fraction is one number on a line",
         paragraphs: [
           "Every fraction sits at one point on the number line. The point 3/4 is between 0 and 1, nearer to 1. A fraction with a numerator larger than its denominator is an improper fraction. Seven quarters is improper and sits beyond 1. Writing it as one whole and three quarters gives a mixed number.",
-          "To test a fraction against one half, double the numerator and compare the result with the denominator. For 3/8, doubling 3 gives 6, which is less than 8, so 3/8 is below one half. This works when the denominator is positive, and it gives a quick check before converting fractions to compare them.",
+          "To test a fraction against one half, double the numerator and compare the result with the denominator. For 3/8, doubling 3 gives 6, which is less than 8, so 3/8 is below one half. This works when the denominator is positive, and it gives a quick check before converting fractions to compare them. To add fractions with the same denominator, add only the top numbers. One half plus one half is two halves, which is one whole, not two quarters, because the pieces stay the same size.",
         ],
         keyTerms: ["improper fraction", "mixed number", "number line"],
         question: "Which mixed number is equal to 7/4?",

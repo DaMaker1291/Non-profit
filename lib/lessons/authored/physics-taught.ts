@@ -792,7 +792,7 @@ export const PHYSICS_TAUGHT: Record<string, TaughtLesson> = {
           "A longitudinal wave oscillates along the direction of travel. Sound is longitudinal. Its air particles move back and forth along the line the wave takes. That motion makes compressions and rarefactions.",
           "A compression is a patch of squeezed air. A rarefaction is a patch of spread-out air. The two patches travel forward together.",
           "The two labels describe the geometry, not the material. Water surface waves are mostly transverse. Sound in air is longitudinal. An earthquake makes both kinds at once.",
-          "A learner may label a wave by what it travels through. That learner will misclassify the wave after it changes medium. The label belongs to the motion. Ask which way the oscillation points. Then compare that with the way the wave travels.",
+          "A learner may label a wave by what it travels through. That learner will misclassify the wave after it changes medium. The label belongs to the motion. Ask which way the oscillation points. Then compare that with the way the wave travels. Sound needs a medium: it travels by making particles oscillate, and a vacuum has no particles. Light is an electromagnetic wave and needs no medium, so light crosses a vacuum.",
         ],
         keyTerms: ["transverse wave", "longitudinal wave", "compression", "rarefaction"],
         question: "Sound travels through air. Which description is correct?",

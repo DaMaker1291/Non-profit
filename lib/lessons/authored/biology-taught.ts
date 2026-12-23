@@ -13,7 +13,7 @@ export const BIOLOGY_TAUGHT: Record<string, TaughtLesson> = {
         paragraphs: [
           "Photosynthesis takes in carbon dioxide and water. It uses energy from light. It builds glucose and releases oxygen. The word equation says all of this in one line: carbon dioxide plus water gives glucose plus oxygen.",
           "The balanced symbol equation uses six of each: 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. The reaction happens inside chloroplasts. A chloroplast holds chlorophyll, the green pigment that absorbs light.",
-          "A root cell has no chloroplasts, so a root cannot make its own sugar. Roots depend on the leaves above them. Oxygen leaves the plant as a gas, and the oxygen comes from splitting water, not from carbon dioxide.",
+          "A root cell has no chloroplasts, so a root cannot make its own sugar. Roots depend on the leaves above them. Oxygen leaves the plant as a gas, and the oxygen comes from splitting water, not from carbon dioxide. Carbon dioxide enters a leaf through tiny openings called stomata. Water reaches the leaf from the roots through tubes called xylem.",
         ],
         keyTerms: ["photosynthesis", "chloroplast", "chlorophyll", "glucose"],
         question: "Where does photosynthesis happen?",
