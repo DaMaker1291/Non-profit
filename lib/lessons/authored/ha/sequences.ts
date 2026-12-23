@@ -66,9 +66,9 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "A cikin 4, 7, 10, 13 ka'idar tana ƙara 3, don haka sharuɗɗan na gaba sune 16 da 19; wannan jeri ne na lissafi tare da bambancin gama gari. A cikin 3, 6, 12, 24 ana ninka ƙa'idar ta 2, don haka sharuɗɗan na gaba sune 48 da 96; wannan jeri ne na geometric tare da rabo gama gari. A cikin 1, 4, 9, 16 bambance-bambancen sune 3, 5 da 7, don haka babu wata doka da ta dace."
         ],
         "keyTerms": [
-          "term",
-          "bambanci gama gari",
-          "gama gari rabo"
+          "ajali",
+          "bambancin gama gari",
+          "rabo gama gari"
         ],
         "question": "Menene lokaci na gaba a cikin 4, 7, 10, 13?",
         "choices": [
@@ -140,9 +140,9 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "Don 5, 9, 13, 17 bambancin gama gari shine 4, don haka dokar ta fara da 4n. A n = 1, 4n yana ba da 4 amma kalmar farko ita ce 5, don haka ƙara 1: kalmar nth ita ce 4n + 1. Ƙididdigar n shine bambancin gama gari saboda kowane mataki a matsayi yana ƙara ƙarin kwafin wannan bambanci; akai-akai yana daidaita lokacin farko."
         ],
         "keyTerms": [
-          "position",
-          "nth term",
-          "coefficient"
+          "matsayi",
+          "kalmar nth",
+          "ƙididdiga"
         ],
         "question": "Nemo zangon n na 5, 9, 13, 17.",
         "choices": [
@@ -205,17 +205,17 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "heading": "Ba kowane jeri ne na lissafi ba",
       "paragraphs": [
-        "Matsalolin Geometric suna ninka ta hanyar ƙayyadaddun rabo. Jerin 3, 6, 12, 24 yana da rabo 2. Its nth term is 3 × 2ⁿ⁻¹. Kalmar farko ita ce 3 kuma kowane matsayi na baya ya ninka sau ɗaya. Ƙa'idar ita ce n - 1 saboda kalmar farko ba a ninka sau biyu ba tukuna. Jeri na geometric na iya girma da sauri. Jadawalin sa yana karkata zuwa sama maimakon samar da madaidaiciyar layi.",
+        "Matsalolin Geometric suna ninka ta hanyar ƙayyadaddun rabo. Jerin 3, 6, 12, 24 yana da rabo 2. Kalmar nth ita ce 3 × 2ⁿ⁻¹. Kalmar farko ita ce 3 kuma kowane matsayi na baya ya ninka sau ɗaya. Ƙa'idar ita ce n - 1 saboda kalmar farko ba a ninka sau biyu ba tukuna. Jeri na geometric na iya girma da sauri. Jadawalin sa yana karkata zuwa sama maimakon samar da madaidaiciyar layi.",
         "Jeri-hudu suna da bambanci na biyu akai-akai. Don 1, 4, 9, 16 bambance-bambancen farko sune 3, 5, 7. Bambance-bambancen na biyu shine 2, 2, don haka ƙa'idar tana riƙe da kalmar n². Ɗalibin da ya dace da 4n + wani abu zuwa mai ƙididdigewa ba zai sami ayyuka akai-akai ba. Duba bambance-bambancen farko. Bambancin farko koyaushe yana nufin lissafi. Bambanci na biyu akai-akai yana nufin quadratic. Matsakaicin ma'auni na dindindin yana nufin geometric."
       ],
       "taught": {
         "paragraphs": [
-          "Jeri na geometric yana ninka ta hanyar ƙayyadaddun rabo. A cikin 3, 6, 12, 24 rabon shine 2, don haka kalmar nth shine 3 × 2ⁿ¹. Ƙa'idar ita ce n - 1 saboda ba a ninka kalmar farko ba tukuna; dubawa n = 4 yana bada 3 × 2³ = 24.",
+          "Jeri na geometric yana ninka ta hanyar ƙayyadaddun rabo. A cikin 3, 6, 12, 24 rabon shine 2, don haka kalmar nth shine 3 × 2ⁿ⁻¹. Ƙa'idar ita ce n - 1 saboda ba a ninka kalmar farko ba tukuna; dubawa n = 4 yana bada 3 × 2³ = 24.",
           "Jeri huɗu yana da bambanci na biyu akai-akai. Don 1, 4, 9, 16 bambance-bambancen farko sune 3, 5, 7, kuma bambance-bambance na biyu shine 2, 2, don haka ƙa'idar ta ƙunshi kalmar n². Bincika bambance-bambance da ma'auni na farko: bambancin farko na farko yana nufin lissafi, bambanci na biyu akai-akai yana nufin ma'auni, kuma ma'auni na yau da kullum yana nufin geometric."
         ],
         "keyTerms": [
-          "jerin gwano",
-          "jerin hudu",
+          "jeri na geometric",
+          "jeri huɗu",
           "bambanci na biyu"
         ],
         "question": "Jerin 3, 6, 12, 24 wane irin ne?",
