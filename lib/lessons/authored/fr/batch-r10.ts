@@ -9,6 +9,7 @@ import { FRENCH_LESSON as Rounding_L, FRENCH_TITLE as Rounding_L_TITLE } from ".
 import { FRENCH_LESSON as Proportion_L, FRENCH_TITLE as Proportion_L_TITLE } from "./proportion";
 import { FRENCH_LESSON as Ratio_L, FRENCH_TITLE as Ratio_L_TITLE } from "./ratio";
 import { FRENCH_LESSON as Division_L, FRENCH_TITLE as Division_L_TITLE } from "./division";
+import { FRENCH_LESSON as Sequences_L, FRENCH_TITLE as Sequences_L_TITLE } from "./sequences";
 
 // Added lesson translations (round 3). Each file is a machine draft in the language of
 // its folder. No native teacher has reviewed them.
@@ -23,6 +24,7 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Standard_Form_L,
   Inequalities_L,
   Simultaneous_L,
+  Sequences_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {
@@ -35,4 +37,5 @@ export const R10_TITLES: Readonly<Record<string, string>> = {
   "standard-form": Standard_Form_L_TITLE,
   "inequalities": Inequalities_L_TITLE,
   "simultaneous": Simultaneous_L_TITLE,
+  "sequences": Sequences_L_TITLE,
 };
