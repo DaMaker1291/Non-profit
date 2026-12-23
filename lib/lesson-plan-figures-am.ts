@@ -298,6 +298,22 @@ export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "የኳድራቲክ ኩርባው y = x² − 4x + 3 እና መስመሩ y = x − 1። በሁለት ነጥቦች ይገናኛሉ፣ እነሱም (1, 0) እና (4, 3) ናቸው። ሁለቱም ነጥቦች ለሁለቱም እኩልታዎች ትክክል ስለሆኑ፣ መልሱ የሁለት ጥንድ ነጥቦች ስብስብ ነው።"
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "የf(x) = 2x + 1 በ x እና f(x) ላይ ተስሏል። በ x = 2 ውጤቱ 5 ነው. እያንዳንዱ ግብአት በመስመሩ ላይ በትክክል አንድ ነጥብ አለው, ይህም ደንቡን ተግባራዊ የሚያደርገው ነው."
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "የቀኝ ትሪያንግል እግሮች 3 እና 4 እና hypotenuse 5. በተሰየመው አንግል ላይ ቆሞ ፣ ተቃራኒው ጎን 3 እና የተጠጋው ጎን 4 ነው። የዚያ አንግል ታንጀንት 3/4 ነው።"
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "የአንድ አንግል ሳይን እና ኮሳይን ሁለት ግራፎች። በ sinθ = cosθ ይሻገራሉ። በመጀመሪያ ሩብ ውስጥ በ 45 ° ላይ ይከሰታል. መሻገሪያው ሁለቱም እሴቶች እኩል የሆኑበት አንግል ነው። በእያንዳንዱ 360° መዞር አንድ መሻገሪያ አለ።"
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "አንድ ኮርድ AB ከሁለቱ ራዲየስ ወደ A እና B. በማዕከሉ O ላይ ያለው አንግል 2θ ምልክት ተደርጎበታል። በ C ላይ ያለው አንግል፣ በተመሳሳይ ቅስት ላይ፣ θ. ማዕከላዊው አንግል በዳርቻው ላይ ሁለት እጥፍ ነው."
+  },
 };
 
 export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

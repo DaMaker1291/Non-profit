@@ -596,6 +596,22 @@ export const SPANISH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "La curva y = x² − 4x + 3 y la recta y = x − 1. Se cortan en dos puntos, (1, 0) y (4, 3). Ambos puntos satisfacen ambas ecuaciones, por lo que la solución es el par de puntos."
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "La gráfica de f(x) = 2x + 1 dibujada contra x y f(x). En x = 2 la salida es 5. Cada entrada tiene exactamente un punto en la recta, que es lo que hace que la regla sea una función."
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Un triángulo rectángulo con catetos 3 y 4 e hipotenusa 5. Parado en el ángulo marcado, el lado opuesto es 3 y el lado adyacente es 4. La tangente de ese ángulo es 3/4."
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "Dos gráficas del seno y coseno del mismo ángulo. Se cruzan donde sinθ = cosθ. Eso sucede a 45° en el primer cuadrante. El cruce es el ángulo donde ambos valores son iguales. Hay un cruce en cada giro de 360°."
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "Una cuerda AB con los dos radios hacia A y B. El ángulo en el centro O está marcado como 2θ. El ángulo en C, en el mismo arco, está marcado con θ. El ángulo central es el doble del ángulo en el borde."
+  },
 };
 
 export function spanishPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

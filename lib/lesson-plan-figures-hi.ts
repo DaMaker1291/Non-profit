@@ -297,6 +297,22 @@ export const HINDI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "वक्र y = x² − 4x + 3 और रेखा y = x − 1। ये दो बिंदुओं, (1, 0) और (4, 3) पर मिलते हैं। दोनों बिंदु दोनों समीकरणों को संतुष्ट करते हैं, इसलिए उत्तर जोड़ों का युग्म है।"
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "x और f(x) के विरुद्ध f(x) = 2x + 1 का ग्राफ खींचा गया है। x = 2 पर आउटपुट 5 है। प्रत्येक इनपुट की रेखा पर बिल्कुल एक बिंदु होता है, जो नियम को एक फ़ंक्शन बनाता है।"
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "पैर 3 और 4 और कर्ण 5 वाला एक समकोण त्रिभुज। चिह्नित कोण पर खड़े होकर, विपरीत भुजा 3 और आसन्न भुजा 4 है। उस कोण की स्पर्श रेखा 3/4 है।"
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "एक ही कोण की ज्या और कोज्या के दो ग्राफ़। वे वहां पार करते हैं जहां synθ = cosθ। यह प्रथम चतुर्थांश में 45° पर होता है। क्रॉसिंग वह कोण है जहां दोनों मान बराबर होते हैं। प्रत्येक 360° मोड़ में एक क्रॉसिंग होती है।"
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "A और B की दो त्रिज्याओं वाली एक जीवा AB। केंद्र O पर कोण 2θ अंकित है। उसी चाप पर C पर कोण θ अंकित है। केंद्र का कोण किनारे के कोण का दोगुना है।"
+  },
 };
 
 export function hindiPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

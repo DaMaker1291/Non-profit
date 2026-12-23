@@ -596,6 +596,22 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "A curva y = x² − 4x + 3 e a reta y = x − 1. Elas se encontram em dois pontos, (1, 0) e (4, 3). Ambos os pontos satisfazem as duas equações, portanto a resposta é o par de pares."
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "O gráfico de f(x) = 2x + 1 desenhado contra x e f(x). Em x = 2 a saída é 5. Cada entrada tem exatamente um ponto na reta, que é o que torna a regra uma função."
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Um triângulo retângulo com catetos 3 e 4 e hipotenusa 5. Estando no ângulo marcado, o lado oposto é 3 e o lado adjacente é 4. A tangente desse ângulo é 3/4."
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "Dois gráficos do seno e cosseno do mesmo ângulo. Eles se cruzam onde sinθ = cosθ. Isso acontece a 45° no primeiro quadrante. O cruzamento é o ângulo onde ambos os valores são iguais. Há uma travessia em cada volta de 360°."
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "Uma corda AB com os dois raios para A e B. O ângulo no centro O é marcado como 2θ. O ângulo em C, no mesmo arco, é marcado como θ. O ângulo central é o dobro do ângulo na borda."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

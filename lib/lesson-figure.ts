@@ -345,6 +345,18 @@ export type LessonFigureSpec =
       kind: "vertical-line";
       /** The x-value of the vertical test line. Positive, so x = y² cuts twice. */
       readonly probe: number;
+      /** Optional translated words for the computed verdict. Omitted means English. */
+      readonly labels?: {
+        readonly cuts?: string;
+        readonly once?: string;
+        readonly twice?: string;
+        readonly times?: string;
+        readonly isFunction?: string;
+        readonly notFunction?: string;
+        /** Whole translated verdict for the passing panel, e.g. "coupe une fois · une fonction". */
+        readonly passText?: string;
+        readonly failText?: string;
+      };
     }
   | {
       /** A RIGHT TRIANGLE LABELLED FROM A CHOSEN ACUTE ANGLE.
@@ -354,6 +366,12 @@ export type LessonFigureSpec =
        * touches it. The marked acute angle is the left-hand one; a mirrored
        * variant would need its own label room outside the frame. */
       kind: "right-triangle";
+      /** Optional translated side names. Omitted means English. */
+      readonly labels?: {
+        readonly adjacent?: string;
+        readonly opposite?: string;
+        readonly hypotenuse?: string;
+      };
     }
   /** AN AREA MODEL. The authored lesson's "four regions" paragraph used to be
    *  followed by an equation and no rectangle, which is a description of a
@@ -1037,7 +1055,8 @@ export function verticalLineLayout(spec: Extract<LessonFigureSpec, { kind: "vert
       crossings.sort((a, b) => a.y - b.y);
     }
     const count = crossings.length;
-    const countWord = count === 1 ? "once" : count === 2 ? "twice" : `${count} times`;
+    const words = spec.labels ?? {};
+    const countWord = count === 1 ? (words.once ?? "once") : count === 2 ? (words.twice ?? "twice") : `${count} ${words.times ?? "times"}`;
     const passes = count === 1;
     const probeLabelX = px(probe) + 6;
     // Accepted probes can sit near the right edge (up to x = 2). Put that
@@ -1057,7 +1076,7 @@ export function verticalLineLayout(spec: Extract<LessonFigureSpec, { kind: "vert
       },
       crossings,
       result: {
-        text: `cuts ${countWord} · ${passes ? "a function" : "not a function"}`,
+        text: passes ? (words.passText ?? `${words.cuts ?? "cuts"} ${countWord} · ${words.isFunction ?? "a function"}`) : (words.failText ?? `${words.cuts ?? "cuts"} ${countWord} · ${words.notFunction ?? "not a function"}`),
         x: VLINE_W / 2,
         y: plot.y + plot.h + 24,
         passes,
@@ -1127,8 +1146,9 @@ export interface RightTriangleLessonLayout {
 }
 
 export function rightTriangleLessonLayout(
-  _spec: Extract<LessonFigureSpec, { kind: "right-triangle" }>,
+  spec: Extract<LessonFigureSpec, { kind: "right-triangle" }>,
 ): RightTriangleLessonLayout {
+  const words = spec.labels ?? {};
   const a = { x: RTRI_LEFT, y: RTRI_BASE_Y };
   const b = { x: RTRI_RIGHT, y: RTRI_BASE_Y };
   const c = { x: b.x, y: RTRI_TOP };
@@ -1152,11 +1172,11 @@ export function rightTriangleLessonLayout(
     },
     sides: {
       adjacent: {
-        label: "adjacent", x: adjacentMid.x, y: RTRI_BASE_Y + 26, anchor: "middle",
+        label: words.adjacent ?? "adjacent", x: adjacentMid.x, y: RTRI_BASE_Y + 26, anchor: "middle",
         x1: a.x, y1: a.y, x2: b.x, y2: b.y,
       },
       opposite: {
-        label: "opposite",
+        label: words.opposite ?? "opposite",
         // Four units, not eight: the name keeps a real margin at the signed-in
         // lesson's 174px card while still starting outside the marked side.
         x: b.x + 4,
@@ -1165,7 +1185,7 @@ export function rightTriangleLessonLayout(
         x1: b.x, y1: b.y, x2: c.x, y2: c.y,
       },
       hypotenuse: {
-        label: "hypotenuse",
+        label: words.hypotenuse ?? "hypotenuse",
         x: hypotenuseMid.x - 8,
         y: hypotenuseMid.y - 8,
         anchor: "end",

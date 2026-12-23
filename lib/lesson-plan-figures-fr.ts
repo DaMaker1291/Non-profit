@@ -596,6 +596,22 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "La courbe y = x² − 4x + 3 et la droite y = x − 1. Elles se coupent en deux points, (1, 0) et (4, 3). Ces deux points satisfont les deux équations, donc la solution est l'ensemble de ces deux couples."
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "Le graphique de f(x) = 2x + 1 tracé par rapport à x et f(x). À x = 2, la sortie est 5. Chaque entrée a exactement un point sur la ligne, ce qui fait de la règle une fonction."
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Un triangle rectangle avec les pattes 3 et 4 et l'hypoténuse 5. Debout à l'angle marqué, le côté opposé est 3 et le côté adjacent est 4. La tangente de cet angle est 3/4."
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "Deux graphiques du sinus et du cosinus du même angle. Ils se croisent où sinθ = cosθ. Cela se produit à 45° dans le premier quadrant. Le croisement est l'angle où les deux valeurs sont égales. Il y a un croisement dans chaque virage à 360°."
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "Une corde AB avec les deux rayons vers A et B. L'angle au centre O est noté 2θ. L'angle en C, sur le même arc, est noté θ. L'angle au centre est le double de l'angle au bord."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

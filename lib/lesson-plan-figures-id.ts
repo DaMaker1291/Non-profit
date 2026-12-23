@@ -596,6 +596,22 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "Kurva y = x² − 4x + 3 dan garis y = x − 1. Keduanya berpotongan di dua titik, (1, 0) dan (4, 3). Kedua titik tersebut memenuhi kedua persamaan, jadi jawabannya adalah pasangan dari pasangan tersebut."
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "Grafik f(x) = 2x + 1 digambarkan terhadap x dan f(x). Pada x = 2 keluarannya adalah 5. Setiap masukan mempunyai tepat satu titik pada garis, yang menjadikan aturan tersebut berfungsi."
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Segitiga siku-siku dengan kaki 3 dan 4 serta sisi miring 5. Berdiri pada sudut yang diberi tanda, sisi yang berhadapan adalah 3 dan sisi yang berdekatan adalah 4. Garis singgung sudut tersebut adalah 3/4."
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "Dua grafik sinus dan kosinus sudut yang sama. Mereka melintasi tempat sinθ = cosθ. Itu terjadi pada 45° di kuadran pertama. Persimpangan adalah sudut dimana kedua nilai sama besar. Ada satu penyeberangan di setiap putaran 360°."
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "Tali busur AB dengan dua jari-jari ke A dan B. Sudut di pusat O ditandai 2θ. Sudut di C, pada busur yang sama, ditandai dengan θ. Sudut tengahnya dua kali sudut tepinya."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

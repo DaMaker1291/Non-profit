@@ -600,6 +600,22 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "Đồ thị của parabol y = x² − 4x + 3 và đường thẳng y = x − 1. Chúng cắt nhau tại hai điểm là (1, 0) và (4, 3). Cả hai điểm này đều thỏa mãn cả hai phương trình, nên nghiệm là các cặp giá trị."
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "Vẽ đồ thị của f(x) = 2x + 1 theo x và f(x). Tại x = 2 thì đầu ra là 5. Mỗi đầu vào có chính xác một điểm trên đường thẳng, điều này làm cho quy tắc trở thành một hàm."
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Một tam giác vuông có hai chân 3 và 4 và cạnh huyền 5. Đứng ở góc đã đánh dấu thì cạnh đối diện là 3, cạnh kề là 4. Tiếp tuyến của góc đó là 3/4."
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "Hai đồ thị sin và cos giống nhau. Chúng giao nhau ở nơi sinθ = cosθ. Điều đó xảy ra ở 45° trong góc phần tư thứ nhất. Điểm giao nhau là góc mà cả hai giá trị đều bằng nhau. Có một lối đi qua mỗi vòng 360°."
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "Dây cung AB có hai bán kính là A và B. Góc ở tâm O được đánh dấu là 2θ. Góc tại C trên cùng một cung được ký hiệu là θ. Góc ở tâm gấp đôi góc ở cạnh."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

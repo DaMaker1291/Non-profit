@@ -297,6 +297,22 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "المنحنى y = x² − 4x + 3 والمستقيم y = x − 1. يتقاطعان عند نقطتين هما (1, 0) و (4, 3). تحقق هاتان النقطتان كلتا المعادلتين، لذا الحل هو زوجا الإحداثيات."
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "الرسم البياني لـ f(x) = 2x + 1 مرسوم مقابل x وf(x). عند x = 2 يكون الناتج 5. كل مدخل له نقطة واحدة بالضبط على السطر، وهو ما يجعل القاعدة دالة."
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "مثلث قائم الزاوية له أرجل 3 و 4 ووتر 5. عند الوقوف عند الزاوية المحددة، يكون الضلع المقابل 3 والضلع المجاور 4. ظل تلك الزاوية هو 3/4."
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "رسمان بيانيان لجيب وجيب التمام للزاوية نفسها. يعبرون حيث sinθ = cosθ. يحدث ذلك عند 45 درجة في الربع الأول. التقاطع هو الزاوية التي تكون فيها القيمتان متساويتان. يوجد معبر واحد في كل دورة 360 درجة."
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "وتر AB مع نصفي قطرين إلى A وB. الزاوية في المركز O محددة بـ 2θ. الزاوية عند C، على نفس القوس، مُشار إليها بـ θ. الزاوية المركزية هي ضعف الزاوية عند الحافة."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -297,6 +297,22 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "Mkondo wa mraba y = x² − 4x + 3 na mstari y = x − 1. Zinagongana katika pointi mbili, (1, 0) na (4, 3). Pointi zote mbili zinatimiza milinganyo yote miwili, kwa hivyo jibu ni jozi ya jozi."
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "Grafu ya f(x) = 2x + 1 iliyochorwa dhidi ya x na f(x). Saa x = 2 pato ni 5. Kila pembejeo ina nukta moja haswa kwenye mstari, ambayo ndiyo inafanya sheria kuwa kazi."
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Pembetatu ya kulia yenye miguu 3 na 4 na hypotenuse 5. Imesimama kwenye pembe iliyopangwa, upande wa kinyume ni 3 na upande wa karibu ni 4. Tangent ya angle hiyo ni 3/4."
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "Grafu mbili za sine na kosine ya pembe sawa. Wanavuka pale sinθ = cosθ. Hiyo hutokea kwa 45 ° katika roboduara ya kwanza. Kuvuka ni pembe ambayo maadili yote mawili ni sawa. Kuna kivuko kimoja katika kila zamu ya 360°."
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "Chord AB yenye radii mbili hadi A na B. Pembe iliyo katikati O imewekwa alama 2θ. Pembe ya C, kwenye safu sawa, imewekwa alama θ. Pembe ya kati ni pembe mara mbili kwenye ukingo."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

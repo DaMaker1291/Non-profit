@@ -298,6 +298,22 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "Karkatacciyar layin y = x² − 4x + 3 da kuma madaidaicin layi y = x − 1. Sun haɗu a wurare biyu, (1, 0) da (4, 3). Duk wuraren biyu suna dacewa da daidaitattun biyu, don haka amsar ita ce ma'auratan ma'aurata."
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "Hoton f(x) = 2x + 1 da aka zana akan x da f(x). A x = 2 abin da ake fitarwa shine 5. Kowane shigarwa yana da maki ɗaya daidai akan layi, wanda shine abin da ke sa ƙa'idar aiki."
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Dama triangle tare da ƙafafu 3 da 4 da hypotenuse 5. Tsaye a kusurwa mai alama, gefen kishiyar shine 3 kuma gefen kusa shine 4. Tangent na wannan kusurwa shine 3/4."
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "Hotuna biyu na sine da cosine na kwana ɗaya. Suna ketare inda sinθ = cosθ. Wannan yana faruwa a 45° a cikin kwatancin farko. Ketare ita ce kwana inda duka dabi'u suke daidai. Akwai ketare guda ɗaya a kowane juyi 360°."
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "Ƙaƙwalwar AB mai radiyo guda biyu zuwa A da B. An yiwa kusurwar dake tsakiyar O alama 2θ. Kusurwar da ke C, akan baka guda, ana yiwa alama θ. Matsakaicin kusurwa sau biyu ne a gefen."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

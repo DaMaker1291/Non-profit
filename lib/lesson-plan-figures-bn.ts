@@ -298,6 +298,22 @@ export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
     "caption": "y = x² − 4x + 3 বক্ররেখা এবং y = x − 1 সরলরেখা। এরা দুটি বিন্দুতে মিলিত হয়, (1, 0) এবং (4, 3)। উভয় বিন্দুই সমীকরণ দুটিকে সিদ্ধ করে, তাই উত্তর হলো জোড়া জোড়া মান।"
   },
+  "functions": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":12,"xLabel":"x","yLabel":"f(x)","lines":[{"from":[0,1],"to":[5,11],"label":"f(x) = 2x + 1"}]},
+    "caption": "x এবং f(x) এর বিপরীতে আঁকা f(x) = 2x + 1 এর গ্রাফ। x = 2 এ আউটপুট হল 5। প্রতিটি ইনপুটের লাইনে ঠিক একটি বিন্দু থাকে, যা নিয়মটিকে একটি ফাংশন করে।"
+  },
+  "trig-ratios": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "পা 3 এবং 4 এবং কর্ণ 5 সহ একটি সমকোণী ত্রিভুজ। চিহ্নিত কোণে দাঁড়িয়ে বিপরীত বাহু 3 এবং সন্নিহিত বাহু 4। সেই কোণের স্পর্শক 3/4।"
+  },
+  "trig-identity": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,0],"to":[5,5],"label":"y = x"},{"from":[0,6],"to":[6,0],"label":"y = 6 − x"}]},
+    "caption": "একই কোণের সাইন এবং কোসাইন দুটি গ্রাফ। তারা যেখানে sinθ = cosθ অতিক্রম করে। এটি প্রথম চতুর্ভুজে 45° এ ঘটে। ক্রসিং হল সেই কোণ যেখানে উভয় মানই সমান। প্রতিটি 360° টার্নে একটি ক্রসিং আছে।"
+  },
+  "circle-theorems": {
+    "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
+    "caption": "A এবং B দুটি ব্যাসার্ধ সহ একটি জ্যা AB। O কেন্দ্রের কোণটি 2θ চিহ্নিত। একই চাপে C-এ কোণটি θ চিহ্নিত। কেন্দ্র কোণটি প্রান্তের কোণের দ্বিগুণ।"
+  },
 };
 
 export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
