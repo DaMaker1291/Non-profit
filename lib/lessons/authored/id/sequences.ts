@@ -66,9 +66,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
           "Pada 4, 7, 10, 13 aturannya adalah menjumlahkan 3, jadi suku berikutnya adalah 16 dan 19; ini adalah barisan aritmatika yang mempunyai selisih yang sama. Pada 3, 6, 12, 24 aturannya dikalikan 2, jadi suku berikutnya adalah 48 dan 96; ini adalah barisan geometri yang mempunyai perbandingan yang sama. Pada 1, 4, 9, 16 selisihnya adalah 3, 5 dan 7, jadi tidak ada aturan yang cocok."
         ],
         "keyTerms": [
-          "term",
-          "perbedaan umum",
-          "rasio umum"
+          "suku",
+          "selisih yang sama",
+          "perbandingan yang sama"
         ],
         "question": "Berapakah suku berikutnya pada 4, 7, 10, 13?",
         "choices": [
@@ -140,9 +140,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
           "Untuk 5, 9, 13, 17 selisih persekutuannya adalah 4, jadi aturannya dimulai dengan 4n. Pada n = 1, 4n menghasilkan 4 tetapi suku pertamanya adalah 5, jadi tambahkan 1: suku ke-n adalah 4n + 1. Koefisien n adalah selisih persekutuan karena setiap langkah pada posisi menambahkan satu salinan lagi dari selisih tersebut; konstanta menyesuaikan suku pertama."
         ],
         "keyTerms": [
-          "position",
+          "posisi",
           "istilah ke-n",
-          "coefficient"
+          "koefisien"
         ],
         "question": "Tentukan suku ke-n dari 5, 9, 13, 17.",
         "choices": [
@@ -216,7 +216,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
         "keyTerms": [
           "barisan geometri",
           "barisan kuadrat",
-          "perbedaan kedua"
+          "selisih kedua"
         ],
         "question": "Barisan 3, 6, 12, 24 termasuk jenis yang manakah?",
         "choices": [
