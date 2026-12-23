@@ -66,7 +66,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "Katika 4, 7, 10, 13 sheria ni kuongeza 3, hivyo masharti yafuatayo ni 16 na 19; huu ni mfuatano wa hesabu wenye tofauti ya kawaida. Katika 3, 6, 12, 24 sheria inazidishwa na 2, hivyo maneno yafuatayo ni 48 na 96; huu ni mlolongo wa kijiometri na uwiano wa kawaida. Katika 1, 4, 9, 16 tofauti ni 3, 5 na 7, kwa hivyo hakuna sheria inayofaa."
         ],
         "keyTerms": [
-          "term",
+          "neno",
           "tofauti ya kawaida",
           "uwiano wa kawaida"
         ],
@@ -140,9 +140,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "Kwa 5, 9, 13, 17 tofauti ya kawaida ni 4, hivyo utawala huanza na 4n. Katika n = 1, 4n inatoa 4 lakini muda wa kwanza ni 5, kwa hiyo ongeza 1: neno la nth ni 4n + 1. Mgawo wa n ni tofauti ya kawaida kwa sababu kila hatua katika nafasi huongeza nakala moja zaidi ya tofauti hiyo; mara kwa mara hurekebisha muhula wa kwanza."
         ],
         "keyTerms": [
-          "position",
+          "nafasi",
           "muhula wa nth",
-          "coefficient"
+          "mgawo"
         ],
         "question": "Tafuta muhula wa nth wa 5, 9, 13, 17.",
         "choices": [
@@ -214,7 +214,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "Mlolongo wa quadratic una tofauti ya pili ya mara kwa mara. Kwa 1, 4, 9, 16 tofauti za kwanza ni 3, 5, 7, na tofauti za pili ni 2, 2, kwa hivyo sheria ina neno la n². Kagua tofauti na uwiano kwanza: tofauti ya kwanza ya mara kwa mara inamaanisha hesabu, tofauti ya pili ya mara kwa mara ina maana ya quadratic, na uwiano wa mara kwa mara unamaanisha kijiometri."
         ],
         "keyTerms": [
-          "mlolongo wa kijiometri",
+          "mfuatano wa kijiometri",
           "mlolongo wa quadratic",
           "tofauti ya pili"
         ],
