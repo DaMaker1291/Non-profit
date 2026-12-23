@@ -8,7 +8,7 @@ export const HINDI_LESSON: AuthoredLesson = {
   subject: "biology",
   curriculum: {
     reference: "GCSE जीव विज्ञान, कोशिका जीव विज्ञान: कोशिका की संरचना, विशिष्टीकृत कोशिकाएँ और पृष्ठीय क्षेत्रफल",
-    level: "Key Stage 3 से GCSE तक",
+    level: "की स्टेज 3 से GCSE तक",
     note: "प्रकाशित विषय-सामग्री के अनुसार दायरा बताया गया है; किसी निर्देश का पाठ नहीं दोहराया गया है।",
   },
   declaredStatus: "draft",
@@ -424,7 +424,7 @@ export const HINDI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "OpenMind पाठ्यक्रम टीम",
       role: "instructional author",
       authoredAt: "2026-11-07",
       method: "ai-assisted-then-edited",

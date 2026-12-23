@@ -9,7 +9,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Matematika GCSE, rasio, proporsi, dan tingkat perubahan: proporsi senilai dan berbanding terbalik, konstanta proporsi, dan grafik hubungan proporsional",
-    "level": "Key Stage 3 hingga GCSE Foundation dan Higher",
+    "level": "Tahap kunci 3 hingga GCSE Foundation dan Higher",
     "note": "Cakupan dikutip dari konten subjek yang dipublikasikan. Pelajaran ini menurunkan hubungan senilai dan berbanding terbalik dari invarian mereka, menggunakan tabel dan grafik, dan tidak menganggap setiap garis lurus sebagai proporsional. Tidak ada spesifikasi atau teks buku teks yang direproduksi."
   },
   "declaredStatus": "draft",
@@ -282,7 +282,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "x, y, dan k adalah besaran dan laju tanpa satuan; m adalah massa dalam kg; C adalah biaya dalam £. Rumus-rumus menyatakan y = kx dan C = 2,50m: membagi y dengan x menghasilkan k = 2,50.",
+      "body": "x, y, dan k adalah besaran dan laju tanpa satuan; m adalah massa dalam kg; C adalah biaya dalam £. Rumus-rumus menunjukkan bahwa y = kx dan C = 2,50m: membagi y dengan x menghasilkan k = 2,50.",
       "notation": "y = kx   ·   k = y/x   ·   C = 2,50m   ·   5 kg → £12,50, jadi k = 2,50",
       "caption": "Hasil bagi adalah uji dan konstanta. Lima kilogram dengan harga £2,50 per kilogram menghasilkan £12,50. Delapan kilogram menghasilkan £20, karena setiap kilogram bertambah dengan jumlah yang sama."
     },
@@ -326,7 +326,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "x, y, dan k adalah dua besaran yang berubah serta hasil kali konstanta mereka, semuanya tanpa satuan. Persamaan menyatakan xy = k dan y = k/x: di sini 6 × 8 = 48 hari-pekerja.",
+      "body": "x, y, dan k adalah dua besaran yang berubah serta hasil kali konstanta mereka, semuanya tanpa satuan. Persamaan menunjukkan bahwa xy = k dan y = k/x: di sini 6 × 8 = 48 hari-pekerja.",
       "notation": "xy = k   ·   y = k/x   ·   6 pekerja × 8 hari = 48 hari-pekerja   ·   4 pekerja → 48 ÷ 4 = 12 hari",
       "caption": "Enam pekerja selama delapan hari dan empat pekerja selama dua belas hari sama-sama menghasilkan 48 hari-pekerja. Total pekerjaan bersifat tetap, sehingga mengalikan kedua kuantitas tersebut menghasilkan nilai yang tidak berubah. Hasil kali ini bukanlah jumlah pekerja saja, bukan pula jumlah hari saja."
     }
@@ -560,15 +560,15 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, tables, worked examples, practice items and the cycling transfer are original to OpenMind."
+      "note": "Semua penjelasan, tabel, contoh terselesaikan, butir latihan, dan tugas transfer bersepeda adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for ratio, proportion and rates of change.",
+      "attribution": "Cakupan dikutip berdasarkan konten matematika GCSE yang diterbitkan untuk rasio, proporsi, dan laju perubahan.",
       "reproduction": "none"
     }
   ],

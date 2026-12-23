@@ -14,7 +14,7 @@
 //     empty;
 //   · all 92 exam mappings are listed, and only the two with a recorded source
 //     say anything other than "not sourced"; no mapping claims a reviewer;
-//   · English is 136 lessons and the 11 translated sets are 24 machine drafts
+//   · English is 136 lessons and the 11 translated sets are 33 machine drafts
 //     each, with no named reviewer, each with terms listed for confirmation;
 //   · the four plain "what is not proven" sentences, the "what this is for"
 //     line and the free link exist, and no translation is called ready or
@@ -186,8 +186,8 @@ console.log("\n▸ Languages: English reference set + 11 machine drafts awaiting
   ok(Boolean(english) && english.isEnglish && english.lessonCount === 136 && english.namedReviewers === 0,
     "English is the 136-lesson reference set with no named reviewer");
   const drafts = LANGUAGES.filter((language) => !language.isEnglish);
-  ok(drafts.length === 11 && drafts.every((language) => language.lessonCount === 24),
-    "11 translated languages, 24 draft lessons each");
+  ok(drafts.length === 11 && drafts.every((language) => language.lessonCount === 33),
+    "11 translated languages, 33 draft lessons each");
   ok(drafts.every((language) => language.allDeclaredDraft && language.allMachine),
     "every translated lesson is declared a draft and its translation record is machine");
   ok(drafts.every((language) => language.namedReviewers === 0) && catalogue.CATALOGUE_LANGUAGE_TOTALS.namedReviewers === 0,
@@ -258,8 +258,11 @@ console.log("\n▸ The public page and the links to it");
     "each translated language is labelled a machine draft awaiting a native-speaking teacher");
 
   const landing = withoutComments(text("components/landing.tsx"));
-  ok(landing.includes('href="/catalogue"') && landing.includes("Honest catalogue"),
-    "the home page links to /catalogue");
+  // The label is localised through the dictionary (t("home.catalogueLink")), so
+  // the English wording lives in the English dictionary, not in landing.tsx.
+  const enDict = text("lib/i18n-dicts/en.ts");
+  ok(landing.includes('href="/catalogue"') && landing.includes('t("home.catalogueLink")') && /"home\.catalogueLink":\s*"Honest catalogue/.test(enDict),
+    "the home page links to /catalogue with the honest catalogue label");
   const pageFlat = page.replace(/\s+/g, " ");
   ok(pageFlat.includes('href="/class-test"') && pageFlat.includes("Class test pack") &&
     pageFlat.includes("The test is ready and not yet run anywhere.") && pageFlat.includes("No learning gain is claimed."),

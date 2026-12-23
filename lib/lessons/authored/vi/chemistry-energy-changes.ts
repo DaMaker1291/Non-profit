@@ -390,21 +390,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice items, assessments and the reaction-profile description are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, bài luyện tập, đánh giá và phần mô tả biểu đồ phản ứng do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-chemistry-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE chemistry subject content for energy changes.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Hóa học GCSE đã công bố cho biến đổi năng lượng.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-10",
       "method": "ai-assisted-then-edited"

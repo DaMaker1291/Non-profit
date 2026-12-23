@@ -13,7 +13,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Mathématiques du GCSE, géométrie et mesures : arcs, secteurs et cercles",
-    level: "Niveau Key Stage 4",
+    level: "Niveau étape clé 4",
     note:
       "Le programme s'appuie sur le contenu officiel de mathématiques du GCSE pour les cercles, les arcs et les secteurs. Les exemples sont originaux.",
   },
@@ -303,7 +303,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "r est le rayon en cm ; θ est l'angle du secteur en degrés ; π est pi, le rapport du cercle, sans unité. Les formules donnent θ/360 de πr² (r au carré, r × r) pour l'aire et 2πr pour la longueur de l'arc.",
+        "r est le rayon en cm ; θ est l'angle en degrés ; π est le rapport du cercle, sans unité. Les formules montrent θ/360 de πr² (r au carré) pour l'aire et 2πr pour la longueur de l'arc.",
       notation:
         "Aire du secteur = (θ/360) × πr²\nLongueur de l'arc = (θ/360) × 2πr",
       caption:
@@ -323,7 +323,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "L'angle d'un secteur est une fraction d'un tour complet. Cette fraction relie l'angle à la longueur et à l'aire.",
+        "L'angle d'un secteur est une fraction d'un tour complet. Cette fraction montre le lien entre l'angle, la longueur de l'arc et l'aire.",
       notation: "60° / 360° = 1/6 ; 90° / 360° = 1/4 ; 180° / 360° = 1/2",
       caption:
         "La fraction n'a pas d'unité. Elle multiplie la longueur ou l'aire du cercle entier sans changer sa valeur. C'est pourquoi une seule idée couvre les deux formules.",
@@ -576,7 +576,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Équipe pédagogique OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

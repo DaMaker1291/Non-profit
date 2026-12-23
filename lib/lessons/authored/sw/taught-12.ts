@@ -11,9 +11,9 @@ export const SWAHILI_TAUGHT_12: Record<string, TaughtLesson> = {
       {
         heading: "Seli ni ukingo unaozunguka karakana ya kemikali",
         paragraphs: [
-          "Kila seli imefunikwa kwa kiwamboseli (cell membrane). Kiwamboseli ni tabaka jembamba linalotenganisha ndani na nje, na kinadhibiti kinachopita. Bila udhibiti huo, seli haingeweza kuingiza glukosi au oksijeni wala kuondoa taka.",
-          "Ndani ya kiwamboseli kuna sitoplazimu (cytoplasm), mmumunyo wa maji ambapo athari nyingi za seli hutokea. Sitoplazimu pia inashikilia nyenzo za urithi, ambazo hubeba maelekezo ya kujenga na kuendesha seli.",
-          "Kila sehemu iliyo ndani ya seli yenye kazi yake huitwa oganeli (organelle). Seli za wanyama hushikilia nyenzo zao za urithi ndani ya kiini, na zina mitochondria, mahali nishati hutolewa kutoka glukosi wakati wa upumuaji.",
+          "Kila seli imefunikwa kwa kiwamboseli. Kiwamboseli ni tabaka jembamba linalotenganisha ndani na nje, na kinadhibiti kinachopita. Bila udhibiti huo, seli haingeweza kuingiza glukosi au oksijeni wala kuondoa taka.",
+          "Ndani ya kiwamboseli kuna sitoplazimu, mmumunyo wa maji ambapo athari nyingi za seli hutokea. Sitoplazimu pia inashikilia nyenzo za urithi, ambazo hubeba maelekezo ya kujenga na kuendesha seli.",
+          "Kila sehemu iliyo ndani ya seli yenye kazi yake huitwa oganeli. Seli za wanyama hushikilia nyenzo zao za urithi ndani ya kiini, na zina mitochondria, mahali nishati hutolewa kutoka glukosi wakati wa upumuaji.",
         ],
         keyTerms: ["kiwamboseli", "sitoplazimu", "oganeli", "kiini", "mitochondria"],
         question: "Kazi ya kiwamboseli cha seli ni ipi?",
@@ -35,8 +35,8 @@ export const SWAHILI_TAUGHT_12: Record<string, TaughtLesson> = {
       {
         heading: "Seli za mimea huongeza miundo mitatu, kila moja kwa sababu",
         paragraphs: [
-          "Seli ya mmea ina ukutaseli (cell wall) nje ya kiwamboseli chake. Ukuta huo hufanywa kwa selulosi, maada imara inayoiwezesha mmea kusimama bila mifupa. Kiwamboseli bado kipo ndani ya ukuta, na bado kinadhibiti kinachoingia.",
-          "Seli ya mmea inapoingiza maji, vakuoli (vacuole) huvimba na kusukuma kiwamboseli dhidi ya ukuta. Shinikizo hilo hushikilia shina laini likiwa imara badala ya kulegea.",
+          "Seli ya mmea ina ukutaseli nje ya kiwamboseli chake. Ukuta huo hufanywa kwa selulosi, maada imara inayoiwezesha mmea kusimama bila mifupa. Kiwamboseli bado kipo ndani ya ukuta, na bado kinadhibiti kinachoingia.",
+          "Seli ya mmea inapoingiza maji, vakuoli huvimba na kusukuma kiwamboseli dhidi ya ukuta. Shinikizo hilo hushikilia shina laini likiwa imara badala ya kulegea.",
           "Kloroplasti hushikilia klorofili, rangi ya kijani inayofyonza mwanga kwa ajili ya usanisinuru. Seli ya mzizi haina kloroplasti kwa sababu hakuna mwanga unaofika chini ya udongo. Vakuoli ya kudumu huhifadhi maji na vitu vilivyoyeyuka.",
         ],
         keyTerms: ["ukutaseli", "vakuoli", "kloroplasti", "klorofili"],
@@ -61,7 +61,7 @@ export const SWAHILI_TAUGHT_12: Record<string, TaughtLesson> = {
         paragraphs: [
           "Seli nyingi katika kiumbe kikubwa ni maalum: umbo lazo na sehemu zake zinaendana na kazi moja. Seli ya damu nyekundu ina bonde kila upande, umbo linaloitwa biconcave. Huipa seli eneo kubwa la uso kwa ujazo wake, kwa hiyo oksijeni huchukuliwa na kutolewa haraka.",
           "Seli hiyo hupoteza kiini chake inapokomaa, ikiacha nafasi zaidi kwa hemoglobini, rangi inayobeba oksijeni. Bila kiini, seli haiwezi kugawanyika wala kujirekebisha, kwa hiyo huishi takriban miezi minne.",
-          "Seli ya unywele wa mzizi (root hair cell) ina kichomo kirefu na chembamba ndani ya udongo, ambacho huongeza eneo la uso ili maji na ayoni za madini kuvuka kiwamboseli haraka. Seli ya spermu (sperm cell) ina mkia na mitochondria nyingi kwa ajili ya mwendo. Seli ya neva ni ndefu ili seli moja ibebe ishara umbali mrefu. Ayoni za madini zinaweza pia kuingizwa kwa usafirishaji amilifu (active transport), mwendo unaotumia nishati.",
+          "Seli ya unywele wa mzizi ina kichomo kirefu na chembamba ndani ya udongo, ambacho huongeza eneo la uso ili maji na ayoni za madini kuvuka kiwamboseli haraka. Seli ya spermu ina mkia na mitochondria nyingi kwa ajili ya mwendo. Seli ya neva ni ndefu ili seli moja ibebe ishara umbali mrefu. Ayoni za madini zinaweza pia kuingizwa kwa usafirishaji amilifu, mwendo unaotumia nishati.",
         ],
         keyTerms: ["biconcave", "hemoglobini", "seli ya unywele wa mzizi", "usafirishaji amilifu"],
         question: "Kwa nini seli ya damu nyekundu hupoteza kiini chake?",
@@ -153,8 +153,8 @@ export const SWAHILI_TAUGHT_12: Record<string, TaughtLesson> = {
         heading: "Kipengele cha polepole zaidi huamua kasi",
         paragraphs: [
           "Mwanga zaidi kawaida huongeza kasi ya usanisinuru, lakini kupanda hakuendelei milele. Kwenye grafu ya kasi dhidi ya ukali wa mwanga, mstari hupanda wakati mwanga ndio kikwazo, kisha hutambaa.",
-          "Kwenye sehemu tambarare, mwanga si kikwazo tena: mkusanyiko wa kaboni dioksidi au halijoto imechukua nafasi. Kipengele kilicho katika upungufu mkubwa zaidi ni kipengele kinachozuia (limiting factor), na hicho peke yake kinaweza kuongeza kasi sasa.",
-          "Kaboni dioksidi hufanya kazi karibu vivyo hivyo kama mwanga. Halijoto hufanya kazi tofauti: joto huharakisha athari za enzaimu (enzyme), lakini baada ya kiwango bora enzaimu hubadilika umbo (denature) na kasi hushuka sana.",
+          "Kwenye sehemu tambarare, mwanga si kikwazo tena: mkusanyiko wa kaboni dioksidi au halijoto imechukua nafasi. Kipengele kilicho katika upungufu mkubwa zaidi ni kipengele kinachozuia, na hicho peke yake kinaweza kuongeza kasi sasa.",
+          "Kaboni dioksidi hufanya kazi karibu vivyo hivyo kama mwanga. Halijoto hufanya kazi tofauti: joto huharakisha athari za enzaimu, lakini baada ya kiwango bora enzaimu hubadilika umbo na kasi hushuka sana.",
         ],
         keyTerms: ["kipengele kinachozuia", "enzaimu"],
         question: "Grafu ya ukali wa mwanga inatambaa. Sehemu hiyo tambarare inamaanisha nini?",
@@ -178,7 +178,7 @@ export const SWAHILI_TAUGHT_12: Record<string, TaughtLesson> = {
         paragraphs: [
           "Upumuaji hutoa nishati kutoka glukosi na hutokea katika kila seli hai, gizani na kwenye mwanga. Usanisinuru unahitaji klorofili na mwanga, kwa hiyo jani mchana huendesha michakato yote miwili kwa wakati mmoja.",
           "Usiku jani hupumua tu. Michakato yote miwili hutumia gesi mbili zilezile kwa mwelekeo tofauti. Mwelekeo wa mabadilishano ya gesi hutegemea kasi hizo mbili.",
-          "Gizani, oksijeni huingia na kaboni dioksidi hutoka. Kwenye mwanga mkali, usanisinuru kawaida huwa wa haraka zaidi, kwa hiyo kaboni dioksidi huingia na oksijeni hutoka. Kwenye kiwango cha kusawazisha (compensation point), kasi hizo mbili ni sawa na hakuna mabadilishano halisi ya gesi.",
+          "Gizani, oksijeni huingia na kaboni dioksidi hutoka. Kwenye mwanga mkali, usanisinuru kawaida huwa wa haraka zaidi, kwa hiyo kaboni dioksidi huingia na oksijeni hutoka. Kwenye kiwango cha kusawazisha, kasi hizo mbili ni sawa na hakuna mabadilishano halisi ya gesi.",
         ],
         keyTerms: ["kiwango cha kusawazisha", "oksijeni", "kaboni dioksidi"],
         question: "Kwa nini jani huingiza oksijeni usiku?",
@@ -201,7 +201,7 @@ export const SWAHILI_TAUGHT_12: Record<string, TaughtLesson> = {
         heading: "Jaribu dai, usilitaje tu",
         paragraphs: [
           "Pondweed ndani ya maji hutoa mapovu ya oksijeni. Sogeza taa mbali zaidi na mapovu machache hutoka. Panga kasi dhidi ya umbali na mstari hushuka.",
-          "Mapovu ni kipimo cha kudhani (proxy) cha kasi tu: huhesabu bidhaa moja ya usanisinuru. Kwenye jani, stoma huruhusu gesi kuingia na kutoka, na hesabu hiyo ina maana tu kama hakuna kingine kinachobadilika. Halijoto, kaboni dioksidi na afya ya mmea lazima vibaki visivyobadilika.",
+          "Mapovu ni kipimo cha kudhani cha kasi tu: huhesabu bidhaa moja ya usanisinuru. Kwenye jani, stoma huruhusu gesi kuingia na kutoka, na hesabu hiyo ina maana tu kama hakuna kingine kinachobadilika. Halijoto, kaboni dioksidi na afya ya mmea lazima vibaki visivyobadilika.",
           "Rudia kila hesabu, na uache mmea upumzike kati ya vipimo. Dai kuhusu kipengele kinachozuia ni dai kuhusu jaribio la haki: badilisha kipengele kimoja, shikilia vingine, na tafuta wapi kasi inaacha kuitikia. Bila udhibiti huo, mabadiliko ya kasi yanaweza kuwa na sababu isiyo sahihi.",
         ],
         keyTerms: ["kipengele kinachozuia", "stoma", "oksijeni"],

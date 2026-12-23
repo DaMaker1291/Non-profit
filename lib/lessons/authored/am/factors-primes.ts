@@ -56,7 +56,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     ]
   },
   "introduction": {
-    "hook": "A ታይለር 36 ካሬ ታይሎች አሉት። ክፍተቶች የሌሏትን አራት ማዕዘን ይፈልጋል። 1 ረድፍ ከ 36 ማድረግ ትችላለች። 2 ረድፎች ከ 18 ማድረግ ትችላለች። 3 ረድፎች ከ 12 ወይም 4 ረድፎች ከ 9 ወይም 6 ረድፎች ከ 6 ማድረግ ትችላለች። ተመሳሳይ 36 ታይሎች የተለያዩ አራት ማዕዘን ይሰጣሉ። እያንዳንዳቸው የፋክተር ጥንዶች ናቸው። የታይሎች ብዛት በጭራሽ አይለወጥም።",
+    "hook": "አንድ ታይለር 36 ካሬ ታይሎች አሉት። ክፍተቶች የሌሏትን አራት ማዕዘን ይፈልጋል። 1 ረድፍ ከ 36 ማድረግ ትችላለች። 2 ረድፎች ከ 18 ማድረግ ትችላለች። 3 ረድፎች ከ 12 ወይም 4 ረድፎች ከ 9 ወይም 6 ረድፎች ከ 6 ማድረግ ትችላለች። ተመሳሳይ 36 ታይሎች የተለያዩ አራት ማዕዘን ይሰጣሉ። እያንዳንዳቸው የፋክተር ጥንዶች ናቸው። የታይሎች ብዛት በጭራሽ አይለወጥም።",
     "why": "ምክንያቶች እና ማልፕሊፕሊኬሽኖች አንድ ማባዛት እውነታ ሁለት አቅጣጫዎች ናቸው. 6 × 6 = 36. ስለዚህ 6 በ 36 አንድ ምክንያት ነው. እና 36 በ 6 አንድ ምክንያት ነው. አንድ ጊዜ ሁለቱም አቅጣጫዎች ማየት, HCF እና LCM አዲስ ደንቦች አይደሉም. እነዚህ ሁለት ቁጥሮች የትኞቹ የቅድመ-ቁጥር ምክንያቶች ይጋራሉ ይጠይቃሉ. እና የትኞቹ የቅድመ ቁጥሮችን ሁለቱም ለመገንባት ያስፈልጋሉ."
   },
   "explanation": [
@@ -226,7 +226,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "m2",
       "belief": "9 ከ 36 ብዙ ነው። ምክንያቱም 36 ከ 9 ይበልጣል",
       "whyItFails": "አነስተኛ መሆን ቁጥርን ብዙ ቁጥር አያደርግም 36 ብዙ ቁጥር 36 እጥፍ ሙሉ ቁጥር ነው እነዚህ 36, 72, 108 እና የመሳሰሉት ናቸው። ሁሉም ቢያንስ 36 ናቸው 9 የ 36 ረቂቅ ነው፣ ምክንያቱም 9 × 4 = 36. አገናኙ አቅጣጫ አለው። መለወጥ እውነተኛ ረቂቅ መግለጫ ወደ ሐሰተኛ ብዙ ቁጥር መግለጫ ይለውጣል።",
-      "correction": "9 × 4 = 36 9ን 36ን አንድ ረቂቅ ያደርገዋል እና 36 የ 9 ባለብዙ መሆን አለበት A ባለብዙ 36 ሙሉ ቁጥር 36 መሆን አለበት",
+      "correction": "9 × 4 = 36 9ን 36ን አንድ ረቂቅ ያደርገዋል እና 36 የ 9 ባለብዙ መሆን አለበት፤ 36 ባለብዙ ሙሉ ቁጥር 36 መሆን አለበት",
       "contrast": {
         "wrong": "9 የ 36 የተባለ ቁጥር ነው።",
         "right": "9 የ 36 ረቂቅ ነው; 36 የ 9 ባለብዙ ነው"
@@ -340,7 +340,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "a3",
       "kind": "structured",
       "prompt": "ሰንጠረን በእያንዳንዱ ረድፍ ላይ አንድ ትክክለኛ መልስ ይሙሉ።",
-      "modelAnswer": "A ምክንያት ከ 36 በላይ ከ 10: 12 (18 እና 36 ደግሞ ትክክል ናቸው) A ምክንያት ከ 7 ከ 20 እስከ 30: 21 (28 ደግሞ ትክክል ነው)።",
+      "modelAnswer": "ምክንያት ከ 36 በላይ ከ 10: 12 (18 እና 36 ደግሞ ትክክል ናቸው) ምክንያት ከ 7 ከ 20 እስከ 30: 21 (28 ደግሞ ትክክል ነው)።",
       "marking": [
         "36 በትክክል የሚከፋፈል እና ከ 10 በላይ የሆነ ቁጥር ይመርጣል (1 ምልክት)።",
         "አንድ ቁጥር ይመርጣል 7 እጥፍ አንድ ሙሉ ቁጥር እና ከ 20 እስከ 30 (1 ምልክት) መካከል ነው."
@@ -359,7 +359,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
               ],
               "rows": [
                 {
-                  "label": "A ከ 10 በላይ የሆነ 36",
+                  "label": "ከ 10 በላይ የሆነ 36",
                   "cells": [
                     {
                       "answer": 12,
@@ -386,7 +386,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
               ],
               "rows": [
                 {
-                  "label": "A ከ 20 እስከ 30 ባለው ጊዜ ውስጥ 7 የተባዙ",
+                  "label": "ከ 20 እስከ 30 ባለው ጊዜ ውስጥ 7 የተባዙ",
                   "cells": [
                     {
                       "answer": 21,
@@ -491,7 +491,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "a8",
       "kind": "constructed-response",
-      "prompt": "ሁለት ክስተቶች በየ 15 ደቂቃዎች እና በየ 20 ደቂቃዎች ይደጋገማሉ, በ 08:00 ላይ አብረው ይጀምራሉ. A ተማሪው ቀጣዩ ክስተት 08:35 ላይ ነው ይላል ምክንያቱም 15 + 20 = 35. 35 የተለመደ ብዙ አይደለም ለምን እንደሆነ ያስረዳል. የመጀመሪያዎቹን ሦስት የተለመዱ ብዙዎች ይስጡ 15 እና 20.",
+      "prompt": "ሁለት ክስተቶች በየ 15 ደቂቃዎች እና በየ 20 ደቂቃዎች ይደጋገማሉ, በ 08:00 ላይ አብረው ይጀምራሉ. ተማሪው ቀጣዩ ክስተት 08:35 ላይ ነው ይላል ምክንያቱም 15 + 20 = 35. 35 የተለመደ ብዙ አይደለም ለምን እንደሆነ ያስረዳል. የመጀመሪያዎቹን ሦስት የተለመዱ ብዙዎች ይስጡ 15 እና 20.",
       "modelAnswer": "በሁለቱም መርሃግብሮች ውስጥ አንድ የተለመደ ብዙ ቁጥር መታየት አለበት። የ 15 ደቂቃ መርሃግብር 15, 30, 45, 60, 75, 90 አለው; የ 20 ደቂቃ መርሃግርግ 20, 40, 60, 80, 100. 35 በሁለቱም ውስጥ አይታይም፣ ስለሆነም ሁለቱም ክስተቶች የሚከሰቱበት ጊዜ ሊሆን አይችልም። የመጀመሪያዎቹ ሶስት የተለመዱ ብዙዎች 60, 120 እና 180 ደቂቃዎች ናቸው፣ ይህም 09: 00፣ 10:00 እና 11: 00 ናቸው።",
       "marking": [
         "አንድ የጋራ ብዙ ቁጥር የሁለቱም ቁጥሮች ብዙ መሆን አለበት ይላል፣ እና 35 አይደለም።",
@@ -576,21 +576,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessment items in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና የግምገማ እቃዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በቁጥር በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-26",
       "method": "ai-assisted-then-edited"

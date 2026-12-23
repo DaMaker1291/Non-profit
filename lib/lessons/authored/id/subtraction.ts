@@ -8,8 +8,8 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: subtraction and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
+    "reference": "Matematika GCSE, bilangan: pengurangan dan metode tertulis",
+    "level": "Tahap kunci 2 hingga Tahap kunci 3",
     "note": "Tujuan dirumuskan berdasarkan konten mata pelajaran yang dipublikasikan; tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",
@@ -19,7 +19,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "evidence": "Pembelajar mengerjakan 63 dikurangi 28 menjadi 35 dan menunjukkan sepuluh yang dipertukarkan di kolom satuan, daripada membalik digit untuk menghindari pertukaran."
     },
     {
-      "statement": "Menyebutkan jawaban pengurangan, serta memilih antara pengurangan (taking away) dan mencari selisih.",
+      "statement": "Menyebutkan jawaban pengurangan, serta memilih antara pengurangan dan mencari selisih.",
       "evidence": "Pembelajar menjawab pertanyaan 'berapa sisa' dan 'berapa selisihnya' dengan perhitungan yang sama, serta menyebutkan jenis pertanyaan yang diminta."
     },
     {
@@ -67,12 +67,12 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "heading": "Dua pertanyaan, satu perhitungan",
       "paragraphs": [
-        "Pengurangan menjawab dua jenis pertanyaan, dan keduanya menggunakan tanda kurang yang sama. Yang pertama menanyakan apa yang tersisa setelah sebagian diambil. Dari kantong berisi 63 kelereng, mengambil 23 kelereng menyisakan 40 kelereng. Yang kedua menanyakan selisih antara dua jumlah. Skor merah 40 poin dan biru 23 poin. Selisihnya adalah 17 poin. Pada pertanyaan pertama, bilangan awalnya adalah 63, yaitu keseluruhan (whole). Pada pertanyaan kedua, bilangan awalnya adalah 40, yaitu bagian yang lebih besar. Putuskan pertanyaan mana yang ditanyakan sebelum memilih angkanya. Kata-kata di sekitar angka biasanya menyatakan yang mana.",
+        "Pengurangan menjawab dua jenis pertanyaan, dan keduanya menggunakan tanda kurang yang sama. Yang pertama menanyakan apa yang tersisa setelah sebagian diambil. Dari kantong berisi 63 kelereng, mengambil 23 kelereng menyisakan 40 kelereng. Yang kedua menanyakan selisih antara dua jumlah. Skor merah 40 poin dan biru 23 poin. Selisihnya adalah 17 poin. Pada pertanyaan pertama, bilangan awalnya adalah 63, yaitu keseluruhan. Pada pertanyaan kedua, bilangan awalnya adalah 40, yaitu bagian yang lebih besar. Putuskan pertanyaan mana yang ditanyakan sebelum memilih angkanya. Kata-kata di sekitar angka biasanya menyatakan yang mana.",
         "Dua contoh lagi menunjukkan dua pembacaan yang sama. Sebuah bus mengangkut 52 orang dan 19 orang turun di halte. Itu adalah 52 − 19 = 33 orang yang masih ada di dalam bus. Sam telah menabung 52 pound dan Tom telah menabung 19 pound. Itu adalah 52 − 19 = 33 pound lebih banyak. Angka dan jawabannya sama, tetapi pertanyaannya berbeda. Pertanyaan 'berapa sisanya' menghapus bagian dari keseluruhan. Pertanyaan 'berapa selisihnya' mengukur jarak di sepanjang garis. Menamai kedua jumlah terlebih dahulu mencegah pembacaan kedua terlewatkan."
       ],
       "taught": {
         "paragraphs": [
-          "Pengurangan menjawab dua pertanyaan dengan tanda kurang yang sama. Pertanyaan 'pengurangan' (take-away) dimulai dengan keseluruhan dan menghapus sebagian: 52 orang di bus, 19 turun, dan 52 − 19 = 33 tersisa. Pertanyaan 'selisih' membandingkan dua jumlah dan menemukan jaraknya: 52 pound ditabung dibandingkan 19 pound ditabung adalah 52 − 19 = 33 pound lebih banyak.",
+          "Pengurangan menjawab dua pertanyaan dengan tanda kurang yang sama. Pertanyaan 'pengurangan' dimulai dengan keseluruhan dan menghapus sebagian: 52 orang di bus, 19 turun, dan 52 − 19 = 33 tersisa. Pertanyaan 'selisih' membandingkan dua jumlah dan menemukan jaraknya: 52 pound ditabung dibandingkan 19 pound ditabung adalah 52 − 19 = 33 pound lebih banyak.",
           "Angkanya bisa sama sementara maknanya berubah. Pada pertanyaan pengurangan, angka awal adalah keseluruhannya. Pada pertanyaan selisih, angka awal adalah bagian yang lebih besar. Baca kata-kata di sekitar angka dan sebutkan apa yang sedang dihapus atau dibandingkan sebelum menghitung."
         ],
         "keyTerms": [
@@ -493,7 +493,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     }
   ],
   "summary": [
-    "Bisakah Anda membedakan pertanyaan pengurangan (take-away) dari pertanyaan selisih?",
+    "Bisakah Anda membedakan pertanyaan pengurangan dari pertanyaan selisih?",
     "Bisakah Anda menukarkan satu puluhan menjadi sepuluh satuan saat kolom tidak dapat dikurangi?",
     "Bisakah Anda memeriksa pengurangan dengan menambahkan kembali dan dengan melakukan estimasi?"
   ],

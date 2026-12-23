@@ -8,8 +8,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, lamba: kusa-da (rounding), ƙiyasin lissafi da kusan lissafi",
-    "level": "Matakin Key Stage 2 zuwa Key Stage 3",
+    "reference": "Lissafin GCSE, lamba: kusantawa, ƙiyasi da kimanin lissafi",
+    "level": "Matakin farko 2 zuwa Matakin farko 3",
     "note": "Manufa an tsara ta bisa ga abubuwan da aka buga; ba a sake buga bayanin tsarin karatu ba."
   },
   "declaredStatus": "draft",
@@ -139,13 +139,13 @@ export const HAUSA_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Lamba da ke daidai tsakiyar lambobi biyu tana da nisa iri ɗaya daga gare su, don haka nisa kawai ba zai ba da amsa ba. 0.65 yana daidai tsakiyar 0.6 da 0.7. A lissafin makaranta, yarjejeniya ita ce lokacin da aka samu daidaito (tie) ana zagayawa zuwa sama, don haka 0.65 zuwa wuri ɗaya na goma ya zama 0.7. Arbain da biyar zuwa goma mafi kusa ya zama 50.",
+          "Lamba da ke daidai tsakiyar lambobi biyu tana da nisa iri ɗaya daga gare su, don haka nisa kawai ba zai ba da amsa ba. 0.65 yana daidai tsakiyar 0.6 da 0.7. A lissafin makaranta, yarjejeniya ita ce lokacin da aka samu daidaito ana zagayawa zuwa sama, don haka 0.65 zuwa wuri ɗaya na goma ya zama 0.7. Arbain da biyar zuwa goma mafi kusa ya zama 50.",
           "Wannan yarjejeniya ce, ba gaskiyar lamba ba, kuma wasu tsarin sukan yi amfani da wasu dokokin na daban lokacin da aka samu daidaito. Ka bayyana dokar da ka yi amfani da ita. Zagayawa (rounding) kafin tarawa kuma zai iya canza jimla, domin kowane daidaito yana tura jimlar a inda aka amince a tafi."
         ],
         "keyTerms": [
           "tsakiya",
           "yarjejeniya",
-          "daidaito (tie)"
+          "daidaito"
         ],
         "question": "Menene 0.65 idan aka zagaye shi zuwa wuri ɗaya na goma bisa ga dokar makaranta ta saba?",
         "choices": [
@@ -218,8 +218,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "Ƙiyasi yana maye gurbin lambobi da waɗanda aka riga aka yi zagaye, don haka yana ba da girman lamba kawai. Yana iya ƙi amsar da ba ta da girman da ya dace, amma ba zai iya tabbatar da ainihin lambobin ba. Don 412 × 19, 400 × 20 = 8,000 yana nuna cewa 81,200 ba daidai ba ne, duk da cewa 7,940 ma tana da girman da ya dace. Ainihin lissafi ne kawai yake tantance amsoshin da za su iya zama daidai."
         ],
         "keyTerms": [
-          "ƙari (carry)",
-          "ƙiyasi (estimate)"
+          "ƙari",
+          "ƙiyasi"
         ],
         "question": "Menene 9.96 idan an zagaye shi zuwa matsayi ɗaya na adadi na goma?",
         "choices": [
@@ -328,7 +328,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.area-model",
-      "body": "Hoton yana nuna guda goma guda 4 da kuma guda 7 da ba su cikin jerin goma. Bakwai ya fi kusa da cika jerin goma, don haka karkatar da shi zuwa goma mafi kusa ya ba da guda goma guda 5.",
+      "body": "Hoton yana nuna guda goma guda 4 da guda 7 da ba su cikin jerin goma. Bakwai ya fi kusa da cika jerin goma, don haka karkatar da shi zuwa goma mafi kusa ya ba da guda goma guda 5.",
       "notation": "4 na goma + 7 na daban → 5 na goma",
       "caption": "Guda 7 da ba su cikin jerin suna kusa da cika jerin guda goma. Suna nesa da jerin fanko. Wannan shi ne gwajin nisa da aka zana a matsayin hoto. Guda 5 ko fiye suna cika jerin gaba, kuma 4 ko kasa da haka suna zama a baya."
     }
@@ -339,7 +339,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       "prompt": "Karkata 4,782 zuwa ɗari mafi kusa.",
       "steps": [
         {
-          "move": "Suna ɗin shafi (column) da ake karkatarwa zuwa gare shi. Wannan shi ne shafin ɗari, inda 7 yake.",
+          "move": "Suna ɗin shafi da ake karkatarwa zuwa gare shi. Wannan shi ne shafin ɗari, inda 7 yake.",
           "why": "Daidaito yana nuna shafi na ƙarshe da zai rage. Kowanne shafi zuwa damansa ana jefar da shi. Don haka sanya suna ga shafukan kafin ka yanke shawara."
         },
         {
@@ -358,7 +358,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       "prompt": "Karkata 0.649 zuwa wurare biyu na adadi na goma, kuma faɗi dalilin da ya sa amsar tana buƙatar wuri na uku.",
       "steps": [
         {
-          "move": "Rike shafuka biyu bayan digo. Lambar ɗari (hundredths) ita ce ta ƙarshe da aka riƙe.",
+          "move": "Rike shafuka biyu bayan digo. Lambar ɗari ita ce ta ƙarshe da aka riƙe.",
           "why": "Wuraren adadi na goma biyu yana nufin kashi goma da kashi ɗari. Sanya suna ga shafin da ya rage yana hana karkatarwa sauka a lambar da ba ta dace ba."
         },
         {

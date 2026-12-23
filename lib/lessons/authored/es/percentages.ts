@@ -6,6 +6,14 @@ import { MATHS_PERCENTAGES as EN } from "../percentages";
 // respuesta no cambian respecto a la lección inglesa.
 export const SPANISH_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "Equipo curricular de OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "LOMLOE y SEP: porcentajes, variación porcentual y porcentaje inverso",
     level: "De 5.º de primaria al final de la Educación Secundaria Obligatoria",

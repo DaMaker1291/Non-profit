@@ -98,3 +98,61 @@ The 24 draft lessons now carry the same question-first taught path as the Englis
 - The shortened recap questions and the section headings, which were rewritten for natural Vietnamese rather than translated word for word.
 - The figure descriptions and plan-figure captions in `lib/lesson-frame-figures-vi.ts` and `lib/lesson-plan-figures-vi.ts`, including unit names (`jun`, `vôn`, `ampe`, `ôm`) and decimal-comma notation.
 - All spoken audio, including the re-rendered taught-path clips, before any claim of human listening.
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- sóng dọc
+- nén
+- dãn
+- môi trường truyền
+- tần số
+- biên độ
+- độ to
+- decibel
+- tiếng vang
+- sóng dừng
+- nút
+- bụng sóng
+- hình quạt
+- bán kính
+- cung
+- chu vi đường tròn
+- độ dài cung
+- nửa đường tròn
+- đường kính
+- đơn vị vuông
+- công suất
+- oát
+- công suất trung bình
+- hiệu suất
+- đầu ra có ích
+- đầu vào tổng cộng
+- đổi đơn vị
+- kết hợp
+- phép trừ
+- chênh lệch
+- tổng thể
+- mượn
+- chia sẻ
+- nhóm lại
+- số dư
+- cách đặt tính
+- chuyển số dư
+- số chia
+- tỉ số tương đương
+- dạng tối giản
+- mô hình sơ đồ thanh
+- tỉ lệ thuận
+- hệ số tỉ lệ
+- tốc độ đơn vị
+- thương số
+- tỉ lệ nghịch
+- tích không đổi
+- ngày-công
+- độ chính xác
+- gần nhất
+- chính giữa
+- quy ước
+- hòa

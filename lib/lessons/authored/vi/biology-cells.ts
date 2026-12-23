@@ -344,21 +344,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, bài luyện tập và đánh giá trong bài học này do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-biology-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE biology subject content for cell biology.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Sinh học GCSE đã công bố cho sinh học tế bào.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-07",
       "method": "ai-assisted-then-edited"

@@ -9,7 +9,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, lamba: integer da fractional fihirisa, Tushen, da dokokin fihirisa don ninkawa da rarraba iko",
+      "Lissafin GCSE, lamba: fihirisa cikakku da juzu'i, tushe, da dokokin fihirisa don ninkawa da rarraba iko",
     level: "Maɓalli na 3 zuwa Gidauniyar GCSE da Mafi girma",
     note:
       "An ambaci iyakar karatun bisa ga abin da aka buga na GCSE a fannin lissafi na lambobi. Darasin yana fitar da ka'idodi maimakon ya nemi a haddace su, kuma yana kiyaye sharadin tushe ɗaya a fili. Ba a buga nassin ka'ida, littafin karatu ko darasin kasuwanci ba.",
@@ -447,7 +447,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-09",
       method: "ai-assisted-then-edited",

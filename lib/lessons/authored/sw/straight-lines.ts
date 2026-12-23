@@ -9,7 +9,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "Hisabati ya GCSE, aljebra na grafu: grafu za mistari iliyonyooka, mteremko (gradient), kikato (intercept), milinganyo ya mistari, mistari sambamba na ya kona ya mraba (perpendicular), na viwango vya mabadiliko",
+      "Hisabati ya GCSE, aljebra na grafu: grafu za mistari iliyonyooka, mteremko, kikato, milinganyo ya mistari, mistari sambamba na ya kona ya mraba, na viwango vya mabadiliko",
     level: "Hatua muhimu 3 hadi GCSE",
     note:
       "Wigo umetajwa dhidi ya maudhui rasmi ya hisabati ya GCSE yaliyochapishwa. Maelezo yote, mifano, mazoezi, tathmini na kulinganisha kwa gharama ni ya asili. Hakuna maandishi ya muhtasari au swali la mtihani yanayonakiliwa.",
@@ -37,7 +37,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Tambua mteremko wa mistari sambamba na ya kona ya mraba (perpendicular). Itumie kutatua tatizo rahisi la jiometri au kielelezo.",
+        "Tambua mteremko wa mistari sambamba na ya kona ya mraba. Itumie kutatua tatizo rahisi la jiometri au kielelezo.",
       evidence:
         "Mwanafunzi husema kwamba mstari wa kona ya mraba kwa y = 2x + 1 una mteremko −1/2, na hutumia milinganyo miwili ya gharama kupata wapi mpango mmoja unakuwa nafuu.",
     },
@@ -99,7 +99,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       paragraphs: [
         "Tafuta mteremko kwanza. Kisha uiweke katika y = mx + c pamoja na pointi yoyote. Kuweka pointi ndani ni kubadilisha namba. Chukua (1, 3) na (4, 9). Mteremko ni (9 − 3) ÷ (4 − 1) = 2. Weka x = 1 na y = 3 katika y = 2x + c. Basi 3 = 2 + c, kwa hiyo c = 1. Mlinganyo ni y = 2x + 1. Kagua pointi nyingine: 2 × 4 + 1 = 9.",
         "Wakati mwingine unajua pointi moja na mteremko. Basi kikato tu hakijulikani. Chukua mstari wenye mteremko −3 kupitia (2, 7). Unakidhi 7 = −3 × 2 + c. Kwa hiyo c = 13 na mlinganyo ni y = −3x + 13. Pointi yoyote hufanya kazi vivyo hivyo. Ikiwa pointi mbili zinatoa thamani mbili tofauti za c, mteremko si sahihi.",
-        "Mistari sambamba hushirikiana mteremko. Hupanda kwa kiwango kile kile. Mistari ya kona ya mraba (perpendicular) ina mteremko ambao ukizidishana hutoa −1. Kwa hiyo mstari wa kona ya mraba kwa y = 2x + 1 una mteremko −1/2. Ileya hasi hubadilisha kupanda kuwa kushuka. Kinyume (reciprocal) hubadilisha pembe kwa pembe ya mraba. Mstari haubadiliki tu kuwa mdogo wa mteremko. Hii ni kweli kuhusu jiometri. Si kanuni ya kukariri peke yake.",
+        "Mistari sambamba hushirikiana mteremko. Hupanda kwa kiwango kile kile. Mistari ya kona ya mraba ina mteremko ambao ukizidishana hutoa −1. Kwa hiyo mstari wa kona ya mraba kwa y = 2x + 1 una mteremko −1/2. Ileya hasi hubadilisha kupanda kuwa kushuka. Kinyume hubadilisha pembe kwa pembe ya mraba. Mstari haubadiliki tu kuwa mdogo wa mteremko. Hii ni kweli kuhusu jiometri. Si kanuni ya kukariri peke yake.",
       ],
     },
     {
@@ -250,7 +250,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       id: "m3",
-      belief: "Mstari wa kona ya mraba (perpendicular) una mteremko wa kinyume (reciprocal), na ishara inabaki hiyo hiyo.",
+      belief: "Mstari wa kona ya mraba una mteremko wa kinyume, na ishara inabaki hiyo hiyo.",
       whyItFails:
         "Kinyume peke yake huweka mstari ukipanda. Unapaswa ushuke. Kisha pembe si ya mraba. Mteremko wa mistari ya kona ya mraba ukizidishana hutoa −1. Unahitaji kinyume na mabadiliko ya ishara. Mstari wa kona ya mraba kwa y = 3x una mteremko −1/3, si 1/3.",
       correction:
@@ -385,7 +385,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       id: "x3",
-      prompt: "Mteremko wa mstari wa kona ya mraba (perpendicular) kwa y = −1/2 x + 7 ni upi?",
+      prompt: "Mteremko wa mstari wa kona ya mraba kwa y = −1/2 x + 7 ni upi?",
       answer: "2. Kinyume hasi cha −1/2 ni 2, na zao lao ni −1.",
       when: "month-later",
     },
@@ -444,7 +444,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-11",
       method: "ai-assisted-then-edited",

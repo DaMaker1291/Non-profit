@@ -57,3 +57,71 @@ A native Hindi-speaking teacher should read every row below, correct the registe
 ## Review status
 
 Every lesson carries `translations: [{ language: "hi", status: "machine", translator: "OpenMind research-based Hindi draft; awaiting native Hindi teacher check", ... }]` and `declaredStatus: "draft"`. No human review is recorded and no learning-improvement claim is made. Every taught sentence, key term and spoken clip still needs a native Hindi-speaking teacher and a human ear.
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- अनुदैर्ध्य तरंग
+- संपीडन
+- विरलन
+- माध्यम
+- आवृत्ति
+- तारत्व
+- आयाम
+- प्रबलता
+- डेसिबल
+- प्रतिध्वनि
+- अप्रगामी तरंग
+- निस्पंद
+- प्रस्पंद
+- त्रिज्यखंड
+- त्रिज्याएँ
+- चाप
+- परिधि
+- परिमाप
+- चाप की लंबाई
+- अर्धवृत्त
+- व्यास
+- वर्ग इकाइयाँ
+- त्रिज्या
+- कार्य
+- विस्थापन
+- जूल
+- शक्ति
+- वाट
+- औसत शक्ति
+- दक्षता
+- उपयोगी निर्गत
+- कुल निवेश
+- कॉलम
+- हासिल
+- विनिमय
+- अनुमान
+- क्रमविनिमेय
+- साहचर्य
+- पूरा
+- आदान-प्रदान
+- उल्टा
+- साझा करना
+- समूहन
+- शेष
+- भागफल
+- लिखित विधि
+- कैरी
+- भाजक
+- अनुपात
+- समतुल्य अनुपात
+- सरल बनाएं
+- सरलतम रूप
+- बार मॉडल
+- सीधा समानुपात
+- समानुपातिकता का नियतांक
+- इकाई दर
+- व्युत्क्रमानुपात
+- अचल गुणनफल
+- श्रमिक-दिन
+- सटीकता
+- निकटतम
+- ठीक बीच में
+- बराबरी की स्थिति

@@ -67,21 +67,21 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Mkondo ni chaji inayopita, si chaji inayotumika",
       paragraphs: [
         "Mzunguko ni njia iliyofungwa kwa chaji. Mkondo ni kasi ambayo chaji hupita kwenye nukta. Tunapima kwa ampea. Ampea moja ni kulombu moja kila sekunde. Kulombu ni kiasi kikubwa cha chaji. Chaji haitengenezwi na haipotei kamwe. Kwa hiyo katika mzunguko mmoja, chaji ile ile hupita kila nukta. Mkondo ni ule ule kabla ya balbu na baada yake.",
-        "Balbu haitumii mkondo. Huchukua nishati kutoka kwa chaji inayopita ndani yake. Ndiyo sababu amimeta (ammeter) husoma kile kile mahali popote kwenye mzunguko wa mfululizo. Amimeta ni kipimo kinachopima mkondo. Visomo viwili pande zote za kijenzi si kabla na baada. Mkondo ungetumika, chaji ingerundikana ndani ya balbu. Hakuna kitu katika fizikia kinachoruhusu hilo.",
+        "Balbu haitumii mkondo. Huchukua nishati kutoka kwa chaji inayopita ndani yake. Ndiyo sababu amimeta husoma kile kile mahali popote kwenye mzunguko wa mfululizo. Amimeta ni kipimo kinachopima mkondo. Visomo viwili pande zote za kijenzi si kabla na baada. Mkondo ungetumika, chaji ingerundikana ndani ya balbu. Hakuna kitu katika fizikia kinachoruhusu hilo.",
       ],
     },
     {
       heading: "Tofauti ya uwezo ni nishati kwa kila chaji, na ndiyo inayoshirikiwa",
       paragraphs: [
-        "Betri huipa kila kulombu kiasi fulani cha nishati. Chaji inapopita kwenye kijenzi, nishati nyingine hutoka kama mwanga na joto. Tofauti ya uwezo (potential difference) katika kijenzi hicho huhesabu nishati. Ni nishati inayohamishwa kwa kila kulombu linalopita. Kizio chake ni volti. Volti moja ni joul moja kwa kulombu. Kwa hiyo namba na kizio chake vyote ni sehemu ya jibu.",
-        "Katika mzunguko wa mfululizo, chaji hupita kila kijenzi kimoja baada ya kingine. Nishati kwa kila kulombu hupeanwa kwa hatua. Kwa hiyo tofauti za uwezo zinajumlishwa kupata volteji ya umeme. Katika mzunguko sambamba, kila tawi liko moja kwa moja kwenye umeme. Kila tawi hupata nishati yote kwa kila kulombu. Kwa hiyo kila tawi lina volteji kamili ya umeme. Mkondo kisha hugawanyika, kwa sababu chaji ina njia zaidi ya moja. Voltimita (voltmeter) hupima tofauti ya uwezo. Huunganishwa kwenye kijenzi, si mfululizo ndani yake.",
+        "Betri huipa kila kulombu kiasi fulani cha nishati. Chaji inapopita kwenye kijenzi, nishati nyingine hutoka kama mwanga na joto. Tofauti ya uwezo katika kijenzi hicho huhesabu nishati. Ni nishati inayohamishwa kwa kila kulombu linalopita. Kizio chake ni volti. Volti moja ni joul moja kwa kulombu. Kwa hiyo namba na kizio chake vyote ni sehemu ya jibu.",
+        "Katika mzunguko wa mfululizo, chaji hupita kila kijenzi kimoja baada ya kingine. Nishati kwa kila kulombu hupeanwa kwa hatua. Kwa hiyo tofauti za uwezo zinajumlishwa kupata volteji ya umeme. Katika mzunguko sambamba, kila tawi liko moja kwa moja kwenye umeme. Kila tawi hupata nishati yote kwa kila kulombu. Kwa hiyo kila tawi lina volteji kamili ya umeme. Mkondo kisha hugawanyika, kwa sababu chaji ina njia zaidi ya moja. Voltimita hupima tofauti ya uwezo. Huunganishwa kwenye kijenzi, si mfululizo ndani yake.",
       ],
     },
     {
       heading: "Ukinzani ni kizuizi kinachoamua mkondo",
       paragraphs: [
-        "Ukinzani (resistance) hupima kiasi ambacho kijenzi kinapinga mkondo. Kizio chake ni ohm. Kwa kijenzi kwenye halijoto isiyobadilika, mkondo ni sawia na tofauti ya uwezo. Sawa na sawia inamaanisha mmoja huzidisha mara mbili wakati mwingine unazidisha mara mbili. Kigezo kisichobadilika katika uhusiano huo ni ukinzani. Kwa hiyo tofauti ya uwezo ni sawa na mkondo mara ukinzani. Kupanga upya ni ujuzi wa kila siku. Ukinzani ni volteji iliyogawanywa kwa mkondo. Mkondo ni volteji iliyogawanywa kwa ukinzani.",
-        "Kanuni hiyo inadhani halijoto inabaki ile ile. Balbu ya nyuzi (filament bulb) hupata joto inapong'aa. Ukinzani wake hupanda inapokuwa moto. Kwa hiyo grafu yake ya mkondo dhidi ya volteji ni mkunjo. Mstari si mnyoofu. Kutaja dhana hiyo ni sehemu ya kutumia mlinganyo kwa uaminifu. Vijenzi vingine huvunja dhana hiyo kwa makusudi. Themista (thermistor) hubadilisha ukinzani na halijoto. Dayodi (diode) huruhusu mkondo kupita upande mmoja tu.",
+        "Ukinzani hupima kiasi ambacho kijenzi kinapinga mkondo. Kizio chake ni ohm. Kwa kijenzi kwenye halijoto isiyobadilika, mkondo ni sawia na tofauti ya uwezo. Sawa na sawia inamaanisha mmoja huzidisha mara mbili wakati mwingine unazidisha mara mbili. Kigezo kisichobadilika katika uhusiano huo ni ukinzani. Kwa hiyo tofauti ya uwezo ni sawa na mkondo mara ukinzani. Kupanga upya ni ujuzi wa kila siku. Ukinzani ni volteji iliyogawanywa kwa mkondo. Mkondo ni volteji iliyogawanywa kwa ukinzani.",
+        "Kanuni hiyo inadhani halijoto inabaki ile ile. Balbu ya nyuzi hupata joto inapong'aa. Ukinzani wake hupanda inapokuwa moto. Kwa hiyo grafu yake ya mkondo dhidi ya volteji ni mkunjo. Mstari si mnyoofu. Kutaja dhana hiyo ni sehemu ya kutumia mlinganyo kwa uaminifu. Vijenzi vingine huvunja dhana hiyo kwa makusudi. Themista hubadilisha ukinzani na halijoto. Dayodi huruhusu mkondo kupita upande mmoja tu.",
       ],
     },
     {
@@ -503,7 +503,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

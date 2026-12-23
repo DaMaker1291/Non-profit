@@ -65,7 +65,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       {
         "id": "n4",
         "question": "Berkerja dua pertiga ditambah seperempat.",
-        "answer": "Satu belas: delapan belas ditambah tiga belas. Tujuan pecahan menggunakan metode denominator umum yang sama dengan tanda-tanda yang melekat. Jika ini tidak aman, gunakan pelajaran aritmatika pecahan untuk membangun kembali sebelum bagian akhir.",
+        "answer": "Satu belas: delapan belas ditambah tiga belas. Tujuan pecahan menggunakan metode penyebut umum yang sama dengan tanda-tanda yang melekat. Jika ini tidak aman, gunakan pelajaran aritmatika pecahan untuk membangun kembali sebelum bagian akhir.",
         "targets": [
           "fraction-ops"
         ]
@@ -361,7 +361,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "p4",
       "prompt": "Tempatkan ini dalam urutan, terkecil pertama: −3/4, −1/2, −7/8.",
-      "hint": "Tuliskan ketiga dengan denominator 8 sebelum membandingkannya.",
+      "hint": "Tuliskan ketiga dengan penyebut 8 sebelum membandingkannya.",
       "answer": "-7/8, −3/4, −1/2, karena dalam perempat delapan mereka adalah −7/8, −6/8 dan −4/8",
       "feedback": {
         "correct": "Pengarang umum mengubah perbandingan pecahan menjadi perbandingan posisi.",
@@ -431,7 +431,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
         "parts": [
           {
             "id": "a",
-            "prompt": "Apa yang menjadi numerator ketika -2/3 ditulis dengan denominator 12?",
+            "prompt": "Apa yang menjadi pembilang ketika -2/3 ditulis dengan penyebut 12?",
             "marks": 1,
             "answer": -8,
             "explanation": "Mengganda penghitung dan penyebut dari -2/3 dengan 4 memberikan −8/12. Penghitung adalah −8; tanda negatif milik seluruh pecahan."
@@ -485,7 +485,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
                 ]
               }
             ],
-            "explanation": "Kebalikan dari pecahan bertukar numerator dan penamaan: kebalikan dari 2/5 adalah 5/2."
+            "explanation": "Kebalikan dari pecahan bertukar pembilang dan penamaan: kebalikan dari 2/5 adalah 5/2."
           },
           {
             "id": "b",
@@ -634,21 +634,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Semua penjelasan, contoh, latihan, dan penilaian dalam pelajaran ini adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Cakupan dikutip berdasarkan konten matematika GCSE yang diterbitkan untuk bilangan.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

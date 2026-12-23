@@ -6,10 +6,18 @@ import { MATHS_STRAIGHT_LINES as EN } from "../maths-straight-lines";
 // No native Arabic-speaking teacher has reviewed this version yet.
 export const ARABIC_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "فريق مناهج OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference:
       "رياضيات GCSE، الجبر والرسوم البيانية: الرسوم البيانية للمستقيمات، والميل، والمقطع، ومعادلات المستقيمات، والمستقيمات المتوازية والمتعامدة، ومعدلات التغير",
-    level: "من المرحلة الإعدادية (Key Stage 3) إلى GCSE",
+    level: "من المرحلة الإعدادية (المرحلة المفتاحية 3) إلى GCSE",
     note:
       "النطاق مستشهد به وفق المحتوى المنشور لمادة الرياضيات في GCSE. جميع الشروح والأمثلة والتدريبات والتقييم ومقارنة التسعيرات أصلية. لا يُعاد إنتاج أي نص من المواصفات أو أي سؤال امتحاني.",
   },

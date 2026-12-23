@@ -8,7 +8,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Matemática do GCSE, geometria e medidas: arcos, setores e círculos",
-    level: "Key Stage 4 (ensino secundário)",
+    level: "Etapa-chave 4 (ensino secundário)",
     note:
       "O escopo cita o conteúdo curricular publicado de Matemática do GCSE para círculos, arcos e setores. Os exemplos são originais.",
   },
@@ -299,7 +299,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "r é o raio em cm; θ é o ângulo do setor em graus; π é o pi, a razão do círculo, sem unidade. As fórmulas dão θ/360 de πr² (r ao quadrado, r × r) para a área e 2πr para o comprimento do arco.",
+        "r é o raio (cm); θ é o ângulo (graus); π é o pi, a razão do círculo, sem unidade. As fórmulas mostram a área (θ/360) × πr² (r ao quadrado) e o arco (θ/360) × 2πr.",
       notation:
         "Área do setor = (θ/360) × πr²\nComprimento do arco = (θ/360) × 2πr",
       caption:
@@ -309,7 +309,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "r é o raio em cm; θ é o ângulo do setor em graus; π é o pi, a razão do círculo, sem unidade. A fórmula diz que o perímetro soma o arco (θ/360 × 2πr) aos dois raios.",
+        "r é o raio em cm; θ é o ângulo do setor em graus; π é o pi, a razão do círculo, sem unidade. A fórmula mostra que o perímetro soma o arco (θ/360 × 2πr) aos dois raios.",
       notation:
         "Perímetro do setor = comprimento do arco + 2r = (θ/360) × 2πr + 2r",
       caption:
@@ -319,7 +319,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "O ângulo de um setor é uma fração de uma volta completa. Essa fração liga o ângulo ao comprimento e à área.",
+        "O ângulo de um setor é uma fração de uma volta completa. Essa fração mostra a ligação entre o ângulo, o comprimento e a área.",
       notation: "60° / 360° = 1/6; 90° / 360° = 1/4; 180° / 360° = 1/2",
       caption:
         "A fração não tem unidade. Ela multiplica o comprimento ou a área do círculo inteiro sem mudar o seu valor. Por isso uma única ideia cobre as duas fórmulas.",
@@ -564,7 +564,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Equipa curricular OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

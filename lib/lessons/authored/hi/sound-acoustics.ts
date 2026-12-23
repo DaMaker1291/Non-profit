@@ -6,7 +6,7 @@ export const HINDI_LESSON: AuthoredLesson = {
   subject: "physics",
   curriculum: {
     reference: "GCSE भौतिक विज्ञान, तरंगें: ध्वनि, प्रतिध्वनि, आवृत्ति और अनुनाद",
-    level: "Key Stage 4",
+    level: "की स्टेज 4",
     note: "दायरा ध्वनि तरंगों और प्रतिध्वनियों के लिए प्रकाशित GCSE भौतिक विज्ञान विषय-सामग्री का उल्लेख करता है। प्रतिध्वनि और नली के उदाहरण मौलिक हैं।",
   },
   objectives: [
@@ -517,7 +517,7 @@ export const HINDI_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "OpenMind पाठ्यक्रम टीम",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

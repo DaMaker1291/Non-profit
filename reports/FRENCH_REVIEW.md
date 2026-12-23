@@ -91,3 +91,51 @@ These are the choices most likely to differ between a French textbook and a fran
 These are the key terms shown in the taught sections of the 24 French lessons. They are recorded here for the native French-speaking teacher who will review the draft.
 
 ampère · ampèremètre · arbre de facteurs · axe · axe de symétrie · axes · base · biconcave · calculer · calorimétrie · capacité thermique massique · carré parfait · catalyseur · cellulose · centièmes · charge · chiffre · chlorophylle · chloroplaste · coefficient · coefficient directeur · colonne · compléter le carré · concentration · conjugué · conservation · constante · constante d'Avogadro · contrôle · coordonnée · cytoplasme · de gauche à droite · décimal · décimal fini · décimal périodique · décimales · décimètre cube · décomposer · décomposition · décomposition en facteurs premiers · dénaturation · dénominateur · dénominateur commun · déplacement · dérivation · développer · différence de deux carrés · diode · discriminant · distributivité · dividende · diviseur · diviseur commun · dixièmes · droite · droite graduée · droite horizontale · droite verticale · échange net · échanges · endothermique · énergie d'activation · énergies de liaison · enthalpie · équation · équation d'une droite · équation du premier degré · équation du second degré · équation équilibrée · équation symbolique équilibrée · équilibre · excès · exothermique · exposant · exposant fractionnaire · exposant négatif · expression · extremum · facteur · facteur limitant · facteur premier · facteurs premiers · factoriser · forme canonique · formule générale · fraction égale · fraction impropre · fraction irréductible · fraction unitaire · fractions propres · glucose · groupement · hémoglobine · inconnue · indice · intensité · intersection · intersection avec l'axe des abscisses · inverse · irrationnel · jeton de position · loi commutative · loi des exposants · masse molaire · masse molaire relative · maximum · membrane · même base · méthode de la grille · méthode posée · minimum · mitochondries · modèle d'aire · mole · montée sur course · multiple · multiple commun · multiplicateur · nombre composé · nombre d'Avogadro · nombre décimal · nombre fractionnaire · nombre premier · nombre rationnel · nombres relatifs · non défini · notation exponentielle · noyau · numérateur · ohm · opération · opération inverse · opposé · optimum · ordonnée à l'origine · ordre inverse · organite · origine · parabole · parallèle · parenthèse · parenthèses · paroi cellulaire · périmètre · périodique · perpendiculaire · PGCD · photosynthèse · plus grand commun diviseur · plus petit commun multiple · point de compensation · position · pour cent · pourcentage · pourcentage inverse · PPCM · priorités opératoires · produit · produits croisés · produits partiels · propriété du produit nul · puissance · quadrant · quotient · racine · racine carrée · radical · radicaux semblables · rang · rapport de quantités de matière · réactif limitant · règle des signes · règle du produit · regrouper · rendre rationnel · résistance · résistance totale · respiration · retenue · sens · série · simplification · simplifier · solution · somme · sommet · spécialisée · substituer · substitution · surface · système d'équations · tableau de points · tableau de valeurs · taux · tension · terme · terme en x · termes semblables · test équitable · thermistance · tout · vacuole · valeur · variable · variations successives · virgule · volt · voltmètre · volume · zéro à la fin · zéro de position · ΔH
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- onde longitudinale
+- compression
+- raréfaction
+- fréquence
+- hauteur
+- amplitude
+- niveau sonore
+- décibel
+- onde stationnaire
+- ventre
+- secteur
+- rayons
+- circonférence
+- longueur de l'arc
+- demi-cercle
+- diamètre
+- unités carrées
+- rayon
+- travail
+- joule
+- watt
+- puissance moyenne
+- rendement
+- sortie utile
+- entrée totale
+- estimation
+- associative
+- regroupement
+- ratio équivalent
+- forme la plus simple
+- partager
+- modèle en barres
+- proportionnalité directe
+- coefficient de proportionnalité
+- taux unitaire
+- proportionnalité inverse
+- produit constant
+- ouvriers-jours
+- précision
+- au plus près
+- à mi-chemin
+- convention
+- égalité

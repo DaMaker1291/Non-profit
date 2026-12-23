@@ -6,6 +6,14 @@ import { MATHS_FRACTION_OPS as EN } from "../fraction-ops";
 // usa outro termo escolar, ele aparece uma vez entre parênteses.
 export const PORTUGUESE_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "Equipa curricular OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "BNCC e Aprendizagens Essenciais: frações, operações com frações e números racionais",
     level: "Anos finais do ensino fundamental ao início do ensino médio",

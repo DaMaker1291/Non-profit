@@ -9,7 +9,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra: faɗaɗa maƙallan guda ɗaya da biyu, tattara kamar kalmomi, ƙirƙira kalmomi huɗu da bambancin murabba'i biyu.",
+      "Lissafin GCSE, algebra: faɗaɗa maƙallan guda ɗaya da biyu, tattara kamar kalmomi, ƙirƙira kalmomin murabba'i da bambancin murabba'i biyu.",
     level: "Maɓalli na 3 zuwa GCSE",
     note:
       "An ambaci iyakar karatun bisa ga abin da aka buga na GCSE a fannin lissafi. Darasin yana fitar da faɗaɗawa daga hoton fage kuma yana rubuta dukan misalai, ayyuka, jarrabawa da ayyukan canjin hali da kansa. Ba a buga nassin ka'ida, littafin karatu ko nassin jarrabawa ba.",
@@ -458,7 +458,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-11",
       method: "ai-assisted-then-edited",

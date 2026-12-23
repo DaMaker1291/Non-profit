@@ -6,6 +6,14 @@ import { MATHS_FACTORS_PRIMES as EN } from "../factors-primes";
 // entre paréntesis.
 export const SPANISH_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "Equipo curricular de OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "LOMLOE y SEP: números primos, factores, múltiplos, MCD, mcm y factorización en primos",
     level: "De 5.º de primaria al inicio de la educación secundaria",

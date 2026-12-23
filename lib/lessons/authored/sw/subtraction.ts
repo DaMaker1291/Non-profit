@@ -8,9 +8,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: subtraction and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Hisabati ya GCSE, namba: kutoa na mbinu za maandishi",
+    "level": "Hatua muhimu 2 hadi Hatua muhimu 3",
+    "note": "Lengo limeandikwa kwa kufuata maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -359,7 +359,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       "id": "m1",
       "belief": "Katika kila safu, chukua tarakimu ndogo kutoka kubwa.",
-      "whyItFails": "Sheria hiyo inatoa jibu lileile njia yoyote. Kisha 63 − 28 na 28 − 63 zingefanana. Toa si commutative: mpangilio hutaja kile kinachoondolewa. Kuigeuza hubadilisha jibu na maana yake.",
+      "whyItFails": "Sheria hiyo inatoa jibu lileile njia yoyote. Kisha 63 − 28 na 28 − 63 zingefanana. Toa hakubadiliki: mpangilio hutaja kile kinachoondolewa. Kuigeuza hubadilisha jibu na maana yake.",
       "correction": "Wakati safu haiwezi kupunguzwa, badilisha moja kutoka safu iliyo kushoto. Usibadilishe tarakimu. 13 − 8 = 5, na makumi tano yanabaki.",
       "contrast": {
         "wrong": "63 − 28 = 45, kwa kuchukua 3 kutoka 8 katika safu ya mamoja",
@@ -516,21 +516,21 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Imeandikwa kwa ajili ya OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Maelezo yote, mifano, mazoezi na tathmini katika somo hili ni ya awali ya OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Wigo umetajwa kwa kufuata maudhui yaliyochapishwa ya hisabati ya GCSE kwa namba.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Timu ya mtaala ya OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

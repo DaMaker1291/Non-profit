@@ -128,3 +128,51 @@ See `reports/SPANISH_SOURCES.md` for Spain's LOMLOE Real Decreto 217/2022, Mexic
 6. Decide whether Peninsular Spanish is right for the target class, or whether the Mexican/Latin American wording in brackets should become the main term.
 7. Review the taught-path questions, choices, rules, formula panels and Quick go feedback, and listen to the recorded Spanish audio frames in the player on each lesson.
 8. Only after that should anyone change `declaredStatus` or add a review record. This draft does not do so.
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- onda longitudinal
+- compresiones
+- rarefacciones
+- frecuencia
+- amplitud
+- decibelio
+- onda estacionaria
+- nodo
+- vientre
+- sector
+- radios
+- circunferencia
+- longitud del arco
+- semicírculo
+- diámetro
+- unidades cuadradas
+- radio
+- trabajo
+- julio
+- potencia media
+- rendimiento
+- salida útil
+- entrada total
+- traslado
+- asociativa
+- repartir
+- agrupar
+- resto
+- método escrito
+- llevar
+- razón equivalente
+- forma más simple
+- modelo de barras
+- proporción directa
+- constante de proporcionalidad
+- tasa unitaria
+- proporción inversa
+- producto constante
+- trabajador-días
+- más próximo
+- convención
+- empate
+- acarreo

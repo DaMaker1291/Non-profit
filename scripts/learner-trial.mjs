@@ -1034,13 +1034,23 @@ async function collectPage(p) {
     const h1=document.querySelector('h1')?.innerText?.trim()||'';
     const subject=(document.querySelector('main a[href*="subject="]')?.innerText||document.querySelector('.eyebrow')?.innerText||'').replace(/\\s+/g,' ').trim().slice(0,80);
     const sw=document.documentElement.scrollWidth, iw=window.innerWidth;
-    return {h1,subject,text,imgs,speak,layout320:{sw,iw,ok:sw<=iw+1}};
+    const clean=(x)=>(x||'').replace(/\\s+/g,' ').trim();
+    const explParas=[...main.querySelectorAll('#lesson-explanation p.lesson-text, #lesson-explanation .taught-reading-idea p')].map(e=>clean(e.innerText)).filter(t=>t.length>=40).length;
+    const worked=[...main.querySelectorAll('#lesson-examples > div')].map(d=>({
+      prompt:clean(d.querySelector(':scope > p')?.innerText).replace(/^\\d+\\.\\s*/,''),
+      steps:d.querySelectorAll('ol.lesson-flow-steps > li').length,
+      whys:[...d.querySelectorAll('.lesson-flow-step p.small.muted')].filter(e=>clean(e.innerText).length>=15).length,
+      answer:clean(d.querySelector('.lesson-flow-answer')?.innerText),
+    }));
+    const guidedPrompts=[...main.querySelectorAll('#lesson-guided [data-attempt-first] > p:first-of-type')].map(e=>clean(e.innerText).replace(/^\\d+\\.\\s*/,'')).filter(Boolean);
+    return {h1,subject,text,imgs,speak,layout320:{sw,iw,ok:sw<=iw+1},parts:{explParas,worked,guidedPrompts}};
   `);
   return { ...read, frames, cards };
 }
 
 async function getCheck(p) {
   let check = null;
+  const skipped = [];
   for (let tries = 0; tries < 8; tries++) {
     const info = await p.evaluate(`${TEXT_FN}
       const step=document.querySelector('[data-assessment-step]:not([hidden])'); if(!step) return {empty:true};
@@ -1063,14 +1073,17 @@ async function getCheck(p) {
       const orders=[...step.querySelectorAll('[data-order-id]')].map(e=>({id:e.getAttribute('data-order-id'),text:(e.innerText||'').replace(/\\s*Up\\s+Down\\s*$/,'').trim()}));
       const imgEl=step.querySelector('[role="img"]');
       const fig=imgEl?.getAttribute('aria-label')||'';
-      return {marked,figPresent:!!imgEl,step:step.getAttribute('data-assessment-step'),prompt,sel,ins,parts,orders,fig,labels:[...step.querySelectorAll('label')].map(l=>(l.innerText||'').trim()),buttons:[...step.querySelectorAll('button')].map(b=>({text:(b.innerText||'').trim(),attrs:[...b.attributes].map(a=>a.name).join(' ')}))};
+      const promptOnly=((step.querySelector('p.reading')?.innerText)||prompt||'').replace(/^\\d+\\.\\s*/,'').replace(/\\s+/g,' ').trim();
+      return {marked,figPresent:!!imgEl,step:step.getAttribute('data-assessment-step'),prompt,promptOnly,textarea:!!step.querySelector('textarea'),selfCheck:!!step.querySelector('details.authored-answer'),sel,ins,parts,orders,fig,labels:[...step.querySelectorAll('label')].map(l=>(l.innerText||'').trim()),buttons:[...step.querySelectorAll('button')].map(b=>({text:(b.innerText||'').trim(),attrs:[...b.attributes].map(a=>a.name).join(' ')}))};
     `);
     if (info.empty) break;
     if (info.marked) { check = info; break; }
+    skipped.push({step: info.step, prompt: info.prompt, promptOnly: info.promptOnly, textarea: info.textarea, selfCheck: info.selfCheck});
     const next = await p.evaluate(`const bs=[...document.querySelectorAll('#lesson-assessment button')]; const b=bs.find(x=>(x.innerText||'').includes('Next question')); if(!b||b.disabled) return false; b.click(); return true;`);
     if (!next) break;
     await sleep(140);
   }
+  if (check) check.skipped = skipped;
   return check;
 }
 
@@ -1173,6 +1186,123 @@ async function checkZoom(ch, p) {
   return { ok: m.sw <= m.iw + 1 && m.over.length === 0 && m.clipped.length === 0, ...m };
 }
 
+// ── Teaching-part probes ────────────────────────────────────────────────────
+// These read only the rendered page. They test what a learner can do with the
+// lesson, not whether the lesson source contains a field.
+function normText(s) {
+  return String(s ?? "").toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, " ").trim();
+}
+function stripLeadNumber(s) {
+  return normText(s).replace(/^\d+\.\s*/, "");
+}
+function hintRevealsAnswer(hint, answer) {
+  const h = normText(hint);
+  const a = normText(answer).replace(/[.!?]+$/, "");
+  if (!h || !a) return false;
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (/^-?\d+(?:[.,]\d+)?\s*(?:°|cm|mm|m|km|kg|g|s|%|ml|l)?$/.test(a)) {
+    const num = a.match(/-?\d+(?:[.,]\d+)?/)[0].replace(",", ".");
+    return new RegExp(`(^|[^0-9.,])${esc(num).replace(",", "\\.")}([^0-9.,]|$)`).test(h);
+  }
+  if (a.length >= 4 && /[a-z]/.test(a)) {
+    return new RegExp(`(^|[^a-z])${esc(a)}([^a-z]|$)`).test(h);
+  }
+  return false;
+}
+const PROMPT_STOP = new Set(["the","and","for","with","that","this","from","what","which","when","then","than","into","each","have","has","are","was","were","you","your","its","his","her","their","them","they","not","but","all","any","can","will","would","could","should","how","why","does","did","one","two","using","use","find","work","show","give","write","state","explain","calculate","value","answer","question"]);
+function promptTokens(s) {
+  return new Set(normText(s).replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length >= 3 && !PROMPT_STOP.has(w)));
+}
+function numbersIn(s) { return new Set(String(s ?? "").match(/-?\d+(?:[.,]\d+)?/g) || []); }
+function comparePrompt(prompt, seen) {
+  const a = stripLeadNumber(prompt);
+  const A = promptTokens(a);
+  const an = numbersIn(a);
+  let maxSim = 0, exact = false, sameNumbers = false, near = "";
+  for (const raw of seen) {
+    const b = stripLeadNumber(raw);
+    if (!a || !b) continue;
+    if (a === b) { exact = true; near = raw.slice(0, 80); break; }
+    const B = promptTokens(b);
+    let hit = 0;
+    for (const w of A) if (B.has(w)) hit++;
+    const sim = A.size && B.size ? hit / Math.max(A.size, B.size) : 0;
+    if (sim > maxSim) {
+      maxSim = sim; near = raw.slice(0, 80);
+      const bn = numbersIn(b);
+      sameNumbers = an.size > 0 && an.size === bn.size && [...an].every((n) => bn.has(n));
+    }
+  }
+  return { exact, maxSim: +maxSim.toFixed(2), sameNumbers, near };
+}
+
+async function testGuided(p) {
+  const info = await p.evaluate(`const host=document.querySelector('#lesson-guided'); if(!host) return {items:0,hints:0};
+    const items=[...host.querySelectorAll('[data-attempt-first]')];
+    const txt=el=>(el?.innerText||'').replace(/\\s+/g,' ').trim();
+    const first=items[0];
+    if(!first) return {items:0,hints:0};
+    return {items:items.length, hints:items.filter(it=>txt(it.querySelector('details.authored-hint p')).length>0).length,
+      inputId:first.querySelector('input')?.id||'', hint:txt(first.querySelector('details.authored-hint p')),
+      feedbackBefore:!!first.querySelector('[data-attempt-answer]')};`);
+  if (!info.items) return { ok: false, reason: "no guided practice item on the page", ...info };
+  if (!info.inputId) return { ok: false, reason: "guided practice has no answer box", ...info };
+  await setControlValue(p, info.inputId, "zzz not an answer");
+  await sleep(70);
+  const clicked = await p.evaluate(`const first=document.querySelector('#lesson-guided [data-attempt-first]'); const b=[...first.querySelectorAll('button')].find(x=>/Check/i.test(x.innerText||'')&&!x.disabled); if(!b) return false; b.click(); return true;`);
+  if (!clicked) return { ok: false, reason: "guided Check button did not enable after an attempt", ...info };
+  try { await p.waitFor(`return !!document.querySelector('#lesson-guided [data-attempt-first] [data-attempt-answer]')`, "guided feedback", 10000); }
+  catch { return { ok: false, reason: "guided attempt did not reveal the authored answer", ...info }; }
+  await sleep(60);
+  const after = await p.evaluate(`const first=document.querySelector('#lesson-guided [data-attempt-first]');
+    const note=first.querySelector('.note');
+    return {answer:(first.querySelector('[data-attempt-answer]')?.innerText||'').trim(),
+      kind:first.querySelector('[data-attempt-feedback]')?.getAttribute('data-attempt-feedback')||'',
+      notePs:note?note.querySelectorAll('p').length:0, noteText:(note?.innerText||'').replace(/\\s+/g,' ').trim()};`);
+  const leak = hintRevealsAnswer(info.hint, after.answer);
+  const ok = !info.feedbackBefore && after.answer.length > 0 && after.kind !== "match" && after.notePs >= 2 && !leak;
+  let reason = "";
+  if (info.feedbackBefore) reason = "the guided answer was visible before any attempt";
+  else if (!after.answer) reason = "guided attempt revealed no answer";
+  else if (after.kind === "match") reason = "a deliberately wrong guided attempt was compared as a match";
+  else if (after.notePs < 2) reason = "guided attempt showed no feedback paragraph";
+  else if (leak) reason = `guided hint reveals the answer (${info.hint.slice(0, 60)})`;
+  return { ok, reason, ...info, ...after, leak, revealHint: info.hint.slice(0, 120), revealed: after.answer.slice(0, 80) };
+}
+
+async function testReTeach(p) {
+  const re = await p.evaluate(`const s=document.querySelector('#lesson-misconceptions'); if(!s) return {exists:false, entries:0, withReason:0, textLen:0};
+    const entries=[...s.children].filter(e=>e.tagName==='DIV');
+    const texts=entries.map(e=>(e.innerText||'').replace(/\\s+/g,' ').trim());
+    return {exists:true, entries:entries.length, withReason:texts.filter(t=>t.length>=80).length, textLen:(s.innerText||'').length};`);
+  return { ...re, ok: re.exists && re.entries >= 1 && re.withReason >= 1 && re.textLen > 160 };
+}
+
+async function testSoloPractice(p) {
+  let reached = false;
+  for (let tries = 0; tries < 12; tries++) {
+    reached = await p.evaluate(`const s=document.querySelector('[data-assessment-step]:not([hidden])'); return !!s && !!s.querySelector('textarea');`);
+    if (reached) break;
+    const next = await p.evaluate(`const bs=[...document.querySelectorAll('#lesson-assessment button')]; const b=bs.find(x=>(x.innerText||'').includes('Next question')); if(!b||b.disabled) return false; b.click(); return true;`);
+    if (!next) break;
+    await sleep(130);
+  }
+  if (!reached) return { ok: false, reason: "no written-answer solo practice step found" };
+  const r = await p.evaluate(`const s=document.querySelector('[data-assessment-step]:not([hidden])'); if(!s) return {found:false};
+    const ta=s.querySelector('textarea'); const d=s.querySelector('details.authored-answer');
+    if(!ta) return {found:false};
+    if(!d) return {found:true, hiddenBefore:true, model:'', criteria:0, typed:false};
+    const before=d.open;
+    const setter=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;
+    setter.call(ta,'My first attempt at explaining this idea.'); ta.dispatchEvent(new Event('input',{bubbles:true})); ta.dispatchEvent(new Event('change',{bubbles:true}));
+    d.open=true;
+    const model=(d.querySelector('p.lesson-text')?.innerText||'').trim();
+    const criteria=[...d.querySelectorAll('ul li')].map(li=>(li.innerText||'').trim()).filter(Boolean);
+    return {found:true, hiddenBefore:!before, typed:ta.value.length>0, model, criteria};`);
+  const ok = r.found && r.hiddenBefore && r.model.length >= 20 && (r.criteria || []).length >= 1;
+  return { ok, ...r, reason: ok ? "" : (!r.found ? "no written-answer solo practice step" : !r.hiddenBefore ? "model answer was open before the learner tried" : !r.model ? "no model answer under the disclosure" : "no marking criteria under the disclosure") };
+}
+
 const EXTRA_GENERIC = new Set([
   "comput", "obtain", "report", "recognis", "recogniz", "recognises", "recognize", "result", "squar", "diameter",
   "three-decimal-place", "even", "though", "condition", "requir", "single", "complet", "correct", "give", "gives",
@@ -1254,7 +1384,7 @@ async function runLearnerTrial() {
   const rows = [];
   for (let i = 0; i < IDS.length; i++) {
     const id = IDS[i];
-    const row = { id, pass: false, answerGiven: "", rightAnswer: "", reason: "", answerCorrect: false, reasonTaught: false, layout320: false, layout1280: false, altOk: false, zoomOk: false, checkKind: "", subject: SUBJECT_OVERRIDE[id] || "" };
+    const row = { id, pass: false, answerGiven: "", rightAnswer: "", reason: "", answerCorrect: false, reasonTaught: false, layout320: false, layout1280: false, altOk: false, zoomOk: false, checkKind: "", subject: SUBJECT_OVERRIDE[id] || "", teaching: {}, wrongFair: true, wrongTested: false };
     try {
       await ch.send("Emulation.setDeviceMetricsOverride", { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
       await waitReady(p, id);
@@ -1268,6 +1398,16 @@ async function runLearnerTrial() {
       if (!check) throw new Error("no marked check found");
       row.check = check;
       row.checkKind = check.ins.some((x) => x.dataStructured) ? "structured" : check.ins.some((x) => x.dataGap) ? "gap-fill" : check.orders?.length ? "ordering" : check.sel?.length ? "diagram/match" : "short-answer";
+      // Six teaching parts, read and driven on the visible page.
+      const parts = page.parts || { explParas: 0, worked: [], guidedPrompts: [] };
+      const explanationOk = parts.explParas >= 2 && page.frames.length >= 3;
+      const goodWorked = parts.worked.filter((w) => w.prompt.length >= 8 && w.steps >= 2 && w.whys >= 2 && w.answer.length >= 8);
+      const workedOk = goodWorked.length >= 1;
+      const guided = await testGuided(p);
+      const reTeach = await testReTeach(p);
+      const seenPrompts = [...parts.worked.map((w) => w.prompt), ...parts.guidedPrompts];
+      const unseen = comparePrompt(check.promptOnly || check.prompt, seenPrompts);
+      const unseenOk = !!check.promptOnly && !unseen.exact && !(unseen.maxSim >= 0.85 && unseen.sameNumbers);
       const corpus = [
         page.text,
         ...page.frames.flatMap((f) => [f.text, f.speak, f.fig]),
@@ -1296,6 +1436,28 @@ async function runLearnerTrial() {
       }
       row.solver = out;
       row.answerGiven = fmtGiven(out, check);
+      // A wrong answer first: it must never be marked correct, it must give
+      // feedback and a retry, and the re-teach link must point at a real section.
+      if (out.type === "short" && out.value !== "__UNRESOLVED__") {
+        const input = check.ins.find((i) => i.type === "text") || check.ins[0];
+        if (input) {
+          await setControlValue(p, input.id, "zzz wrong answer");
+          await sleep(60);
+          const clicked = await p.evaluate(`const step=document.querySelector('[data-assessment-step]:not([hidden])'); const b=[...step.querySelectorAll('button')].find(x=>/^Check$/i.test((x.innerText||'').trim()) && !x.disabled); if(!b) return false; b.click(); return true;`);
+          if (clicked) {
+            await p.waitFor(`return !!document.querySelector('[data-assessment-verdict="1"]')`, `${id} wrong verdict`, 20000);
+            await sleep(60);
+            const wv = await readVerdict(p);
+            const linkOk = await p.evaluate(`const a=document.querySelector('#lesson-assessment a[href="#lesson-misconceptions"]'); return !!a && !!document.querySelector('#lesson-misconceptions');`);
+            const retryClicked = await p.evaluate(`const bs=[...document.querySelectorAll('#lesson-assessment button')]; const b=bs.find(x=>/Try this (item|question) again/i.test(x.innerText||'')); if(!b) return false; b.click(); return true;`);
+            row.wrongTested = true;
+            row.wrongVerdict = wv ? wv.strong : "(none)";
+            row.wrongFair = !!wv && !/^Correct\b/i.test(wv.strong) && !/^full/i.test(wv.score) && wv.marking.length >= 1 && linkOk && retryClicked;
+            if (!row.wrongFair) row.wrongWhy = `wrong verdict ${JSON.stringify(wv && wv.strong)}; marking ${wv ? wv.marking.length : 0}; re-teach link ${linkOk}; retry ${retryClicked}`;
+            if (retryClicked) await p.waitFor(`return !document.querySelector('[data-assessment-verdict="1"]')`, `${id} retry reset`, 8000);
+          }
+        }
+      }
       await submitAnswer(p, check, out);
       await p.waitFor(`return !!document.querySelector('[data-interaction-verdict="1"], [data-structured-verdict="1"], [data-assessment-verdict="1"]')`, `${id} verdict`, 20000);
       await sleep(80);
@@ -1313,6 +1475,13 @@ async function runLearnerTrial() {
       const zoom = await checkZoom(ch, p);
       row.zoom = zoom;
       row.zoomOk = zoom.ok;
+      await ch.send("Emulation.setDeviceMetricsOverride", { width: 320, height: 640, deviceScaleFactor: 1, mobile: true });
+      await sleep(120);
+      const solo = await testSoloPractice(p);
+      const teaching = { explanationOk, workedOk, guidedOk: guided.ok, guidedReason: guided.reason || "", reTeachOk: reTeach.ok, reTeachEntries: reTeach.entries, soloOk: solo.ok, soloReason: solo.reason || "", unseenOk, unseen };
+      row.teaching = teaching;
+      row.extra = { parts: { explParas: parts.explParas, worked: parts.worked.length, goodWorked: goodWorked.length, guidedItems: guided.items, guidedHints: guided.hints, guidedReveal: guided.revealHint || "", guidedLeak: !!guided.leak, reTeachEntries: reTeach.entries, unseenMax: unseen.maxSim, unseenNear: unseen.near, soloCriteria: (solo.criteria || []).length }, wrongTested: row.wrongTested, wrongVerdict: row.wrongVerdict || "" };
+      const componentsOk = explanationOk && workedOk && guided.ok && reTeach.ok && solo.ok && unseenOk;
       if (!row.answerCorrect) {
         if (out.unresolved || out.uncertain) row.reason = `Could not answer from the page: ${out.why || "the page text did not give enough to decide"}`;
         else row.reason = `Answered "${row.answerGiven}" from the page, but the prepared answer is "${row.rightAnswer}"; the page did not state the step that separates them`;
@@ -1323,7 +1492,14 @@ async function runLearnerTrial() {
       else if (!row.layout1280) row.reason = `Layout check at 1280×800 failed (${wide.sw}px wide in ${wide.iw}px, check visible: ${wide.visible})`;
       else if (!row.altOk) row.reason = "A drawing has no text alternative";
       else if (!row.zoomOk) row.reason = `At 200% zoom on 320 px (160 CSS px) content is cut off or overflows (${zoom.sw}px wide; ${JSON.stringify(zoom.over[0] || zoom.clipped[0] || {})})`;
-      row.pass = row.answerCorrect && reason.ok && row.layout320 && row.layout1280 && row.altOk && row.zoomOk;
+      else if (!explanationOk) row.reason = `Teaching part missing: explanation (${parts.explParas} substantial explanation paragraphs, ${page.frames.length} studio frames)`;
+      else if (!workedOk) row.reason = `Teaching part missing: worked example with steps, reasons and an answer (${parts.worked.length} examples)`;
+      else if (!guided.ok) row.reason = `Guided practice failed: ${guided.reason}`;
+      else if (!reTeach.ok) row.reason = `Teaching part missing: re-teach section with misconceptions (${reTeach.entries} entries)`;
+      else if (!solo.ok) row.reason = `Solo practice failed: ${solo.reason}`;
+      else if (!unseenOk) row.reason = `The marked check is not unseen: ${unseen.exact ? "same prompt as a worked/guided question" : `overlaps ${unseen.maxSim} with "${unseen.near}"`}`;
+      else if (!row.wrongFair) row.reason = `Marking fairness failed on a wrong answer: ${row.wrongWhy}`;
+      row.pass = row.answerCorrect && reason.ok && row.layout320 && row.layout1280 && row.altOk && row.zoomOk && componentsOk && row.wrongFair;
       if (row.pass) row.reason = "—";
     } catch (e) {
       row.reason = `Trial error: ${e.message.replace(/\s+/g, " ").slice(0, 260)}`;
@@ -1496,6 +1672,27 @@ function buildReport(rows, srRows, generatedAt) {
     for (const r of rows.filter((x) => !x.zoomOk)) {
       lines.push(`- ${r.id}: ${r.zoom ? `scrollWidth ${r.zoom.sw} vs viewport ${r.zoom.iw}; ${JSON.stringify(r.zoom.over[0] || r.zoom.clipped[0] || {})}` : "not measured"}`);
     }
+  }
+  lines.push("");
+  lines.push("## Teaching components, read and driven on the visible page");
+  lines.push("");
+  lines.push("Every lesson was checked for the six parts a learner needs. Explanation: at least two substantial explanation paragraphs and at least three walkthrough frames. Worked example: a prompt, at least two steps each with its reason, and a stated answer. Guided practice: the first item was attempted with a deliberately wrong answer; the answer must stay hidden until that attempt, then the page must show the authored answer and a feedback paragraph, and the hint must not state the answer. Re-teach: a misconceptions section must exist with at least one explained entry, and the wrong-answer feedback must link to it. Solo practice: the first written-answer item was reached, its model answer and criteria had to be hidden before the attempt, then present. Unseen mastery check: the server-marked question answered from page text must not repeat a worked or guided prompt (nor reuse its wording with the same numbers). Wrong answers: on short-answer checks a deliberately wrong answer was submitted first and had to come back not correct, with marking criteria, a retry control, and a working re-teach link.");
+  lines.push("");
+  const tc = (k) => rows.filter((r) => r.teaching && r.teaching[k]).length;
+  lines.push(`- Explanation: **${tc("explanationOk")} / ${total}**`);
+  lines.push(`- Worked example: **${tc("workedOk")} / ${total}**`);
+  lines.push(`- Guided practice (interactive, with feedback): **${tc("guidedOk")} / ${total}**`);
+  lines.push(`- Re-teach section: **${tc("reTeachOk")} / ${total}**`);
+  lines.push(`- Solo practice (written, self-check against criteria): **${tc("soloOk")} / ${total}**`);
+  lines.push(`- Unseen mastery check: **${tc("unseenOk")} / ${total}**`);
+  const wrongTested = rows.filter((r) => r.wrongTested);
+  lines.push(`- Wrong answer rejected with feedback and retry: **${wrongTested.filter((r) => r.wrongFair).length} / ${wrongTested.length}** short-answer checks tested (${total - wrongTested.length} interaction/structured checks are covered by the marking and formats gates)`);
+  lines.push("");
+  lines.push("| Lesson | Expl. | Worked | Guided | Re-teach | Solo | Unseen | Wrong rejected | Failure |");
+  lines.push("| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+  for (const r of rows) {
+    const t = r.teaching || {};
+    lines.push(`| ${cleanCell(r.id)} | ${t.explanationOk ? "yes" : "NO"} | ${t.workedOk ? "yes" : "NO"} | ${t.guidedOk ? "yes" : "NO"} | ${t.reTeachOk ? "yes" : "NO"} | ${t.soloOk ? "yes" : "NO"} | ${t.unseenOk ? "yes" : "NO"} | ${r.wrongTested ? (r.wrongFair ? "yes" : "NO") : "n/a"} | ${cleanCell(r.pass ? "—" : r.reason)} |`);
   }
   lines.push("");
   lines.push("## Changes in this batch");

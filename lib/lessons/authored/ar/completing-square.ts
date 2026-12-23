@@ -232,7 +232,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
             "كل من √3 و −√3 مربعه 3. وأخذ جذر واحد يفقد حلًا.",
         },
       ],
-      answer: "x = −2 + √3 or x = −2 − √3.",
+      answer: "x = −2 + √3 أو x = −2 − √3.",
     },
   ],
 
@@ -476,7 +476,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "فريق مناهج OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

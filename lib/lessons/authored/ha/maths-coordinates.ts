@@ -9,7 +9,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE Mathematics, algebra da jadawalai: daidaitawa a cikin duka quadrants huɗu, jadawali madaidaiciya, da tsakar layi na biyu.",
+      "Lissafin GCSE, algebra da jadawalai: daidaitawa a cikin duka quadrants huɗu, jadawalin madaidaiciya, da tsaka-tsakin layi na biyu.",
     level: "Maɓalli na 3 zuwa GCSE Foundation",
     note:
       "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE a fannin lissafi. Ba a ɗauko ƙayyadaddun manhaja, littafin karatu ko rubutun darasi na kasuwanci ba.",
@@ -76,7 +76,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       heading: "Daidaito doka ce ta wanne wuri ya cancanta",
       paragraphs: [
         "y = 2x + 1 ba ya ambaton hoto. Yana faɗin dangantaka. Zaɓi x, ninka shi biyu, ƙara ɗaya. Sakamakon shi ne y da ya dace da shi. Zaɓi x = -1, 0, 1 da 2. Sa'annan y = -1, 1, 3 da 5. Don haka dukan biyoyin huɗu suna biya dokar. Su ne (-1, -1), (0, 1), (1, 3) da (2, 5). Sanya waɗannan biyoyin ka haɗa su. Za ka sami layi madaidaici. Madaidaicin ya zama gaskiya game da dokar. Kowane mataki na 1 a x yana ƙara daidaitaccen 2 a y. Lanƙwasa da ta ratsa wuraren dokar layi tana nuna kuskuren lissafi a jadawalin. Ba wani abu da aka gano game da dokar ba ne.",
-        "Wuri yana kan layi daidai lokacin da daidaitawarsa biyu suka biya daidaiton. Gwada (2, 4). Saka x = 2: 2(2) + 1 = 5. Y na wurin shi ne 4. Don haka (2, 4) ba ya kan layi. Yana zama raka'a ɗaya a ƙasa da (2, 5). Gwajin ba zaɓi ba ne. Zane da aka karanta da ido na iya kuskure da murabba'i ɗaya. Jadawali na iya riƙe kuskure, sai hoton ya zana shi daidai. Yankewa (intercept) shi ne wurin da x = 0. A nan shi ne (0, 1). Layin yana ratsa layin kwance inda y = 0. Sami wannan ta hanyar warware 2x + 1 = 0. Kada ka karanta shi daga jadawalin kawai.",
+        "Wuri yana kan layi daidai lokacin da daidaitawarsa biyu suka biya daidaiton. Gwada (2, 4). Saka x = 2: 2(2) + 1 = 5. Y na wurin shi ne 4. Don haka (2, 4) ba ya kan layi. Yana zama raka'a ɗaya a ƙasa da (2, 5). Gwajin ba zaɓi ba ne. Zane da aka karanta da ido na iya kuskure da murabba'i ɗaya. Jadawali na iya riƙe kuskure, sai hoton ya zana shi daidai. Yankewa shi ne wurin da x = 0. A nan shi ne (0, 1). Layin yana ratsa layin kwance inda y = 0. Sami wannan ta hanyar warware 2x + 1 = 0. Kada ka karanta shi daga jadawalin kawai.",
       ],
     },
     {
@@ -467,7 +467,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-09",
       method: "ai-assisted-then-edited",

@@ -67,7 +67,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Mlinganyo ni mizani, na kila hatua lazima iuweke sawa",
       paragraphs: [
-        "3x + 5 ni usemi. Usemi hauna alama ya sawa. Umejengwa kutoka x kwa hatua mbili. Kwanza zidisha x kwa 3. Kisha ongeza 5. Mlinganyo 3x + 5 = 20 unasema jibu ni 20. Ili kupata x, rudi nyuma kwa njia uliyoijia. Utendaji unaorejesha mwingine ni utendaji kinyume (inverse). Ondoa 5 iliyoongezwa. Kisha rejesha kuzidisha kwa 3. Kila hatua hufanya kazi kwenye upande mzima. Si alama inayoruka juu ya alama ya sawa. Toa 5 upande wa kushoto peke yake, na upande huo hubadilisha thamani. Mlinganyo unavunjika.",
+        "3x + 5 ni usemi. Usemi hauna alama ya sawa. Umejengwa kutoka x kwa hatua mbili. Kwanza zidisha x kwa 3. Kisha ongeza 5. Mlinganyo 3x + 5 = 20 unasema jibu ni 20. Ili kupata x, rudi nyuma kwa njia uliyoijia. Utendaji unaorejesha mwingine ni utendaji kinyume. Ondoa 5 iliyoongezwa. Kisha rejesha kuzidisha kwa 3. Kila hatua hufanya kazi kwenye upande mzima. Si alama inayoruka juu ya alama ya sawa. Toa 5 upande wa kushoto peke yake, na upande huo hubadilisha thamani. Mlinganyo unavunjika.",
         "Mlinganyo unasema usemi mbili ni sawa. Kwa hiyo utendaji ule ule huwekwa pande zote mbili. Ongeza 7 pande zote mbili za 4x − 7 = 17. Unapata 4x = 24. Pande bado ni sawa, kwa sababu zote ziliongezeka kwa kiasi kile kile. Gawanya pande zote mbili kwa 4. Unapata x = 6. Hii si seti ya kanuni. Ni jinsi mizani inavyotenda. Inashikilia kwa kujumlisha na kutoa. Inashikilia kwa kuzidisha na kugawanya pia. Namba unayoigawanya kwayo lazima isiwe sifuri.",
       ],
     },
@@ -88,7 +88,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Weka jibu tena: ukaguzi ni sehemu ya suluhisho",
       paragraphs: [
-        "Suluhisho ni thamani inayofanya mlinganyo wa awali kuwa kweli. Ulipata x = 5 kwa 3x + 5 = 20. Weka 5 upande wa kushoto wa wa awali. Kuweka namba mahali pa herufi huitwa kuingiza namba (substitution). 3 × 5 + 5 = 15 + 5 = 20. Hiyo inakubaliana na upande wa kulia. Ukaguzi huchukua sekunde. Hukamata kosa la alama, kosa la hesabu, na kosa la kukusanya mihula. Ni muhimu zaidi wakati mlinganyo ulitoka kwenye hadithi. Aljebra inaweza kuwa sahihi ilhali mlinganyo unaelezea kitu kisicho sahihi.",
+        "Suluhisho ni thamani inayofanya mlinganyo wa awali kuwa kweli. Ulipata x = 5 kwa 3x + 5 = 20. Weka 5 upande wa kushoto wa wa awali. Kuweka namba mahali pa herufi huitwa kuingiza namba. 3 × 5 + 5 = 15 + 5 = 20. Hiyo inakubaliana na upande wa kulia. Ukaguzi huchukua sekunde. Hukamata kosa la alama, kosa la hesabu, na kosa la kukusanya mihula. Ni muhimu zaidi wakati mlinganyo ulitoka kwenye hadithi. Aljebra inaweza kuwa sahihi ilhali mlinganyo unaelezea kitu kisicho sahihi.",
         "Ukaguzi pia huonyesha kwa nini 'isogeze upande na ubadili alama' hakutoshi. Ushauri huo hufanya kazi kwa muhula ulioongezwa au kutolewa. Kutoa muhula pande zote mbili kunaonekana kama kusogeza upande. Lakini hauelezei kuzidisha au kugawanya. Haori sababu ya hatua. Taja utendaji. Sema kwa nini unaenda pande zote mbili. Ndipo unaweza kutatua mlinganyo ambao njia ya mkato haikujengwa kwa ajili yake.",
       ],
     },
@@ -394,7 +394,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-08",
       method: "ai-assisted-then-edited",

@@ -79,7 +79,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "Sauti inahitaji nyenzo ya kusafiria. Nyenzo hiyo huitwa kati. Katika ombwe hakuna chembe za kukandamiza. Kwa hiyo kengele iliyo ndani ya chupa tupu haitoi sauti kabisa.",
           "Kengele bado inatetemeka, lakini hakuna kitu cha kupeleka mtetemo mbali. Mwanga unaweza kuvuka ombwe, ndiyo sababu filamu huonyesha milipuko isiyo na sauti angani. Kielelezo hiki rahisi hudhani hewa ni mfululizo na mabadiliko ya shinikizo ni madogo. Gesi nyembamba sana au sauti kubwa sana ingehitaji kielelezo cha makini zaidi.",
         ],
-        keyTerms: ["wimbi la longitudinali", "mgandamizo", "mpanuko", "kati"],
+        keyTerms: ["wimbi la longitudinali", "migandamizo", "mipanuko", "kati"],
         question: "Kwa nini sauti haiwezi kusafiri kupitia ombwe?",
         choices: [
           {
@@ -139,12 +139,12 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading:
         "Marudio huamua sauti ni ya juu au ya chini; ukubwa wa mtetemo huamua ukubwa wa sauti",
       paragraphs: [
-        "Marudio ni idadi ya mara hewa inatetemeka kila sekunde. Tunayapima kwa hertz, yaani mara kwa sekunde. Marudio makubwa husikika kama sauti ya juu. Marudio madogo husikika kama sauti ya chini. Watu wengi husikia kuanzia takriban 20 Hz hadi 20 kHz. Kilele cha kiwango hicho hupungua kadri watu wanavyozidi kuzeeka. Infrasauti iko chini ya kiwango tunachoweza kusikia. Altrasauti iko juu yake. Zote mbili ni mawimbi ya sauti, na zote mbili zinaweza kupimwa.",
+        "Marudio ni idadi ya mara hewa inatetemeka kila sekunde. Tunayapima kwa hertz, yaani mara kwa sekunde. Marudio makubwa husikika kama sauti ya juu. Marudio madogo husikika kama sauti ya chini. Kwa hivyo marudio husababisha sauti ya juu au ya chini. Watu wengi husikia kuanzia takriban 20 Hz hadi 20 kHz. Kilele cha kiwango hicho hupungua kadri watu wanavyozidi kuzeeka. Infrasauti iko chini ya kiwango tunachoweza kusikia. Altrasauti iko juu yake. Zote mbili ni mawimbi ya sauti, na zote mbili zinaweza kupimwa.",
         "Ukubwa wa mtetemo ni kiasi cha mabadiliko ya shinikizo. Mtetemo mkubwa husikika kama sauti kubwa. Ukubwa wa sauti hupimwa kwa desibeli, kwa kipimo kinachokua haraka. Ongezeko dogo la desibeli linaweza kumaanisha ongezeko kubwa la nishati. Kuongeza ukubwa wa mtetemo mara mbili hakuongezi kipimo cha desibeli mara mbili. Kati na joto lake huamua mwendo wa sauti. Hewani kwenye joto la kawaida, sauti husafiri kwa takriban 340 m/s. Sauti husafiri kwa kasi zaidi majini na kasi zaidi bado chumani.",
       ],
       taught: {
         paragraphs: [
-          "Marudio ni idadi ya mara hewa inatetemeka kila sekunde. Tunayapima kwa hertz, yaani mara kwa sekunde. Marudio makubwa husikika kama sauti ya juu. Marudio madogo husikika kama sauti ya chini.",
+          "Marudio ni idadi ya mara hewa inatetemeka kila sekunde. Tunayapima kwa hertz, yaani mara kwa sekunde. Marudio makubwa husikika kama sauti ya juu. Marudio madogo husikika kama sauti ya chini. Kwa hivyo marudio husababisha sauti ya juu au ya chini.",
           "Watu wengi husikia kuanzia takriban 20 Hz hadi 20 kHz. Kilele cha kiwango hicho hupungua kadri watu wanavyozidi kuzeeka. Infrasauti iko chini ya kiwango tunachoweza kusikia. Altrasauti iko juu yake. Zote mbili ni mawimbi ya sauti, na zote mbili zinaweza kupimwa.",
           "Ukubwa wa mtetemo ni kiasi cha mabadiliko ya shinikizo. Mtetemo mkubwa husikika kama sauti kubwa. Ukubwa wa sauti hupimwa kwa desibeli, kwa kipimo kinachokua haraka. Ongezeko dogo la desibeli linaweza kumaanisha ongezeko kubwa la nishati. Kuongeza ukubwa wa mtetemo mara mbili hakuongezi kipimo cha desibeli mara mbili.",
           "Kati na joto lake huamua mwendo wa sauti. Hewani kwenye joto la kawaida, sauti husafiri kwa takriban 340 m/s. Sauti husafiri kwa kasi zaidi majini na kasi zaidi bado chumani.",
@@ -298,7 +298,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "d ni umbali wa mwangwi wa upande mmoja kwa mita; v ni mwendo wa sauti kwa mita kwa sekunde; t ni muda wa kwenda na kurudi kwa sekunde. Fomula d = vt/2 inasema umbali ni mwendo mara muda wote, ukigawanywa kwa mbili.",
+        "d ni umbali wa mwangwi kwa mita; v ni mwendo wa sauti kwa mita kwa sekunde; t ni muda wa kwenda na kurudi kwa sekunde. Fomula d = vt/2 inasema umbali ni mwendo mara muda wote, ukigawanywa kwa mbili.",
       notation: "d = vt/2",
       caption:
         "Kwa 340 m/s na mwendo wa kwenda na kurudi wa 0.6 s, umbali wote ni mita 204, kwa hiyo kiakisi kiko mita 102 mbali.",
@@ -307,7 +307,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "physics.equation",
       body:
-        "v ni mwendo wa wimbi kwa mita kwa sekunde; f ni marudio kwa hertz; λ ni urefu wa wimbi kwa mita. Mlinganyo wa wimbi unasema mwendo ni marudio mara urefu wa wimbi kwa wimbi lolote, pamoja na sauti.",
+        "v ni mwendo wa wimbi kwa mita kwa sekunde; f ni marudio kwa hertz; λ ni urefu wa wimbi kwa mita. Fomula inasema mwendo ni marudio mara urefu wa wimbi kwa wimbi lolote, pamoja na sauti.",
       notation: "v = fλ",
       caption:
         "Sauti ya 170 Hz kwa 340 m/s ina urefu wa wimbi wa 2 m. Kuongeza marudio mara mbili hupunguza urefu wa wimbi kwa nusu ikiwa mwendo haujabadilika.",
@@ -316,7 +316,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "v ni mwendo kwa mita kwa sekunde; f ni marudio kwa hertz; λ na d ni urefu wa wimbi na umbali kwa mita; t na s ni muda na sekunde; m ni mita. Ufunguo unaonyesha vitengo vya fomula.",
+        "v ni mwendo kwa mita kwa sekunde; f ni marudio kwa hertz; λ na d ni urefu wa wimbi na umbali kwa mita; t na s ni muda na sekunde; m ni mita. Fomula inaonyesha vitengo vyake.",
       notation: "v: m/s · f: Hz · λ: m · t: s · d: m",
       caption:
         "Hertz humaanisha kwa sekunde. Kuzidisha hertz kwa mita hutoa mita kwa sekunde, kwa hiyo vitengo vya mlinganyo wa wimbi vinaoana.",
@@ -590,7 +590,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

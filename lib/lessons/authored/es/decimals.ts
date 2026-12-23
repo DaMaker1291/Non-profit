@@ -6,6 +6,14 @@ import { MATHS_DECIMALS as EN } from "../decimals";
 // respuesta no cambian respecto a la lección inglesa.
 export const SPANISH_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "Equipo curricular de OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "LOMLOE y SEP: números decimales y valor posicional decimal",
     level: "De 1.º de ESO al inicio de bachillerato",

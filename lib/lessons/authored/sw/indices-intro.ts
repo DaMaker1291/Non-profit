@@ -8,7 +8,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Hisabati ya GCSE, namba: vipeo vya namba kamili na sehemu, mizizi, na kanuni za vipeo kwa kuzidisha na kugawanya vipeo",
-    level: "Hatua muhimu 3 hadi GCSE Foundation na Higher",
+    level: "Hatua muhimu 3 hadi GCSE ya Msingi na Higher",
     note:
       "Wigo umetajwa kwa kufuata maudhui rasmi ya somo la GCSE la hisabati kwa namba. Somo linaonyesha kanuni badala ya kudai kukumbuka, na linaweka wazi sharti la msingi sawa. Hakuna maandishi ya muhtasari, kitabu au somo la kibiashara yaliyonakiliwa.",
   },
@@ -66,8 +66,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Kipeo huhesabu nakala. Hakizidishi.",
       paragraphs: [
-        "Alama aⁿ inamaanisha nakala n za a zilizozidishwa pamoja. Kwa hiyo a⁵ = a × a × a × a × a. a ni msingi. Msingi ni namba inayozidishwa. 5 ni kipeo. Jina lingine la kipeo ni namba kipeo (exponent). Kipeo huhesabu nakala. Si kizidishi. 3⁴ = 3 × 3 × 3 × 3 = 81. Si 3 × 4 = 12. Vilevile 2¹⁰ = 1024, si 20. Kufanya kipeo ni kukokotoa thamani yake. Ndiyo sababu vipeo hukua haraka sana. Kuongeza mara mbili kipeo kunapiga mraba thamani, kwa sababu a²ⁿ = (aⁿ)². Kuongeza mara mbili kizidishi kunazidisha matokeo mara mbili tu.",
-        "Alama hii tayari iko katika vipimo vya eneo na ujazo. Mraba wenye upande wa 5 cm una eneo 5² = 25 cm². Hiyo ni mraba 5 × 5 wa 1 cm². Mchemraba wenye upande wa 5 cm una ujazo 5³ = 125 cm³. Katika aljebra ufupi huo huo hufanya usemi uwe mfupi. Zao x · x · x ni x³. Kipeo kinamilikiwa na namba iliyoandikwa juu yake tu. Kwa hiyo 2x³ inamaanisha 2 × x³. 2 ni kizidishi (coefficient). Kizidishi ni namba inayozidisha sehemu ya herufi. Mabano hubadilisha msingi. (2x)³ = 8x³, wakati 2x³ = 2 × x³.",
+        "Alama aⁿ inamaanisha nakala n za a zilizozidishwa pamoja. Kwa hiyo a⁵ = a × a × a × a × a. a ni msingi. Msingi ni namba inayozidishwa. 5 ni kipeo. Jina lingine la kipeo ni namba kipeo. Kipeo huhesabu nakala. Si kizidishi. 3⁴ = 3 × 3 × 3 × 3 = 81. Si 3 × 4 = 12. Vilevile 2¹⁰ = 1024, si 20. Kufanya kipeo ni kukokotoa thamani yake. Ndiyo sababu vipeo hukua haraka sana. Kuongeza mara mbili kipeo kunapiga mraba thamani, kwa sababu a²ⁿ = (aⁿ)². Kuongeza mara mbili kizidishi kunazidisha matokeo mara mbili tu.",
+        "Alama hii tayari iko katika vipimo vya eneo na ujazo. Mraba wenye upande wa 5 cm una eneo 5² = 25 cm². Hiyo ni mraba 5 × 5 wa 1 cm². Mchemraba wenye upande wa 5 cm una ujazo 5³ = 125 cm³. Katika aljebra ufupi huo huo hufanya usemi uwe mfupi. Zao x · x · x ni x³. Kipeo kinamilikiwa na namba iliyoandikwa juu yake tu. Kwa hiyo 2x³ inamaanisha 2 × x³. 2 ni kizidishi. Kizidishi ni namba inayozidisha sehemu ya herufi. Mabano hubadilisha msingi. (2x)³ = 8x³, wakati 2x³ = 2 × x³.",
       ],
     },
     {
@@ -81,7 +81,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Vipeo vya sifuri na hasi vinaendeleza mfumo.",
       paragraphs: [
         "Kanuni ni a⁰ = 1 kwa msingi wowote ambao si sifuri. Si ufafanuzi uliobuniwa kujaza pengo. Gawanya aⁿ kwa aⁿ. Hiyo inatoa aⁿ⁻ⁿ = a⁰. Kwa mfano 5³ ÷ 5³ = 125 ÷ 125 = 1. Kwa hiyo 5⁰ = 1. Msingi haupaswi kuwa sifuri. 0ⁿ ÷ 0ⁿ ingegawanya kwa sifuri. 0⁰ haijafafanuliwa. Thamani haijafafanuliwa wakati kanuni inapotoa jibu kabisa. Sifuri kwa kipeo hasi haijafafanuliwa kwa sababu hiyo hiyo.",
-        "Kipeo hasi kinamaanisha kigeuzi (reciprocal). Kigeuzi ni 1 ikigawanywa kwa namba. Kipeo hasi si thamani hasi. Kanuni ya kutoa inaendelea chini ya sifuri. 2² ÷ 2⁵ = 2⁻³. Mgawanyo huo huo ni 4 ÷ 32 = 1/8. Kwa hiyo 2⁻³ = 1/8. Kwa jumla a⁻ⁿ = 1/aⁿ, mradi a si sifuri. Matokeo ni chanya wakati a ni chanya. Vipeo vinavyoshuka vya 2 vinaonyesha mfumo bila aljebra. 32, 16, 8, 4, 2, 1, 1/2, 1/4. Kila muhula ni nusu ya uliotangulia. Kipeo hasi husogeza kipeo chini ya mstari wa sehemu. Hakibadilishi ishara ya jibu.",
+        "Kipeo hasi kinamaanisha kigeuzi. Kigeuzi ni 1 ikigawanywa kwa namba. Kipeo hasi si thamani hasi. Kanuni ya kutoa inaendelea chini ya sifuri. 2² ÷ 2⁵ = 2⁻³. Mgawanyo huo huo ni 4 ÷ 32 = 1/8. Kwa hiyo 2⁻³ = 1/8. Kwa jumla a⁻ⁿ = 1/aⁿ, mradi a si sifuri. Matokeo ni chanya wakati a ni chanya. Vipeo vinavyoshuka vya 2 vinaonyesha mfumo bila aljebra. 32, 16, 8, 4, 2, 1, 1/2, 1/4. Kila muhula ni nusu ya uliotangulia. Kipeo hasi husogeza kipeo chini ya mstari wa sehemu. Hakibadilishi ishara ya jibu.",
       ],
     },
     {
@@ -431,7 +431,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-09",
       method: "ai-assisted-then-edited",

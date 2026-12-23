@@ -11,7 +11,7 @@ export const HAUSA_TAUGHT_07: Record<string, TaughtLesson> = {
       {
         heading: "Daidaito ma'auni ne, kuma kowane mataki dole ne ya kiyaye shi",
         paragraphs: [
-          "Magana kamar 3x + 5 ba ta da alamar daidai. An gina ta daga x a matakai biyu: da farko an ninka x da 3, sai aka ƙara 5. Daidaiton 3x + 5 = 20 yana cewa sakamakon 20 ne. Don nemo x, koma hanya ta baya: debe 5 daga gefe biyu, sai ka raba gefe biyu da 3. Kowane aiki dole ya shafi dukan gefe ɗaya, in ba haka ba daidaiton ya lalace. Aikin da yake warware wani aiki shi ne aikin juyawa (inverse).",
+          "Magana kamar 3x + 5 ba ta da alamar daidai. An gina ta daga x a matakai biyu: da farko an ninka x da 3, sai aka ƙara 5. Daidaiton 3x + 5 = 20 yana cewa sakamakon 20 ne. Don nemo x, koma hanya ta baya: debe 5 daga gefe biyu, sai ka raba gefe biyu da 3. Kowane aiki dole ya shafi dukan gefe ɗaya, in ba haka ba daidaiton ya lalace. Aikin da yake warware wani aiki shi ne aikin juyawa.",
           "A 4x − 7 = 17, ƙara 7 a gefe biyu yana ba 4x = 24. Sai raba gefe biyu da 4 ka sami x = 6. Raba da sifili ba ya aiki. Rubuta aikin da ka yi a kowane mataki yana ba kowane mataki dalili. Alamar daidai ba a tsallake ta ba; gefe biyu suna canzawa da adadi ɗaya, don haka suna zama daidai.",
         ],
         keyTerms: ["daidaito", "magana", "aikin juyawa"],

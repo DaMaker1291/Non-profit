@@ -5,9 +5,17 @@ import { CHEMISTRY_ENERGY_CHANGES } from "../chemistry-energy-changes";
 // Tafsiri hii inafuata muundo na hesabu za somo la Kiingereza.
 export const SWAHILI_LESSON: AuthoredLesson = {
   ...CHEMISTRY_ENERGY_CHANGES,
+  authors: [
+    {
+      author: "Timu ya mtaala ya OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference:
-      "GCSE Chemistry, mabadiliko ya nishati: mimenuko ya kutoa joto na kufyonza joto, nishati ya vifungo, profaili ya mmenyuko na upimaji wa joto (calorimetry)",
+      "GCSE Chemistry, mabadiliko ya nishati: mimenuko ya kutoa joto na kufyonza joto, nishati ya vifungo, profaili ya mmenyuko na upimaji wa joto",
     level: "Hatua muhimu 3 hadi GCSE",
     note:
       "Wigo umeorodheshwa dhidi ya maudhui rasmi ya mabadiliko ya nishati. Maelezo, mifano, mazoezi na tathmini zote ni asilia; hakuna maandishi ya muhtasari, swali la mtihani au mpango wa alama yaliyonakiliwa.",
@@ -33,7 +41,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Tofautisha nishati ya uanzishaji (activation energy) na ΔH kwenye profaili ya mmenyuko. Sema kichocheo hubadilisha nini.",
+        "Tofautisha nishati ya uanzishaji na ΔH kwenye profaili ya mmenyuko. Sema kichocheo hubadilisha nini.",
       evidence:
         "Mwanafunzi anamarkia Eₐ kama kupanda kutoka kwa vitu vinavyoitikia hadi kwenye kilele na ΔH kama tofauti kati ya kiwango cha vinavyoitikia na kiwango cha bidhaa, kisha anasema kwamba kichocheo kinapunguza Eₐ bila kusogeza kiwango chochote.",
     },
@@ -77,20 +85,20 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Kuvunja vifungo hutumia nishati; kutengeneza vifungo huirudisha",
       paragraphs: [
         "Kifungo cha kovalent ni mpangilio thabiti wa elektroni zinazoshirikiwa. Kuvuta atomi kando hutumia nishati. Kwa hiyo kila kifungo kilichovunjika katika vinavyoitikia ni gharama. Kutengeneza kifungo kipya hutoa nishati. Kwa hiyo kila kifungo kilichoundwa katika bidhaa ni malipo. Mmenyuko hutoa joto wakati malipo ni makubwa kuliko gharama. Kuvunja kifungo hakutoa nishati. Daftari la jumla lina fedha nyingi za kuingia kuliko za kutoka.",
-        "Enthalpi za vifungo (bond enthalpies) ni wastani. Kila moja hupimwa kwa kifungo katika hali ya gesi. Kwa hiyo jumla ni makadirio, si thamani kamili. Kifungo kile cha O–H kina enthalpi tofauti kidogo katika maji na katika alkoholi. Jedwali hutoa wastani wa viwanja vingi. Njia hii hutabiri ishara vizuri. Hutabiri ukubwa wa takriban vizuri pia. Haiwezi kuchukua nafasi ya chombo cha kupimia joto wakati thamani kamili inahitajika. Hesabu pia inadhani kwamba kila kifungo kilichoorodheshwa kinavunjika. Hiyo ni kweli kwa atomi. Mfumo wa hatua unaweza kuvunja vifungo tofauti.",
+        "Enthalpi za vifungo ni wastani. Kila moja hupimwa kwa kifungo katika hali ya gesi. Kwa hiyo jumla ni makadirio, si thamani kamili. Kifungo kile cha O–H kina enthalpi tofauti kidogo katika maji na katika alkoholi. Jedwali hutoa wastani wa viwanja vingi. Njia hii hutabiri ishara vizuri. Hutabiri ukubwa wa takriban vizuri pia. Haiwezi kuchukua nafasi ya chombo cha kupimia joto wakati thamani kamili inahitajika. Hesabu pia inadhani kwamba kila kifungo kilichoorodheshwa kinavunjika. Hiyo ni kweli kwa atomi. Mfumo wa hatua unaweza kuvunja vifungo tofauti.",
       ],
     },
     {
       heading: "Upimaji wa joto hupima joto, kisha moli huigawanya",
       paragraphs: [
-        "Chombo kinachoshikilia maji huitwa chombo cha kupimia joto (calorimeter). Jaribio la upimaji wa joto (calorimetry) huruhusu mmenyuko kupasha joto au kupoza masi inayojulikana ya maji. Nishati inayobadilishana ni masi ya maji, mara uwezo wake maalum wa joto (specific heat capacity). Zidisha hiyo kwa mabadiliko ya halijoto. Uwezo maalum wa joto ni nishati inayohitajika kuongeza halijoto ya gramu moja kwa digrii moja Selsiasi. Kwa maji ni takriban joule 4.18 kwa gramu kwa digrii. Matokeo, q, ni joto la kiasi kilichoitikia katika jaribio hilo. Si joto la moli nzima.",
+        "Chombo kinachoshikilia maji huitwa chombo cha kupimia joto. Jaribio la upimaji wa joto huruhusu mmenyuko kupasha joto au kupoza masi inayojulikana ya maji. Nishati inayobadilishana ni masi ya maji, mara uwezo wake maalum wa joto. Zidisha hiyo kwa mabadiliko ya halijoto. Uwezo maalum wa joto ni nishati inayohitajika kuongeza halijoto ya gramu moja kwa digrii moja Selsiasi. Kwa maji ni takriban joule 4.18 kwa gramu kwa digrii. Matokeo, q, ni joto la kiasi kilichoitikia katika jaribio hilo. Si joto la moli nzima.",
         "Ili kuripoti ΔH kwa kila moli, gawanya q kwa idadi ya moli zilizoitikia. Badilisha joule kuwa kilojoule kabla ya kuripoti kilojoule kwa moli. Kisha chagua ishara kutokana na mabadiliko ya halijoto. Kama maji yalipata joto, mmenyuko ulitoa joto. Kwa hiyo ΔH ni hasi. Mgawanyo ndipo majibu mengi yanakosea. q ni nishati ya jumla. Haina maana ya kwa kila moli hadi igawanywe kwa kiasi.",
       ],
     },
     {
       heading: "Profaili huonyesha kizuizi na tofauti",
       paragraphs: [
-        "Profaili ya mmenyuko (reaction profile) hupanga nishati dhidi ya maendeleo ya mmenyuko. Vinavyoitikia viko kwenye kiwango kimoja. Bidhaa ziko kwenye kiwango kingine. Kati yao kuna kilele. Kupanda kutoka kwa vinavyoitikia hadi kwenye kilele ni nishati ya uanzishaji (activation energy). Hiyo ni nishati ndogo zaidi ambayo chembe zinazogongana zinahitaji kuanzisha mmenyuko. Tofauti kati ya viwango viwili ni ΔH. Hizo ni urefu mbili tofauti. Kuzichanganya ni kosa ambalo mchoro unaonyesha vizuri zaidi.",
+        "Profaili ya mmenyuko hupanga nishati dhidi ya maendeleo ya mmenyuko. Vinavyoitikia viko kwenye kiwango kimoja. Bidhaa ziko kwenye kiwango kingine. Kati yao kuna kilele. Kupanda kutoka kwa vinavyoitikia hadi kwenye kilele ni nishati ya uanzishaji. Hiyo ni nishati ndogo zaidi ambayo chembe zinazogongana zinahitaji kuanzisha mmenyuko. Tofauti kati ya viwango viwili ni ΔH. Hizo ni urefu mbili tofauti. Kuzichanganya ni kosa ambalo mchoro unaonyesha vizuri zaidi.",
         "Kichocheo hufungua njia nyingine. Hupunguza kilele, kwa hiyo migongano mingi ina nishati ya kutosha. Kasi kisha hupanda. Kichocheo hakisogezi kiwango cha vinavyoitikia wala cha bidhaa. Kwa hiyo ΔH haibadiliki. Kwa mmenyuko wa kutoa joto, bidhaa ziko chini ya vinavyoitikia. Kwa mmenyuko wa kufyonza joto ziko juu. Profaili ni mchoro wa haraka. Inaonyesha kizuizi na tofauti. Haionyeshi kila hatua ya mfumo halisi.",
       ],
     },
@@ -338,7 +346,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       marking: [
         "Anapima ujazo au masi ya mmumunyo, halijoto ya kuanzia na halijoto ya juu baada ya kuongeza zinki.",
         "Anatumia q = m c ΔT na masi ya mmumunyo na kupanda kwa halijoto, na kubadilisha joule kuwa kilojoule.",
-        "Anagawanya q kwa moli za salfati ya shaba(II) zilizoitikia na kuweka ishara hasi kwa ΔH kwa sababu mmumunyo ulipata joto.",
+        "Anagawanya q kwa moli za salfati ya shaba zilizoitikia na kuweka ishara hasi kwa ΔH kwa sababu mmumunyo ulipata joto.",
         "Anatia kuboresha halisi, kama chombo kisichopitisha joto au kifuniko, kinachopunguza upotevu wa joto kwenda mazingira.",
       ],
     },

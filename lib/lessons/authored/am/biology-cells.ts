@@ -344,21 +344,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-biology-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE biology subject content for cell biology.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE ባዮሎጂ ትምህርት ይዘት ጋር በሴል ባዮሎጂ በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-07",
       "method": "ai-assisted-then-edited"

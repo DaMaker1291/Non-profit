@@ -135,7 +135,7 @@ export const HINDI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "n मात्रा है, mol में; m द्रव्यमान है, ग्राम (gram) में; M मोलर द्रव्यमान है, g/mol में; Mᵣ आपेक्षिक सूत्र द्रव्यमान है, इकाई रहित। सूत्र n=m÷M कहता है कि मोल द्रव्यमान ÷ मोलर द्रव्यमान से मिलते हैं।",
+        "n मात्रा है, mol में; m द्रव्यमान है, ग्राम में; M मोलर द्रव्यमान है, g/mol (grams per mole) में; Mᵣ आपेक्षिक सूत्र द्रव्यमान है, इकाई रहित। सूत्र n=m÷M कहता है कि मोल द्रव्यमान ÷ मोलर द्रव्यमान से मिलते हैं।",
       notation:
         "n = m ÷ M        m = n × M        M का मात्रक g/mol        Mᵣ विमाहीन है",
       caption:
@@ -548,7 +548,7 @@ export const HINDI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "OpenMind पाठ्यक्रम टीम",
       role: "instructional author",
       authoredAt: "2026-11-10",
       method: "ai-assisted-then-edited",

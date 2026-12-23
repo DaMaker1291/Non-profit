@@ -60,7 +60,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   },
   "explanation": [
     {
-      "heading": "A denominator adalah ukuran",
+      "heading": "A penyebut adalah ukuran",
       "paragraphs": [
         "Sebuah pecahan membawa dua bagian informasi. Angka bawah, yang disebut penyebut, menunjukkan seberapa besar satu bagian. Kuartal lebih besar dari enam, karena keseluruhan yang sama dipotong menjadi lebih sedikit bagian. Angka atas, yang disebut pemhitung, menghitung berapa banyak bagian yang Anda miliki. Tiga kuartal ditambah satu kuartal mudah. Kedua bilangan menggunakan ukuran yang sama, jadi empat kuartal membuat satu keseluruhan. Satu pertiga ditambah satu kuartal bukanlah jumlah seperti itu. Bagian yang dihitung adalah ukuran yang berbeda.",
         "Pengukuran bekerja dengan cara yang sama. Tiga meter ditambah empat meter adalah tujuh meter. Tiga meter ditambah keempat sentimeter tidak tujuh dari apa pun sampai Anda mengubah satu. Jumlah seperti seperti satu pertiga ditambah satu perempat harus ditulis ulang terlebih dahulu. Sampai saat itu hitungan tidak berarti hal yang sama. melihat bahwa ukuran berbeda adalah bagian yang sulit. aritmatika setelah itu adalah hitungan biasa."
@@ -338,9 +338,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "a2",
       "kind": "constructed-response",
       "prompt": "Seorang siswa menuliskan satu pertiga ditambah satu perempat sama dengan dua ketujuh dan mengatakan mereka menambahkan bagian atas dan bawah. Jelaskan mengapa jawaban itu tidak bisa benar, kemudian berikan jumlah yang benar.",
-      "modelAnswer": "Penjumlahan denominator menambahkan dua ukuran bagian, yang menghasilkan ukuran bagian satu ketujuh yang tidak termasuk dalam pecahan. Jumlah dua pecahan positif harus lebih besar dari salah satu dari adend, dan dua ketujuh lebih kecil dari satu pertiga, sehingga gagal cek yang tidak membutuhkan aritmatika.",
+      "modelAnswer": "Penjumlahan penyebut menambahkan dua ukuran bagian, yang menghasilkan ukuran bagian satu ketujuh yang tidak termasuk dalam pecahan. Jumlah dua pecahan positif harus lebih besar dari salah satu dari adend, dan dua ketujuh lebih kecil dari satu pertiga, sehingga gagal cek yang tidak membutuhkan aritmatika.",
       "marking": [
-        "menyatakan bahwa denominator menamakan ukuran bagian dan tidak dapat ditambahkan.",
+        "menyatakan bahwa penyebut menamakan ukuran bagian dan tidak dapat ditambahkan.",
         "Menggunakan pemeriksaan ukuran: jumlah harus melebihi salah satu pecahan.",
         "Menulis ulang kedua pecahan dalam dua belas dan memberikan tujuh dua belas."
       ]
@@ -370,7 +370,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "modelAnswer": "3 3/4 = 15/4. Pembagian dengan 2/3 sama dengan perkalian dengan 3/2: 15/4 × 3/2 = 45/8 = 5 5/8. Jadi 5 batch penuh dapat dibuat. Lima batch menggunakan 5 × 2/3 = 10/3 kg.",
       "marking": [
         "Mengubah 3 3/4 menjadi pecahan 15/4 yang tidak tepat (M1).",
-        "Mengganti pembagian dengan 2/3 dengan perkalian dengan 3/2 yang saling berupa, atau menggunakan pembagian denominator umum yang setara (M1).",
+        "Mengganti pembagian dengan 2/3 dengan perkalian dengan 3/2 yang saling berupa, atau menggunakan pembagian penyebut umum yang setara (M1).",
         "Berhasil 45/8 atau 5 5/8 (A1).",
         "Menginterpretasikan kuos sebagai 5 batch penuh (A1).",
         "Menemukan massa yang tersisa sebagai 5/12 kg, membedakan dari bagian pecahan dari jumlah batch (A1)."
@@ -401,7 +401,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
             "method": {
               "id": "b:M1",
               "marks": 1,
-              "prompt": "Tunjukkan pembagian yang berubah menjadi perkalian oleh pembagian komunan-denominator yang saling berupa atau setara.",
+              "prompt": "Tunjukkan pembagian yang berubah menjadi perkalian oleh pembagian komunan-penyebut yang saling berupa atau setara.",
               "accept": [
                 "15/4 × 3/2",
                 "15/4 * 3/2",
@@ -413,7 +413,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
               ],
               "label": "pembagian yang benar dengan 2/3 (perkalian dengan 3/2 atau pembagian perempat delapan menjadi dua belas)"
             },
-            "explanation": "15/4 ÷ 2/3 berarti berapa banyak dua pertiga yang cocok menjadi lima belas perempat. Pembagian dengan pecahan dikalikan dengan balasannya: 15/4 × 3/2 = 45/8. 45 per delapan adalah lima bilangan bulat dan lima per delapan, jadi 5 5/8. Metode denominator umum memberikan hitungan yang sama: 45/12 ÷ 8/12 = 45 ÷ 8 = 5 5/8."
+            "explanation": "15/4 ÷ 2/3 berarti berapa banyak dua pertiga yang cocok menjadi lima belas perempat. Pembagian dengan pecahan dikalikan dengan balasannya: 15/4 × 3/2 = 45/8. 45 per delapan adalah lima bilangan bulat dan lima per delapan, jadi 5 5/8. Metode penyebut umum memberikan hitungan yang sama: 45/12 ÷ 8/12 = 45 ÷ 8 = 5 5/8."
           },
           {
             "id": "c",
@@ -452,7 +452,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "a5",
       "kind": "structured",
       "prompt": "Tunjukkan hasil kerja Anda. Beri jawaban Anda sebagai bilangan campuran dalam bentuk termudah.",
-      "modelAnswer": "2 1/3 = 7/3. Perkalian numerator dan denominator menghasilkan 7/3 × 3/4 = 21/12. Faktor umum dari 3 membatalkan: 21/12 = 7/4, yang merupakan 1 3/4. Jawaban lebih besar dari 3/4, karena dikalikan dengan angka yang lebih besar dari satu harus, dan lebih kecil dari 2 1/3, karena dikalikan dengan jumlah yang kurang dari satu harus.",
+      "modelAnswer": "2 1/3 = 7/3. Perkalian pembilang dan penyebut menghasilkan 7/3 × 3/4 = 21/12. Faktor umum dari 3 membatalkan: 21/12 = 7/4, yang merupakan 1 3/4. Jawaban lebih besar dari 3/4, karena dikalikan dengan angka yang lebih besar dari satu harus, dan lebih kecil dari 2 1/3, karena dikalikan dengan jumlah yang kurang dari satu harus.",
       "marking": [
         "Mengubah 2 1/3 menjadi pecahan 7/3 yang tidak tepat (M1).",
         "Mengganda penumper dan penamaan, kemudian menyederhanakan 21/12 menjadi 7/4 atau 1 3/4 (A1)."
@@ -484,7 +484,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
               "1 3/4",
               "1.75"
             ],
-            "explanation": "Gunakan pecahan yang tidak tepat: 7/3 × 3/4 = 21/12. Kedua 21 dan 12 dibagi tiga, jadi 21/12 = 7/4. Tujuh perempat adalah satu bulat dan tiga perempat, ditulis 1 3/4. Tiga di numerator dan tiga di penyebut membatalkan sebelum perkalian, yang merupakan penyederhanakan yang sama yang dilakukan sebelumnya."
+            "explanation": "Gunakan pecahan yang tidak tepat: 7/3 × 3/4 = 21/12. Kedua 21 dan 12 dibagi tiga, jadi 21/12 = 7/4. Tujuh perempat adalah satu bulat dan tiga perempat, ditulis 1 3/4. Tiga di pembilang dan tiga di penyebut membatalkan sebelum perkalian, yang merupakan penyederhanakan yang sama yang dilakukan sebelumnya."
           }
         ]
       }
@@ -555,21 +555,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Semua penjelasan, contoh, latihan, dan penilaian dalam pelajaran ini adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Cakupan dikutip berdasarkan konten matematika GCSE yang diterbitkan untuk bilangan.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

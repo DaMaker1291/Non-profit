@@ -29,6 +29,16 @@ async function main() {
   const { send, close } = await launchChrome({ port: 9791 });
   const base = pageFor(send);
   const p = { ...base, pick: base.pickOption };
+  const goToStep = async (selector, what) => {
+    await p.waitFor(`return !!document.querySelector(${JSON.stringify(selector)});`, what, 30000);
+    for (let i = 0; i < 8; i += 1) {
+      const shown = await p.evaluate(`const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0;`);
+      if (shown) return;
+      await p.clickExpr(`[...document.querySelectorAll(".assessment-step-nav button")].at(-1)`, "the next question button");
+      await sleep(150);
+    }
+    throw new Error(`could not reach ${what}`);
+  };
   const labelWith = (text) => `[...document.querySelectorAll("main label")].find(l => { const span = l.querySelector(":scope > span"); const own = span ? span.textContent.trim() : (l.textContent || "").trim(); return own === ${JSON.stringify(text)}; })`;
   const selectUnder = (text) => `${labelWith(text)}?.querySelector("select")`;
   const buttonMatching = (re) => `[...document.querySelectorAll("main button")].find(b => ${re}.test(b.textContent || ""))`;
@@ -65,7 +75,7 @@ async function main() {
 
     section("Photosynthesis: five gaps and five independently marked matches");
     await p.goto(`${BASE}/learn/biology/photosynthesis`);
-    await p.waitFor(`return !!document.querySelector('[data-gap="g1"]');`, "the photosynthesis gap fill", 30000);
+    await goToStep('[data-interaction-item="a3"]', "the photosynthesis gap fill");
     const gapValues = ["Carbon Dioxide", "H2O", "chloroplasts", "sugar", "O2"];
     for (const [index, value] of gapValues.entries()) {
       await p.typeInto(`document.querySelector('[data-gap="g${index + 1}"]')`, value, `gap ${index + 1}`);
@@ -77,6 +87,7 @@ async function main() {
     check(/5 \/ 5/.test(gapText) && /full marks/.test(gapText), "accepted scientific variants and capitals earn 5/5 visibly");
     check(/recorded on this concept as an independent answer/.test(gapText), "the page says the gap answers were recorded as evidence");
 
+    await goToStep('[data-interaction-item="a4"]', "the photosynthesis matching item");
     const matchPairs = [["m1", "r1"], ["m2", "r2"], ["m3", "r3"], ["m4", "r4"], ["m5", "r5"]];
     for (const [left, right] of matchPairs) {
       await p.pick(`document.querySelector('[data-match="${left}"]')`, right, `the ${left} match`);
@@ -89,7 +100,7 @@ async function main() {
 
     section("Fractions: diagram labelling with partial credit");
     await p.goto(`${BASE}/learn/maths/fractions`);
-    await p.waitFor(`return !!document.querySelector('[data-diagram="a3"]');`, "the fraction diagram", 30000);
+    await goToStep('[data-interaction-item="a3"]', "the fraction diagram");
     const targets = ["t1", "t1", "t3", ""];
     for (const [index, target] of targets.entries()) {
       await p.pick(`document.querySelector('[data-diagram-label="l${index + 1}"]')`, target, `label ${index + 1}`);
@@ -100,6 +111,8 @@ async function main() {
     const partialDiagram = await p.evaluate(`return ${fractionScope}?.querySelector('[data-interaction-verdict]')?.innerText || "";`);
     check(/2 \/ 4/.test(partialDiagram) && /partial credit recorded/.test(partialDiagram), "two correct labels and one blank keep 2/4 visibly");
 
+    await p.clickExpr(`[...document.querySelectorAll('[data-interaction-item="a3"] button')].find(b => /Try this item again/i.test(b.textContent || ""))`, "the retry button for the diagram");
+    await p.waitFor(`return !document.querySelector('[data-interaction-item="a3"] [data-interaction-verdict]');`, "the diagram to be ready for correction", 10000);
     for (const [index, target] of ["t1", "t2", "t3", "t4"].entries()) {
       await p.pick(`document.querySelector('[data-diagram-label="l${index + 1}"]')`, target, `label ${index + 1} corrected`);
     }
@@ -109,8 +122,8 @@ async function main() {
 
     section("What is code: ordering by position");
     await p.goto(`${BASE}/learn/computing/what-is-code`);
-    await p.waitFor(`return !!document.querySelector('[data-order-id="s1"]');`, "the ordering exercise", 30000);
-    const movePrintLater = `[...document.querySelectorAll("main button")].find(x => x.getAttribute("aria-label") === "Move Print the running total. later")`;
+    await goToStep('[data-interaction-item="a3"]', "the ordering exercise");
+    const movePrintLater = `[...document.querySelectorAll('[data-interaction-item="a3"] button')].find(x => /Print the running total/.test(x.getAttribute("aria-label") || "") && /later/i.test(x.getAttribute("aria-label") || ""))`;
     await p.clickExpr(movePrintLater, "move print later");
     await sleep(120);
     await p.clickExpr(movePrintLater, "move print later again");
@@ -121,6 +134,7 @@ async function main() {
     check(orderText === "s1,s3,s4,s2", "Up/Down controls produce the authored sequence s1,s3,s4,s2");
     check(/4 \/ 4/.test(await p.evaluate(`return ${orderScope}?.querySelector('[data-interaction-verdict]')?.innerText || "";`)), "the ordered sequence earns 4/4");
 
+    await goToStep('[data-interaction-item="a4"]', "the code matching item");
     const codeMatches = [["c1", "b1"], ["c2", "b2"], ["c3", "b3"], ["c4", "b4"], ["c5", "b5"]];
     for (const [left, right] of codeMatches) {
       await p.pick(`document.querySelector('[data-match="${left}"]')`, right, `the ${left} match`);
@@ -132,7 +146,7 @@ async function main() {
 
     section("Electricity: six-mark structured method and answer");
     await p.goto(`${BASE}/learn/physics/electricity-circuits`);
-    await p.waitFor(`return !!document.querySelector('[data-structured-answer="a"]');`, "the structured circuit item", 30000);
+    await goToStep('[data-structured-answer="a"]', "the structured circuit item");
     check(await p.evaluate(`return document.querySelectorAll('[data-structured-answer]').length === 3 && document.querySelectorAll('[data-structured-working]').length === 3;`),
       "the item renders three answer boxes and three method boxes");
     for (const [part, answer] of [["a", "3 A"], ["b", "2 V"], ["c", "60 C"]]) {
@@ -151,7 +165,7 @@ async function main() {
     await send("Emulation.setDeviceMetricsOverride", { width: 320, height: 640, deviceScaleFactor: 1, mobile: false });
     for (const [subject, concept] of [["maths", "fractions"], ["biology", "photosynthesis"], ["computing", "what-is-code"], ["physics", "electricity-circuits"]]) {
       await p.goto(`${BASE}/learn/${subject}/${concept}`);
-      await p.waitFor(`return !!document.querySelector("main .authored-lesson");`, `${concept} at 320`, 30000);
+      await p.waitFor(`return !!document.querySelector(".authored-lesson");`, `${concept} at 320`, 30000);
       await sleep(300);
       const size = await p.evaluate(`return { scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth };`);
       check(size.scroll <= size.client + 1, `${concept} fits 320 px (${size.scroll} vs ${size.client})`);

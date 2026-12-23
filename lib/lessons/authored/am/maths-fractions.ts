@@ -555,22 +555,22 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Objective phrased against the published GCSE mathematics subject content for number.",
+      "attribution": "ዓላማው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በቁጥር ተጣምሮ ተቀምጧል።",
       "reproduction": "none",
-      "note": "Cited for scope only. No specification or textbook text is reproduced, and no question is copied."
+      "note": "የተጠቀሰው ለወሰን ብቻ ነው። የማዘዣ ወይም የመማሪያ መጽሐፍ ጽሑፍ አልተገለበጠም፤ ጥያቄም አልተነሳም።"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

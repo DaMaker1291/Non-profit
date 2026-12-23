@@ -284,6 +284,7 @@ export const ENGINE_SOURCES = [
   // frames a learner hears, and the voice normaliser is asserted on the real
   // authored chemistry text — so both compile with the lessons they describe.
   "lib/lesson-audio-config.ts",
+  "lib/lesson-audio-coverage.ts",
   "lib/lesson-audio.ts",
   "lib/lesson-audio-frames.ts",
   "lib/chemistry-placement.ts",

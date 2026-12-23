@@ -82,7 +82,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Cikakken tushe lamba ne, ba adadi ba",
       paragraphs: [
-        "Tushen murabba'i na lamba shi ne darajar da idan aka ninka ta sau biyu a kanta za a samu wannan lambar. Tara ita ce uku sau biyu a kansa, don haka tushen murabba'i na 9 shi ne 3. Tushen murabba'i na 2 shi ne lambar tabbatacce wadda idan aka ninka ta sau biyu a kanta za a samu 2. Babu wani juzu'i da idan aka ninka shi sau biyu a kansa zai ba da 2 daidai. Irin wannan lamba ana kiranta lamba maras daidaito da juzu'i (irrational). Adadinsa na goma ba ya ƙarewa kuma ba ya maimaitawa. Don haka √2 yana riƙe da cikakkiyar daraja. Cikakkiyar daraja ita ce lambar da kanta, ba kwafinta da aka kusantar ba. Adadin 1.414 yana riƙe da gida huɗu kawai. Wannan kusanci ne. Yana kusa, amma ba lamba ɗaya ba ce. Tushen da aka bar shi a siffar alamar tushe ana kiransa surd. Surd yana riƙe da cikakkiyar daraja.",
+        "Tushen murabba'i na lamba shi ne darajar da idan aka ninka ta sau biyu a kanta za a samu wannan lambar. Tara ita ce uku sau biyu a kansa, don haka tushen murabba'i na 9 shi ne 3. Tushen murabba'i na 2 shi ne lambar tabbatacce wadda idan aka ninka ta sau biyu a kanta za a samu 2. Babu wani juzu'i da idan aka ninka shi sau biyu a kansa zai ba da 2 daidai. Irin wannan lamba ana kiranta lamba maras daidaito da juzu'i. Adadinsa na goma ba ya ƙarewa kuma ba ya maimaitawa. Don haka √2 yana riƙe da cikakkiyar daraja. Cikakkiyar daraja ita ce lambar da kanta, ba kwafinta da aka kusantar ba. Adadin 1.414 yana riƙe da gida huɗu kawai. Wannan kusanci ne. Yana kusa, amma ba lamba ɗaya ba ce. Tushen da aka bar shi a siffar alamar tushe ana kiransa surd. Surd yana riƙe da cikakkiyar daraja.",
         "Ka ninka gefen sau biyu a kansa don ka ga dalilin da ya sa wannan yake da muhimmanci. Gefen √2 yana ba da yanki daidai da 2. Ka kusantar da gefen zuwa 1.414, yankin zai zama 1.999396. Amsar ya kamata ta zama lamba cikakkiya. Yanzu ta ɗan yi ƙasa da haka. Ƙaramin gibi ɗaya na iya girma. Ka ninka tsawon da aka kusantar da yawa, giɓin ma yana ninkawa. Ka riƙe siffar daidai maimakon. Ka kusantar sau ɗaya, a ƙarshe. Sannan kai ne za ka zaɓi inda za a kusantar.",
         "Ana iya sauƙaƙa surd ba tare da kusantar da shi ba. 72 shi ne 36 × 2, kuma √36 shi ne 6. Don haka √72 = 6√2. Darajar ba ta canza ba. Hanya da aka rubuta shi kawai ta canza. Siffar da ta fi sauƙi tana nuna tsarin. Tana kuma sa sauƙin kwatanta surds biyu.",
       ],
@@ -468,7 +468,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-11",
       method: "ai-assisted-then-edited",

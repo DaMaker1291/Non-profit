@@ -6,9 +6,17 @@ import { MATHS_QUADRATICS as EN } from "../maths-quadratics";
 // No native Arabic-speaking teacher has reviewed this version yet.
 export const ARABIC_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "فريق مناهج OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "رياضيات GCSE، الجبر: المعادلات التربيعية والرسوم البيانية",
-    level: "المرحلة الثانوية (Key Stage 4)، GCSE Higher",
+    level: "المرحلة الثانوية (المرحلة المفتاحية 4)، المستوى الأعلى من GCSE",
     note: "النطاق مستشهد به وفق المحتوى المنشور لمادة الرياضيات في GCSE. لا يُعاد إنتاج أي نص من المواصفات أو الكتب المدرسية.",
   },
   objectives: [

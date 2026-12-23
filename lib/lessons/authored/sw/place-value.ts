@@ -23,7 +23,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Andika namba kwa umbo lililopanuliwa (expanded form). Ijenge tena kutoka sehemu zake.",
+        "Andika namba kwa umbo lililopanuliwa. Ijenge tena kutoka sehemu zake.",
       evidence:
         "Mwanafunzi anaandika 3,040 kama 3,000 + 40 na anaeleza kwamba sifuri katika safu ya mamia inaiacha safu hiyo wazi badala ya kuongeza kitu.",
     },
@@ -66,20 +66,20 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Kila safu ina thamani yake",
       paragraphs: [
         "Chukua namba mia nne na hamsini na mbili. Tarakimu 4 haimaanishi nne. Inamaanisha mamia manne, kwa sababu hiyo ndiyo safu yake. 5 inamaanisha makumi matano, yaani hamsini. 2 inamaanisha mamoja mawili, yaani mbili. Jumlisha kiasi hicho cha tatu na unapata namba yenyewe. Ndiyo sababu tarakimu ile ile hubadilisha thamani yake inaposogea. Tarakimu iliyoandikwa ni hesabu ya kitu fulani. Safu inakuambia ni kitu gani kinachohesabiwa. Safu zimewekwa tayari kabla tarakimu yoyote haijafika. Hakuna kitu kuhusu tarakimu yenyewe kinachoamua safu zake. Ndiyo sababu alama kumi zinaweza kuandika kiasi chochote unachotaka. 7 iliyo katika nafasi ya makumi inahesabu sabini. Umbo hilo hilo katika nafasi ya maelfu linahesabu elfu saba. Wanafunzi wanaosahau hili mara nyingi husoma namba tarakimu kwa tarakimu. Wanasema nne, tano, mbili badala ya mia nne na hamsini na mbili. Kusoma kwa safu hurekebisha tabia hiyo. Onyesha kila safu na utaje thamani yake kabla ya kusema namba nzima.",
-        "Kuvunja namba kwa safu (partitioning) hugawanya namba katika kiasi cha safu hizo. Mia nne na tano hugawanyika katika mia nne na mamoja matano. Iandike kama 400 + 5, na umeonyesha thamani ya nafasi. Ijenge tena kwa kujumlisha sehemu hizo. Unapata 405 tena. Safu ya sifuri haiongezi kitu kwenye jumla, kwa hiyo watu mara nyingi huiacha kwenye jumla. Kuiacha kwenye namba iliyoandikwa ni jambo lingine. Jumla inaweza kuruka safu tupu; namba iliyoandikwa haiwezi.",
+        "Kuvunja namba kwa safu hugawanya namba katika kiasi cha safu hizo. Mia nne na tano hugawanyika katika mia nne na mamoja matano. Iandike kama 400 + 5, na umeonyesha thamani ya nafasi. Ijenge tena kwa kujumlisha sehemu hizo. Unapata 405 tena. Safu ya sifuri haiongezi kitu kwenye jumla, kwa hiyo watu mara nyingi huiacha kwenye jumla. Kuiacha kwenye namba iliyoandikwa ni jambo lingine. Jumla inaweza kuruka safu tupu; namba iliyoandikwa haiwezi.",
       ],
     },
     {
       heading: "Kila safu ni kumi ya ile iliyo kulia kwake",
       paragraphs: [
-        "Kusanya mamoja kumi na umetengeneza kumi moja. Kusanya makumi kumi na unapata mia moja. Kusanya mamia kumi na unapata elfu moja. Kwa hiyo kila safu ina thamani ya nakala kumi za safu iliyo jirani upande wa kulia. Sogeza tarakimu safu moja kushoto na thamani yake inakuwa mara kumi kubwa. Sogeza safu moja kulia na thamani yake inagawanywa kwa kumi. Tarakimu inabaki na umbo lile lile. Anwani yake tu inabadilika. Sheria hii ndiyo inayofanya kuhamisha (carry) kufanya kazi safu inapopita tisa.",
+        "Kusanya mamoja kumi na umetengeneza kumi moja. Kusanya makumi kumi na unapata mia moja. Kusanya mamia kumi na unapata elfu moja. Kwa hiyo kila safu ina thamani ya nakala kumi za safu iliyo jirani upande wa kulia. Sogeza tarakimu safu moja kushoto na thamani yake inakuwa mara kumi kubwa. Sogeza safu moja kulia na thamani yake inagawanywa kwa kumi. Tarakimu inabaki na umbo lile lile. Anwani yake tu inabadilika. Sheria hii ndiyo inayofanya kuhamisha kufanya kazi safu inapopita tisa.",
         "Upande wa kulia wa nukta ya desimali sheria inabadilika mwelekeo. Kila safu mpya hapo ni moja ya kumi ya ile iliyotangulia. Kwa hiyo 5 iliyo mara baada ya nukta inahesabu tano za kumi. Haihesabu mamoja matano. Nukta ni alama kati ya safu mbili jirani. Si ukuta kati ya namba mbili tofauti. Namba kama 3.5 ni mstari mmoja wa safu. Sehemu kamili na sehemu ya desimali ni za namba moja. Ndiyo sababu 3.50 na 3.5 zinaeleza kiasi kile kile. Sifuri ya mwisho haiongezi thamani hapo, ingawa inaweza kuongeza mahali pengine.",
       ],
     },
     {
       heading: "Sifuri huiacha safu wazi",
       paragraphs: [
-        "Sasa angalia elfu tatu na arobaini. Sifuri imekaa mahali ambapo mamia inapaswa kuwa. Safu hiyo haishiki kitu. Lakini sifuri si kutokuwepo tu. Inaweka tarakimu nyingine mahali pake sahihi. Futa sifuri hiyo na kila tarakimu iliyo kushoto kwake inasogea kulia. Elfu tatu na arobaini ingekuwa mia tatu na nne. Hicho ni kiasi tofauti kabisa. Wazo hili linadhani unasoma tarakimu kutoka kushoto kwenda kulia katika safu zisizobadilika. Sifuri ni kishika nafasi (placeholder), na hufanya kazi halisi. Namba isiyo na sifuri hiyo ni namba mpya. Kamwe si umbo fupi la ile ya awali.",
+        "Sasa angalia elfu tatu na arobaini. Sifuri imekaa mahali ambapo mamia inapaswa kuwa. Safu hiyo haishiki kitu. Lakini sifuri si kutokuwepo tu. Inaweka tarakimu nyingine mahali pake sahihi. Futa sifuri hiyo na kila tarakimu iliyo kushoto kwake inasogea kulia. Elfu tatu na arobaini ingekuwa mia tatu na nne. Hicho ni kiasi tofauti kabisa. Wazo hili linadhani unasoma tarakimu kutoka kushoto kwenda kulia katika safu zisizobadilika. Sifuri ni kishika nafasi, na hufanya kazi halisi. Namba isiyo na sifuri hiyo ni namba mpya. Kamwe si umbo fupi la ile ya awali.",
         "Mtego mwingine ni imani kwamba tarakimu nyingi zaidi ni kiasi kikubwa zaidi. Mia tisa na tisini na tisa ina tarakimu tatu. Elfu moja ina nne, na ni kubwa zaidi. Sasa jaribu upande mwingine na namba fupi. Tisini na tisa ni fupi kuliko mia moja na ni ndogo zaidi. Urefu peke yake hauwezi kuamua kulinganisha. Tafuta safu ya kushoto ambayo si tupu. Linganisha tarakimu hapo kwanza. Ikiwa zinafanana tu ndipo usogee kulia kwenye safu inayofuata. Safu hiyo moja ina thamani kubwa kuliko safu zote zilizo kulia kwake kwa pamoja. Kwa hiyo huamua kulinganisha nyingi mara moja.",
       ],
     },
@@ -101,7 +101,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         "Vitalu vya thamani ya nafasi vinaonyesha 452 kama mamia 4, makumi 5 na mamoja 2. Kinaonyesha jumla sawa kama 400 + 50 + 2.",
       notation: "mamia 4 + makumi 5 + mamoja 2",
       caption:
-        "Vipande kumi vya vitengo hutengeneza fimbo moja. Fimbo kumi hutengeneza mbao moja. Kwa hiyo kila safu ina thamani ya kumi ya ile iliyo kulia kwake. Ndiyo sababu kuhamisha (carry) hufanya kazi.",
+        "Vipande kumi vya vitengo hutengeneza fimbo moja. Fimbo kumi hutengeneza mbao moja. Kwa hiyo kila safu ina thamani ya kumi ya ile iliyo kulia kwake. Ndiyo sababu kuhamisha hufanya kazi.",
     },
     {
       id: "r3",
@@ -155,7 +155,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       id: "w2",
-      prompt: "Andika 3,040 kwa umbo lililopanuliwa (expanded form). Sema sifuri inafanya kazi gani.",
+      prompt: "Andika 3,040 kwa umbo lililopanuliwa. Sema sifuri inafanya kazi gani.",
       steps: [
         {
           move: "Soma kila safu kwa zamu. Kuna maelfu 3, mamia 0, makumi 4 na mamoja 0.",
@@ -217,7 +217,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       id: "p2",
-      prompt: "Andika 6,005 kwa umbo lililopanuliwa (expanded form).",
+      prompt: "Andika 6,005 kwa umbo lililopanuliwa.",
       hint: "Kuna safu mbili tupu. Taja kila safu kabla ya kujumlisha kitu chochote.",
       answer: "6,000 + 5",
       feedback: {
@@ -349,7 +349,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       need: "colour-vision",
       alternative:
-        "Vitalu vya thamani ya nafasi (base-ten blocks) hutofautishwa kwa umbo na kwa hesabu iliyochapishwa, kamwe si kwa rangi peke yake.",
+        "Vitalu vya thamani ya nafasi hutofautishwa kwa umbo na kwa hesabu iliyochapishwa, kamwe si kwa rangi peke yake.",
     },
   ],
 
@@ -373,7 +373,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

@@ -5,6 +5,14 @@ import { MATHS_LINEAR_EQUATIONS as EN } from "../maths-linear-equations";
 // Variante: português do Brasil (pt-BR).
 export const PORTUGUESE_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "Equipa curricular OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "BNCC e Aprendizagens Essenciais: equações do 1.º grau e resolução de equações",
     level: "Anos finais do ensino fundamental ao início do ensino médio",

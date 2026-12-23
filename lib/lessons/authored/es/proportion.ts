@@ -9,7 +9,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Matemáticas del GCSE, razón, proporción y tasas de cambio: proporcionalidad directa e inversa, la constante de proporcionalidad y las gráficas de relaciones proporcionales",
-    "level": "De Key Stage 3 a GCSE Foundation y Higher",
+    "level": "De la etapa clave 3 a GCSE Foundation y Higher",
     "note": "Alcance citado conforme al contenido publicado de la materia. La lección deduce las relaciones directas e inversas a partir de sus invariantes, utiliza una tabla y una gráfica y no considera que toda línea recta sea proporcional. No se reproduce texto alguno de especificaciones ni de libros de texto."
   },
   "declaredStatus": "draft",
@@ -282,7 +282,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "x, y y k son cantidades y una tasa sin unidad; m es la masa en kg; C es el coste en £. Las fórmulas dicen y = kx y C = 2.50m: dividir y entre x da k = 2.50.",
+      "body": "x, y y k son cantidades sin unidad; m es la masa en kg; C es el coste en £. Las fórmulas dicen y = kx y C = 2.50m: dividir y entre x da k = 2.50.",
       "notation": "y = kx   ·   k = y/x   ·   C = 2.50m   ·   5 kg → £12.50, por lo que k = 2.50",
       "caption": "El cociente es la prueba y la constante. Cinco kilogramos a £2.50 el kilogramo dan £12.50. Ocho kilogramos dan £20, porque cada kilogramo añade la misma cantidad."
     },
@@ -560,15 +560,15 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Escrito para OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, tables, worked examples, practice items and the cycling transfer are original to OpenMind."
+      "note": "Todas las explicaciones, tablas, ejemplos resueltos, ejercicios y la transferencia del ciclismo son originales de OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for ratio, proportion and rates of change.",
+      "attribution": "Alcance citado conforme al contenido publicado de matemáticas del GCSE para razón, proporción y tasas de cambio.",
       "reproduction": "none"
     }
   ],

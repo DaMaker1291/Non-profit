@@ -8,8 +8,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: subtraction and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
+    "reference": "Matemáticas de GCSE, número: resta y métodos escritos",
+    "level": "De la etapa clave 2 a la etapa clave 3",
     "note": "Objetivo formulado según el contenido de la materia publicado; no se reproduce el texto de la especificación."
   },
   "declaredStatus": "draft",
@@ -292,7 +292,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "La resta escrita cambia una decena por diez unidades, por lo que 63 se convierte en cinco decenas y trece unidades. La ecuación muestra que trece unidades menos ocho dejan cinco, y cinco decenas menos dos dejan tres: treinta y cinco.",
+      "body": "La resta escrita cambia una decena por diez unidades: 63 se convierte en cinco decenas y trece unidades. La ecuación muestra que trece unidades menos ocho dejan cinco, y cinco decenas menos dos dejan tres: treinta y cinco.",
       "notation": "63 − 28 = 35",
       "caption": "Trece unidades menos ocho dejan cinco. Cinco decenas menos dos dejan tres. La respuesta es 35. El cambio de una decena por diez unidades es el único movimiento nuevo."
     },
@@ -516,7 +516,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Escrito para OpenMind.",
       "reproduction": "none",
       "note": "Todas las explicaciones, ejemplos, prácticas y evaluaciones de esta lección son originales de OpenMind."
     },
@@ -524,7 +524,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Alcance citado conforme al contenido publicado de matemáticas del GCSE para número.",
       "reproduction": "none"
     }
   ],

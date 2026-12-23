@@ -6,6 +6,14 @@ import { MATHS_FRACTION_OPS as EN } from "../fraction-ops";
 // aparece una vez entre paréntesis.
 export const SPANISH_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "Equipo curricular de OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "LOMLOE y SEP: fracciones, operaciones con fracciones y números racionales",
     level: "De 5.º de primaria al inicio de la educación secundaria",

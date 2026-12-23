@@ -5,8 +5,16 @@ import { BIOLOGY_PHOTOSYNTHESIS } from "../biology-photosynthesis";
 // Tafsiri hii inafuata muundo na sayansi za somo la Kiingereza.
 export const SWAHILI_LESSON: AuthoredLesson = {
   ...BIOLOGY_PHOTOSYNTHESIS,
+  authors: [
+    {
+      author: "Timu ya mtaala ya OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
-    reference: "GCSE Biology, bioenergetics: usanisinuru na vipengele vinavyozuia (limiting factors)",
+    reference: "GCSE Biology, bioenergetics: usanisinuru na vipengele vinavyozuia",
     level: "Hatua muhimu 3 hadi GCSE",
     note: "Wigo umeorodheshwa dhidi ya maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
@@ -35,9 +43,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     check: [
       {
         id: "d1",
-        question: "Enzaimu (enzyme) hufanya nini, na nini huitokea ikipata joto sana?",
+        question: "Enzaimu hufanya nini, na nini huitokea ikipata joto sana?",
         answer:
-          "Huchochea mmenyuko kwa kushikilia kitu kinachoshughulikiwa (substrate) katika mahali pa kazi (active site). Ikizidi joto mahali pa kazi hubadilika umbo, kwa hiyo enzaimu hubadilika umbo (denatured) na kasi hushuka.",
+          "Huchochea mmenyuko kwa kushikilia kitu kinachoshughulikiwa katika mahali pa kazi. Ikizidi joto mahali pa kazi hubadilika umbo, kwa hiyo enzaimu hubadilika umbo na kasi hushuka.",
         targets: ["enzymes"],
       },
       {
@@ -66,20 +74,20 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Kipengele cha polepole zaidi huamua kasi",
       paragraphs: [
-        "Mwanga zaidi kawaida huongeza kasi ya usanisinuru. Kupanda hakuendelei milele. Kwenye grafu ya kasi dhidi ya ukali wa mwanga, mstari hupanda. Sehemu inayopanda inamaanisha mwanga ndio kikwazo. Mwanga unapatikana kwa upungufu mkubwa zaidi, kwa hiyo mwanga zaidi huongeza usanisinuru zaidi. Kisha mstari hutambaa. Kwenye sehemu tambarare, mwanga si kikwazo tena. Mkusanyiko wa kaboni dioksidi au halijoto imechukua nafasi. Kipengele kilicho katika upungufu mkubwa zaidi ndicho kinachozuia. Kipengele hicho peke yake kinaweza kuongeza kasi sasa. Enzaimu zinaonyesha mpangilio huo huo wa kujaa (saturation).",
-        "Kaboni dioksidi hufanya kazi karibu vivyo hivyo kama mwanga. Ongeza mkusanyiko wa kaboni dioksidi na kasi hupanda. Kisha mstari hutanuka tena. Greenhouse huongeza kaboni dioksidi kwa sababu hiyo hasa. Halijoto hufanya kazi tofauti. Joto huharakisha athari za enzaimu ndani ya kloroplasti. Kwa muda kasi hupanda na halijoto. Baada ya kiwango bora (optimum) enzaimu hubadilika umbo (denature). Umbo lazo huharibiwa na huacha kufanya kazi. Kasi kisha hushuka sana, na mwanga hauwezi kuiokoa. Mmea wenye joto sana una tatizo kubwa kuliko mwanga hafifu.",
+        "Mwanga zaidi kawaida huongeza kasi ya usanisinuru. Kupanda hakuendelei milele. Kwenye grafu ya kasi dhidi ya ukali wa mwanga, mstari hupanda. Sehemu inayopanda inamaanisha mwanga ndio kikwazo. Mwanga unapatikana kwa upungufu mkubwa zaidi, kwa hiyo mwanga zaidi huongeza usanisinuru zaidi. Kisha mstari hutambaa. Kwenye sehemu tambarare, mwanga si kikwazo tena. Mkusanyiko wa kaboni dioksidi au halijoto imechukua nafasi. Kipengele kilicho katika upungufu mkubwa zaidi ndicho kinachozuia. Kipengele hicho peke yake kinaweza kuongeza kasi sasa. Enzaimu zinaonyesha mpangilio huo huo wa kujaa.",
+        "Kaboni dioksidi hufanya kazi karibu vivyo hivyo kama mwanga. Ongeza mkusanyiko wa kaboni dioksidi na kasi hupanda. Kisha mstari hutanuka tena. Greenhouse huongeza kaboni dioksidi kwa sababu hiyo hasa. Halijoto hufanya kazi tofauti. Joto huharakisha athari za enzaimu ndani ya kloroplasti. Kwa muda kasi hupanda na halijoto. Baada ya kiwango bora enzaimu hubadilika umbo. Umbo lazo huharibiwa na huacha kufanya kazi. Kasi kisha hushuka sana, na mwanga hauwezi kuiokoa. Mmea wenye joto sana una tatizo kubwa kuliko mwanga hafifu.",
       ],
     },
     {
       heading: "Mimea pia hupumua, kila wakati",
       paragraphs: [
-        "Upumuaji hutoa nishati kutoka glukosi. Hutokea katika kila seli hai. Hutokea gizani na kwenye mwanga. Usanisinuru unahitaji klorofili na mwanga. Kwa hiyo jani mchana huendesha michakato yote miwili kwa wakati mmoja. Usiku jani hupumua tu. Michakato yote miwili hutumia gesi mbili zilezile, kwa mwelekeo tofauti. Mwelekeo wa mabadilishano ya gesi unatokana na kasi hizo mbili. Gizani, oksijeni huingia na kaboni dioksidi hutoka. Kwenye mwanga mkali, usanisinuru kawaida huwa wa haraka zaidi. Kisha kaboni dioksidi huingia na oksijeni hutoka. Kwenye kiwango cha kusawazisha (compensation point) kasi hizo mbili ni sawa. Hakuna mabadilishano halisi ya gesi kabisa.",
+        "Upumuaji hutoa nishati kutoka glukosi. Hutokea katika kila seli hai. Hutokea gizani na kwenye mwanga. Usanisinuru unahitaji klorofili na mwanga. Kwa hiyo jani mchana huendesha michakato yote miwili kwa wakati mmoja. Usiku jani hupumua tu. Michakato yote miwili hutumia gesi mbili zilezile, kwa mwelekeo tofauti. Mwelekeo wa mabadilishano ya gesi unatokana na kasi hizo mbili. Gizani, oksijeni huingia na kaboni dioksidi hutoka. Kwenye mwanga mkali, usanisinuru kawaida huwa wa haraka zaidi. Kisha kaboni dioksidi huingia na oksijeni hutoka. Kwenye kiwango cha kusawazisha kasi hizo mbili ni sawa. Hakuna mabadilishano halisi ya gesi kabisa.",
       ],
     },
     {
       heading: "Jaribu dai, usilitaje tu",
       paragraphs: [
-        "Pondweed ndani ya maji hutoa mapovu ya oksijeni. Sogeza taa mbali zaidi na mapovu machache hutoka. Panga kasi dhidi ya umbali na mstari hushuka. Mapovu ni kipimo cha kudhani (proxy) cha kasi tu. Huhesabu bidhaa moja ya usanisinuru. Hesabu hiyo ina maana tu kama hakuna kingine kinachobadilika. Halijoto, kaboni dioksidi na afya ya mmea lazima vibaki visivyobadilika. Rudia kila hesabu, na uache mmea upumzike kati ya vipimo. Dai kuhusu kipengele kinachozuia ni dai kuhusu jaribio la haki. Badilisha kipengele kimoja, shikilia vingine, na tafuta wapi kasi inaacha kuitikia. Bila udhibiti huo, mabadiliko ya kasi yanaweza kuwa na sababu isiyo sahihi. Hii ni udhaifu wa kawaida zaidi katika majibu ya mtihani.",
+        "Pondweed ndani ya maji hutoa mapovu ya oksijeni. Sogeza taa mbali zaidi na mapovu machache hutoka. Panga kasi dhidi ya umbali na mstari hushuka. Mapovu ni kipimo cha kudhani cha kasi tu. Huhesabu bidhaa moja ya usanisinuru. Hesabu hiyo ina maana tu kama hakuna kingine kinachobadilika. Halijoto, kaboni dioksidi na afya ya mmea lazima vibaki visivyobadilika. Rudia kila hesabu, na uache mmea upumzike kati ya vipimo. Dai kuhusu kipengele kinachozuia ni dai kuhusu jaribio la haki. Badilisha kipengele kimoja, shikilia vingine, na tafuta wapi kasi inaacha kuitikia. Bila udhibiti huo, mabadiliko ya kasi yanaweza kuwa na sababu isiyo sahihi. Hii ni udhaifu wa kawaida zaidi katika majibu ya mtihani.",
       ],
     },
   ],
@@ -233,7 +241,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "p2",
       prompt:
-        "Majani yote mawili yana ukubwa sawa. Jani lenye sehemu nyeupe (variegated leaf) lina ukingo mweupe. Eleza kwa nini linafanya usanisinuru kidogo kuliko jani la kijani kote.",
+        "Majani yote mawili yana ukubwa sawa. Jani lenye sehemu nyeupe lina ukingo mweupe. Eleza kwa nini linafanya usanisinuru kidogo kuliko jani la kijani kote.",
       hint: "Sehemu nyeupe haina nini, na kitu hicho ni kwa ajili ya nini?",
       answer:
         "Sehemu nyeupe hazina klorofili, kwa hiyo haziwezi kufyonza nishati ya mwanga na haziwezi kufanya usanisinuru, ikiacha eneo dogo linalofaa kwa ukubwa ule wa jani.",
@@ -391,7 +399,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       prompt:
         "Kwa nini kuongeza halijoto ya mmea unaofanya usanisinuru huongeza kasi hadi kiwango fulani na kisha kuipunguza sana?",
       answer:
-        "Hali za joto zaidi huongeza kasi ya athari zinazodhibitiwa na enzaimu hadi kiwango bora; baada ya hapo enzaimu hubadilika umbo (denature) na kasi hushuka.",
+        "Hali za joto zaidi huongeza kasi ya athari zinazodhibitiwa na enzaimu hadi kiwango bora; baada ya hapo enzaimu hubadilika umbo na kasi hushuka.",
       when: "week-later",
     },
     {

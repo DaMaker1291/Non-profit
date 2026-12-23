@@ -56,7 +56,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Kazi ni nguvu mara uhamishaji kwenye mwelekeo wa nguvu",
       paragraphs: [
         "Nguvu hufanya kazi inaposogeza kitu kwenye mstari wake yenyewe. Mlinganyo ni W = Fs. F ni nguvu kwa nyutoni, na s ni uhamishaji kwa mita. Uhamishaji lazima upimwe kwenye mwelekeo wa nguvu. Kizio ni joul, ambayo ni nyutoni moja mita. Inua masi ya kilo 2 kwa mita 1.5. Uzito ni 2 × 9.8 = 19.6 N. Kisha kazi ni 19.6 × 1.5 = 29.4 J. Kazi hiyo ni nishati iliyohamishiwa kwenye hifadhi ya mvuto. Shusha masi hiyo kwa umbali ule ule na hifadhi hiyo hurudisha nishati.",
-        "Nguvu na uhamishaji lazima zielekee upande mmoja ili umbali wote uhesabike. Sanduku linalobebwa kwa mlalo kuvuka chumba halipati urefu. Uzito wake huvuta chini moja kwa moja, na mwendo ni kwa pembeni. Vyote viwili ni vya pembeni (perpendicular), kwa hiyo uzito haufanyi kazi. Fomula huchukulia kwamba nguvu inabaki isiyobadilika. Pia huchukulia kwamba nguvu inaelekea kwenye mwendo. Ikiwa haielekei hivyo, tumia sehemu tu ya nguvu iliyo kwenye mstari huo. Mkokoteni unaosukumwa kwenye sakafu ni mfano rahisi. Msukumo hufanya kazi kwenye mwendo, kwa hiyo msukumo wote unahesabika. Msuguano hufanya kazi upande mwingine, kwa hiyo msuguano hufanya kazi hasi. Mtu anayebeba sanduku bado huchoka. Nyuzi za misuli hufanya kazi ya ndani, na hiyo ni nguvu tofauti.",
+        "Nguvu na uhamishaji lazima zielekee upande mmoja ili umbali wote uhesabike. Sanduku linalobebwa kwa mlalo kuvuka chumba halipati urefu. Uzito wake huvuta chini moja kwa moja, na mwendo ni kwa pembeni. Vyote viwili ni vya pembeni, kwa hiyo uzito haufanyi kazi. Fomula huchukulia kwamba nguvu inabaki isiyobadilika. Pia huchukulia kwamba nguvu inaelekea kwenye mwendo. Ikiwa haielekei hivyo, tumia sehemu tu ya nguvu iliyo kwenye mstari huo. Mkokoteni unaosukumwa kwenye sakafu ni mfano rahisi. Msukumo hufanya kazi kwenye mwendo, kwa hiyo msukumo wote unahesabika. Msuguano hufanya kazi upande mwingine, kwa hiyo msuguano hufanya kazi hasi. Mtu anayebeba sanduku bado huchoka. Nyuzi za misuli hufanya kazi ya ndani, na hiyo ni nguvu tofauti.",
       ],
       taught: {
         paragraphs: [
@@ -281,21 +281,21 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "physics.equation",
-      body: "W ni kazi kwa joul; F ni nguvu kwa nyutoni; s ni umbali kwa mita. Mlinganyo W = Fs unasema kwamba kazi ni nguvu mara umbali.",
+      body: "W ni kazi kwa joul; F ni nguvu kwa nyutoni; s ni umbali kwa mita. Fomula inasema kwamba kazi ni nguvu mara umbali.",
       notation: "W = Fs",
       caption: "Uzito wa 19.6 N ulioinuliwa mita 1.5 hutoa W = 19.6 × 1.5 = 29.4 J. Uhamishaji lazima uwe kwenye mwelekeo wa nguvu.",
     },
     {
       id: "r2",
       kind: "physics.equation",
-      body: "P ni uwezo kwa wati; W ni kazi kwa joul; t ni muda kwa sekunde. Mlinganyo P = W/t unasema kwamba uwezo ni kazi iliyogawanywa kwa muda.",
+      body: "P ni uwezo kwa wati; W ni kazi kwa joul; t ni muda kwa sekunde. Fomula inasema kwamba uwezo ni kazi iliyogawanywa kwa muda.",
       notation: "P = W/t",
       caption: "29.4 J zilizohamishwa katika sekunde 0.5 hutoa 58.8 W. Kazi hiyo hiyo katika sekunde 2 hutoa 14.7 W, kwa sababu kasi ni ndogo.",
     },
     {
       id: "r3",
       kind: "physics.units",
-      body: "W ni kazi kwa J; P ni uwezo kwa W; F ni nguvu kwa N; s ni umbali kwa m; t ni muda kwa s. Ufunguo huonyesha vizio hivyo katika W = Fs na P = W/t.",
+      body: "W ni kazi kwa J; P ni uwezo kwa W; F ni nguvu kwa N; s ni umbali kwa m; t ni muda kwa s. Fomula inaonyesha vizio hivyo katika W = Fs na P = W/t.",
       notation: "W: J · P: W · F: N · s: m · t: s",
       caption: "Joul moja ni nyutoni moja mita, na wati moja ni joul moja kwa sekunde. Kugawanya joul kwa sekunde hutoa wati; kuzidisha nyutoni kwa mita hutoa joul.",
     },
@@ -441,6 +441,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "0.75, ambayo ni chini ya 1",
           "0.75 (chini ya 1)",
           "75%, chini ya 1",
+          "0.75, which is below 1",
+          "0.75 (below 1)",
+          "75%, below 1",
           "0.75",
           "75%",
           "0.75 (75%)",
@@ -534,7 +537,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

@@ -181,7 +181,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "prompt": "Lakukan 27²⁄³ tanpa kalkulator.",
       "steps": [
         {
-          "move": "Bacalah denominator sebagai akar. 27¹⁄³ = ∛27 = 3, karena 3³ = 27.",
+          "move": "Bacalah penyebut sebagai akar. 27¹⁄³ = ∛27 = 3, karena 3³ = 27.",
           "why": "Nominasi 3 bertanya berapa jumlah kubik menjadi 27. Itu akar kubik."
         },
         {
@@ -379,21 +379,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice, assessment and the rumour-spreading transfer are original to OpenMind."
+      "note": "Semua penjelasan, contoh, latihan, penilaian, dan tugas transfer penyebaran kabar adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number: integer and fractional indices.",
+      "attribution": "Cakupan dikutip berdasarkan konten matematika GCSE yang diterbitkan untuk bilangan: indeks bulat dan pecahan.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-09",
       "method": "ai-assisted-then-edited"

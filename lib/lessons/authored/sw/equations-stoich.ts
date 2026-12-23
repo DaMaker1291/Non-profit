@@ -5,6 +5,14 @@ import { CHEMISTRY_EQUATIONS } from "../chemistry-equations";
 // Tafsiri hii inafuata muundo na hesabu za somo la Kiingereza.
 export const SWAHILI_LESSON: AuthoredLesson = {
   ...CHEMISTRY_EQUATIONS,
+  authors: [
+    {
+      author: "Timu ya mtaala ya OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "GCSE Chemistry, kemia ya upimaji: milinganyo ya kemikali na moli",
     level: "Hatua muhimu 3 hadi GCSE",
@@ -25,7 +33,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Tafuta masi ya bidhaa kutoka kwa masi ya kitu kinachoitikia (reactant). Tumia uzito wa formula kwa uwiano (relative formula mass) na uwiano wa kiasi.",
+        "Tafuta masi ya bidhaa kutoka kwa masi ya kitu kinachoitikia. Tumia uzito wa formula kwa uwiano na uwiano wa kiasi.",
       evidence:
         "Kutoka gramu 4.4 za propani, mwanafunzi anapata moli 0.1, anazidisha kwa uwiano kupata moli 0.4 za maji, na kujibu gramu 7.2 badala ya kuzidisha gramu 4.4 mara mbili.",
     },
@@ -65,14 +73,14 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Namba iliyo mbele hubadilisha kiasi. Namba iliyo ndani hubadilisha kemikali.",
       paragraphs: [
-        "Namba iliyo mbele ya fomula huitwa kizidishi (coefficient). Inazidisha fomula nzima. O₂ mbili inamaanisha atomi nne za oksijeni, sio mbili. Namba ndogo iliyo ndani ya fomula (subscript) ni sehemu ya kemikali yenyewe. H₂O ni maji. H₂O₂ ni hidrojeni peroksidi, ambayo ni dawa ya kuua vijidudu. Zote ni kemikali halisi, kwa hiyo namba ndogo ya chini si yako kubadilisha. Badilisha H₂O kuwa H₂O₂ na umesawazisha mmenyuko mwingine. Hesabu ya atomi inalingana na kemia ni uongo. Hiyo inaacha hatua moja inayoruhusiwa, na moja tu. Weka kizidishi mbele ya fomula nzima, au badilisha kizidishi kimoja. Endelea hadi kila elementi ilingane pande zote mbili. Fikiria kama aljebra yenye atomi. Unatafuta vizidishi vya namba nzima. Seti ndogo zaidi ya namba nzima ndio jibu mtihani unatarajia. Kizidishi kinachokataa kubaki namba nzima kawaida kinamaanisha mlinganyo unahitaji kuzidishwa mara mbili. Badilisha O₂ kuwa O₃ na umepata ozoni badala ya oksijeni. Hesabu inaweza kulingana. Kemikali ni zisizo sahihi.",
+        "Namba iliyo mbele ya fomula huitwa kizidishi. Inazidisha fomula nzima. O₂ mbili inamaanisha atomi nne za oksijeni, sio mbili. Namba ndogo iliyo ndani ya fomula ni sehemu ya kemikali yenyewe. H₂O ni maji. H₂O₂ ni hidrojeni peroksidi, ambayo ni dawa ya kuua vijidudu. Zote ni kemikali halisi, kwa hiyo namba ndogo ya chini si yako kubadilisha. Badilisha H₂O kuwa H₂O₂ na umesawazisha mmenyuko mwingine. Hesabu ya atomi inalingana na kemia ni uongo. Hiyo inaacha hatua moja inayoruhusiwa, na moja tu. Weka kizidishi mbele ya fomula nzima, au badilisha kizidishi kimoja. Endelea hadi kila elementi ilingane pande zote mbili. Fikiria kama aljebra yenye atomi. Unatafuta vizidishi vya namba nzima. Seti ndogo zaidi ya namba nzima ndio jibu mtihani unatarajia. Kizidishi kinachokataa kubaki namba nzima kawaida kinamaanisha mlinganyo unahitaji kuzidishwa mara mbili. Badilisha O₂ kuwa O₃ na umepata ozoni badala ya oksijeni. Hesabu inaweza kulingana. Kemikali ni zisizo sahihi.",
       ],
     },
     {
       heading: "Mlinganyo uliosawazishwa ni uwiano wa kiasi",
       paragraphs: [
         "Vizidishi hutoa uwiano ambao chembe zinaitikia. H₂ mbili pamoja na O₂ moja hutoa H₂O mbili. Molekuli mbili hukutana na molekuli moja, na molekuli mbili za maji hutengenezwa. Hesabu kwa moli, na uwiano ni uleule. Moli ni namba maalum na kubwa sana ya chembe. Uwiano ni uwiano wa kiasi. Kamwe si uwiano wa masi. Moli moja ya molekuli za oksijeni ina masi ya gramu 32. Moli moja ya molekuli za hidrojeni ina masi ya gramu 2. Kwa hiyo uwiano wa moli na uwiano wa masi ni namba tofauti kabisa. Kuzichanganya ni kosa la kawaida zaidi katika mada hii.",
-        "Uwiano pia unadhani kwamba vitu vyote vinavyoitikia vipo kwa kiasi sahihi. Kitu kinachokosa kwanza (limiting reactant) huamua bidhaa ngapi zinaweza kutengenezwa. Kitu kingine kinazidi, na sehemu yake hubaki. Soma swali kutafuta maneno hayo kabla ya kuhesabu. Swali linaweza kutoa kiasi cha vitu viwili vinavyoitikia. Hesabu moli za kila kimoja. Kisha linganisha kila kimoja na uwiano wa mlinganyo.",
+        "Uwiano pia unadhani kwamba vitu vyote vinavyoitikia vipo kwa kiasi sahihi. Kitu kinachokosa kwanza huamua bidhaa ngapi zinaweza kutengenezwa. Kitu kingine kinazidi, na sehemu yake hubaki. Soma swali kutafuta maneno hayo kabla ya kuhesabu. Swali linaweza kutoa kiasi cha vitu viwili vinavyoitikia. Hesabu moli za kila kimoja. Kisha linganisha kila kimoja na uwiano wa mlinganyo.",
       ],
     },
     {

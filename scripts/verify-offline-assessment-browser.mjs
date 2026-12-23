@@ -246,16 +246,41 @@ try {
   check(await q.evaluate(`return !!document.querySelector('[data-offline-complete] a[href="#offline-assessment"]');`) === true,
     "the completion panel links to the marked work");
   await q.clickExpr(`[...document.querySelectorAll("[data-offline-complete] button")].find(b => b.textContent.includes("Another downloaded lesson"))`, "the next downloaded lesson");
-  await q.waitFor(`return document.querySelector("main h1")?.textContent === "Cells";`, "the next downloaded lesson to open", 20000);
-  check(await q.evaluate(`return !!document.querySelector("[data-offline-study]") && !document.querySelector("[data-offline-complete]");`) === true,
-    "the completion link changes the pack instead of leaving the old one on screen");
+  await q.waitFor(`return document.querySelector("main h1")?.textContent === "Cells" && !!document.querySelector("[data-offline-study]") && !document.querySelector("[data-offline-complete]");`, "the next downloaded lesson to open without the old completion panel", 20000);
+  check(true, "the completion link changes the pack instead of leaving the old one on screen");
   const cellsPack = await q.evaluate(`return JSON.parse(localStorage.getItem(${JSON.stringify(`openmind:offline-pack:${pupil.id}:cells`)}) || "null");`);
+  if (!cellsPack || !Array.isArray(cellsPack.questions) || !cellsPack.questions[0]) {
+    throw new Error("the cells pack stored on the device has no generated questions");
+  }
   const wrongQuestion = cellsPack.questions[0];
   const wrongChoice = (wrongQuestion.answer + 1) % wrongQuestion.choices.length;
-  await q.clickExpr(
-    `document.querySelector('[data-offline-question="${wrongQuestion.id}"]').querySelectorAll("button")[${wrongChoice}]`,
-    `a wrong choice for ${wrongQuestion.id}`,
+  // The heading and the study region paint before every question in a freshly
+  // switched pack is mounted; wait for this question to exist before clicking.
+  await q.waitFor(
+    `return !!document.querySelector('[data-offline-question="${wrongQuestion.id}"]');`,
+    `the cells generated question ${wrongQuestion.id}`,
+    20000,
   );
+  const wrongExpr = `document.querySelector('[data-offline-question="${wrongQuestion.id}"]').querySelectorAll("button")[${wrongChoice}]`;
+  let wrongClicked = false;
+  let wrongError = null;
+  for (let attempt = 0; attempt < 5 && !wrongClicked; attempt += 1) {
+    try {
+      await q.clickExpr(wrongExpr, `a wrong choice for ${wrongQuestion.id}`);
+      wrongClicked = true;
+    } catch (e) {
+      wrongError = e;
+      if (!/nothing clickable/.test(String(e))) throw e;
+      const probe = await q.rectOf(wrongExpr);
+      const dom = await q.evaluate(`const el=document.querySelector('[data-offline-question="${wrongQuestion.id}"]'); const b=el?.querySelectorAll("button")[${wrongChoice}]; const r=b?.getBoundingClientRect(); return { el:!!el, btn:!!b, rect:r?[Math.round(r.width),Math.round(r.height),Math.round(r.x),Math.round(r.y)]:null, scrollY:Math.round(scrollY), vh:innerHeight };`);
+      console.error("CELLS CLICK ATTEMPT", attempt + 1, JSON.stringify(probe), JSON.stringify(dom));
+      await sleep(250);
+    }
+  }
+  if (!wrongClicked) {
+    console.error("CELLS DEBUG FINAL", JSON.stringify(await q.evaluate(`return { raf: typeof requestAnimationFrame, docH: document.documentElement.scrollHeight, rect: (() => { const el = ${wrongExpr}; if (!el) return null; const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height, r.top, r.bottom, innerHeight, innerWidth]; })() }`)));
+    throw wrongError;
+  }
   await q.waitFor(
     `return !!document.querySelector('[data-offline-question="${wrongQuestion.id}"] [data-offline-answer-status]');`,
     `the wrong-answer feedback for ${wrongQuestion.id}`,

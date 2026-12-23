@@ -9,7 +9,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Matemática GCSE, razão, proporção e taxas de variação: notação de razão, simplificação e razões equivalentes, divisão de uma quantidade numa dada razão, e razões em contexto",
-    "level": "Key Stage 3 ao GCSE Foundation",
+    "level": "Da etapa-chave 3 ao GCSE Foundation",
     "note": "Âmbito citado de acordo com o conteúdo programático publicado. A lição mantém a distinção entre parte-para-parte e parte-para-todo, e trata uma razão como uma comparação, em vez de uma fração. Não é reproduzido qualquer texto de especificação ou livro escolar."
   },
   "declaredStatus": "draft",
@@ -300,7 +300,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "A razão 3 : 2 compara três partes com duas partes, totalizando cinco partes iguais. As fatias são 3/5 e 2/5 do todo, não 3/2 ou 2/3.",
+      "body": "A razão 3 : 2 mostra três partes para duas partes, cinco partes iguais no total. As fatias são 3/5 e 2/5 do todo, não 3/2 ou 2/3.",
       "notation": "3 : 2   →   3 partes para 2 partes   →   3 + 2 = 5 partes no total   →   3/5 e 2/5 do todo",
       "caption": "A razão 3 : 2 tem cinco partes ao todo. A primeira parte é três dessas cinco. A segunda parte é dois. As frações do todo são 3/5 e 2/5. Elas não são 3/2 e 2/3."
     },
@@ -594,21 +594,21 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Escrito para a OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice, assessments and the concrete-mix transfer are original to OpenMind."
+      "note": "Todas as explicações, exemplos, exercícios, avaliações e a transferência de misturas concretas são originais da OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for ratio, proportion and rates of change.",
+      "attribution": "Âmbito citado de acordo com o conteúdo publicado de matemática do GCSE para razão, proporção e taxas de variação.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Equipa curricular OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-09",
       "method": "ai-assisted-then-edited"

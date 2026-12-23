@@ -211,7 +211,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Duas grandezas são inversamente proporcionais quando o seu produto permanece constante, de modo que xy = k e y = k/x. Quatro trabalhadores que levam 6 dias realizam 4 × 6 = 24 dias-trabalho; três trabalhadores levam 24 ÷ 3 = 8 dias. Duplicar o número de trabalhadores reduz o tempo à metade quando o trabalho total é constante. Seis máquinas que levam 10 minutos utilizam 60 minutos-máquina, logo doze máquinas levam 5 minutos.",
+          "Duas grandezas são inversamente proporcionais quando têm produto constante, de modo que xy = k e y = k/x. Quatro trabalhadores que levam 6 dias realizam 4 × 6 = 24 dias-trabalho; três trabalhadores levam 24 ÷ 3 = 8 dias. Duplicar o número de trabalhadores reduz o tempo à metade quando o trabalho total é constante. Seis máquinas que levam 10 minutos utilizam 60 minutos-máquina, logo doze máquinas levam 5 minutos.",
           "Um gráfico descendente não comprova proporção inversa. Uma banheira contém 100 litros e esvazia a uma taxa de 2 litros por minuto, restando 100 − 2t litros. Para t = 5, o produto é 5 × 90 = 450, e para t = 10 é 10 × 80 = 800; os produtos são diferentes, portanto não se trata de proporção inversa. Multiplique o par para testar a constância do produto e verifique se a taxa se mantém constante ao longo do intervalo."
         ],
         "keyTerms": [
@@ -560,15 +560,15 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Escrito para a OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, tables, worked examples, practice items and the cycling transfer are original to OpenMind."
+      "note": "Todas as explicações, tabelas, exemplos resolvidos, exercícios e a transferência do ciclismo são originais da OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for ratio, proportion and rates of change.",
+      "attribution": "Âmbito citado de acordo com o conteúdo publicado de matemática do GCSE para razão, proporção e taxas de variação.",
       "reproduction": "none"
     }
   ],

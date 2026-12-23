@@ -8,9 +8,9 @@ export const HAUSA_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: addition and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Lissafin GCSE, lamba: ƙarawa da hanyoyin rubutu",
+    "level": "Matakin farko 2 zuwa Matakin farko 3",
+    "note": "An daidaita manufar da abin da aka buga na kayan karatu; ba a maimaita rubutun ƙayyadaddun bayani ba."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -145,7 +145,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "A ginshiƙin da ya kai goma ko fiye, ana canza guda goma don ɗaya a ginshiƙi na gaba a hagu. A 47 + 25 guda suna ƙara zuwa 12. Guda goma sha biyu shine goma ɗaya da guda biyu, don haka rubuta 2 a ginshiƙin guda kuma ɗauka goma zuwa ginshiƙin goma. Adadin bai canza ba; rubutunsa ne kawai ya canza.",
+          "A ginshiƙin da ya kai goma ko fiye, ana musaya guda goma don ɗaya a ginshiƙi na gaba a hagu. A 47 + 25 guda suna ƙara zuwa 12. Guda goma sha biyu shine goma ɗaya da guda biyu, don haka rubuta 2 a ginshiƙin guda kuma ɗauka goma zuwa ginshiƙin goma. Adadin bai canza ba; rubutunsa ne kawai ya canza.",
           "Dole ne a ƙara ɗaukar kaya tare da sauran goma. Barinsa yana rasa goma daidai yayin da aikin har yanzu yake kama da gama. Ƙiyasi yana kama wannan nau'in kuskuren: 47 + 25 kusan 50 + 30 = 80 ne, don haka 72 yana da girman daidai yayin da amsar da goma ya ɓace ba ta da shi."
         ],
         "keyTerms": [
@@ -214,18 +214,18 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "heading": "Tsari ba ya canza jimla, kuma hakan yana da amfani",
       "paragraphs": [
-        "Haɗa tudu biyun tare a tsari na akasin haka yana ba da jimla ɗaya. Don haka ƙari yana da ma'ana ta canza wuri. Arba'in da bakwai ƙara ashirin da biyar da ashirin da biyar ƙara arba'in da bakwai duk suna yin saba'in da biyu. Haɗa lambobi uku a wata hanya kuma yana barin jimillar ita kaɗai. Wannan siffar ana kiranta associative. Don haka jerin dogon lokaci za a iya ƙara shi a kowane tsari da yake jin sauƙi.",
+        "Haɗa tudu biyun tare a tsari na akasin haka yana ba da jimla ɗaya. Don haka ƙari yana da siffar canza wuri. Arba'in da bakwai ƙara ashirin da biyar da ashirin da biyar ƙara arba'in da bakwai duk suna yin saba'in da biyu. Haɗa lambobi uku a wata hanya kuma yana barin jimillar ita kaɗai. Wannan ana kiranta siffar haɗawa. Don haka jerin dogon lokaci za a iya ƙara shi a kowane tsari da yake jin sauƙi.",
         "Wancan 'yanci kayan aiki ne, ba kawai doka da za a faɗa ba. Dari biyu da uku ƙara ɗari ɗaya da casa'in da takwas yana da wahala a ginshiƙai. Ganin sa a wata hanya, shine ɗari biyu ƙara ɗari biyu da ɗaya. Wannan yana zuwa huɗu ɗari da ɗaya a mataki ɗaya. Hango lamba kusa da wani wanda yake zagaye yana biya. Daidaita shi, sannan ƙara sassan zagaye.",
         "Ƙiyasi yana aiki da irin wannan 'yanci a baya. Zagaye kowane lamba, ƙara ma'auratan da aka zagaye, sannan a yi hukunci kan amsar rubutunku akansa. Jimillar ginshiƙi nesa da ƙiyasin yana ɗauke da zamewa. Wannan takaitaccen bayanin yana ɗauka cewa lambobin da aka zagaye suna kusa da na asali. Lokacin da suka yi, amsar da ba ta dace ba yana da wahalar ɓacewa. Gwaji ne mara kyau, ba tabbaci ba. Yi aikin ginshiƙan sake kafin ka amince da adadin."
       ],
       "taught": {
         "paragraphs": [
-          "Ƙari yana da ma'ana ta canza wuri: 47 + 25 da 25 + 47 suna ba da jimla ɗaya. Hakanan yana da associative, wanda ke nufin haɗa lambobi uku daban yana barin jimillar ita kaɗai. Waɗannan siffofi suna ba ka damar sake jera jimla cikin tsari mai sauƙi ba tare da canza amsar ba.",
+          "Ƙari yana da siffar canza wuri: 47 + 25 da 25 + 47 suna ba da jimla ɗaya. Hakanan yana da siffar haɗawa, wanda ke nufin haɗa lambobi uku daban yana barin jimillar ita kaɗai. Waɗannan siffofi suna ba ka damar sake jera jimla cikin tsari mai sauƙi ba tare da canza amsar ba.",
           "Dabarar da ke da amfani guda ɗaya ita ce daidaita lambobi kusa da ƙimar zagaye. Sauya 198 da 200 − 2 da 203 da 200 + 3, ƙara sassan zagaye, sannan haɗa ƙananan gyare-gyare. Ƙiyasi yana aiki ta hanya ɗaya: zagaye da farko, ƙara, kuma yi amfani da sakamakon don yin hukunci kan girman amsar daidai."
         ],
         "keyTerms": [
-          "commutative",
-          "associative",
+          "siffar canza wuri",
+          "siffar haɗawa",
           "ƙiyasi"
         ],
         "question": "Wane lissafin da aka daidaita yake aiki da 198 + 203 mafi sauƙi?",
@@ -255,7 +255,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
         "rule": "Ana iya sake jera ƙari ko sake haɗawa ba tare da canza jimla ba, kuma lambobi kusa da ƙimar zagaye ana iya daidaita su kafin a ƙara.",
         "formula": {
           "notation": "198 + 203\n= (200 − 2) + (200 + 3)\n= 400 + 1\n= 401\n47 + 25 = 25 + 47 = 72",
-          "meaning": "Siffofin commutative da associative suna ba da damar haɗa kai mai sauƙi. Daidaitawa kusa da lamba zagaye yana kiyaye lissafin ƙanana.",
+          "meaning": "Siffofin canza wuri da haɗawa suna ba da damar haɗa kai mai sauƙi. Daidaitawa kusa da lamba zagaye yana kiyaye lissafin ƙanana.",
           "example": "Don 203 + 198, gyare-gyare +3 da −2 suna haɗuwa zuwa +1, don haka 400 + 1 = 401."
         },
         "quickGo": {
@@ -305,7 +305,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Layin lamba yana ƙara ashirin da biyar a tsalle biyu: da farko arba'in da bakwai ƙara ashirin yana yin sittin da bakwai, sannan ƙara biyar yana yin saba'in da biyu. Tsalle-tsalle suna nuna ƙari a matsayin motsi a kan layin.",
+      "body": "Layin lamba yana ƙara ashirin da biyar a tsalle biyu: da farko arba'in da bakwai ƙara ashirin yana yin sittin da bakwai, sannan ƙara biyar yana yin saba'in da biyu. Tsallen biyu yana nuna ƙari a matsayin motsi.",
       "notation": "47 → 67 → 72",
       "caption": "Arba'in da bakwai ƙara ashirin shine sittin da bakwai. Sannan ƙara biyar ƙari shine saba'in da biyu. Tsalle-tsalle a kan layi suna nuna ƙari a matsayin motsi kuma a matsayin hanyar tunani da aka rubuta."
     }
@@ -523,7 +523,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope da aka ambata a kan buga GCSE mathematics subject content don lamba.",
+      "attribution": "An ambaci iyaka bisa abin da aka buga na kayan karatun lissafin GCSE don lamba.",
       "reproduction": "none"
     }
   ],

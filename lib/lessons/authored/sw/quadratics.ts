@@ -8,7 +8,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference: "Hisabati ya GCSE, aljebra: milinganyo ya mraba na grafu",
-    level: "Hatua muhimu 4, GCSE Higher",
+    level: "Hatua muhimu 4, GCSE ya Juu",
     note:
       "Wigo umetajwa dhidi ya maudhui ya hisabati ya GCSE yaliyochapishwa. Hakuna maandishi ya muhtasari au kitabu cha kiada yaliyonakiliwa.",
   },
@@ -17,13 +17,13 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Tatua mlinganyo wa mraba kwa kutenganisha kwa vigawo (factorise). Eleza kwa nini zao lenye thamani ya sifuri hugawanyika kuwa milinganyo miwili rahisi.",
+        "Tatua mlinganyo wa mraba kwa kutenganisha kwa vigawo. Eleza kwa nini zao lenye thamani ya sifuri hugawanyika kuwa milinganyo miwili rahisi.",
       evidence:
         "Akipewa x² jumlisha tano x jumlisha sita sawa na sifuri, mwanafunzi huandika vigawo viwili, huweka kila kigawo sawa na sifuri, na kueleza kwamba zao linaweza kuwa sifuri tu ikiwa angalau kigawo kimoja ni sifuri.",
     },
     {
       statement:
-        "Amua kama mlinganyo wa mraba una suluhu mbili, moja au hakuna suluhu halisi. Tumia kibaguzi (discriminant) kuamua. Unganisha idadi hiyo na grafu.",
+        "Amua kama mlinganyo wa mraba una suluhu mbili, moja au hakuna suluhu halisi. Tumia kibaguzi kuamua. Unganisha idadi hiyo na grafu.",
       evidence:
         "Kwa x² toa nne x jumlisha tano sawa na sifuri, mwanafunzi huhesabu kibaguzi kama hasi nne, husema hakuna mizizi halisi, na kusema parabola haivuki mhimili wa x.",
     },
@@ -68,14 +68,14 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Mlinganyo wa mraba hueleza mkunjo. Mizizi yake ni mahali mkunjo unakutana na mhimili",
       paragraphs: [
         "Msemo wa mraba una muhula wa x² kama kipeo chake cha juu. Mfano mmoja ni x² jumlisha tano x jumlisha sita. Grafu yake ni parabola. Hiyo ni mkunjo laini wenye umbo la U. Hufunguka juu wakati kizidishi cha x² ni chanya. Hufunguka chini wakati kizidishi hicho ni hasi. Kizidishi ni namba iliyo mbele ya herufi. Suluhu za mlinganyo ni thamani za x ambapo mkunjo unavuka mhimili wa x. Katika nukta hizo msemo ni sawa na sifuri. Thamani hizo pia huitwa mizizi. Mkunjo unaweza kuvuka mara mbili, kugusa mara moja, au kukosa mhimili. Kwa hiyo mlinganyo wa mraba unaweza kuwa na suluhu halisi mbili, moja, au hakuna. Suluhu halisi ni thamani unayoweza kuipanga kwenye mstari.",
-        "Picha hiyo hukagua kila jibu la aljebra. Ikiwa kutenganisha kwa vigawo kunatoa mizizi miwili, parabola inapaswa kuvuka kwenye thamani hizo mbili. Kibaguzi ni namba inayotokana na vizidishi. Ni b² toa nne a c. Hueleza ni mizizi mingapi halisi ipo. Kibaguzi hasi kinamaanisha mkunjo uko juu ya mhimili au chini yake. Jibu lisilokubaliana na picha si kosa dogo. Mojawapo ya maelezo hayo mawili si sahihi. Kutokukubaliana huko ni taarifa unayohitaji. Mikato hiyo pia ina jina. Huitwa ikatizo la x (x-intercepts).",
+        "Picha hiyo hukagua kila jibu la aljebra. Ikiwa kutenganisha kwa vigawo kunatoa mizizi miwili, parabola inapaswa kuvuka kwenye thamani hizo mbili. Kibaguzi ni namba inayotokana na vizidishi. Ni b² toa nne a c. Hueleza ni mizizi mingapi halisi ipo. Kibaguzi hasi kinamaanisha mkunjo uko juu ya mhimili au chini yake. Jibu lisilokubaliana na picha si kosa dogo. Mojawapo ya maelezo hayo mawili si sahihi. Kutokukubaliana huko ni taarifa unayohitaji. Mikato hiyo pia ina jina. Huitwa ikatizo la x.",
       ],
     },
     {
       heading: "Kutenganisha kwa vigawo hufanya kazi kwa sababu zao ni sifuri tu wakati kigawo ni sifuri",
       paragraphs: [
-        "Ukweli huu huitwa sifa ya zao la sifuri (zero product property). Ikiwa namba mbili zinazidiana kupata sifuri, angalau moja yake lazima iwe sifuri. Tuseme x jumlisha mbili mara x jumlisha tatu sawa na sifuri. Basi mabano moja lazima yawe sifuri. Aidha x jumlisha mbili ni sifuri, au x jumlisha tatu ni sifuri. Hiyo inatoa x sawa na hasi mbili au x sawa na hasi tatu. Hatua hiyo si hila ya alama ya sawa. Ni ukweli kuhusu kuzidisha. Hugeuza mlinganyo mmoja wa mraba kuwa milinganyo miwili ya mstari. Mlinganyo wa mstari una x kwa kipeo cha kwanza tu.",
-        "Kutenganisha kwa vigawo huandika jumla kama zao. Hugeuza upanuzi, unaozidisha mabano. Panua x jumlisha mbili mara x jumlisha tatu. Unapata x² jumlisha tano x jumlisha sita. Kwa hiyo mlinganyo wa mraba unaweza kuandikwa tena kama zao. Kigezo kisichobadilika (constant) na kizidishi cha kati lazima vitokane na jozi moja. Kigezo kisichobadilika ni namba isiyo na herufi. Jozi lazima izidiane kupata kigezo kisichobadilika. Pia lazima ijumlishe kupata kizidishi cha x. Wakati kizidishi cha x² si kimoja, jozi lazima ihesabu hicho pia. Ndiyo sababu kupanua vigawo tena si hiari. Ndiyo njia ya kujua kuwa ni sahihi.",
+        "Ukweli huu huitwa sifa ya zao la sifuri. Ikiwa namba mbili zinazidiana kupata sifuri, angalau moja yake lazima iwe sifuri. Tuseme x jumlisha mbili mara x jumlisha tatu sawa na sifuri. Basi mabano moja lazima yawe sifuri. Aidha x jumlisha mbili ni sifuri, au x jumlisha tatu ni sifuri. Hiyo inatoa x sawa na hasi mbili au x sawa na hasi tatu. Hatua hiyo si hila ya alama ya sawa. Ni ukweli kuhusu kuzidisha. Hugeuza mlinganyo mmoja wa mraba kuwa milinganyo miwili ya mstari. Mlinganyo wa mstari una x kwa kipeo cha kwanza tu.",
+        "Kutenganisha kwa vigawo huandika jumla kama zao. Hugeuza upanuzi, unaozidisha mabano. Panua x jumlisha mbili mara x jumlisha tatu. Unapata x² jumlisha tano x jumlisha sita. Kwa hiyo mlinganyo wa mraba unaweza kuandikwa tena kama zao. Kigezo kisichobadilika na kizidishi cha kati lazima vitokane na jozi moja. Kigezo kisichobadilika ni namba isiyo na herufi. Jozi lazima izidiane kupata kigezo kisichobadilika. Pia lazima ijumlishe kupata kizidishi cha x. Wakati kizidishi cha x² si kimoja, jozi lazima ihesabu hicho pia. Ndiyo sababu kupanua vigawo tena si hiari. Ndiyo njia ya kujua kuwa ni sahihi.",
       ],
     },
     {
@@ -341,7 +341,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "a4",
       kind: "constructed-response",
       prompt:
-        "Grafu ya y = x² − 5x + 6 ni parabola. Taja ikatizo lake la x (x-intercepts) mbili. Tumia kibaguzi kuthibitisha mizizi miwili halisi. Toa mlinganyo wa mhimili wake wa ulinganifu.",
+        "Grafu ya y = x² − 5x + 6 ni parabola. Taja ikatizo lake la x mbili. Tumia kibaguzi kuthibitisha mizizi miwili halisi. Toa mlinganyo wa mhimili wake wa ulinganifu.",
       modelAnswer:
         "Kutenganisha kwa vigawo hutoa (x − 2)(x − 3). Kwa hiyo ikatizo la x ni x = 2 na x = 3. Kibaguzi ni b² − 4ac = 25 − 24 = 1. Ni chanya, kwa hiyo kuna mizizi miwili halisi tofauti. Parabola inavuka mhimili wa x mara mbili. Mhimili wa ulinganifu uko katikati kati ya mizizi. Hiyo ni x = (2 + 3) / 2 = 2.5.",
       marking: [
@@ -461,7 +461,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-07",
       method: "ai-assisted-then-edited",

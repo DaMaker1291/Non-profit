@@ -9,7 +9,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Mathématiques GCSE, nombre : addition et méthodes écrites",
-    "level": "Key Stage 2 à Key Stage 3",
+    "level": "De l'étape clé 2 à l'étape clé 3",
     "note": "Objectif formulé par rapport au contenu disciplinaire publié ; aucun texte de spécification n'est reproduit."
   },
   "declaredStatus": "draft",
@@ -145,7 +145,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Dans une colonne qui atteint dix ou plus, dix unités sont échangées contre une unité dans la colonne suivante à gauche. Dans 47 + 25, les unités s'additionnent à 12. Douze unités font une dizaine et deux unités, donc écrivez 2 dans la colonne des unités et portez la dizaine dans la colonne des dizaines. La quantité n'a pas changé ; seule sa forme écrite a changé.",
+          "Dans une colonne qui atteint dix ou plus, on fait un échange : dix unités contre une unité dans la colonne suivante à gauche. Dans 47 + 25, les unités s'additionnent à 12. Douze unités font une dizaine et deux unités, donc écrivez 2 dans la colonne des unités et portez la dizaine dans la colonne des dizaines. La quantité n'a pas changé ; seule sa forme écrite a changé.",
           "La retenue doit ensuite être ajoutée avec les autres dizaines. L'omettre fait perdre exactement dix alors que le travail semble toujours fini. Une estimation rapide détecte ce genre d'erreur : 47 + 25 vaut environ 50 + 30 = 80, donc 72 a la bonne taille alors qu'une réponse avec une dizaine manquante ne l'a pas."
         ],
         "keyTerms": [
@@ -529,7 +529,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Équipe pédagogique OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

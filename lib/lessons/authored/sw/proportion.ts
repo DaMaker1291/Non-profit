@@ -9,7 +9,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Hisabati ya GCSE, uwiano, uwiano sawa na viwango vya mabadiliko: uwiano wa moja kwa moja na wa kinyume, kiwango kisichobadilika cha uwiano, na grafu za mahusiano ya uwiano",
-    "level": "Kuanzia Key Stage 3 hadi GCSE Foundation na Higher",
+    "level": "Kuanzia Hatua muhimu 3 hadi GCSE ya Msingi na Higher",
     "note": "Wigo umetajwa kulingana na maudhui ya somo yaliyochapishwa. Somo hupata mahusiano ya moja kwa moja na ya kinyume kutokana na viwango vyake visivyobadilika, hutumia jedwali na grafu, na halichukulii kila mstari ulionyooka kuwa uwiano. Hakuna maandishi ya mtaala au kitabu cha masomo yaliyonakiliwa."
   },
   "declaredStatus": "draft",
@@ -138,7 +138,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       "taught": {
         "paragraphs": [
           "Thamani thabiti ni thamani ya kitengo kimoja. Ikiwa kalamu 3 zinagharimu £1.20, gawanya 1.20 kwa 3 ili kupata £0.40 kwa kila kalamu, kwa hiyo k = 0.4 na C = 0.4n. Kisha kalamu 7 zinagharimu 7 × 0.40 = £2.80 na kalamu 12 zinagharimu 12 × 0.40 = £4.80. Kichocheo cha mapishi hufanya kazi kwa njia ile ile: gramu 400 za unga zinazotosha watu watano ni gramu 80 kwa kila mtu, kwa hiyo watu saba wanahitaji gramu 560.",
-          "Katika jedwali, gawanya kila matokeo kwa pembejeo yake inayolingana na uandike kiasi cha mgawanyo karibu na safu hiyo. Wakati kila kiasi cha mgawanyo kinalingana, jozi hizo zinalingana moja kwa moja na thamani hiyo ya pamoja ndiyo thamani thabiti. Weka kitengo pamoja na thamani thabiti na uhakikishe jozi mpya kwa kugawanya tena. Kiwango thabiti cha kitengo, kama vile maili kwa saa, ni kiasi cha mgawanyo thabiti pia."
+          "Katika jedwali, gawanya kila matokeo kwa pembejeo yake inayolingana na uandike kiasi cha mgawanyo karibu na safu hiyo. Wakati kila kiasi cha mgawanyo kinalingana, jozi hizo zinalingana moja kwa moja na thamani hiyo ya pamoja ndiyo thamani thabiti. Weka kitengo pamoja na thamani thabiti na uhakikishe jozi mpya kwa kugawanya tena. Kiwango cha kitengo thabiti, kama vile maili kwa saa, ni kiasi cha mgawanyo thabiti pia."
         ],
         "keyTerms": [
           "thamani thabiti",
@@ -211,7 +211,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Kiasi viwili hulingana kinyume wakati zao lao linabaki lilelile, kwa hiyo xy = k na y = k/x. Wafanyakazi wanne wanaotumia siku 6 hutumia 4 × 6 = 24 siku za wafanyakazi; wafanyakazi watatu huchukua 24 ÷ 3 = 8 siku. Kuongeza mara mbili idadi ya wafanyakazi kunapunguza nusu ya muda wakati kazi yote imewekwa maalum. Mashine sita zinazotumia dakika 10 hutumia dakika-mashine 60, kwa hiyo mashine kumi na mbili huchukua dakika 5.",
+          "Kiasi viwili hulingana kinyume (uwiano wa kinyume) wakati zao lao linabaki lilelile, kwa hiyo xy = k na y = k/x. Wafanyakazi wanne wanaotumia siku 6 hutumia 4 × 6 = 24 siku za wafanyakazi; wafanyakazi watatu huchukua 24 ÷ 3 = 8 siku. Kuongeza mara mbili idadi ya wafanyakazi kunapunguza nusu ya muda wakati kazi yote imewekwa maalum. Mashine sita zinazotumia dakika 10 hutumia dakika-mashine 60, kwa hiyo mashine kumi na mbili huchukua dakika 5.",
           "Grafu inayoteremka chini haithibitishi uhusiano wa kinyume. Bafu linashikilia lita 100 na linatoka maji kwa lita 2 kwa dakika, ikiacha lita 100 − 2t. Katika t = 5 zao ni 5 × 90 = 450, na katika t = 10 ni 10 × 80 = 800; zao linatofautiana, kwa hiyo si uhusiano wa kinyume. Zidisha jozi ili kupima zao lisilobadilika, na uhakikishe kuwa kiwango kinabaki kilekile katika kiwango chote."
         ],
         "keyTerms": [
@@ -282,14 +282,14 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "x, y na k ni viwango na kiwango kisicho na kitengo; m ni masi katika kilo; C ni gharama kwa £. Fomula zinasema y = kx na C = 2.50m: kugawanya y kwa x kunatoa k = 2.50.",
+      "body": "x na y ni viwango, na k ni kiasi kisicho na kipimo; m ni masi katika kilo; C ni gharama kwa £. Fomula zinasema y = kx na C = 2.50m: kugawanya y kwa x kunatoa k = 2.50.",
       "notation": "y = kx   ·   k = y/x   ·   C = 2.50m   ·   5 kg → £12.50, kwa hiyo k = 2.50",
       "caption": "Kiasi cha mgawanyo ni kipimo na thabiti. Kilo tano kwa £2.50 kila kilo zinatoa £12.50. Kilo nane zinatoa £20, kwa sababu kila kilo inaongeza kiasi kile kile."
     },
     {
       "id": "r2",
       "kind": "maths.graph",
-      "body": "x na y ni viwango vikuu viwili kwenye jedwali, bila kitengo. Jedwali na mstari vinaonyesha y = 3.5x, kwa sababu kugawanya y kwa x kunatoa 3.5 kila mara.",
+      "body": "x na y ni viwango vikuu viwili kwenye jedwali, bila kipimo. Jedwali na mstari vinaonyesha y = 3.5x, kwa sababu kugawanya y kwa x kunatoa 3.5 kila mara.",
       "notation": "x: 2, 4, 6   ·   y: 7, 14, 21   ·   y/x = 3.5 kila mara   ·   y = 3.5x",
       "caption": "Kiasi cha mgawanyo ni 3.5 kwa kila jozi. Huo ndio ushahidi wa uwiano wa moja kwa moja. Mstari unapanda kwa utulivu na unapitia asili. Mstari wenye malipo ya kuanzia yaliyowekwa unapanda lakini unakosa kupitia asili.",
       "figure": {

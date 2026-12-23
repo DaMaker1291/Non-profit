@@ -308,7 +308,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "a2",
       "kind": "constructed-response",
-      "prompt": "A ተማሪ x² + 10x + 16 እንደ (x + 2)(x + 8) ያጋራል። ምክንያታቸው: 2 × 8 = 16። ተማሪው ትክክል ነው? መልስዎን ለማረጋገጥ ያስፋፉ።",
+      "prompt": "አንድ ተማሪ x² + 10x + 16 እንደ (x + 2)(x + 8) ያጋራል። ምክንያታቸው: 2 × 8 = 16። ተማሪው ትክክል ነው? መልስዎን ለማረጋገጥ ያስፋፉ።",
       "modelAnswer": "የተማሪው ትክክል ነው. 2 × 8 = 16 የተባለው ውጤት ቋሚውን ይሰጣል, እና 2 + 8 = 10 የተባለው አጠቃላይ መጠን መካከለኛውን ጠቋሚ ይሰጣል. (x + 2) ((x + 8) በማስፋፋት x2 + 8x + 2x + 16 = x2 + 10x + 16 ይሰጣል, ይህም የመጀመሪያ አገላለጽ ነው. ሁለቱም ፍንጮች ይቀጥላሉ, ስለዚህ አቻነት ትክክለኛ ነው. ወደ 16 የተባበረ ነገር ግን ከ 10 ሌላ ነገር ጋር የተጨመረ አንድ ጥንድ, ለምሳሌ 1 እና 16, አይሰራም.",
       "marking": [
         "ምርቱን 16 እና አጠቃላይውን 10 ይፈትሻል።",
@@ -398,21 +398,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All teaching prose, examples, practice, assessments and the picture-frame transfer are original to OpenMind."
+      "note": "ሁሉም የማስተማሪያ ጽሑፎች፣ ምሳሌዎች፣ ልምምዶች፣ ግምገማዎችና የሥዕል ክፈፍ ማስተላለፊያ የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for algebraic expansion and factorisation.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በአልጀብራ ማስፋፊያና ፋክተሪላይዜሽን በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-11",
       "method": "ai-assisted-then-edited"

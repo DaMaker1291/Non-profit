@@ -192,7 +192,7 @@ export const HAUSA_TAUGHT_12: Record<string, TaughtLesson> = {
       {
         heading: "Gwada maganar, kada ka faɗa ta kawai",
         paragraphs: [
-          "Tsiron ruwa (pondweed) a cikin ruwa yana fitar da kumfa oxygen. Ka matsar da fitilar nesa kuma kumfa kaɗan ne ke fitowa; idan ka zana sauri da nisa, layin yana faɗuwa. Kumfa wakili ne kawai ga saurin domin suna ƙidaya samfur ɗaya na photosynthesis.",
+          "Tsiron ruwa a cikin ruwa yana fitar da kumfa oxygen. Ka matsar da fitilar nesa kuma kumfa kaɗan ne ke fitowa; idan ka zana sauri da nisa, layin yana faɗuwa. Kumfa wakili ne kawai ga saurin domin suna ƙidaya samfur ɗaya na photosynthesis.",
           "Wannan ƙidaya tana da ma'ana ne kawai idan babu wani abu da ya canza. Zafin jiki, carbon dioxide da lafiyar shuka dole su kasance ɗaya, wato gwaji mai adalci. Canza abu ɗaya ka riƙe sauran, ka maimaita kowace ƙidaya, ka bar shuka ta huta tsakanin karatu, sannan ka gano inda saurin ya daina amsawa.",
         ],
         keyTerms: ["gwaji mai adalci", "samfur ɗaya"],

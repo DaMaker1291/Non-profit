@@ -9,7 +9,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference: "Hisabati ya GCSE, namba: sehemu",
-    level: "Hatua muhimu 3 hadi Foundation GCSE",
+    level: "Hatua muhimu 3 hadi GCSE ya Msingi",
     note: "Lengo limeandikwa kutoka maudhui ya somo yaliyochapishwa. Hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   declaredStatus: "draft",
@@ -23,7 +23,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Andika sehemu sawa (equivalent fraction). Sema kwa nini thamani yake haibadiliki.",
+        "Andika sehemu sawa. Sema kwa nini thamani yake haibadiliki.",
       evidence:
         "Mwanafunzi anatoa kumi na tano juu ya ishirini kwa tatu juu ya nne na anasema kwamba kuzidisha juu na chini kwa namba ile ile hubadilisha jina la vipande bila kubadilisha kiasi kilichopo.",
     },
@@ -504,7 +504,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

@@ -206,7 +206,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "w3",
-      "prompt": "A የስልክ ውል በወር £12 እና £0.10 በአንድ ጊጋባይት ወጪ. A ሁለተኛ ወጪ £20 አንድ ወር ያለ ውሂብ ክፍያ. የወር ወጪ ይጻፉ g ጊጋባይት. የመጀመሪያው ውል ርካሽ ነው መቼ ይበሉ.",
+      "prompt": "አንድ የስልክ ውል በወር £12 እና £0.10 በአንድ ጊጋባይት ወጪ. ሁለተኛ ወጪ £20 አንድ ወር ያለ ውሂብ ክፍያ. የወር ወጪ ይጻፉ g ጊጋባይት. የመጀመሪያው ውል ርካሽ ነው መቼ ይበሉ.",
       "steps": [
         {
           "move": "የመጀመሪያው ወጪ 12 + 0.10g ይጻፉ. ሁለተኛውን 20 ይጻፉ.",
@@ -337,7 +337,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "a4",
       "kind": "constructed-response",
       "prompt": "አንድ ግራፍ መስመር y = 2x −1 ያሳያል. የእሱን ቅልጥፍና እና የእሱን y-መቀላቀል ይግለጹ. የእሱን x-መቀላጠፍ ይፈልጉ. ለእያንዳንዱ ተጨማሪ 1 ዩኒት x ቅልጥፍና ምን ማለት እንደሆነ ይንገሩ.",
-      "modelAnswer": "ይህ ውፅዓት y = mx + c ቅርፅ ውስጥ ነው. ስለዚህ ቅልጥፍናው 2 ነው እና የ y-መቋረጫው (0, −1) ነው. x-መቋረጫ y = 0 ነው. ከዚያም 0 = 2x − 1 x = 0.5 ይሰጣል. መስመር በቀኝ በኩል ይሻገራል (0.5, 0). A 2 y ቅልጥፍናን በ 2 ሲወጣ በ 1 ይወጣል.",
+      "modelAnswer": "ይህ ውፅዓት y = mx + c ቅርፅ ውስጥ ነው. ስለዚህ ቅልጥፍናው 2 ነው እና የ y-መቋረጫው (0, −1) ነው. x-መቋረጫ y = 0 ነው. ከዚያም 0 = 2x − 1 x = 0.5 ይሰጣል. መስመር በቀኝ በኩል ይሻገራል (0.5, 0). 2 y ቅልጥፍናን በ 2 ሲወጣ በ 1 ይወጣል.",
       "marking": [
         "የ ግሬዲየንት እንደ 2 እና የ y-መቀላቀል እንደ (0, −1) ያነባል.",
         "X-መቋረጫ 0.5 ለማግኘት 2x − 1 = 0 ይፍታ.",
@@ -409,21 +409,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All teaching prose, examples, practice, assessments and the two-cyclist transfer are original to OpenMind."
+      "note": "ሁሉም የማስተማሪያ ጽሑፎች፣ ምሳሌዎች፣ ልምምዶች፣ ግምገማዎችና የሁለት ብስክሌተኞች ማስተላለፊያ የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for straight-line graphs.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በቀጥተኛ መስመር ግራፎች በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-11",
       "method": "ai-assisted-then-edited"

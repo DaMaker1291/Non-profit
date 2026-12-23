@@ -94,7 +94,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "heading": "Rasionalisasi menjaga nilai",
       "paragraphs": [
-        "Pada bagian bawah dari pecahan, ada akar yang diizinkan. Jumlah bawah pecahan disebut denominator. Fraksi semacam itu sulit dibandingkan atau ditambahkan. Untuk merasionalisasi denominator adalah menulis ulang dengan bilangan bulat di bagian bawah. Perkalikan bagian atas dan bawah dengan hal yang sama. Itu adalah perkalian dengan 1, jadi nilai tetap sama. Untuk 6/√3, perkalikan keduanya dengan √3.",
+        "Pada bagian bawah dari pecahan, ada akar yang diizinkan. Jumlah bawah pecahan disebut penyebut. Fraksi semacam itu sulit dibandingkan atau ditambahkan. Untuk merasionalisasi penyebut adalah menulis ulang dengan bilangan bulat di bagian bawah. Perkalikan bagian atas dan bawah dengan hal yang sama. Itu adalah perkalian dengan 1, jadi nilai tetap sama. Untuk 6/√3, perkalikan keduanya dengan √3.",
         "Sebuah dasar seperti 3 + √2 membutuhkan perkalian yang berbeda. √2 sendiri tidak akan membersihkannya, karena dasar adalah jumlah. Konjugasi adalah dua istilah yang sama dengan tanda tengah ditukar. Di sini adalah 3 − √2. Perkalian dua: 9 − 2 = 7, bilangan bulat. Istilah silang membatalkan. Itu adalah perbedaan dua persegi. Pola adalah (a + b) a − b) = a² − b². Kedua istilah persegi tetap, dan istilah silang pergi. Perkalian atas dengan konjugasi yang sama. Jadi 1/(3 + √2) = (3 − √2) /7.",
         "Cari konjugasi dengan mengubah tanda antara istilah. Jangan mengubah tanda seluruh bagian bawah. Untuk 5 − √3 konjugasi adalah 5 + √3. Hasilnya adalah 25 − 3 = 22. Tanda yang salah meninggalkan surd di bagian bawah. Biasanya mengubah nilai juga. Periksa dengan desimal sebelum dan sesudah. Rasionalisasi yang benar memberikan desimal yang sama, dalam bentuk baru."
       ]
@@ -279,7 +279,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "p3",
       "prompt": "Rasionalkan 8/√2.",
-      "hint": "Perkalian numerator dan denominator dengan √2. denominator menjadi 2, sehingga pecahan kemudian dapat disederhanakan.",
+      "hint": "Perkalian pembilang dan penyebut dengan √2. penyebut menjadi 2, sehingga pecahan kemudian dapat disederhanakan.",
       "answer": "4√2",
       "feedback": {
         "correct": "Perkalian dengan √2/√2 menghasilkan 8√2/2, yang disederhanakan menjadi 4√2.",
@@ -322,7 +322,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "prompt": "Rasionalkan penyebut 10/√5.",
       "modelAnswer": "2√5",
       "marking": [
-        "Pkalikan numerator dan denominator dengan √5.",
+        "Pkalikan pembilang dan penyebut dengan √5.",
         "Sederhanakan 10√5/5 ke 2√5."
       ],
       "check": {
@@ -341,7 +341,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "marking": [
         "Pilih konjugasi 2 − √3, bukan hanya √3.",
         "Membesarkan penyebut sebagai perbedaan kuadrat untuk mendapatkan 1.",
-        "Mengganda numerator dengan konjugasi yang sama dan menyatakan 10 − 5√3.",
+        "Mengganda pembilang dengan konjugasi yang sama dan menyatakan 10 − 5√3.",
         "Memverifikasi hasil secara numerik atau dengan penggantian."
       ]
     }
@@ -410,21 +410,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All teaching prose, examples, practice, assessments and the conjugate-rectangle transfer are original to OpenMind."
+      "note": "Semua uraian pengajaran, contoh, latihan, penilaian, dan tugas transfer persegi panjang konjugat adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for surds.",
+      "attribution": "Cakupan dikutip berdasarkan konten matematika GCSE yang diterbitkan untuk bentuk akar.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-11",
       "method": "ai-assisted-then-edited"

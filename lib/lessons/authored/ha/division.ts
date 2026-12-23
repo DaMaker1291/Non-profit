@@ -310,7 +310,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Wani murabba'i mai ɗauke da murabba'ai 156, an yanke shi zuwa ginshiƙai huɗu daidai. Kowane ginshiƙi yana ɗauke da murabba'ai talatin da tara.",
+      "body": "Wani murabba'i mai ɗauke da murabba'ai 156, an yanke shi zuwa ginshiƙai huɗu daidai. Hoton yana nuna kowane ginshiƙi yana ɗauke da murabba'ai talatin da tara.",
       "notation": "4 × 39 = 156",
       "caption": "Hoton yana nuna alaƙar jujuyar aiki. Ginshiƙai huɗu na talatin da tara suna yin 156 da rabawa ta fara da shi. Rabawa da ninkawa suna bayyana wannan murabba'i ɗaya daga kwatance biyu."
     },
@@ -469,9 +469,10 @@ export const HAUSA_LESSON: AuthoredLesson = {
       ],
       "check": {
         "accepted": [
-          "43 da saura 5",
+          "43 remainder 5",
           "43 r 5",
-          "43r5"
+          "43r5",
+          "43 da saura 5"
         ]
       }
     }

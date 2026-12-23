@@ -5,7 +5,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "subject": "physics",
   "curriculum": {
     "reference": "Vật lí GCSE, chuyên đề sóng: âm thanh, tiếng vang, tần số và cộng hưởng",
-    "level": "Giai đoạn 4 (Key Stage 4)",
+    "level": "Giai đoạn 4",
     "note": "Phạm vi trích dẫn theo nội dung môn Vật lí GCSE đã công bố về sóng âm và tiếng vang. Các ví dụ về tiếng vang và ống là nguyên bản."
   },
   "objectives": [
@@ -126,12 +126,12 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "heading": "Tần số là độ cao, biên độ là độ to",
       "paragraphs": [
-        "Tần số là số lần không khí rung trong mỗi giây. Ta đo bằng hertz, nghĩa là số lần trong một giây. Tần số cao nghe thành âm cao. Tần số thấp nghe thành âm trầm. Hầu hết mọi người nghe được từ khoảng 20 Hz đến 20 kHz. Giới hạn trên giảm dần khi người ta lớn tuổi. Hạ âm nằm dưới ngưỡng nghe được. Siêu âm nằm trên ngưỡng đó. Cả hai đều vẫn là sóng âm và đều có thể đo được.",
+        "Tần số là số lần không khí rung trong mỗi giây. Ta đo bằng hertz, nghĩa là số lần trong một giây. Tần số quyết định độ cao: tần số cao nghe thành âm cao, tần số thấp nghe thành âm trầm. Hầu hết mọi người nghe được từ khoảng 20 Hz đến 20 kHz. Giới hạn trên giảm dần khi người ta lớn tuổi. Hạ âm nằm dưới ngưỡng nghe được. Siêu âm nằm trên ngưỡng đó. Cả hai đều vẫn là sóng âm và đều có thể đo được.",
         "Biên độ là độ lớn của sự biến thiên áp suất. Biên độ lớn hơn nghe thành âm to hơn. Độ to được đo bằng decibel, trên một thang chia tăng nhanh. Chỉ cần tăng vài decibel cũng có thể là năng lượng tăng rất nhiều. Gấp đôi biên độ không làm gấp đôi số đọc decibel. Môi trường truyền và nhiệt độ của nó quyết định tốc độ âm thanh. Trong không khí ở nhiệt độ phòng, âm thanh truyền với tốc độ khoảng 340 m/s. Âm thanh truyền nhanh hơn trong nước và nhanh hơn nữa trong thép."
       ],
       "taught": {
         "paragraphs": [
-          "Tần số là số lần không khí rung trong mỗi giây. Ta đo bằng hertz, nghĩa là số lần trong một giây. Tần số cao nghe thành âm cao. Tần số thấp nghe thành âm trầm.",
+          "Tần số là số lần không khí rung trong mỗi giây. Ta đo bằng hertz, nghĩa là số lần trong một giây. Tần số quyết định độ cao: tần số cao nghe thành âm cao, tần số thấp nghe thành âm trầm.",
           "Hầu hết mọi người nghe được từ khoảng 20 Hz đến 20 kHz. Giới hạn trên giảm dần khi người ta lớn tuổi. Hạ âm nằm dưới ngưỡng nghe được. Siêu âm nằm trên ngưỡng đó. Cả hai đều vẫn là sóng âm và đều có thể đo được.",
           "Biên độ là độ lớn của sự biến thiên áp suất. Biên độ lớn hơn nghe thành âm to hơn. Độ to được đo bằng decibel, trên một thang chia tăng nhanh. Chỉ cần tăng vài decibel cũng có thể là năng lượng tăng rất nhiều. Gấp đôi biên độ không làm gấp đôi số đọc decibel.",
           "Môi trường truyền và nhiệt độ của nó quyết định tốc độ âm thanh. Trong không khí ở nhiệt độ phòng, âm thanh truyền với tốc độ khoảng 340 m/s. Âm thanh truyền nhanh hơn trong nước và nhanh hơn nữa trong thép."
@@ -278,21 +278,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "physics.equation",
-      "body": "d là khoảng cách tiếng vang một chiều, tính bằng mét; v là tốc độ âm thanh, tính bằng mét trên giây; t là thời gian cả đi lẫn về, tính bằng giây. Công thức d = vt/2 nghĩa là khoảng cách bằng tốc độ nhân tổng thời gian rồi chia hai.",
+      "body": "d là khoảng cách tới vật phản xạ (mét); v là tốc độ âm (mét trên giây); t là thời gian đi về (giây). Công thức cho biết d = vt/2: tốc độ nhân thời gian chia hai.",
       "notation": "d = vt/2",
       "caption": "Với tốc độ 340 m/s và thời gian đi về 0.6 s, quãng đường tổng cộng là 204 m, vậy vật phản xạ cách 102 m."
     },
     {
       "id": "r2",
       "kind": "physics.equation",
-      "body": "v là tốc độ sóng, tính bằng mét trên giây; f là tần số, tính bằng hertz; λ là bước sóng, tính bằng mét. Phương trình sóng nói rằng với mọi sóng, kể cả sóng âm, tốc độ bằng tần số nhân bước sóng.",
+      "body": "v là tốc độ sóng, tính bằng mét trên giây; f là tần số, tính bằng hertz; λ là bước sóng, tính bằng mét. Phương trình v = fλ cho biết tốc độ bằng tần số nhân bước sóng.",
       "notation": "v = fλ",
       "caption": "Âm thanh 170 Hz truyền với 340 m/s có bước sóng 2 m. Nếu tốc độ không đổi, gấp đôi tần số thì bước sóng giảm một nửa."
     },
     {
       "id": "r3",
       "kind": "physics.units",
-      "body": "v là tốc độ, tính bằng mét trên giây; f là tần số, tính bằng hertz; λ và d là bước sóng và khoảng cách, tính bằng mét; t và s là thời gian và giây; m là mét. Bảng chú giải cho biết đơn vị dùng trong các công thức.",
+      "body": "d, λ tính bằng mét; v tính bằng mét trên giây; f tính bằng hertz; t tính bằng giây; m là mét. Bảng cho biết đơn vị của các công thức.",
       "notation": "v: m/s · f: Hz · λ: m · t: s · d: m",
       "caption": "Hertz nghĩa là trên giây. Nhân hertz với mét được mét trên giây, nên đơn vị hai vế của phương trình sóng khớp nhau."
     }
@@ -508,21 +508,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "The explanation, examples, practice, assessment, transfer task and retrieval prompts are original to OpenMind."
+      "note": "Phần giải thích, ví dụ, luyện tập, đánh giá, bài chuyển giao và câu hỏi ôn tập do OpenMind biên soạn."
     },
     {
       "sourceId": "curriculum-citation",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published curriculum for GCSE Physics, waves: sound, echoes, frequency and resonance.",
+      "attribution": "Phạm vi được trích dẫn theo chương trình Vật lí GCSE đã công bố, phần sóng: âm thanh, tiếng vang, tần số và cộng hưởng.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-12",
       "method": "ai-assisted-then-edited"

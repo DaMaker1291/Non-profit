@@ -5,6 +5,14 @@ import { MATHS_ALGEBRA_EXPRESSIONS as EN } from "../maths-algebra-expressions";
 // Variante: português do Brasil (pt-BR).
 export const PORTUGUESE_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "Equipa curricular OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "BNCC e Aprendizagens Essenciais: linguagem algébrica, termos semelhantes e desenvolvimento de parênteses",
     level: "Anos finais do ensino fundamental ao início do ensino médio",

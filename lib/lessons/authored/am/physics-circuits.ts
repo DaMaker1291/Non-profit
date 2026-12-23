@@ -35,7 +35,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       {
         "id": "d1",
         "question": "ባትሪው በኃይል መሙያው ላይ ምን ያደርጋል?",
-        "answer": "ይህ ኃይል ለኃይል ይሰጣል እያንዳንዱ coulomb ከደረሰበት የበለጠ ኃይል ጋር ይወጣል.",
+        "answer": "ይህ ኃይል ለኃይል ይሰጣል እያንዳንዱ ኩሎምብ ከደረሰበት የበለጠ ኃይል ጋር ይወጣል.",
         "targets": [
           "energy-conservation"
         ]
@@ -72,7 +72,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "heading": "ተቃውሞ የአሁኑን የሚወስነው ተቃውሞ ነው",
       "paragraphs": [
-        "የመቋቋም ችሎታ አንድ አካል ምን ያህል የ courant ተቃውሞ ይለካል። አንድነቱ ኦም ነው። በተረጋጋ የሙቀት መጠን ላይ ባለው አካል ውስጥ የ courant የ የ የ የችሎታ ልዩነት ጋር አንፃራዊ ነው። አንፃራዊ ማለት አንዱ ሌላኛው ሲጨምር አንድ እጥፍ ማለት ነው። በዚያ አገናኝ ውስጥ ያለው ቋሚ የመቋቋም ችሎታ ነው። ስለዚህ የችሎታ ለውጥ የችሎታ እጥፍ የችሎታ ተቃውሞ እኩል ነው። እንደገና ማደራጀት የዕለት ተዕለት ችሎታ ነው። የመቋቋም ችሎታ በ ዥረት የተከፋፈለው ቮልቴጅ ነው። የችሎታ መጠን በችሎታ የተከፋፈለው የችሎታ ነው።",
+        "የመቋቋም ችሎታ አንድ አካል ምን ያህል የ ኩራንት ተቃውሞ ይለካል። አንድነቱ ኦም ነው። በተረጋጋ የሙቀት መጠን ላይ ባለው አካል ውስጥ የ ኩራንት የ የ የ የችሎታ ልዩነት ጋር አንፃራዊ ነው። አንፃራዊ ማለት አንዱ ሌላኛው ሲጨምር አንድ እጥፍ ማለት ነው። በዚያ አገናኝ ውስጥ ያለው ቋሚ የመቋቋም ችሎታ ነው። ስለዚህ የችሎታ ለውጥ የችሎታ እጥፍ የችሎታ ተቃውሞ እኩል ነው። እንደገና ማደራጀት የዕለት ተዕለት ችሎታ ነው። የመቋቋም ችሎታ በ ዥረት የተከፋፈለው ቮልቴጅ ነው። የችሎታ መጠን በችሎታ የተከፋፈለው የችሎታ ነው።",
         "ይህ ደንብ የሙቀት መጠኑ ተመሳሳይ ሆኖ እንደሚቆይ ይገምታል። አንድ የፊላሜንት አምፖል በሚያበራበት ጊዜ ይሞቃል። ተቃውሞው እየጨመረ ሲሄድ ይሞቃል። ስለዚህ የቮልቴጅ አዙሪት ጋር የአሁኑ ግራፊክ ቀጥተኛ አይደለም። መስመሩ ቀጥተኛ አይደለም። ሀሳብን መጠራት የሂሳብን ቅንነት የመጠቀም አካል ነው። አንዳንድ አካላት ሃሳብን ሆን ብለው ይሰብራሉ። አንድ ቴርሚስተር ተቃውሞውን ከሙቀት ጋር ይለውጣል። ዲዮድ የአሁኑን በአንድ መንገድ ብቻ እንዲያልፍ ያስችላል።"
       ]
     },
@@ -125,7 +125,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "physics.units",
-      "body": "V ቮልቴጅ በቮልት ነው፤ I ዥረት በአምፔር ነው፤ R ተቃውሞ በኦም (Ω) ነው፤ P ኃይል በዋት ነው። A አምፔር፣ W ዋት እና Ω ኦም ምልክቶች ናቸው፤ የክፍሎች ሰንጠረዡ እነዚህን ያሳያል።",
+      "body": "V ቮልቴጅ በቮልት ነው፤ I ዥረት በአምፔር (A) ነው፤ R ተቃውሞ በኦም (Ω) ነው፤ P ኃይል በዋት ነው። አምፔር፣ W ዋት እና Ω ኦም ምልክቶች ናቸው፤ የክፍሎች ሰንጠረዡ እነዚህን ያሳያል።",
       "notation": "V በቮልት (V) · I በ አምፔር (A) · R በኦኤም (Ω) · ፒ በዋት (ወ)",
       "caption": "4 ቮልት መልስ አይደለም 4 ኦም መልስ ነው 4 ቮልት ስለ ወረዳው የተለየ የይገባኛል ጥያቄ ነው"
     },
@@ -147,7 +147,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "workedExamples": [
     {
       "id": "w1",
-      "prompt": "A 12 ቮልት አቅርቦት አንድ ተቃውሞ በኩል የ 3 አምፕስ ዥረት ይመራል.",
+      "prompt": "የ12 ቮልት አቅርቦት አንድ ተቃውሞ በኩል የ 3 አምፕስ ዥረት ይመራል.",
       "steps": [
         {
           "move": "ውፅዓቱን ጻፍ፤ ለጠየቀው መጠን አርትዕ። R = V / I።",
@@ -198,7 +198,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "የቮልቴጅ በሁሉም ቦታ ተመሳሳይ ነው.",
-      "whyItFails": "የኃይል ልዩነት በ coulomb የሚተላለፈው ኃይል ነው. በተከታታይ ዑደት ውስጥ እያንዳንዱ coulomb በየጊዜው እያንዳንዱን አካል ያልፋል. እያንዳንዱ አካል ሙሉውን የኃይል አቅርቦት ቮልቴጅ ወስዶ ይኑርህ እንበል. ከዚያም ክፍያ ፈጽሞ አልተሰጠም ነበር ኃይል ያገኛል. ስለዚህ የኃይል ልዩነቶች የኃይል አቅርቦትን ቮልቴጂ ማከል አለበት.",
+      "whyItFails": "የኃይል ልዩነት በ ኩሎምብ የሚተላለፈው ኃይል ነው. በተከታታይ ዑደት ውስጥ እያንዳንዱ ኩሎምብ በየጊዜው እያንዳንዱን አካል ያልፋል. እያንዳንዱ አካል ሙሉውን የኃይል አቅርቦት ቮልቴጅ ወስዶ ይኑርህ እንበል. ከዚያም ክፍያ ፈጽሞ አልተሰጠም ነበር ኃይል ያገኛል. ስለዚህ የኃይል ልዩነቶች የኃይል አቅርቦትን ቮልቴጂ ማከል አለበት.",
       "correction": "በቅደም ተከተል የዥረት በሁሉም ቦታ አንድ አይነት ነው. የችሎታ ልዩነቶች ይጨምራሉ. በቅደም ተከተሉ ውስጥ የችሎታ ለውጥ በሁሉም ቅርንጫፎች ላይ ተመሳሳይ ነው. የዥረት አጠቃቀሞች ይጨምራሉ . ሁለቱ ደንቦች እርስ በእርስ የሚያንፀባርቁ ምስሎች ናቸው.",
       "contrast": {
         "wrong": "ተከታታይ: በሁለት አምፖሎች እያንዳንዳቸው 12 ቪ",
@@ -219,7 +219,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "guidedPractice": [
     {
       "id": "p1",
-      "prompt": "የ A ተከላካይ 8 ኦምስ የሁለት አምፕስ ዥረት ይይዛል.",
+      "prompt": "የተከላካይ 8 ኦምስ የሁለት አምፕስ ዥረት ይይዛል.",
       "hint": "ለ V ተጠይቀዋል, እና ውፅዓት ቀድሞውኑ በግራ በኩል ብቻውን V አለው.",
       "answer": "16 ቪ",
       "feedback": {
@@ -510,7 +510,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "retrieval": [
     {
       "id": "x1",
-      "prompt": "A ሁለት ኦም እና አንድ ስድስት ኦም ተቃውሞ በ 12 ቮልት አቅርቦት ላይ በንፅፅር ናቸው. በእያንዳንዱ ቅርንጫፍ ውስጥ ምን ያህል የአሁኑ ነው?",
+      "prompt": "ሁለት ኦም እና አንድ ስድስት ኦም ተቃውሞ በ 12 ቮልት አቅርቦት ላይ በንፅፅር ናቸው. በእያንዳንዱ ቅርንጫፍ ውስጥ ምን ያህል የአሁኑ ነው?",
       "answer": "በሁለት ኦም ቅርንጫፍ ውስጥ ስድስት አምፕስ እና በሁለት ኦም ክርንጫፍ ውስጥ ሁለት አምፕስ.",
       "when": "next-day"
     },
@@ -556,21 +556,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-physics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE physics subject content for electricity.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE ፊዚክስ ትምህርት ይዘት ጋር በኤሌክትሪክ በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

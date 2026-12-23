@@ -78,22 +78,22 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Kuzidisha huunganisha makundi sawa",
       paragraphs: [
-        "Kuzidisha ni njia ya haraka ya kuunganisha makundi sawa. Makundi manne ya matatu hufanya kumi na mbili. Kila kundi lina hesabu sawa kabisa. Kujumlisha mara kwa mara kunatoa jumla ile ile hapa. Tatu jumlisha tatu jumlisha tatu jumlisha tatu ni kumi na mbili. Saba ingejibu nne jumlisha tatu badala yake. Hilo ni swali tofauti. Mpangilio (array) ni mchoro mwingine wa kitu kile kile. Fikiria safu nne zenye vipande vitatu kila safu. Zao ni jumla ya vipande vyote. Hapa zao ni kumi na mbili.",
-        "Jedwali la kuzidisha huhifadhi ukweli huu. Kujua kwamba sita mara saba ni arobaini na mbili huokoa muda baadaye. Unaweza kutenga kwa vigawo (factorise), kukadiria na kuona mitindo haraka. Huna haja ya kujenga kila zao upya kutoka mwanzo. Ukweli unaokumbukwa huachia umakini wako nafasi kwa mbinu ya kuandika. Vigawo ni namba unazozidisha pamoja. Katika nne mara tatu, vigawo ni nne na tatu. Kubadilisha mpangilio wao hakuachi jibu linabadilika. Hiyo huitwa sheria ya kubadilisha mpangilio (commutative law).",
+        "Kuzidisha ni njia ya haraka ya kuunganisha makundi sawa. Makundi manne ya matatu hufanya kumi na mbili. Kila kundi lina hesabu sawa kabisa. Kujumlisha mara kwa mara kunatoa jumla ile ile hapa. Tatu jumlisha tatu jumlisha tatu jumlisha tatu ni kumi na mbili. Saba ingejibu nne jumlisha tatu badala yake. Hilo ni swali tofauti. Mpangilio ni mchoro mwingine wa kitu kile kile. Fikiria safu nne zenye vipande vitatu kila safu. Zao ni jumla ya vipande vyote. Hapa zao ni kumi na mbili.",
+        "Jedwali la kuzidisha huhifadhi ukweli huu. Kujua kwamba sita mara saba ni arobaini na mbili huokoa muda baadaye. Unaweza kutenga kwa vigawo, kukadiria na kuona mitindo haraka. Huna haja ya kujenga kila zao upya kutoka mwanzo. Ukweli unaokumbukwa huachia umakini wako nafasi kwa mbinu ya kuandika. Vigawo ni namba unazozidisha pamoja. Katika nne mara tatu, vigawo ni nne na tatu. Kubadilisha mpangilio wao hakuachi jibu linabadilika. Hiyo huitwa sheria ya kubadilisha mpangilio.",
       ],
     },
     {
       heading: "Vunja kwa thamani ya nafasi",
       paragraphs: [
-        "Ishirini na tatu mara nne inaonekana ngumu mwanzoni. Ishirini na tatu si ukweli ambao jedwali linaujua. Kwa hiyo ivunje kuwa ishirini na tatu. Kuvunja kunamaanisha kugawanya kwa thamani ya nafasi. Makundi manne ya ishirini hufanya themanini. Makundi manne ya matatu hufanya kumi na mbili. Themanini jumlisha kumi na mbili hufanya tisini na mbili. Kuvunja ni sawa kwa sababu sehemu hizo zinaungana tena kuwa ishirini na tatu. Kila sehemu inapata kizidishi kile kile, nne. Sheria ya ugawaji (distributive law) inahalalisha hatua hii.",
-        "Mbinu ya gridi huchora kuvunja hiko hiko kama mstatili. Fikiria mstatili wenye urefu wa ishirini na tatu na upana wa nne, umekatwa mara mbili. Kipande kimoja ni ishirini kwa nne, kinachoshikilia themanini. Kingine ni tatu kwa nne, kinachoshikilia kumi na mbili. Kujumlisha vipande hivyo viwili kunatoa tisini na mbili. Kuzidisha kwa njia fupi (short multiplication) huandika kazi hiyo hiyo kwa safu. Nne mara tatu mkinatoa kumi na mbili, kumi na mbili inazidi safu ya mamoja. Mamoja kumi yanakuwa kumi moja, kwa hiyo 1 inahamishwa (carry). Kisha hiyo kumi inaongezwa kwenye safu ya makumi. Kuhamisha hufanya kazi kwa sababu mamoja kumi ni sawa na kumi moja. Ni kubadilishana, si sheria ya uchawi. Mbinu ya gridi inadhani kila tarakimu inabaki na thamani yake ya nafasi. Dhana hiyo inachukulia ishirini kama makumi mawili, si kama mbili.",
+        "Ishirini na tatu mara nne inaonekana ngumu mwanzoni. Ishirini na tatu si ukweli ambao jedwali linaujua. Kwa hiyo ivunje kuwa ishirini na tatu. Kuvunja kunamaanisha kugawanya kwa thamani ya nafasi. Makundi manne ya ishirini hufanya themanini. Makundi manne ya matatu hufanya kumi na mbili. Themanini jumlisha kumi na mbili hufanya tisini na mbili. Kuvunja ni sawa kwa sababu sehemu hizo zinaungana tena kuwa ishirini na tatu. Kila sehemu inapata kizidishi kile kile, nne. Sheria ya ugawaji inahalalisha hatua hii.",
+        "Mbinu ya gridi huchora kuvunja hiko hiko kama mstatili. Fikiria mstatili wenye urefu wa ishirini na tatu na upana wa nne, umekatwa mara mbili. Kipande kimoja ni ishirini kwa nne, kinachoshikilia themanini. Kingine ni tatu kwa nne, kinachoshikilia kumi na mbili. Kujumlisha vipande hivyo viwili kunatoa tisini na mbili. Kuzidisha kwa njia fupi huandika kazi hiyo hiyo kwa safu. Nne mara tatu mkinatoa kumi na mbili, kumi na mbili inazidi safu ya mamoja. Mamoja kumi yanakuwa kumi moja, kwa hiyo 1 inahamishwa. Kisha hiyo kumi inaongezwa kwenye safu ya makumi. Kuhamisha hufanya kazi kwa sababu mamoja kumi ni sawa na kumi moja. Ni kubadilishana, si sheria ya uchawi. Mbinu ya gridi inadhani kila tarakimu inabaki na thamani yake ya nafasi. Dhana hiyo inachukulia ishirini kama makumi mawili, si kama mbili.",
       ],
     },
     {
       heading: "Zao la sehemu la pili husogea safu moja kushoto",
       paragraphs: [
-        "Sasa zidisha ishirini na tatu kwa kumi na nne. Fikiria safu kumi na nne za viti ishirini na tatu. Kata safu kumi na nne kuwa safu kumi na safu nne. Safu kumi za ishirini na tatu hufanya mia mbili na thelathini. Safu nne hufanya tisini na mbili, kama awali. Jumlisha sehemu: mia mbili na thelathini jumlisha tisini na mbili ni mia tatu na ishirini na mbili. Vipande hivyo viwili ni zao la sehemu (partial products). 1 katika kumi na nne ina thamani ya kumi, si moja. Ndiyo sababu zao la sehemu la pili husogea safu moja kushoto. Kuandika ishirini na tatu bila kusogeza ni kosa la kawaida. Inachukulia kumi kama moja.",
-        "Gridi kamili ya ishirini na tatu kwa kumi na nne inaonyesha vipande vinne. Ni kumi kwa ishirini, kumi kwa tatu, nne kwa ishirini na nne kwa tatu. Thamani zao ni mia mbili, thelathini, themanini na kumi na mbili. Jumla ni mia tatu na ishirini na mbili tena. Mpangilio wa vigawo haubadilishi zao. Nane mara tano ni sawa na tano mara nane, zote arobaini. Mfano wa eneo (area model) unadhani pande zake zinabaki na urefu usiobadilika. Pia unadhani vipande vinaingia bila mapengo au mwingiliano.",
+        "Sasa zidisha ishirini na tatu kwa kumi na nne. Fikiria safu kumi na nne za viti ishirini na tatu. Kata safu kumi na nne kuwa safu kumi na safu nne. Safu kumi za ishirini na tatu hufanya mia mbili na thelathini. Safu nne hufanya tisini na mbili, kama awali. Jumlisha sehemu: mia mbili na thelathini jumlisha tisini na mbili ni mia tatu na ishirini na mbili. Vipande hivyo viwili ni zao la sehemu. 1 katika kumi na nne ina thamani ya kumi, si moja. Ndiyo sababu zao la sehemu la pili husogea safu moja kushoto. Kuandika ishirini na tatu bila kusogeza ni kosa la kawaida. Inachukulia kumi kama moja.",
+        "Gridi kamili ya ishirini na tatu kwa kumi na nne inaonyesha vipande vinne. Ni kumi kwa ishirini, kumi kwa tatu, nne kwa ishirini na nne kwa tatu. Thamani zao ni mia mbili, thelathini, themanini na kumi na mbili. Jumla ni mia tatu na ishirini na mbili tena. Mpangilio wa vigawo haubadilishi zao. Nane mara tano ni sawa na tano mara nane, zote arobaini. Mfano wa eneo unadhani pande zake zinabaki na urefu usiobadilika. Pia unadhani vipande vinaingia bila mapengo au mwingiliano.",
       ],
     },
     {
@@ -347,7 +347,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       need: "dyslexia",
       alternative:
-        "Mfano wa eneo (area model) umeandikwa zao zote nne za sehemu, na mbinu ya kuandika inaonyeshwa kando yake na lebo zinazolingana.",
+        "Mfano wa eneo umeandikwa zao zote nne za sehemu, na mbinu ya kuandika inaonyeshwa kando yake na lebo zinazolingana.",
     },
     {
       need: "motor",
@@ -376,7 +376,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

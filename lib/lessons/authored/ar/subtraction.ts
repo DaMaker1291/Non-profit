@@ -8,9 +8,9 @@ export const ARABIC_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: subtraction and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "رياضيات GCSE، العدد: الطرح والطرق الكتابية",
+    "level": "من المرحلة المفتاحية 2 إلى المرحلة المفتاحية 3",
+    "note": "صيغ الهدف وفق المحتوى الرسمي المنشور للمادة؛ ولا يُنقل أي نص من المواصفات."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -292,21 +292,21 @@ export const ARABIC_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "عملية الطرح المكتوبة تبدل عشرة واحدة بعشر آحاد، لذا يصبح 63 خمس عشرات وثلاث عشر آحادًا. تظهر المعادلة ثلاثة عشر آحادًا تطرح منها ثمانية تترك خمسة، وخمس عشرات تطرح منها اثنتان تترك ثلاث عشرات: خمسة وثلاثون.",
+      "body": "عملية الطرح المكتوبة تبدل عشرة واحدة بعشر آحاد، لذا يصبح 63 خمس عشرات وثلاث عشر آحادًا. وتوضح المعادلة ثلاثة عشر آحادًا تطرح منها ثمانية تترك خمسة، وخمس عشرات تطرح منها اثنتان تترك ثلاث عشرات: خمسة وثلاثون.",
       "notation": "63 - 28 = 35",
       "caption": "ثلاثة عشر آحادًا اطرح منها ثمانية تترك خمسة. خمس عشرات اطرح منها اثنتان تترك ثلاث عشرات. الناتج 35. تبديل عشرة واحدة بعشر آحاد هو الخطوة الجديدة الوحيدة."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "تُظهر كتل القيمة العشرية 63 كخمس عشرات وثلاث عشر آحادًا بعد كسر قضيب واحد إلى عشر مكعبات. تُظهر الصورة ثماني مكعبات تمت إزالتها، تاركة ثلاث عشرات وخمس آحاد، أي خمسة وثلاثون.",
+      "body": "توضح كتل القيمة العشرية 63 كخمس عشرات وثلاث عشر آحادًا بعد كسر قضيب واحد إلى عشر مكعبات. وتبين الصورة ثماني مكعبات تمت إزالتها، تاركة ثلاث عشرات وخمس آحاد، أي خمسة وثلاثون.",
       "notation": "5 عشرات + 13 آحادًا  -  2 عشرات + 8 آحاد = 3 عشرات + 5 آحاد",
       "caption": "تظهر الصورة التبديل. قضيب واحد يصبح عشر مكعبات. عدد العشرات ينخفض بمقدار واحد وعدد الآحاد يرتفع بمقدار عشرة. المجموع يبقى 63، ويمكن الآن طرح ثماني مكعبات."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "يعد خط الأعداد تصاعديًا من 28 إلى 63 في قفزتين: أولًا إلى 35، ثم إلى 63. تُظهر القفزات أن الفجوة هي 35، لذا يقيس الطرح الفجوة بين الرقمين.",
+      "body": "يعد خط الأعداد تصاعديًا من 28 إلى 63 في قفزتين: أولًا إلى 35، ثم إلى 63. توضح القفزات أن الفجوة هي 35، لذا يقيس الطرح الفجوة بين الرقمين.",
       "notation": "28 → 35 → 63",
       "caption": "عد تصاعديًا من 28 إلى 63 وستكون الفجوة 35. اطرح 28 من 63 وسيكون الناتج أيضًا 35. الطرح يقيس الفجوة بين الرقمين. كلتا القراءتين متفقتان، لذا فالتحقق بسيط."
     }
@@ -516,15 +516,15 @@ export const ARABIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "كُتب لصالح OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "جميع الشرح والأمثلة والتمارين والتقييمات في هذا الدرس من إنتاج OpenMind الأصلي."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "النطاق مستشهد به وفق المحتوى المنشور لمادة الرياضيات في GCSE للأعداد.",
       "reproduction": "none"
     }
   ],

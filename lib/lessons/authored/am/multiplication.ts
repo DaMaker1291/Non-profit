@@ -271,7 +271,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "a3",
       "kind": "constructed-response",
       "prompt": "ምርቱን ሳታስበው 0.6 በ 0.8 የተባበረ ከ 0.6 የበለጠ ወይም ያነሰ እንደሆነ ይወስኑ።",
-      "modelAnswer": "ይህ አነስተኛ ነው. 0.8 ከአንድ ያነሰ ነው, ስለዚህ በ 0.6 ውስጥ ከ 8 አሥረኛዎች በላይ ይጨምራል. A የጠንካራ መጠን ክፍል ከጠቅላላው መጠን ያነሰ ነው, ስለሆነም ምርቱ 0.48 ነው, ከ 0.6 በታች.",
+      "modelAnswer": "ይህ አነስተኛ ነው. 0.8 ከአንድ ያነሰ ነው, ስለዚህ በ 0.6 ውስጥ ከ 8 አሥረኛዎች በላይ ይጨምራል. የጠንካራ መጠን ክፍል ከጠቅላላው መጠን ያነሰ ነው, ስለሆነም ምርቱ 0.48 ነው, ከ 0.6 በታች.",
       "marking": [
         "0.8 ከአንድ በታች መሆኑን ይገልጻል፣ ስለሆነም ሥራው የ 0.6 አንድ ክፍል ይወስዳል።",
         "ምርቱ ከ 0.6 ያነሰ ነው የሚል ድምዳሜ ላይ ደርሷል፣ ከዚያ በላይ አይደለም።",
@@ -298,7 +298,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "transfer": [
     {
       "id": "t1",
-      "prompt": "A ታይለር ወለል 12 ታይለር ስፋት እና 34 ታይለር ርዝመት ያለው ሲሆን በቫን ውስጥ 400 ታይለር አለው። ማስረጃውን ማባዛት ይችላሉ። ቫን በቂ መያዝ አለመሆኑን ይምረጡ። መልሱ ትክክለኛ መጠን መሆኑን እንዴት እንደሚያውቁ ያስረዳሉ።",
+      "prompt": "አንድ ታይለር ወለል 12 ታይለር ስፋት እና 34 ታይለር ርዝመት ያለው ሲሆን በቫን ውስጥ 400 ታይለር አለው። ማስረጃውን ማባዛት ይችላሉ። ቫን በቂ መያዝ አለመሆኑን ይምረጡ። መልሱ ትክክለኛ መጠን መሆኑን እንዴት እንደሚያውቁ ያስረዳሉ።",
       "whyItTransfers": "ቁጥሮች የሁለት አኃዝ ዘዴን ይጠይቃሉ፣ ጥያቄው አንድ ምርት ሳይሆን ውሳኔ ይጠይቃል፣ እና ተማሪው ስህተት ዋጋ በሚያስከትልበት ሁኔታ ውስጥ የምላሹን መጠን ማረጋገጥ አለበት።",
       "answer": "ፎቅ 408 ጡብ ያስፈልገዋል, ምክንያቱም 34 አሥር 340 እና 34 ሁለት 68 ናቸው.",
       "marking": [
@@ -353,21 +353,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በቁጥር በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

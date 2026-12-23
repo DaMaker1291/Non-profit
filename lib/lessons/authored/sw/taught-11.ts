@@ -42,7 +42,7 @@ export const SWAHILI_TAUGHT_11: Record<string, TaughtLesson> = {
       {
         heading: "Kizidishi hubadilisha kiasi; namba ndogo iliyo ndani ya fomula hubadilisha kemikali",
         paragraphs: [
-          "Namba iliyo mbele ya fomula ni kizidishi (coefficient). Inazidisha kemikali nzima: 2O₂ inamaanisha atomi nne za oksijeni, si mbili. Namba ndogo iliyo ndani ya fomula (subscript) ni sehemu ya kemikali yenyewe.",
+          "Namba iliyo mbele ya fomula ni kizidishi. Inazidisha kemikali nzima: 2O₂ inamaanisha atomi nne za oksijeni, si mbili. Namba ndogo iliyo ndani ya fomula ni sehemu ya kemikali yenyewe.",
           "H₂O ni maji, lakini H₂O₂ ni hidrojeni peroksidi, dawa ya kuua vijidudu. Zote ni kemikali halisi, kwa hiyo huwezi kubadilisha namba ndogo ya ndani ili kusawazisha. Kubadilisha H₂O kuwa H₂O₂ kunaweza kusawazisha hesabu za atomi, lakini kunaelezea mmenyuko mwingine.",
           "Hatua moja tu inaruhusiwa: kuweka kizidishi mbele ya fomula nzima au kubadilisha kizidishi kimoja. Endelea hadi kila elementi ilingane pande zote mbili. Seti ndogo zaidi ya namba nzima ndiyo jibu mtihani unatarajia.",
         ],
@@ -74,7 +74,7 @@ export const SWAHILI_TAUGHT_11: Record<string, TaughtLesson> = {
         paragraphs: [
           "Vizidishi hutoa uwiano ambao chembe zinaitikia. H₂ mbili pamoja na O₂ moja hutoa H₂O mbili. Ukiihesabu kwa moli, uwiano ni uleule, kwa sababu moli ni idadi maalum ya chembe.",
           "Uwiano huo ni uwiano wa kiasi, kamwe si uwiano wa masi. Moli moja ya molekuli za oksijeni ina masi ya gramu 32, na moli moja ya molekuli za hidrojeni ina masi ya gramu 2. Uwiano wa moli na uwiano wa masi ni namba tofauti kabisa.",
-          "Uwiano unadhani vitu vyote vinavyoitikia vipo kwa kiasi sahihi. Kitu kinachokosa kwanza (limiting reactant) huamua bidhaa ngapi zinaweza kutengenezwa. Kitu kingine kinazidi, na sehemu yake hubaki.",
+          "Uwiano unadhani vitu vyote vinavyoitikia vipo kwa kiasi sahihi. Kitu kinachokosa kwanza huamua bidhaa ngapi zinaweza kutengenezwa. Kitu kingine kinazidi, na sehemu yake hubaki.",
         ],
         keyTerms: ["moli", "kitu kinachokosa kwanza"],
         question:
@@ -103,7 +103,7 @@ export const SWAHILI_TAUGHT_11: Record<string, TaughtLesson> = {
       {
         heading: "Masi na moli huunganishwa na mgawanyo mmoja",
         paragraphs: [
-          "Moli moja ina idadi ya chembe ya Avogadro, namba maalum na kubwa sana. Masi ya moli moja kwa gramu ni uzito wa formula kwa uwiano (relative formula mass). Maji yana uzito wa formula kwa uwiano wa 18, kwa hiyo moli moja ya maji ina masi ya gramu 18.",
+          "Moli moja ina idadi ya chembe ya Avogadro, namba maalum na kubwa sana. Masi ya moli moja kwa gramu ni uzito wa formula kwa uwiano. Maji yana uzito wa formula kwa uwiano wa 18, kwa hiyo moli moja ya maji ina masi ya gramu 18.",
           "Moli ni masi iliyogawanywa kwa uzito wa formula kwa uwiano. Uwiano wa mlinganyo kisha hukupeleka kwenye kemikali nyingine, na kuzidisha mara moja hukurudisha kwenye gramu. Kwa gramu 4.4 za propani, gawanya kwa 44 na unapata moli 0.1.",
           "Mlinganyo unatoa moli nne za maji kwa kila moli ya propani, kwa hiyo moli 0.1 za propani hutengeneza moli 0.4 za maji. Zidisha kwa 18 na unapata gramu 7.2. Andika hatua tatu kabla ya kubadilisha namba, ili vipimo vibaki sahihi.",
         ],
@@ -174,7 +174,7 @@ export const SWAHILI_TAUGHT_11: Record<string, TaughtLesson> = {
         paragraphs: [
           "Kifungo cha kovalent ni mpangilio thabiti wa elektroni zinazoshirikiwa. Kuvuta atomi kando hutumia nishati, kwa hiyo kila kifungo kilichovunjika katika vinavyoitikia ni gharama. Kutengeneza kifungo kipya hutoa nishati, kwa hiyo kila kifungo kilichoundwa katika bidhaa ni malipo.",
           "Mmenyuko ni wa kutoa joto wakati malipo ni makubwa kuliko gharama, na wa kufyonza joto wakati gharama ni kubwa kuliko malipo. Kuvunja kifungo hakutoa nishati; daftari la jumla lina fedha nyingi za kuingia kuliko za kutoka.",
-          "Enthalpi za vifungo (bond enthalpies) ni wastani, hupimwa kwa vifungo katika hali ya gesi, kwa hiyo jumla ni makadirio, si thamani kamili. Njia hii hutabiri ishara na ukubwa wa takriban vizuri, lakini chombo cha kupimia joto kinahitajika kwa thamani kamili.",
+          "Enthalpi za vifungo ni wastani, hupimwa kwa vifungo katika hali ya gesi, kwa hiyo jumla ni makadirio, si thamani kamili. Njia hii hutabiri ishara na ukubwa wa takriban vizuri, lakini chombo cha kupimia joto kinahitajika kwa thamani kamili.",
         ],
         keyTerms: ["enthalpi za vifungo", "kutoa joto", "kufyonza joto"],
         question: "Kwa nini kuvunja kifungo hutumia nishati?",
@@ -202,7 +202,7 @@ export const SWAHILI_TAUGHT_11: Record<string, TaughtLesson> = {
       {
         heading: "Upimaji wa joto hupima joto, kisha moli huigawanya",
         paragraphs: [
-          "Jaribio la upimaji wa joto (calorimetry) huruhusu mmenyuko kupasha joto au kupoza masi inayojulikana ya maji. Joto linalobadilishana ni q = m × c × ΔT. Hapa m ni masi ya maji kwa gramu, c ni uwezo maalum wa joto (specific heat capacity), takriban 4.18 J/g°C kwa maji, na ΔT ni mabadiliko ya halijoto.",
+          "Jaribio la upimaji wa joto huruhusu mmenyuko kupasha joto au kupoza masi inayojulikana ya maji. Joto linalobadilishana ni q = m × c × ΔT. Hapa m ni masi ya maji kwa gramu, c ni uwezo maalum wa joto, takriban 4.18 J/g°C kwa maji, na ΔT ni mabadiliko ya halijoto.",
           "Matokeo q ni joto la kiasi kilichoitikia katika jaribio hilo, si joto la moli nzima. Kuripoti ΔH kwa kila moli, gawanya q kwa idadi ya moli zilizoitikia.",
           "Badilisha joule kuwa kilojoule kabla ya kuripoti kilojoule kwa moli. Kisha chagua ishara kutokana na mabadiliko ya halijoto. Kama maji yalipata joto, mmenyuko ulitoa joto, kwa hiyo ΔH ni hasi.",
         ],
@@ -232,7 +232,7 @@ export const SWAHILI_TAUGHT_11: Record<string, TaughtLesson> = {
       {
         heading: "Profaili huonyesha kizuizi na tofauti",
         paragraphs: [
-          "Profaili ya mmenyuko (reaction profile) hupanga nishati dhidi ya maendeleo ya mmenyuko. Vinavyoitikia viko kwenye kiwango kimoja na bidhaa ziko kwenye kiwango kingine, na kati yao kuna kilele. Kupanda kutoka kwa vinavyoitikia hadi kwenye kilele ni nishati ya uanzishaji (activation energy).",
+          "Profaili ya mmenyuko hupanga nishati dhidi ya maendeleo ya mmenyuko. Vinavyoitikia viko kwenye kiwango kimoja na bidhaa ziko kwenye kiwango kingine, na kati yao kuna kilele. Kupanda kutoka kwa vinavyoitikia hadi kwenye kilele ni nishati ya uanzishaji.",
           "Tofauti kati ya viwango viwili ni ΔH. Hizo ni urefu mbili tofauti, na kuzichanganya ni kosa ambalo mchoro unaonyesha vizuri zaidi.",
           "Kichocheo hufungua njia nyingine. Hupunguza kilele, kwa hiyo migongano mingi ina nishati ya kutosha na kasi hupanda. Kichocheo hakisogezi kiwango cha vinavyoitikia wala cha bidhaa, kwa hiyo ΔH haibadiliki.",
         ],

@@ -6,10 +6,18 @@ import { MATHS_COORDINATES as EN } from "../maths-coordinates";
 // No native Arabic-speaking teacher has reviewed this version yet.
 export const ARABIC_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "فريق مناهج OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference:
       "رياضيات GCSE، الجبر والرسوم البيانية: الإحداثيات في الأرباع الأربعة، والرسوم البيانية للمستقيمات، ونقطة تقاطع مستقيمين",
-    level: "من المرحلة الإعدادية (Key Stage 3) إلى GCSE Foundation",
+    level: "من المرحلة الإعدادية (المرحلة المفتاحية 3) إلى مستوى GCSE الأساسي",
     note:
       "النطاق مستشهد به وفق المحتوى المنشور لمادة الرياضيات في GCSE. لا يُعاد إنتاج أي نص من المواصفات أو الكتب المدرسية أو الدروس التجارية.",
   },

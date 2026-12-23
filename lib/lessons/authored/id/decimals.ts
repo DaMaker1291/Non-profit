@@ -464,7 +464,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "a5",
       "kind": "constructed-response",
       "prompt": "Jelaskan mengapa 5/12 berulang bukan berakhir.",
-      "modelAnswer": "12 = 2 × 2 × 3. Sebuah pecahan dalam bentuk paling sederhana memiliki desimal akhir hanya ketika penyebutnya dapat ditulis menggunakan pangkat 2 dan 5, karena itu adalah satu-satunya faktor prima dari 10, 100, 1000 dan denominator lain yang memberikan desimal akhir. Faktor 3 dalam 12 tidak dapat dibatalkan karena 5 dan 12 tidak berbagi faktor umum, sehingga tidak ada pangkat sepuluh adalah ganda dari 12.",
+      "modelAnswer": "12 = 2 × 2 × 3. Sebuah pecahan dalam bentuk paling sederhana memiliki desimal akhir hanya ketika penyebutnya dapat ditulis menggunakan pangkat 2 dan 5, karena itu adalah satu-satunya faktor prima dari 10, 100, 1000 dan penyebut lain yang memberikan desimal akhir. Faktor 3 dalam 12 tidak dapat dibatalkan karena 5 dan 12 tidak berbagi faktor umum, sehingga tidak ada pangkat sepuluh adalah ganda dari 12.",
       "marking": [
         "Menulis 12 = 2 kuadrat kali 3, atau daftar bilangan prima 2, 2 dan 3 (1 tanda).",
         "menyatakan bahwa desimal akhir membutuhkan penyebut yang hanya dibangun dari 2s dan 5s (1 tanda).",
@@ -553,8 +553,8 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "answer": "Setiap saham yang tepat adalah 1/3 = £ 0,333..., yang berulang. Kas menunjukkan £ 0,33 karena menampilkan uang ke sen terdekat. Tiga tampilan £ 0,33 menambah £ 0,99, tetapi sen tidak hilang: saham yang tepat menambah £ 1, dan pembayaran tunai akan membutuhkan keputusan putar.",
       "marking": [
         "Berikan bagian yang tepat sebagai 1/3 atau £0.333... (1 nilai).",
-        "Menjelaskan bahwa £ 0,33 adalah tampilan bulat untuk sen terdekat (1 mark).",
-        "Akun untuk uang rupiah yang tampak tanpa mengklaim jumlah saham yang tepat hingga £ 0,99 (1 mark)."
+        "Menjelaskan bahwa £ 0,33 adalah tampilan bulat untuk sen terdekat (1 poin).",
+        "Akun untuk uang rupiah yang tampak tanpa mengklaim jumlah saham yang tepat hingga £ 0,99 (1 poin)."
       ]
     }
   ],
@@ -617,21 +617,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Semua penjelasan, contoh, latihan, dan penilaian dalam pelajaran ini adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Cakupan dikutip berdasarkan konten matematika GCSE yang diterbitkan untuk bilangan.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

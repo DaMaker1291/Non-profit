@@ -65,7 +65,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Độ chính xác là hàng mà bạn làm tròn đến đó. Làm tròn số 4,782 đến hàng trăm gần nhất nghĩa là kết quả phải là một bội của 100, vì vậy hàng trăm là hàng cuối cùng được giữ lại. Số này nằm giữa 4,700 và 4,800. Chỉ chữ số ngay bên phải của độ chính xác mới xác định được số nào gần hơn: ở đây chữ số hàng chục là 8.",
+          "Độ chính xác là hàng mà bạn làm tròn đến đó. Làm tròn số 4,782 đến hàng trăm gần nhất nghĩa là kết quả phải là một bội của 100, vì vậy hàng trăm là hàng cuối cùng được giữ lại. Số này nằm giữa 4,700 và 4,800. Chỉ chữ số ngay bên phải của độ chính xác mới xác định được số nào gần hơn: ở đây chữ số hàng chục là 8, với giá trị của chữ số là 80.",
           "Chữ số quyết định từ 5 trở lên sẽ làm tăng chữ số được giữ lại; từ 0 đến 4 thì giữ nguyên. Tất cả các chữ số xa hơn về bên phải đều bị loại bỏ mà không ảnh hưởng đến lựa chọn. Cách này áp dụng cho mọi độ chính xác: đối với hai chữ số thập phân, hãy xem xét chữ số thập phân thứ ba; đối với hàng chục gần nhất, hãy xem xét chữ số hàng đơn vị."
         ],
         "keyTerms": [
@@ -284,14 +284,14 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Danh sách dưới đây cho thấy 47 được làm tròn thành 50, 396 được làm tròn thành 400, và 0.649 được làm tròn thành 0.65 đến hai chữ số thập phân, mỗi số đều được làm tròn đến hàng gần nhất.",
+      "body": "Danh sách cho biết 47 làm tròn thành 50, 396 thành 400, và 0.649 thành 0.65 đến hai chữ số thập phân, mỗi số đến hàng gần nhất.",
       "notation": "47 → 50 (làm tròn đến hàng chục) · 396 → 400 (làm tròn đến hàng trăm) · 0.649 → 0.65 (2 chữ số thập phân)",
       "caption": "Độ chính xác được chọn trước. Nó quyết định chữ số nào dùng để đo khoảng cách tới hai giá trị gần nhất. Làm tròn 47 đến hàng chục gần nhất thì chữ số hàng đơn vị sẽ quyết định. Làm tròn 0.649 đến hai chữ số thập phân thì chữ số ở hàng phần nghìn sẽ quyết định."
     },
     {
       "id": "r2",
       "kind": "maths.number-line",
-      "body": "Trục số cho thấy 47 nằm giữa 40 và 50. Nó gần 50 hơn, vì vậy làm tròn đến hàng chục gần nhất ta được 50.",
+      "body": "Trục số cho biết 47 nằm giữa 40 và 50. Nó gần 50 hơn, vì vậy làm tròn đến hàng chục gần nhất ta được 50.",
       "notation": "40 — 45 — 47 — 50",
       "caption": "Bốn mươi bảy cách năm mươi ba đơn vị và cách bốn mươi bảy đơn vị. Hàng chục gần hơn là năm mươi, nên nó được làm tròn lên. Vạch chia ở giữa tại bốn mươi lăm là ranh giới mà quy tắc 5 quy định. Một số nằm bên trái vạch đó sẽ làm tròn xuống.",
       "figure": {
@@ -328,7 +328,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.area-model",
-      "body": "Hình ảnh cho thấy 4 chục và 7 đơn vị lẻ. Bảy gần với một hàng chục đầy đủ hơn, vì vậy làm tròn đến hàng chục gần nhất ta được 5 chục.",
+      "body": "Hình ảnh cho biết 4 chục và 7 đơn vị lẻ. Bảy gần với một hàng chục đầy đủ hơn, vì vậy làm tròn đến hàng chục gần nhất ta được 5 chục.",
       "notation": "4 chục + 7 đơn vị lẻ → 5 chục",
       "caption": "Bảy đơn vị lẻ nằm gần hơn với một hàng chục đầy đủ. Chúng xa hơn đối với một hàng trống. Đó là bài kiểm tra khoảng cách được vẽ dưới dạng hình ảnh. Các đơn vị lẻ từ 5 trở lên hoàn thành hàng tiếp theo, và từ 4 trở xuống thì giữ nguyên."
     }

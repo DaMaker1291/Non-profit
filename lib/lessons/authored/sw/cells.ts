@@ -5,6 +5,14 @@ import { BIOLOGY_CELLS } from "../biology-cells";
 // Tafsiri hii inafuata muundo na sayansi za somo la Kiingereza.
 export const SWAHILI_LESSON: AuthoredLesson = {
   ...BIOLOGY_CELLS,
+  authors: [
+    {
+      author: "Timu ya mtaala ya OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "GCSE Biology, biolojia ya seli: muundo wa seli, seli maalum na eneo la uso",
     level: "Hatua muhimu 3 hadi GCSE",
@@ -15,12 +23,12 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       statement:
         "Taja miundo ambayo seli za wanyama zinashiriki. Sema kila mmoja hufanya nini kwa seli. Usiandike jina tu.",
       evidence:
-        "Mwanafunzi anaeleza kiwamboseli (cell membrane) kama ukingo unaodhibiti kinachoingia na kutoka, sitoplazimu (cytoplasm) kama mahali athari hutokea, kiini kama hifadhi ya nyenzo za urithi, na mitochondria kama mahali nishati hutolewa kutoka glukosi.",
+        "Mwanafunzi anaeleza kiwamboseli kama ukingo unaodhibiti kinachoingia na kutoka, sitoplazimu kama mahali athari hutokea, kiini kama hifadhi ya nyenzo za urithi, na mitochondria kama mahali nishati hutolewa kutoka glukosi.",
     },
     {
       statement: "Eleza jinsi umbo la seli maalum inavyosaidia kufanya kazi moja.",
       evidence:
-        "Kwa seli ya unywele wa mzizi (root hair cell), mwanafunzi anahusisha kichomo kirefu na eneo kubwa la uso, na hivyo kasi kubwa ya kunyonya maji na ayoni za madini.",
+        "Kwa seli ya unywele wa mzizi, mwanafunzi anahusisha kichomo kirefu na eneo kubwa la uso, na hivyo kasi kubwa ya kunyonya maji na ayoni za madini.",
     },
     {
       statement: "Eleza kwa nini seli nyingi ni ndogo. Tumia uhusiano kati ya eneo la uso na ujazo.",
@@ -43,7 +51,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         question:
           "Nyumba ina kuta, vyumba na mfumo wa kupasha joto. Sehemu ipi ya seli inafanana na ukuta? Sehemu ipi inafanana na mfumo wa kupasha joto?",
         answer:
-          "Kiwamboseli (cell membrane) kinafanana na ukuta. Kinatenganisha ndani na nje. Mitochondria inafanana na mfumo wa kupasha joto. Hutoa nishati.",
+          "Kiwamboseli kinafanana na ukuta. Kinatenganisha ndani na nje. Mitochondria inafanana na mfumo wa kupasha joto. Hutoa nishati.",
         targets: ["cells"],
       },
     ],
@@ -58,14 +66,14 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Seli ni ukingo unaozunguka karakana ya kemikali",
       paragraphs: [
-        "Kila seli imefunikwa kwa kiwamboseli (cell membrane). Kiwamboseli ni tabaka jembamba. Kinatenganisha ndani na nje. Pia kinadhibiti kinachopita ndani. Udhibiti huo ndio sehemu muhimu. Ukuta tupu haungeruhusu kitu kuingia wala kutoka. Seli haingeweza kuingiza glukosi au oksijeni. Haingeweza kuondoa taka inazozalisha. Ndani ya kiwamboseli kuna sitoplazimu (cytoplasm). Hiyo ni mmumunyo wa maji. Athari nyingi za seli hutokea hapo. Sitoplazimu pia inashikilia nyenzo za urithi. Nyenzo hizo hubeba maelekezo ya kujenga na kuendesha seli. Kila sehemu iliyo ndani ya seli yenye kazi yake huitwa oganeli (organelle).",
-        "Seli za wanyama hushikilia nyenzo zao za urithi ndani ya kiini. Pia zina mitochondria. Hizo ni mahali nishati hutolewa kutoka glukosi. Kutolewa huko hutokea wakati wa upumuaji (respiration). Seli za mimea zina sehemu hizo za msingi. Zinaongeza tatu zaidi. Kila nyongeza hujibu tatizo ambalo mmea unao. Mnyama hana tatizo hilo. Mmea hauwezi kutembea kutafuta mwanga au maji. Hauwezi kutumia mifupa kusimama wima.",
+        "Kila seli imefunikwa kwa kiwamboseli. Kiwamboseli ni tabaka jembamba. Kinatenganisha ndani na nje. Pia kinadhibiti kinachopita ndani. Udhibiti huo ndio sehemu muhimu. Ukuta tupu haungeruhusu kitu kuingia wala kutoka. Seli haingeweza kuingiza glukosi au oksijeni. Haingeweza kuondoa taka inazozalisha. Ndani ya kiwamboseli kuna sitoplazimu. Hiyo ni mmumunyo wa maji. Athari nyingi za seli hutokea hapo. Sitoplazimu pia inashikilia nyenzo za urithi. Nyenzo hizo hubeba maelekezo ya kujenga na kuendesha seli. Kila sehemu iliyo ndani ya seli yenye kazi yake huitwa oganeli.",
+        "Seli za wanyama hushikilia nyenzo zao za urithi ndani ya kiini. Pia zina mitochondria. Hizo ni mahali nishati hutolewa kutoka glukosi. Kutolewa huko hutokea wakati wa upumuaji. Seli za mimea zina sehemu hizo za msingi. Zinaongeza tatu zaidi. Kila nyongeza hujibu tatizo ambalo mmea unao. Mnyama hana tatizo hilo. Mmea hauwezi kutembea kutafuta mwanga au maji. Hauwezi kutumia mifupa kusimama wima.",
       ],
     },
     {
       heading: "Seli za mimea huongeza miundo mitatu, kila moja kwa sababu",
       paragraphs: [
-        "Seli ya mmea ina ukutaseli (cell wall) nje ya kiwamboseli chake. Ukuta huo hufanywa kwa selulosi. Selulosi ni maada imara. Uimara huo huiwezesha mmea kusimama bila mifupa. Kiwamboseli bado kipo, ndani ya ukuta. Bado kinadhibiti kinachoingia. Kwa hiyo seli ya mmea si sanduku tu. Seli ya mmea inapoingiza maji, vakuoli (vacuole) huvimba. Inasukuma kiwamboseli dhidi ya ukuta. Shinikizo hilo hushikilia shina laini likiwa imara badala ya kulegea.",
+        "Seli ya mmea ina ukutaseli nje ya kiwamboseli chake. Ukuta huo hufanywa kwa selulosi. Selulosi ni maada imara. Uimara huo huiwezesha mmea kusimama bila mifupa. Kiwamboseli bado kipo, ndani ya ukuta. Bado kinadhibiti kinachoingia. Kwa hiyo seli ya mmea si sanduku tu. Seli ya mmea inapoingiza maji, vakuoli huvimba. Inasukuma kiwamboseli dhidi ya ukuta. Shinikizo hilo hushikilia shina laini likiwa imara badala ya kulegea.",
         "Kloroplasti hushikilia klorofili. Klorofili ni rangi ya kijani. Hufyonza mwanga. Mmea kisha hutengeneza glukosi kutoka kaboni dioksidi na maji. Seli ya mzizi haina kloroplasti. Hakuna mwanga unaofika chini ya udongo. Ndiyo sababu mmea hutegemea majani yake kwa sukari. Vakuoli ya kudumu huhifadhi maji na vitu vilivyoyeyuka. Inabaki ndani ya seli, tofauti na tone ndogo la muda. Kila moja ya miundo hii ni ushahidi wa jinsi mmea unavyoishi.",
       ],
     },
@@ -73,7 +81,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Umaalumu ni umbo linalofanya kazi",
       paragraphs: [
         "Seli nyingi katika kiumbe kikubwa ni maalum. Hiyo inamaanisha umbo lazo na sehemu zake zinaendana na kazi moja. Seli ya damu nyekundu ina bonde kila upande. Umbo hilo huitwa biconcave. Huipa seli eneo kubwa la uso kwa ujazo wake. Kwa hiyo seli inaweza kuchukua na kutoa oksijeni haraka. Seli pia hupoteza kiini chake inapokomaa. Hiyo huacha nafasi zaidi kwa hemoglobini. Hemoglobini ni rangi inayobeba oksijeni. Bila kiini seli haiwezi kugawanyika wala kujirekebisha. Huishi takriban miezi minne.",
-        "Seli ya unywele wa mzizi (root hair cell) ina kichomo kirefu na chembamba ndani ya udongo. Kichomo huongeza eneo la uso la seli. Maji na ayoni za madini kisha vinaweza kuvuka kiwamboseli haraka. Seli ya spermu (sperm cell) ina mkia wa kusogea. Pia ina mitochondria nyingi. Mitochondria hizo hutoa nishati ambayo mwendo unahitaji. Seli ya neva ni ndefu. Seli moja inaweza kubeba ishara umbali mrefu. Katika kila kisa umbo si mapambo. Ni namna ya kimwili ya kazi hiyo. Ayoni za madini zinaweza pia kuingizwa kwa usafirishaji amilifu (active transport). Usafirishaji amilifu ni mwendo unaotumia nishati, si usambazaji (diffusion). Unaweza kusukuma maada dhidi ya mteremko. Mteremko ni tofauti katika mkusanyiko.",
+        "Seli ya unywele wa mzizi ina kichomo kirefu na chembamba ndani ya udongo. Kichomo huongeza eneo la uso la seli. Maji na ayoni za madini kisha vinaweza kuvuka kiwamboseli haraka. Seli ya spermu ina mkia wa kusogea. Pia ina mitochondria nyingi. Mitochondria hizo hutoa nishati ambayo mwendo unahitaji. Seli ya neva ni ndefu. Seli moja inaweza kubeba ishara umbali mrefu. Katika kila kisa umbo si mapambo. Ni namna ya kimwili ya kazi hiyo. Ayoni za madini zinaweza pia kuingizwa kwa usafirishaji amilifu. Usafirishaji amilifu ni mwendo unaotumia nishati, si usambazaji. Unaweza kusukuma maada dhidi ya mteremko. Mteremko ni tofauti katika mkusanyiko.",
       ],
     },
     {
@@ -117,7 +125,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       kind: "biology.structure-function",
       body:
         "Ukuta wa selulosi wa seli ya mmea ni imara chini ya mvutano na huruhusu mmea kusimama wima bila mifupa. Inaonyesha kwamba vakuoli hushinikiza kiwamboseli dhidi ya ukuta, na shinikizo hilo hufanya tishu zinabaki imara.",
-      notation: "ukutaseli: selulosi · vakuoli: hifadhi ya maji na uvimbe (turgor)",
+      notation: "ukutaseli: selulosi · vakuoli: hifadhi ya maji na uvimbe",
       caption:
         "Mmea uliopoteza maji hunyauka. Vakuoli zake zimepungua. Kiwamboseli hakikandamizwi tena dhidi ya ukuta. Ukuta bado upo. Ndiyo sababu mmea hauanguki kabisa.",
     },
@@ -165,7 +173,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         {
           move: "Hitimisha kwamba bado ni seli hai, lakini ni maalum isiyoweza kugawanyika.",
           why:
-            "Bado hufanya upumuaji na athari nyingine. Kwa hiyo ni hai kwa kigezo kile kile cha seli nyingine. Haiwezi kujirekebisha wala kugawanyika. Ndiyo sababu mwili huendelea kutengeneza mpya kutoka kwa seli shina (stem cells). Seli shina si maalum. Inaweza kugawanyika na kuwa aina nyingine ya seli.",
+            "Bado hufanya upumuaji na athari nyingine. Kwa hiyo ni hai kwa kigezo kile kile cha seli nyingine. Haiwezi kujirekebisha wala kugawanyika. Ndiyo sababu mwili huendelea kutengeneza mpya kutoka kwa seli shina. Seli shina si maalum. Inaweza kugawanyika na kuwa aina nyingine ya seli.",
         },
       ],
       answer:
@@ -321,7 +329,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       id: "t1",
       prompt:
-        "Kiumbe cha seli moja kinaishi katika bwawa na ni kikubwa zaidi kuliko seli ya kawaida. Kina umbo lililobanwa kama bamba na vakuoli nyingi ndogo zinazochukua (contractile) zinazosukuma maji nje. Eleza jinsi umbo lake na vakuoli zake vinavyosaidia kuishi. Tumia eneo la uso na ujazo katika jibu lako.",
+        "Kiumbe cha seli moja kinaishi katika bwawa na ni kikubwa zaidi kuliko seli ya kawaida. Kina umbo lililobanwa kama bamba na vakuoli nyingi ndogo zinazochukua zinazosukuma maji nje. Eleza jinsi umbo lake na vakuoli zake vinavyosaidia kuishi. Tumia eneo la uso na ujazo katika jibu lako.",
       whyItTransfers:
         "Kiumbe si seli kutoka mchoro wa kitabu, na hakuna muundo ulioandikwa kwa ajili ya mwanafunzi. Hoja hiyo hiyo ya eneo la uso lazima itumike kwenye umbo lisilojulikana na kwenye tatizo, usawazishaji wa maji, ambalo somo halikuutaja.",
       answer:

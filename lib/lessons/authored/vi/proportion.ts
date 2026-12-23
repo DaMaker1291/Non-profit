@@ -9,7 +9,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Toán học GCSE, tỉ lệ, tỉ lệ thức và các tỉ lệ thay đổi: tỉ lệ thuận và tỉ lệ nghịch, hệ số tỉ lệ và đồ thị của các mối quan hệ tỉ lệ",
-    "level": "Key Stage 3 đến GCSE Cơ bản và Nâng cao",
+    "level": "Từ Giai đoạn 3 đến GCSE Cơ bản và Nâng cao",
     "note": "Phạm vi tham chiếu theo nội dung chương trình đã công bố. Bài học suy ra các mối quan hệ tỉ lệ thuận và tỉ lệ nghịch từ các đại lượng không đổi của chúng, sử dụng bảng và đồ thị, đồng thời không coi mọi đường thẳng đều là tỉ lệ thuận. Không sao chép tài liệu hay sách giáo khoa."
   },
   "declaredStatus": "draft",
@@ -282,14 +282,14 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "x, y và k là các đại lượng và tỉ lệ không có đơn vị; m là khối lượng tính bằng kg; C là giá thành tính bằng £. Các công thức cho biết y = kx và C = 2.50m: chia y cho x ta được k = 2.50.",
+      "body": "x, y, k là đại lượng và tỉ lệ không đơn vị; m là khối lượng (kg); C là giá thành (£). Công thức cho biết y = kx, C = 2.50m; chia y cho x được k = 2.50.",
       "notation": "y = kx   ·   k = y/x   ·   C = 2.50m   ·   5 kg → £12.50, nên k = 2.50",
       "caption": "Thương số chính là phép thử và hằng số. Năm ki-lô-gam với giá £2.50 một ki-lô-gam cho ra £12.50. Tám ki-lô-gam cho ra £20, vì mỗi ki-lô-gam đều thêm cùng một lượng."
     },
     {
       "id": "r2",
       "kind": "maths.graph",
-      "body": "x và y là hai đại lượng trong bảng, không có đơn vị. Bảng và đường thẳng cho thấy y = 3.5x, vì chia y cho x luôn thu được 3.5.",
+      "body": "x và y là hai đại lượng trong bảng, không có đơn vị. Bảng và đường thẳng cho biết y = 3.5x, vì chia y cho x luôn thu được 3.5.",
       "notation": "x: 2, 4, 6   ·   y: 7, 14, 21   ·   y/x = 3.5 mỗi lần   ·   y = 3.5x",
       "caption": "Thương số là 3.5 cho mỗi cặp. Đó là bằng chứng cho tỉ lệ thuận. Đồ thị đi lên đều đặn và đi qua gốc tọa độ. Một đường thẳng có chi phí bắt đầu cố định sẽ đi lên nhưng không qua gốc tọa độ.",
       "figure": {
@@ -326,7 +326,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "x, y và k là hai đại lượng thay đổi và tích hằng số của chúng, tất cả đều không có đơn vị. Các phương trình cho biết xy = k và y = k/x: ở đây 6 × 8 = 48 công nhân-ngày.",
+      "body": "x, y là hai đại lượng thay đổi, k là tích hằng số của chúng, tất cả không đơn vị. Các phương trình cho biết xy = k và y = k/x: 6 × 8 = 48 công nhân-ngày.",
       "notation": "xy = k   ·   y = k/x   ·   6 công nhân × 8 ngày = 48 công nhân-ngày   ·   4 công nhân → 48 ÷ 4 = 12 ngày",
       "caption": "Sáu công nhân làm trong tám ngày và bốn công nhân làm trong mười hai ngày đều cho ra 48 công nhân-ngày. Tổng công việc là cố định, vì vậy nhân hai đại lượng là đại lượng bất biến. Tích số không chỉ là số công nhân, cũng không chỉ là số ngày."
     }

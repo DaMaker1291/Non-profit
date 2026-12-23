@@ -162,7 +162,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         "keyTerms": [
           "cách đặt tính",
           "số dư",
-          "nhớ",
+          "chuyển số dư",
           "số chia"
         ],
         "question": "Trong 156 ÷ 4, sau khi chia 15 chục được 3 chục và còn dư 3 chục, 3 chục đó được xử lí thế nào?",
@@ -266,7 +266,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         "why": "Chia cho 0.5 cũng giống như nhân với 2, vì mỗi đơn vị nguyên chứa hai nửa.",
         "rule": "Chia cho một số nhỏ hơn 1 cho ra một thương lớn hơn số bị chia; hãy so sánh số chia với 1 trước khi dự đoán.",
         "formula": {
-          "notation": "47 ÷ 0.5 = 47 ÷ 1/2 = 47 × 2 = 94\ncheck: 94 × 0.5 = 47\n13 ÷ 4 = 3 remainder 1 = 3.25\n3 ÷ 4 = 0.75",
+          "notation": "47 ÷ 0.5 = 47 ÷ 1/2 = 47 × 2 = 94\nkiểm tra: 94 × 0.5 = 47\n13 ÷ 4 = 3 dư 1 = 3.25\n3 ÷ 4 = 0.75",
           "meaning": "Chia cho một nửa là nhân với số nghịch đảo của nó là 2. Số dư tiếp tục sang các hàng thập phân bằng cách mang mười đơn vị của hàng kế tiếp.",
           "example": "Ba bảng chia đều cho bốn người thì mỗi người được bảy mươi lăm xu, tức 0.75, không phải ba bảng. Số dư được mang sang hàng phần mười và hàng phần trăm."
         },
@@ -303,21 +303,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Phép tính cho thấy 156 được chia đều thành bốn nhóm bằng nhau. Mỗi nhóm được 39 và không có số dư. Cách đặt tính chia lần lượt chuyển số dư từ hàng trăm sang hàng chục.",
+      "body": "Phép tính cho biết 156 được chia đều thành bốn nhóm bằng nhau: mỗi nhóm được 39 và không có số dư. Cách đặt tính chia lần lượt chuyển số dư từ hàng trăm sang hàng chục.",
       "notation": "156 ÷ 4 = 39",
       "caption": "Một trăm đổi thành mười chục, gộp lại được mười lăm chục. Chia mười lăm chục thành bốn phần thì còn lại ba chục. Ba chục đổi thành ba mươi đơn vị và gộp với sáu đơn vị, thành ba mươi sáu đơn vị để chia đều thành bốn phần."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Một hình chữ nhật gồm 156 ô vuông, được cắt thành bốn cột bằng nhau. Mỗi cột có ba mươi chín ô vuông.",
+      "body": "Hình chữ nhật gồm 156 ô vuông, được cắt thành bốn cột bằng nhau. Hình cho biết mỗi cột có ba mươi chín ô vuông.",
       "notation": "4 × 39 = 156",
       "caption": "Hình vẽ cho thấy mối liên hệ ngược. Bốn cột, mỗi cột ba mươi chín ô, tạo thành 156 ô mà phép chia bắt đầu từ đó. Phép chia và phép nhân cùng mô tả một hình chữ nhật theo hai hướng."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Trục số cho thấy bốn bước nhảy bằng nhau, mỗi bước 39, đi từ 0 đến 156. Số chia là 4 và mỗi bước nhảy là 39, nên thương là 39.",
+      "body": "Trục số cho biết bốn bước nhảy bằng nhau, mỗi bước 39, đi từ 0 đến 156. Số chia là 4 và mỗi bước nhảy là 39, nên thương là 39.",
       "notation": "0 → 39 → 78 → 117 → 156",
       "caption": "Mỗi bước nhảy là một nhóm gồm ba mươi chín đơn vị. Bốn bước nhảy bằng nhau thì đến 156. Số bước nhảy là số chia 4, còn độ lớn mỗi bước nhảy là thương 39. Phép thử 4 × 39 = 156 dùng cả hai yếu tố đó."
     }
@@ -471,7 +471,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         "accepted": [
           "43 dư 5",
           "43 r 5",
-          "43r5"
+          "43r5",
+          "43 remainder 5"
         ]
       }
     }
@@ -533,15 +534,15 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, bài luyện tập và đánh giá trong bài học này do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Toán GCSE đã công bố cho phần số.",
       "reproduction": "none"
     }
   ],

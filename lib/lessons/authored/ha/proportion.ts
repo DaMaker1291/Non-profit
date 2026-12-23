@@ -9,7 +9,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Lissafin GCSE, rabon kason da rabo da sauye-sauye: kai tsaye da akasin kai tsaye, ma'aunin rabon kason, da zane-zane na alaƙar da ke da rabon kaso",
-    "level": "Key Stage 3 zuwa GCSE Foundation da Higher",
+    "level": "Matakin farko 3 zuwa GCSE Foundation da Higher",
     "note": "An tsara girman aikin bisa ga abubuwan da ke cikin darasin da aka buga. Darasin yana nuna alaƙar kai tsaye da akasin hakan daga abubuwan da ba sa sauyawa, yana amfani da teburi da zane, kuma baya ɗaukar duk wani layi madaidaici a matsayin mai rabon kaso. Ba a sake buga wani takamaiman bayani ko na littafin karatu ba."
   },
   "declaredStatus": "draft",
@@ -130,15 +130,15 @@ export const HAUSA_LESSON: AuthoredLesson = {
       }
     },
     {
-      "heading": "Nemi daidaitaccen ƙima (constant), sannan ka yi amfani da ita",
+      "heading": "Nemi daidaitaccen ƙima, sannan ka yi amfani da ita",
       "paragraphs": [
         "Ƙimar da ba ta sauyawa ita ce adadin abu ɗaya. A ce tawada uku suna kudi £1.20. Raba 1.20 kashi 3 don samun £0.40 ga kowace tawada. Don haka k = 0.4 kuma daidaiton farashi shi ne C = 0.4n. Yanzu kowace lamba ta tawada tana da sauƙin sanin farashinta. Tawada bakwai suna kudi 7 × 0.40 = £2.80. Tawada goma sha biyu suna kudi 12 × 0.40 = £4.80. Girke-girke yana aiki a haka nan ma. Gram ɗari huɗu na fulawa yana isa mutane biyar. Gram tamanin ga kowane mutum yana ba mutane bakwai gram 560. Wannan hanyar tana aiki ne idan sabon adadin ba kawai ninki biyu ba ne mai sauƙi. Ninka biyu da rabawa ba sa aiki a kan lambobi kamar bakwai.",
-        "Tebur na ƙima yana nuna wannan ra'ayin a cikin shafi. Nemo rabo ga kowane sahu kusa da lambobi. Lokacin da kowane rabo ya dace, ma'auratan suna cikin daidaitaccen rabo kai tsaye (direct proportion). Wannan ƙimar da aka raba ita ce k. Ajiye rukunin tare da daidaitaccen ƙima don ma'anar ta kasance a bayane. Jimlar da ke ci gaba da tashi ba ta warware tambayar ba. Kuɗin motar ta tashi, amma rabonta bai dace ba. Adadin gudun tafiya kamar mil a kowace awa shi ne ma'auni mai daidaituwa ma. Yana gaya muku saurin kowace awa na tafiya mai daidaito."
+        "Tebur na ƙima yana nuna wannan ra'ayin a cikin shafi. Nemo rabo ga kowane sahu kusa da lambobi. Lokacin da kowane rabo ya dace, ma'auratan suna cikin daidaitaccen rabo kai tsaye. Wannan ƙimar da aka raba ita ce k. Ajiye rukunin tare da daidaitaccen ƙima don ma'anar ta kasance a bayane. Jimlar da ke ci gaba da tashi ba ta warware tambayar ba. Kuɗin motar ta tashi, amma rabonta bai dace ba. Adadin gudun tafiya kamar mil a kowace awa shi ne ma'auni mai daidaituwa ma. Yana gaya muku saurin kowace awa na tafiya mai daidaito."
       ],
       "taught": {
         "paragraphs": [
           "Maikala ita ce adadin da yake wakiltar bangare ɗaya ko naúra ɗaya. Idan biro 3 suna kudin £1.20, ka raba 1.20 da 3 domin samun £0.40 a kowane biro, don haka k = 0.4 da C = 0.4n. Sannan biro 7 suna kudin 7 × 0.40 = £2.80 kuma biro 12 suna kudin 12 × 0.40 = £4.80. Hakanan girke-girke yake aiki: grams 400 na garin flour da ke isar wa mutane biyar shi ne grams 80 ga kowane mutum, don haka mutane bakwai suna bukatar grams 560.",
-          "A cikin tebur, ka raba kowane sakamako da abin da ya dace da shi sannan ka rubuta rabo (quotient) a kusa da saitin. Idan kowane rabo ya yi daidai, to ma'auratan suna daidaita kai tsaye kuma wannan darajar da aka raba ita ce maikala. Ka riƙe raka'a tare da maikala sannan ka duba sabon ma'aurata ta hanyar raba shi kuma. Saurin raka'a mai daidaito, kamar mil a cikin awa ɗaya, shi ma rabo ne mai maikala."
+          "A cikin tebur, ka raba kowane sakamako da abin da ya dace da shi sannan ka rubuta rabo a kusa da saitin. Idan kowane rabo ya yi daidai, to ma'auratan suna daidaita kai tsaye kuma wannan darajar da aka raba ita ce maikala. Ka riƙe raka'a tare da maikala sannan ka duba sabon ma'aurata ta hanyar raba shi kuma. Saurin raka'a mai daidaito, kamar mil a cikin awa ɗaya, shi ma rabo ne mai maikala."
         ],
         "keyTerms": [
           "maikala",
@@ -211,7 +211,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Adadi biyu suna da rabon rabo na juyawa (inverse proportion) idan samfurinsu ya kasance tabbatacce, don haka xy = k da y = k/x. Ma'aikata huɗu da suka ɗauki kwanaki 6 suna amfani da ma'aikata-kwanaki 4 × 6 = 24; ma'aikata uku suna daukar 24 ÷ 3 = 8 kwanaki. Ninka ma'aikata yana raba lokacin biyu idan an tsayar da aikin gaba ɗaya. Injinai shida da suka ɗauki mintuna 10 suna amfani da inji-mints 60, don haka injinai sha biyu suna ɗaukar mintuna 5.",
+          "Adadi biyu suna da rabon rabo na juyawa idan samfurinsu ya kasance tabbatacce, don haka xy = k da y = k/x. Ma'aikata huɗu da suka ɗauki kwanaki 6 suna amfani da ma'aikata-kwanaki 4 × 6 = 24; ma'aikata uku suna daukar 24 ÷ 3 = 8 kwanaki. Ninka ma'aikata yana raba lokacin biyu idan an tsayar da aikin gaba ɗaya. Injinai shida da suka ɗauki mintuna 10 suna amfani da inji-mints 60, don haka injinai sha biyu suna ɗaukar mintuna 5.",
           "Wani zane mai sauka ƙasa bai tabbatar da rabon rabo na juyawa ba. Wani wanka yana ɗaukar lita 100 kuma yana zubarwa a daidaiton lita 2 a minti ɗaya, wanda ya bar lita 100 − 2t. A t = 5 samfurin shine 5 × 90 = 450, kuma a t = 10 shine 10 × 80 = 800; samfuran sun bambanta, don haka ba rabon rabo na juyawa bane. Ninka biyu don gwada samfurin da bai canza ba, kuma a duba cewa gudu yana kasancewa daidai a cikin kewayon."
         ],
         "keyTerms": [
@@ -282,14 +282,14 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "x, y da k sune adadi da kuma gundura ba tare da wani raka'a ba; m shi ne taro a kg; C shi ne kuɗi a £. Dabaru sun nuna y = kx da C = 2.50m: rabon y da x yana bada k = 2.50.",
+      "body": "x, y da k su ne adadi da gundura ba tare da raka'a; m shi ne taro a kg; C shi ne kuɗi a £. Wannan dabara tana nuna y = kx da C = 2.50m: k = 2.50.",
       "notation": "y = kx   ·   k = y/x   ·   C = 2.50m   ·   5 kg → £12.50, don haka k = 2.50",
       "caption": "Rabon shine gwaji da kuma lamba mai tsayayye. Kilogram biyar akan £2.50 a kowane kilogram yana bada £12.50. Kilogram takwas yana bada £20, domin kowane kilogram yana ƙara adadi guda."
     },
     {
       "id": "r2",
       "kind": "maths.graph",
-      "body": "x da y sune adadi biyu a cikin tebur, ba tare da raka'a ba. Tebur da layin suna nuna y = 3.5x, domin rabon y da x yana bada 3.5 a kowane lokaci.",
+      "body": "x da y su ne adadi biyu a cikin tebur, ba tare da raka'a. Teburin yana nuna y = 3.5x, domin rabon y da x yana bada 3.5 a kowane lokaci.",
       "notation": "x: 2, 4, 6   ·   y: 7, 14, 21   ·   y/x = 3.5 a kowane lokaci   ·   y = 3.5x",
       "caption": "Rabon shine 3.5 ga kowane nau'i. Wannan ita ce shaida ta kai tsaye ta daidaito. Zane yana tashi sama da kyau kuma yana wucewa ta mafari. Layin da yake da cajin farawa mai tsayayye yana tashi amma yana wuce mafari.",
       "figure": {
@@ -326,7 +326,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "x, y da k sune adadi biyu masu canjawa da kuma samfurinsu mai tsayayye, duk ba tare da raka'a ba. Dabaru suna cewa xy = k da y = k/x: a nan 6 × 8 = 48 kwanakin ma'aikata.",
+      "body": "x, y da k su ne adadi biyu da samfurinsu mai tsayayye, ba tare da raka'a. Wannan dabara tana cewa xy = k da y = k/x; m ita ce lambar ma'aikata: 6 × 8 = 48 kwanaki.",
       "notation": "xy = k   ·   y = k/x   ·   ma'aikata 6 × kwanaki 8 = 48 kwanakin ma'aikata   ·   ma'aikata 4 → 48 ÷ 4 = kwanaki 12",
       "caption": "Ma'aikata shida na kwanaki takwas da ma'aikata huɗu na kwanaki goma sha biyu duk suna bada kwanakin ma'aikata 48. Jimlar aikin tana da tsayayye, don haka ninkawa adadi biyu shine abin da ba ya canzawa. Samfurin ba lambar ma'aikata kaɗai ba ne, ko lambar kwanaki kaɗai ba ce."
     }
@@ -484,7 +484,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "id": "a3",
       "kind": "short-answer",
-      "prompt": "y yana da alaƙar kaba-da-fadi (inverse proportion) da x. Lokacin da x = 3, y = 4. Nemo y lokacin da x = 6.",
+      "prompt": "y yana da alaƙar kaba-da-fadi da x. Lokacin da x = 3, y = 4. Nemo y lokacin da x = 6.",
       "modelAnswer": "2",
       "marking": [
         "Nemo samfurin dindindin 3 × 4 = 12.",

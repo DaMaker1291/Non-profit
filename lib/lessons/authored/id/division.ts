@@ -9,7 +9,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Matematika GCSE, bilangan: pembagian, sisa, dan metode tertulis",
-    "level": "Key Stage 2 hingga Key Stage 3",
+    "level": "Tahap kunci 2 hingga Tahap kunci 3",
     "note": "Tujuan dirumuskan berdasarkan konten mata pelajaran yang diterbitkan; tidak ada teks spesifikasi yang disalin."
   },
   "declaredStatus": "draft",
@@ -310,7 +310,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Sebuah persegi panjang berisi 156 kotak, dipotong menjadi empat kolom sama besar. Setiap kolom berisi tiga puluh sembilan kotak.",
+      "body": "Gambar ini menunjukkan persegi panjang berisi 156 kotak, dipotong menjadi empat kolom sama besar. Setiap kolom berisi tiga puluh sembilan kotak.",
       "notation": "4 × 39 = 156",
       "caption": "Gambar tersebut menunjukkan hubungan kebalikan. Empat kolom berisi tiga puluh sembilan menghasilkan 156 yang menjadi titik awal pembagian. Pembagian dan perkalian menggambarkan persegi panjang yang sama dari dua arah."
     },
@@ -533,15 +533,15 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Semua penjelasan, contoh, latihan, dan penilaian dalam pelajaran ini adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Cakupan dikutip berdasarkan konten matematika GCSE yang diterbitkan untuk bilangan.",
       "reproduction": "none"
     }
   ],

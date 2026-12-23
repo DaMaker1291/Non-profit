@@ -9,7 +9,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "Hisabati ya GCSE, namba: kujumlisha, kutoa, kuzidisha na kugawanya sehemu, ikiwa ni pamoja na sehemu yenye kiasi kikubwa kuliko asili (improper fraction) na namba mchanganyiko (mixed number)",
+      "Hisabati ya GCSE, namba: kujumlisha, kutoa, kuzidisha na kugawanya sehemu, ikiwa ni pamoja na sehemu yenye kiasi kikubwa kuliko asili na namba mchanganyiko",
     level: "Hatua muhimu 2 hadi Hatua muhimu 3",
     note: "Lengo limeandikwa kwa kuzingatia maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
@@ -24,19 +24,19 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Zidisha sehemu mbili sahihi (proper fractions). Sehemu sahihi ina kiasi kidogo kuliko asili. Soma kuzidisha kama sehemu YA kiasi. Sema kwa nini jibu ni dogo kuliko sehemu zote mbili. Kisha sema kwa nini kizidishi kinachozidi moja huifanya kuwa kubwa.",
+        "Zidisha sehemu mbili sahihi. Sehemu sahihi ina kiasi kidogo kuliko asili. Soma kuzidisha kama sehemu YA kiasi. Sema kwa nini jibu ni dogo kuliko sehemu zote mbili. Kisha sema kwa nini kizidishi kinachozidi moja huifanya kuwa kubwa.",
       evidence:
         "Mwanafunzi anafanya mbili kwa tatu za tatu kwa tano kuwa sita kwa kumi na tano, anirahisisha kuwa mbili kwa tano, na anaeleza kwamba sehemu ya sehemu ni ndogo. Pia anahesabu tatu kwa mbili mara nane kwa tatu kuwa nne na anaeleza kwamba kizidishi kinachozidi moja hufanya zao liwe kubwa kuliko nane kwa tatu.",
     },
     {
       statement:
-        "Gawanya kwa sehemu. Uliza ni ngapi za sehemu unayoigawanya kwayo (divisor) zinaingia. Tumia hilo kusema kwa nini unapindua sehemu ya pili na kuzidisha.",
+        "Gawanya kwa sehemu. Uliza ni ngapi za sehemu unayoigawanya kwayo zinaingia. Tumia hilo kusema kwa nini unapindua sehemu ya pili na kuzidisha.",
       evidence:
         "Mwanafunzi anajibu mbili kwa tatu zikigawanywa na moja kwa sita kuwa 4, akisema nne kwa sita zinaingia katika mbili kwa tatu, na anathibitisha kwa mbili kwa tatu mara sita kwa moja.",
     },
     {
       statement:
-        "Badilisha namba mchanganyiko (mixed number) kuwa sehemu yenye kiasi kikubwa kuliko asili (improper fraction). Namba mchanganyiko ni namba kamili pamoja na sehemu. Sehemu yenye kiasi kikubwa kuliko asili ina kiasi kisichopungua asili. Badilisha namba mchanganyiko kabla ya kujumlisha, kutoa, kuzidisha au kugawanya.",
+        "Badilisha namba mchanganyiko kuwa sehemu yenye kiasi kikubwa kuliko asili. Namba mchanganyiko ni namba kamili pamoja na sehemu. Sehemu yenye kiasi kikubwa kuliko asili ina kiasi kisichopungua asili. Badilisha namba mchanganyiko kabla ya kujumlisha, kutoa, kuzidisha au kugawanya.",
       evidence:
         "Mwanafunzi anabadilisha 2 3/4 kuwa 11/4, anajumlisha 1 1/2 kama 6/4 kupata 17/4 = 4 1/4, na anaeleza kwa nini sehemu kamili haziwezi kujumlishwa tu na sehemu isiyo sahihi na kuachwa hapo.",
     },
@@ -78,7 +78,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Asili sawa hubadilisha majina, si viwango",
       paragraphs: [
-        "Zidisha kiasi na asili kwa namba ile ile. Ukubwa na kiwango hubadilika pamoja. Thamani haibadiliki. Moja kwa tatu inakuwa nne kwa kumi na mbili unapozidisha namba zote mbili kwa nne. Vipande ni vidogo mara nne. Vipo mara nne zaidi. Moja kwa nne inakuwa tatu kwa kumi na mbili unapozidisha namba zote mbili kwa tatu. Sasa sehemu zote mbili zinahesabu kumi na mbili. Asili hiyo inayoshirikiwa iitwa asili sawa (common denominator).",
+        "Zidisha kiasi na asili kwa namba ile ile. Ukubwa na kiwango hubadilika pamoja. Thamani haibadiliki. Moja kwa tatu inakuwa nne kwa kumi na mbili unapozidisha namba zote mbili kwa nne. Vipande ni vidogo mara nne. Vipo mara nne zaidi. Moja kwa nne inakuwa tatu kwa kumi na mbili unapozidisha namba zote mbili kwa tatu. Sasa sehemu zote mbili zinahesabu kumi na mbili. Asili hiyo inayoshirikiwa iitwa asili sawa.",
         "Kizidishio chochote cha pamoja kitatosha. Kizidishio kidogo zaidi cha pamoja huweka namba ndogo. Ni namba ndogo zaidi ambayo asili zote mbili zinaigawanya. Kumi na mbili inatoshea tatu na nne. Ishirini na nne pia inafanya kazi, lakini lazima urahisishe mwishoni. Kutoa kunahitaji kubadilisha vivyo hivyo. Kuondoa kiwango cha vipande kunahitaji vipande viwe vya ukubwa sawa. Kamwe usijumlishe asili pamoja. Ukubwa mbili uliojumlishwa hutengeneza ukubwa ambao hauwahusu sehemu zote mbili.",
       ],
     },
@@ -86,7 +86,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Kuzidisha ni sehemu ya. Kugawanya ni ngapi zinaingia.",
       paragraphs: [
         "Mbili kwa tatu za tatu kwa tano ni sehemu ya sehemu. Zote ni sehemu sahihi, kwa hiyo jibu lazima liwe dogo kuliko mojawapo. Zidisha viwango, na zidisha ukubwa. Sita kwa kumi na tano hurahisika kuwa mbili kwa tano. Picha ni mstatili uliogawanywa katika safu tano na mistari mitatu. Safu mbili na mistari mitatu imetiwa rangi. Eneo la kuingiliana ni sita kwa kumi na tano. Kusoma kama sehemu ya huonyesha kwa nini jibu linaweza kuwa dogo. Nusu ya nusu ni robo, si moja. Kanuni ina sharti. Kama kizidishi kimoja kinazidi moja, zao huwa kubwa kuliko kizidishi kingine. Tatu kwa mbili mara nane kwa tatu ni nne. Nne ni kubwa kuliko nane kwa tatu. Tatu kwa mbili inamaanisha nakala moja na nusu, si sehemu.",
-        "Kugawanya huuliza swali tofauti. Ni ngapi za sehemu unayoigawanya kwayo zinaingia ndani ya sehemu unayoigawanya? Mbili kwa tatu zikigawanywa na moja kwa sita huuliza ni sita ngapi zinaingia katika mbili kwa tatu. Jibu ni nne, kwa sababu mbili kwa tatu ni nne kwa sita. Ndiyo sababu kupindua sehemu ya pili na kuzidisha huleta kiwango kile kile. Kupindua huitwa kuzidisha kwa sehemu iliyopinduliwa (reciprocal). Kuzidisha kwa sita kwa moja huhesabu kumi na mbili moja kwa moja. Kugawanya kwa sehemu iliyo chini ya moja huleta jibu kubwa kuliko sehemu unayoigawanya. Angalia hilo kabla ya kuamini hesabu.",
+        "Kugawanya huuliza swali tofauti. Ni ngapi za sehemu unayoigawanya kwayo zinaingia ndani ya sehemu unayoigawanya? Mbili kwa tatu zikigawanywa na moja kwa sita huuliza ni sita ngapi zinaingia katika mbili kwa tatu. Jibu ni nne, kwa sababu mbili kwa tatu ni nne kwa sita. Ndiyo sababu kupindua sehemu ya pili na kuzidisha huleta kiwango kile kile. Kupindua huitwa kuzidisha kwa sehemu iliyopinduliwa. Kuzidisha kwa sita kwa moja huhesabu kumi na mbili moja kwa moja. Kugawanya kwa sehemu iliyo chini ya moja huleta jibu kubwa kuliko sehemu unayoigawanya. Angalia hilo kabla ya kuamini hesabu.",
       ],
     },
     {
@@ -576,7 +576,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

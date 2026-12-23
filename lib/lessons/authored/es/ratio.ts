@@ -9,7 +9,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Matemáticas de GCSE, razones, proporción y tasas de cambio: notación de razones, simplificación y razones equivalentes, división de una cantidad en una razón dada y razones en contexto",
-    "level": "De Key Stage 3 a GCSE Foundation",
+    "level": "De la etapa clave 3 a GCSE Foundation",
     "note": "Alcance citado según el contenido programático publicado. La lección distingue claramente entre parte-parte y parte-todo, y trata una razón como una comparación en lugar de como una fracción. No se reproduce ningún texto de especificaciones ni de libros de texto."
   },
   "declaredStatus": "draft",
@@ -87,7 +87,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "keyTerms": [
           "razón",
           "parte",
-          "todo"
+          "total"
         ],
         "question": "Una bebida se prepara con una razón de 1 : 4 (zumo : agua). ¿Qué fracción de la bebida es zumo?",
         "choices": [
@@ -300,8 +300,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "La razón 3 : 2 compara tres partes con dos partes, haciendo cinco partes iguales en total. Las porciones son 3/5 y 2/5 del total, no 3/2 o 2/3.",
-      "notation": "3 : 2   →   3 partes a 2 partes   →   3 + 2 = 5 partes en total   →   3/5 y 2/5 del total",
+      "body": "La razón 3 : 2 compara tres partes con dos partes y muestra cinco partes iguales en total. Las porciones son 3/5 y 2/5 del total, no 3/2 o 2/3.",
+      "notation": "3 : 2   →   3 partes por cada 2 partes   →   3 + 2 = 5 partes en total   →   3/5 y 2/5 del total",
       "caption": "La razón 3 : 2 tiene cinco partes en total. La primera porción es tres de esas cinco partes. La segunda porción son dos partes. Las fracciones del total son 3/5 y 2/5. No son 3/2 y 2/3."
     },
     {

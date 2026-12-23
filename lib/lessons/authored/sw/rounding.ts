@@ -206,7 +206,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       }
     },
     {
-      "heading": "Kukokotoa (rounding) ni msururu, na makadirio si majibu",
+      "heading": "Kukokotoa ni msururu, na makadirio si majibu",
       "paragraphs": [
         "Tarakimu moja iliyokokotolewa inaweza kulazimisha kila tarakimu iliyo juu yake kubadilika. Chukua 9.96 iliyokokotolewa hadi nafasi moja ya desimali. Tarakimu ya mia, 6, inasukuma safu ya kumi kutoka tisa hadi kumi. Kumi katika safu ya kumi inapeleka thamani kwenye safu ya mamoja. Kwa hivyo jibu ni 10.0, si 9.10. Upelekaji huu unafanya kazi kama vile kujumlisha kwa safu. Hiyo ndiyo sababu jibu linaweza kupata tarakimu moja zaidi.",
         "Makadirio yaliyofanywa kutoka kwa thamani zilizokokotolewa yanatoa ukubwa tu. Hayachukui nafasi ya thamani kamili kamwe. Mia mbili mara arobaini ni elfu nane. Matokeo kama 81,180 ni ya ukubwa usio sahihi, kwa hivyo kuna kosa limetokea mahali fulani. Hata hivyo, matokeo kama 8,118 pia yanafuata ukubwa uleule. Kuzidisha kamili ndiko pekee kunakoweza kuamua kati yao. Makadirio yanaweza kukataa jibu. Hayawezi kuthibitisha moja.",
@@ -219,7 +219,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "hamisha",
-          "kadiria"
+          "kadirio"
         ],
         "question": "Ni nini 9.96 ikikokotolewa hadi nafasi moja ya desimali?",
         "choices": [
@@ -291,7 +291,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.number-line",
-      "body": "Mstari wa namba unaonyesha 47 kati ya 40 na 50. Iko karibu na 50, kwa hivyo kurusha hadi makumi ya karibu kunatoa 50.",
+      "body": "Laini ya namba inaonyesha 47 kati ya 40 na 50. Iko karibu na 50, kwa hivyo kurusha hadi makumi ya karibu kunatoa 50.",
       "notation": "40 — 45 — 47 — 50",
       "caption": "Arobaini na saba iko umbali wa tatu kutoka hamsini na saba kutoka arobaini. Makumi ya karibu ni hamsini, kwa hivyo inarushwa juu. Alama ya nusu njia katika arobaini na tano ndiyo mpaka unaotajwa na kanuni ya 5. Namba iliyo upande wa kushoto wa alama hiyo inarushwa chini badala yake.",
       "figure": {

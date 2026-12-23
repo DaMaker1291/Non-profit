@@ -8,7 +8,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.1.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, algebra: ma'auni huɗu da jadawali",
+    reference: "Lissafin GCSE, algebra: ma'auni huɗu da jadawali",
     level: "Maɓalli na 4, GCSE Mafi Girma",
     note:
       "An yi nuni da iyakar abin da ake koyarwa ga abin da aka buga na GCSE a fannin lissafi. Ba a ɗauko wani rubutu na ƙayyadaddun manhaja ko littafin karatu ba.",
@@ -75,7 +75,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Saka a cikin baka yana aiki domin ninki yana sifili ne kawai idan ɓangare sifili ne",
       paragraphs: [
-        "Ana kiran wannan gaskiyar dokar sifili a ninkawa (zero product property). Idan lambobi biyu sun ninka zuwa sifili, aƙalla ɗayansu dole ya zama sifili. A ce x da biyu sau x da uku daidai da sifili. Sa'annan ɗaya bakan dole ya zama sifili. Ko x da biyu sifili ne, ko x da uku sifili ne. Wannan yana ba x daidai da debe biyu ko x daidai da debe uku. Matakin ba dabarar alamar daidai ba ce. Gaskiya ce game da ninkawa. Yana mai da daidaiton murabba'i ɗaya zuwa daidaito biyu na layi. Daidaiton layi yana da x a maɗaukaki na farko kawai.",
+        "Ana kiran wannan gaskiyar dokar sifili a ninkawa. Idan lambobi biyu sun ninka zuwa sifili, aƙalla ɗayansu dole ya zama sifili. A ce x da biyu sau x da uku daidai da sifili. Sa'annan ɗaya bakan dole ya zama sifili. Ko x da biyu sifili ne, ko x da uku sifili ne. Wannan yana ba x daidai da debe biyu ko x daidai da debe uku. Matakin ba dabarar alamar daidai ba ce. Gaskiya ce game da ninkawa. Yana mai da daidaiton murabba'i ɗaya zuwa daidaito biyu na layi. Daidaiton layi yana da x a maɗaukaki na farko kawai.",
         "Saka a cikin baka yana rubuta jimla a matsayin ninki. Yana juya faɗaɗawa, wadda ke ninka bakan. Faɗaɗa x da biyu sau x da uku. Za ka sami x² da biyar x da shida. Don haka ana iya rubuta daidaiton murabba'i a matsayin ninki. Lambarsa da coefficient na tsakiya dole su fito daga biyun ɗaya. Lambar da ba ta da harafi ita ce lambar da ba a haɗa ta da wani harafi ba. Biyun dole su ninka zuwa lambar. Dole su kuma ƙara zuwa coefficient na x. Idan coefficient na x² ba ɗaya ba ne, biyun dole su kula da shi ma. Shi yasa faɗaɗa ɓangarorin baya ba zaɓi ba ne. Shi ne hanyar da za ka san daidai suke.",
       ],
     },
@@ -481,7 +481,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-07",
       method: "ai-assisted-then-edited",

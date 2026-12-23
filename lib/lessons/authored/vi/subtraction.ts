@@ -8,9 +8,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: subtraction and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Toán GCSE, phần số: phép trừ và phương pháp viết",
+    "level": "Từ Giai đoạn 2 đến Giai đoạn 3",
+    "note": "Mục tiêu được diễn đạt theo nội dung môn học đã công bố; không sao chép văn bản đặc tả."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -292,21 +292,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Phép trừ đặt tính đổi một chục lấy mười đơn vị, vì vậy 63 trở thành năm chục và mười ba đơn vị. Phương trình cho thấy mười ba đơn vị bớt tám còn năm, và năm chục bớt hai còn ba chục: ba mươi lăm.",
+      "body": "Phép trừ đặt tính đổi một chục thành mười đơn vị, 63 thành năm chục và mười ba đơn vị. Phương trình cho biết mười ba bớt tám còn năm, năm chục bớt hai còn ba chục: ba mươi lăm.",
       "notation": "63 − 28 = 35",
       "caption": "Mười ba đơn vị bớt tám còn năm. Năm chục bớt hai còn ba. Kết quả là 35. Việc đổi một chục lấy mười đơn vị là thao tác mới duy nhất."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Các khối mười cơ bản cho thấy 63 là năm chục và mười ba đơn vị sau khi một thanh được bẻ thành mười khối nhỏ. Hình ảnh cho thấy tám khối được loại bỏ, còn lại ba chục và năm đơn vị, tức là ba mươi lăm.",
+      "body": "Các khối mười cho biết 63 là năm chục và mười ba đơn vị sau khi bẻ một thanh thành mười khối. Hình ảnh cho biết bỏ tám khối còn ba chục và năm đơn vị, tức ba mươi lăm.",
       "notation": "5 chục + 13 đơn vị  −  2 chục + 8 đơn vị  =  3 chục + 5 đơn vị",
       "caption": "Hình ảnh cho thấy việc đổi. Một thanh trở thành mười khối. Số chục giảm đi một và số đơn vị tăng thêm mười. Tổng số vẫn là 63, và tám khối bây giờ có thể được loại bỏ."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Đường số đếm từ 28 lên 63 trong hai bước nhảy: đầu tiên đến 35, sau đó đến 63. Các bước nhảy cho thấy khoảng cách là 35, vì vậy phép trừ đo lường khoảng cách giữa hai số.",
+      "body": "Đường số đếm từ 28 lên 63 trong hai bước nhảy: đầu tiên đến 35, sau đó đến 63. Các bước nhảy cho biết khoảng cách là 35, vì vậy phép trừ đo lường khoảng cách giữa hai số.",
       "notation": "28 → 35 → 63",
       "caption": "Đếm từ 28 lên 63 và khoảng cách là 35. Lấy 28 từ 63 và kết quả cũng là 35. Phép trừ đo lường khoảng cách giữa hai số. Cả hai cách đọc đều đồng ý, vì vậy việc kiểm tra thật đơn giản."
     }
@@ -516,15 +516,15 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, bài luyện tập và đánh giá trong bài học này do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Toán GCSE đã công bố cho phần số.",
       "reproduction": "none"
     }
   ],

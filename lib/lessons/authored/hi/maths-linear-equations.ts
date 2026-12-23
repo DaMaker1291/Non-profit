@@ -6,6 +6,14 @@ import { MATHS_LINEAR_EQUATIONS as EN } from "../maths-linear-equations";
 // किसी मूल हिंदी शिक्षक ने अभी इसकी समीक्षा नहीं की है।
 export const HINDI_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "OpenMind पाठ्यक्रम टीम",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "GCSE गणित, बीजगणित: रैखिक समीकरण हल करना",
     level: "की स्टेज 3 से GCSE तक",

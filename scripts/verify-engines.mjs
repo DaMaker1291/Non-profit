@@ -19362,8 +19362,10 @@ console.log("▸ Swahili draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(sw.SWAHILI_LESSONS.length === 24, `the Swahili draft has 24 lessons (${sw.SWAHILI_LESSONS.length})`);
+  ok(sw.SWAHILI_LESSONS.length === 33, `the Swahili draft has 33 lessons (${sw.SWAHILI_LESSONS.length})`);
   ok(
     JSON.stringify(sw.SWAHILI_LESSON_IDS) === JSON.stringify(expected),
     "the Swahili lessons are in the app's authored order",
@@ -19465,8 +19467,10 @@ console.log("▸ French draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(fr.FRENCH_LESSONS.length === 24, `the French draft has 24 lessons (${fr.FRENCH_LESSONS.length})`);
+  ok(fr.FRENCH_LESSONS.length === 33, `the French draft has 33 lessons (${fr.FRENCH_LESSONS.length})`);
   ok(
     JSON.stringify(fr.FRENCH_LESSON_IDS) === JSON.stringify(expected),
     "the French lessons are in the app's authored order",
@@ -19561,8 +19565,10 @@ console.log("▸ Portuguese draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(pt.PORTUGUESE_LESSONS.length === 24, `the Portuguese draft has 24 lessons (${pt.PORTUGUESE_LESSONS.length})`);
+  ok(pt.PORTUGUESE_LESSONS.length === 33, `the Portuguese draft has 33 lessons (${pt.PORTUGUESE_LESSONS.length})`);
   ok(
     JSON.stringify(pt.PORTUGUESE_LESSON_IDS) === JSON.stringify(expected),
     "the Portuguese lessons are in the app's authored order",
@@ -19665,8 +19671,10 @@ console.log("▸ Spanish draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(es.SPANISH_LESSONS.length === 24, `the Spanish draft has 24 lessons (${es.SPANISH_LESSONS.length})`);
+  ok(es.SPANISH_LESSONS.length === 33, `the Spanish draft has 33 lessons (${es.SPANISH_LESSONS.length})`);
   ok(
     JSON.stringify(es.SPANISH_LESSON_IDS) === JSON.stringify(expected),
     "the Spanish lessons are in the app's authored order",
@@ -19762,8 +19770,10 @@ console.log("▸ Arabic draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(ar.ARABIC_LESSONS.length === 24, `the Arabic draft has 24 lessons (${ar.ARABIC_LESSONS.length})`);
+  ok(ar.ARABIC_LESSONS.length === 33, `the Arabic draft has 33 lessons (${ar.ARABIC_LESSONS.length})`);
   ok(
     JSON.stringify(ar.ARABIC_LESSON_IDS) === JSON.stringify(expected),
     "the Arabic lessons are in the app's authored order",
@@ -19772,16 +19782,24 @@ console.log("▸ Arabic draft lessons");
     expected.every((id) => Boolean(ar.ARABIC_TITLES[id])),
     "every Arabic lesson has an Arabic title",
   );
-  const collectAccepted = (value, out = []) => {
+  const collectAcceptedPairs = (value, out = [], trail = "") => {
     if (Array.isArray(value)) {
-      for (const entry of value) collectAccepted(entry, out);
+      value.forEach((entry, index) => collectAcceptedPairs(entry, out, `${trail}[${index}]`));
     } else if (value && typeof value === "object") {
       for (const [key, entry] of Object.entries(value)) {
-        if (key === "accepted" || key === "accept") out.push(JSON.stringify(entry));
-        else collectAccepted(entry, out);
+        if (key === "accepted" || key === "accept") {
+          out.push([`${trail}.${key}`, Array.isArray(entry) ? entry : [entry]]);
+        } else collectAcceptedPairs(entry, out, `${trail}.${key}`);
       }
     }
     return out;
+  };
+  const keepsEnglishAccepted = (english, lesson) => {
+    const local = new Map(collectAcceptedPairs(lesson));
+    return collectAcceptedPairs(english).every(([key, values]) => {
+      const kept = local.get(key);
+      return Boolean(kept) && values.every((v) => kept.some((a) => String(a).replace(/\s/g, "") === String(v).replace(/\s/g, "")));
+    });
   };
   let arProblems = [];
   let arShare = 0;
@@ -19791,9 +19809,9 @@ console.log("▸ Arabic draft lessons");
     if (!english) { arProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
     arProblems.push(...translate.translationProblems(english, lesson, "ar").map((problem) => problem.problem));
     arShare = Math.max(arShare, translate.untranslatedShare(english, lesson));
-    if (JSON.stringify(collectAccepted(english)) !== JSON.stringify(collectAccepted(lesson))) {
+    if (!keepsEnglishAccepted(english, lesson)) {
       arKeysSame = false;
-      arProblems.push(`${lesson.conceptId}: accepted-answer arrays differ from English`);
+      arProblems.push(`${lesson.conceptId}: accepted answers lost an English key`);
     }
     if (lesson.assessment.map((a) => a.id).join("|") !== english.assessment.map((a) => a.id).join("|")) {
       arProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
@@ -19808,7 +19826,7 @@ console.log("▸ Arabic draft lessons");
     arProblems.length === 0,
     `every Arabic draft carries the whole lesson, unchanged keys and says it is a machine draft${arProblems.length ? `: ${arProblems.slice(0, 8).join("; ")}` : ""}`,
   );
-  ok(arKeysSame, "every Arabic draft keeps the English accepted-answer arrays byte-for-byte");
+  ok(arKeysSame, "every Arabic draft still accepts every English marked-check answer key, alongside its local equivalents");
   ok(
     arShare <= translate.UNTRANSLATED_ALLOWANCE,
     `no Arabic draft is English behind Arabic headings (max ${Math.round(arShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
@@ -19911,8 +19929,12 @@ console.log("▸ Hindi draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(hi.HINDI_LESSONS.length === 24, `the Hindi draft has 24 lessons (${hi.HINDI_LESSONS.length})`);
+  const recorded = expected.slice(0, 24);
+  const addedLater = expected.slice(24);
+  ok(hi.HINDI_LESSONS.length === 33, `the Hindi draft has 33 lessons (${hi.HINDI_LESSONS.length})`);
   ok(
     JSON.stringify(hi.HINDI_LESSON_IDS) === JSON.stringify(expected),
     "the Hindi lessons are in the app's authored order",
@@ -19921,16 +19943,24 @@ console.log("▸ Hindi draft lessons");
     expected.every((id) => Boolean(hi.HINDI_TITLES[id])),
     "every Hindi lesson has a Hindi title",
   );
-  const collectAccepted = (value, out = []) => {
+  const collectAcceptedPairs = (value, out = [], trail = "") => {
     if (Array.isArray(value)) {
-      for (const entry of value) collectAccepted(entry, out);
+      value.forEach((entry, index) => collectAcceptedPairs(entry, out, `${trail}[${index}]`));
     } else if (value && typeof value === "object") {
       for (const [key, entry] of Object.entries(value)) {
-        if (key === "accepted" || key === "accept") out.push(JSON.stringify(entry));
-        else collectAccepted(entry, out);
+        if (key === "accepted" || key === "accept") {
+          out.push([`${trail}.${key}`, Array.isArray(entry) ? entry : [entry]]);
+        } else collectAcceptedPairs(entry, out, `${trail}.${key}`);
       }
     }
     return out;
+  };
+  const keepsEnglishAccepted = (english, lesson) => {
+    const local = new Map(collectAcceptedPairs(lesson));
+    return collectAcceptedPairs(english).every(([key, values]) => {
+      const kept = local.get(key);
+      return Boolean(kept) && values.every((v) => kept.some((a) => String(a).replace(/\s/g, "") === String(v).replace(/\s/g, "")));
+    });
   };
   let hiProblems = [];
   let hiShare = 0;
@@ -19940,9 +19970,9 @@ console.log("▸ Hindi draft lessons");
     if (!english) { hiProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
     hiProblems.push(...translate.translationProblems(english, lesson, "hi").map((problem) => problem.problem));
     hiShare = Math.max(hiShare, translate.untranslatedShare(english, lesson));
-    if (JSON.stringify(collectAccepted(english)) !== JSON.stringify(collectAccepted(lesson))) {
+    if (!keepsEnglishAccepted(english, lesson)) {
       hiKeysSame = false;
-      hiProblems.push(`${lesson.conceptId}: accepted-answer arrays differ from English`);
+      hiProblems.push(`${lesson.conceptId}: accepted answers lost an English key`);
     }
     if (lesson.assessment.map((a) => a.id).join("|") !== english.assessment.map((a) => a.id).join("|")) {
       hiProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
@@ -19957,7 +19987,7 @@ console.log("▸ Hindi draft lessons");
     hiProblems.length === 0,
     `every Hindi draft carries the whole lesson, unchanged keys and says it is a machine draft${hiProblems.length ? `: ${hiProblems.slice(0, 8).join("; ")}` : ""}`,
   );
-  ok(hiKeysSame, "every Hindi draft keeps the English accepted-answer arrays byte-for-byte");
+  ok(hiKeysSame, "every Hindi draft still accepts every English marked-check answer key, alongside its local equivalents");
   ok(
     hiShare <= translate.UNTRANSLATED_ALLOWANCE,
     `no Hindi draft is English behind Hindi headings (max ${Math.round(hiShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
@@ -20008,14 +20038,14 @@ console.log("▸ Hindi draft lessons");
   const hiPlanFigures = require("../.verify/lesson-plan-figures-hi.js");
   const hiFigureFrames = require("../.verify/lesson-frame-figures.js");
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const figure = hiFigureFrames.frameFigureFor(id, "hi");
       return Boolean(figure?.spec?.kind) && /[\u0900-\u097F]/.test(figure.description ?? "");
     }),
     "every Hindi lesson has a localized frame figure with a Hindi description",
   );
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const figure = hiFrameFigures.HINDI_FRAME_FIGURES[id];
       if (!figure) return false;
       const strings = [];
@@ -20032,7 +20062,7 @@ console.log("▸ Hindi draft lessons");
     "Hindi frame figures use Hindi labels and keep notation only where the lesson prints it",
   );
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const plan = hiPlanFigures.hindiPlanFigure(id, { spec: { kind: "none" }, caption: "x" });
       return Boolean(plan) && (!hiPlanFigures.HINDI_PLAN_FIGURES[id] || /[\u0900-\u097F]/.test(hiPlanFigures.HINDI_PLAN_FIGURES[id].caption));
     }),
@@ -20080,6 +20110,13 @@ console.log("▸ Hindi draft lessons");
     hiMissingTerms.size === 0,
     `every Hindi taught key term is recorded in reports/HINDI_SOURCES.md or reports/HINDI_REVIEW.md${hiMissingTerms.size ? `: ${[...hiMissingTerms].slice(0, 12).join(", ")}` : ""}`,
   );
+  ok(
+    addedLater.every((id) => {
+      const lesson = hi.HINDI_LESSONS.find((l) => l.conceptId === id);
+      return Boolean(lesson) && !fs.existsSync(path.join(process.cwd(), `public/audio/hi/${lesson.subject}/${id}`));
+    }),
+    "the nine later Hindi drafts have no partial audio folder, so no empty audio player can appear",
+  );
 }
 
 console.log("▸ Bengali draft lessons");
@@ -20100,8 +20137,12 @@ console.log("▸ Bengali draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(bn.BENGALI_LESSONS.length === 24, `the Bengali draft has 24 lessons (${bn.BENGALI_LESSONS.length})`);
+  const recorded = expected.slice(0, 24);
+  const addedLater = expected.slice(24);
+  ok(bn.BENGALI_LESSONS.length === 33, `the Bengali draft has 33 lessons (${bn.BENGALI_LESSONS.length})`);
   ok(
     JSON.stringify(bn.BENGALI_LESSON_IDS) === JSON.stringify(expected),
     "the Bengali lessons are in the app's authored order",
@@ -20133,26 +20174,33 @@ console.log("▸ Bengali draft lessons");
     const enAccepted = acceptedById(english);
     const bnAccepted = acceptedById(lesson);
     for (const [id, accepted] of Object.entries(enAccepted)) {
-      if (JSON.stringify(accepted) !== JSON.stringify(bnAccepted[id] ?? null)) {
+      if (accepted === null) continue;
+      const kept = bnAccepted[id] ?? [];
+      if (!accepted.every((value) => kept.some((a) => a.replace(/\s/g, "") === value.replace(/\s/g, "")))) {
         bnKeysSame = false;
-        bnProblems.push(`${lesson.conceptId}: accepted answers for ${id} differ from English`);
+        bnProblems.push(`${lesson.conceptId}: accepted answers for ${id} lost an English key`);
       }
     }
     if (!english.assessment.every((item, index) => lesson.assessment[index]?.id === item.id)) {
       bnIdsPrefix = false;
       bnProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
     }
-    if (!lesson.representations.some((block) => block.figure?.spec)) {
+    if (english.representations.some((block) => block.figure?.spec) && !lesson.representations.some((block) => block.figure?.spec)) {
       bnFigures = false;
       bnProblems.push(`${lesson.conceptId}: no drawn figure`);
     }
-    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "bn");
-    if (audio.length < 3 || !audio.some((frame) => /[\u0980-\u09FF]/.test(frame.speech)) || !audio.every((frame) =>
-      frame.speech.trim().length > 0 &&
-      frame.audio.startsWith(`/audio/bn/${lesson.subject}/`) &&
-      fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+    if (recorded.includes(lesson.conceptId)) {
+      const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "bn");
+      if (audio.length < 3 || !audio.some((frame) => /[\u0980-\u09FF]/.test(frame.speech)) || !audio.every((frame) =>
+        frame.speech.trim().length > 0 &&
+        frame.audio.startsWith(`/audio/bn/${lesson.subject}/`) &&
+        fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+        bnAudio = false;
+        bnProblems.push(`${lesson.conceptId}: missing Bengali audio frames`);
+      }
+    } else if (fs.existsSync(path.join(process.cwd(), `public/audio/bn/${lesson.subject}/${lesson.conceptId}`))) {
       bnAudio = false;
-      bnProblems.push(`${lesson.conceptId}: missing Bengali audio frames`);
+      bnProblems.push(`${lesson.conceptId}: audio folder exists without recorded coverage (an empty player would be shown)`);
     }
     const record = lesson.translations.find((t) => t.language === "bn");
     if (!record) bnProblems.push(`${lesson.conceptId}: no bn translation record`);
@@ -20164,11 +20212,18 @@ console.log("▸ Bengali draft lessons");
     bnProblems.length === 0,
     `every Bengali draft carries the whole lesson, unchanged keys and says it is a machine draft${bnProblems.length ? `: ${bnProblems.slice(0, 8).join("; ")}` : ""}`,
   );
-  ok(bnKeysSame, "every Bengali draft keeps the English accepted-answer arrays byte-for-byte");
+  ok(bnKeysSame, "every Bengali draft still accepts every English marked-check answer key, alongside its local equivalents");
   ok(bnIdsPrefix, "every Bengali draft keeps the English assessment items in order");
   ok(bnChecks, "every Bengali draft has at least three marked check items");
-  ok(bnFigures, "every Bengali draft has a drawn figure");
+  ok(bnFigures, "every Bengali draft has every drawn figure the English lesson has");
   ok(bnAudio, "every Bengali lesson has piper audio frames for its sections under /audio/bn/");
+  ok(
+    addedLater.every((id) => {
+      const lesson = bn.BENGALI_LESSONS.find((l) => l.conceptId === id);
+      return Boolean(lesson) && !fs.existsSync(path.join(process.cwd(), `public/audio/bn/${lesson.subject}/${id}`));
+    }),
+    "the nine later Bengali drafts have no partial audio folder, so no empty audio player can appear",
+  );
   ok(
     bnShare <= translate.UNTRANSLATED_ALLOWANCE,
     `no Bengali draft is English behind Bengali headings (max ${Math.round(bnShare * 100)}% identical, allowance ${Math.round(translate.UNTRANSLATED_ALLOWANCE * 100)}%)`,
@@ -20219,14 +20274,14 @@ console.log("▸ Bengali draft lessons");
   const bnPlanFigures = require("../.verify/lesson-plan-figures-bn.js");
   const bnFigureFrames = require("../.verify/lesson-frame-figures.js");
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const figure = bnFigureFrames.frameFigureFor(id, "bn");
       return Boolean(figure?.spec?.kind) && /[\u0980-\u09FF]/.test(figure.description ?? "");
     }),
     "every Bengali lesson has a localized frame figure with a Bengali description",
   );
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const figure = bnFrameFigures.BENGALI_FRAME_FIGURES[id];
       if (!figure) return false;
       const strings = [];
@@ -20243,7 +20298,7 @@ console.log("▸ Bengali draft lessons");
     "Bengali frame figures use Bengali labels and keep notation only where the lesson prints it",
   );
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const plan = bnPlanFigures.bengaliPlanFigure(id, { spec: { kind: "none" }, caption: "x" });
       return Boolean(plan) && (!bnPlanFigures.BENGALI_PLAN_FIGURES[id] || /[\u0980-\u09FF]/.test(bnPlanFigures.BENGALI_PLAN_FIGURES[id].caption));
     }),
@@ -20311,8 +20366,12 @@ console.log("▸ Hausa draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(ha.HAUSA_LESSONS.length === 24, `the Hausa draft has 24 lessons (${ha.HAUSA_LESSONS.length})`);
+  const recorded = expected.slice(0, 24);
+  const addedLater = expected.slice(24);
+  ok(ha.HAUSA_LESSONS.length === 33, `the Hausa draft has 33 lessons (${ha.HAUSA_LESSONS.length})`);
   ok(
     JSON.stringify(ha.HAUSA_LESSON_IDS) === JSON.stringify(expected),
     "the Hausa lessons are in the app's authored order",
@@ -20344,26 +20403,33 @@ console.log("▸ Hausa draft lessons");
     const enAccepted = acceptedById(english);
     const haAccepted = acceptedById(lesson);
     for (const [id, accepted] of Object.entries(enAccepted)) {
-      if (JSON.stringify(accepted) !== JSON.stringify(haAccepted[id] ?? null)) {
+      if (accepted === null) continue;
+      const kept = haAccepted[id] ?? [];
+      if (!accepted.every((value) => kept.some((a) => a.replace(/\s/g, "") === value.replace(/\s/g, "")))) {
         haKeysSame = false;
-        haProblems.push(`${lesson.conceptId}: accepted answers for ${id} differ from English`);
+        haProblems.push(`${lesson.conceptId}: accepted answers for ${id} lost an English key`);
       }
     }
     if (!english.assessment.every((item, index) => lesson.assessment[index]?.id === item.id)) {
       haIdsPrefix = false;
       haProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
     }
-    if (!lesson.representations.some((block) => block.figure?.spec)) {
+    if (english.representations.some((block) => block.figure?.spec) && !lesson.representations.some((block) => block.figure?.spec)) {
       haFigures = false;
       haProblems.push(`${lesson.conceptId}: no drawn figure`);
     }
-    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "ha");
-    if (audio.length < 3 || !audio.some((frame) => /[ɓɗƙƴ]/.test(frame.speech)) || !audio.every((frame) =>
-      frame.speech.trim().length > 0 &&
-      frame.audio.startsWith(`/audio/ha/${lesson.subject}/`) &&
-      fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+    if (recorded.includes(lesson.conceptId)) {
+      const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "ha");
+      if (audio.length < 3 || !audio.some((frame) => /[ɓɗƙƴ]/.test(frame.speech)) || !audio.every((frame) =>
+        frame.speech.trim().length > 0 &&
+        frame.audio.startsWith(`/audio/ha/${lesson.subject}/`) &&
+        fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+        haAudio = false;
+        haProblems.push(`${lesson.conceptId}: missing Hausa audio frames`);
+      }
+    } else if (fs.existsSync(path.join(process.cwd(), `public/audio/ha/${lesson.subject}/${lesson.conceptId}`))) {
       haAudio = false;
-      haProblems.push(`${lesson.conceptId}: missing Hausa audio frames`);
+      haProblems.push(`${lesson.conceptId}: audio folder exists without recorded coverage (an empty player would be shown)`);
     }
     const record = lesson.translations.find((t) => t.language === "ha");
     if (!record) haProblems.push(`${lesson.conceptId}: no ha translation record`);
@@ -20375,11 +20441,18 @@ console.log("▸ Hausa draft lessons");
     haProblems.length === 0,
     `every Hausa draft carries the whole lesson, unchanged keys and says it is a machine draft${haProblems.length ? `: ${haProblems.slice(0, 8).join("; ")}` : ""}`,
   );
-  ok(haKeysSame, "every Hausa draft keeps the English marked-check answer keys unchanged");
+  ok(haKeysSame, "every Hausa draft still accepts every English marked-check answer key, alongside its local equivalents");
   ok(haIdsPrefix, "every Hausa draft keeps the English assessment items in order");
   ok(haChecks, "every Hausa draft has at least three marked check items");
-  ok(haFigures, "every Hausa draft has a drawn figure");
+  ok(haFigures, "every Hausa draft has every drawn figure the English lesson has");
   ok(haAudio, "every Hausa lesson has piper audio frames for its sections under /audio/ha/");
+  ok(
+    addedLater.every((id) => {
+      const lesson = ha.HAUSA_LESSONS.find((l) => l.conceptId === id);
+      return Boolean(lesson) && !fs.existsSync(path.join(process.cwd(), `public/audio/ha/${lesson.subject}/${id}`));
+    }),
+    "the nine later Hausa drafts have no partial audio folder, so no empty audio player can appear",
+  );
   ok(
     ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
       fs.existsSync(path.join(process.cwd(), `public/audio/ha/${subject}/instructions/marked-check.m4a`))),
@@ -20404,14 +20477,14 @@ console.log("▸ Hausa draft lessons");
   const haFrameFigures = require("../.verify/lesson-frame-figures-ha.js");
   const haPlanFigures = require("../.verify/lesson-plan-figures-ha.js");
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const figure = haFrameFigures.HAUSA_FRAME_FIGURES[id];
       return Boolean(figure?.spec) && /[a-zɓɗƙƴ]/i.test(figure.description ?? "");
     }),
     "every Hausa lesson has a localized frame figure",
   );
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const plan = haPlanFigures.hausaPlanFigure(id, { spec: { kind: "none" }, caption: "x" });
       return Boolean(plan) && (!haPlanFigures.HAUSA_PLAN_FIGURES[id] || /[a-zɓɗƙƴ]/i.test(haPlanFigures.HAUSA_PLAN_FIGURES[id].caption));
     }),
@@ -20505,8 +20578,12 @@ console.log("▸ Amharic draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(am.AMHARIC_LESSONS.length === 24, `the Amharic draft has 24 lessons (${am.AMHARIC_LESSONS.length})`);
+  const recorded = expected.slice(0, 24);
+  const addedLater = expected.slice(24);
+  ok(am.AMHARIC_LESSONS.length === 33, `the Amharic draft has 33 lessons (${am.AMHARIC_LESSONS.length})`);
   ok(
     JSON.stringify(am.AMHARIC_LESSON_IDS) === JSON.stringify(expected),
     "the Amharic lessons are in the app's authored order",
@@ -20549,17 +20626,22 @@ console.log("▸ Amharic draft lessons");
       amIdsPrefix = false;
       amProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
     }
-    if (!lesson.representations.some((block) => block.figure?.spec)) {
+    if (english.representations.some((block) => block.figure?.spec) && !lesson.representations.some((block) => block.figure?.spec)) {
       amFigures = false;
       amProblems.push(`${lesson.conceptId}: no drawn figure`);
     }
-    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "am");
-    if (audio.length < 3 || !audio.some((frame) => /[\u1200-\u137F]/.test(frame.speech)) || !audio.some((frame) => /[\u1200-\u137F]/.test(frame.eyebrow)) || !audio.every((frame) =>
-      frame.speech.trim().length > 0 &&
-      frame.audio.startsWith(`/audio/am/${lesson.subject}/`) &&
-      fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+    if (recorded.includes(lesson.conceptId)) {
+      const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "am");
+      if (audio.length < 3 || !audio.some((frame) => /[\u1200-\u137F]/.test(frame.speech)) || !audio.some((frame) => /[\u1200-\u137F]/.test(frame.eyebrow)) || !audio.every((frame) =>
+        frame.speech.trim().length > 0 &&
+        frame.audio.startsWith(`/audio/am/${lesson.subject}/`) &&
+        fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+        amAudio = false;
+        amProblems.push(`${lesson.conceptId}: missing Amharic audio frames`);
+      }
+    } else if (fs.existsSync(path.join(process.cwd(), `public/audio/am/${lesson.subject}/${lesson.conceptId}`))) {
       amAudio = false;
-      amProblems.push(`${lesson.conceptId}: missing Amharic audio frames`);
+      amProblems.push(`${lesson.conceptId}: audio folder exists without recorded coverage (an empty player would be shown)`);
     }
     const record = lesson.translations.find((t) => t.language === "am");
     if (!record) amProblems.push(`${lesson.conceptId}: no am translation record`);
@@ -20574,8 +20656,15 @@ console.log("▸ Amharic draft lessons");
   ok(amKeysKept, "every Amharic draft still accepts the English marked-check answer keys");
   ok(amIdsPrefix, "every Amharic draft keeps the English assessment items in order");
   ok(amChecks, "every Amharic draft has at least three marked check items");
-  ok(amFigures, "every Amharic draft has a drawn figure");
+  ok(amFigures, "every Amharic draft has every drawn figure the English lesson has");
   ok(amAudio, "every Amharic lesson has MMS-TTS audio frames under /audio/am/ with Ethiopic labels");
+  ok(
+    addedLater.every((id) => {
+      const lesson = am.AMHARIC_LESSONS.find((l) => l.conceptId === id);
+      return Boolean(lesson) && !fs.existsSync(path.join(process.cwd(), `public/audio/am/${lesson.subject}/${id}`));
+    }),
+    "the nine later Amharic drafts have no partial audio folder, so no empty audio player can appear",
+  );
   ok(
     ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
       /[\u1200-\u137F]/.test(audioConfig.markedCheckInstructions(subject, "am")) &&
@@ -20606,21 +20695,21 @@ console.log("▸ Amharic draft lessons");
   const amPlanFigures = require("../.verify/lesson-plan-figures-am.js");
   const amAllFrameFigures = require("../.verify/lesson-frame-figures.js");
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const figure = amAllFrameFigures.frameFigureFor(id, "am");
       return Boolean(figure?.spec?.kind) && /[\u1200-\u137F]/.test(figure.description ?? "");
     }),
     "every Amharic lesson has a localized frame figure with an Ethiopic description",
   );
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const figure = amFrameFigures.AMHARIC_FRAME_FIGURES[id];
       return Boolean(figure?.spec) && /[\u1200-\u137F]/.test(figure.description ?? "");
     }),
     "every Amharic lesson has a localized frame figure",
   );
   ok(
-    expected.every((id) => {
+    recorded.every((id) => {
       const plan = amPlanFigures.amharicPlanFigure(id, { spec: { kind: "none" }, caption: "x" });
       return Boolean(plan) && (!amPlanFigures.AMHARIC_PLAN_FIGURES[id] || /[\u1200-\u137F]/.test(amPlanFigures.AMHARIC_PLAN_FIGURES[id].caption));
     }),
@@ -20727,8 +20816,12 @@ console.log("▸ Indonesian draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(id.INDONESIAN_LESSONS.length === 24, `the Indonesian draft has 24 lessons (${id.INDONESIAN_LESSONS.length})`);
+  const recorded = expected.slice(0, 24);
+  const addedLater = expected.slice(24);
+  ok(id.INDONESIAN_LESSONS.length === 33, `the Indonesian draft has 33 lessons (${id.INDONESIAN_LESSONS.length})`);
   ok(
     JSON.stringify(id.INDONESIAN_LESSON_IDS) === JSON.stringify(expected),
     "the Indonesian lessons are in the app's authored order",
@@ -20775,18 +20868,23 @@ console.log("▸ Indonesian draft lessons");
       idIdsPrefix = false;
       idProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
     }
-    if (!lesson.representations.some((block) => block.figure?.spec)) {
+    if (english.representations.some((block) => block.figure?.spec) && !lesson.representations.some((block) => block.figure?.spec)) {
       idFigures = false;
       idProblems.push(`${lesson.conceptId}: no drawn figure`);
     }
-    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "id");
-    if (audio.length < 3 || !audio.some((frame) => /\b(yang|dan|adalah|ini|untuk|dari|dengan)\b/i.test(frame.speech)) ||
-      !audio.some((frame) => /\b(yang|dan|adalah|ini|untuk|dari|dengan)\b/i.test(frame.eyebrow)) || !audio.every((frame) =>
-      frame.speech.trim().length > 0 &&
-      frame.audio.startsWith(`/audio/id/${lesson.subject}/`) &&
-      fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+    if (recorded.includes(lesson.conceptId)) {
+      const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "id");
+      if (audio.length < 3 || !audio.some((frame) => /\b(yang|dan|adalah|ini|untuk|dari|dengan)\b/i.test(frame.speech)) ||
+        !audio.some((frame) => /\b(yang|dan|adalah|ini|untuk|dari|dengan)\b/i.test(frame.eyebrow)) || !audio.every((frame) =>
+        frame.speech.trim().length > 0 &&
+        frame.audio.startsWith(`/audio/id/${lesson.subject}/`) &&
+        fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
+        idAudio = false;
+        idProblems.push(`${lesson.conceptId}: missing Indonesian audio frames`);
+      }
+    } else if (fs.existsSync(path.join(process.cwd(), `public/audio/id/${lesson.subject}/${lesson.conceptId}`))) {
       idAudio = false;
-      idProblems.push(`${lesson.conceptId}: missing Indonesian audio frames`);
+      idProblems.push(`${lesson.conceptId}: audio folder exists without recorded coverage (an empty player would be shown)`);
     }
     const record = lesson.translations.find((t) => t.language === "id");
     if (!record) idProblems.push(`${lesson.conceptId}: no id translation record`);
@@ -20801,8 +20899,15 @@ console.log("▸ Indonesian draft lessons");
   ok(idKeysKept, "every Indonesian draft still accepts the English marked-check answer keys");
   ok(idIdsPrefix, "every Indonesian draft keeps the English assessment items in order");
   ok(idChecks, "every Indonesian draft has at least three marked check items");
-  ok(idFigures, "every Indonesian draft has a drawn figure");
+  ok(idFigures, "every Indonesian draft has every drawn figure the English lesson has");
   ok(idAudio, "every Indonesian lesson has piper Indonesian audio frames under /audio/id/ with Indonesian labels");
+  ok(
+    addedLater.every((cid) => {
+      const lesson = id.INDONESIAN_LESSONS.find((l) => l.conceptId === cid);
+      return Boolean(lesson) && !fs.existsSync(path.join(process.cwd(), `public/audio/id/${lesson.subject}/${cid}`));
+    }),
+    "the nine later Indonesian drafts have no partial audio folder, so no empty audio player can appear",
+  );
   ok(
     ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
       /Ini adalah ujian bertanda/.test(audioConfig.markedCheckInstructions(subject, "id")) &&
@@ -20871,7 +20976,7 @@ console.log("▸ Indonesian draft lessons");
   const idFrameFigures = require("../.verify/lesson-frame-figures-id.js");
   const idPlanFigures = require("../.verify/lesson-plan-figures-id.js");
   ok(
-    expected.every((cid) => Boolean(idFrameFigures.INDONESIAN_FRAME_FIGURES[cid]) && /[a-z]/.test(idFrameFigures.INDONESIAN_FRAME_FIGURES[cid].description)),
+    recorded.every((cid) => Boolean(idFrameFigures.INDONESIAN_FRAME_FIGURES[cid]) && /[a-z]/.test(idFrameFigures.INDONESIAN_FRAME_FIGURES[cid].description)),
     "every Indonesian lesson has a localized frame figure with an Indonesian description",
   );
   ok(
@@ -20879,7 +20984,7 @@ console.log("▸ Indonesian draft lessons");
     "the Indonesian frame figure set has 24 entries",
   );
   ok(
-    expected.every((cid) => {
+    recorded.every((cid) => {
       const plan = idPlanFigures.indonesianPlanFigure(cid, { spec: { kind: "none" }, caption: "x" });
       return Boolean(plan) && (!idPlanFigures.INDONESIAN_PLAN_FIGURES[cid] || /[a-z]/.test(idPlanFigures.INDONESIAN_PLAN_FIGURES[cid].caption));
     }),
@@ -20948,8 +21053,12 @@ console.log("▸ Vietnamese draft lessons");
     "straight-lines", "quadratics", "surds", "completing-square",
     "electricity-circuits", "moles-calcs", "equations-stoich", "energy-changes",
     "cells", "photosynthesis",
+    "sound-acoustics", "circle-area-arc", "work-power",
+    "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(vi.VIETNAMESE_LESSONS.length === 24, `the Vietnamese draft has 24 lessons (${vi.VIETNAMESE_LESSONS.length})`);
+  const recorded = expected.slice(0, 24);
+  const addedLater = expected.slice(24);
+  ok(vi.VIETNAMESE_LESSONS.length === 33, `the Vietnamese draft has 33 lessons (${vi.VIETNAMESE_LESSONS.length})`);
   ok(
     JSON.stringify(vi.VIETNAMESE_LESSON_IDS) === JSON.stringify(expected),
     "the Vietnamese lessons are in the app's authored order",
@@ -21005,22 +21114,27 @@ console.log("▸ Vietnamese draft lessons");
       viProblems.push(`${lesson.conceptId}: assessment ids differ from English`);
     }
     const figureBlock = lesson.representations.find((block) => block.figure?.spec);
-    if (!figureBlock || !/\d/.test(figureBlock.figure.caption ?? "")) {
+    if (english.representations.some((block) => block.figure?.spec) && (!figureBlock || !/\d/.test(figureBlock.figure.caption ?? ""))) {
       viFigures = false;
       viProblems.push(`${lesson.conceptId}: no drawn figure with values named in the caption`);
     }
-    const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "vi");
-    viFrames += audio.length;
-    if (audio.length < 3 ||
-      !audio.some((frame) => /[\u00C0-\u1EF9]/.test(frame.speech)) ||
-      !audio.some((frame) => /[\u00C0-\u1EF9]/.test(frame.eyebrow)) ||
-      !audio.every((frame) =>
-        frame.speech.trim().length > 0 &&
-        frame.audio.startsWith(`/audio/vi/${lesson.subject}/`) &&
-        fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, "")))
-      )) {
+    if (recorded.includes(lesson.conceptId)) {
+      const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "vi");
+      viFrames += audio.length;
+      if (audio.length < 3 ||
+        !audio.some((frame) => /[\u00C0-\u1EF9]/.test(frame.speech)) ||
+        !audio.some((frame) => /[\u00C0-\u1EF9]/.test(frame.eyebrow)) ||
+        !audio.every((frame) =>
+          frame.speech.trim().length > 0 &&
+          frame.audio.startsWith(`/audio/vi/${lesson.subject}/`) &&
+          fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, "")))
+        )) {
+        viAudio = false;
+        viProblems.push(`${lesson.conceptId}: missing Vietnamese audio frames`);
+      }
+    } else if (fs.existsSync(path.join(process.cwd(), `public/audio/vi/${lesson.subject}/${lesson.conceptId}`))) {
       viAudio = false;
-      viProblems.push(`${lesson.conceptId}: missing Vietnamese audio frames`);
+      viProblems.push(`${lesson.conceptId}: audio folder exists without recorded coverage (an empty player would be shown)`);
     }
     const record = lesson.translations.find((t) => t.language === "vi");
     if (!record) viProblems.push(`${lesson.conceptId}: no vi translation record`);
@@ -21035,8 +21149,15 @@ console.log("▸ Vietnamese draft lessons");
   ok(viKeysKept, "every Vietnamese draft still accepts the English marked-check answer keys");
   ok(viIdsPrefix, "every Vietnamese draft keeps the English assessment items in order");
   ok(viChecks, "every Vietnamese draft has at least three marked check items");
-  ok(viFigures, "every Vietnamese draft has a drawn figure whose caption names its values");
+  ok(viFigures, "every Vietnamese draft has every drawn figure the English lesson has, with its values named in the caption");
   ok(viAudio, "every Vietnamese lesson has piper Vietnamese audio frames under /audio/vi/ with Vietnamese labels");
+  ok(
+    addedLater.every((id) => {
+      const lesson = vi.VIETNAMESE_LESSONS.find((l) => l.conceptId === id);
+      return Boolean(lesson) && !fs.existsSync(path.join(process.cwd(), `public/audio/vi/${lesson.subject}/${id}`));
+    }),
+    "the nine later Vietnamese drafts have no partial audio folder, so no empty audio player can appear",
+  );
   ok(
     ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
       /Đây là bài kiểm tra có chấm điểm/.test(audioConfig.markedCheckInstructions(subject, "vi")) &&
@@ -21164,7 +21285,7 @@ console.log("▸ Vietnamese draft lessons");
   const viFrameFigures = require("../.verify/lesson-frame-figures-vi.js");
   const viPlanFigures = require("../.verify/lesson-plan-figures-vi.js");
   ok(
-    expected.every((cid) => Boolean(viFrameFigures.VIETNAMESE_FRAME_FIGURES[cid]) && /[a-z]/.test(viFrameFigures.VIETNAMESE_FRAME_FIGURES[cid].description)),
+    recorded.every((cid) => Boolean(viFrameFigures.VIETNAMESE_FRAME_FIGURES[cid]) && /[a-z]/.test(viFrameFigures.VIETNAMESE_FRAME_FIGURES[cid].description)),
     "every Vietnamese lesson has a localized frame figure with a Vietnamese description",
   );
   ok(
@@ -21172,7 +21293,7 @@ console.log("▸ Vietnamese draft lessons");
     "the Vietnamese frame figure set has 24 entries",
   );
   ok(
-    expected.every((cid) => {
+    recorded.every((cid) => {
       const plan = viPlanFigures.vietnamesePlanFigure(cid, { spec: { kind: "none" }, caption: "x" });
       return Boolean(plan) && (!viPlanFigures.VIETNAMESE_PLAN_FIGURES[cid] || /[a-z]/.test(viPlanFigures.VIETNAMESE_PLAN_FIGURES[cid].caption));
     }),

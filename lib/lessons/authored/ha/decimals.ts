@@ -83,8 +83,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Digo yana nuna inda guda suke tsayawa",
       paragraphs: [
-        "Ginshiƙai a hagu na digo suna ƙidaya gabaɗiku: guda, goma, ɗari. Kowane ginshiƙi sau goma ne na wanda ke hannun damarsa. Ginshiƙan da ke hagu na dama su ma suna ci gaba da wannan tsari. Wannan shi ne darajar wuri da aka ci gaba da ita bayan digo. Digon shi ne digon goma (decimal point). Yana raba ginshiƙin guda da na kashi ɗaya cikin goma. Ginshiƙi na farko yana ƙidaya goma. Na gaba yana ƙidaya ɗari. Kowanne kashi ɗaya cikin goma ne na ginshiƙin da ke hannunsa na hagu. Don haka adadi na goma jerin ginshiƙai ɗaya ne. Ba lambobi biyu ba ne da digo ta haɗa su.",
-        "Shi ya sa 0.3 ake karantawa kashi uku cikin goma. Ba 'sifili digo uku' kawai ba ne. Sunan ya kamata ya faɗi ginshiƙin da lambar take ciki. 3 yana zaune a ginshiƙin goma. Don haka yana ƙidaya uku daga cikinsu. Kashi uku cikin goma daidai yake da juzu'i uku bisa goma. Lambar ba ta canza ma'anarta ba. Har yanzu ƙidaya ce. Abin da ya canza shi ne girman abin da ake ƙidaya. Lambar sama ta juzu'i ita ce lambar sama (numerator). Lambar ƙasa ita ce lambar ƙasa (denominator).",
+        "Ginshiƙai a hagu na digo suna ƙidaya gabaɗiku: guda, goma, ɗari. Kowane ginshiƙi sau goma ne na wanda ke hannun damarsa. Ginshiƙan da ke hagu na dama su ma suna ci gaba da wannan tsari. Wannan shi ne darajar wuri da aka ci gaba da ita bayan digo. Digon shi ne digon goma. Yana raba ginshiƙin guda da na kashi ɗaya cikin goma. Ginshiƙi na farko yana ƙidaya goma. Na gaba yana ƙidaya ɗari. Kowanne kashi ɗaya cikin goma ne na ginshiƙin da ke hannunsa na hagu. Don haka adadi na goma jerin ginshiƙai ɗaya ne. Ba lambobi biyu ba ne da digo ta haɗa su.",
+        "Shi ya sa 0.3 ake karantawa kashi uku cikin goma. Ba 'sifili digo uku' kawai ba ne. Sunan ya kamata ya faɗi ginshiƙin da lambar take ciki. 3 yana zaune a ginshiƙin goma. Don haka yana ƙidaya uku daga cikinsu. Kashi uku cikin goma daidai yake da juzu'i uku bisa goma. Lambar ba ta canza ma'anarta ba. Har yanzu ƙidaya ce. Abin da ya canza shi ne girman abin da ake ƙidaya. Lambar sama ta juzu'i ita ce lambar sama. Lambar ƙasa ita ce lambar ƙasa.",
       ],
     },
     {
@@ -667,14 +667,14 @@ export const HAUSA_LESSON: AuthoredLesson = {
       sourceId: "gcse-mathematics-subject-content",
       basis: "curriculum-citation",
       licence: "official-reference",
-      attribution: "An ambaci iyakar abin da aka wallafa na GCSE mathematics subject content na lambobi.",
+      attribution: "An ambaci iyakar abin da aka wallafa na kayan karatun lissafin GCSE na lambobi.",
       reproduction: "none",
     },
   ],
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

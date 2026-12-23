@@ -481,3 +481,58 @@ Regional flags:
 ## Review status
 
 Every lesson carries `translations: [{ language: "ar", status: "machine", translator: "OpenMind research-based Arabic draft; awaiting native Arabic teacher check", ... }]` and `declaredStatus: "draft"`. No human review is recorded and no learning-improvement claim is made. Every taught sentence, key term and spoken clip still needs a native Arabic-speaking teacher and a human ear.
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- موجة طولية
+- تضاغط
+- تخلخل
+- تردد
+- نغمة
+- شدة الصوت
+- ديسيبل
+- صدى
+- موجة واقفة
+- البطون
+- القطاع الدائري
+- نصف قطرين
+- محيط
+- طول القوس
+- نصف الدائرة
+- قطر
+- وحدات مربعة
+- نصف قطر
+- الشغل
+- الجول
+- القدرة
+- الواط
+- القدرة المتوسطة
+- الكفاءة
+- الناتج المفيد
+- الدخل الكلي
+- ترحيل
+- استبدال
+- تقدير
+- إبدالية
+- تجميعية
+- المشاركة
+- الباقي
+- الطريقة الكتابية
+- الترحيل
+- نسبة مكافئة
+- أبسط صورة
+- تقسيم
+- نموذج الشريط
+- التناسب الطردي
+- ثابت التناسب
+- معدل الوحدة
+- ناتج القسمة
+- التناسب العكسي
+- حاصل ضرب ثابت
+- يوم-عامل
+- الدقة
+- الأقرب
+- منتصف المسافة
+- اصطلاح

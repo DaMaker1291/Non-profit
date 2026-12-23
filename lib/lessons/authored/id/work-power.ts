@@ -279,14 +279,14 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "physics.equation",
-      "body": "W adalah usaha dalam joule; F adalah gaya dalam newton; s adalah jarak dalam meter. Persamaan W = Fs berarti usaha sama dengan gaya dikali jarak.",
+      "body": "W adalah usaha dalam joule; F adalah gaya dalam newton; s adalah jarak dalam meter. Persamaan W = Fs menunjukkan bahwa usaha sama dengan gaya dikali jarak.",
       "notation": "W = Fs",
       "caption": "Berat 19.6 N yang diangkat 1.5 m menghasilkan W = 19.6 × 1.5 = 29.4 J. Perpindahannya harus searah gaya."
     },
     {
       "id": "r2",
       "kind": "physics.equation",
-      "body": "P adalah daya dalam watt; W adalah usaha dalam joule; t adalah waktu dalam sekon. Persamaan P = W/t berarti daya sama dengan usaha dibagi waktu.",
+      "body": "P adalah daya dalam watt; W adalah usaha dalam joule; t adalah waktu dalam detik. Persamaan P = W/t menunjukkan bahwa daya sama dengan usaha dibagi waktu.",
       "notation": "P = W/t",
       "caption": "29.4 J dipindahkan dalam 0.5 s menghasilkan 58.8 W. Usaha yang sama dalam 2 s menghasilkan 14.7 W, karena lajunya lebih rendah."
     },
@@ -518,21 +518,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "The explanation, examples, practice, assessment, transfer task and retrieval prompts are original to OpenMind."
+      "note": "Penjelasan, contoh, latihan, penilaian, tugas transfer, dan pertanyaan pengambilan kembali adalah karya asli OpenMind."
     },
     {
       "sourceId": "curriculum-citation",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published curriculum for GCSE Physics, energy: work, power and efficiency.",
+      "attribution": "Cakupan dikutip berdasarkan kurikulum GCSE Fisika yang diterbitkan, energi: usaha, daya, dan efisiensi.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-12",
       "method": "ai-assisted-then-edited"

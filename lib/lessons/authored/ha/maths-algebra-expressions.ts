@@ -8,7 +8,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   version: "1.0.0",
   subject: "maths",
   curriculum: {
-    reference: "GCSE Mathematics, algebra: sanarwa, tattara kamar sharuddan da faɗaɗa brackets",
+    reference: "Lissafin GCSE, algebra: sanarwa, tattara kamar sharuddan da faɗaɗa maƙallan",
     level: "Maɓalli na 3 zuwa GCSE Foundation",
     note:
       "An ambaci iyakar karatun bisa ga abin da aka buga na GCSE a fannin lissafi. Ba a buga nassin ka'ida ko littafin karatu ba.",
@@ -401,7 +401,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-09",
       method: "ai-assisted-then-edited",

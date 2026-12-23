@@ -307,12 +307,12 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "a4",
       "kind": "constructed-response",
-      "prompt": "Seorang siswa merencanakan eksperimen kalorimetri. Zink bereaksi dengan larutan tembaga ((II) sulfat. Jelaskan pengukuran yang diperlukan. Jelaskan cara menemukan panas yang ditukar. Kemudian jelaskan cara menemukan ΔH per mol. Katakan satu perubahan yang akan mengurangi kehilangan panas.",
-      "modelAnswer": "Mengukur volume yang diketahui dari larutan tembaga ((II) sulfat. Anggap kepadatannya adalah kepadatan air, sehingga Anda mendapatkan massa. Catat suhu awal. Tambahkan kelebihan seng yang diketahui. Campurkan. Catat suhu tertinggi yang dicapai. Periksa panas yang diperoleh oleh larutan dengan q = m c ΔT, menggunakan c = 4.18 J / g ° C. Temukan mol tembaga ((II)) sulfat yang bereaksi. Gunakan konsentrasi dan volume. Konversi q menjadi kilojoule. Pembagi dengan mol tersebut. Reaksi adalah eksoterm, jadi larutan memanas dan ΔH negatif: ΔH = −q / n. Gunakan cangkir terisolasi atau tutup. Yang mengurangi kehilangan panas ke lingkungan. Tambahkan seng dengan cepat, sehingga suhu tertinggi tidak hilang.",
+      "prompt": "Seorang siswa merencanakan eksperimen kalorimetri. Zink bereaksi dengan larutan tembaga(II) sulfat. Jelaskan pengukuran yang diperlukan. Jelaskan cara menemukan panas yang ditukar. Kemudian jelaskan cara menemukan ΔH per mol. Katakan satu perubahan yang akan mengurangi kehilangan panas.",
+      "modelAnswer": "Mengukur volume yang diketahui dari larutan tembaga(II) sulfat. Anggap kepadatannya adalah kepadatan air, sehingga Anda mendapatkan massa. Catat suhu awal. Tambahkan kelebihan seng yang diketahui. Campurkan. Catat suhu tertinggi yang dicapai. Periksa panas yang diperoleh oleh larutan dengan q = m c ΔT, menggunakan c = 4.18 J / g ° C. Temukan mol tembaga(II) sulfat yang bereaksi. Gunakan konsentrasi dan volume. Konversi q menjadi kilojoule. Pembagi dengan mol tersebut. Reaksi adalah eksoterm, jadi larutan memanas dan ΔH negatif: ΔH = −q / n. Gunakan cangkir terisolasi atau tutup. Yang mengurangi kehilangan panas ke lingkungan. Tambahkan seng dengan cepat, sehingga suhu tertinggi tidak hilang.",
       "marking": [
         "Mengukur volume atau massa larutan, suhu awal dan suhu maksimum setelah menambahkan seng.",
         "Menggunakan q = m c ΔT dengan massa dan suhu larutan naik, dan mengubah joule menjadi kilojoule.",
-        "Pembagian q oleh mol tembaga ((II) sulfat yang bereaksi dan memberikan ΔH tanda negatif karena larutan memanas.",
+        "Pembagian q oleh mol tembaga(II) sulfat yang bereaksi dan memberikan ΔH tanda negatif karena larutan memanas.",
         "Nama perbaikan yang nyata, seperti wadah terisolasi atau tutup, yang mengurangi kehilangan panas ke lingkungan."
       ]
     }
@@ -379,21 +379,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice items, assessments and the reaction-profile description are original to OpenMind."
+      "note": "Semua penjelasan, contoh, butir latihan, penilaian, dan uraian profil reaksi adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-chemistry-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE chemistry subject content for energy changes.",
+      "attribution": "Cakupan dikutip berdasarkan konten kimia GCSE yang diterbitkan untuk perubahan energi.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-10",
       "method": "ai-assisted-then-edited"

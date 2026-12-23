@@ -280,14 +280,14 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "physics.equation",
-      "body": "d adalah jarak gema satu arah dalam meter; v adalah cepat rambat bunyi dalam meter per detik; t adalah waktu bolak-balik dalam detik. Rumus d = vt/2 berarti jarak sama dengan cepat rambat dikali waktu total dibagi dua.",
+      "body": "d adalah jarak gema satu arah dalam meter; v adalah cepat rambat bunyi dalam meter per detik; t adalah waktu bolak-balik dalam detik. Rumus d = vt/2 menunjukkan bahwa jarak sama dengan cepat rambat dikali waktu dibagi dua.",
       "notation": "d = vt/2",
       "caption": "Pada 340 m/s dengan perjalanan bolak-balik 0.6 s, jarak totalnya 204 m, jadi pemantul berjarak 102 m."
     },
     {
       "id": "r2",
       "kind": "physics.equation",
-      "body": "v adalah cepat rambat gelombang dalam meter per detik; f adalah frekuensi dalam hertz; λ adalah panjang gelombang dalam meter. Persamaan gelombang menyatakan cepat rambat sama dengan frekuensi dikali panjang gelombang untuk semua gelombang, termasuk bunyi.",
+      "body": "v adalah cepat rambat gelombang dalam meter per detik; f adalah frekuensi dalam hertz; λ adalah panjang gelombang dalam meter. Persamaan gelombang menunjukkan bahwa cepat rambat sama dengan frekuensi dikali panjang gelombang untuk semua gelombang, termasuk bunyi.",
       "notation": "v = fλ",
       "caption": "Bunyi 170 Hz pada 340 m/s memiliki panjang gelombang 2 m. Menggandakan frekuensi akan membagi dua panjang gelombang jika cepat rambatnya tetap."
     },
@@ -510,21 +510,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "The explanation, examples, practice, assessment, transfer task and retrieval prompts are original to OpenMind."
+      "note": "Penjelasan, contoh, latihan, penilaian, tugas transfer, dan pertanyaan pengambilan kembali adalah karya asli OpenMind."
     },
     {
       "sourceId": "curriculum-citation",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published curriculum for GCSE Physics, waves: sound, echoes, frequency and resonance.",
+      "attribution": "Cakupan dikutip berdasarkan kurikulum GCSE Fisika yang diterbitkan, gelombang: bunyi, gema, frekuensi, dan resonansi.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-12",
       "method": "ai-assisted-then-edited"

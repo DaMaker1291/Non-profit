@@ -9,7 +9,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Mathématiques GCSE, nombre : division, restes et méthodes écrites",
-    "level": "Key Stage 2 à Key Stage 3",
+    "level": "De l'étape clé 2 à l'étape clé 3",
     "note": "Objectif formulé selon le contenu publié des programmes ; aucun texte officiel n'est reproduit."
   },
   "declaredStatus": "draft",
@@ -156,7 +156,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Dans la méthode posée, on commence par la colonne la plus à gauche. Pour 156 ÷ 4, une centaine ne peut pas être répartie en quatre centaines entières : on l'échange contre dix dizaines. On répartit maintenant 15 dizaines en quatre groupes. Chaque groupe reçoit 3 dizaines, et il reste 3 dizaines. On reporte le reste dans la colonne des unités sous la forme de 30 unités ; on ajoute les 6 unités déjà présentes pour obtenir 36 unités. En répartissant 36 unités en quatre, on obtient 9 chacune, donc le quotient est 39.",
+          "Dans la méthode posée, on commence par la colonne la plus à gauche. Pour 156 ÷ 4, une centaine ne peut pas être répartie en quatre centaines entières : on l'échange contre dix dizaines. On répartit maintenant 15 dizaines en quatre groupes. Chaque groupe reçoit 3 dizaines, et il reste 3 dizaines. On reporte ce reste, la retenue, dans la colonne des unités sous la forme de 30 unités ; on ajoute les 6 unités déjà présentes pour obtenir 36 unités. En répartissant 36 unités en quatre, on obtient 9 chacune, donc le quotient est 39.",
           "Chaque étape change la forme du nombre sans changer sa valeur. Le diviseur est 4, le nombre de parts égales. Oublier un reste rendrait la réponse trop petite, car la partie oubliée a encore de la valeur. On vérifie en multipliant : 39 × 4 = 156. Si le produit redonne le dividende 156, la division est correcte."
         ],
         "keyTerms": [
@@ -236,9 +236,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "quotient",
-          "divisor",
-          "dividend",
-          "remainder"
+          "diviseur",
+          "dividende",
+          "reste"
         ],
         "question": "Que vaut 47 ÷ 0,5 ?",
         "choices": [
@@ -310,7 +310,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Un rectangle de 156 carrés, découpé en quatre colonnes égales. Chaque colonne contient trente-neuf carrés.",
+      "body": "Le dessin montre un rectangle de 156 carrés découpé en quatre colonnes égales. Chaque colonne contient trente-neuf carrés.",
       "notation": "4 × 39 = 156",
       "caption": "L'image montre le lien inverse. Quatre colonnes de trente-neuf forment les 156 de départ de la division. La division et la multiplication décrivent le même rectangle dans deux directions."
     },
@@ -471,7 +471,8 @@ export const FRENCH_LESSON: AuthoredLesson = {
         "accepted": [
           "43 reste 5",
           "43 r 5",
-          "43r5"
+          "43r5",
+          "43 remainder 5"
         ]
       }
     }
@@ -533,15 +534,15 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Écrit pour OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Toutes les explications, les exemples, les exercices et les évaluations de cette leçon sont une création originale d'OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Programme cité d'après le contenu publié de mathématiques du GCSE pour les nombres.",
       "reproduction": "none"
     }
   ],

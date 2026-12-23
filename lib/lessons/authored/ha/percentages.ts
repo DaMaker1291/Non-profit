@@ -62,7 +62,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Kashi rabo ne da ake ƙidaya shi cikin ɗari",
       paragraphs: [
-        "Kalmomin 'cikin ɗari' (per cent) suna nufin cikin ɗari ɗaya. Kashi yana rubuta rabo da lambar ƙasa da aka daidaita a ɗari ɗaya. Don haka 15% yana ambaton kashi goma sha biyar cikin ɗari na gaba ɗaya. Yana daidai da juzu'i 15/100 da adadi na goma 0.15. Hanyoyi uku na rubuta daraja har yanzu daraja ɗaya ce. Domin lambar ƙasa ba ta motsawa, kashi biyu suna kwatantawa daidai. Rangwame da sakamakon jarrabawa duk suna ƙidaya ɗari na gaban su. Ɗari ita ce raka'a ta kowa da ke sa kwatancen ya zama daidai. Juzu'ai biyu masu lambar ƙasa daban suna da wahalar kwatantawa. Rubuta duka a kan 100 yana sa su tsaya a matsayi ɗaya.",
+        "Kalmomin 'cikin ɗari' suna nufin cikin ɗari ɗaya. Kashi yana rubuta rabo da lambar ƙasa da aka daidaita a ɗari ɗaya. Don haka 15% yana ambaton kashi goma sha biyar cikin ɗari na gaba ɗaya. Yana daidai da juzu'i 15/100 da adadi na goma 0.15. Hanyoyi uku na rubuta daraja har yanzu daraja ɗaya ce. Domin lambar ƙasa ba ta motsawa, kashi biyu suna kwatantawa daidai. Rangwame da sakamakon jarrabawa duk suna ƙidaya ɗari na gaban su. Ɗari ita ce raka'a ta kowa da ke sa kwatancen ya zama daidai. Juzu'ai biyu masu lambar ƙasa daban suna da wahalar kwatantawa. Rubuta duka a kan 100 yana sa su tsaya a matsayi ɗaya.",
         "Rabo na iya kuma zama ya fi gaba ɗaya girma. Farashi na iya ƙaruwa da 120%, wanda shi ne sau 1.2 na tsohon farashi. Rabon aji ba zai iya wuce 100% ba, ko da yake. Kashi da ya fi ƙasa da 1 ƙanƙanta ne, ba sifili ba. Rabin kashi ɗaya na 400 2 ne, domin 0.005 × 400 = 2. Juzu'ai suna canzawa zuwa kashi haka. Ka daidaita juzu'in don lambar ƙasarsa ta zama 100, ko ninka da 100. Kashi uku cikin huɗu kashi 75 cikin ɗari ne, don haka 75% ne. Sakamakon jarrabawa 80% yana nufin maki 80 cikin kowane maki 100 da za a iya samu. Ka tuna cewa kashi kullum yana aiki a kan gaban sa na kansa. Rabo ɗaya na gaba biyu daban yana ba da adadi biyu daban.",
       ],
     },
@@ -390,14 +390,14 @@ export const HAUSA_LESSON: AuthoredLesson = {
       sourceId: "gcse-mathematics-subject-content",
       basis: "curriculum-citation",
       licence: "official-reference",
-      attribution: "An ambaci iyakar abin da aka wallafa na GCSE mathematics subject content na lambobi.",
+      attribution: "An ambaci iyakar abin da aka wallafa na kayan karatun lissafin GCSE na lambobi.",
       reproduction: "none",
     },
   ],
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

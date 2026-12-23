@@ -305,3 +305,52 @@ The taught path names these terms in the explanations. A native teacher should c
 - área de superfície
 - árvore de fatores
 - ΔH
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- onda longitudinal
+- compressões
+- rarefações
+- frequência
+- altura
+- amplitude
+- intensidade sonora
+- decibéis
+- onda estacionária
+- ventre
+- setor
+- raios
+- arco
+- circunferência
+- comprimento do arco
+- semicírculo
+- diâmetro
+- unidades quadradas
+- raio
+- joule
+- watt
+- potência média
+- rendimento
+- saída útil
+- entrada total
+- dígito
+- associativa
+- partilha
+- resto
+- método escrito
+- razão equivalente
+- forma mais simples
+- repartir
+- modelo de barras
+- proporção direta
+- constante de proporção
+- taxa unitária
+- proporção inversa
+- produto constante
+- dias-trabalho
+- precisão
+- mais próximo
+- meio do caminho
+- empate

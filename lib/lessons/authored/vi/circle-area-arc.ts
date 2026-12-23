@@ -9,7 +9,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Toán GCSE, hình học và đo lường: cung, hình quạt và đường tròn",
-    "level": "Key Stage 4 (giai đoạn GCSE)",
+    "level": "Giai đoạn 4 (giai đoạn GCSE)",
     "note": "Phạm vi được trích dẫn theo nội dung môn Toán GCSE đã công bố về đường tròn, cung và hình quạt. Các ví dụ là do OpenMind tự biên soạn."
   },
   "declaredStatus": "draft",
@@ -64,7 +64,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "taught": {
         "paragraphs": [
           "Một vòng đầy là 360 độ. Hình quạt là một miếng được cắt bởi hai bán kính, và góc ở tâm cho biết miếng đó lớn bao nhiêu. Chia góc đó cho 360, kết quả là phân số của đường tròn mà hình quạt chiếm: ở 60° là một phần sáu, ở 90° là một phần tư, ở 180° là một nửa. Phân số này so sánh hai góc, nên nó không có đơn vị.",
-          "Cung là phần cong của đường biên, và độ dài của nó là phân số đó của chu vi: cung = (θ/360) × 2πr. Diện tích hình quạt là cùng phân số đó của diện tích đường tròn: diện tích = (θ/360) × πr². Hai công thức trông giống nhau; chỉ có cái toàn thể mà phân số ấy lấy ra là khác nhau. π xấp xỉ 3.14 với mọi đường tròn."
+          "Cung là phần cong của đường biên, và độ dài của nó là phân số đó của chu vi đường tròn: cung = (θ/360) × 2πr. Diện tích hình quạt là cùng phân số đó của diện tích đường tròn: diện tích = (θ/360) × πr². Hai công thức trông giống nhau; chỉ có cái toàn thể mà phân số ấy lấy ra là khác nhau. π xấp xỉ 3.14 với mọi đường tròn."
         ],
         "keyTerms": [
           "hình quạt",
@@ -284,21 +284,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "r là bán kính tính bằng cm; θ là góc của hình quạt tính bằng độ; π là pi, tỉ số đường tròn, không có đơn vị. Công thức cho θ/360 của πr² (r bình phương, r × r) để tính diện tích và θ/360 của 2πr để tính độ dài cung.",
+      "body": "r là bán kính (cm); θ là góc (độ); π là pi, tỉ số đường tròn, không đơn vị. Công thức cho biết diện tích bằng θ/360 của πr² (r bình phương) và cung bằng θ/360 của 2πr.",
       "notation": "Diện tích hình quạt = (θ/360) × πr²\nĐộ dài cung = (θ/360) × 2πr",
       "caption": "Ở đây θ = 60° và r = 6. Phân số là một phần sáu. Diện tích là 6π cm². Cung là 2π cm. Mỗi cái là một phần sáu của đại lượng đầy đủ."
     },
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "r là bán kính tính bằng cm; θ là góc của hình quạt tính bằng độ; π là pi, tỉ số đường tròn, không có đơn vị. Công thức nói rằng chu vi cộng cung (θ/360 × 2πr) với hai bán kính.",
+      "body": "r là bán kính (cm); θ là góc (độ); π là pi, tỉ số đường tròn, không đơn vị. Công thức cho biết chu vi hình quạt bằng cung (θ/360 × 2πr) cộng với hai bán kính, tính bằng cm.",
       "notation": "Chu vi hình quạt = độ dài cung + 2r = (θ/360) × 2πr + 2r",
       "caption": "Hình quạt 60° bán kính 6 có chu vi 2π + 12 cm. Số 12 đến từ hai cạnh thẳng. Nó không đến từ cung."
     },
     {
       "id": "r3",
       "kind": "maths.graph",
-      "body": "Góc của hình quạt là một phân số của một vòng đầy. Phân số đó nối góc với độ dài và với diện tích.",
+      "body": "Góc của hình quạt là một phân số của một vòng đầy. Phân số đó cho biết mối liên hệ giữa góc với độ dài và diện tích.",
       "notation": "60° / 360° = 1/6; 90° / 360° = 1/4; 180° / 360° = 1/2",
       "caption": "Phân số không có đơn vị. Nó nhân với độ dài hoặc diện tích của cả đường tròn mà không đổi giá trị của chúng. Đó là lý do một ý tưởng dùng được cho cả hai công thức."
     }
@@ -504,21 +504,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "The explanation, examples, practice, assessment, transfer task and retrieval prompts are original to OpenMind."
+      "note": "Phần giải thích, ví dụ, luyện tập, đánh giá, bài chuyển giao và câu hỏi ôn tập do OpenMind biên soạn."
     },
     {
       "sourceId": "curriculum-citation",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published curriculum for GCSE Mathematics, geometry and measures: arcs, sectors and circles.",
+      "attribution": "Phạm vi được trích dẫn theo chương trình Toán GCSE đã công bố, phần hình học và đo lường: cung, hình quạt và đường tròn.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-12",
       "method": "ai-assisted-then-edited"

@@ -74,7 +74,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "heading": "Hoàn thành bình phương và biệt thức trả lời các câu hỏi khác nhau",
       "paragraphs": [
-        "Việc hoàn thành bình phương sẽ viết lại phương trình bậc hai xung quanh điểm ngoặt của nó. Điểm ngoặt là điểm thấp nhất hoặc cao nhất trên đường cong. Lấy một nửa hệ số x. Bình phương nó. Cộng và trừ nó để giá trị không thay đổi. Bây giờ x² cộng sáu x cộng năm bằng x cộng three² trừ bốn. Dấu ngoặc hiển thị giá trị nhỏ nhất. Nó là âm bốn, tại x bằng âm ba. Điểm đó được gọi là đỉnh. tối đa là giá trị cao nhất. tối thiểu là thấp nhất. Sử dụng mẫu này khi câu hỏi yêu cầu mức tối đa hoặc tối thiểu. Nó cũng trả lời một câu hỏi mang tính bước ngoặt. Đường thẳng đứng đi qua đỉnh là trục đối xứng. Đường cong là hình ảnh phản chiếu ở mỗi bên.",
+        "Việc hoàn thành bình phương sẽ viết lại phương trình bậc hai xung quanh điểm ngoặt của nó. Điểm ngoặt là điểm thấp nhất hoặc cao nhất trên đường cong. Lấy một nửa hệ số x. Bình phương nó. Cộng và trừ nó để giá trị không thay đổi. Bây giờ x² cộng sáu x cộng năm bằng x cộng ba² trừ bốn. Dấu ngoặc hiển thị giá trị nhỏ nhất. Nó là âm bốn, tại x bằng âm ba. Điểm đó được gọi là đỉnh. tối đa là giá trị cao nhất. tối thiểu là thấp nhất. Sử dụng mẫu này khi câu hỏi yêu cầu mức tối đa hoặc tối thiểu. Nó cũng trả lời một câu hỏi mang tính bước ngoặt. Đường thẳng đứng đi qua đỉnh là trục đối xứng. Đường cong là hình ảnh phản chiếu ở mỗi bên.",
         "Biệt thức cho bạn biết có bao nhiêu nghiệm thực tồn tại. Bạn không cần phải tìm thấy chúng. Đó là b² trừ 4 a c, vẫn là số như trước. Căn bậc hai của một số là giá trị bình phương của nó. Giá trị dương cho hai nghiệm. Zero cho một nghiệm kép. Nghiệm kép là một giá trị được sử dụng hai lần. Giá trị âm không cho nghiệm thực. Đó là sự kiểm tra trên biểu đồ và hệ số hóa. Nó không phải là một sự thay thế cho một trong hai. Người học biết cả ba dạng có thể chọn dạng mà câu hỏi cần. Họ không phải sử dụng phương pháp duy nhất mà họ nhớ được."
       ]
     }
@@ -404,21 +404,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, bài luyện tập và đánh giá do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for algebra.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Toán GCSE đã công bố cho phần đại số.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-07",
       "method": "ai-assisted-then-edited"

@@ -8,8 +8,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: addition and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
+    "reference": "Matemáticas de GCSE, número: suma y métodos escritos",
+    "level": "De la etapa clave 2 a la etapa clave 3",
     "note": "El objetivo se formula de acuerdo con el contenido de la asignatura publicado; no se reproduce el texto de la especificación."
   },
   "declaredStatus": "draft",
@@ -145,7 +145,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "En una columna que llega a diez o más, diez unidades se intercambian por una unidad en la columna siguiente a la izquierda. En 47 + 25 las unidades suman 12. Doce unidades es una decena y dos unidades, así que escribe 2 en la columna de unidades y traslada la decena a la columna de decenas. La cantidad no ha cambiado; solo su forma escrita.",
+          "En una columna que llega a diez o más, se hace un intercambio de diez unidades por una unidad en la columna siguiente a la izquierda. En 47 + 25 las unidades suman 12. Doce unidades es una decena y dos unidades, así que escribe 2 en la columna de unidades y traslada la decena a la columna de decenas. La cantidad no ha cambiado; solo su forma escrita.",
           "El traslado debe entonces sumarse con las otras decenas. Dejarlo fuera pierde exactamente diez mientras el trabajo sigue pareciendo terminado. Una estimación rápida detecta ese tipo de error: 47 + 25 es aproximadamente 50 + 30 = 80, por lo que 72 tiene el tamaño correcto mientras que una respuesta con una decena perdida no lo tiene."
         ],
         "keyTerms": [

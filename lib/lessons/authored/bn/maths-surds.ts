@@ -10,7 +10,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE গণিত, সংখ্যা: surds, বর্গমূল সরলীকরণ, surds যোগ এবং গুণ করা, এবং হরকে যুক্তিযুক্ত করা",
+      "GCSE গণিত, সংখ্যা: করণী (surds), বর্গমূল সরলীকরণ, করণী যোগ ও গুণ এবং হরকে যুক্তিযুক্ত করা",
     level: "মূল পর্যায় 4 থেকে GCSE উচ্চতর",
     note:
       "GCSE গণিতের প্রকাশিত বিষয়বস্তু অনুযায়ী পরিধি উল্লেখ করা হয়েছে। সব ব্যাখ্যা, উদাহরণ, অনুশীলন, মূল্যায়ন এবং নির্ভুল ক্ষেত্রফলের প্রসঙ্গ-কার্য OpenMind-এর মৌলিক রচনা। কোনো সিলেবাস, পাঠ্যবই বা পরীক্ষার প্রশ্নের লেখা এখানে পুনরুৎপাদিত হয়নি।",
@@ -469,7 +469,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "ওপেনমাইন্ড পাঠ্যক্রম দল",
       role: "instructional author",
       authoredAt: "2026-11-11",
       method: "ai-assisted-then-edited",

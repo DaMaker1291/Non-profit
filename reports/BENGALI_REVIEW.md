@@ -56,3 +56,74 @@ A native Bengali-speaking teacher should read every row below, correct the regis
 - **English leaks fixed:** the base percentages notation no longer contains `15% of 40`; it reads `40-এর 15% = 6`. The limiting-reagent spelling is aligned to সীমিত বিকারক in the base lesson and the taught path.
 - **Checks run:** `npx tsc --noEmit`, `npm run verify`, `node scripts/lesson-audio-check.mjs` and `npm run build` passed. The local browser walk of all 24 Bengali lessons at desktop, phone and 320 px passed 72 of 72 runs with 0 errors: `lang="bn"`, `dir="ltr"`, Bengali labels, draft line, taught path, figures, and audio frames were present on each run, with no English leak or horizontal overflow. The live check against the production site is reported after deployment. A live ear and a teacher's reading remain the two open reviews.
 - **What is NOT done:** no native Bengali teacher has reviewed any lesson, word, figure label, feedback sentence or audio clip; no learner testing has been run; nobody has listened to the audio; the recorded audio is machine speech, not a human voice, and the draft status must stay until a teacher signs off.
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- অনুদৈর্ঘ্য তরঙ্গ
+- সংকোচন
+- প্রসারণ
+- মাধ্যম
+- কম্পাঙ্ক
+- তীক্ষ্ণতা
+- বিস্তার
+- প্রাবল্য
+- ডেসিবেল
+- প্রতিধ্বনি
+- স্থির তরঙ্গ
+- নিস্পন্দ বিন্দু
+- সুস্পন্দ বিন্দু
+- বৃত্তকলা
+- ব্যাসার্ধ
+- চাপ
+- পরিধি
+- চাপের দৈর্ঘ্য
+- অর্ধবৃত্ত
+- ব্যাস
+- বর্গ একক
+- কাজ
+- সরণ
+- জুল
+- ক্ষমতা
+- ওয়াট
+- গড় ক্ষমতা
+- দক্ষতা
+- দরকারি আউটপুট
+- মোট ইনপুট
+- স্থানীয় মান
+- কলাম
+- রূপান্তর
+- দ্রুত অনুমান
+- বিনিময়যোগ্য
+- সংযোজনশীল
+- অনুমান পদ্ধতি
+- বিয়োগ
+- পুরো পরিমাণ
+- অদলবদল
+- উল্টো
+- বিপরীত
+- ভাগ করে দেওয়া
+- দলবদ্ধকরণ
+- লিখিত পদ্ধতি
+- নিয়ে যাও
+- ভাজক
+- ভাজ্য
+- অনুপাত
+- অংশ
+- সম্পূর্ণ
+- সমতুল্য অনুপাত
+- সরলীকরণ
+- সবচেয়ে সরল আকার
+- বার মডেল
+- সরল সমানুপাত
+- সমানুপাতিক ধ্রুবক
+- একক হার
+- ব্যস্ত অনুপাত
+- ধ্রুবক গুণফল
+- কর্মী-দিন
+- সঠিকতা
+- নিকটতম
+- মাঝামাঝি
+- প্রচলিত নিয়ম
+- ঠিক মাঝখানে

@@ -9,7 +9,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Matemática GCSE, número: adição e métodos escritos",
-    "level": "Key Stage 2 a Key Stage 3",
+    "level": "Da etapa-chave 2 à etapa-chave 3",
     "note": "Objetivo redigido face ao conteúdo publicado da disciplina; não é reproduzido qualquer texto da especificação."
   },
   "declaredStatus": "draft",
@@ -149,7 +149,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
           "O transporte deve então ser somado com as outras dezenas. Deixá-lo de fora faz perder exatamente dez enquanto o trabalho continua a parecer acabado. Uma estimativa rápida deteta esse tipo de erro: 47 + 25 é cerca de 50 + 30 = 80, portanto 72 tem o tamanho correto enquanto uma resposta com uma dezena em falta não tem."
         ],
         "keyTerms": [
-          "transportar",
+          "transporte",
           "troca",
           "estimativa"
         ],
@@ -529,7 +529,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Equipa curricular OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

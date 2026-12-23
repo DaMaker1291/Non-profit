@@ -159,11 +159,11 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "w2",
-      "prompt": "A ካፖርት £48 ዋጋ 20% ቅናሽ በኋላ £48 ዋጋ. ቅናሽ በፊት ዋጋውን ያጠናቅቁ.",
+      "prompt": "አንድ ካፖርት £48 ዋጋ 20% ቅናሽ በኋላ £48 ዋጋ. ቅናሽ በፊት ዋጋውን ያጠናቅቁ.",
       "steps": [
         {
           "move": "48 ፓውንድ ምን ያህል እንደሆነ ስጥ። 20% ቅናሽ ካደረገ በኋላ ከዋናው ዋጋ 80% ነው.",
-          "why": "A 20% ቅናሽ 80% ይቀራል ስለዚህ የምርት ስም ዋጋው ኦሪጅናል ሳይሆን ኦሪጅናል ነው"
+          "why": "20% ቅናሽ 80% ይቀራል ስለዚህ የምርት ስም ዋጋው ኦሪጅናል ሳይሆን ኦሪጅናል ነው"
         },
         {
           "move": "አገናኙን እንደ ማባዣ ጻፍ.",
@@ -246,7 +246,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "answer": "£48, ምክንያቱም £36 75% ነው ኦሪጅናል እና 36 ÷ 0.75 = 48",
       "feedback": {
         "correct": "ቅናሽ የተደረገበት ዋጋ ከኦሪጂናል ጋር የሚመሳሰል በመሆኑ ክፍፍል ለውጡን ወደ ኋላ መለወጥ ችሏል።",
-        "incorrect": "A ሩብ ውጭ ሦስት ሩብ ይቀራል, ስለዚህ £36 የመጀመሪያው 75 በመቶ ነው እና 36 በ 0.75 በ 48 ነው."
+        "incorrect": "አንድ ሩብ ውጭ ሦስት ሩብ ይቀራል, ስለዚህ £36 የመጀመሪያው 75 በመቶ ነው እና 36 በ 0.75 በ 48 ነው."
       }
     }
   ],
@@ -336,14 +336,14 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "x3",
       "prompt": "80 በ 15% ይጨምሩ እና እርስዎ የተጠቀሙበትን ማባዣ ያብራሩ.",
-      "answer": "92. A 15% ጭማሪ 115% ን ከኦሪጂናል ይተዉታል፣ ስለሆነም ማባዣው 1.15 ነው፣ 80 ጊዜ 1.15 92. 15% ከ 80፣ ይህም 12 ነው፣ ማከል ተመሳሳይ ውጤት ያስገኛል።",
+      "answer": "92. 15% ጭማሪ 115% ን ከኦሪጂናል ይተዉታል፣ ስለሆነም ማባዣው 1.15 ነው፣ 80 ጊዜ 1.15 92. 15% ከ 80፣ ይህም 12 ነው፣ ማከል ተመሳሳይ ውጤት ያስገኛል።",
       "when": "month-later"
     }
   ],
   "summary": [
     "መቶኛ ድርሻ ነው። የክፍሉ መጠን በጠቅላላው መቶኛ ላይ ተወስኗል። ጠርጣሪው ሁልጊዜ 100.",
-    "A የአንድ መጠን መቶኛ በዚያ ድርሻ ጋር ማባዛት ነው.",
-    "A መቶኛ ለውጥ አንድ ማባዣ ነው. 1.2 20% ጭማሪ ለማግኘት. 0.8 20% መቀነስ ለማግኘት.",
+    "የአንድ መጠን መቶኛ በዚያ ድርሻ ጋር ማባዛት ነው.",
+    "የመቶኛ ለውጥ አንድ ማባዣ ነው. 1.2 20% ጭማሪ ለማግኘት. 0.8 20% መቀነስ ለማግኘት.",
     "አንድን ለውጥ ለመቀየር፣ በማባዛት ይከፋፍሉ፣ ተከታታይ ለውጦች ይባዛሉ። አያክሉም።"
   ],
   "accessibility": [
@@ -365,21 +365,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በቁጥር በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

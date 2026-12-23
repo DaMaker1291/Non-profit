@@ -6,9 +6,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: division, remainders and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Hisabati ya GCSE, namba: kugawanya, mabaki na mbinu za maandishi",
+    "level": "Hatua muhimu 2 hadi Hatua muhimu 3",
+    "note": "Lengo limeandikwa kwa kufuata maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -84,7 +84,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "ugawaji",
-          "uwekaji katika makundi",
+          "uwekaji makundi",
           "baki",
           "mgawo"
         ],
@@ -308,7 +308,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Mstatili wa mraba 156, uliokatwa katika safu nne sawa. Kila safu inashikilia mraba thelathini na tisa.",
+      "body": "Mstatili wa mraba 156, uliokatwa katika safu nne sawa. Picha inaonyesha kila safu ina mraba thelathini na tisa.",
       "notation": "4 × 39 = 156",
       "caption": "Picha inaonyesha kiungo cha kinyume. Safu nne za thelathini na tisa zinatengeneza 156 ambayo mgawanyiko ulianza nayo. Mgawanyiko na kuzidisha vinaelezea mstatili uleule kutoka maelekezo mawili."
     },
@@ -469,7 +469,10 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         "accepted": [
           "43 baki 5",
           "43 b 5",
-          "43b5"
+          "43b5",
+          "43 remainder 5",
+          "43 r 5",
+          "43r5"
         ]
       }
     }
@@ -531,15 +534,15 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Imeandikwa kwa ajili ya OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Maelezo yote, mifano, mazoezi na tathmini katika somo hili ni ya awali ya OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Wigo umetajwa kwa kufuata maudhui yaliyochapishwa ya hisabati ya GCSE kwa namba.",
       "reproduction": "none"
     }
   ],

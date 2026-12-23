@@ -8,8 +8,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Lissafi, rabo, proportion da rates na canji: bayanin rabo, sauƙaƙawa da rabon da suke daidai, raba adadi a cikin wani takamaiman rabo, da rabon da ke cikin mahallin",
-    "level": "Key Stage 3 zuwa GCSE Foundation",
+    "reference": "Lissafin GCSE, rabo, gwargwado da saurin canji: bayanin rabo, sauƙaƙawa da rabo daidai, raba adadi a cikin wani takamaiman rabo, da rabo a cikin mahallin",
+    "level": "Matakin farko 3 zuwa GCSE Foundation",
     "note": "An ambaci iyakoki bisa ga abubuwan da aka buga. Darasin yana kiyaye bangare-da-bangare da bangare-da-duka daban, kuma yana ɗaukar rabo a matsayin kwatar-kwata maimakon a matsayin juzu'i. Ba a sake buga wani takamaiman bayani ko littafin karatu ba."
   },
   "declaredStatus": "draft",
@@ -45,7 +45,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       {
         "id": "d2",
         "question": "Sauƙaƙe 15/20 kuma faɗi abin da kuka raba sassan biyu da shi.",
-        "answer": "3/4, bayan an raba numerator da denominator da 5. Darajar bata canza ba saboda an raba sassan biyu da lambar guda ɗaya.",
+        "answer": "3/4, bayan an raba lambar sama da lambar ƙasa da 5. Darajar bata canza ba saboda an raba sassan biyu da lambar guda ɗaya.",
         "targets": [
           "fractions"
         ]
@@ -76,12 +76,12 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "heading": "Rabo yana kwatanta sassa da sassa",
       "paragraphs": [
-        "Rabo yana sanya adadi biyu gefe da gefe, kamar 3 : 2. Yana nuna cewa akwai sassa uku na wani abu, kuma akwai sassa biyu na wani abu daban. Alamar raba biyu (colon) tana nuna kawai cewa ana kwatanta adadin ne. Hakan bay a nufin rabo (division), kuma bay a nufin sikelin ko raguwa (fraction). Rabo yana kirga adadin sassan kowane bangare. Bai taba bayyana girman kowane sashi ba. Don haka 3 : 2, da 6 : 4, da 30 : 20 duka sun nuna nauyi ko hadawa daya ce. Kowane iri yana da irin wannan tsari na uku zuwa biyu. Wani kwalbar ruwan 'ya'yan itace na iya cewa sashi daya na ruwan 'ya'yan itace zuwa sassa hudu na ruwa. Wannan rabo ne, kuma ba kashi daya bisa hudu (quarter) na ruwan 'ya'yan itace bane. Ruwan 'ya'yan itace yana tare da sassa hudu na ruwa a cikin abin sha.",
-        "Da zaran kana son kaso daga cikakken abin, ka fara hada sassan tare. Hadin 3 : 2 yana da sassa biyar gaba daya. Adadin farko shine 3/5 na hadin. Na biyu kuma shine 2/5 na shi. Rubuta 3/2 yana kwatanta sashi daya da wani sashin. Wannan ba kaso bane daga cikakken abin. Madadin haka, ka sanya kowane sashi a kan jimillar adadin sassan. Sassan biyu dole ne su haɗu su zama daya, saboda tare suna yin cikakken abu. Dubawa: 3/5 + 2/5 = 5/5 = 1. Ka hada sassan kowane rabo kafin ka rubuta sikelin (fraction). Wannan mataki shine inda mafi yawan kuskuren rabo ke faruwa. Masu koyo kan sanya sashi daya a kan wani sashin. Amfani da cikakken bayani mara daidai yana canza kowane kaso da ke biyo baya."
+        "Rabo yana sanya adadi biyu gefe da gefe, kamar 3 : 2. Yana nuna cewa akwai sassa uku na wani abu, kuma akwai sassa biyu na wani abu daban. Alamar raba biyu (colon) tana nuna kawai cewa ana kwatanta adadin ne. Hakan bay a nufin rabo, kuma bay a nufin sikelin ko raguwa. Rabo yana kirga adadin sassan kowane bangare. Bai taba bayyana girman kowane sashi ba. Don haka 3 : 2, da 6 : 4, da 30 : 20 duka sun nuna nauyi ko hadawa daya ce. Kowane iri yana da irin wannan tsari na uku zuwa biyu. Wani kwalbar ruwan 'ya'yan itace na iya cewa sashi daya na ruwan 'ya'yan itace zuwa sassa hudu na ruwa. Wannan rabo ne, kuma ba kashi daya bisa hudu na ruwan 'ya'yan itace bane. Ruwan 'ya'yan itace yana tare da sassa hudu na ruwa a cikin abin sha.",
+        "Da zaran kana son kaso daga cikakken abin, ka fara hada sassan tare. Hadin 3 : 2 yana da sassa biyar gaba daya. Adadin farko shine 3/5 na hadin. Na biyu kuma shine 2/5 na shi. Rubuta 3/2 yana kwatanta sashi daya da wani sashin. Wannan ba kaso bane daga cikakken abin. Madadin haka, ka sanya kowane sashi a kan jimillar adadin sassan. Sassan biyu dole ne su haɗu su zama daya, saboda tare suna yin cikakken abu. Dubawa: 3/5 + 2/5 = 5/5 = 1. Ka hada sassan kowane rabo kafin ka rubuta sikelin. Wannan mataki shine inda mafi yawan kuskuren rabo ke faruwa. Masu koyo kan sanya sashi daya a kan wani sashin. Amfani da cikakken bayani mara daidai yana canza kowane kaso da ke biyo baya."
       ],
       "taught": {
         "paragraphs": [
-          "Rabo yana sanya adadi biyu gefe da gefe, kamar 3 : 2. Yana nufin sassa uku na wani nau'i da sassa biyu na wani nau'in. Alamar colon tana kwatanta adadin; ba ta nufin rabo ko ma'anar wani yanki (fraction) ba. Saboda haka 3 : 2, 6 : 4 da 30 : 20 duk suna nufin gauraya daya ce.",
+          "Rabo yana sanya adadi biyu gefe da gefe, kamar 3 : 2. Yana nufin sassa uku na wani nau'i da sassa biyu na wani nau'in. Alamar colon tana kwatanta adadin; ba ta nufin rabo ko ma'anar wani yanki ba. Saboda haka 3 : 2, 6 : 4 da 30 : 20 duk suna nufin gauraya daya ce.",
           "Don rubuta kaso daga cikakken abu, a hada sassan farko. Gaurayar 3 : 2 tana da sassa biyar gaba daya, don haka adadin farko shine 3/5 na duka kuma na biyu shine 2/5. Rubuta 3/2 yana kwatanta wani sashi da dayan sashin ne, ba tare da duka ba. Dole ne kaso biyu su hadu su zama 1."
         ],
         "keyTerms": [
@@ -113,7 +113,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
           }
         ],
         "why": "A hada sassan: 1 + 4 = 5. Ruwan 'ya'yan itace sashi 1 ne daga cikin biyar, don haka kasonsa shine 1/5.",
-        "rule": "Rabo yana kwatanta sassa da sassa, don haka a hada sassan don samun cikakke kafin rubuta kaso a matsayin wani yanki (fraction).",
+        "rule": "Rabo yana kwatanta sassa da sassa, don haka a hada sassan don samun cikakke kafin rubuta kaso a matsayin wani yanki.",
         "formula": {
           "notation": "1 : 4 ruwan 'ya'yan itace : ruwa\nsassa = 1 + 4 = 5\nkason ruwan 'ya'yan itace = 1/5\nkason ruwa = 4/5\niddan an duba: 1/5 + 4/5 = 1",
           "meaning": "Rabo yana kirga sassa, don haka cikakke shine jimlar sassan. Kowane kaso shine adadin sashinsa a kan jimlar sassan.",
@@ -155,7 +155,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Ninka kowane sashe na rabo da lamba ɗaya yana kiyaye kwatancen. Idan aka fara daga 3 : 2, ninka sassan biyu da 4 yana ba da 12 : 8: adadin ya fi girma amma haɗin ɗaya ne. Don sauƙaƙa rabo, rarraba kowane sashe da lamba ɗaya da ke rarraba duka sassan, kamar 18 : 24, rarraba da 6 yana ba da 3 : 4. Rabon da yake cikin siffarsa mafi sauƙi ba shi da wata lamba cikakkiya da ta fi 1 da ke rarraba kowane sashe.",
+          "Ninka kowane sashe na rabo da lamba ɗaya yana kiyaye kwatancen. Idan aka fara daga 3 : 2, ninka sassan biyu da 4 yana ba da 12 : 8: adadin ya fi girma amma haɗin ɗaya ne. Don sauƙaƙa rabo, rarraba kowane sashe da lamba ɗaya da ke rarraba duka sassan, kamar 18 : 24, rarraba da 6 yana ba da 3 : 4. Rabon da yake cikin siffa mafi sauƙi ba shi da wata lamba cikakkiya da ta fi 1 da ke rarraba kowane sashe.",
           "Ƙara ko cire adadi ɗaya daga kowane sashe ba ya kiyaye rabon. Daga 3 : 2, ƙara 1 ga sassan biyu yana ba da 4 : 3, wanda haɗinsa ya bambanta; daga 6 : 4, cire 2 daga kowane yana ba da 4 : 2 = 2 : 1, shi ma ya bambanta. Ninka ko rarraba kowane sashe da lamba ɗaya wadda ba sifili ba ne kawai ke ba da rabon da ya yi daidai."
         ],
         "keyTerms": [
@@ -229,13 +229,13 @@ export const HAUSA_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Don raba adadi a cikin wani rabo (ratio), ƙara ɓangarorin don samun jimlar ɓangarorin, raba adadin da wannan jimlar don sanin darajar ɓangare ɗaya, sannan ka ninka da kowace ɓangare. Don 3 : 5, jimlar ita ce ɓangarori 8; rabon £80 yana ba da ɓangare ɗaya £10, sannan £30 da £50. Tabbatar cewa rabon da aka samu idan aka haɗa su sun dawo £80.",
-          "Wani tsarin kwatance da aka kira 'bar model' yana nuna wannan hanyar da akwatuna daidai, inda ake zana jimlar akwatuna kuma a inuwa (shade) don kowane rabo. Sauya raka'a kafin kwatantawa ko rabawa: 1.5 m : 50 cm yana zama 150 cm : 50 cm, wanda yake ba da 150 : 50 = 3 : 1. Barin mita tare da santimita yana kwatanta raka'a ne daban-daban. Hanyar tana ɗauka cewa kowane ɓangare yana da darajar raka'a iri ɗaya."
+          "Don raba adadi a cikin wani rabo, ƙara ɓangarorin don samun jimlar ɓangarorin, raba adadin da wannan jimlar don sanin darajar ɓangare ɗaya, sannan ka ninka da kowace ɓangare. Don 3 : 5, jimlar ita ce ɓangarori 8; rabon £80 yana ba da ɓangare ɗaya £10, sannan £30 da £50. Tabbatar cewa rabon da aka samu idan aka haɗa su sun dawo £80.",
+          "Wani tsarin kwatance da aka gina da akwatuna daidai yana nuna wannan hanyar, inda ake zana jimlar akwatuna kuma a yi inuwa don kowane rabo. Sauya raka'a kafin kwatantawa ko rabawa: 1.5 m : 50 cm yana zama 150 cm : 50 cm, wanda yake ba da 150 : 50 = 3 : 1. Barin mita tare da santimita yana kwatanta raka'a ne daban-daban. Hanyar tana ɗauka cewa kowane ɓangare yana da darajar raka'a iri ɗaya."
         ],
         "keyTerms": [
-          "raba (share)",
-          "tsarin kwatance (bar model)",
-          "raka'a (unit)"
+          "raba",
+          "tsarin kwatance",
+          "raka'a"
         ],
         "question": "Raba £80 a cikin rabon 3 : 5. Menene rabon?",
         "choices": [
@@ -265,7 +265,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
         "formula": {
           "notation": "£80 a cikin 3 : 5\nɓangarori = 3 + 5 = 8\nɓangare ɗaya = £80 ÷ 8 = £10\nrabon = 3 × £10 = £30 da 5 × £10 = £50\ntabbatarwa: £30 + £50 = £80\n1.5 m : 50 cm = 150 : 50 = 3 : 1",
           "meaning": "Ana raba adadin daidai gwargwado tsakanin jimlar ɓangarorin. Ana samar da kowane rabo ne daga adadin ɓangarorinsa.",
-          "example": "Wani 'bar model' da akwatuna takwas daidai yana nuna akwatuna uku don £30 da akwatuna biyar don £50. Kowane akwati darajarsa £10 ce."
+          "example": "Wani tsarin kwatance da akwatuna takwas daidai yana nuna akwatuna uku don £30 da akwatuna biyar don £50. Kowane akwati darajarsa £10 ce."
         },
         "quickGo": {
           "prompt": "Raba 45 a cikin rabon 4 : 5.",
@@ -300,7 +300,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Rabonsa na 3 : 2 yana kwatanta sassa uku da sassa biyu, wanda ke bada sassa biyar daidai a jimla. Rabon shine 3/5 da 2/5 na daukacin abu, ba 3/2 ko 2/3 ba.",
+      "body": "Rabonsa na 3 : 2 yana kwatanta sassa uku da sassa biyu, wanda yana nuna sassa biyar daidai a jimla. Rabon shine 3/5 da 2/5 na daukacin abu, ba 3/2 ko 2/3 ba.",
       "notation": "3 : 2   →   sassa 3 zuwa sassa 2   →   3 + 2 = sassa 5 a jimla   →   3/5 da 2/5 na daukacin abu",
       "caption": "Rabonsa na 3 : 2 yana da sassa biyar baki daya. Rabo na farko shine sassa uku daga cikin sassa biyar din. Rabo na biyu shine sassa biyu. Juzu'in daukacin shine 3/5 da 2/5. Ba 3/2 da 2/3 bane."
     },

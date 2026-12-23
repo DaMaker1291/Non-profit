@@ -76,7 +76,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Lambar ƙasa ɗaya tana canza suna, ba adadi ba",
       paragraphs: [
-        "Ka ninka sama da ƙasa da lamba ɗaya. Girman da adadin suna canzawa tare. Darajar ba ta canzawa. Kashi ɗaya cikin uku yana zama kashi huɗu cikin goma sha biyu idan ka ninka lambobin biyu da huɗu. Ƙananan ɓangarorin sun fi girmansu sau huɗu ƙanƙanta. Adadinsu kuma ya ninka sau huɗu. Kashi ɗaya cikin huɗu yana zama kashi uku cikin goma sha biyu idan ka ninka duka lambobin da uku. Yanzu juzu'in biyu suna ƙidaya goma sha biyu. Wannan lambar ƙasa ɗaya da suke raba shi ake kira lambar ƙasa ɗaya (common denominator).",
+        "Ka ninka sama da ƙasa da lamba ɗaya. Girman da adadin suna canzawa tare. Darajar ba ta canzawa. Kashi ɗaya cikin uku yana zama kashi huɗu cikin goma sha biyu idan ka ninka lambobin biyu da huɗu. Ƙananan ɓangarorin sun fi girmansu sau huɗu ƙanƙanta. Adadinsu kuma ya ninka sau huɗu. Kashi ɗaya cikin huɗu yana zama kashi uku cikin goma sha biyu idan ka ninka duka lambobin da uku. Yanzu juzu'in biyu suna ƙidaya goma sha biyu. Wannan lambar ƙasa ɗaya da suke raba shi ake kira lambar ƙasa ɗaya.",
         "Kowane ninkin lamba da ya zama na kowa zai yi aiki. Ƙaramin ninkin lamba na kowa yana sa adadi ya kasance ƙanana. Shi ne ƙaramin lambar da lambobin ƙasa biyu suke rabawa daidai. Goma sha biyu na aiki da uku da huɗu. Ashirin da huɗu ma na aiki, amma dole a sauƙaƙe a ƙarshe. Ɗebewa na buƙatar irin wannan sake rubutawa. Cire adadin ɓangarori yana buƙatar girman ɓangarorin ya daidaita. Kada ka taɓa haɗa lambobin ƙasa tare. Haɗa girma biyu yana ƙirƙirar girman da ba na kowane juzu'i ba.",
       ],
     },
@@ -84,7 +84,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       heading: "Ninkawa na nufin na; rabawa na nufin nawa ne suka shiga",
       paragraphs: [
         "Kashi biyu cikin uku na kashi uku cikin biyar yana nufin ɓangare na ɓangare. Dukansu juzu'ai ne da suka fi ƙasa da ɗaya, don haka amsar dole ta fi kowane ɗaya ƙanƙanta. Ka ninka adadin, ka kuma ninka girman. Kashi shida cikin goma sha biyar yana sauƙaƙewa zuwa kashi biyu cikin biyar. Hoton shi ne murabba'i da aka raba zuwa ginshiƙai biyar da layuka uku. An yi inuwa a ginshiƙai biyu da layuka uku. Haɗuwar ita ce kashi shida cikin goma sha biyar. Karanta shi a matsayin 'na' yana nuna dalilin da ya sa amsar na iya zama ƙanƙanta. Rabin rabi kashi ɗaya cikin huɗu ne, ba ɗaya ba. Ƙa'idar tana da sharadi. Idan ɗaya daga cikin abubuwan ninkawa ya fi ɗaya, sakamakon ya fi ɗayan girma. Kashi uku cikin biyu sau kashi takwas cikin uku huɗu ne. Huɗu ya fi kashi takwas cikin uku girma. Kashi uku cikin biyu yana nufin guda ɗaya da rabi, ba ɓangare ba.",
-        "Rabawa tana yin tambaya dabam. Nawa ne na mai rabawa zai shiga cikin abin da ake rabawa? Kashi biyu cikin uku a raba da kashi ɗaya cikin shida yana tambaya nawa ne kashi ɗaya cikin shida za su shiga cikin kashi biyu cikin uku. Amsar huɗu ce, domin kashi biyu cikin uku kashi huɗu cikin shida ne. Shi ya sa juya juzu'i na biyu a ninka yana ba da adadi ɗaya. Juya shi ake kira ninkawa da juzu'in juyawa (reciprocal). Ninka da shida bisa ɗaya yana ƙidaya shida kai tsaye. Rabawa da juzu'i da ya fi ƙasa da ɗaya tana ba da amsa da ta fi abin da ake rabawa girma. Ka duba haka kafin ka amince da lissafin.",
+        "Rabawa tana yin tambaya dabam. Nawa ne na mai rabawa zai shiga cikin abin da ake rabawa? Kashi biyu cikin uku a raba da kashi ɗaya cikin shida yana tambaya nawa ne kashi ɗaya cikin shida za su shiga cikin kashi biyu cikin uku. Amsar huɗu ce, domin kashi biyu cikin uku kashi huɗu cikin shida ne. Shi ya sa juya juzu'i na biyu a ninka yana ba da adadi ɗaya. Juya shi ake kira ninkawa da juzu'in juyawa. Ninka da shida bisa ɗaya yana ƙidaya shida kai tsaye. Rabawa da juzu'i da ya fi ƙasa da ɗaya tana ba da amsa da ta fi abin da ake rabawa girma. Ka duba haka kafin ka amince da lissafin.",
       ],
     },
     {
@@ -567,14 +567,14 @@ export const HAUSA_LESSON: AuthoredLesson = {
       sourceId: "gcse-mathematics-subject-content",
       basis: "curriculum-citation",
       licence: "official-reference",
-      attribution: "An ambaci iyakar abin da aka wallafa na GCSE mathematics subject content na lambobi.",
+      attribution: "An ambaci iyakar abin da aka wallafa na kayan karatun lissafin GCSE na lambobi.",
       reproduction: "none",
     },
   ],
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

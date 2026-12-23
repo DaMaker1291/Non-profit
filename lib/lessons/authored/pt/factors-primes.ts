@@ -6,6 +6,14 @@ import { MATHS_FACTORS_PRIMES as EN } from "../factors-primes";
 // lusófona aparecem uma vez entre parênteses.
 export const PORTUGUESE_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "Equipa curricular OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "BNCC e Aprendizagens Essenciais: números primos, divisores, múltiplos, MDC, MMC e fatoração em primos",
     level: "Anos finais do ensino fundamental ao início do ensino médio",

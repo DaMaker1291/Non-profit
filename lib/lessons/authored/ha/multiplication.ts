@@ -75,22 +75,22 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Ninkawa tana haɗa ƙungiyoyi daidai gwargwado",
       paragraphs: [
-        "Ninkawa hanya ce mai sauri ta haɗa ƙungiyoyi daidai gwargwado. Ƙungiyoyi huɗu na uku suna yin goma sha biyu. Kowace ƙungiya tana ɗauke da adadi ɗaya. Maimaita tarawa yana ba da wannan jimlar a nan. Uku da uku da uku da uku suna yin goma sha biyu. Bakwai zai amsa huɗu da uku maimakon. Wannan tambaya ce dabam. Jerin gida (array) wani hoto ne na wannan abu. Ka yi tunanin layuka huɗu da kujeru uku a kowane layi. Samfurin shi ne adadin kujerun duka. A nan samfurin goma sha biyu ne.",
-        "Tebirin ninkawa yana adana waɗannan gaskiyar. Sanin cewa shida bakwai suna yin arba'in da biyu yana adana lokaci a gaba. Za ka iya raba lamba, kimantawa da lura da tsari cikin sauri. Ba za ka sake gina kowane samfur daga farko ba. Gaskiyar da ka haddace tana sakin hankalinka don hanyar rubutu. Maɓallan lamba (factors) su ne lambobin da kake ninkawa tare. A cikin huɗu ninki uku, maɓallan su ne huɗu da uku. Juya tsarinsu ba ya canza amsar. Wannan ake kira ka'idar juye-juye (commutative law).",
+        "Ninkawa hanya ce mai sauri ta haɗa ƙungiyoyi daidai gwargwado. Ƙungiyoyi huɗu na uku suna yin goma sha biyu. Kowace ƙungiya tana ɗauke da adadi ɗaya. Maimaita tarawa yana ba da wannan jimlar a nan. Uku da uku da uku da uku suna yin goma sha biyu. Bakwai zai amsa huɗu da uku maimakon. Wannan tambaya ce dabam. Jerin gida wani hoto ne na wannan abu. Ka yi tunanin layuka huɗu da kujeru uku a kowane layi. Samfurin shi ne adadin kujerun duka. A nan samfurin goma sha biyu ne.",
+        "Tebirin ninkawa yana adana waɗannan gaskiyar. Sanin cewa shida bakwai suna yin arba'in da biyu yana adana lokaci a gaba. Za ka iya raba lamba, kimantawa da lura da tsari cikin sauri. Ba za ka sake gina kowane samfur daga farko ba. Gaskiyar da ka haddace tana sakin hankalinka don hanyar rubutu. Maɓallan lamba su ne lambobin da kake ninkawa tare. A cikin huɗu ninki uku, maɓallan su ne huɗu da uku. Juya tsarinsu ba ya canza amsar. Wannan ake kira ka'idar juye-juye.",
       ],
     },
     {
       heading: "Raba bisa darajar wuri",
       paragraphs: [
-        "Ashirin da uku ninki huɗu yana da wahala da farko. Ashirin da uku ba gaskiyar da tebirin ya haddace ba ce. Don haka raba ta zuwa ashirin da uku. Rarrabawa yana nufin raba bisa darajar wuri. Ƙungiyoyi huɗu na ashirin suna yin tamanin. Ƙungiyoyi huɗu na uku suna yin goma sha biyu. Tamanin da goma sha biyu suna yin casa'in da biyu. Rarrabawar daidai ce domin sassan suna komawa zuwa ashirin da uku. Kowane ɓangare yana samun mai ninka ɗaya, huɗu. Ka'idar rarrabawa (distributive law) tana ba da hujjar wannan mataki.",
-        "Hanyar jadawali (grid method) tana zana wannan rarrabuwar a matsayin murabba'i. Ka yi tunanin murabba'in tsayinsa ashirin da uku da faɗinsa huɗu, an yanke shi biyu. Ɗaya daga cikin ɓangarorin ashirin ya faɗa huɗu, yana ɗaukar tamanin. Ɗayan kuma uku ya faɗa huɗu, yana ɗaukar goma sha biyu. Haɗa ɓangarorin biyu zai ba ka casa'in da biyu. Gajeren ninkawa yana rubuta wannan aiki a gida. Idan huɗu uku sun yi goma sha biyu, goma sha biyun ya cika gidan ɗaya. Goma ɗaya suna zama goma ɗaya, don haka ana ɗaukar ɗaya. Sannan ana ƙara wannan goma a gidan goma. Ɗauka yana aiki domin goma ɗaya suna daidai da goma ɗaya. Musanya ne, ba sihiri ba. Hanyar jadawali tana ɗauka cewa kowace lamba tana riƙe darajar wurinta. Wannan ɗauka tana ɗaukar ashirin a matsayin goma biyu, ba kamar lamba biyu kawai ba.",
+        "Ashirin da uku ninki huɗu yana da wahala da farko. Ashirin da uku ba gaskiyar da tebirin ya haddace ba ce. Don haka raba ta zuwa ashirin da uku. Rarrabawa yana nufin raba bisa darajar wuri. Ƙungiyoyi huɗu na ashirin suna yin tamanin. Ƙungiyoyi huɗu na uku suna yin goma sha biyu. Tamanin da goma sha biyu suna yin casa'in da biyu. Rarrabawar daidai ce domin sassan suna komawa zuwa ashirin da uku. Kowane ɓangare yana samun mai ninka ɗaya, huɗu. Ka'idar rarrabawa tana ba da hujjar wannan mataki.",
+        "Hanyar jadawali tana zana wannan rarrabuwar a matsayin murabba'i. Ka yi tunanin murabba'in tsayinsa ashirin da uku da faɗinsa huɗu, an yanke shi biyu. Ɗaya daga cikin ɓangarorin ashirin ya faɗa huɗu, yana ɗaukar tamanin. Ɗayan kuma uku ya faɗa huɗu, yana ɗaukar goma sha biyu. Haɗa ɓangarorin biyu zai ba ka casa'in da biyu. Gajeren ninkawa yana rubuta wannan aiki a gida. Idan huɗu uku sun yi goma sha biyu, goma sha biyun ya cika gidan ɗaya. Goma ɗaya suna zama goma ɗaya, don haka ana ɗaukar ɗaya. Sannan ana ƙara wannan goma a gidan goma. Ɗauka yana aiki domin goma ɗaya suna daidai da goma ɗaya. Musanya ne, ba sihiri ba. Hanyar jadawali tana ɗauka cewa kowace lamba tana riƙe darajar wurinta. Wannan ɗauka tana ɗaukar ashirin a matsayin goma biyu, ba kamar lamba biyu kawai ba.",
       ],
     },
     {
       heading: "Samfurin ɓangare na biyu yana motsawa gida ɗaya zuwa hagu",
       paragraphs: [
         "Yanzu ka ninka ashirin da uku da goma sha huɗu. Ka yi tunanin layuka goma sha huɗu na kujeru ashirin da uku. Yanke layukan goma sha huɗu zuwa layuka goma da layuka huɗu. Layuka goma na ashirin da uku suna yin ɗari biyu da talatin. Layuka huɗu suna yin casa'in da biyu, kamar dā. Haɗa sassan: ɗari biyu da talatin da casa'in da biyu suna yin ɗari uku da ashirin da biyu. Waɗannan ɓangarorin biyu su ne samfuran ɓangare. 1 a cikin goma sha huɗu yana da darajar goma, ba ɗaya ba. Shi ya sa samfurin ɓangare na biyu yake motsawa gida ɗaya zuwa hagu. Rubuta ashirin da uku ba tare da motsi ba shi ne kuskuren da aka saba. Yana ɗaukar goma a matsayin ɗaya.",
-        "Cikakken jadawali na ashirin da uku da goma sha huɗu yana nuna ɓangarori huɗu. Su ne goma da ashirin, goma da uku, huɗu da ashirin, da huɗu da uku. Darajarsu ita ce ɗari biyu, talatin, tamanin da goma sha biyu. Jimlar kuma ita ce ɗari uku da ashirin da biyu. Tsarin maɓallan ba ya canza samfurin. Takwas ninki biyar yana daidai da biyar ninki takwas, dukkansu arba'in. Samfurin yanki (area model) yana ɗauka cewa ɓangarorin suna riƙe tsayin da ba ya canzawa. Yana kuma ɗauka cewa ɓangarorin sun yi daidai ba gibi ba kuma ba a binne juna ba.",
+        "Cikakken jadawali na ashirin da uku da goma sha huɗu yana nuna ɓangarori huɗu. Su ne goma da ashirin, goma da uku, huɗu da ashirin, da huɗu da uku. Darajarsu ita ce ɗari biyu, talatin, tamanin da goma sha biyu. Jimlar kuma ita ce ɗari uku da ashirin da biyu. Tsarin maɓallan ba ya canza samfurin. Takwas ninki biyar yana daidai da biyar ninki takwas, dukkansu arba'in. Samfurin yanki yana ɗauka cewa ɓangarorin suna riƙe tsayin da ba ya canzawa. Yana kuma ɗauka cewa ɓangarorin sun yi daidai ba gibi ba kuma ba a binne juna ba.",
       ],
     },
     {
@@ -207,7 +207,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "m2",
       belief: "Ninkawa koyaushe tana sa lamba ta zama babba. Don haka samfurin dole ya fi maɓallan biyu girma.",
       whyItFails:
-        "Ninkawa tana ƙara adadi ne kawai idan mai ninkan ya fi ɗaya. Rabin rabi shine rubu'i. Don haka 0.5 ninki 0.5 shine 0.25. Wannan ya fi kowane ɓangare ƙanƙanta. Maɓalli (factor) ɗaya ne daga cikin lambobin da kake ninkawa. Ɗalibin da yake tunanin haka yana karɓar digon da aka sanya a waje mara kyau. 2.5 ya dace da hasashe. 0.25 bai dace ba.",
+        "Ninkawa tana ƙara adadi ne kawai idan mai ninkan ya fi ɗaya. Rabin rabi shine rubu'i. Don haka 0.5 ninki 0.5 shine 0.25. Wannan ya fi kowane ɓangare ƙanƙanta. Maɓalli ɗaya ne daga cikin lambobin da kake ninkawa. Ɗalibin da yake tunanin haka yana karɓar digon da aka sanya a waje mara kyau. 2.5 ya dace da hasashe. 0.25 bai dace ba.",
       correction:
         "Yi hasashen girman kafin ka lissafta. Biyu bisa goma na uku bisa goma dole ya fi uku bisa goma ƙanƙanta. Idan lambobin sun ba da amsa babba, digon yana waje mara kyau. Hasashen zai kama shi.",
       contrast: {
@@ -378,14 +378,14 @@ export const HAUSA_LESSON: AuthoredLesson = {
       sourceId: "gcse-mathematics-subject-content",
       basis: "curriculum-citation",
       licence: "official-reference",
-      attribution: "An ambaci iyakar abin da za a koyar bisa abin da aka buga na GCSE mathematics subject content for number.",
+      attribution: "An ambaci iyakar abin da za a koyar bisa abin da aka buga na kayan karatun lissafin GCSE don lamba.",
       reproduction: "none",
     },
   ],
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

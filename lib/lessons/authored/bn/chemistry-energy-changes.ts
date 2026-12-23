@@ -475,7 +475,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "ওপেনমাইন্ড পাঠ্যক্রম দল",
       role: "instructional author",
       authoredAt: "2026-11-10",
       method: "ai-assisted-then-edited",

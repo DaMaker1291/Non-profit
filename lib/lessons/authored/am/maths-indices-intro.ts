@@ -123,7 +123,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "kind": "maths.expression",
       "body": "ስዕሉ የ2 ኃይሎችን ዝርዝር ያሳያል፤ 2⁵ = 32 እና 2⁰ = 1 ነው። እያንዳንዱ ኃይል ወይም ደረጃ ቀዳሚውን በ2 በማካፈል ይገኛል፤ አሉታዊ ደረጃ እንደ ክፍልፋይ ይጻፋል።",
       "notation": "2⁵ 32 · 2⁴ 16 · 2³ 8 · 2² 4 · 2¹ 2 · 2⁰ 1 · 2⁻¹ 1/2 · 2⁻² 1/4 · እያንዳንዱ ቃል በፊት ያለው በ2 የተከፈለ ነው።",
-      "caption": "እያንዳንዱ እርምጃ በ 2 ይከፋፈላል። 2¹ ን ማለፍ 2⁰ = 1 ን ያስገድዳል። ከዚያ 2⁻¹ = 1/2 እና 2⁻² = 1/4። እሴቶቹ አዎንታዊ ሆነው ይቆያሉ። መረጃ ጠቋሚው ብቻ አሉታዊ ይሆናል። A አሉታዊ መረጃ ጠቋሚዎች አሉታዊ ቁጥር ሳይሆን ክፍፍል ይመዘግባሉ።"
+      "caption": "እያንዳንዱ እርምጃ በ 2 ይከፋፈላል። 2¹ ን ማለፍ 2⁰ = 1 ን ያስገድዳል። ከዚያ 2⁻¹ = 1/2 እና 2⁻² = 1/4። እሴቶቹ አዎንታዊ ሆነው ይቆያሉ። መረጃ ጠቋሚው ብቻ አሉታዊ ይሆናል። አሉታዊ መረጃ ጠቋሚዎች አሉታዊ ቁጥር ሳይሆን ክፍፍል ይመዘግባሉ።"
     },
     {
       "id": "r3",
@@ -214,8 +214,8 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "a⁻² አሉታዊ ቁጥር ነው, ምክንያቱም መረጃ ጠቋሚው አሉታዊ ነው.",
-      "whyItFails": "የ ኢንዴክስ ምልክት ክፍፍል ይመዝግባል። የዋጋውን ምልክት አያዘጋጅም። የ 2 ዎቹን ዝቅተኛ ኃይሎች ይቀጥሉ። 2⁰ = 1፣ 2⁻¹ = 1/2 እና 2⁻² = 1/4። ሁሉም አዎንታዊ ናቸው። A አሉታዊ ኢንዴክስ ኃይሉን ከቁረቱን አሞሌ በታች ይንቀሳቀሳል። ስለዚህ a⁻² = 1/a²። ለአዎንታዊ መሠረት።",
-      "correction": "አንድ አሉታዊ ጠቋሚ ከሥራው በፊት እንደ ግብረመልስ እንደገና ይጻፉ. ደንቡ a⁻ⁿ = 1/aⁿ ነው. ከዚያም ምልክቱን ከቁምፊው ሳይሆን ከመሠረቱ ይውሰዱ. A አሉታዊ መሠረት ወደ አንድ እኩል ኃይል አዎንታዊ ነው. ይህ ስለ መሠረቱ የተለየ ደንብ ነው.",
+      "whyItFails": "የ ኢንዴክስ ምልክት ክፍፍል ይመዝግባል። የዋጋውን ምልክት አያዘጋጅም። የ 2 ዎቹን ዝቅተኛ ኃይሎች ይቀጥሉ። 2⁰ = 1፣ 2⁻¹ = 1/2 እና 2⁻² = 1/4። ሁሉም አዎንታዊ ናቸው። አሉታዊ ኢንዴክስ ኃይሉን ከቁረቱን አሞሌ በታች ይንቀሳቀሳል። ስለዚህ a⁻² = 1/a²። ለአዎንታዊ መሠረት።",
+      "correction": "አንድ አሉታዊ ጠቋሚ ከሥራው በፊት እንደ ግብረመልስ እንደገና ይጻፉ. ደንቡ a⁻ⁿ = 1/aⁿ ነው. ከዚያም ምልክቱን ከቁምፊው ሳይሆን ከመሠረቱ ይውሰዱ. አሉታዊ መሠረት ወደ አንድ እኩል ኃይል አዎንታዊ ነው. ይህ ስለ መሠረቱ የተለየ ደንብ ነው.",
       "contrast": {
         "wrong": "2⁻² = −4፣ ምክንያቱም መረጃው አሉታዊ ነው",
         "right": "2⁻² = 1/2² = 1/4፣ ይህም አዎንታዊ ነው"
@@ -335,7 +335,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "x2",
       "prompt": "7⁰ ምንድን ነው, እና ለምን 0 አይደለም?",
-      "answer": "7⁰ = 1 7ⁿ 7ⁿ 7ⁿ⁻ⁿ = 7⁰ 7⁰ 7ⁿ⁻ⁿ = 7⁰ ZQQ3QZ ZxQ1Q1QZ 1 7ⁿ 7ⁿ ZQ3Q3QZ Z7ⁿZ ZXQ5q5QZ ZXq6Q6QZ Z XQ6Q7QZ Z XXQ6Q7Qz ZXQ6Q6QZZ ZXq6q7QZ ZXq5Q6Q6Q6Q7Q ZXQ6Q7Z ZXQ6q6Q6Q6Z ZXQ6XQ6Q6ZZ = ZXq6XQ7QZZ ZXXQ6Q7XZ ZXQ6x7Q7QZ ZZ ZXQ6YZ ZXQ6 Q7Q6Q6Q1Z ZXQ6",
+      "answer": "7⁰ = 1። 7ⁿ ን በ7ⁿ ሲካፈል 7ⁿ⁻ⁿ = 7⁰ ይሰጣል፤ ዜሮ ያልሆነ ቁጥር በራሱ ሲካፈል 1 ነው። እሴቱ 0 አይደለም ምክንያቱም ኢንዴክሱ ቅጂዎችን ይቆጥራል፤ ዜሮ ቅጂዎች የማባዛት ማንነትን 1 ይተዋሉ እንጂ ምንም አይደለም።",
       "when": "week-later"
     },
     {
@@ -350,7 +350,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     "አንድን መሠረት የማባዛት ኃይል መረጃ ጠቋሚዎችን ይጨምራል፣ መከፋፈል ይቀነሳቸዋል፣ አንድ ኃይል ኃይል ያባዛቸዋል፣ የተለያዩ መሰረቶች ሊጣመሩ አይችሉም።",
     "a⁰ = 1 ለ a ≠ 0, ምክንያቱም ÷ = 1. እና a⁻ⁿ = 1/aⁿ. ስለዚህ አሉታዊ ጠቋሚ ማለት ግብረመልስ ማለት ነው. ይህ አሉታዊ ዋጋ ማለት አይደለም.",
     "aᵐ⁄ⁿ = (ⁿ√a)ᵐ. ጠርዝ ነው. የቁጥር ኃይል ነው. ስለዚህ 27²⁄³ = 9.",
-    "A ኃይል ብቻ መሠረት ነው የሚሆነው. 2x³ = 2 × x³, ሳለ (2x)³ = 8x³. አንድ ሕግ ጥርጣሬ ከሆነ, አንድ ትንሽ ቁጥር ያስገቡ. ከዚያም ሁለቱም ጎኖች ይሰራሉ."
+    "ኃይል ብቻ መሠረት ነው የሚሆነው. 2x³ = 2 × x³, ሳለ (2x)³ = 8x³. አንድ ሕግ ጥርጣሬ ከሆነ, አንድ ትንሽ ቁጥር ያስገቡ. ከዚያም ሁለቱም ጎኖች ይሰራሉ."
   ],
   "accessibility": [
     {
@@ -379,21 +379,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice, assessment and the rumour-spreading transfer are original to OpenMind."
+      "note": "ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶች፣ ግምገማና የወሬ ማስፋፊያ ማስተላለፊያ የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number: integer and fractional indices.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በቁጥር፦ ሙሉና ክፍልፋይ ኢንዴክሶች በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-09",
       "method": "ai-assisted-then-edited"

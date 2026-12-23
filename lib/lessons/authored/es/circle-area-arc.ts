@@ -8,7 +8,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Matemáticas de GCSE, geometría y medidas: arcos, sectores y círculos",
-    level: "Educación Secundaria Obligatoria (Key Stage 4)",
+    level: "Educación Secundaria Obligatoria (etapa clave 4)",
     note:
       "El alcance cita el contenido publicado de Matemáticas de GCSE sobre círculos, arcos y sectores. Los ejemplos son originales.",
   },
@@ -98,7 +98,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         rule: "Un sector ocupa θ/360 del círculo completo, así que su área es θ/360 de πr² y su arco es θ/360 de 2πr.",
         formula: {
           notation:
-            "fraction = θ/360\narc length = (θ/360) × 2πr\nsector area = (θ/360) × πr²\nθ = 60°, r = 6: fraction 1/6, arc (1/6) × 12π = 2π, area (1/6) × 36π = 6π",
+            "fracción = θ/360\nlongitud del arco = (θ/360) × 2πr\nárea del sector = (θ/360) × πr²\nθ = 60°, r = 6: fracción 1/6, arco (1/6) × 12π = 2π, área (1/6) × 36π = 6π",
           meaning:
             "La fracción del ángulo multiplica la circunferencia completa para dar el arco, y multiplica el área completa para dar el área del sector.",
           example:
@@ -173,7 +173,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         rule: "El perímetro de un sector es su longitud de arco más los dos radios, no el arco solo.",
         formula: {
           notation:
-            "perimeter of sector = arc + 2r\narc for θ = 60°, r = 6: (1/6) × 12π = 2π cm\nperimeter = 2π + 12 cm ≈ 18.28 cm\nsemicircle: arc πr + diameter 2r\nfull circle: 2πr only",
+            "perímetro del sector = arco + 2r\narco para θ = 60°, r = 6: (1/6) × 12π = 2π cm\nperímetro = 2π + 12 cm ≈ 18.28 cm\nsemicírculo: arco πr + diámetro 2r\ncírculo completo: solo 2πr",
           meaning:
             "Los dos radios rectos cierran la porción, así que forman parte de su perímetro. Un círculo completo no tiene esos lados rectos.",
           example:
@@ -248,7 +248,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         rule: "Comprueba que el área de un sector es menor que πr², que su arco es menor que 2πr y que las unidades de la respuesta corresponden a área (unidades cuadradas) o a longitud.",
         formula: {
           notation:
-            "check: sector area < πr², arc < 2πr\nr = 6, θ = 60°: arc 2π cm, area 6π cm²\narea units: cm²\narc and perimeter units: cm\n300° sector area = (5/6)πr² < πr²",
+            "comprobación: área del sector < πr², arco < 2πr\nr = 6, θ = 60°: arco 2π cm, área 6π cm²\nunidades de área: cm²\nunidades de arco y perímetro: cm\nárea del sector de 300° = (5/6)πr² < πr²",
           meaning:
             "Un sector siempre es parte de su círculo, así que tanto su área como su arco deben ser menores que los del círculo completo. Las unidades muestran si una respuesta es un área o una longitud.",
           example:
@@ -289,7 +289,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "r es el radio en cm; θ es el ángulo del sector en grados; π es pi, la razón del círculo, sin unidad. Las fórmulas dan θ/360 de πr² (r al cuadrado, r × r) para el área y 2πr para la longitud del arco.",
+        "r es el radio en cm; θ es el ángulo del sector en grados; π es pi, razón del círculo, sin unidad. Las fórmulas dicen que el área es θ/360 de πr² (r al cuadrado) y el arco es 2πr.",
       notation:
         "Área del sector = (θ/360) × πr²\nLongitud del arco = (θ/360) × 2πr",
       caption:
@@ -309,7 +309,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "El ángulo de un sector es una fracción de una vuelta completa. Esa fracción relaciona el ángulo con la longitud y con el área.",
+        "La fórmula dice que el ángulo de un sector es una fracción de una vuelta completa. Esa fracción relaciona el ángulo con la longitud y con el área.",
       notation: "60° / 360° = 1/6; 90° / 360° = 1/4; 180° / 360° = 1/2",
       caption:
         "La fracción no tiene unidades. Multiplica la longitud o el área del círculo completo sin cambiar su valor. Por eso una sola idea cubre las dos fórmulas.",
@@ -366,8 +366,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
       correction:
         "Decide qué pide la pregunta. Pide o una distancia alrededor del borde o una superficie interior. Usa 2πr para el arco y πr² para el área. Después pon las unidades correctas.",
       contrast: {
-        wrong: "Sector area = (60/360) × 2π × 6 = 2π cm",
-        right: "Sector area = (60/360) × π × 6² = 6π cm²",
+        wrong: "Área del sector = (60/360) × 2π × 6 = 2π cm",
+        right: "Área del sector = (60/360) × π × 6² = 6π cm²",
       },
     },
     {
@@ -378,8 +378,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
       correction:
         "Suma el arco a 2r. Un sector de 60° y radio 6 tiene perímetro 2π + 12 cm. No es 2π cm.",
       contrast: {
-        wrong: "Perimeter = 2π cm",
-        right: "Perimeter = 2π + 12 cm",
+        wrong: "Perímetro = 2π cm",
+        right: "Perímetro = 2π + 12 cm",
       },
     },
   ],
@@ -547,7 +547,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Equipo curricular de OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

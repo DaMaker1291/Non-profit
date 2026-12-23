@@ -212,7 +212,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
         },
         {
           "move": "0.12 ለማድረግ ነጥብ ይጫኑ. ከዚያም በፋክተሮች ላይ መጠን ይፈትሹ.",
-          "why": "ከ 4 አሥረኛዎቹ 3ኛው ክፍል 0.4 ትንሽ ክፍል መሆን አለበት። 0.12 ከግማሽ ያነሰ ነው። A የተሳሳተ ነጥብ 1.2ን ይሰጣል፣ ይህም ከሁለቱም ምክንያቶች ይበልጣል። ይህ የማይቻል ነው።"
+          "why": "ከ 4 አሥረኛዎቹ 3ኛው ክፍል 0.4 ትንሽ ክፍል መሆን አለበት። 0.12 ከግማሽ ያነሰ ነው። የተሳሳተ ነጥብ 1.2ን ይሰጣል፣ ይህም ከሁለቱም ምክንያቶች ይበልጣል። ይህ የማይቻል ነው።"
         }
       ],
       "answer": "0.12"
@@ -290,7 +290,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "m4",
       "belief": "ለዘላለም የሚቀጥል አሥርተኛ ክፍልፋይ ሊሆን አይችልም። ስለዚህ ምክንያታዊ መሆን አለበት።",
-      "whyItFails": "ለዘላለም መሄድ ምንም ንድፍ ከሌለው ጋር ተመሳሳይ አይደለም። ተደጋጋሚ አስራ ቁጥር ቋሚ ብሎክን ይደግማል። የመቀነስ ዘዴ ያንን ብሎክ ወደ ጥፍረት ይለውጣል- 0.272727... = 3/11. እንደ 2 ካሬ ρίζል ያሉ ኢራሽናል ቁጥሮች አያጠናቅቁም ወይም አይደጋግሙም። ተደጋጋሚ አስር ቁጥር በግንባታ ምክንያታዊ ነው።",
+      "whyItFails": "ለዘላለም መሄድ ምንም ንድፍ ከሌለው ጋር ተመሳሳይ አይደለም። ተደጋጋሚ አስራ ቁጥር ቋሚ ብሎክን ይደግማል። የመቀነስ ዘዴ ያንን ብሎክ ወደ ጥፍረት ይለውጣል- 0.272727... = 3/11. እንደ 2 ካሬ ሥር ያሉ ኢራሽናል ቁጥሮች አያጠናቅቁም ወይም አይደጋግሙም። ተደጋጋሚ አስር ቁጥር በግንባታ ምክንያታዊ ነው።",
       "correction": "አንድን ተደጋጋሚ ብሎክ ፈልግ። አንድ ካለ በ 10 ለብሎክ ርዝመት ይንከባከቡ. የመጀመሪያውን ቁጥር ቀንሱ እና ይፈትሹ. ውጤቱ አንድ ሙሉ ቁጥር ከሌላው በላይ ነው. ይህ ምክንያታዊ ያደርገዋል. ብቻ ተደጋጋሚ ብሎክ የሌለው አሥር አኃዝ ምክንያታዊ ሊሆን ይችላል.",
       "contrast": {
         "wrong": "0.333... የማይቆም ስለሆነ ምክንያታዊ አይደለም",
@@ -371,7 +371,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "a2",
       "kind": "constructed-response",
-      "prompt": "A ተማሪ 0.45 0.5 ይልቅ ትልቅ መሆን አለበት ይላል 45 ከ 5 ይበልጣል ምክንያቱም. ምክንያታዊነት ጋር ስህተት ምን እንደሆነ ያስረዳል. ያሟላል ያለውን ንጽጽር ያሳዩ.",
+      "prompt": "አንድ ተማሪ 0.45 0.5 ይልቅ ትልቅ መሆን አለበት ይላል 45 ከ 5 ይበልጣል ምክንያቱም. ምክንያታዊነት ጋር ስህተት ምን እንደሆነ ያስረዳል. ያሟላል ያለውን ንጽጽር ያሳዩ.",
       "modelAnswer": "ምክንያቱ ቁጥራቸውን ተመሳሳይ አምድ ውስጥ ያሉ ሙሉ ቁጥሮች እንደሆኑ ያነፃፀራል፣ ግን እነሱ አይደሉም: 0.45 አርባ አምስት መቶኛ እና 0.5 አምስተኛ አሥረኛ ነው፣ ይህም አምሳ መቶኛ ነው። በተመሳሳይ አሥረኛ ቦታዎች፣ 0.45 እና 0.50, በአሥረኛ አምድ 4 በ 5 ላይ ይነበባል፣ ስለሆነም 0.5 ትልቁ ቁጥር ነው። የአሃዝ ብዛት አግባብነት የለውም፣ አምድ አንድን አሃዝ እሴቱን የሚሰጥ ነው።",
       "marking": [
         "የሁለት ቁጥሮች አኃዝ በተለያዩ አምዶች ውስጥ እንደሚቀመጥ ይገልጻል።",
@@ -586,7 +586,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "x5",
       "prompt": "ከ7/8 እና 5/6 ውስጥ የትኛው የመጨረሻ አሥር አሃዝ አለው?",
-      "answer": "7/8 8 = 2 cubed እና ጠርጣሪው ብቻ የመጀመሪያውን 2 ይጠቀማል ምክንያቱም 5/6 6 = 2 × 3 እና ምክንያት 3 2 ወይም 5 አይደለም ምክንያቱም 5/6 እንደገና ይደግፋል.",
+      "answer": "7/8 ይጠናቀቃል፣ ምክንያቱም 8 = 2³ እና አካፋዩ የሚጠቀመው ዋና ቁጥር 2 ብቻ ነው። 5/6 ይደጋገማል፣ ምክንያቱም 6 = 2 × 3 እና የ3 ምክንያት 2 ወይም 5 አይደለም።",
       "when": "month-later"
     }
   ],
@@ -617,21 +617,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በቁጥር በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

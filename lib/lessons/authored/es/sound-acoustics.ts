@@ -8,7 +8,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Física de GCSE, ondas: sonido, ecos, frecuencia y resonancia",
-    level: "Educación Secundaria Obligatoria (Key Stage 4)",
+    level: "Educación Secundaria Obligatoria (etapa clave 4)",
     note:
       "El alcance cita el contenido publicado de Física de GCSE sobre ondas sonoras y ecos. Los ejemplos del eco y del tubo son originales.",
   },
@@ -71,7 +71,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "Un sonido necesita un material por el que propagarse. Ese material se llama medio. En el vacío no hay partículas que comprimir. Por eso una campana dentro de un frasco vacío no produce ningún sonido.",
           "La campana sigue vibrando, pero nada se lleva la vibración. La luz sí puede atravesar el vacío, y por eso las películas muestran explosiones silenciosas en el espacio. El modelo sencillo supone que el aire es continuo y que los cambios de presión son pequeños. Un gas muy tenue o un sonido muy fuerte necesitarían un modelo más cuidadoso.",
         ],
-        keyTerms: ["onda longitudinal", "compresión", "rarefacción", "medio"],
+        keyTerms: ["onda longitudinal", "compresiones", "rarefacciones", "medio"],
         question: "¿Por qué no puede el sonido propagarse por el vacío?",
         choices: [
           {
@@ -277,7 +277,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "d es la distancia de ida del eco en metros; v es la velocidad del sonido en metros por segundo; t es el tiempo de ida y vuelta en segundos. La fórmula d = vt/2 dice que la distancia es igual a la velocidad por el tiempo total, dividido entre dos.",
+        "d es la distancia de ida en metros; v es la velocidad en metros por segundo; t es el tiempo total en segundos. La fórmula d = vt/2 dice que la distancia es velocidad por tiempo entre dos.",
       notation: "d = vt/2",
       caption:
         "A 340 m/s y con un recorrido de ida y vuelta de 0.6 s, la distancia total es 204 m, así que el reflector está a 102 m.",
@@ -286,7 +286,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "physics.equation",
       body:
-        "v es la velocidad de la onda en metros por segundo; f es la frecuencia en hercios; λ es la longitud de onda en metros. La ecuación de onda dice que la velocidad es igual a la frecuencia por la longitud de onda para cualquier onda, incluido el sonido.",
+        "v es la velocidad en metros por segundo; f es la frecuencia en hercios; λ es la longitud de onda en metros. La ecuación de onda dice que la velocidad es la frecuencia por la longitud de onda.",
       notation: "v = fλ",
       caption:
         "Un sonido de 170 Hz a 340 m/s tiene una longitud de onda de 2 m. Si se duplica la frecuencia, la longitud de onda se reduce a la mitad cuando la velocidad no cambia.",
@@ -295,7 +295,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "v es la velocidad en metros por segundo; f es la frecuencia en hercios; λ y d son la longitud de onda y la distancia en metros; t y s son el tiempo y los segundos; m son los metros. La clave muestra las unidades de las fórmulas.",
+        "v es la velocidad en metros por segundo; f es la frecuencia en hercios; λ y d son longitud y distancia en metros; t y s son tiempo y segundos; m son metros. La clave muestra las unidades.",
       notation: "v: m/s · f: Hz · λ: m · t: s · d: m",
       caption:
         "Hercio significa por segundo. Multiplicar hercios por metros da metros por segundo, así que las unidades de la ecuación de onda son coherentes.",
@@ -552,7 +552,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Equipo curricular de OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

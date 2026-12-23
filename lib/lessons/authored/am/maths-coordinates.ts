@@ -268,7 +268,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "a1",
       "kind": "constructed-response",
-      "prompt": "A ነጥብ P ከመጣጡ 2 ቦታዎች ግራ እና 5 ቦታዎች በላይ ነው. የ P ቅንጅቶችን ይጻፉ. የትራክቱን ስም ይጥቀሱ. ለምን (2, 5) የተለየ ነጥብ ነው ይበሉ. A ተማሪ (0, 3) በ x-አሽኑ ላይ ነው ይላል. ያስተካክሉ. በ y = 2x - 1 ውስጥ በመተካት ሙከራ (4, 7)።",
+      "prompt": "አንድ ነጥብ P ከመጣጡ 2 ቦታዎች ግራ እና 5 ቦታዎች በላይ ነው. የ P ቅንጅቶችን ይጻፉ. የትራክቱን ስም ይጥቀሱ. ለምን (2, 5) የተለየ ነጥብ ነው ይበሉ. ተማሪ (0, 3) በ x-አሽኑ ላይ ነው ይላል. ያስተካክሉ. በ y = 2x - 1 ውስጥ በመተካት ሙከራ (4, 7)።",
       "modelAnswer": "P (-2, 5) ከላይ ግራ አራተኛ ውስጥ ነው. (2, 5) 2 ቀኝ እና 5 ወደ ላይ ነው. (-2, 5) 2 ግራ እና 5 ወደ ላይ ነው። የ x ቅንጅት ምልክት ነጥብ በ አግድም ዘንግ በኩል ይንቀሳቀሳል. ስለዚህ ሁለቱ የተለያዩ ቦታዎች ናቸው. (0, 3) ምንም አግድም እንቅስቃሴ የለውም. ስለዚህ በ y ዘንግ ላይ ነው, ሦስት ወደ ላይ. x ዘንግ ላይ አንድ ነጥብ y = 0, ለምሳሌ (3, 0). አሁን ፈተና (4, 7) ይተካው x = 4 ወደ y = 2x - 1: 2(4) - 1 = 7. ይህ ነጥብ የ y እኩል ነው. ስለዚህ (4, 7) መስመር ላይ ነው.",
       "marking": [
         "P ን እንደ (-2, 5) ይጽፋል እና ከላይ በስተግራ ሁለተኛውን አራት ማዕዘን ይጠራል።",
@@ -316,7 +316,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "a4",
       "kind": "constructed-response",
-      "prompt": "A ሰንጠረዥ y = 2x − 1 ይሰጣል. x እሴቶች −1, 0, 1 እና 2 ናቸው. ሰንጠረዥውን ይሙሉ. ነጥቦችን ይምረጡ እና ይቀላቀሉ. የ y እሴት ያንብቡ x = 1.5. ነጥብ (2, 3) ለምን በመስመሩ ላይ እንደሚገኝ ያስረዳሉ.",
+      "prompt": "አንድ ሰንጠረዥ y = 2x − 1 ይሰጣል. x እሴቶች −1, 0, 1 እና 2 ናቸው. ሰንጠረዥውን ይሙሉ. ነጥቦችን ይምረጡ እና ይቀላቀሉ. የ y እሴት ያንብቡ x = 1.5. ነጥብ (2, 3) ለምን በመስመሩ ላይ እንደሚገኝ ያስረዳሉ.",
       "modelAnswer": "የ y-ዋጋዎች −3, −1, 1 እና 3. የተሰነዘሩ እና የተዋሃዱ ናቸው, ቀጥ ያለ መስመር ይፈጥራሉ. x = 1.5 ላይ መስመርው ግማሽ መንገድ ላይ ይቀመጣል. ይህ y = 1 እና y = 3 መካከል ነው. ስለዚህ y = 2. ነጥብ (2, 3) መስመር ላይ ይገኛል. x = 2 ን በመተካት 2 × 2 − 1 = 3 ይሰጣል. ይህ ከ y-አቀማመጥ ጋር ይዛመዳል.",
       "marking": [
         "ሰንጠረዥን በ -3፣ -1፣ 1 እና 3 ያጠናቅቃል።",
@@ -361,7 +361,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   ],
   "summary": [
     "አንድ ጥንድ (x, y) ነው. በመጀመሪያ ጠርዝ ይንቀሳቀሳል, ከዚያም አግድም. ቅደም ተከተል አድራሻ ነው, እና ቁጥሮች መቀየር ነጥብ ይንቀሳቀሳል.",
-    "A ዜሮ ቅንጅት ማለት በዚያ ዘንግ ላይ ምንም እንቅስቃሴ የለም ማለት ነው። አግድም ዘንግ x = 0 ነው። አግድም ዘንጎች y = 0 ናቸው።",
+    "ዜሮ ቅንጅት ማለት በዚያ ዘንግ ላይ ምንም እንቅስቃሴ የለም ማለት ነው። አግድም ዘንግ x = 0 ነው። አግድም ዘንጎች y = 0 ናቸው።",
     "አንድ ውፅዓት ነጥቦች የትኞቹ ናቸው አንድ ደንብ ነው. መስመር ለመቅረጽ አንድ ሰንጠረዥ ይገንቡ. አንድ የተሰጠ ነጥብ ላይ ነው ወይም አይደለም ለመወሰን ምትክ.",
     "ቋሚ y ጠርዝ ይሰጣል ቋሚ x ቋሚ x ጠርዝ ይሰጣል። የተጣራው ቅንጅት አቅጣጫውን ይወስናል.",
     "ሁለት መስመሮች በሚገናኙበት ጊዜ ቅንጅቶቹ ሁለቱንም ውፅያዎች በአንድ ጊዜ ያሟላሉ።"
@@ -393,21 +393,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice, assessments and the two-path park transfer are original to OpenMind."
+      "note": "ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶች፣ ግምገማዎችና የሁለት መንገድ መናፈሻ ማስተላለፊያ የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for algebra and graphs.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በአልጀብራና ግራፎች በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-09",
       "method": "ai-assisted-then-edited"

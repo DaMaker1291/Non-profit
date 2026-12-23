@@ -309,7 +309,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "r ni nusukipenyo kwa cm; θ ni pembe ya sekta kwa digrii; π ni pi, uwiano wa duara usio na kipimo. Fomula hutoa θ/360 ya πr² (r mraba, r × r) kwa eneo na 2πr kwa urefu wa upinde.",
+        "r ni nusukipenyo kwa cm; θ ni kiasi cha pembe ya sekta kwa digrii; π ni pi, uwiano wa duara usio na kipimo. Fomula inasema kwamba eneo ni θ/360 ya πr² (r mraba) na upinde ni 2πr.",
       notation:
         "Eneo la sekta = (θ/360) × πr²\nUrefu wa upinde = (θ/360) × 2πr",
       caption:
@@ -319,7 +319,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "maths.expression",
       body:
-        "r ni nusukipenyo kwa cm; θ ni pembe ya sekta kwa digrii; π ni pi, uwiano wa duara usio na kipimo. Fomula inasema kwamba mzingo huongeza upinde (θ/360 × 2πr) kwa nusukipenyo mbili.",
+        "r ni nusukipenyo kwa cm; θ ni kiasi cha pembe ya sekta kwa digrii; π ni pi, uwiano wa duara usio na kipimo. Fomula inasema kwamba mzingo huongeza upinde (θ/360 × 2πr) kwa nusukipenyo mbili.",
       notation:
         "Mzingo wa sekta = urefu wa upinde + 2r = (θ/360) × 2πr + 2r",
       caption:
@@ -329,7 +329,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Pembe ya sekta ni sehemu ya mzunguko kamili. Sehemu hiyo huunganisha pembe na urefu na eneo.",
+        "Pembe ya sekta ni sehemu ya mzunguko kamili. Sehemu hiyo inaonyesha jinsi pembe inavyounganisha urefu na eneo.",
       notation:
         "60° / 360° = 1/6; 90° / 360° = 1/4; 180° / 360° = 1/2",
       caption:
@@ -576,7 +576,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

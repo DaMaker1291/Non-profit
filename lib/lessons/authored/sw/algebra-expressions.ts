@@ -10,7 +10,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Hisabati ya GCSE, aljebra: nukuu, kukusanya mihula inayofanana na kupanua mabano",
-    level: "Hatua muhimu 3 hadi GCSE Foundation",
+    level: "Hatua muhimu 3 hadi GCSE ya Msingi",
     note:
       "Wigo umetajwa kwa kuzingatia maudhui rasmi ya hisabati ya GCSE. Hakuna maandishi ya muhtasari au kitabu yaliyonakiliwa.",
   },
@@ -27,7 +27,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       statement:
         "Rahisisha usemi kwa kukusanya mihula yenye herufi ile ile. Sema kwa nini mihula isiyofanana haiwezi kuunganishwa.",
       evidence:
-        "Mwanafunzi anarahisisha 7x + 4 − 3x + 9 kuwa 4x + 13, anaweka mihula ya x kando na namba zisizo na herufi (constants), na anakataa 3x + 2y = 5xy kwa kuingiza namba.",
+        "Mwanafunzi anarahisisha 7x + 4 − 3x + 9 kuwa 4x + 13, anaweka mihula ya x kando na namba zisizo na herufi, na anakataa 3x + 2y = 5xy kwa kuingiza namba.",
     },
     {
       statement:
@@ -68,28 +68,28 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Herufi ni namba yenye jina",
       paragraphs: [
-        "Katika 5x, 5 huitwa kizidishi (coefficient). x ni kisichojulikana (unknown). Usemi unamaanisha nakala tano za x zilizojumlishwa pamoja. Ikiwa x ni 4, thamani ni 20. Haimaanishi tano zikifuatiwa na nne. Pia haimaanishi tano pamoja na nne. Kizidishi hukuambia una nakala ngapi za kisichojulikana. Herufi hukuambia ni kisichojulikana kipi kinahesabiwa. Kwa hiyo 5x na 5 + x ni usemi tofauti. Vinashikilia alama mbili zile zile, lakini havishikilii kiasi kile kile.",
-        "Herufi inaweza kuwa kigeu (variable). Kigeu ni namba inayobadilika kutoka hali hadi hali. Herufi pia inaweza kuwa kisichojulikana. Kisichojulikana ni namba ambayo hujaipata bado. Daftari linagharimu £3. Gharama ya daftari n ni 3n. Hapa n ni kigeu, kwa sababu idadi ya daftari inaweza kubadilika. Sasa chukua masanduku matatu na kalamu nne zilizo nje, zenye kalamu ishirini na mbili kwa jumla. Hapa x ni kisichojulikana, kwa sababu kuna thamani moja ya kutafuta. Aljebra hufanya kazi vivyo hivyo katika hali zote mbili. Weka thamani, na usemi unakuwa namba. Shikilia maana hiyo machoni. Ndipo hutamtendea x kama kitu. Hutasoma x kama njia fupi ya kuandika tarakimu 1.",
+        "Katika 5x, 5 huitwa kizidishi. x ni kisichojulikana. Usemi unamaanisha nakala tano za x zilizojumlishwa pamoja. Ikiwa x ni 4, thamani ni 20. Haimaanishi tano zikifuatiwa na nne. Pia haimaanishi tano pamoja na nne. Kizidishi hukuambia una nakala ngapi za kisichojulikana. Herufi hukuambia ni kisichojulikana kipi kinahesabiwa. Kwa hiyo 5x na 5 + x ni usemi tofauti. Vinashikilia alama mbili zile zile, lakini havishikilii kiasi kile kile.",
+        "Herufi inaweza kuwa kigeu. Kigeu ni namba inayobadilika kutoka hali hadi hali. Herufi pia inaweza kuwa kisichojulikana. Kisichojulikana ni namba ambayo hujaipata bado. Daftari linagharimu £3. Gharama ya daftari n ni 3n. Hapa n ni kigeu, kwa sababu idadi ya daftari inaweza kubadilika. Sasa chukua masanduku matatu na kalamu nne zilizo nje, zenye kalamu ishirini na mbili kwa jumla. Hapa x ni kisichojulikana, kwa sababu kuna thamani moja ya kutafuta. Aljebra hufanya kazi vivyo hivyo katika hali zote mbili. Weka thamani, na usemi unakuwa namba. Shikilia maana hiyo machoni. Ndipo hutamtendea x kama kitu. Hutasoma x kama njia fupi ya kuandika tarakimu 1.",
       ],
     },
     {
       heading: "Mihula inayofanana peke yake inaweza kuhesabiwa pamoja",
       paragraphs: [
-        "Mihula ni sehemu za usemi. Kujumlisha na kutoa huzitenganisha. Katika 7x + 4 − 3x + 9 kuna mihula minne. Miwili ni mihula ya x. Miwili ni namba zisizo na herufi. Mihula ya x ni mihula inayofanana (like terms), kwa sababu sehemu yao ya herufi ni ile ile hasa. Namba zisizo na herufi pia ni mihula inayofanana, kwa sababu hazina sehemu ya herufi. Kusanya 7x na −3x kupata 4x. Kusanya 4 na 9 kupata 13. Usemi unarahisika kuwa 4x + 13. Mpangilio wa mihula haubadilishi thamani. Kupanga makundi hufanya kiwango kionekane kwa urahisi.",
+        "Mihula ni sehemu za usemi. Kujumlisha na kutoa huzitenganisha. Katika 7x + 4 − 3x + 9 kuna mihula minne. Miwili ni mihula ya x. Miwili ni namba zisizo na herufi. Mihula ya x ni mihula inayofanana, kwa sababu sehemu yao ya herufi ni ile ile hasa. Namba zisizo na herufi pia ni mihula inayofanana, kwa sababu hazina sehemu ya herufi. Kusanya 7x na −3x kupata 4x. Kusanya 4 na 9 kupata 13. Usemi unarahisika kuwa 4x + 13. Mpangilio wa mihula haubadilishi thamani. Kupanga makundi hufanya kiwango kionekane kwa urahisi.",
         "Mihula yenye herufi tofauti haiwezi kuunganishwa. Huwezi kujumlisha vizidishi vyao. Katika 3x + 2y, x na y ni visichojulikana tofauti. Usemi huhesabu tatu za kitu kimoja na mbili za kingine. Kwa hiyo unabaki kama 3x + 2y. Kuandika 5xy hubuni zao ambalo halikuwa swali kabisa. Kuingiza namba huonyesha kosa haraka. Chukua x = 2 na y = 2. Usemi wa awali ni 10. Usemi 5xy ni 20. Kanuni hiyo hiyo huweka x na x² mbali. x moja ni urefu. x² ni eneo. Kwa hiyo 3x + 2x² haviwezi kuwa 5x² au 5x cubed. Sehemu za herufi hutaja ukubwa tofauti wa kiasi.",
       ],
     },
     {
       heading: "Kupanua huzidisha mabano yote",
       paragraphs: [
-        "Mabano huweka mihula pamoja kama kiasi kimoja. Katika 3(x + 4), kiasi kizima x + 4 kinazidishwa mara tatu. Kwa hiyo x na 4 zote zinazidishwa mara tatu. Hiyo hutoa 3x + 12. Mfano wa eneo (area model) huonyesha kwa nini. Chora mstatili wenye urefu wa vitengo vitatu. Gawanya upana wake kuwa sehemu iliyoandikwa x na sehemu iliyoandikwa 4. Kipande kikubwa kina eneo 3x. Kipande chembamba kina eneo 12. Eneo la jumla ni vipande viwili vilivyojumlishwa. Kupanua huandika eneo la vipande viwili kando. Kutaja mstatili mzima mara moja hufanya kazi ile ile kwa hatua moja.",
+        "Mabano huweka mihula pamoja kama kiasi kimoja. Katika 3(x + 4), kiasi kizima x + 4 kinazidishwa mara tatu. Kwa hiyo x na 4 zote zinazidishwa mara tatu. Hiyo hutoa 3x + 12. Mfano wa eneo huonyesha kwa nini. Chora mstatili wenye urefu wa vitengo vitatu. Gawanya upana wake kuwa sehemu iliyoandikwa x na sehemu iliyoandikwa 4. Kipande kikubwa kina eneo 3x. Kipande chembamba kina eneo 12. Eneo la jumla ni vipande viwili vilivyojumlishwa. Kupanua huandika eneo la vipande viwili kando. Kutaja mstatili mzima mara moja hufanya kazi ile ile kwa hatua moja.",
         "Kanuni hiyo pia inafanya kazi na kutoa ndani ya mabano. Pia inafanya kazi wakati kizidishi ni hasi. Katika 4(2x − 3), 4 huzidisha 2x na −3. Hiyo hutoa 8x − 12. Katika −2(x + 5), alama ya kutoa ni sehemu ya kizidishi. Zao zote mbili hubadilisha alama, kwa hiyo jibu ni −2x − 10. Ukaguzi mzuri ni kuweka namba baada ya kupanua. Chukua x = 1. Ndipo 4(2x − 3) ni 4 × (−1) = −4. Na 8x − 12 ni 8 − 12 = −4. Ikiwa thamani mbili zinatofautiana, umekosa muhula au umepoteza alama.",
       ],
     },
     {
       heading: "Kuingiza namba huonyesha usemi bado unamaanisha kile kile",
       paragraphs: [
-        "Kuingiza namba (substitution) ni kuweka namba mahali pa kila nakala ya herufi. Kisha hutafuta thamani ya jibu. Kutafuta thamani ni kuhesabu thamani yake. Ni ukaguzi wa moja kwa moja zaidi wa urahisishaji. Usemi wa awali na usemi uliorahisishwa lazima utoe thamani ile ile kwa kila namba inayoruhusiwa. Chukua 7x + 4 − 3x + 9 na urahisishaji wake 4x + 13. Kwa x = 2 wa awali hutoa 21: 14 + 4 − 6 + 9. Usemi uliorahisishwa ni 8 + 13 = 21. Tuseme mwanafunzi aliandika 4x + 9. Ndipo thamani ingekuwa 17. Ukaguzi hukamata namba iliyokosekana mara moja.",
+        "Kuingiza namba ni kuweka namba mahali pa kila nakala ya herufi. Kisha hutafuta thamani ya jibu. Kutafuta thamani ni kuhesabu thamani yake. Ni ukaguzi wa moja kwa moja zaidi wa urahisishaji. Usemi wa awali na usemi uliorahisishwa lazima utoe thamani ile ile kwa kila namba inayoruhusiwa. Chukua 7x + 4 − 3x + 9 na urahisishaji wake 4x + 13. Kwa x = 2 wa awali hutoa 21: 14 + 4 − 6 + 9. Usemi uliorahisishwa ni 8 + 13 = 21. Tuseme mwanafunzi aliandika 4x + 9. Ndipo thamani ingekuwa 17. Ukaguzi hukamata namba iliyokosekana mara moja.",
         "Kuingiza namba pia hufanya usemi kuwa chombo. Chukua mstatili. Upana wake ni x sentimita. Urefu wake ni mara mbili ya upana pamoja na sentimita tano. Mzingo ni 2x + 2(2x + 5). Hiyo inarahisika kuwa 6x + 10. Kwa x = 8 mzingo ni sentimita 58. Aljebra haikubadilisha mstatili. Ilifanya uhusiano kuwa mfupi vya kutosha kuhesabiwa, kulinganishwa na kutumika tena. Kuingiza namba ya mwisho si nyongeza. Inarudisha usemi kwenye kiasi unachoelezea.",
       ],
     },
@@ -402,7 +402,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-09",
       method: "ai-assisted-then-edited",

@@ -65,7 +65,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "La precisión es el valor posicional al que se redondea. Redondear 4.782 a la centena más próxima significa que la respuesta debe ser un múltiplo de 100, por lo que la columna de las centenas es la última que se conserva. El número se encuentra entre 4.700 y 4.800. Solo el dígito situado inmediatamente a la derecha de la precisión determina qué vecino está más cerca: aquí, el dígito de las decenas es 8.",
+          "La precisión es el valor posicional al que se redondea. Redondear 4.782 a la centena más próxima significa que la respuesta debe ser el múltiplo de 100 más próximo, por lo que la columna de las centenas es la última que se conserva. El número se encuentra entre 4.700 y 4.800. Solo el dígito situado inmediatamente a la derecha de la precisión determina qué vecino está más cerca: aquí, el dígito de las decenas es 8.",
           "Un dígito decisivo de 5 o más redondea el dígito conservado hacia arriba; de 0 a 4 lo deja como está. Todos los dígitos situados más a la derecha se descartan sin afectar a la elección. Esto funciona con cualquier precisión: para dos cifras decimales, se lee la tercera cifra decimal; para la decena más próxima, se lee la cifra de las unidades."
         ],
         "keyTerms": [
@@ -218,7 +218,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "Una estimación reemplaza los números por otros redondeados, por lo que informa únicamente del tamaño. Puede descartar una respuesta con una magnitud incorrecta, pero no puede confirmar los dígitos exactos. Para 412 × 19, 400 × 20 = 8,000 descarta 81,200, aunque 7,940 también tiene el tamaño correcto. Solo el cálculo exacto decide entre respuestas plausibles."
         ],
         "keyTerms": [
-          "llevar",
+          "acarreo",
           "estimación"
         ],
         "question": "¿Cuál es el resultado de redondear 9.96 a un decimal?",
@@ -536,15 +536,15 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Escrito para OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Todas las explicaciones, ejemplos, ejercicios y evaluaciones de esta lección son originales de OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Alcance citado conforme al contenido publicado de matemáticas del GCSE para número.",
       "reproduction": "none"
     }
   ],

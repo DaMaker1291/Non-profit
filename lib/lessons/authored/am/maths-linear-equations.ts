@@ -124,7 +124,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r3",
       "kind": "maths.expression",
       "body": "x ማለት የሚፈለገው ቁጥር ነው፣ አሃድ የለውም። ስዕሉ 3(x + 2) = 15 ን በሁለት መንገድ ያሳያል፤ ሁለቱም x = 3 ይሰጣሉ።",
-      "notation": "3(x + 2) = 15 → 3x + 6 = 15 → x = 3 · or x + 2 = 5 → x = 3",
+      "notation": "3(x + 2) = 15 → 3x + 6 = 15 → x = 3 · ወይም x + 2 = 5 → x = 3",
       "caption": "ሁለቱ መንገዶች የተለያዩ ይመስላሉ, ነገር ግን ሁለቱም ሚዛን ይጠቀማሉ. አጭር መንገድ ቁጥሮች ምርጫ ነው. ይህ የተለየ ደንብ አይደለም."
     }
   ],
@@ -347,21 +347,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments are original to OpenMind."
+      "note": "ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for algebra.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በአልጀብራ በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-08",
       "method": "ai-assisted-then-edited"

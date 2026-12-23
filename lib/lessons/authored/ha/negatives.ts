@@ -665,14 +665,14 @@ export const HAUSA_LESSON: AuthoredLesson = {
       sourceId: "gcse-mathematics-subject-content",
       basis: "curriculum-citation",
       licence: "official-reference",
-      attribution: "An ambaci iyakar abin da za a koyar bisa abin da aka buga na GCSE mathematics subject content for number.",
+      attribution: "An ambaci iyakar abin da za a koyar bisa abin da aka buga na kayan karatun lissafin GCSE don lamba.",
       reproduction: "none",
     },
   ],
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

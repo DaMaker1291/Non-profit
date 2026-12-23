@@ -8,9 +8,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: addition and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Hisabati ya GCSE, namba: kujumlisha na mbinu za maandishi",
+    "level": "Hatua muhimu 2 hadi Hatua muhimu 3",
+    "note": "Lengo limeandikwa kwa kufuata maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -145,8 +145,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Katika safu inayofikia kumi au zaidi, vitengo kumi hubadilishwa kwa kitengo kimoja kwenye safu inayofuata kushoto. Katika 47 + 25 ones hujumlisha kuwa 12. Ones kumi na mbili ni kumi moja na ones mbili, kwa hiyo andika 2 kwenye safu ya ones na ubebe kumi kwenye safu ya makumi. Kiasi hakijabadilika; umbo lake la maandishi pekee limebadilika.",
-          "Kubeba lazima kisha kujumlishwe na makumi mengine. Kukiacha hupoteza kumi moja kamili wakati kazi inaonekana imekamilika. Makadirio ya haraka hukamata kosa la aina hiyo: 47 + 25 ni karibu 50 + 30 = 80, kwa hiyo 72 ina ukubwa sahihi wakati jibu lenye kumi iliyokosekana halina."
+          "Katika safu inayofikia kumi au zaidi, vitengo kumi hubadilishwa kwa kitengo kimoja kwenye safu inayofuata kushoto. Katika 47 + 25 ones hujumlisha kuwa 12. Ones kumi na mbili ni kumi moja na ones mbili, kwa hiyo andika 2 kwenye safu ya ones na ubebe kumi kwenye safu ya makumi. Hii ni kubadilishana vitengo kumi kwa kitengo kimoja cha safu ya kushoto. Kiasi hakijabadilika; umbo lake la maandishi pekee limebadilika.",
+          "Kubeba lazima kisha kujumlishwe na makumi mengine. Kukiacha hupoteza kumi moja kamili wakati kazi inaonekana imekamilika. Kadiria kwanza: 47 + 25 ni karibu 50 + 30 = 80; makadirio ya haraka hukamata kosa la aina hiyo, kwa hiyo 72 ina ukubwa sahihi wakati jibu lenye kumi iliyokosekana halina."
         ],
         "keyTerms": [
           "kubeba",
@@ -305,7 +305,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Laini ya namba huongeza ishirini na tano kwa hatua mbili: kwanza arobaini na saba na ishirini hufanya sitini na saba, kisha na tano hufanya sabini na mbili. Hatua huonyesha kujumlisha kama mwendo kwenye laini.",
+      "body": "Laini ya namba huongeza ishirini na tano kwa hatua mbili: kwanza arobaini na saba na ishirini hufanya sitini na saba, kisha na tano hufanya sabini na mbili. Hatua inaonyesha kujumlisha kama mwendo kwenye laini.",
       "notation": "47 → 67 → 72",
       "caption": "Arobaini na saba na ishirini ni sitini na saba. Kisha na tano zaidi ni sabini na mbili. Hatua kwenye laini huonyesha kujumlisha kama mwendo na kama njia ya kiakili iliyoandikwa."
     }
@@ -529,7 +529,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Timu ya mtaala ya OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

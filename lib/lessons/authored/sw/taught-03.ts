@@ -195,8 +195,8 @@ export const SWAHILI_TAUGHT_03: Record<string, TaughtLesson> = {
       {
         heading: "HCF huchukua namba za kwanza zinazoshirikiwa, LCM huchukua vipeo vya juu",
         paragraphs: [
-          "Andika namba zote mbili kama zao la namba za kwanza. Kwa 24 = 2³ × 3 na 36 = 2² × 3², kigawo kikubwa zaidi cha pamoja (HCF) ni namba kubwa zaidi inayogawanya zote mbili. Kigawo cha pamoja kinaweza kutumia namba za kwanza zilizopo kwenye orodha zote mbili tu na hakizidi nakala za kipeo kidogo, kwa hiyo HCF = 2² × 3 = 12.",
-          "Kizidishio kidogo zaidi cha pamoja (LCM) ni namba ndogo zaidi ambayo 24 na 36 zinaigawanya. Kinahitaji namba za kwanza za kutosha kujenga kila namba, kwa hiyo chukua kila namba ya kwanza kwa kipeo cha juu zaidi: LCM = 2³ × 3² = 72. Kwa namba mbili, HCF × LCM ni sawa na zao la namba hizo, ambayo inatoa ukaguzi muhimu: 12 × 72 = 864 = 24 × 36.",
+          "Andika namba zote mbili kama zao la namba za kwanza. Kwa 24 = 2³ × 3 na 36 = 2² × 3², kigawo kikubwa zaidi cha pamoja ni namba kubwa zaidi inayogawanya zote mbili. Kigawo cha pamoja kinaweza kutumia namba za kwanza zilizopo kwenye orodha zote mbili tu na hakizidi nakala za kipeo kidogo, kwa hiyo HCF = 2² × 3 = 12.",
+          "Kizidishio kidogo zaidi cha pamoja ni namba ndogo zaidi ambayo 24 na 36 zinaigawanya. Kinahitaji namba za kwanza za kutosha kujenga kila namba, kwa hiyo chukua kila namba ya kwanza kwa kipeo cha juu zaidi: LCM = 2³ × 3² = 72. Kwa namba mbili, HCF × LCM ni sawa na zao la namba hizo, ambayo inatoa ukaguzi muhimu: 12 × 72 = 864 = 24 × 36.",
         ],
         keyTerms: ["kigawo kikubwa zaidi cha pamoja", "kizidishio kidogo zaidi cha pamoja", "namba za kwanza"],
         question: "Ni nini kigawo kikubwa zaidi cha pamoja cha 24 na 36?",

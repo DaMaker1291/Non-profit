@@ -6,7 +6,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Física do GCSE, ondas: som, ecos, frequência e ressonância",
-    level: "Key Stage 4 (ensino secundário)",
+    level: "Etapa-chave 4 (ensino secundário)",
     note:
       "O âmbito cita o conteúdo publicado de Física do GCSE para ondas sonoras e ecos. Os exemplos do eco e do tubo são originais.",
   },
@@ -70,7 +70,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
           "Um som precisa de um material para se propagar. Esse material chama-se meio. No vácuo não há partículas para comprimir. Por isso, uma campainha num frasco vazio não produz som nenhum.",
           "A campainha continua a vibrar, mas nada leva a vibração embora. A luz pode atravessar o vácuo, e é por isso que os filmes mostram explosões silenciosas no espaço. O modelo simples supõe que o ar é contínuo e que as variações de pressão são pequenas. Um gás muito rarefeito ou um som muito forte exigiria um modelo mais cuidadoso.",
         ],
-        keyTerms: ["onda longitudinal", "compressão", "rarefação", "meio"],
+        keyTerms: ["onda longitudinal", "compressões", "rarefações", "meio"],
         question: "Por que o som não pode viajar no vácuo?",
         choices: [
           {
@@ -127,12 +127,12 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       heading: "A frequência é a altura, a amplitude é a intensidade",
       paragraphs: [
-        "A frequência é o número de vezes que o ar vibra em cada segundo. Medimo-la em hertz, que significa vezes por segundo. Uma frequência alta ouve-se como um som agudo. Uma frequência baixa ouve-se como um som grave. A maioria das pessoas ouve entre cerca de 20 Hz e 20 kHz. O limite superior desce com a idade. O infrassom fica abaixo da faixa audível. O ultrassom fica acima dela. Ambos continuam a ser ondas sonoras e ambos podem ser medidos.",
+        "A frequência é o número de vezes que o ar vibra em cada segundo. Medimo-la em hertz, que significa vezes por segundo. Uma frequência alta ouve-se como um som agudo e uma frequência baixa como um som grave: é a isto que se chama altura. A maioria das pessoas ouve entre cerca de 20 Hz e 20 kHz. O limite superior desce com a idade. O infrassom fica abaixo da faixa audível. O ultrassom fica acima dela. Ambos continuam a ser ondas sonoras e ambos podem ser medidos.",
         "A amplitude é o tamanho da variação de pressão. Uma amplitude maior ouve-se como um som mais forte. A intensidade sonora mede-se em decibéis, numa escala que cresce depressa. Uma pequena subida em decibéis pode significar um grande aumento de energia. Duplicar a amplitude não duplica o valor em decibéis. O meio e a sua temperatura determinam a velocidade do som. No ar à temperatura ambiente, o som viaja a cerca de 340 m/s. O som viaja mais depressa na água e ainda mais depressa no aço.",
       ],
       taught: {
         paragraphs: [
-          "A frequência é o número de vezes que o ar vibra em cada segundo. Medimo-la em hertz, que significa vezes por segundo. Uma frequência alta ouve-se como um som agudo. Uma frequência baixa ouve-se como um som grave.",
+          "A frequência é o número de vezes que o ar vibra em cada segundo. Medimo-la em hertz, que significa vezes por segundo. Uma frequência alta ouve-se como um som agudo e uma frequência baixa como um som grave: é a isto que se chama altura.",
           "A maioria das pessoas ouve entre cerca de 20 Hz e 20 kHz. O limite superior desce com a idade. O infrassom fica abaixo da faixa audível. O ultrassom fica acima dela. Ambos continuam a ser ondas sonoras e ambos podem ser medidos.",
           "A amplitude é o tamanho da variação de pressão. Uma amplitude maior ouve-se como um som mais forte. A intensidade sonora mede-se em decibéis, numa escala que cresce depressa. Uma pequena subida em decibéis pode significar um grande aumento de energia. Duplicar a amplitude não duplica o valor em decibéis.",
           "O meio e a sua temperatura determinam a velocidade do som. No ar à temperatura ambiente, o som viaja a cerca de 340 m/s. O som viaja mais depressa na água e ainda mais depressa no aço.",
@@ -142,7 +142,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
           "altura",
           "amplitude",
           "intensidade sonora",
-          "decibel",
+          "decibéis",
         ],
         question:
           "Um som fica mais forte, mas mantém a mesma altura. O que mudou?",
@@ -281,7 +281,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "d é a distância de ida até o eco, em metros; v é a velocidade do som em metros por segundo; t é o tempo de ida e volta em segundos. A fórmula d = vt/2 diz que a distância é igual à velocidade vezes o tempo total dividido por dois.",
+        "d é a distância ao eco (m); v é a velocidade do som (m/s); t é o tempo de ida e volta (s). A fórmula d = vt/2 mostra que a distância é metade da velocidade vezes o tempo.",
       notation: "d = vt/2",
       caption:
         "A 340 m/s, com uma viagem de ida e volta de 0.6 s, a distância total é 204 m, por isso o refletor está a 102 m.",
@@ -290,7 +290,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "physics.equation",
       body:
-        "v é a velocidade da onda em metros por segundo; f é a frequência em hertz; λ é o comprimento de onda em metros. A equação da onda diz que a velocidade é igual à frequência vezes o comprimento de onda para qualquer onda, incluindo o som.",
+        "v é a velocidade da onda (m/s); f é a frequência (Hz); λ é o comprimento de onda (m). A equação v = fλ mostra que a velocidade é a frequência vezes o comprimento de onda, para qualquer onda.",
       notation: "v = fλ",
       caption:
         "Um som de 170 Hz a 340 m/s tem comprimento de onda 2 m. Duplicar a frequência reduz o comprimento de onda para metade, se a velocidade não mudar.",
@@ -299,7 +299,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "v é a velocidade em metros por segundo; f é a frequência em hertz; λ e d são o comprimento de onda e a distância em metros; t e s são o tempo e os segundos; m é metros. A chave mostra as unidades das fórmulas.",
+        "v é a velocidade (m/s); f é a frequência (Hz); λ é o comprimento de onda (m); d é a distância (m); t é o tempo (s). A chave mostra as unidades de cada símbolo.",
       notation: "v: m/s · f: Hz · λ: m · t: s · d: m",
       caption:
         "Hertz significa por segundo. Multiplicar hertz por metros dá metros por segundo, por isso as unidades da equação da onda batem certo.",
@@ -558,7 +558,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Equipa curricular OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

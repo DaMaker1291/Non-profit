@@ -182,7 +182,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "m1",
       "belief": "Làm việc từ trái sang phải thông qua bất kỳ biểu thức nào, vì vậy 2 + 3 × 4 = 20.",
-      "whyItFails": "Từ trái sang phải giải quyết hòa. Nó chỉ áp dụng cho các phép tính có cùng cấp bậc. Phép nhân xếp hạng cao hơn phép cộng vì tích đã là nhóm mười hai. Cả hai được thêm vào đó một lần. Sử dụng tie-break quá sớm sẽ cộng thêm hai vào ba. Đó là một cách diễn đạt khác với cách viết.",
+      "whyItFails": "Từ trái sang phải giải quyết hòa. Nó chỉ áp dụng cho các phép tính có cùng cấp bậc. Phép nhân xếp hạng cao hơn phép cộng vì tích đã là nhóm mười hai. Cả hai được thêm vào đó một lần. Sử dụng quy tắc xử lý hòa quá sớm sẽ cộng thêm hai vào ba. Đó là một cách diễn đạt khác với cách viết.",
       "correction": "Quét biểu thức để tìm thứ hạng cao nhất trước tiên. Dấu ngoặc đến trước. Sau đó, lũy thừa. Sau đó nhân và chia. Chỉ sử dụng từ trái sang phải khi hai thao tác chia sẻ thứ hạng đó.",
       "contrast": {
         "wrong": "2 + 3 × 4 = 20, thêm đầu tiên vì hai cái ở bên trái",
@@ -333,21 +333,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, bài luyện tập và đánh giá trong bài học này do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Toán GCSE đã công bố cho phần số.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

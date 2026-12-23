@@ -281,21 +281,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "r adalah jari-jari dalam cm; θ adalah sudut juring dalam derajat; π adalah pi, rasio lingkaran yang tidak bersatuan. Rumusnya memberikan θ/360 dari πr² (r dikuadratkan, r × r) untuk luas dan 2πr untuk panjang busur.",
+      "body": "r adalah jari-jari dalam cm; θ adalah sudut juring dalam derajat; π adalah pi, rasio lingkaran yang tidak bersatuan. Rumusnya menunjukkan θ/360 dari πr² (r dikuadratkan, r × r) untuk luas dan 2πr untuk panjang busur.",
       "notation": "Luas juring = (θ/360) × πr²\nPanjang busur = (θ/360) × 2πr",
       "caption": "Di sini θ = 60° dan r = 6. Pecahannya seperenam. Luasnya 6π cm². Busurnya 2π cm. Masing-masing seperenam dari ukuran penuh."
     },
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "r adalah jari-jari dalam cm; θ adalah sudut juring dalam derajat; π adalah pi, rasio lingkaran yang tidak bersatuan. Rumusnya menyatakan bahwa keliling menjumlahkan busur (θ/360 × 2πr) dengan dua jari-jari.",
+      "body": "r adalah jari-jari dalam cm; θ adalah sudut juring dalam derajat; π adalah pi, rasio lingkaran yang tidak bersatuan. Rumusnya menunjukkan bahwa keliling menjumlahkan busur (θ/360 × 2πr) dengan dua jari-jari.",
       "notation": "Keliling juring = panjang busur + 2r = (θ/360) × 2πr + 2r",
       "caption": "Juring 60° berjari-jari 6 memiliki keliling 2π + 12 cm. Angka 12 berasal dari dua sisi lurus. Itu bukan dari busurnya."
     },
     {
       "id": "r3",
       "kind": "maths.graph",
-      "body": "Sudut juring adalah pecahan dari satu putaran penuh. Pecahan itu menghubungkan sudut dengan panjang dan dengan luas.",
+      "body": "Sudut juring adalah pecahan dari satu putaran penuh. Gambar ini menunjukkan bahwa pecahan itu menghubungkan sudut dengan panjang dan dengan luas.",
       "notation": "60° / 360° = 1/6; 90° / 360° = 1/4; 180° / 360° = 1/2",
       "caption": "Pecahan ini tidak bersatuan. Ia mengalikan panjang atau luas lingkaran penuh tanpa mengubah nilainya. Itulah sebabnya satu gagasan ini mencakup kedua rumus."
     }
@@ -504,21 +504,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "The explanation, examples, practice, assessment, transfer task and retrieval prompts are original to OpenMind."
+      "note": "Penjelasan, contoh, latihan, penilaian, tugas transfer, dan pertanyaan pengambilan kembali adalah karya asli OpenMind."
     },
     {
       "sourceId": "curriculum-citation",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published curriculum for GCSE Mathematics, geometry and measures: arcs, sectors and circles.",
+      "attribution": "Cakupan dikutip berdasarkan kurikulum GCSE Matematika yang diterbitkan, geometri dan ukuran: busur, sektor, dan lingkaran.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-12",
       "method": "ai-assisted-then-edited"

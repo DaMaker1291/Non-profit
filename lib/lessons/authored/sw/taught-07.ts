@@ -6,12 +6,12 @@ export const SWAHILI_TAUGHT_07: Record<string, TaughtLesson> = {
     hook:
       "Maya ananunua daftari tatu na kalamu moja kwa £5 na analipa £20 kwa jumla. Kama daftari moja linagharimu x pauni, jumla hutoa mlinganyo 3x + 5 = 20. Kutatua mlinganyo ni kupata thamani ya x inayoweka pande zote mbili sawa. Ni utendaji upi unaorejesha hatua mbili zilizojenga upande wa kushoto?",
     why:
-      "Mlinganyo unasema kwamba pande mbili zina thamani sawa, kama mizani iliyosawazishwa. Kubadilisha upande mmoja peke yake huvunja kauli hiyo. Ili kutatua, acha kisichojulikana peke yake kwa kutumia utendaji kinyume (inverse) ule ule pande zote mbili, ukirejesha hatua kwa mpangilio wa kinyume. Kuingiza namba jibu katika mlinganyo wa awali hukagua suluhisho.",
+      "Mlinganyo unasema kwamba pande mbili zina thamani sawa, kama mizani iliyosawazishwa. Kubadilisha upande mmoja peke yake huvunja kauli hiyo. Ili kutatua, acha kisichojulikana peke yake kwa kutumia utendaji kinyume ule ule pande zote mbili, ukirejesha hatua kwa mpangilio wa kinyume. Kuingiza namba jibu katika mlinganyo wa awali hukagua suluhisho.",
     sections: [
       {
         heading: "Mlinganyo ni mizani, na kila hatua lazima iuweke sawa",
         paragraphs: [
-          "Usemi kama 3x + 5 hauna alama ya sawa. Usemi huo umejengwa kutoka x kwa kuzidisha kwa 3 kisha kuongeza 5. Mlinganyo kama 3x + 5 = 20 unasema kwamba jibu ni 20. Ili kutatua, rejesha hatua kwa mpangilio wa kinyume kwa kutumia utendaji kinyume (inverse). Toa 5 pande zote mbili, kisha gawanya pande zote mbili kwa 3.",
+          "Usemi kama 3x + 5 hauna alama ya sawa. Usemi huo umejengwa kutoka x kwa kuzidisha kwa 3 kisha kuongeza 5. Mlinganyo kama 3x + 5 = 20 unasema kwamba jibu ni 20. Ili kutatua, rejesha hatua kwa mpangilio wa kinyume kwa kutumia utendaji kinyume. Toa 5 pande zote mbili, kisha gawanya pande zote mbili kwa 3.",
           "Kila utendaji lazima ufanye kazi kwenye upande mzima wa pande zote mbili ili mizani ibaki sawa. Kuongeza 7 pande zote mbili za 4x − 7 = 17 hutoa 4x = 24, na kugawanya pande zote mbili kwa 4 hutoa x = 6. Kugawanya kwa sifuri hakuruhusiwi kamwe. Kuandika utendaji pande zote mbili hufanya kila hatua kuwa sababu, si alama inayoruka juu ya alama ya sawa.",
         ],
         keyTerms: ["mlinganyo", "usemi", "utendaji kinyume", "mizani"],
@@ -104,7 +104,7 @@ export const SWAHILI_TAUGHT_07: Record<string, TaughtLesson> = {
       {
         heading: "Kuingiza namba: ukaguzi ni sehemu ya suluhisho",
         paragraphs: [
-          "Suluhisho ni thamani inayofanya mlinganyo wa awali kuwa kweli. Kuingiza namba (substitution) ni kuweka thamani hiyo kwenye mlinganyo wa awali mahali pa herufi. Kwa x = 5 katika 3x + 5 = 20, upande wa kushoto unakuwa 3 × 5 + 5 = 20, unaolingana na upande wa kulia. Ukaguzi hukamata makosa ya ishara, makosa ya hesabu na makosa ya kukusanya mihula.",
+          "Suluhisho ni thamani inayofanya mlinganyo wa awali kuwa kweli. Kuingiza namba ni kuweka thamani hiyo kwenye mlinganyo wa awali mahali pa herufi. Kwa x = 5 katika 3x + 5 = 20, upande wa kushoto unakuwa 3 × 5 + 5 = 20, unaolingana na upande wa kulia. Ukaguzi hukamata makosa ya ishara, makosa ya hesabu na makosa ya kukusanya mihula.",
           "Ukaguzi pia huonyesha kwa nini usemi wa 'sogeza upande na ubadili ishara' haukamiliki. Njia hiyo fupi hufanya kazi kwa muhula ulioongezwa au kutolewa, lakini hauelezi kuzidisha, kugawanya au mabano. Taja utendaji kinyume na uutumie pande zote mbili. Kwa njia hiyo hoja hiyo hiyo hufanya kazi kwa kila mlinganyo, na kuingiza namba mwishoni huthibitisha kwamba jibu linatosheleza mlinganyo wa awali.",
         ],
         keyTerms: ["kuingiza namba", "utendaji kinyume"],
@@ -149,8 +149,8 @@ export const SWAHILI_TAUGHT_07: Record<string, TaughtLesson> = {
       {
         heading: "Jozi ni safari: mlalo kwanza, kisha wima",
         paragraphs: [
-          "Jozi ya ratibu (x, y) ni safari kuanzia kipenyo cha shoka (origin) (0, 0). Namba ya kwanza, x, husogea kwa mlalo; namba ya pili, y, husogea kwa wima. Kwa hiyo (3, −2) inamaanisha sehemu tatu kulia na mbili chini, wakati (−3, 2) inamaanisha tatu kushoto na mbili juu.",
-          "Shoka mbili hugawanya ubapa kuwa robo nne (quadrants). Ishara hutoa mwelekeo: x chanya ni kulia, x hasi ni kushoto, y chanya ni juu na y hasi ni chini. Ratibu ya sifuri inamaanisha hakuna mwendo kwenye shoka hilo, kwa hiyo (0, 3) iko kwenye shoka la wima na (4, 0) iko kwenye shoka la mlalo. Kubadilishana namba mbili huakisi pointi kwenye mstari y = x.",
+          "Jozi ya ratibu (x, y) ni safari kuanzia kipenyo cha shoka (0, 0). Namba ya kwanza, x, husogea kwa mlalo; namba ya pili, y, husogea kwa wima. Kwa hiyo (3, −2) inamaanisha sehemu tatu kulia na mbili chini, wakati (−3, 2) inamaanisha tatu kushoto na mbili juu.",
+          "Shoka mbili hugawanya ubapa kuwa robo nne. Ishara hutoa mwelekeo: x chanya ni kulia, x hasi ni kushoto, y chanya ni juu na y hasi ni chini. Ratibu ya sifuri inamaanisha hakuna mwendo kwenye shoka hilo, kwa hiyo (0, 3) iko kwenye shoka la wima na (4, 0) iko kwenye shoka la mlalo. Kubadilishana namba mbili huakisi pointi kwenye mstari y = x.",
         ],
         keyTerms: ["ratibu", "kipenyo cha shoka", "robo", "shoka la wima"],
         question: "Pointi ipi iko sehemu 3 kushoto na sehemu 2 chini kutoka kipenyo cha shoka?",
@@ -243,7 +243,7 @@ export const SWAHILI_TAUGHT_07: Record<string, TaughtLesson> = {
         heading: "Makutano ni jozi inayokidhi kanuni zote mbili",
         paragraphs: [
           "Mahali mistari miwili inakutana, pointi ile ile iko kwenye yote miwili, kwa hiyo ratibu zake zinakidhi milinganyo yote miwili kwa wakati mmoja. Sawazisha kanuni mbili ili kupata makutano. Kwa y = x + 3 na y = 2x + 1, x + 3 = 2x + 1 hutoa x = 2 na kisha y = 5. Kubadilisha namba tena huthibitisha kwamba kanuni zote mbili hutoa y ile ile.",
-          "Makutano hayo ni suluhisho la mlinganyo wa pande mbili (simultaneous equations), na grafu ni picha ya jibu hilo. Grafu huwa ya kuaminika kama shoka zake zilivyo: kama vipimo vya mlalo na wima vinatofautiana, mteremko unaonekana unaweza kupotosha. Taja shoka, kagua vipimo, na tumia kubadilisha namba kutatua dai lolote.",
+          "Makutano hayo ni suluhisho la mlinganyo wa pande mbili, na grafu ni picha ya jibu hilo. Grafu huwa ya kuaminika kama shoka zake zilivyo: kama vipimo vya mlalo na wima vinatofautiana, mteremko unaonekana unaweza kupotosha. Taja shoka, kagua vipimo, na tumia kubadilisha namba kutatua dai lolote.",
         ],
         keyTerms: ["mlinganyo wa pande mbili", "ratibu", "kubadilisha namba"],
         question: "Mistari y = x + 3 na y = 2x + 1 hukutana wapi?",

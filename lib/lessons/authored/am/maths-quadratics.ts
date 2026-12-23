@@ -158,7 +158,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "w2",
-      "prompt": "A አራት ማዕዘን ስፋት ይልቅ አምስት ሴንቲሜትር ረዘም ያለ ነው. ስፋት 24 ካሬ ሴንቲሜትር ነው. ስፋት ይፈልጉ.",
+      "prompt": "አንድ አራት ማዕዘን ስፋት ይልቅ አምስት ሴንቲሜትር ረዘም ያለ ነው. ስፋት 24 ካሬ ሴንቲሜትር ነው. ስፋት ይፈልጉ.",
       "steps": [
         {
           "move": "ስፋት x ይሁን. ርዝመቱ x + 5 ነው. የክፍያ እኩልነት x(x + 5) = 24 ጻፍ.",
@@ -185,7 +185,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
         },
         {
           "move": "Δ = (−6)² − 4(1)(10) = 36 − 40 = −4 ይቁጠሩ።",
-          "why": "አንድ አሉታዊ ልዩነት ከካሬ ρίζል በታች አሉታዊ ቁጥር ያስቀምጣል. ምንም እውነተኛ ቁጥር ወደ -4 ካሬዎች የለውም. ስለዚህ ቀመር እውነተኛ ρίζል መስጠት አይችልም."
+          "why": "አንድ አሉታዊ ልዩነት ከካሬ ሥር በታች አሉታዊ ቁጥር ያስቀምጣል. ምንም እውነተኛ ቁጥር ወደ -4 ካሬዎች የለውም. ስለዚህ ቀመር እውነተኛ ሥር መስጠት አይችልም."
         },
         {
           "move": "የ ልዩነት -4. ስለዚህ ምንም እውነተኛ ሥሮች የሉም. የ የ x-አክሊል አልቋል. ጫፉ ከግማሽ በላይ ነው.",
@@ -250,7 +250,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "p3",
-      "prompt": "A ኳስ ቁመት ሜትር ውስጥ t ሰከንዶች በኋላ h = 12t − 5t² ነው.",
+      "prompt": "አንድ ኳስ ቁመት ሜትር ውስጥ t ሰከንዶች በኋላ h = 12t − 5t² ነው.",
       "hint": "መሬት h = 0 ነው. t በመውሰድ ቀኝ በኩል ያለውን ክፍል ያድርጉ, ከዚያም ሁለቱም ክፍሎች ይፍቱ.",
       "answer": "t(12 − 5t) = 0, ስለዚህ t = 0 ወይም t = 2.4 ሰከንዶች.",
       "feedback": {
@@ -261,11 +261,11 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "p4",
       "prompt": "2x² + 3x + 5 = 0 ላይ ልዩነት ይጠቀሙ. ምን ያህል እውነተኛ ሥሮች አሉ?",
-      "hint": "a = 2, b = 3 እና c = 5 ን ይለዩ. b² − 4ac ን ይቁ እና ምልክቱን ያንብቡ; ካሬ ρίζል አይውሰዱ.",
+      "hint": "a = 2, b = 3 እና c = 5 ን ይለዩ. b² − 4ac ን ይቁ እና ምልክቱን ያንብቡ; ካሬ ሥር አይውሰዱ.",
       "answer": "Δ = 3² − 4(2)(5) = 9 − 40 = −31. ልዩነቱ አሉታዊ ስለሆነ እውነተኛ ሥሮች የሉም.",
       "feedback": {
         "correct": "አንተ ትክክለኛ ሥሮች መቁጠር እንደ ልዩነት መጠቀም: አሉታዊ ማለት ምሳሌው x-አሽል ፈጽሞ አያቋርጥም ማለት ነው, ስለዚህ ምንም እውነተኛ ዋጋ x አገላለጽ ዜሮ ያደርገዋል.",
-        "incorrect": "ምልክቱን ከመተርጎሙ በፊት ምትክውን ያረጋግጡ: b² = 9 እና 4ac = 4 × 2 × 5 = 40, ስለዚህ Δ = −31. A አሉታዊ ልዩነት እውነተኛ ሥሮች የሉም ማለት አይደለም; ሥሮች አሉታዊ ናቸው ማለት አይደለም."
+        "incorrect": "ምልክቱን ከመተርጎሙ በፊት ምትክውን ያረጋግጡ: b² = 9 እና 4ac = 4 × 2 × 5 = 40, ስለዚህ Δ = −31. አሉታዊ ልዩነት እውነተኛ ሥሮች የሉም ማለት አይደለም; ሥሮች አሉታዊ ናቸው ማለት አይደለም."
       }
     }
   ],
@@ -288,8 +288,8 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "prompt": "x² - 7x + 10 = 0 ይፍቱ።",
       "modelAnswer": "x = 2 ወይም x = 5",
       "marking": [
-        "(x − 2) ((x − 5) = 0 ነው",
-        "እያንዳንዱን ረቂቅ ወደ ዜሮ ያመጣል እንዲሁም ሁለቱም ρίζሎችን ይሰጣል."
+        "(x − 2)(x − 5) = 0 ነው",
+        "እያንዳንዱን ረቂቅ ወደ ዜሮ ያመጣል እንዲሁም ሁለቱንም ሥሮች ይሰጣል."
       ],
       "check": {
         "accepted": [
@@ -344,7 +344,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "transfer": [
     {
       "id": "t1",
-      "prompt": "A አራት ማዕዘን ደረጃ ስፋት ይልቅ ሦስት ሜትር ረዘም ያለ ነው. A የደህንነት ደንብ ቢያንስ አርባ ካሬ ሜትር መሆን አለበት ይላል. ደንቡን የሚያሟላ አነስተኛውን የሙሉ ቁጥር ስፋት ይፈልጉ. አሉታዊ ሥር ለምን እንደተጣለ ያስረዳሉ.",
+      "prompt": "አንድ አራት ማዕዘን ደረጃ ስፋት ይልቅ ሦስት ሜትር ረዘም ያለ ነው. የደህንነት ደንብ ቢያንስ አርባ ካሬ ሜትር መሆን አለበት ይላል. ደንቡን የሚያሟላ አነስተኛውን የሙሉ ቁጥር ስፋት ይፈልጉ. አሉታዊ ሥር ለምን እንደተጣለ ያስረዳሉ.",
       "whyItTransfers": "አወቃቀር ከመጽሐፉ ጋር የሚስማማ እኩልነት ሳይሆን የንድፍ ገደብ ነው, እና አለመመጣጠን ተቀባይነት ያለው መልስ እንደሆነ የሚቆጥረው ነገር ይቀይረዋል. ተማሪው አሁንም አራተኛውን መመስረት, መፍታት እና አገባብ ውስጥ ሥሮች መተርጎም አለበት.",
       "answer": "ስፋት x ይሁን, ስለዚህ x(x + 3) ቢያንስ 40. የድንበር ውፅዓት x² + 3x − 40 = 0 እንደ (x + 8)(x − 5) = 0, x = 5 ወይም x = −8. ስፋት የሚያሟላ ትንሹ የሙሉ ቁጥር ደንብ 5 m ነው; የንቁ ሥር አሉታዊ ስፋት ሊሆን አይችልም ምክንያቱም ውድቅ ነው.",
       "marking": [
@@ -404,21 +404,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments are original to OpenMind."
+      "note": "ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for algebra.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በአልጀብራ በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-07",
       "method": "ai-assisted-then-edited"

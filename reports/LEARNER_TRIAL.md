@@ -1,7 +1,7 @@
 # Learner Trial — Batch 40
 
-Generated: 2026-12-15T16:40:59.823Z
-Base URL: https://non-profit-bay.vercel.app
+Generated: 2026-12-23T02:14:45.172Z
+Base URL: http://127.0.0.1:3101
 
 ## Summary
 
@@ -26,7 +26,7 @@ Base URL: https://non-profit-bay.vercel.app
 | astrophysics | PASS | 7.6 x 10^3 m/s | 7.6 × 10³ m/s | — |
 | momentum | PASS | 2.4 m/s | 2.4 m/s | — |
 | photosynthesis | PASS | Gas taken in from the air: carbon dioxide; Reactant taken in from the soil: water; Organelle where photosynthesis happens: chloroplast; Carbohydrate product: glucose; Gas released: oxygen | Carbon dioxide enters through the stomata and water arrives through the xylem. In the chloroplast, chlorophyll absorbs light energy. The products are glucose, which the plant uses for respiration or stores as starch, and oxygen, which leaves the leaf by diffusion. | — |
-| enzymes | PASS | optimum | The optimum temperature. | — |
+| enzymes | PASS | optimum temperature | The optimum temperature. | — |
 | diffusion | PASS | high to low | From a higher concentration to a lower concentration. | — |
 | respiration | PASS | glucose + oxygen → carbon dioxide + water | glucose + oxygen → carbon dioxide + water | — |
 | circle-geometry-adv | PASS | 10 | 10 cm | — |
@@ -141,7 +141,7 @@ Base URL: https://non-profit-bay.vercel.app
 | negatives | PASS | 3 | 3 | — |
 | order-ops | PASS | 7 | 7 | — |
 | averages | PASS | 2.1 | 2.1 | — |
-| probability-basics | PASS | 3/8 | 3/8 | — |
+| probability-basics | PASS | 7/11 | 7/11 | — |
 | tree-diagrams | PASS | 4/9 | 4/9 | — |
 | scatter-correlation | PASS | 5 | 5 | — |
 | data-charts | PASS | 20 | 20 | — |
@@ -162,22 +162,173 @@ Checked with Chrome's accessibility tree at 1280×800: heading levels and order,
 
 | Lesson | Subject | Result | Headings (first entries) | Drawing text alternative | Marked check in the tree |
 | --- | --- | --- | --- | --- | --- |
-| fractions | Maths | PASS | h1 Fractions → h2 Decide which of two fractions is larger. → h2 A fraction counts pieces of one size → h2 One amount, many names | step: A rectangle divided into four equal vertical sections. The left three sections are shaded and the right sectio | combobox:A single shaded part: one quarter of the bar → combobox:The unshaded part: the final quarter → combobox:Below the bar: the whole cut into four equal parts, the denominator → combobox:Above the bar: the shaded parts counted, three, the numerator → button:Check (submit at AX index 854; prompt at 787) |
-| quadratics | Maths | PASS | h1 Quadratic equations → h2 Solve a quadratic equation by factorising. → h2 A quadratic describes a curve. Its roots are where the curve meets the axis → h2 Factorising works because a product is zero only when a factor is zero | page: The middle term of (x + 2)(x + 3) is 5x. It comes from x times 3, which is 3x, and 2 times x, which is 2x. The | textbox:Your answer → button:Check (submit at AX index 845; prompt at 838) |
-| forces-basics | Physics | PASS | h1 Forces → h2 Draw and read a free-body diagram, showing each force on one object with its direction and magnitude in newtons. → h2 A force is an interaction between two objects → h2 A free-body diagram strips a situation down to the forces on one object | page: A 2.0 kilogram trolley has 6.0 newtons pushing it forward and 2.0 newtons of friction against it. The forces p | textbox:Your answer → button:Check (submit at AX index 806; prompt at 797) |
-| electricity-circuits | Physics | PASS | h1 Circuits → h2 Use the link between potential difference, current and resistance. → h2 Current is charge passing, not charge used up → h2 Potential difference is energy per charge, and it is what gets shared | page: A 4 ohm resistor. With a 12 volt supply, current is 12 divided by 4, which is 3 amps. With a 6 volt supply, cu | textbox:Your answer → textbox:Working for (a) → textbox:Your answer → textbox:Working for (b) → textbox:Your answer → textbox:Working for (c) → button:Check (submit at AX index 890; prompt at 788) |
-| atoms-elements | Chemistry | PASS | h1 Atoms & elements → h2 Use atomic number and mass number to count the protons, neutrons and electrons in an atom or ion. → h2 The atom is mostly empty space around a tiny nucleus → h2 The proton count is the element's identity | page: The proton count defines the element. An atom with 6 protons is carbon. An atom with 7 protons is nitrogen. A | textbox:Your answer → button:Check (submit at AX index 804; prompt at 797) |
-| covalent-bonding | Chemistry | PASS | h1 Covalent bonding → h2 Explain a covalent bond as a shared pair of electrons and use outer-electron counts to predict how many bonds an atom forms. → h2 A covalent bond is a shared pair, not a transferred electron → h2 Count the outer electrons to predict the bonds an atom forms | page: An oxygen atom has 8 electrons. The bar splits them as 2 and 6: two in the first shell and six in the second s | textbox:Your answer → button:Check (submit at AX index 1070; prompt at 1061) |
-| cells | Biology | PASS | h1 Cells → h2 Name the structures that animal cells share. → h2 A cell is a boundary around a chemical workshop → h2 Plant cells add three structures, each for a reason | page: Two cubes and their surface area to volume ratio. A cube of side 1 cm has surface area 6 cm² and volume 1 cm³, | textbox:Your answer → button:Check (submit at AX index 810; prompt at 803) |
-| ecosystems | Biology | PASS | h1 Ecosystems & cycles → h2 Distinguish a population, a community, a habitat and an ecosystem, and identify the biotic and abiotic factors that affect the organisms in one place. → h2 An ecosystem is a community and its non-living surroundings → h2 Feeding links move energy in one direction | page: Only about 10 per cent of the energy available at one trophic level is passed to the next. The marked sector i | textbox:Your answer → button:Check (submit at AX index 1016; prompt at 1005) |
-| variables | Computing | PASS | h1 Variables & types → h2 Predict the value and type of a variable after a sequence of assignments, including reassignment. → h2 A variable is a name for a stored value → h2 Types decide what an operation means | page: A variable named score starts at 3. The statement score = score + 2 adds 2, so the variable now holds 5. The b | textbox:Your answer → button:Check (submit at AX index 825; prompt at 814) |
-| loops | Computing | PASS | h1 Loops → h2 Choose between a for loop and a while loop for a given task and justify the choice. → h2 A loop repeats a block, with a variable that changes → h2 Choose the loop from the task, not from habit | page: A for loop running from 1 to 4 makes 4 iterations. Running from 1 to 8 makes 8 turns. Each turn is one pass th | textbox:Your answer → button:Check (submit at AX index 828; prompt at 819) |
+| fractions | Maths | PASS | h1 Fractions → h2 Read the lesson, or hear it one short step at a time → h2 Decide which of two fractions is larger. → h2 A fraction counts pieces of one size | step: A rectangle divided into four equal vertical sections. The left three sections are shaded and the right sectio | combobox:A single shaded part: one quarter of the bar → combobox:The unshaded part: the final quarter → combobox:Below the bar: the whole cut into four equal parts, the denominator → combobox:Above the bar: the shaded parts counted, three, the numerator → button:Check (submit at AX index 1777; prompt at 1717) |
+| quadratics | Maths | PASS | h1 Quadratic equations → h2 Read the lesson, or hear it one short step at a time → h2 Solve a quadratic equation by factorising. → h2 A quadratic describes a curve. Its roots are where the curve meets the axis | page: The middle term of (x + 2)(x + 3) is 5x. It comes from x times 3, which is 3x, and 2 times x, which is 2x. The | textbox:Your answer → button:Check (submit at AX index 1037; prompt at 1030) |
+| forces-basics | Physics | PASS | h1 Forces → h2 Read the lesson, or hear it one short step at a time → h2 Draw and read a free-body diagram, showing each force on one object with its direction and magnitude in newtons. → h2 A force is an interaction between two objects | page: A 2.0 kilogram trolley has 6.0 newtons pushing it forward and 2.0 newtons of friction against it. The forces p | textbox:Your answer → button:Check (submit at AX index 1039; prompt at 1032) |
+| electricity-circuits | Physics | PASS | h1 Circuits → h2 Read the lesson, or hear it one short step at a time → h2 Use the link between potential difference, current and resistance. → h2 Current is charge passing, not charge used up | page: A 4 ohm resistor. With a 12 volt supply, current is 12 divided by 4, which is 3 amps. With a 6 volt supply, cu | textbox:Your answer → textbox:Working for (a) → textbox:Your answer → textbox:Working for (b) → textbox:Your answer → textbox:Working for (c) → button:Check (submit at AX index 1149; prompt at 1039) |
+| atoms-elements | Chemistry | PASS | h1 Atoms & elements → h2 Read the lesson, or hear it one short step at a time → h2 Use atomic number and mass number to count the protons, neutrons and electrons in an atom or ion. → h2 The atom is mostly empty space around a tiny nucleus | page: The proton count defines the element. An atom with 6 protons is carbon. An atom with 7 protons is nitrogen. A | textbox:Your answer → button:Check (submit at AX index 1029; prompt at 1022) |
+| covalent-bonding | Chemistry | PASS | h1 Covalent bonding → h2 Read the lesson, or hear it one short step at a time → h2 Explain a covalent bond as a shared pair of electrons and use outer-electron counts to predict how many bonds an atom forms. → h2 A covalent bond is a shared pair, not a transferred electron | page: An oxygen atom has 8 electrons. The bar splits them as 2 and 6: two in the first shell and six in the second s | textbox:Your answer → button:Check (submit at AX index 1236; prompt at 1227) |
+| cells | Biology | PASS | h1 Cells → h2 Read the lesson, or hear it one short step at a time → h2 Name the structures that animal cells share. → h2 A cell is a boundary around a chemical workshop | page: Two cubes and their surface area to volume ratio. A cube of side 1 cm has surface area 6 cm² and volume 1 cm³, | textbox:Your answer → button:Check (submit at AX index 984; prompt at 977) |
+| ecosystems | Biology | PASS | h1 Ecosystems & cycles → h2 Read the lesson, or hear it one short step at a time → h2 Distinguish a population, a community, a habitat and an ecosystem, and identify the biotic and abiotic factors that affect the organisms in one place. → h2 An ecosystem is a community and its non-living surroundings | page: Only about 10 per cent of the energy available at one trophic level is passed to the next. The marked sector i | textbox:Your answer → button:Check (submit at AX index 1087; prompt at 1076) |
+| variables | Computing | PASS | h1 Variables & types → h2 Read the lesson, or hear it one short step at a time → h2 Predict the value and type of a variable after a sequence of assignments, including reassignment. → h2 A variable is a name for a stored value | page: A variable named score starts at 3. The statement score = score + 2 adds 2, so the variable now holds 5. The b | textbox:Your answer → button:Check (submit at AX index 1094; prompt at 1083) |
+| loops | Computing | PASS | h1 Loops → h2 Read the lesson, or hear it one short step at a time → h2 Choose between a for loop and a while loop for a given task and justify the choice. → h2 A loop repeats a block, with a variable that changes | page: A for loop running from 1 to 4 makes 4 iterations. Running from 1 to 8 makes 8 turns. Each turn is one pass th | textbox:Your answer → button:Check (submit at AX index 1111; prompt at 1102) |
 
 ## 200% zoom pass at 320 px wide
 
 At 200% browser zoom a 320 px viewport is 160 CSS px wide. Every lesson was reflowed at 160 CSS px after its check verdict; a pass means the document is no wider than the viewport, no element extends past the viewport, and no text leaf is clipped. Horizontal-scroll containers for tables and code are excluded; the visually hidden screen-reader text is excluded.
 
 - Passed: **136 / 136**
+
+## Teaching components, read and driven on the visible page
+
+Every lesson was checked for the six parts a learner needs. Explanation: at least two substantial explanation paragraphs and at least three walkthrough frames. Worked example: a prompt, at least two steps each with its reason, and a stated answer. Guided practice: the first item was attempted with a deliberately wrong answer; the answer must stay hidden until that attempt, then the page must show the authored answer and a feedback paragraph, and the hint must not state the answer. Re-teach: a misconceptions section must exist with at least one explained entry, and the wrong-answer feedback must link to it. Solo practice: the first written-answer item was reached, its model answer and criteria had to be hidden before the attempt, then present. Unseen mastery check: the server-marked question answered from page text must not repeat a worked or guided prompt (nor reuse its wording with the same numbers). Wrong answers: on short-answer checks a deliberately wrong answer was submitted first and had to come back not correct, with marking criteria, a retry control, and a working re-teach link.
+
+- Explanation: **136 / 136**
+- Worked example: **136 / 136**
+- Guided practice (interactive, with feedback): **136 / 136**
+- Re-teach section: **136 / 136**
+- Solo practice (written, self-check against criteria): **136 / 136**
+- Unseen mastery check: **136 / 136**
+- Wrong answer rejected with feedback and retry: **132 / 132** short-answer checks tested (4 interaction/structured checks are covered by the marking and formats gates)
+
+| Lesson | Expl. | Worked | Guided | Re-teach | Solo | Unseen | Wrong rejected | Failure |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| percentages | yes | yes | yes | yes | yes | yes | yes | — |
+| algebra-expressions | yes | yes | yes | yes | yes | yes | yes | — |
+| sound-acoustics | yes | yes | yes | yes | yes | yes | yes | — |
+| gravity-fields | yes | yes | yes | yes | yes | yes | yes | — |
+| astrophysics | yes | yes | yes | yes | yes | yes | yes | — |
+| momentum | yes | yes | yes | yes | yes | yes | yes | — |
+| photosynthesis | yes | yes | yes | yes | yes | yes | n/a | — |
+| enzymes | yes | yes | yes | yes | yes | yes | yes | — |
+| diffusion | yes | yes | yes | yes | yes | yes | yes | — |
+| respiration | yes | yes | yes | yes | yes | yes | yes | — |
+| circle-geometry-adv | yes | yes | yes | yes | yes | yes | yes | — |
+| proportional-graphs | yes | yes | yes | yes | yes | yes | yes | — |
+| mixture-problems | yes | yes | yes | yes | yes | yes | yes | — |
+| circle-area-arc | yes | yes | yes | yes | yes | yes | yes | — |
+| equations-stoich | yes | yes | yes | yes | yes | yes | yes | — |
+| algorithms-sort | yes | yes | yes | yes | yes | yes | yes | — |
+| statistics-data | yes | yes | yes | yes | yes | yes | yes | — |
+| magnetism | yes | yes | yes | yes | yes | yes | yes | — |
+| thermal-physics | yes | yes | yes | yes | yes | yes | yes | — |
+| pressure-fluids | yes | yes | yes | yes | yes | yes | yes | — |
+| work-power | yes | yes | yes | yes | yes | yes | yes | — |
+| light-optics | yes | yes | yes | yes | yes | yes | yes | — |
+| newton-laws | yes | yes | yes | yes | yes | yes | yes | — |
+| energy-conservation | yes | yes | yes | yes | yes | yes | yes | — |
+| waves-basics | yes | yes | yes | yes | yes | yes | yes | — |
+| atoms-nucleus | yes | yes | yes | yes | yes | yes | yes | — |
+| em-induction | yes | yes | yes | yes | yes | yes | yes | — |
+| cybersecurity | yes | yes | yes | yes | yes | yes | yes | — |
+| what-is-code | yes | yes | yes | yes | yes | yes | n/a | — |
+| recursion | yes | yes | yes | yes | yes | yes | yes | — |
+| databases-sql | yes | yes | yes | yes | yes | yes | yes | — |
+| ai-basics | yes | yes | yes | yes | yes | yes | yes | — |
+| networks | yes | yes | yes | yes | yes | yes | yes | — |
+| loops | yes | yes | yes | yes | yes | yes | yes | — |
+| web-stack | yes | yes | yes | yes | yes | yes | yes | — |
+| functions-code | yes | yes | yes | yes | yes | yes | yes | — |
+| variables | yes | yes | yes | yes | yes | yes | yes | — |
+| place-value | yes | yes | yes | yes | yes | yes | yes | — |
+| multiplication | yes | yes | yes | yes | yes | yes | yes | — |
+| rounding | yes | yes | yes | yes | yes | yes | yes | — |
+| subtraction | yes | yes | yes | yes | yes | yes | yes | — |
+| division | yes | yes | yes | yes | yes | yes | yes | — |
+| addition | yes | yes | yes | yes | yes | yes | yes | — |
+| quadratic-graphs | yes | yes | yes | yes | yes | yes | yes | — |
+| bearings | yes | yes | yes | yes | yes | yes | yes | — |
+| loci-constructions | yes | yes | yes | yes | yes | yes | yes | — |
+| iteration | yes | yes | yes | yes | yes | yes | yes | — |
+| proof | yes | yes | yes | yes | yes | yes | yes | — |
+| growth-decay | yes | yes | yes | yes | yes | yes | yes | — |
+| trig-rule | yes | yes | yes | yes | yes | yes | yes | — |
+| binomial | yes | yes | yes | yes | yes | yes | yes | — |
+| proportion | yes | yes | yes | yes | yes | yes | yes | — |
+| bounds | yes | yes | yes | yes | yes | yes | yes | — |
+| algebraic-fractions | yes | yes | yes | yes | yes | yes | yes | — |
+| ratio | yes | yes | yes | yes | yes | yes | yes | — |
+| matrices-intro | yes | yes | yes | yes | yes | yes | yes | — |
+| calculus-diff | yes | yes | yes | yes | yes | yes | yes | — |
+| logs | yes | yes | yes | yes | yes | yes | yes | — |
+| financial-maths | yes | yes | yes | yes | yes | yes | yes | — |
+| calculus-int | yes | yes | yes | yes | yes | yes | yes | — |
+| logic-maths | yes | yes | yes | yes | yes | yes | yes | — |
+| fractions | yes | yes | yes | yes | yes | yes | n/a | — |
+| kinematics | yes | yes | yes | yes | yes | yes | yes | — |
+| number-bases | yes | yes | yes | yes | yes | yes | yes | — |
+| sets-venn | yes | yes | yes | yes | yes | yes | yes | — |
+| cells | yes | yes | yes | yes | yes | yes | yes | — |
+| energy-changes | yes | yes | yes | yes | yes | yes | yes | — |
+| coordinates | yes | yes | yes | yes | yes | yes | yes | — |
+| linear-equations | yes | yes | yes | yes | yes | yes | yes | — |
+| quadratics | yes | yes | yes | yes | yes | yes | yes | — |
+| straight-lines | yes | yes | yes | yes | yes | yes | yes | — |
+| surds | yes | yes | yes | yes | yes | yes | yes | — |
+| electricity-circuits | yes | yes | yes | yes | yes | yes | n/a | — |
+| angles-lines | yes | yes | yes | yes | yes | yes | yes | — |
+| circle-theorems | yes | yes | yes | yes | yes | yes | yes | — |
+| transformations | yes | yes | yes | yes | yes | yes | yes | — |
+| vectors | yes | yes | yes | yes | yes | yes | yes | — |
+| volume | yes | yes | yes | yes | yes | yes | yes | — |
+| pythagoras | yes | yes | yes | yes | yes | yes | yes | — |
+| trig-ratios | yes | yes | yes | yes | yes | yes | yes | — |
+| area-perimeter | yes | yes | yes | yes | yes | yes | yes | — |
+| completing-square | yes | yes | yes | yes | yes | yes | yes | — |
+| algebra-expand | yes | yes | yes | yes | yes | yes | yes | — |
+| simultaneous | yes | yes | yes | yes | yes | yes | yes | — |
+| indices-intro | yes | yes | yes | yes | yes | yes | yes | — |
+| biodiversity | yes | yes | yes | yes | yes | yes | yes | — |
+| breathing-gas | yes | yes | yes | yes | yes | yes | yes | — |
+| circulation | yes | yes | yes | yes | yes | yes | yes | — |
+| digestion | yes | yes | yes | yes | yes | yes | yes | — |
+| ecosystems | yes | yes | yes | yes | yes | yes | yes | — |
+| evolution | yes | yes | yes | yes | yes | yes | yes | — |
+| genetics | yes | yes | yes | yes | yes | yes | yes | — |
+| hormones | yes | yes | yes | yes | yes | yes | yes | — |
+| immune-health | yes | yes | yes | yes | yes | yes | yes | — |
+| microscopy | yes | yes | yes | yes | yes | yes | yes | — |
+| nervous-system | yes | yes | yes | yes | yes | yes | yes | — |
+| binary-data | yes | yes | yes | yes | yes | yes | yes | — |
+| conditionals | yes | yes | yes | yes | yes | yes | yes | — |
+| dictionaries | yes | yes | yes | yes | yes | yes | yes | — |
+| complexity | yes | yes | yes | yes | yes | yes | yes | — |
+| lists-arrays | yes | yes | yes | yes | yes | yes | yes | — |
+| algorithms-search | yes | yes | yes | yes | yes | yes | yes | — |
+| electron-shells | yes | yes | yes | yes | yes | yes | yes | — |
+| moles-calcs | yes | yes | yes | yes | yes | yes | yes | — |
+| rates-reaction | yes | yes | yes | yes | yes | yes | yes | — |
+| acids-bases | yes | yes | yes | yes | yes | yes | yes | — |
+| organic-intro | yes | yes | yes | yes | yes | yes | yes | — |
+| atoms-elements | yes | yes | yes | yes | yes | yes | yes | — |
+| covalent-bonding | yes | yes | yes | yes | yes | yes | yes | — |
+| periodic-table | yes | yes | yes | yes | yes | yes | yes | — |
+| analysis-tests | yes | yes | yes | yes | yes | yes | yes | — |
+| compounds-mixtures | yes | yes | yes | yes | yes | yes | yes | — |
+| electrolysis | yes | yes | yes | yes | yes | yes | yes | — |
+| equilibria | yes | yes | yes | yes | yes | yes | yes | — |
+| ionic-bonding | yes | yes | yes | yes | yes | yes | yes | — |
+| metallic-bonding | yes | yes | yes | yes | yes | yes | yes | — |
+| decimals | yes | yes | yes | yes | yes | yes | yes | — |
+| fraction-ops | yes | yes | yes | yes | yes | yes | yes | — |
+| factors-primes | yes | yes | yes | yes | yes | yes | yes | — |
+| negatives | yes | yes | yes | yes | yes | yes | yes | — |
+| order-ops | yes | yes | yes | yes | yes | yes | yes | — |
+| averages | yes | yes | yes | yes | yes | yes | yes | — |
+| probability-basics | yes | yes | yes | yes | yes | yes | yes | — |
+| tree-diagrams | yes | yes | yes | yes | yes | yes | yes | — |
+| scatter-correlation | yes | yes | yes | yes | yes | yes | yes | — |
+| data-charts | yes | yes | yes | yes | yes | yes | yes | — |
+| sequences | yes | yes | yes | yes | yes | yes | yes | — |
+| inequalities | yes | yes | yes | yes | yes | yes | yes | — |
+| functions | yes | yes | yes | yes | yes | yes | yes | — |
+| polynomials | yes | yes | yes | yes | yes | yes | yes | — |
+| sim-equations-quad | yes | yes | yes | yes | yes | yes | yes | — |
+| standard-form | yes | yes | yes | yes | yes | yes | yes | — |
+| trig-identity | yes | yes | yes | yes | yes | yes | yes | — |
+| forces-basics | yes | yes | yes | yes | yes | yes | yes | — |
+| radioactivity | yes | yes | yes | yes | yes | yes | yes | — |
+| motion-graphs | yes | yes | yes | yes | yes | yes | yes | — |
 
 ## Changes in this batch
 

@@ -555,22 +555,22 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, bài luyện tập và đánh giá trong bài học này do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Objective phrased against the published GCSE mathematics subject content for number.",
+      "attribution": "Mục tiêu được diễn đạt theo nội dung môn Toán GCSE đã công bố cho phần số.",
       "reproduction": "none",
-      "note": "Cited for scope only. No specification or textbook text is reproduced, and no question is copied."
+      "note": "Chỉ trích dẫn để nêu phạm vi. Không sao chép văn bản đặc tả hay sách giáo khoa, và không sao chép câu hỏi."
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

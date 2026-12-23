@@ -81,7 +81,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Gangara saurin canji ce, ba karkata da ka kiyasta da ido ba",
       paragraphs: [
-        "Gangara tana auna yadda layin yake hawa da sauri. Ita ce canjin y da aka raba da canjin x. Wasu suna kiranta tashi bisa gudu (rise over run). Ɗauki wuraren (2, 5) da (6, 13). Canjin y shi ne 13 − 5 = 8. Canjin x shi ne 6 − 2 = 4. Don haka gangarar 8 ÷ 4 = 2 ce. Layin yana hawa raka'a biyu ga kowane raka'a ɗaya zuwa dama.",
+        "Gangara tana auna yadda layin yake hawa da sauri. Ita ce canjin y da aka raba da canjin x. Wasu suna kiranta tashi bisa gudu. Ɗauki wuraren (2, 5) da (6, 13). Canjin y shi ne 13 − 5 = 8. Canjin x shi ne 6 − 2 = 4. Don haka gangarar 8 ÷ 4 = 2 ce. Layin yana hawa raka'a biyu ga kowane raka'a ɗaya zuwa dama.",
         "Tsarin ɗebewar yana da muhimmanci. Fara da wuri na farko a duka bambance-bambancen. Sa'annan amsar za ta yi daidai da wadda aka fara da wuri na biyu. Juya bambanci ɗaya kawai sai alamar ta juya. Layin da ke sauka daga hagu zuwa dama yana da gangara mara kyau. Layin kwance yana da gangarar sifili. Gudun layin tsaye sifili ne. Don haka ba za a iya rubuta gangararsa ba. Layin tsaye ba aikin x ba ne. Ba za ka iya rubuta shi a matsayin y = mx + c ba.",
         "Gangara saurin canji ce, don haka raka'o'insa suna zuwa daga layukan. Zane na nisa da lokaci yana da mita a layi ɗaya da sakanni a ɗayan. Gangararsa tana cikin mita cikin daƙiƙa. Zane na kuɗi da yawa yana da gangara cikin fam ga kowane abu. Gangara ba tare da raka'o'insa ba tana ɓoye abin da layin yake faɗa game da al'amarin gaske.",
       ],
@@ -465,7 +465,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-11",
       method: "ai-assisted-then-edited",

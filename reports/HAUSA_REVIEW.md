@@ -56,3 +56,64 @@ A native Hausa-speaking teacher should read every row below, correct the registe
 - **Wiring:** Hausa pages use `lang="ha"`, `dir="ltr"`, Hausa lesson titles and blurbs, Hausa labels, hints, recaps, taught-path chrome, structured feedback, marked-check instructions, next/previous links that stay inside the Hausa sequence, localized metadata and related links, the Hausa draft line only, and Hausa frame and plan figures beside the audio player.
 - **Checks run:** `npx tsc --noEmit` passed (`TSC=0`); `npm run verify` passed (`VERIFY=0`, engine checks `5337 passed, 0 failed`, lesson audio `95054 passed, 0 failed`); `node scripts/lesson-audio-check.mjs` passed; `npm run build` passed. The local browser walk covered all 24 lessons at desktop, phone and 320 px; after the two 320 px figure-label fixes, the fixed lessons passed 6 of 6 re-runs, so all 72 runs pass across the walk and the re-run. The live production check is reported after deployment.
 - **What is NOT done:** no native Hausa teacher has reviewed any lesson, word, figure label, feedback sentence or audio clip; no learner testing has been run; nobody has listened to the audio; the recorded audio is machine speech, not a human voice, and the draft status must stay until a teacher signs off.
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- igiyar longitudinal
+- matsewa
+- matsakaici
+- frequency
+- pitch
+- amplitude
+- ƙarar sauti
+- decibel
+- echo
+- igiyar tsaye
+- antinode
+- sashe
+- radius
+- tsawon baka
+- rabin da'ira
+- diamita
+- raka'a murabba'i
+- gusarwa
+- joule
+- iko
+- watt
+- matsakaicin iko
+- inganci
+- fitarwa mai amfani
+- jimillar shigarwa
+- darajar matsayi
+- ƙiyasi
+- siffar canza wuri
+- siffar haɗawa
+- duka
+- kishiya
+- shafi
+- kiyasin
+- marar kyau
+- haɗawa cikin rukuni
+- saura
+- adadin da aka samu
+- hanyar rubuce
+- ragowa
+- mai raba
+- adadin rabo
+- mai rabawa
+- abin da ake rabawa
+- sashi
+- rabon da ya yi daidai
+- siffa mafi sauƙi
+- tsarin kwatance
+- daidaiton kai tsaye
+- lambar ci gaba ta daidaito
+- maikala
+- saurin raka'a
+- rabon rabo na juyawa
+- samfurin da bai canza ba
+- ma'aikata-kwanaki
+- mafi kusa
+- yarjejeniya

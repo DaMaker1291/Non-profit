@@ -90,3 +90,72 @@ English term in brackets helps or hurts.
 - **Wiring:** Amharic pages use `lang="am"`, `dir="ltr"`, Amharic labels, hints, recaps, taught-path chrome, structured/gap-fill/matching/ordering/diagram feedback, marked-check instructions, next/previous links that stay inside the Amharic sequence, localized metadata and related links, the Amharic draft line, and the Amharic frame and plan figures beside the audio player.
 - **Checks run:** `npx tsc --noEmit`, `npm run verify`, `node scripts/lesson-audio-check.mjs` and `npm run build`; plus the local browser walk of all 24 Amharic lessons at desktop, phone and 320 px and the live check against the deployed site. Results are reported in the release report. A live ear and a teacher's reading remain the two open reviews.
 - **What is NOT done:** no native Amharic teacher has reviewed any lesson, word, figure label, feedback sentence or audio clip; no learner testing has been run; nobody has listened to the audio; the recorded audio is machine speech, not a human voice, and the draft status must stay until a teacher signs off.
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- ቁመታዊ ሞገድ
+- መጭመቂያ
+- መስፋፊያ
+- መካከለኛ
+- ድግግሞሽ
+- የድምጽ ከፍታ
+- የድምጽ መጠን
+- ዴሲቤል
+- ማሚር
+- ቆሞ ያለ ሞገድ
+- ኖድ
+- አንቲኖድ
+- ሴክተር
+- ራዲየሶች
+- ቅስት
+- ዙሪያ
+- ፔሪሜትር
+- የቅስት ርዝመት
+- ግማሽ ክብ
+- ዲያሜትር
+- ካሬ አሃድ
+- ራዲየስ
+- ሥራ
+- መፈናቀል
+- ጁል
+- ጉልበት
+- አማካይ ጉልበት
+- ጠቃሚ ውጤት
+- ጠቅላላ ግብዓት
+- የአሃዝ ቦታ
+- አምድ
+- መውሰድ
+- ግምት
+- የመቀያየር ባህሪ
+- ተባባሪ
+- መቀነስ
+- አጠቃላይ
+- መቀያየር
+- ረድፍ
+- ማካፈል
+- ቡድን መፍጠር
+- ቀሪ
+- ውጤት
+- የጽሁፍ ዘዴ
+- ካፋይ
+- የሚካፈል ቁጥር
+- ሬሾ
+- ጠቅላላ
+- ተመጣጣኝ ሬሾ
+- ማቃለል
+- ቀላል ቅርጽ
+- ድርሻ
+- የባር ሞዴል
+- ቀጥተኛ ምጣኔ
+- የተመጣጣኝነት ቋሚ
+- የዩኒት መጠን
+- ተቃራኒ ምጣኔ
+- ቋሚ ውጤት
+- የሰራተኛ-ቀናት
+- ትክክለኛነት
+- ቅርብ
+- መሃል ላይ
+- ስምምነት
+- መሸጋገሪያ

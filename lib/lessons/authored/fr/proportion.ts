@@ -8,9 +8,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, ratio, proportion and rates of change: direct and inverse proportion, the constant of proportionality, and graphs of proportional relationships",
-    "level": "Key Stage 3 to GCSE Foundation and Higher",
-    "note": "Scope cited against the published subject content. The lesson derives direct and inverse relationships from their invariants, uses a table and a graph, and does not treat every straight line as proportional. No specification or textbook text is reproduced."
+    "reference": "Mathématiques GCSE, ratio, proportion et taux de variation : proportionnalité directe et inverse, constante de proportionnalité et représentations graphiques des relations proportionnelles",
+    "level": "De l'étape clé 3 au GCSE Foundation et Higher",
+    "note": "Programme cité d'après le contenu publié de la matière. La leçon déduit les relations directes et inverses à partir de leurs invariants, utilise un tableau et un graphique, et ne traite pas toute droite comme proportionnelle. Aucun texte de spécification ou de manuel n'est reproduit."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -211,7 +211,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Deux grandeurs sont inversement proportionnelles lorsque leur produit reste constant, de sorte que xy = k et y = k/x. Quatre ouvriers mettant 6 jours représentent 4 × 6 = 24 ouvriers-jours ; trois ouvriers mettent 24 ÷ 3 = 8 jours. Doubler le nombre d'ouvriers divise le temps par deux lorsque la quantité de travail totale est fixe. Six machines prenant 10 minutes représentent 60 machine-minutes, de sorte que douze machines prennent 5 minutes.",
+          "Deux grandeurs sont inversement proportionnelles lorsqu'elles ont un produit constant : xy = k et y = k/x. Quatre ouvriers mettant 6 jours représentent 4 × 6 = 24 ouvriers-jours ; trois ouvriers mettent 24 ÷ 3 = 8 jours. Doubler le nombre d'ouvriers divise le temps par deux lorsque la quantité de travail totale est fixe. Six machines prenant 10 minutes représentent 60 machine-minutes, de sorte que douze machines prennent 5 minutes.",
           "Un graphique dont la pente est descendante ne prouve pas une proportionnalité inverse. Une baignoire contient 100 litres et se vide à raison de 2 litres par minute, ce qui laisse 100 − 2t litres. À t = 5, le produit est 5 × 90 = 450, et à t = 10, il est de 10 × 80 = 800 ; les produits diffèrent, il ne s'agit donc pas d'une proportionnalité inverse. Multiplier la paire pour tester la constance du produit, et vérifier que le débit reste constant sur l'intervalle."
         ],
         "keyTerms": [
@@ -282,7 +282,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "x et y sont des montants, k est un taux, tous sans unité ; m est une masse en kg ; C est un coût en £. Les formules indiquent y = kx et C = 2.50m : en divisant y par x, on obtient k = 2.50.",
+      "body": "x et y sont des montants, k est un taux, tous sans unité ; m est une masse en kg ; C est un coût en £. Les formules indiquent y = kx et C = 2.50m.",
       "notation": "y = kx   ·   k = y/x   ·   C = 2.50m   ·   5 kg → £12.50, donc k = 2.50",
       "caption": "Le quotient sert à la fois de test et de constante. Cinq kilogrammes à £2.50 le kilogramme coûtent £12.50. Huit kilogrammes coûtent £20, car chaque kilogramme ajoute le même montant."
     },

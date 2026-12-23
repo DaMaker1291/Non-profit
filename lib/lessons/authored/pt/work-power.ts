@@ -290,7 +290,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "W é o trabalho em joules; F é a força em newtons; s é a distância em metros. A equação W = Fs diz que o trabalho é igual à força vezes a distância.",
+        "W é o trabalho em joules; F é a força em newtons; s é a distância em metros. A equação W = Fs mostra que o trabalho é igual à força vezes a distância.",
       notation: "W = Fs",
       caption:
         "Um peso de 19,6 N levantado 1,5 m dá W = 19,6 × 1,5 = 29,4 J. O deslocamento precisa estar ao longo da força.",
@@ -299,7 +299,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "physics.equation",
       body:
-        "P é a potência em watts; W é o trabalho em joules; t é o tempo em segundos. A equação P = W/t diz que a potência é igual ao trabalho dividido pelo tempo.",
+        "P é a potência em watts; W é o trabalho em joules; t é o tempo em segundos. A equação P = W/t mostra que a potência é igual ao trabalho dividido pelo tempo.",
       notation: "P = W/t",
       caption:
         "29,4 J transferidos em 0,5 s dão 58,8 W. O mesmo trabalho em 2 s dá 14,7 W, porque a taxa é menor.",
@@ -308,7 +308,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "W é o trabalho em J; P é a potência em W; F é a força em N; s é a distância em m; t é o tempo em s. A legenda mostra essas unidades em W = Fs e P = W/t.",
+        "W é o trabalho (J); P é a potência (W); F é a força (N); s é a distância (m); t é o tempo (s). A legenda mostra as unidades de W = Fs e P = W/t.",
       notation: "W: J · P: W · F: N · s: m · t: s",
       caption:
         "Um joule é um newton metro, e um watt é um joule por segundo. Dividir joules por segundos dá watts; multiplicar newtons por metros dá joules.",
@@ -482,6 +482,11 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
           "0,75",
           "75%",
           "0,75 (75%)",
+          "0.75, which is below 1",
+          "0.75 (below 1)",
+          "75%, below 1",
+          "0.75",
+          "0.75 (75%)",
         ],
       },
     },
@@ -588,7 +593,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Equipa curricular OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

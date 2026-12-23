@@ -8,9 +8,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, uwiano, uwiano wa kima na viwango vya mabadiliko: notisi ya uwiano, kurahisisha na uwiano sawa, kugawanya kiasi katika uwiano uliotolewa, na uwiano katika muktadha",
-    "level": "Key Stage 3 hadi GCSE Foundation",
-    "note": "Upeo uliotajwa dhidi ya maudhui ya somo yaliyochapishwa. Somo linatofautisha sehemu-kwa-sehemu na sehemu-kwa-yote, na linachukulia uwiano kama kulinganisha badala ya sehemu (fractions). Hakuna maandishi ya maelekezo au vitabu vya kiada yanayozalishwa upya."
+    "reference": "Hisabati ya GCSE, uwiano, uwiano wa kima na viwango vya mabadiliko: notisi ya uwiano, kurahisisha na uwiano sawa, kugawanya kiasi katika uwiano uliotolewa, na uwiano katika muktadha",
+    "level": "Hatua muhimu 3 hadi GCSE ya Msingi",
+    "note": "Upeo uliotajwa dhidi ya maudhui ya somo yaliyochapishwa. Somo linatofautisha sehemu-kwa-sehemu na sehemu-kwa-yote, na linachukulia uwiano kama kulinganisha badala ya sehemu. Hakuna maandishi ya maelekezo au vitabu vya kiada yanayozalishwa upya."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -37,7 +37,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       {
         "id": "d1",
         "question": "Darasa lina wasichana 12 na wavulana 18. Ni sehemu gani ya darasa ni wasichana?",
-        "answer": "12/30, ambayo inarahisishwa kuwa 2/5. Kishina (denominator) ni darasa zima, 12 + 18 = 30, si idadi ya wavulana.",
+        "answer": "12/30, ambayo inarahisishwa kuwa 2/5. Kishina ni darasa zima, 12 + 18 = 30, si idadi ya wavulana.",
         "targets": [
           "fractions"
         ]
@@ -45,7 +45,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       {
         "id": "d2",
         "question": "Rahisisha 15/20 na useme uligawanya sehemu zote mbili kwa namba gani.",
-        "answer": "3/4, baada ya kugawanya namba ya juu (numerator) na namba ya chini (denominator) kwa 5. Thamani haibadiliki kwa sababu sehemu zote mbili zilijumlishwa kwa namba ileile.",
+        "answer": "3/4, baada ya kugawanya namba ya juu na namba ya chini kwa 5. Thamani haibadiliki kwa sababu sehemu zote mbili zilijumlishwa kwa namba ileile.",
         "targets": [
           "fractions"
         ]
@@ -70,18 +70,18 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   },
   "introduction": {
     "hook": "Chupa ya maji ya juisi inasema sehemu moja ya juisi kwa sehemu nne za maji. Ukisoma hivyo kama juisi ya robo moja, je, kinywaji hicho kitakuwa na nguvu zaidi au dhaifu kuliko ilivyokusudiwa?",
-    "why": "Uwiano unalinganisha sehemu moja na sehemu nyingine, wakati sehemu (fraction) inalinganisha sehemu moja na nzima (yote). Kujumlisha sehemu hizo kwanza kunaonyesha nzima, na kielelezo hichohicho kinarahisisha, kinagawanya na kubadilisha vipimo."
+    "why": "Uwiano unalinganisha sehemu moja na sehemu nyingine, wakati sehemu inalinganisha sehemu moja na nzima (yote). Kujumlisha sehemu hizo kwanza kunaonyesha nzima, na kielelezo hichohicho kinarahisisha, kinagawanya na kubadilisha vipimo."
   },
   "explanation": [
     {
       "heading": "Uwiano hulinganisha sehemu na sehemu",
       "paragraphs": [
-        "Uwiano huweka kiasi viwili kando kwa kando, kama vile 3 : 2. Hukuambia kuwa kuna sehemu tatu za aina moja. Kuna sehemu mbili za aina nyingine. Koloni linamaanisha tu kwamba kiasi hicho kinalinganishwa. Halimaanishi kugawanya, na halimaanishi sehemu (fractions). Uwiano huhesabu ni sehemu ngapi za kila aina zilizopo. Haujawahi kueleza ukubwa wa sehemu moja. Kwa hivyo 3 : 2, 6 : 4 na 30 : 20 zote hurejelea mchanganyiko mmoja. Kila toleo lina muundo uleule wa tatu kwa mbili. Chupa ya maji ya matunda inaweza kusema sehemu moja ya juisi kwa sehemu nne za maji. Huo ni uwiano, na si robo ya juisi. Juisi inashiriki kinywaji hicho na sehemu nne za maji.",
-        "Unapotaka sehemu ya jumla, jumuisha sehemu hizo kwanza. Mchanganyiko wa 3 : 2 una sehemu tano kwa jumla. Kiasi cha kwanza ni 3/5 ya mchanganyiko huo. Cha pili ni 2/5 yake. Kuandika 3/2 hulinganisha sehemu moja na sehemu nyingine. Hiyo si sehemu ya jumla. Weka kila sehemu juu ya idadi ya jumla ya sehemu. Sehemu hizo mbili (fractions) lazima zijumlishe kuwa moja, kwa sababu zote pamoja hufanya jumla. Hakiki: 3/5 + 2/5 = 5/5 = 1. Jumuisha sehemu za kila uwiano kabla ya kuandika sehemu (fraction). Hatua hii ndipo makosa mengi ya uwiano huanzia. Wanafunzi mara nyingi huweka sehemu moja juu ya sehemu nyingine. Kutumia jumla isiyo sahihi hubadilisha kila sehemu inayofuata."
+        "Uwiano huweka kiasi viwili kando kwa kando, kama vile 3 : 2. Hukuambia kuwa kuna sehemu tatu za aina moja. Kuna sehemu mbili za aina nyingine. Koloni linamaanisha tu kwamba kiasi hicho kinalinganishwa. Halimaanishi kugawanya, na halimaanishi sehemu. Uwiano huhesabu ni sehemu ngapi za kila aina zilizopo. Haujawahi kueleza ukubwa wa sehemu moja. Kwa hivyo 3 : 2, 6 : 4 na 30 : 20 zote hurejelea mchanganyiko mmoja. Kila toleo lina muundo uleule wa tatu kwa mbili. Chupa ya maji ya matunda inaweza kusema sehemu moja ya juisi kwa sehemu nne za maji. Huo ni uwiano, na si robo ya juisi. Juisi inashiriki kinywaji hicho na sehemu nne za maji.",
+        "Unapotaka sehemu ya jumla, jumuisha sehemu hizo kwanza. Mchanganyiko wa 3 : 2 una sehemu tano kwa jumla. Kiasi cha kwanza ni 3/5 ya mchanganyiko huo. Cha pili ni 2/5 yake. Kuandika 3/2 hulinganisha sehemu moja na sehemu nyingine. Hiyo si sehemu ya jumla. Weka kila sehemu juu ya idadi ya jumla ya sehemu. Sehemu hizo mbili lazima zijumlishe kuwa moja, kwa sababu zote pamoja hufanya jumla. Hakiki: 3/5 + 2/5 = 5/5 = 1. Jumuisha sehemu za kila uwiano kabla ya kuandika sehemu. Hatua hii ndipo makosa mengi ya uwiano huanzia. Wanafunzi mara nyingi huweka sehemu moja juu ya sehemu nyingine. Kutumia jumla isiyo sahihi hubadilisha kila sehemu inayofuata."
       ],
       "taught": {
         "paragraphs": [
-          "Uwiano huweka kiasi viwili kando kwa kando, kama vile 3 : 2. Hii inamaanisha sehemu tatu za aina moja na sehemu mbili za aina nyingine. Alama ya koloni inalinganisha kiasi hizo; haimaanishi kugawanya wala haimaanishi sehemu ya sehemu (fractions). Hivyo 3 : 2, 6 : 4 na 30 : 20 vyote vinataja mchanganyiko uleule.",
+          "Uwiano huweka kiasi viwili kando kwa kando, kama vile 3 : 2. Hii inamaanisha sehemu tatu za aina moja na sehemu mbili za aina nyingine. Alama ya koloni inalinganisha kiasi hizo; haimaanishi kugawanya wala haimaanishi sehemu ya sehemu. Hivyo 3 : 2, 6 : 4 na 30 : 20 vyote vinataja mchanganyiko uleule.",
           "Ili kuandika sehemu ya yote, jumlisha sehemu hizo kwanza. Mchanganyiko wa 3 : 2 una sehemu tano kwa jumla, kwa hiyo kiasi cha kwanza ni 3/5 ya yote na cha pili ni 2/5. Kuandika 3/2 kunalinganisha sehemu moja na sehemu nyingine, siyo na yote. Sehemu hizo mbili lazima zijumlishe hadi 1."
         ],
         "keyTerms": [
@@ -113,11 +113,11 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           }
         ],
         "why": "Jumlisha sehemu: 1 + 4 = 5. Juisi ni sehemu moja kati ya tano, kwa hivyo sehemu yake ni 1/5.",
-        "rule": "Uwiano unalinganisha sehemu na sehemu, kwa hivyo jumlisha sehemu ili kupata yote kabla ya kuandika sehemu kama sehemu ya sehemu (fraction).",
+        "rule": "Uwiano unalinganisha sehemu na sehemu, kwa hivyo jumlisha sehemu ili kupata yote kabla ya kuandika sehemu kama sehemu ya sehemu.",
         "formula": {
           "notation": "1 : 4 juisi : maji\nsehemu = 1 + 4 = 5\nsehemu ya juisi = 1/5\nsehemu ya maji = 4/5\nhakiki: 1/5 + 4/5 = 1",
           "meaning": "Uwiano huhesabu sehemu, kwa hivyo yote ni jumla ya sehemu hizo. Kila sehemu ni idadi ya sehemu zake juu ya jumla ya idadi ya sehemu zote.",
-          "example": "Mchanganyiko wa 3 : 2 una sehemu tano, kwa hivyo sehemu zake ni 3/5 na 2/5, siyo 3/2 na 2/3. Sehemu hizo za sehemu (fractions) hujumlisha hadi 1."
+          "example": "Mchanganyiko wa 3 : 2 una sehemu tano, kwa hivyo sehemu zake ni 3/5 na 2/5, siyo 3/2 na 2/3. Sehemu hizo za sehemu hujumlisha hadi 1."
         },
         "quickGo": {
           "prompt": "Mchanganyiko wa rangi unatumia nyekundu na nyeupe katika uwiano wa 3 : 5. Ni sehemu gani ya mchanganyiko huo ni nyekundu?",
@@ -155,7 +155,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Kuzidisha kila sehemu ya uwiano kwa namba ileile hudumisha ulinganifu. Tukianza na 3 : 2, tukizidisha sehemu zote mbili kwa 4 tunapata 12 : 8: kiasi ni kikubwa zaidi lakini mchanganyiko ni uleule. Ili kurahisisha uwiano, gawanya kila sehemu kwa kigawanyo cha pamoja, kama vile 18 : 24 ikigawanywa kwa 6 inatoa 3 : 4. Uwiano katika hali yake rahisi zaidi hauna namba nzima kubwa kuliko 1 inayoweza kugawanya kila sehemu.",
+          "Kuzidisha kila sehemu ya uwiano kwa namba ileile hudumisha ulinganifu. Tukianza na 3 : 2, tukizidisha sehemu zote mbili kwa 4 tunapata 12 : 8: kiasi ni kikubwa zaidi lakini mchanganyiko ni uleule. Ili kurahisisha uwiano, gawanya kila sehemu kwa kigawanyo cha pamoja, kama vile 18 : 24 ikigawanywa kwa 6 inatoa 3 : 4. Uwiano katika hali rahisi zaidi hauna namba nzima kubwa kuliko 1 inayoweza kugawanya kila sehemu.",
           "Kuongeza au kutoa kiasi kile kile kutoka kwa kila sehemu hakudumishi uwiano. Kutoka 3 : 2, kuongeza 1 kwenye sehemu zote mbili kunatoa 4 : 3, mchanganyiko tofauti; kutoka 6 : 4, kutoa 2 kutoka kila moja kunatoa 4 : 2 = 2 : 1, pia ni tofauti. Kuzidisha au kugawanya kila sehemu kwa namba ileile isiyo sifuri pekee ndiko kunakoleta uwiano sawia."
         ],
         "keyTerms": [
@@ -230,7 +230,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       "taught": {
         "paragraphs": [
           "Ili kugawanya kiasi katika uwiano, jumlisha sehemu ili kupata jumla ya sehemu, gawanya kiasi hicho kwa jumla hiyo ili kupata thamani ya sehemu moja, kisha zidisha kwa idadi ya kila sehemu. Kwa uwiano wa 3 : 5, jumla ni sehemu 8; kugawanya £80 kunatoa sehemu moja yenye thamani ya £10, basi £30 na £50. Hakikisha kuwa gawio lako linajumlisha hadi £80.",
-          "Mfano wa upau (bar model) unaonyesha mantiki hiyo hiyo kwa kutumia visanduku sawa, visanduku vya jumla vilivyochorwa na kivuli kwa kila gawio. Badilisha vipimo kabla ya kulinganisha au kugawanya: 1.5 m : 50 cm inakuwa 150 cm : 50 cm, na kutoa 150 : 50 = 3 : 1. Kuacha mita dhidi ya sentimita kunalinganisha vipimo visivyooana. Njia hii inadhani kuwa kila sehemu ina thamani sawa ya kipimo."
+          "Mfano wa upau unaonyesha mantiki hiyo hiyo kwa kutumia visanduku sawa, visanduku vya jumla vilivyochorwa na kivuli kwa kila gawio. Badilisha vipimo kabla ya kulinganisha au kugawanya: 1.5 m : 50 cm inakuwa 150 cm : 50 cm, na kutoa 150 : 50 = 3 : 1. Kuacha mita dhidi ya sentimita kunalinganisha vipimo visivyooana. Njia hii inadhani kuwa kila sehemu ina thamani sawa ya kipimo."
         ],
         "keyTerms": [
           "gawanya",
@@ -300,14 +300,14 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Uwiano wa 3 : 2 unalinganisha sehemu tatu na sehemu mbili, na kufanya jumla ya sehemu tano sawa. Vishirika hivyo ni 3/5 na 2/5 ya nzima, si 3/2 au 2/3.",
+      "body": "Namba 3 : 2 inaonyesha sehemu tatu kwa sehemu mbili, na jumla ya sehemu tano sawa. Vishirika hivyo ni 3/5 na 2/5 ya nzima, si 3/2 au 2/3.",
       "notation": "3 : 2   →   Sehemu 3 kwa sehemu 2   →   3 + 2 = 5 sehemu kwa jumla   →   3/5 na 2/5 ya nzima",
       "caption": "Uwiano wa 3 : 2 una sehemu tano kwa jumla. Shirika la kwanza ni sehemu tatu kati ya zile tano. Shirika la pili ni sehemu mbili. Sehemu ndogo za nzima ni 3/5 na 2/5. Siyo 3/2 na 2/3."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Upau umegawanywa katika visanduku vitano sawa: visanduku vitatu vilivyotiwa kivuli kwa ajili ya 3 na visanduku viwili wazi kwa ajili ya 2. Mchoro unaonyesha uwiano wa 3 : 2 kama sehemu tatu na sehemu mbili za nzima moja.",
+      "body": "Upau umegawanywa katika visanduku vitano sawa: visanduku vitatu vilivyotiwa kivuli kwa ajili ya 3 na visanduku viwili wazi kwa ajili ya 2. Picha inaonyesha uwiano wa 3 : 2 kama sehemu tatu na sehemu mbili za nzima moja.",
       "notation": "3 : 2   →   [ ][ ][ ] | [ ][ ]   →   sehemu tano sawa",
       "caption": "Upau una visanduku vitano kwa sababu 3 + 2 = 5. Visanduku vitatu vilivyotiwa kivuli ni sehemu tatu ya tano ya upau. Visanduku viwili wazi ni sehemu mbili ya tano. Visanduku vitatu pekee vitakuwa makosa, kwa sababu shirika la pili linahitaji viwili.",
       "figure": {
@@ -352,7 +352,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         },
         {
           "move": "Shirika la kwanza ni 3 kati ya sehemu 7. La pili ni 4 kati ya 7. Sehemu ndogo ni 3/7 na 4/7. Hakikisha kuwa 3/7 + 4/7 = 1.",
-          "why": "Sehemu ndogo ya nzima hutumia jumla kama denominator yake. Vishirika viwili lazima viongeze ili kufanya moja. Kwa pamoja ndiyo nzima. Kwa hiyo 3 : 4 inamaanisha 3/7 na 4/7, si 3/4 na 4/3."
+          "why": "Sehemu ndogo ya nzima hutumia jumla kama asili yake. Vishirika viwili lazima viongeze ili kufanya moja. Kwa pamoja ndiyo nzima. Kwa hiyo 3 : 4 inamaanisha 3/7 na 4/7, si 3/4 na 4/3."
         }
       ],
       "answer": "3 : 4; vishirika ni 3/7 na 4/7 ya nzima"
@@ -599,15 +599,15 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Imeandikwa kwa ajili ya OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice, assessments and the concrete-mix transfer are original to OpenMind."
+      "note": "Maelezo yote, mifano, mazoezi, tathmini na uhamishaji wa mchanganyiko halisi ni ya awali ya OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for ratio, proportion and rates of change.",
+      "attribution": "Wigo umetajwa kwa kufuata maudhui yaliyochapishwa ya hisabati ya GCSE kwa uwiano, uwiano wa kima na viwango vya mabadiliko.",
       "reproduction": "none"
     }
   ],

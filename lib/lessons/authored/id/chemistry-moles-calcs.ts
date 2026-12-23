@@ -451,21 +451,21 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, calculations, practice items, assessments and the calcium carbonate transfer are original to OpenMind."
+      "note": "Semua penjelasan, perhitungan, butir latihan, penilaian, dan tugas transfer kalsium karbonat adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-chemistry-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against published GCSE chemistry subject content for quantitative chemistry and the mole.",
+      "attribution": "Cakupan dikutip berdasarkan konten kimia GCSE yang diterbitkan untuk kimia kuantitatif dan mol.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-10",
       "method": "ai-assisted-then-edited"

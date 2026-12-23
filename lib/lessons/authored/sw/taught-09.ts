@@ -11,14 +11,14 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
       {
         heading: "Mzizi halisi ni namba, si desimali",
         paragraphs: [
-          "Mzizi wa mraba wa namba ni thamani inayoitoa namba hiyo ikipigwa mara mbili: √9 = 3 kwa sababu 3² = 9. Mzizi wa mraba wa 2 ni namba chanya inayopigwa mara mbili kutoa 2. Hakuna sehemu inayopigwa mara mbili kutoa 2 hasa, kwa hiyo √2 ni isiyo ya kawaida (irrational) na desimali yake haikomi kamwe na haijirudii. Mzizi ulioachwa katika namna ya alama ya mzizi huitwa namba ya mzizi (surd). Huhifadhi thamani halisi, ilhali 1.414 ni makadirio tu ya nafasi nne za desimali.",
-          "Ubavu wa √2 mita hutoa eneo la mita za mraba 2 hasa, lakini kukadiria kuwa 1.414 hutoa 1.999396 na kosa linalokua urefu unapozidishwa. Namba ya mzizi (surd) inaweza kurahisishwa bila kukadiriwa: 72 = 36 × 2 na √36 = 6, kwa hiyo √72 = 6√2. Thamani haijabadilika; namna ya kuiandika tu imebadilika.",
+          "Mzizi wa mraba wa namba ni thamani inayoitoa namba hiyo ikipigwa mara mbili: √9 = 3 kwa sababu 3² = 9. Mzizi wa mraba wa 2 ni namba chanya inayopigwa mara mbili kutoa 2. Hakuna sehemu inayopigwa mara mbili kutoa 2 hasa, kwa hiyo √2 ni isiyo ya kawaida na desimali yake haikomi kamwe na haijirudii. Mzizi ulioachwa katika namna ya alama ya mzizi huitwa namba ya mzizi. Huhifadhi thamani halisi, ilhali 1.414 ni makadirio tu ya nafasi nne za desimali.",
+          "Ubavu wa √2 mita hutoa eneo la mita za mraba 2 hasa, lakini kukadiria kuwa 1.414 hutoa 1.999396 na kosa linalokua urefu unapozidishwa. Namba ya mzizi inaweza kurahisishwa bila kukadiriwa: 72 = 36 × 2 na √36 = 6, kwa hiyo √72 = 6√2. Thamani haijabadilika; namna ya kuiandika tu imebadilika.",
         ],
-        keyTerms: ["namba ya mzizi (surd)", "isiyo ya kawaida (irrational)"],
+        keyTerms: ["namba ya mzizi", "isiyo ya kawaida"],
         question: "Ni kauli ipi kuhusu √2 iliyo kweli?",
         choices: [
           c(
-            "Ni isiyo ya kawaida (irrational), kwa hiyo hakuna sehemu inayolingana nayo hasa.",
+            "Ni isiyo ya kawaida, kwa hiyo hakuna sehemu inayolingana nayo hasa.",
             true,
             "Hakuna sehemu inayopigwa mara mbili kutoa 2, kwa hiyo √2 ni isiyo ya kawaida na desimali yake haikomi kamwe na haijirudii.",
           ),
@@ -28,7 +28,7 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
             "1.414 ni makadirio yaliyokadiriwa. Kupiga 1.414 mara mbili hutoa 1.999396, si 2 hasa.",
           ),
           c(
-            "Ni ya kawaida (rational) kwa sababu desimali yake hujirudia.",
+            "Ni ya kawaida kwa sababu desimali yake hujirudia.",
             false,
             "Desimali ya √2 haijirudii kamwe na haikomi kamwe; ndiyo sababu √2 ni isiyo ya kawaida.",
           ),
@@ -41,37 +41,37 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
         why:
           "Hakuna sehemu inayopigwa mara mbili kutoa 2 hasa, kwa hiyo √2 ni isiyo ya kawaida na desimali yake haikomi kamwe na haijirudii; 1.414 ni makadirio tu.",
         rule:
-          "Namba ya mzizi (surd) ni mzizi halisi ulioachwa katika namna ya mzizi, kama √2; desimali yake ni makadirio tu kwa sababu haikomi kamwe na haijirudii.",
+          "Namba ya mzizi ni mzizi halisi ulioachwa katika namna ya mzizi, kama √2; desimali yake ni makadirio tu kwa sababu haikomi kamwe na haijirudii.",
         formula: {
           notation:
             "ubavu √2 m: eneo = (√2)² = 2 m²\nubavu 1.414 m: eneo = 1.414² = 1.999396 m²\n√72 = √(36 × 2) = 6√2",
           meaning:
-            "Namba ya mzizi (surd) hutaja namba halisi, ilhali desimali huiweka kwa makadirio. Kurahisisha mzizi hubadilisha namna, si thamani.",
+            "Namba ya mzizi hutaja namba halisi, ilhali desimali huiweka kwa makadirio. Kurahisisha mzizi hubadilisha namna, si thamani.",
           example:
             "Kukadiria √2 kuwa 1.414 hufanya eneo la mraba kuwa dogo kidogo. Kuhifadhi 6√2 badala ya √72 huhifadhi thamani halisi kwa kutumia mzizi mdogo.",
         },
-        quickGo: q("Ni ipi kati ya hizi ambayo ni namba ya mzizi (surd)?", [
+        quickGo: q("Ni ipi kati ya hizi ambayo ni namba ya mzizi?", [
           c(
             "√7",
             true,
-            "7 haina kigawo cha mraba na hakuna sehemu inayopigwa mara mbili kutoa 7, kwa hiyo √7 ni isiyo ya kawaida na hubaki kama namba ya mzizi (surd).",
+            "7 haina kigawo cha mraba na hakuna sehemu inayopigwa mara mbili kutoa 7, kwa hiyo √7 ni isiyo ya kawaida na hubaki kama namba ya mzizi.",
           ),
-          c("√9", false, "√9 = 3 hasa, kwa hiyo ni namba nzima, si namba ya mzizi (surd)."),
-          c("√16", false, "√16 = 4 hasa, kwa hiyo ni namba nzima, si namba ya mzizi (surd)."),
-          c("√25", false, "√25 = 5 hasa, kwa hiyo ni namba nzima, si namba ya mzizi (surd)."),
+          c("√9", false, "√9 = 3 hasa, kwa hiyo ni namba nzima, si namba ya mzizi."),
+          c("√16", false, "√16 = 4 hasa, kwa hiyo ni namba nzima, si namba ya mzizi."),
+          c("√25", false, "√25 = 5 hasa, kwa hiyo ni namba nzima, si namba ya mzizi."),
         ]),
       },
       {
         heading: "Kanuni ya zao hutoa kigawo cha mraba nje",
         paragraphs: [
-          "Kanuni ya zao la mizizi (product rule for roots) inasema √(a × b) = √a × √b kwa a na b zikiwa sifuri au zaidi. Ni kweli kwa sababu kupiga upande wa kulia mara mbili hutoa √a × √b × √a × √b = a × b, na pande zote mbili si hasi. Mraba kamili (perfect square) ni namba nzima iliyozidishwa kwa yenyewe, na kigawo kikubwa cha mraba (square factor) hutoa namna rahisi zaidi: √72 = √36 × √2 = 6√2. Kutumia 9 × 8 hutoa 3√8, ambayo ni sahihi lakini haijakamilika kwa sababu 8 bado ina mraba 4.",
-          "Kanuni hiyo pia hufanya kazi kwa mwelekeo mwingine katika kuzidisha: √3 × √12 = √36 = 6, na √5 × √5 = 5. Namba iliyo mbele huitwa kizidishi (coefficient) na huzidisha peke yake: 2√3 × 4√5 = 8√15. Vizidishi vinazidishana pamoja, na namba zilizo ndani ya mizizi zinazidishana pamoja.",
+          "Kanuni ya zao la mizizi inasema √(a × b) = √a × √b kwa a na b zikiwa sifuri au zaidi. Ni kweli kwa sababu kupiga upande wa kulia mara mbili hutoa √a × √b × √a × √b = a × b, na pande zote mbili si hasi. Mraba kamili ni namba nzima iliyozidishwa kwa yenyewe, na kigawo kikubwa cha mraba hutoa namna rahisi zaidi: √72 = √36 × √2 = 6√2. Kutumia 9 × 8 hutoa 3√8, ambayo ni sahihi lakini haijakamilika kwa sababu 8 bado ina mraba 4.",
+          "Kanuni hiyo pia hufanya kazi kwa mwelekeo mwingine katika kuzidisha: √3 × √12 = √36 = 6, na √5 × √5 = 5. Namba iliyo mbele huitwa kizidishi na huzidisha peke yake: 2√3 × 4√5 = 8√15. Vizidishi vinazidishana pamoja, na namba zilizo ndani ya mizizi zinazidishana pamoja.",
         ],
         keyTerms: [
-          "kanuni ya zao la mizizi (product rule for roots)",
-          "mraba kamili (perfect square)",
-          "kigawo kikubwa cha mraba (square factor)",
-          "kizidishi (coefficient)",
+          "kanuni ya zao la mizizi",
+          "mraba kamili",
+          "kigawo kikubwa cha mraba",
+          "kizidishi",
         ],
         question: "Rahisisha √72.",
         choices: [
@@ -97,7 +97,7 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
           meaning:
             "Kigawo cha mraba kinaweza kutoka kwenye mzizi kama mzizi wake wa namba nzima. Vizidishi huzidishana tofauti na namba zilizo ndani ya mizizi.",
           example:
-            "Kigawo 36 ni mraba kamili (perfect square) wenye mzizi 6, na kubaki 2 chini ya mzizi. Ukaguzi ni kwamba 2 haina kigawo cha mraba kikubwa kuliko 1.",
+            "Kigawo 36 ni mraba kamili wenye mzizi 6, na kubaki 2 chini ya mzizi. Ukaguzi ni kwamba 2 haina kigawo cha mraba kikubwa kuliko 1.",
         },
         quickGo: q("Rahisisha √50.", [
           c("5√2", true, "Kigawo kikubwa cha mraba cha 50 ni 25: √50 = √25 × √2 = 5√2."),
@@ -111,12 +111,12 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
         ]),
       },
       {
-        heading: "Ni surd zinazofanana tu zinaweza kujumlishwa",
+        heading: "Ni namba za mizizi zinazofanana tu zinaweza kujumlishwa",
         paragraphs: [
           "Kujumlisha hufanya kazi kama kukusanya mihula inayofanana: 3√2 + 4√2 = 7√2 kwa sababu kuna nakala saba za √2. Lakini √2 + √3 si √5: kwa desimali √2 + √3 ni takriban 3.146, ilhali √5 ni takriban 2.236. Namba za mizizi zinazofanana ni zile zenye namba ile ile chini ya mzizi baada ya kurahisisha.",
-          "Rahisisha kila mzizi kwanza kwa sababu namba ya mzizi (surd) inayoshirikiwa inaweza kujificha: √18 = 3√2 na √8 = 2√2, kwa hiyo √18 + √8 = 5√2. Kama sehemu zilizo chini ya mizizi zinalingana, kusanya vizidishi; kama hazilingani, acha jumla halisi kama ilivyo.",
+          "Rahisisha kila mzizi kwanza kwa sababu namba ya mzizi inayoshirikiwa inaweza kujificha: √18 = 3√2 na √8 = 2√2, kwa hiyo √18 + √8 = 5√2. Kama sehemu zilizo chini ya mizizi zinalingana, kusanya vizidishi; kama hazilingani, acha jumla halisi kama ilivyo.",
         ],
-        keyTerms: ["namba ya mzizi (surd)"],
+        keyTerms: ["namba ya mzizi"],
         question: "Rahisisha √18 + √8.",
         choices: [
           c("5√2", true, "√18 = 3√2 na √8 = 2√2, kwa hiyo jumla ni 5√2."),
@@ -169,13 +169,13 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
       {
         heading: "Kuondoa mzizi kwenye asili huhifadhi thamani",
         paragraphs: [
-          "Mzizi kwenye asili ya sehemu unaruhusiwa, lakini sehemu kama hizo ni ngumu kulinganisha au kujumlisha. Kuondoa mzizi kwenye asili (rationalise denominator) ni kuiandika upya na namba nzima chini kwa kuzidisha juu na chini kwa kitu kile kile, yaani kuzidisha kwa 1. Kwa 6/√3, zidisha zote kwa √3 kupata 6√3/3 = 2√3.",
-          "Asili yenye mihula miwili kama 3 + √2 inahitaji jozi ya mabano yenye ishara tofauti katikati (conjugate): mihula hiyo hiyo miwili na ishara ya kati imebadilishwa, yaani 3 − √2. Zao lao ni 9 − 2 = 7 kwa sababu mihula ya kuvuka inafutana kwa tofauti ya miraba miwili, (a + b)(a − b) = a² − b². Kuzidisha juu na chini hutoa 1/(3 + √2) = (3 − √2)/7; kagua kwamba thamani ya desimali haijabadilika.",
+          "Mzizi kwenye asili ya sehemu unaruhusiwa, lakini sehemu kama hizo ni ngumu kulinganisha au kujumlisha. Kuondoa mzizi kwenye asili ni kuiandika upya na namba nzima chini kwa kuzidisha juu na chini kwa kitu kile kile, yaani kuzidisha kwa 1. Kwa 6/√3, zidisha zote kwa √3 kupata 6√3/3 = 2√3.",
+          "Asili yenye mihula miwili kama 3 + √2 inahitaji jozi ya mabano yenye ishara tofauti katikati: mihula hiyo hiyo miwili na ishara ya kati imebadilishwa, yaani 3 − √2. Zao lao ni 9 − 2 = 7 kwa sababu mihula ya kuvuka inafutana kwa tofauti ya miraba miwili, (a + b)(a − b) = a² − b². Kuzidisha juu na chini hutoa 1/(3 + √2) = (3 − √2)/7; kagua kwamba thamani ya desimali haijabadilika.",
         ],
         keyTerms: [
-          "kuondoa mzizi kwenye asili (rationalise denominator)",
+          "kuondoa mzizi kwenye asili",
           "asili",
-          "jozi ya mabano yenye ishara tofauti katikati (conjugate)",
+          "jozi ya mabano yenye ishara tofauti katikati",
         ],
         question: "Ondoa mzizi kwenye asili ya 1/(3 + √2).",
         choices: [
@@ -187,7 +187,7 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
           c(
             "(3 + √2)/7",
             false,
-            "Namba ya juu lazima itumie conjugate 3 − √2, si 3 + √2. Jibu ni (3 − √2)/7.",
+            "Namba ya juu lazima itumie jozi ya mabano 3 − √2, si 3 + √2. Jibu ni (3 − √2)/7.",
           ),
           c(
             "(3 − √2)/9",
@@ -197,17 +197,17 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
           c(
             "1/(3 − √2)",
             false,
-            "Hii inabadilisha thamani bila kuzidisha juu na chini kwa conjugate ile ile. Kuondoa mzizi hutoa (3 − √2)/7.",
+            "Hii inabadilisha thamani bila kuzidisha juu na chini kwa jozi ya mabano ile ile. Kuondoa mzizi hutoa (3 − √2)/7.",
           ),
         ],
         why: "Zidisha juu na chini kwa 3 − √2 ili asili inakuwa 9 − 2 = 7.",
         rule:
-          "Ili kuondoa mzizi kwenye asili yenye mihula miwili, zidisha namba ya juu na asili kwa conjugate, ambayo hubadilisha ishara kati ya mihula.",
+          "Ili kuondoa mzizi kwenye asili yenye mihula miwili, zidisha namba ya juu na asili kwa jozi ya mabano, ambayo hubadilisha ishara kati ya mihula.",
         formula: {
           notation:
             "6/√3 × √3/√3 = 6√3/3 = 2√3\n1/(3 + √2) × (3 − √2)/(3 − √2) = (3 − √2)/(9 − 2) = (3 − √2)/7\n(5 − √3)(5 + √3) = 25 − 3 = 22",
           meaning:
-            "Kuzidisha kwa sehemu inayolingana na 1 hubadilisha namna bila kubadilisha thamani. Jozi ya mabano yenye ishara tofauti katikati (conjugate) huondoa mzizi kwenye asili yenye mihula miwili.",
+            "Kuzidisha kwa sehemu inayolingana na 1 hubadilisha namna bila kubadilisha thamani. Jozi ya mabano yenye ishara tofauti katikati huondoa mzizi kwenye asili yenye mihula miwili.",
           example:
             "Asili (3 + √2)(3 − √2) ni tofauti ya miraba miwili, kwa hiyo mihula ya mizizi inafutana na kubaki 9 − 2 = 7 tu. Thamani ya desimali kabla na baada ni takriban 0.2265.",
         },
@@ -224,11 +224,11 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
       },
     ],
     summary: [
-      "Unaweza kueleza namba ya mzizi (surd) ni nini na kwa nini mzizi halisi unaweza kuwa bora kuliko makadirio ya desimali?",
-      "Unaweza kurahisisha mzizi wa mraba kwa kutoa kigawo kikubwa cha mraba (square factor)?",
+      "Unaweza kueleza namba ya mzizi ni nini na kwa nini mzizi halisi unaweza kuwa bora kuliko makadirio ya desimali?",
+      "Unaweza kurahisisha mzizi wa mraba kwa kutoa kigawo kikubwa cha mraba?",
       "Unaweza kujumlisha au kuzidisha namba za mizizi kwa usahihi na kukusanya zile zinazofanana?",
       "Unaweza kuondoa mzizi kwenye asili yenye muhula mmoja kwa kuzidisha kwa mzizi?",
-      "Unaweza kuondoa mzizi kwenye asili yenye mihula miwili kwa kutumia jozi ya mabano yenye ishara tofauti katikati (conjugate) na kukagua thamani?",
+      "Unaweza kuondoa mzizi kwenye asili yenye mihula miwili kwa kutumia jozi ya mabano yenye ishara tofauti katikati na kukagua thamani?",
     ],
   },
 
@@ -241,10 +241,10 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
       {
         heading: "Mraba na vipande viwili sawa huacha pengo",
         paragraphs: [
-          "x² + 6x si mraba kamili (perfect square) kwa sababu si mabano yanayozidishwa na yenyewe. x² ni mraba wenye upande x. 6x ni vipande viwili sawa, kila kimoja 3x, kando ya pande mbili. Kugawanya 6 kuwa 3 + 3 hutoa upana wa kipande kama nusu ya kizidishi cha x. Umbo ni mraba pamoja na vipande viwili, likiacha kona ya mraba inayokosekana.",
+          "x² + 6x si mraba kamili kwa sababu si mabano yanayozidishwa na yenyewe. x² ni mraba wenye upande x. 6x ni vipande viwili sawa, kila kimoja 3x, kando ya pande mbili. Kugawanya 6 kuwa 3 + 3 hutoa upana wa kipande kama nusu ya kizidishi cha x. Umbo ni mraba pamoja na vipande viwili, likiacha kona ya mraba inayokosekana.",
           "Kona inayokosekana ina mita 3 kwa mita 3 na eneo 9. Kuiongeza hutoa x² + 6x + 9, ambayo ni (x + 3)². Kupanua mabano hutoa x² + 3x + 3x + 9, yaani vipande vinne vilevile. Kupata kona hiyo inayokosekana ndiyo maana ya kukamilisha mraba. Kizidishi 6 kiligawanywa kwa nusu kwa sababu vipande viwili sawa vinaliunda, na kupiga 3 mraba hutoa kona inayokosekana.",
         ],
-        keyTerms: ["mraba kamili (perfect square)", "kukamilisha mraba", "kizidishi"],
+        keyTerms: ["mraba kamili", "kukamilisha mraba", "kizidishi"],
         question: "Ni namba ipi inayokamilisha mraba wa x² + 6x?",
         choices: [
           c("9", true, "Nusu ya 6 ni 3, na 3² = 9. Kuongeza 9 hutoa (x + 3)²."),
@@ -289,10 +289,10 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
       {
         heading: "Ongeza kona, kisha uondoe tena",
         paragraphs: [
-          "Wakati kigezo kisichobadilika (constant) tayari kipo, ongeza mraba unaokamilisha na utoe thamani ile ile katika msemo huo huo ili thamani isibadilike. Kwa x² + 6x + 5, andika upya kama (x² + 6x + 9) − 9 + 5. Kigezo kisichobadilika (constant) ni namba isiyo na x, hapa 5. 9 iliyoongezwa na 9 iliyotolewa vinaghairiana, vikiacha thamani ile ile kwa kila x.",
+          "Wakati kigezo kisichobadilika tayari kipo, ongeza mraba unaokamilisha na utoe thamani ile ile katika msemo huo huo ili thamani isibadilike. Kwa x² + 6x + 5, andika upya kama (x² + 6x + 9) − 9 + 5. Kigezo kisichobadilika ni namba isiyo na x, hapa 5. 9 iliyoongezwa na 9 iliyotolewa vinaghairiana, vikiacha thamani ile ile kwa kila x.",
           "Mraba uliokamilishwa ni (x + 3)² − 4, kwa sababu −9 + 5 = −4. Alama ya nusu hufuata alama ya muhula wa x: x² − 6x hutumia (x − 3)² na kutoa 9. Unaweza kukagua kwa kupanua tena: (x + 3)² − 4 = x² + 6x + 9 − 4 = x² + 6x + 5. Kila mara panua mabano kukagua alama.",
         ],
-        keyTerms: ["kigezo kisichobadilika (constant)", "panua"],
+        keyTerms: ["kigezo kisichobadilika", "panua"],
         question: "Andika x² + 6x + 5 katika umbo la mraba uliokamilishwa.",
         choices: [
           c(
@@ -398,9 +398,9 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
         heading: "Hatua hiyo hiyo hutatua milinganyo",
         paragraphs: [
           "Kukamilisha mraba pia hutatua milinganyo ya mraba ambayo hayatenganishwi kwa vigawo. Kwa x² + 4x + 1 = 0, andika upande wa kushoto kama (x + 2)² − 3 = 0, kwa hiyo (x + 2)² = 3. Kila namba chanya ina mizizi miwili ya mraba, chanya na hasi, kwa hiyo x + 2 = √3 au x + 2 = −√3. Hii hutoa x = −2 + √3 au x = −2 − √3. Kuchukua mzizi chanya tu hupoteza suluhu moja.",
-          "Fomula ya mraba ni mchakato huo huo uliofanywa mara moja kwa herufi a, b na c. Inajumuisha ± kwa sababu mlinganyo wa mraba una mizizi miwili ya mlinganyo. Sehemu iliyo chini ya mzizi wa mraba ni kibaguzi (discriminant), kinachoamua kama kuna mizizi miwili halisi tofauti, mzizi mmoja unaorudiwa au hakuna mzizi halisi. Jibu lililoandikwa kwa mzizi ni jibu halisi na linaweza kuachwa katika namna hiyo.",
+          "Fomula ya mraba ni mchakato huo huo uliofanywa mara moja kwa herufi a, b na c. Inajumuisha ± kwa sababu mlinganyo wa mraba una mizizi miwili ya mlinganyo. Sehemu iliyo chini ya mzizi wa mraba ni kibaguzi, kinachoamua kama kuna mizizi miwili halisi tofauti, mzizi mmoja unaorudiwa au hakuna mzizi halisi. Jibu lililoandikwa kwa mzizi ni jibu halisi na linaweza kuachwa katika namna hiyo.",
         ],
-        keyTerms: ["kukamilisha mraba", "kibaguzi (discriminant)"],
+        keyTerms: ["kukamilisha mraba", "kibaguzi"],
         question: "Tatua x² + 4x + 1 = 0 kwa kukamilisha mraba.",
         choices: [
           c(
@@ -432,7 +432,7 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
           notation:
             "x² + 4x + 1 = 0\n(x + 2)² − 3 = 0\n(x + 2)² = 3\nx + 2 = ±√3\nx = −2 ± √3",
           meaning:
-            "Kuhamisha kigezo kisichobadilika upande mwingine hutenga mraba kamili (perfect square). Kuchukua mizizi yote miwili ya mraba hutoa suluhu mbili, zilizoandikwa kwa alama ±.",
+            "Kuhamisha kigezo kisichobadilika upande mwingine hutenga mraba kamili. Kuchukua mizizi yote miwili ya mraba hutoa suluhu mbili, zilizoandikwa kwa alama ±.",
           example:
             "Kwa x² + 6x + 2 = 0, kukamilisha mraba hutoa (x + 3)² = 7, kwa hiyo x = −3 + √7 au x = −3 − √7.",
         },
@@ -464,7 +464,7 @@ export const SWAHILI_TAUGHT_09: Record<string, TaughtLesson> = {
       "x² + bx ni mraba wenye upande x pamoja na vipande viwili sawa. Nusu ya b ni upana wa kipande, na mraba wake ni kona inayokosekana.",
       "Kukamilisha mraba, ongeza kona ndani ya mabano na utoe namba ile ile nje. Kisha unganisha vigezo visivyobadilika.",
       "Umbo (x + p)² + q lina kigeuko kwenye (−p, q). Mraba huwa hauna hasi kamwe.",
-      "Kutatua kwa njia hii hutengeneza mraba kamili (perfect square) na kuchukua mizizi yote miwili ya mlinganyo.",
+      "Kutatua kwa njia hii hutengeneza mraba kamili na kuchukua mizizi yote miwili ya mlinganyo.",
     ],
   },
 };

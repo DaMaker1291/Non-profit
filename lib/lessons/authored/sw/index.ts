@@ -96,7 +96,7 @@ export const SWAHILI_TITLES: Readonly<Record<string, string>> = {
   coordinates: "Ratibu",
   "straight-lines": "Mistari iliyonyooka",
   quadratics: "Mlinganyo wa mraba",
-  surds: "Namba za mzizi (surd)",
+  surds: "Namba za mizizi",
   "completing-square": "Kukamilisha mraba",
   "electricity-circuits": "Mizunguko ya umeme",
   "moles-calcs": "Hesabu za moli",

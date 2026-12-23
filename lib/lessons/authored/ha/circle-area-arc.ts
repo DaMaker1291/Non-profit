@@ -57,12 +57,12 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Kusurwar tsakiya tana ba da juzu'i",
       paragraphs: [
-        "Cikakken juyi digiri 360 ne. Sashe shi ne guda da radii biyu suka yanke. Kusurwarsa ta tsakiya tana gaya maka girman gudan. Ka raba wannan kusurwa da 360. Amsar ita ce juzu'in da'irar da sashen ya ɗauka. A 60° juzu'in ɗaya bisa shida ne. A 90° ɗaya bisa huɗu ne. A 180° rabi ne. Gudan 30° ɗaya bisa goma sha biyu ne. Gudan 120° ɗaya bisa uku ne. Juzu'in yana kwatanta kusurwa biyu, don haka ba shi da raka'a. Yana aiki ga kowane sashe na da'ira ɗaya.",
+        "Cikakken juyi digiri 360 ne. Sashe shi ne guda da radius biyu suka yanke. Kusurwarsa ta tsakiya tana gaya maka girman gudan. Ka raba wannan kusurwa da 360. Amsar ita ce juzu'in da'irar da sashen ya ɗauka. A 60° juzu'in ɗaya bisa shida ne. A 90° ɗaya bisa huɗu ne. A 180° rabi ne. Gudan 30° ɗaya bisa goma sha biyu ne. Gudan 120° ɗaya bisa uku ne. Juzu'in yana kwatanta kusurwa biyu, don haka ba shi da raka'a. Yana aiki ga kowane sashe na da'ira ɗaya.",
         "Baka shi ne ɓangaren lanƙwasa na gefen. Tsawonsa shi ne wannan juzu'in na kewayen da'ira. Kewaye da'ira 2πr ne, don haka baka (θ/360) × 2πr ne. Yankin sashe shi ne juzu'i ɗaya na yankin da'ira. Yankin da'ira πr² ne, don haka yankin sashe (θ/360) × πr² ne. Dabarun biyu suna kama da juna. Sai dai dukan abin da suke ɗaukar juzu'i nasa ya bambanta. π kusan 3.14 ne ga kowace da'ira.",
       ],
       taught: {
         paragraphs: [
-          "Cikakken juyi digiri 360 ne. Sashe shi ne guda da radii biyu suka yanke, kuma kusurwarsa ta tsakiya tana gaya maka girman gudan. Ka raba wannan kusurwa da 360, amsar ita ce juzu'in da'irar da sashen ya ɗauka: a 60° juzu'in ɗaya bisa shida ne, a 90° ɗaya bisa huɗu, a 180° rabi. Juzu'in yana kwatanta kusurwa biyu, don haka ba shi da raka'a.",
+          "Cikakken juyi digiri 360 ne. Sashe shi ne guda da radius biyu suka yanke, kuma kusurwarsa ta tsakiya tana gaya maka girman gudan. Ka raba wannan kusurwa da 360, amsar ita ce juzu'in da'irar da sashen ya ɗauka: a 60° juzu'in ɗaya bisa shida ne, a 90° ɗaya bisa huɗu, a 180° rabi. Juzu'in yana kwatanta kusurwa biyu, don haka ba shi da raka'a.",
           "Baka shi ne ɓangaren lanƙwasa na gefen, kuma tsawonsa shi ne wannan juzu'in na kewaye: baka = (θ/360) × 2πr. Yankin sashe shi ne juzu'i ɗaya na yankin da'ira: yanki = (θ/360) × πr². Dabarun biyu suna kama da juna; sai dai dukan abin da suke ɗaukar juzu'i nasa ya bambanta. π kusan 3.14 ne ga kowace da'ira.",
         ],
         keyTerms: ["sashe", "radius", "baka", "kewaye"],
@@ -283,7 +283,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "maths.expression",
       body:
-        "r shi ne radius a cm; θ shi ne kusurwar sashe a digiri; π shi ne pi, rabon da'ira maras raka'a. Dabarun suna ba da θ/360 na πr² (r murabba'i, r × r) ga yanki da 2πr ga tsawon baka.",
+        "r shi ne radius a cm; θ shi ne kusurwar sashe a digiri; π shi ne pi, rabon da'ira maras raka'a. Wannan dabarar tana nufin θ/360 na πr² (r murabba'i, r × r) ga yanki da 2πr ga tsawon baka.",
       notation:
         "Yankin sashe = (θ/360) × πr²\nTsawon baka = (θ/360) × 2πr",
       caption:
@@ -303,7 +303,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "maths.graph",
       body:
-        "Kusurwar sashe juzu'i ne na cikakken juyi. Wannan juzu'in yana haɗa kusurwa da tsawon da yanki.",
+        "Kusurwar sashe juzu'i ne na cikakken juyi. Wannan juzu'in yana nuna alaƙar kusurwa da tsawon da yanki.",
       notation: "60° / 360° = 1/6; 90° / 360° = 1/4; 180° / 360° = 1/2",
       caption:
         "Juzu'in ba shi da raka'a. Yana ninka tsawon ko yankin cikakkiyar da'ira ba tare da canza darajarsa ba. Shi ya sa ra'ayi ɗaya ke rufe dabarun biyu.",
@@ -535,7 +535,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

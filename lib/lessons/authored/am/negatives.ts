@@ -177,7 +177,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "r4",
       "kind": "maths.expression",
       "body": "ሁለቱን ክፍልፋዮች ወደ አንድ የጋራ አካፋይ 12 ይለውጣል። −2/3 = −8/12 እና −3/4 = −9/12 ስለሆነ −3/4 ትንሽ ነው፤ ቀመሩ ይህን ያሳያል።",
-      "notation": "−2/3 = −8/12 −3/4 = −9/12 so −3/4 < −2/3",
+      "notation": "−2/3 = −8/12 −3/4 = −9/12 ስለዚህ −3/4 < −2/3",
       "caption": "ሁለቱም ከዜሮ በግራ ናቸው። −9/12 ከ−8/12 በግራ ስለሚገኝ −3/4 ትንሽ ነው።"
     },
     {
@@ -289,7 +289,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "m1",
       "belief": "-7 ከ -2 ይበልጣል፤ ምክንያቱም 7 ከ2 ይበልጣል።",
-      "whyItFails": "የቁጥር መስመር ላይ ያለው ቅደም ተከተል ስለ ቦታ ነው, ርቀት አይደለም. -7 ወደ ግራ ይቀመጣል ከ -2 በላይ ነው. -2 ወደ ግራ ይቀራል። -2 ወደ ግራ ይቀራል. ስለዚህ ቁጥሮች ማወዳደር ተቃራኒ መልስ ይሰጣል. A የሙቀት መጠን ከ -7 በታች ነው. -2 በላይ ቀዝቃዛ ነው. ይህን ማረጋገጥ ይችላሉ.",
+      "whyItFails": "የቁጥር መስመር ላይ ያለው ቅደም ተከተል ስለ ቦታ ነው, ርቀት አይደለም. -7 ወደ ግራ ይቀመጣል ከ -2 በላይ ነው. -2 ወደ ግራ ይቀራል። -2 ወደ ግራ ይቀራል. ስለዚህ ቁጥሮች ማወዳደር ተቃራኒ መልስ ይሰጣል. የሙቀት መጠን ከ -7 በታች ነው. -2 በላይ ቀዝቃዛ ነው. ይህን ማረጋገጥ ይችላሉ.",
       "correction": "ቁጥሮችን ሳይሆን ቦታዎችን አወዳድር። ሁለቱንም ቁጥሮች በመስመር ላይ አስቀምጥ እና ከግራ ወደ ቀኝ ያንብቡ። ምልክቶቹ ሲለያዩ አሉታዊው ሁልጊዜ አነስተኛ ነው። ሁለቱም አሉታዊ ሲሆኑ ትልልቅ ቁጥሮች አነስተኛ ቁጥር ያደርጉታል።",
       "contrast": {
         "wrong": "-7 > -2, ምክንያቱም 7 ከ 2 ይበልጣል",
@@ -634,21 +634,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በቁጥር በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

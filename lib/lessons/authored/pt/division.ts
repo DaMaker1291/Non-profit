@@ -6,8 +6,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: division, remainders and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
+    "reference": "Matemática GCSE, número: divisão, restos e métodos escritos",
+    "level": "Da etapa-chave 2 à etapa-chave 3",
     "note": "Objetivo formulado em relação ao conteúdo da matéria publicado; nenhum texto de especificação é reproduzido."
   },
   "declaredStatus": "draft",
@@ -154,13 +154,13 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "No método escrito, comece na coluna mais à esquerda. Para 156 ÷ 4, uma centena não pode formar quatro centenas inteiras, então troque-a por dez dezenas. Agora, 15 dezenas são compartilhadas em quatro grupos. Cada grupo recebe 3 dezenas, e 3 dezenas sobram. Você transporta o resto para a coluna das unidades como 30 unidades; adicione as 6 unidades que já estão lá para obter 36 unidades. Compartilhando 36 unidades em quatro dá 9 cada, então o quociente é 39.",
+          "No método escrito, comece na coluna mais à esquerda. Para 156 ÷ 4, uma centena não pode formar quatro centenas inteiras, então troque-a por dez dezenas. Agora, 15 dezenas são compartilhadas em quatro grupos. Cada grupo recebe 3 dezenas, e 3 dezenas sobram. Faz o transporte do resto para a coluna das unidades como 30 unidades; adicione as 6 unidades que já estão lá para obter 36 unidades. Compartilhando 36 unidades em quatro dá 9 cada, então o quociente é 39.",
           "Cada etapa muda a forma do número sem mudar seu valor. O divisor é 4, o número de partes iguais. Descartar um resto tornaria a resposta pequena demais, porque a parte descartada ainda tem valor. Verifique multiplicando: 39 × 4 = 156. Se o produto retornar o dividendo 156, a divisão está correta."
         ],
         "keyTerms": [
           "método escrito",
           "resto",
-          "transportar",
+          "transporte",
           "divisor"
         ],
         "question": "Em 156 ÷ 4, após compartilhar 15 dezenas e obter 3 dezenas com 3 dezenas sobrando, o que acontece com as 3 dezenas?",
@@ -308,7 +308,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Um retângulo de 156 quadrados, cortado em quatro colunas iguais. Cada coluna contém trinta e nove quadrados.",
+      "body": "Um retângulo de 156 quadrados é cortado em quatro colunas iguais. Cada coluna mostra trinta e nove quadrados.",
       "notation": "4 × 39 = 156",
       "caption": "A imagem mostra o link inverso. Quatro colunas de trinta e nove formam o 156 com o qual a divisão começou. A divisão e a multiplicação descrevem o mesmo retângulo de duas direções."
     },
@@ -468,6 +468,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       "check": {
         "accepted": [
           "43 resto 5",
+          "43 remainder 5",
           "43 r 5",
           "43r5"
         ]

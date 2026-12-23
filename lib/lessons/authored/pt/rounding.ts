@@ -65,7 +65,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "A precisão é o valor posicional para o qual você arredonda. Arredondar 4,782 para a centena mais próxima significa que a resposta deve ser um múltiplo de 100, portanto a coluna das centenas é a última coluna mantida. O número está entre 4,700 e 4,800. Apenas o algarismo imediatamente à direita da precisão mede qual vizinho está mais perto: aqui o algarismo das dezenas é 8.",
+          "A precisão é o valor posicional para o qual você arredonda. Arredondar 4,782 para a centena mais próxima significa que a resposta deve ser o múltiplo de 100 mais próximo, portanto a coluna das centenas é a última coluna mantida. O número está entre 4,700 e 4,800. Apenas o algarismo imediatamente à direita da precisão mede qual vizinho está mais perto: aqui o algarismo das dezenas é 8.",
           "Um algarismo decisivo de 5 ou mais arredonda o algarismo mantido para cima; de 0 a 4 deixa-o como está. Todos os algarismos mais à direita são descartados sem afetar a escolha. Isto funciona em qualquer precisão: para duas casas decimais, leia a terceira casa decimal; para a dezena mais próxima, leia o algarismo das unidades."
         ],
         "keyTerms": [
@@ -285,7 +285,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       "id": "r1",
       "kind": "maths.expression",
       "body": "A lista mostra 47 arredondado para 50, 396 arredondado para 400, e 0.649 arredondado para 0.65 com duas casas decimais, cada um para a ordem de grandeza especificada.",
-      "notation": "47 → 50 (dezena mais próxima) · 396 → 400 (centena mais próxima) · 0.649 → 0.65 (2 c.d.)",
+      "notation": "47 → 50 (dezena mais próxima) · 396 → 400 (centena mais próxima) · 0.649 → 0.65 (2 casas decimais)",
       "caption": "A precisão é escolhida primeiro. Ela decide qual dígito mede a distância para os dois valores mais próximos. Arredonde 47 para a dezena mais próxima e o dígito das unidades decide. Arredonde 0.649 para duas casas decimais e a terceira casa decide."
     },
     {
@@ -536,15 +536,15 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Escrito para a OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Todas as explicações, exemplos, exercícios e avaliações desta lição são originais da OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Âmbito citado de acordo com o conteúdo publicado de matemática do GCSE para números.",
       "reproduction": "none"
     }
   ],

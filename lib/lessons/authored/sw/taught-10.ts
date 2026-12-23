@@ -11,10 +11,10 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
       {
         heading: "Mkondo ni chaji inayopita, si chaji inayotumika",
         paragraphs: [
-          "Mzunguko wa umeme ni njia iliyofungwa kwa chaji. Mkondo wa umeme ni kasi ambayo chaji hupita kwenye nukta. Tunapima mkondo kwa ampea: ampea moja ni kulombu (coulomb) moja kwa sekunde. Kulombu ni kiasi kikubwa cha chaji. Chaji haitengenezwi na haipotei kamwe. Kwa hiyo kwenye mzunguko mmoja, chaji ile ile hupita kila nukta. Mkondo ni ule ule kabla ya balbu na baada yake.",
-          "Balbu haitumii mkondo. Huchukua nishati kutoka kwa chaji inayopita ndani yake. Ndiyo sababu amimeta (ammeter) husoma kile kile mahali popote kwenye mzunguko wa mfululizo. Amimeta hupima mkondo. Visomo viwili pande zote za kijenzi si kabla na baada. Mkondo ungetumika, chaji ingerundikana ndani ya balbu, jambo ambalo fizikia hairuhusu.",
+          "Mzunguko wa umeme ni njia iliyofungwa kwa chaji. Mkondo wa umeme ni kasi ambayo chaji hupita kwenye nukta. Tunapima mkondo kwa ampea: ampea moja ni kulombu moja kwa sekunde. Kulombu ni kiasi kikubwa cha chaji. Chaji haitengenezwi na haipotei kamwe. Kwa hiyo kwenye mzunguko mmoja, chaji ile ile hupita kila nukta. Mkondo ni ule ule kabla ya balbu na baada yake.",
+          "Balbu haitumii mkondo. Huchukua nishati kutoka kwa chaji inayopita ndani yake. Ndiyo sababu amimeta husoma kile kile mahali popote kwenye mzunguko wa mfululizo. Amimeta hupima mkondo. Visomo viwili pande zote za kijenzi si kabla na baada. Mkondo ungetumika, chaji ingerundikana ndani ya balbu, jambo ambalo fizikia hairuhusu.",
         ],
-        keyTerms: ["mzunguko wa umeme", "mkondo wa umeme", "chaji", "kulombu (coulomb)", "amimeta (ammeter)"],
+        keyTerms: ["mzunguko wa umeme", "mkondo wa umeme", "chaji", "kulombu", "amimeta"],
         question:
           "Balbu moja iko kwenye mzunguko wa mfululizo. Mkondo baada ya balbu unalinganaje na mkondo kabla yake?",
         choices: [
@@ -60,9 +60,9 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
         heading: "Tofauti ya uwezo ni nishati kwa chaji, na ndiyo inayoshirikiwa",
         paragraphs: [
           "Betri huipa kila kulombu kiasi fulani cha nishati. Chaji inapopita kwenye kijenzi, sehemu ya nishati hutoka kama mwanga na joto. Tofauti ya uwezo katika kijenzi hicho hupima nishati hiyo. Tofauti ya uwezo ni nishati inayohamishwa kwa kila kulombu linalopita. Kizio chake ni volti. Volti moja ni joul moja kwa kulombu, kwa hiyo namba na kizio vyote ni sehemu ya jibu.",
-          "Kwenye mzunguko wa mfululizo, chaji hupita kila kijenzi kimoja baada ya kingine. Nishati kwa kila kulombu hupeanwa kwa hatua, kwa hiyo tofauti za uwezo zinajumlishwa kupata volteji ya umeme. Kwenye mzunguko sambamba, kila tawi liko moja kwa moja kwenye umeme. Kila tawi hupata nishati yote kwa kila kulombu, kwa hiyo kila tawi lina volteji kamili ya umeme. Mkondo kisha hugawanyika kwa sababu chaji ina njia zaidi ya moja. Voltimita (voltmeter) hupima tofauti ya uwezo. Huunganishwa kwenye vituo vya kijenzi, si mfululizo ndani yake.",
+          "Kwenye mzunguko wa mfululizo, chaji hupita kila kijenzi kimoja baada ya kingine. Nishati kwa kila kulombu hupeanwa kwa hatua, kwa hiyo tofauti za uwezo zinajumlishwa kupata volteji ya umeme. Kwenye mzunguko sambamba, kila tawi liko moja kwa moja kwenye umeme. Kila tawi hupata nishati yote kwa kila kulombu, kwa hiyo kila tawi lina volteji kamili ya umeme. Mkondo kisha hugawanyika kwa sababu chaji ina njia zaidi ya moja. Voltimita hupima tofauti ya uwezo. Huunganishwa kwenye vituo vya kijenzi, si mfululizo ndani yake.",
         ],
-        keyTerms: ["tofauti ya uwezo", "volteji", "voltimita (voltmeter)", "mfululizo", "sambamba"],
+        keyTerms: ["tofauti ya uwezo", "volteji", "voltimita", "mfululizo", "sambamba"],
         question:
           "Balbu mbili zinazofanana ziko mfululizo kwenye umeme wa volti 12. Ni tofauti ipi ya uwezo kwa kila balbu?",
         choices: [
@@ -117,15 +117,15 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
         paragraphs: [
           "Ukinzani hupima kiasi ambacho kijenzi kinapinga mkondo. Kizio chake ni ohm. Kwa kijenzi kwenye halijoto isiyobadilika, mkondo ni sawia na tofauti ya uwezo.",
           "Sawa na sawia inamaanisha mmoja huzidisha mara mbili wakati mwingine unazidisha mara mbili. Kigezo kisichobadilika katika uhusiano huo ni ukinzani, kwa hiyo tofauti ya uwezo ni sawa na mkondo mara ukinzani. Kupanga fomula upya ni ujuzi wa kila siku: ukinzani ni volteji iliyogawanywa kwa mkondo, na mkondo ni volteji iliyogawanywa kwa ukinzani.",
-          "Kanuni hii inadhani halijoto inabaki ile ile. Balbu ya nyuzi (filament bulb) hupata joto inapong'aa, na ukinzani wake hupanda inapokuwa moto. Kwa hiyo grafu yake ya mkondo dhidi ya volteji ni mkunjo, si mstari mnyoofu.",
-          "Kutaja dhana hiyo ni sehemu ya kutumia mlinganyo kwa uaminifu. Vijenzi vingine huvunja dhana hiyo kwa makusudi. Themista (thermistor) hubadilisha ukinzani na halijoto. Dayodi (diode) huruhusu mkondo kupita upande mmoja tu.",
+          "Kanuni hii inadhani halijoto inabaki ile ile. Balbu ya nyuzi hupata joto inapong'aa, na ukinzani wake hupanda inapokuwa moto. Kwa hiyo grafu yake ya mkondo dhidi ya volteji ni mkunjo, si mstari mnyoofu.",
+          "Kutaja dhana hiyo ni sehemu ya kutumia mlinganyo kwa uaminifu. Vijenzi vingine huvunja dhana hiyo kwa makusudi. Themista hubadilisha ukinzani na halijoto. Dayodi huruhusu mkondo kupita upande mmoja tu.",
         ],
         keyTerms: [
           "ukinzani",
           "ohm",
-          "balbu ya nyuzi (filament bulb)",
-          "themista (thermistor)",
-          "dayodi (diode)",
+          "balbu ya nyuzi",
+          "themista",
+          "dayodi",
         ],
         question:
           "Umeme wa volti 12 husukuma ampea 3 kupita kwenye kikinzanishi. Ukinzani wake ni upi?",
@@ -232,23 +232,23 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
         heading: "Moli ni hesabu inayoweza kupimwa",
         paragraphs: [
           "Moli ni kiasi cha dutu. Ina chembe 6.02 × 10²³. Namba hiyo ni kigezo cha Avogadro. Moli si uzito wala ujazo: ni hesabu.",
-          "Uzito wa moli moja kwa gramu ni sawa na uzito wa formula kwa uwiano (relative formula mass). Moli moja ya kaboni-12 ina 12 g, moli moja ya maji ina karibu 18 g, na moli moja ya hidroksidi ya sodiamu ina 40 g. Kila sampuli ina idadi sawa ya vizio vya formula.",
-          "Uzito wa formula kwa uwiano (relative formula mass), Mr, hupatikana kwa kujumlisha uzito wa kiatomiki kwa uwiano (relative atomic mass) wa kila atomu katika formula. Kwa NaOH, Mr = 23 + 16 + 1 = 40. Kwa CO₂, Mr = 12 + 2 × 16 = 44. Namba ndogo iliyo chini (subscript) ni ya atomu iliyo mbele yake. Kwa hiyo 2 katika CO₂ huongeza oksijeni mara mbili tu. Uzito wa moli (molar mass) M ni uzito wa moli moja kwa gramu, na kizio chake ni g/mol. Kiungo ni n = m ÷ M.",
+          "Uzito wa moli moja kwa gramu ni sawa na uzito wa formula kwa uwiano. Moli moja ya kaboni-12 ina 12 g, moli moja ya maji ina karibu 18 g, na moli moja ya hidroksidi ya sodiamu ina 40 g. Kila sampuli ina idadi sawa ya vizio vya formula.",
+          "Uzito wa formula kwa uwiano, Mr, hupatikana kwa kujumlisha uzito wa kiatomiki kwa uwiano wa kila atomu katika formula. Kwa NaOH, Mr = 23 + 16 + 1 = 40. Kwa CO₂, Mr = 12 + 2 × 16 = 44. Namba ndogo iliyo chini ni ya atomu iliyo mbele yake. Kwa hiyo 2 katika CO₂ huongeza oksijeni mara mbili tu. Uzito wa moli M ni uzito wa moli moja kwa gramu, na kizio chake ni g/mol. Kiungo ni n = m ÷ M.",
         ],
         keyTerms: [
           "moli",
           "kigezo cha Avogadro",
-          "uzito wa formula kwa uwiano (relative formula mass)",
-          "uzito wa kiatomiki kwa uwiano (relative atomic mass)",
-          "namba ndogo iliyo chini (subscript)",
-          "uzito wa moli (molar mass)",
+          "uzito wa formula kwa uwiano",
+          "uzito wa kiatomiki kwa uwiano",
+          "namba ndogo iliyo chini",
+          "uzito wa moli",
         ],
         question: "Uzito wa moli wa CO₂ ni upi? (C = 12, O = 16)",
         choices: [
           c(
             "44 g/mol",
             true,
-            "Mr = 12 + 2 × 16 = 44. Uzito wa moli (molar mass) una namba hiyo hiyo, na kizio g/mol.",
+            "Mr = 12 + 2 × 16 = 44. Uzito wa moli una namba hiyo hiyo, na kizio g/mol.",
           ),
           c(
             "12 g/mol",
@@ -266,13 +266,13 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
             "28 ni uzito wa moli wa kaboni monoksidi, CO. Kaboni dioksidi ina oksijeni mbili: 44.",
           ),
         ],
-        why: "Mr = 12 + 2 × 16 = 44. Uzito wa moli (molar mass) una namba hiyo hiyo, na kizio g/mol.",
+        why: "Mr = 12 + 2 × 16 = 44. Uzito wa moli una namba hiyo hiyo, na kizio g/mol.",
         rule:
           "Moli moja ni chembe 6.02 × 10²³, na uzito wake kwa gramu ni sawa na uzito wa formula kwa uwiano; n = m ÷ M.",
         formula: {
           notation: "n = m ÷ M",
           meaning:
-            "n ni kiasi kwa moli, m ni uzito kwa gramu, na M ni uzito wa moli (molar mass) kwa g/mol. Uzito wa formula kwa uwiano Mr hauna kizio; M ina kizio g/mol.",
+            "n ni kiasi kwa moli, m ni uzito kwa gramu, na M ni uzito wa moli kwa g/mol. Uzito wa formula kwa uwiano Mr hauna kizio; M ina kizio g/mol.",
           example:
             "NaOH: 8.0 g ÷ 40 g/mol = 0.20 mol. Ukaguzi: 0.20 mol × 40 g/mol = 8.0 g.",
         },
@@ -299,13 +299,13 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
         heading: "Fanya kazi kwa moli, kisha ubadilishe kurudi kwa kizio kinachoulizwa",
         paragraphs: [
           "Maswali mengi hutoa kiasi kimoja na kuuliza kingine. Badilisha kiasi kilichotolewa kuwa moli kwanza. Kisha tumia kiungo cha kemia. Kisha badilisha jibu kuwa kizio kinachoulizwa.",
-          "Chukua 8.0 g ya hidroksidi ya sodiamu. Mr = 40, kwa hiyo uzito wake wa moli (molar mass) M = 40 g/mol. Kwa hiyo n = 8.0 ÷ 40 = 0.20 mol. Fanya njia ya kinyume: m = 0.20 × 40 = 8.0 g. Hatua ya kurudi ni ukaguzi.",
-          "Swali la myeyusho (solution) hutoa mkusanyiko (concentration) na ujazo badala ya uzito. Mkusanyiko ni kiasi cha kiyeyushwa (solute) katika desimita ya ujazo moja ya myeyusho, kwa mol/dm³. Desimita ya ujazo moja ni 1000 cm³, kwa hiyo gawanya ujazo wa cm³ kwa 1000 kwanza. Kisha tumia n = c × V.",
+          "Chukua 8.0 g ya hidroksidi ya sodiamu. Mr = 40, kwa hiyo uzito wake wa moli M = 40 g/mol. Kwa hiyo n = 8.0 ÷ 40 = 0.20 mol. Fanya njia ya kinyume: m = 0.20 × 40 = 8.0 g. Hatua ya kurudi ni ukaguzi.",
+          "Swali la myeyusho hutoa mkusanyiko na ujazo badala ya uzito. Mkusanyiko ni kiasi cha kiyeyushwa katika desimita ya ujazo moja ya myeyusho, kwa mol/dm³. Desimita ya ujazo moja ni 1000 cm³, kwa hiyo gawanya ujazo wa cm³ kwa 1000 kwanza. Kisha tumia n = c × V.",
         ],
         keyTerms: [
-          "mkusanyiko (concentration)",
-          "kiyeyushwa (solute)",
-          "myeyusho (solution)",
+          "mkusanyiko",
+          "kiyeyushwa",
+          "myeyusho",
           "desimita ya ujazo",
           "moli",
         ],
@@ -340,7 +340,7 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
         formula: {
           notation: "n = c × V",
           meaning:
-            "n ni kiasi kwa moli, c ni mkusanyiko (concentration) kwa mol/dm³, na V ni ujazo kwa dm³. Badilisha cm³ kuwa dm³ kwa kugawanya kwa 1000.",
+            "n ni kiasi kwa moli, c ni mkusanyiko kwa mol/dm³, na V ni ujazo kwa dm³. Badilisha cm³ kuwa dm³ kwa kugawanya kwa 1000.",
           example:
             "25.0 cm³ = 0.0250 dm³. 0.100 mol/dm³ × 0.0250 dm³ = 0.00250 mol.",
         },
@@ -422,11 +422,11 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
       {
         heading: "Kitu kinachokosa kwanza huisha kwanza",
         paragraphs: [
-          "Vitu vinavyoitikia mara nyingi haviletwi kwa uwiano kamili. Kimoja huisha kwanza. Kitu hicho ni kitu kinachokosa kwanza (limiting reactant). Hufunga kikomo cha kiasi cha bidhaa. Kitu kingine kiko kwa ziada.",
+          "Vitu vinavyoitikia mara nyingi haviletwi kwa uwiano kamili. Kimoja huisha kwanza. Kitu hicho ni kitu kinachokosa kwanza. Hufunga kikomo cha kiasi cha bidhaa. Kitu kingine kiko kwa ziada.",
           "Gawanya kiasi cha kila kiitikiaji kwa kizidishi chake. Kiasi kidogo zaidi cha mgawanyo kinaonyesha kitu kinachokosa kwanza. Kwa 2H₂ + O₂ → 2H₂O na 4.0 mol H₂ na 1.0 mol O₂, hidrojeni hutoa 4.0 ÷ 2 = 2.0 na oksijeni hutoa 1.0 ÷ 1 = 1.0. Oksijeni ina kiasi kidogo zaidi, kwa hiyo inaweka kikomo cha mmenyuko.",
           "Bidhaa ni 2.0 mol ya maji, na hubaki 2.0 mol ya hidrojeni. Baada ya kupata kitu kinachokosa kwanza, tumia kiasi chake pamoja na uwiano. Usitumie kiasi cha ziada kana kwamba vyote vimetendeana.",
         ],
-        keyTerms: ["kitu kinachokosa kwanza (limiting reactant)", "kizidishi"],
+        keyTerms: ["kitu kinachokosa kwanza", "kizidishi"],
         question:
           "Katika 2H₂ + O₂ → 2H₂O na 4.0 mol H₂ na 1.0 mol O₂, kitu kinachoitikia kinachokosa kwanza ni kipi?",
         choices: [
@@ -458,7 +458,7 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
         formula: {
           notation: "kinachokosa kwanza = kidogo zaidi (moli ÷ kizidishi)",
           meaning:
-            "Gawanya moli za kila kiitikiaji kwa kizidishi chake katika mlinganyo uliosawazishwa. Kiasi kidogo zaidi hutambua kitu kinachokosa kwanza (limiting reactant).",
+            "Gawanya moli za kila kiitikiaji kwa kizidishi chake katika mlinganyo uliosawazishwa. Kiasi kidogo zaidi hutambua kitu kinachokosa kwanza.",
           example:
             "H₂: 4.0 ÷ 2 = 2.0; O₂: 1.0 ÷ 1 = 1.0. Oksijeni ndiyo inayokosa kwanza.",
         },
@@ -491,11 +491,11 @@ export const SWAHILI_TAUGHT_10: Record<string, TaughtLesson> = {
       {
         heading: "Kagua kizio, ukubwa na hesabu ya kurudi",
         paragraphs: [
-          "Ukaguzi tatu hukamata makosa mengi ya moli. Kwanza, kizio: gramu ÷ uzito wa moli (molar mass) hutoa moli, mkusanyiko (concentration) × ujazo kwa dm³ hutoa moli, na moli × uzito wa moli hutoa gramu. Pili, ukubwa: gramu chache za kiwanja kwa kawaida ni sehemu ya moli. Tatu, kurudi: zidisha jibu lako kurudi na uone kama thamani ya kuanzia inarudi.",
+          "Ukaguzi tatu hukamata makosa mengi ya moli. Kwanza, kizio: gramu ÷ uzito wa moli hutoa moli, mkusanyiko × ujazo kwa dm³ hutoa moli, na moli × uzito wa moli hutoa gramu. Pili, ukubwa: gramu chache za kiwanja kwa kawaida ni sehemu ya moli. Tatu, kurudi: zidisha jibu lako kurudi na uone kama thamani ya kuanzia inarudi.",
           "Weka ubadilishaji wa ujazo nje ya uwiano. Kubadilisha 25.0 cm³ kuwa 0.0250 dm³ ni hatua ya kipimo. Kutumia vizidishi ni hatua ya kemia.",
-          "Zungusha mwishoni tu na toa kizio anachouliza swali. Jibu la mkusanyiko linahitaji mol/dm³, jibu la uzito linahitaji gramu, na jibu la kiasi linahitaji moli. Mwisho, jiulize kama jibu lina maana ya kikemikali: mmenyuko hauwezi kutoa bidhaa zaidi ya kile kitu kinachokosa kwanza (limiting reactant) kinaruhusu.",
+          "Zungusha mwishoni tu na toa kizio anachouliza swali. Jibu la mkusanyiko linahitaji mol/dm³, jibu la uzito linahitaji gramu, na jibu la kiasi linahitaji moli. Mwisho, jiulize kama jibu lina maana ya kikemikali: mmenyuko hauwezi kutoa bidhaa zaidi ya kile kitu kinachokosa kwanza kinaruhusu.",
         ],
-        keyTerms: ["uzito wa moli (molar mass)", "mkusanyiko (concentration)", "kitu kinachokosa kwanza (limiting reactant)"],
+        keyTerms: ["uzito wa moli", "mkusanyiko", "kitu kinachokosa kwanza"],
         question:
           "Mwanafunzi huhesabu 0.0025 kama kiasi kwa moli lakini haandiki kizio. Kwa nini kizio kinahitajika?",
         choices: [

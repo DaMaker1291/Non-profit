@@ -295,7 +295,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "physics.units",
-      "body": "W là công tính bằng J; P là công suất tính bằng W; F là lực tính bằng N; s là quãng đường tính bằng m; t là thời gian tính bằng s. Phần chú giải cho thấy các đơn vị đó trong W = Fs và P = W/t.",
+      "body": "W là công (J); P là công suất (W); F là lực (N); s là quãng đường (m); t là thời gian (s). Chú giải cho biết các đơn vị trong W = Fs và P = W/t.",
       "notation": "W: J · P: W · F: N · s: m · t: s",
       "caption": "Một jun là một niutơn mét, và một oát là một jun trên giây. Chia jun cho giây được oát; nhân niutơn với mét được jun."
     }
@@ -520,21 +520,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "The explanation, examples, practice, assessment, transfer task and retrieval prompts are original to OpenMind."
+      "note": "Phần giải thích, ví dụ, luyện tập, đánh giá, bài chuyển giao và câu hỏi ôn tập do OpenMind biên soạn."
     },
     {
       "sourceId": "curriculum-citation",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published curriculum for GCSE Physics, energy: work, power and efficiency.",
+      "attribution": "Phạm vi được trích dẫn theo chương trình Vật lí GCSE đã công bố, phần năng lượng: công, công suất và hiệu suất.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-12",
       "method": "ai-assisted-then-edited"

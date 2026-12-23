@@ -194,7 +194,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "m3",
       "belief": "x በ x የተባረከ 2x ነው ምክንያቱም ሁለቱ x ቃላት ጠቋሚዎቻቸውን ስለሚጨምሩ ነው።",
       "whyItFails": "ማባዛት እና ማከል የተለያዩ ሥራዎች ናቸው. ሁለት ቅጂዎች x የተጨመሩ 2x ያደርገዋል. ሁለት ቅጂዎችን በማባዛት x2 ያደርገዋል, ምክንያቱም ፊደሉ ሁለት ጊዜ እንደ አንድ ረቂቅ ጥቅም ላይ ይውላል. x = 3, 2x 6 ነው. x2 9 ነው.",
-      "correction": "መግለጫው ቅጂዎችን ወይም ረቂቆችን ይቆጥራል ወይንም አያባዛልን ብለው ይጠይቁ። ለምርቱ የቦታ ሞዴልን ይጠቀሙ። የ A ካሬ የ x ጎን x² አካባቢ አለው፣ ሁለት ጊዜ x አይደለም። ጠቋሚውን እና ኃይሉን በተናጠል ቦታዎች ይፃፉ።",
+      "correction": "መግለጫው ቅጂዎችን ወይም ረቂቆችን ይቆጥራል ወይንም አያባዛልን ብለው ይጠይቁ። ለምርቱ የቦታ ሞዴልን ይጠቀሙ። የካሬ የ x ጎን x² አካባቢ አለው፣ ሁለት ጊዜ x አይደለም። ጠቋሚውን እና ኃይሉን በተናጠል ቦታዎች ይፃፉ።",
       "contrast": {
         "wrong": "x × x = 2x",
         "right": "x × x = x²፣ x + x = 2x"
@@ -343,21 +343,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "The explanations, examples, practice and assessment are original to OpenMind."
+      "note": "ማብራሪያዎቹ፣ ምሳሌዎቹ፣ ልምምዶቹና ግምገማው የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for algebra.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በአልጀብራ በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-09",
       "method": "ai-assisted-then-edited"

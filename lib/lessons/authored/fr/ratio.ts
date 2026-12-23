@@ -9,7 +9,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Mathématiques GCSE, ratio, proportion et taux de variation : notation du ratio, simplification et ratios équivalents, partage d'une quantité selon un ratio donné et ratios en contexte",
-    "level": "De la Key Stage 3 au GCSE Foundation",
+    "level": "De l'étape clé 3 au GCSE Foundation",
     "note": "Périmètre cité d'après le contenu publié du programme. La leçon distingue clairement le rapport partie-à-partie et le rapport partie-au-tout, et traite le ratio comme une comparaison plutôt que comme une fraction. Aucun texte de référentiel ou de manuel n'est reproduit."
   },
   "declaredStatus": "draft",

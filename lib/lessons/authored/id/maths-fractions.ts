@@ -67,22 +67,22 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "heading": "Sebuah pecahan menghitung potongan satu ukuran",
       "paragraphs": [
-        "Tulislah pecahan sebagai dua bilangan bulat yang ditumpuk dengan garis di antara mereka. Dalam lima delapan, jumlah yang lebih rendah disebut denominator. Ini mencatat berapa banyak potongan yang sama seluruh dipotong ke dalam. Angka atas disebut numerator. Ini menghitung berapa banyak dari potongan yang Anda ambil. Setiap potongan adalah kelima di sini, jadi lima dari mereka membuat lima delapan. Garis berarti keluar, bukan pengurangan. Baca pecahan sebagai lima potongan, masing-masing dari satu delapan.",
+        "Tulislah pecahan sebagai dua bilangan bulat yang ditumpuk dengan garis di antara mereka. Dalam lima delapan, jumlah yang lebih rendah disebut penyebut. Ini mencatat berapa banyak potongan yang sama seluruh dipotong ke dalam. Angka atas disebut pembilang. Ini menghitung berapa banyak dari potongan yang Anda ambil. Setiap potongan adalah kelima di sini, jadi lima dari mereka membuat lima delapan. Garis berarti keluar, bukan pengurangan. Baca pecahan sebagai lima potongan, masing-masing dari satu delapan.",
         "Sebuah pecahan satuan memiliki penghitung satu. Perlima adalah pecahan satuan, dan kedelapan adalah yang lain. Pengarang yang lebih besar berarti potongan yang lebih kecil. Potong satu kue menjadi lima bagian yang sama dan setiap bagian adalah kelima. Potong kek yang sama menjadi delapan bagian dan setiap bagian lebih kecil. Setiap bagian harus berkurangan ketika keseluruhan dibagi lebih banyak. Kue itu sendiri tidak tumbuh. Jadi satu per delapan kurang dari seperlima, meskipun delapan lebih dari lima. Angka bawah memberi tahu Anda ukuran potongan. Tidak pernah memberi tahu Anda berapa banyak potongan yang Anda miliki."
       ]
     },
     {
       "heading": "Satu jumlah, banyak nama",
       "paragraphs": [
-        "Perkalian numerator dan denominator dengan angka yang sama membuat pecahan setara. Ambil setengah dan perkalian kedua angka dengan tiga. Anda mendapatkan tiga keenam. Bagian-bagian sekarang lebih kecil dan ada lebih dari mereka. Jumlah total tetap sama persis. Itulah mengapa tanda setara cocok antara dua pecahan. Anda mengubah nama, bukan nilai. Dua pertiga menjadi empat keenam, kemudian enam sembilan, kemudian delapan dua belas. Setiap langkah tetap nilai yang sama. Aturan asumsikan Anda perkalian kedua bilangan dengan nilai non-nol yang sama.",
-        "Untuk membandingkan dua pecahan, berikan mereka denominator yang sama. Tiga perempat dan dua pertiga tidak dapat dibandingkan dengan angka atas mereka saja. Tulis ulang tiga perempat sebagai sembilan perempat. Tulis ulang dua perempat sebagai delapan perempat. Sekarang potongan-potongan yang sesuai dalam ukuran, sehingga hitungan memutuskan. Sembilan lebih dari delapan, jadi tiga perempat lebih besar. Gagasan yang sama menyederhanakan pecahan. Carilah faktor umum dari kedua angka. Dua belas atas delapan belas membagi atas dan bawah dengan enam, memberikan dua pertiga. Hentikan ketika tidak ada faktor di atas satu yang tersisa. Batalkan asumsi faktor yang Anda hapus tidak nol."
+        "Perkalian pembilang dan penyebut dengan angka yang sama membuat pecahan setara. Ambil setengah dan perkalian kedua angka dengan tiga. Anda mendapatkan tiga keenam. Bagian-bagian sekarang lebih kecil dan ada lebih dari mereka. Jumlah total tetap sama persis. Itulah mengapa tanda setara cocok antara dua pecahan. Anda mengubah nama, bukan nilai. Dua pertiga menjadi empat keenam, kemudian enam sembilan, kemudian delapan dua belas. Setiap langkah tetap nilai yang sama. Aturan asumsikan Anda perkalian kedua bilangan dengan nilai non-nol yang sama.",
+        "Untuk membandingkan dua pecahan, berikan mereka penyebut yang sama. Tiga perempat dan dua pertiga tidak dapat dibandingkan dengan angka atas mereka saja. Tulis ulang tiga perempat sebagai sembilan perempat. Tulis ulang dua perempat sebagai delapan perempat. Sekarang potongan-potongan yang sesuai dalam ukuran, sehingga hitungan memutuskan. Sembilan lebih dari delapan, jadi tiga perempat lebih besar. Gagasan yang sama menyederhanakan pecahan. Carilah faktor umum dari kedua angka. Dua belas atas delapan belas membagi atas dan bawah dengan enam, memberikan dua pertiga. Hentikan ketika tidak ada faktor di atas satu yang tersisa. Batalkan asumsi faktor yang Anda hapus tidak nol."
       ]
     },
     {
       "heading": "Fraksi A adalah satu angka pada garis",
       "paragraphs": [
         "Setiap pecahan adalah satu titik pada garis bilangan. Tiga perempat terletak di antara nol dan satu. Ini lebih dekat dengan satu daripada nol. Setelah Anda melihat pecahan sebagai titik, membandingkan dan menambahkan menjadi lebih mudah. Anda membandingkan posisi, bukan melakukan jongling aturan. Sebuah pecahan yang tidak tepat seperti tujuh perempat juga merupakan titik. tujuh perempat lebih dari satu. Tuliskan sebagai satu keseluruhan dan tiga perempat, yang kita sebut satu dan tiga perempat. tujuh perempat dibagi empat untuk memberi satu dengan tiga tersisa.",
-        "Garis bilangan memberikan tes cepat terhadap setengah. Perkalian numerator dan bandingkan dengan penyebut. Jika ganda lebih kecil, pecahan berada di bawah setengah. Tiga per delapan memberi enam, yang kurang dari delapan. Jadi tiga per delapan adalah di bawah setengah. Dua per lima memberi empat, yang kurang dari lima. Jadi dua per lima juga di bawah setengah. Untuk memilih di antara mereka, tulis ulang keduanya dengan penyebut umum. Tes ini masih berasumsi penyebut positif."
+        "Garis bilangan memberikan tes cepat terhadap setengah. Perkalian pembilang dan bandingkan dengan penyebut. Jika ganda lebih kecil, pecahan berada di bawah setengah. Tiga per delapan memberi enam, yang kurang dari delapan. Jadi tiga per delapan adalah di bawah setengah. Dua per lima memberi empat, yang kurang dari lima. Jadi dua per lima juga di bawah setengah. Untuk memilih di antara mereka, tulis ulang keduanya dengan penyebut umum. Tes ini masih berasumsi penyebut positif."
       ]
     },
     {
@@ -327,7 +327,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     },
     {
       "id": "p2",
-      "prompt": "Tuliskan pecahan setara dengan tiga perempat dengan denominator dua puluh.",
+      "prompt": "Tuliskan pecahan setara dengan tiga perempat dengan penyebut dua puluh.",
       "hint": "Tanyakan berapa empat dikalikan menjadi dua puluh, lalu dikalikan puncak dengan jumlah yang sama.",
       "answer": "lima belas puluh",
       "feedback": {
@@ -353,7 +353,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "prompt": "Jelaskan mengapa satu per delapan lebih kecil dari seperempat.",
       "modelAnswer": "Angka bawah menunjukkan berapa banyak potongan yang sama seluruhnya dipotong, jadi menggambarkan ukuran setiap potongan bukan berapa banyak yang Anda miliki. Memotong keseluruhan yang sama menjadi delapan bagian daripada empat membuat setiap bagian setengah lebih besar, jadi satu per delapan adalah setengah dari seperempat.",
       "marking": [
-        "menyatakan bahwa denominator menggambarkan jumlah (atau ukuran) potongan, bukan jumlah yang diambil.",
+        "menyatakan bahwa penyebut menggambarkan jumlah (atau ukuran) potongan, bukan jumlah yang diambil.",
         "Menggunakan keseluruhan yang sama dipotong menjadi lebih banyak potongan, jadi setiap potongan harus lebih kecil.",
         "Kesimpulan bahwa satu per delapan lebih kecil dari seperempat, sesuai dengan alasan."
       ]
@@ -362,9 +362,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "id": "a2",
       "kind": "constructed-response",
       "prompt": "Sam menuliskan satu setengah ditambah satu setengah sama dengan dua suku. Jelaskan apa yang salah dan berikan jawaban yang benar.",
-      "modelAnswer": "Sam menambahkan denominator, yang mengubah ukuran potongan dalam jawaban. Setengah dan setengah sudah ukuran yang sama, jadi hanya angka atas yang harus ditambahkan: satu ditambah satu adalah dua setengah, yang merupakan satu keseluruhan. Jawaban adalah satu, bukan dua suku.",
+      "modelAnswer": "Sam menambahkan penyebut, yang mengubah ukuran potongan dalam jawaban. Setengah dan setengah sudah ukuran yang sama, jadi hanya angka atas yang harus ditambahkan: satu ditambah satu adalah dua setengah, yang merupakan satu keseluruhan. Jawaban adalah satu, bukan dua suku.",
       "marking": [
-        "Mengidentifikasi bahwa menambahkan denominator mengubah ukuran potongan.",
+        "Mengidentifikasi bahwa menambahkan penyebut mengubah ukuran potongan.",
         "menyatakan bahwa pecahan dengan sebutan yang sama ditambahkan dengan menambahkan penghitung hanya.",
         "Memberikan jawaban yang benar dari satu keseluruhan."
       ]
@@ -466,11 +466,11 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "a4",
       "kind": "short-answer",
-      "prompt": "Tuliskan pecahan setara dengan dua pertiga dengan denominator dua belas.",
+      "prompt": "Tuliskan pecahan setara dengan dua pertiga dengan penyebut dua belas.",
       "modelAnswer": "8/12",
       "marking": [
         "Mengulangi penyebut dengan empat sampai 12.",
-        "Perkalikan numerator dengan faktor yang sama, empat, untuk mendapatkan delapan.",
+        "Perkalikan pembilang dengan faktor yang sama, empat, untuk mendapatkan delapan.",
         "menyatakan bahwa nilai tidak berubah karena kedua bagian diukur dengan angka yang sama."
       ],
       "check": {
@@ -555,22 +555,22 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Ditulis untuk OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Semua penjelasan, contoh, latihan, dan penilaian dalam pelajaran ini adalah karya asli OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Objective phrased against the published GCSE mathematics subject content for number.",
+      "attribution": "Tujuan dirumuskan berdasarkan konten matematika GCSE yang diterbitkan untuk bilangan.",
       "reproduction": "none",
-      "note": "Cited for scope only. No specification or textbook text is reproduced, and no question is copied."
+      "note": "Dikutip hanya untuk cakupan. Tidak ada teks spesifikasi atau buku teks yang direproduksi, dan tidak ada soal yang disalin."
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Tim kurikulum OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

@@ -420,7 +420,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "a5",
       "kind": "short-answer",
-      "prompt": "የ A ፍጥነት-ከብርሃን-ጥንካሬ ጋር ግራፍ በዝቅተኛ ብርሃን ላይ በከፍተኛ ሁኔታ ይነሳል ከዚያም በ 20 የአስፈላጊ የብርሃን አሃዶች በላይ በ 12 mm³ ኦክስጅን በአንድ ደቂቃ ላይ ጠፍጣፋ ይሆናል። ፍጥነቱን ከ 20 አሃዶች በላይ የሚገድብ ምን ዓይነት ምክንያት ይግለጹ። ለምን የበለጠ ብርሃን አያነሳውም የሚለውን ያስረዳሉ።",
+      "prompt": "የፍጥነት-ከብርሃን-ጥንካሬ ጋር ግራፍ በዝቅተኛ ብርሃን ላይ በከፍተኛ ሁኔታ ይነሳል ከዚያም በ 20 የአስፈላጊ የብርሃን አሃዶች በላይ በ 12 mm³ ኦክስጅን በአንድ ደቂቃ ላይ ጠፍጣፋ ይሆናል። ፍጥነቱን ከ 20 አሃዶች በላይ የሚገድብ ምን ዓይነት ምክንያት ይግለጹ። ለምን የበለጠ ብርሃን አያነሳውም የሚለውን ያስረዳሉ።",
       "modelAnswer": "ከ 20 ዩኒት በላይ ያለው ብርሃን ከአሁን በኋላ የመገደብ ምክንያት አይደለም፣ ፕላቶው እንደ ካርቦን ዳይኦክሳይድ ውህደት ወይም የሙቀት መጠን ባሉ ሌሎች ምክንያቶች ተወስኗል። የብርሃን መያዝ ምላሾች ቀድሞውኑ ምርቶቻቸውን የሚጠቀሙባቸው ምላሾች ሊይዙት የሚችሏቸውን ያህል እየቀረቡ ነው፣ ስለሆነም ተጨማሪ ብርሃን አጠቃላይ ፍጥነቱን ሊያሳድግ አይችልም። ግራፉ የተጣራውን ክፍል በመመልከት ይነበባል-የዋክብት ዘንግ ላይ ያለው ተለዋዋጭ የመጠጥ አፍንጫ መሆን አቁሟል።",
       "marking": [
         "የብርሃን ፍጥነት እንዳይገደብ የደረጃውን ደረጃ ያነባል.",
@@ -491,21 +491,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-biology-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE biology subject content for bioenergetics.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE ባዮሎጂ ትምህርት ይዘት ጋር በባዮኢነርጀቲክስ በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

@@ -7,7 +7,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
   subject: "physics",
   curriculum: {
     reference: "الفيزياء وفق منهج GCSE، الطاقة: الشغل والقدرة والكفاءة",
-    level: "المرحلة الثانوية الدنيا (Key Stage 4)",
+    level: "المرحلة الثانوية الدنيا (المرحلة المفتاحية 4)",
     note: "يستند نطاق الدرس إلى المحتوى المنشور لمادة الفيزياء في GCSE في مجال الشغل والقدرة والكفاءة. وأمثلة الرفع والآلات أصلية.",
   },
   objectives: [
@@ -303,7 +303,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "W الشغل بوحدة J؛ P القدرة بوحدة W؛ F القوة بوحدة N؛ s المسافة بوحدة m؛ t الزمن بوحدة s. ويوضح المفتاح تلك الوحدات في W = Fs وP = W/t.",
+        "W هو الشغل بوحدة J؛ P هي القدرة بوحدة W؛ F هي القوة بوحدة N؛ s هي المسافة بوحدة m؛ t هو الزمن بوحدة s. ويوضح المفتاح تلك الوحدات في W = Fs و P = W/t.",
       notation: "W: J · P: W · F: N · s: m · t: s",
       caption:
         "الجول الواحد يساوي نيوتن واحد في متر واحد، والواط الواحد يساوي جولًا واحدًا في الثانية. فقسمة الجول على الثانية تعطي واطًا، وضرب النيوتن في المتر يعطي جولًا.",
@@ -575,7 +575,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "فريق مناهج OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

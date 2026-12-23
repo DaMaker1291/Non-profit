@@ -202,7 +202,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
           "why": "ቁጥሩን መንቀሳቀስ አደባባይውን ይለይታል ሁለቱም ሥሮች ከዛ ቅርፅ ሊወሰዱ ይችላሉ።"
         },
         {
-          "move": "ሁለቱንም ρίζሎች እንውሰድ: x + 2 = √3 ወይም x + 2 = −√3. ስለዚህ x = −2 + √3 ወይም X = −2 − √3.",
+          "move": "ሁለቱንም ሥሮች እንውሰድ: x + 2 = √3 ወይም x + 2 = −√3. ስለዚህ x = −2 + √3 ወይም X = −2 − √3.",
           "why": "√3 እና −√3 ካሬ ወደ 3. አንድ ሥር መውሰድ መፍትሔ ያጣሉ."
         }
       ],
@@ -232,7 +232,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "m3",
-      "belief": "x² − 6x + 5 x + 3)² ለ (xZ + 3)²) ምክንያት የተሰጠው: ከ 6 ግማሽ 3 ነው.",
+      "belief": "x² − 6x + 5 x + 3)² ለ²) ምክንያት የተሰጠው: ከ 6 ግማሽ 3 ነው.",
       "whyItFails": "−6 ግማሽ −3 ነው, +3 አይደለም. ምልክቱ x ን ያካትታል, ስለዚህ ወደ ክፈፉ ውስጥ ይሄዳል. ይስፋፉ (x + 3)² እና መካከለኛው ቃል +6x ነው. ኦሪጅናል −6x አለው. ይህ ምልክት ስህተት ነው. የስፋፋ ፍተሻ ይህን ይገነዘባል ስህተት ቅርጸት ከመጠቀምዎ በፊት.",
       "correction": "የተፈረመውን ጠቋሚ በግማሽ ይቁረጡ: −6 ÷ 2 = −3. ስለዚህ አገናኙ ነው (x − 3)². እጩውን ያስፋፉ. መካከለኛው ጊዜ የመጀመሪያ ምልክቱን መልሶ ማግኘት አለበት.",
       "contrast": {
@@ -333,7 +333,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "transfer": [
     {
       "id": "t1",
-      "prompt": "A ቲያትር ወርሃዊ ትርፍውን በሺዎች የሚቆጠሩ ፓውንድ በመምሰል P = 80x − 2x² − 600 ያቀርባል፣ x በፓውንድ ውስጥ የቲኬት ዋጋ ነው። ትርፍ ከፍ የሚያደርግ ዋጋ ለማግኘት ካሬውን ይሙሉ። ከፍተኛውን ትርፍ ይግለጹ። ለምን −2 መጀመሪያ መዘርዘር እንዳለበት ያስረዳሉ።",
+      "prompt": "አንድ ቲያትር ወርሃዊ ትርፍውን በሺዎች የሚቆጠሩ ፓውንድ በመምሰል P = 80x − 2x² − 600 ያቀርባል፣ x በፓውንድ ውስጥ የቲኬት ዋጋ ነው። ትርፍ ከፍ የሚያደርግ ዋጋ ለማግኘት ካሬውን ይሙሉ። ከፍተኛውን ትርፍ ይግለጹ። ለምን −2 መጀመሪያ መዘርዘር እንዳለበት ያስረዳሉ።",
       "whyItTransfers": "ካሬቲክ የ -2 መሪ ጠቋሚ አለው እና ዝቅተኛ ሳይሆን ከፍተኛውን ይገልጻል፣ ስለሆነም ተማሪው ካሬውን ከመጨረስ በፊት ማካካሻውን እና አሉታዊውን ክፈፍ በትክክል መተርጎም አለበት። አውድ እንዲሁ መልሱ በፓውንድ እና እንደ ዋጋ እንዲገለፅ ይጠይቃል፣ እንደ አልጀብራ ነጥብ ብቻ አይደለም።",
       "answer": "P = −2 ((x2 − 40x + 300) = −2 (((x − 20) 2 − 100) = −2(x − 20)2 + 200. የፓርኬቱ በ x = 20 ላይ ዜሮ ነው, እና አሉታዊው ጠቋሚ የመዞሪያ ነጥብ ከፍተኛውን ያደርገዋል, ስለዚህ ከፍተኛው ትርፍ 200 መቶ ፓውንድ ነው, ወይም £ 20,000, በ 20 ፓውንድ ቲኬት ዋጋ ላይ.",
       "marking": [
@@ -367,7 +367,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
   "summary": [
     "x² + bx ሁለት እኩል ጎኖች ጋር x አንድ ካሬ ነው.",
     "ካሬውን ለማጠናቀቅ, በገመድ ውስጥ ያለውን ማዕዘን ያክሉ. ከቤት ውጭ ተመሳሳይ ቁጥር ይቀነሳል. ከዚያም ቋሚዎችን ያዋህዱ.",
-    "ቅጹ (x + p)² + q) በ (−p, q) ላይ የመዞሪያ ነጥብ አለው። A ካሬ በጭራሽ አሉታዊ አይደለም። ስለዚህ q ዝቅተኛ ነው።",
+    "ቅጹ (x + p)² + q) በ (−p, q) ላይ የመዞሪያ ነጥብ አለው። ካሬ በጭራሽ አሉታዊ አይደለም። ስለዚህ q ዝቅተኛ ነው።",
     "በዚህ መንገድ መፍታት ፍጹም ካሬ ያደርገዋል እና ሁለቱም ሥሮች ይወስዳል. አንድ አዎንታዊ ቁጥር አዎንታዊ እና አሉታዊ ካሬ ሥሮች አሉት."
   ],
   "accessibility": [
@@ -397,21 +397,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All teaching prose, patio model, examples, practice, assessment, transfer and retrieval are original to OpenMind."
+      "note": "ሁሉም የማስተማሪያ ጽሑፎች፣ የጓሮ ሞዴል፣ ምሳሌዎች፣ ልምምዶች፣ ግምገማ፣ ማስተላለፊያና መልሶ ማስታወስ የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for algebra and quadratic equations.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በአልጀብራና ኳድራቲክ እኩልታዎች በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-12",
       "method": "ai-assisted-then-edited"

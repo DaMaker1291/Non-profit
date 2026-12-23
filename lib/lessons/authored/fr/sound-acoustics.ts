@@ -11,7 +11,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   subject: "physics",
   curriculum: {
     reference: "Physique du GCSE, ondes : son, échos, fréquence et résonance",
-    level: "Niveau Key Stage 4",
+    level: "Niveau étape clé 4",
     note: "Le programme s'appuie sur le contenu officiel de physique du GCSE pour les ondes sonores et les échos. Les exemples sur l'écho et le tuyau sont originaux.",
   },
   declaredStatus: "draft",
@@ -140,12 +140,12 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       heading: "La fréquence donne la hauteur du son, l'amplitude donne le niveau sonore",
       paragraphs: [
-        "La fréquence correspond au nombre de vibrations de l'air par seconde. On la mesure en hertz, ce qui signifie « par seconde ». Une fréquence élevée est perçue comme un son aigu. Une fréquence basse est perçue comme un son grave. La plupart des personnes entendent d'environ 20 Hz à 20 kHz. La limite haute de cette plage diminue avec l'âge. Les infrasons se situent sous la plage audible. Les ultrasons se situent au-dessus. Ce sont tous les deux des ondes sonores, et on peut les mesurer.",
+        "La fréquence correspond au nombre de vibrations de l'air par seconde. On la mesure en hertz, ce qui signifie « par seconde ». Une fréquence élevée est perçue comme un son aigu. Une fréquence basse est perçue comme un son grave. La fréquence fixe la hauteur du son. La plupart des personnes entendent d'environ 20 Hz à 20 kHz. La limite haute de cette plage diminue avec l'âge. Les infrasons se situent sous la plage audible. Les ultrasons se situent au-dessus. Ce sont tous les deux des ondes sonores, et on peut les mesurer.",
         "L'amplitude correspond à l'importance de la variation de pression. Plus l'amplitude est grande, plus le son est fort. Le niveau sonore se mesure en décibels, sur une échelle qui augmente rapidement. Une petite augmentation en décibels peut correspondre à une forte augmentation d'énergie. Doubler l'amplitude ne double pas la valeur en décibels. Le milieu et sa température déterminent la vitesse du son. Dans l'air à température ambiante, le son se propage à environ 340 m/s. Le son se propage plus vite dans l'eau, et encore plus vite dans l'acier.",
       ],
       taught: {
         paragraphs: [
-          "La fréquence correspond au nombre de vibrations de l'air par seconde. On la mesure en hertz, ce qui signifie « par seconde ». Une fréquence élevée est perçue comme un son aigu. Une fréquence basse est perçue comme un son grave.",
+          "La fréquence correspond au nombre de vibrations de l'air par seconde. On la mesure en hertz, ce qui signifie « par seconde ». Une fréquence élevée est perçue comme un son aigu. Une fréquence basse est perçue comme un son grave. La fréquence fixe la hauteur du son.",
           "La plupart des personnes entendent d'environ 20 Hz à 20 kHz. La limite haute de cette plage diminue avec l'âge. Les infrasons se situent sous la plage audible. Les ultrasons se situent au-dessus. Ce sont tous les deux des ondes sonores, et on peut les mesurer.",
           "L'amplitude correspond à l'importance de la variation de pression. Plus l'amplitude est grande, plus le son est fort. Le niveau sonore se mesure en décibels, sur une échelle qui augmente rapidement. Une petite augmentation en décibels peut correspondre à une forte augmentation d'énergie. Doubler l'amplitude ne double pas la valeur en décibels.",
           "Le milieu et sa température déterminent la vitesse du son. Dans l'air à température ambiante, le son se propage à environ 340 m/s. Le son se propage plus vite dans l'eau, et encore plus vite dans l'acier.",
@@ -299,7 +299,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "physics.equation",
-      body: "d est la distance aller de l'écho en mètres ; v est la vitesse du son en mètres par seconde ; t est la durée de l'aller-retour en secondes. La formule d = vt/2 signifie que la distance est égale à la vitesse multipliée par la durée totale, puis divisée par deux.",
+      body: "d est la distance de l'écho en mètres, v la vitesse du son en m/s, t la durée de l'aller-retour en secondes. La formule d = vt/2 dit que la distance est la vitesse fois la durée, divisée par deux.",
       notation: "d = vt/2",
       caption:
         "À 340 m/s pour un aller-retour de 0.6 s, la distance totale est de 204 m : le réflecteur se trouve donc à 102 m.",
@@ -307,7 +307,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "physics.equation",
-      body: "v est la vitesse de l'onde en mètres par seconde ; f est la fréquence en hertz ; λ est la longueur d'onde en mètres. La relation v = fλ indique que la vitesse est égale à la fréquence multipliée par la longueur d'onde, pour toute onde, y compris le son.",
+      body: "v est la vitesse en mètres par seconde ; f est la fréquence en hertz ; λ est la longueur d'onde en mètres. La relation v = fλ indique que la vitesse est la fréquence fois la longueur d'onde.",
       notation: "v = fλ",
       caption:
         "Un son de 170 Hz se propageant à 340 m/s a une longueur d'onde de 2 m. Si la vitesse ne change pas, doubler la fréquence divise la longueur d'onde par deux.",
@@ -315,7 +315,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "physics.units",
-      body: "v est la vitesse en mètres par seconde ; f est la fréquence en hertz ; λ et d sont la longueur d'onde et la distance en mètres ; t et s désignent la durée et les secondes ; m désigne les mètres. Le tableau rappelle les unités utilisées dans les formules.",
+      body: "v est la vitesse en m/s ; f est la fréquence en hertz ; λ est la longueur d'onde en mètres ; d est la distance en mètres ; t est la durée en secondes. Le tableau montre les unités.",
       notation: "v: m/s · f: Hz · λ: m · t: s · d: m",
       caption:
         "Le hertz correspond à « par seconde ». Multiplier des hertz par des mètres donne des mètres par seconde : les unités de la relation v = fλ sont donc cohérentes.",
@@ -578,7 +578,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Équipe pédagogique OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

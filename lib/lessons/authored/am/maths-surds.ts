@@ -38,7 +38,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     "check": [
       {
         "id": "d1",
-        "question": "አንድ ቁጥር ወደ አደባባይ ማካተት ምን ማለት ነው? የ 49 ካሬ ρίζይ ምንድን ነው?",
+        "question": "አንድ ቁጥር ወደ አደባባይ ማካተት ምን ማለት ነው? የ 49 ካሬ ሥር ምንድን ነው?",
         "answer": "ሰፈሩ ማለት አንድን ቁጥር በራሱ ማባዛት ማለት ነው ሰባት ሰፈሩ 49 ነው። የ 49 ሰፈሩ ሥሩ 7 ነው፣ ምክንያቱም 7 × 7 = 49። አንድ ሰፈሩ ሥር ይህንን ዋጋ ለመስጠት የትኛው ቁጥር ሰፈሩ እንደሆነ ይጠይቃል።",
         "targets": [
           "indices-intro"
@@ -55,7 +55,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       {
         "id": "d3",
         "question": "በ 2√5 እና በ √10 መካከል ያለው ልዩነት ምንድን ነው?",
-        "answer": "2√5 ማለት አምስት ካሬ ρίζል ሁለት ቅጂዎች ማለት ነው. √10 የ አሥር ካሬ ρίζል ነው. የተለያዩ ቁጥሮች ናቸው. 2√5 ስለ 4.47 ነው እና √10 ስለ 3.16 ነው. ከሱር ውጭ ያለው A ቁጥር ይጨምራል. ወደ ውስጥ ባለው ቁጥር አያክሉትም.",
+        "answer": "2√5 ማለት አምስት ካሬ ሥር ሁለት ቅጂዎች ማለት ነው. √10 የ አሥር ካሬ ሥር ነው. የተለያዩ ቁጥሮች ናቸው. 2√5 ስለ 4.47 ነው እና √10 ስለ 3.16 ነው. ከሱር ውጭ ያለው ቁጥር ይጨምራል. ወደ ውስጥ ባለው ቁጥር አያክሉትም.",
         "targets": [
           "indices-intro"
         ]
@@ -80,7 +80,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "paragraphs": [
         "የንፅፅር ደንቡ √(a × b) = √a × √b ይላል። ሀ እና b ዜሮ ወይም ከዚያ በላይ ሲሆኑ ይሠራል። ደንቡ ግምታዊ አይደለም። እሱን ለማየት የቀኝን ጎን ካሬ ያደርገዋል። √a ×√b × √a × b a × b a × a ነው። ሁለቱም ጎኖች ዜሮ ወይም ከዚያ የበለጠ ናቸው። አንድ ዓይነት ካሬ ተመሳሳይ ቁጥር ማለት ነው። ስለዚህ ደንቡ እውነት ነው። አንድ ካሬ ጠንከር ሥር የሚተው በዚህ መንገድ ነው። አንድ ካራ ቁጥር፣ ፍጹም ካሬ ተብሎም ይጠራል፣ ራሱ ሙሉ ቁጥር ነው።",
         "ለ √72 ትልቁን ካሬ ረቂቅ ፈልግ የቁጥር ረቂቅ ረቂቅ ረኪብ ረቂቅ ረቒቅ ረቂቅ ነው 36 እና 2 ረቂቅ ረ ረቂቅ ናቸው 36 ደግሞ ረቂቅ ረባሪ ነው 9 × 8 ን በመምረጥ 3√8 ን ይሰጠዋል ይህ ትክክል ነው ግን ያልተጠናቀቀ ነው ምክንያቱም 8 አሁንም ረቂቅ ረቁቅ ይይዛል 4 ትልቁ ረቂቅ ረጊቅ ረቂቅ ቀላሉ ቅርፅ ይሰጣል ሁልጊዜ ምንም ረቂቅ ረፊቅ ግራ አለመሆኑን ያረጋግጡ",
-        "√3 × √12 = √36 = 6. √5 × √5 = 5, ምክንያቱም ሁለት እኩል ρίζες ቁጥር ራሱ ያደርገዋል. አንድ ቁጥር ከፊት በራሱ ይባላል. የፊት ቁጥር ጠቋሚ ይባላል. 2√3 × 4√5 = 8√15. ጠቋሚዎቹ አብረው ይባላሉ. የሥሮች ውስጥ ቁጥሮች አብረው ይባዛሉ. እነሱ አይሻገሩም."
+        "√3 × √12 = √36 = 6. √5 × √5 = 5, ምክንያቱም ሁለት እኩል ሥሮች ቁጥር ራሱ ያደርገዋል. አንድ ቁጥር ከፊት በራሱ ይባላል. የፊት ቁጥር ጠቋሚ ይባላል. 2√3 × 4√5 = 8√15. ጠቋሚዎቹ አብረው ይባላሉ. የሥሮች ውስጥ ቁጥሮች አብረው ይባዛሉ. እነሱ አይሻገሩም."
       ]
     },
     {
@@ -237,7 +237,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "ከሱርድ ውጭ ያለው አንድ ጠቋሚ ወደ ውስጥ ሊንቀሳቀስ ይችላል. ከሥሩ በታች ባለው ቁጥር ላይ ብቻ ይጨምሩት.",
-      "whyItFails": "2√5 ማለት 2 × √5 ማለት ነው። ይህ √(5 + 2 ማለት አይደለም) 2 ን ወደ ውስጥ ለማንቀሳቀስ በመጀመሪያ ካሬ አድርገው። 2√5 = √(4 × 5) = √20። ማከል √7ን ይሰጣል፣ በጣም ትንሽ ቁጥር። አንድ ካሬ ረቂቅ ለማስወገድ፣ የካሬ ρίζሉን ይውሰዱ። √20 = √( 4 × 5) = 2√5። ረቂቅ ይባዛል። ካሬ እና ካሬ ρίζል ብቻ እሴት ይይዛሉ።",
+      "whyItFails": "2√5 ማለት 2 × √5 ማለት ነው። ይህ √(5 + 2 ማለት አይደለም) 2 ን ወደ ውስጥ ለማንቀሳቀስ በመጀመሪያ ካሬ አድርገው። 2√5 = √(4 × 5) = √20። ማከል √7ን ይሰጣል፣ በጣም ትንሽ ቁጥር። አንድ ካሬ ረቂቅ ለማስወገድ፣ የካሬ ሥሩን ይውሰዱ። √20 = √( 4 × 5) = 2√5። ረቂቅ ይባዛል። ካሬ እና ካሬ ሥር ብቻ እሴት ይይዛሉ።",
       "correction": "አንድን ቁጥር ወደ ሥሩ ውስጥ ከማስቀላቀልዎ በፊት ካሬ ይያዙ. አንድን ካሬ ረቂቅ ለማስገባት ካሬ ሥሩን ይያዙ. ማከል, መቀነስ ወይም መከፋፈል እሴቱን ይለውጣል።",
       "contrast": {
         "wrong": "2√5 = √7",
@@ -410,21 +410,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All teaching prose, examples, practice, assessments and the conjugate-rectangle transfer are original to OpenMind."
+      "note": "ሁሉም የማስተማሪያ ጽሑፎች፣ ምሳሌዎች፣ ልምምዶች፣ ግምገማዎችና የተጣማሪ አራት ማዕዘን ማስተላለፊያ የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for surds.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE የሂሳብ ትምህርት ይዘት ጋር በካሬ ስር አልተሟሉ ቁጥሮች በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-11",
       "method": "ai-assisted-then-edited"

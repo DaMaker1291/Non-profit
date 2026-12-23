@@ -9,7 +9,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Toán học GCSE, tỷ lệ, tỷ lệ thức và tốc độ thay đổi: ký hiệu tỷ lệ, rút gọn và tỷ lệ tương đương, chia một đại lượng theo tỷ lệ cho trước, và các tỷ lệ trong ngữ cảnh",
-    "level": "Key Stage 3 đến GCSE Foundation",
+    "level": "Từ Giai đoạn 3 đến GCSE Foundation",
     "note": "Phạm vi được trích dẫn dựa trên nội dung môn học đã công bố. Bài học phân biệt rõ phần-với-phần và phần-với-tổng, và coi tỷ lệ là phép so sánh hơn là phân số. Không có văn bản quy định hay sách giáo khoa nào được sao chép lại."
   },
   "declaredStatus": "draft",
@@ -230,7 +230,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "taught": {
         "paragraphs": [
           "Để chia một đại lượng theo tỉ số, ta cộng các phần lại để tìm tổng số phần, chia tổng đại lượng cho tổng số phần đó để tìm giá trị của một phần, sau đó nhân với số phần tương ứng. Đối với tỉ số 3 : 5, tổng số phần là 8 phần; chia £80 ta được một phần là £10, từ đó có £30 và £50. Kiểm tra lại bằng cách cộng các phần chia lại sẽ được đúng £80.",
-          "Mô hình sơ đồ thanh thể hiện cùng một lập luận bằng các ô bằng nhau, được vẽ tổng số phần và tô bóng cho từng phần chia. Cần quy đổi đơn vị trước khi so sánh hoặc chia: 1.5 m : 50 cm trở thành 150 cm : 50 cm, cho ta 150 : 50 = 3 : 1. Việc để mét kết hợp với xăng-ti-mét là so sánh các đơn vị không cùng loại. Phương pháp này giả định rằng mỗi phần có giá trị đơn vị như nhau."
+          "Mô hình sơ đồ thanh thể hiện cùng một lập luận bằng các ô bằng nhau, được vẽ tổng số phần và tô màu cho từng phần chia. Cần quy đổi đơn vị trước khi so sánh hoặc chia: 1.5 m : 50 cm trở thành 150 cm : 50 cm, cho ta 150 : 50 = 3 : 1. Việc để mét kết hợp với xăng-ti-mét là so sánh các đơn vị không cùng loại. Phương pháp này giả định rằng mỗi phần có giá trị đơn vị như nhau."
         ],
         "keyTerms": [
           "chia",
@@ -263,7 +263,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         "why": "Tổng cộng có 8 phần, vì vậy một phần là £80 ÷ 8 = £10, cho ta 3 phần = £30 và 5 phần = £50.",
         "rule": "Để chia một đại lượng, ta cộng các phần lại, lấy đại lượng chia cho tổng số phần, sau đó nhân với từng phần chia.",
         "formula": {
-          "notation": "£80 theo 3 : 5\nparts = 3 + 5 = 8\none part = £80 ÷ 8 = £10\nshares = 3 × £10 = £30 and 5 × £10 = £50\ncheck: £30 + £50 = £80\n1.5 m : 50 cm = 150 : 50 = 3 : 1",
+          "notation": "£80 theo 3 : 5\ncác phần = 3 + 5 = 8\nmột phần = £80 ÷ 8 = £10\ncác phần chia = 3 × £10 = £30 và 5 × £10 = £50\nkiểm tra: £30 + £50 = £80\n1.5 m : 50 cm = 150 : 50 = 3 : 1",
           "meaning": "Đại lượng được chia đều cho tổng số phần. Mỗi phần chia được cấu thành từ số phần của nó.",
           "example": "Một mô hình sơ đồ thanh gồm tám ô bằng nhau thể hiện ba ô tương ứng với £30 và năm ô tương ứng với £50. Mỗi ô trị giá £10."
         },
@@ -300,14 +300,14 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Tỉ số 3 : 2 so sánh ba phần với hai phần, tạo thành tổng cộng năm phần bằng nhau. Các phần chia là 3/5 và 2/5 của toàn bộ, không phải 3/2 hoặc 2/3.",
+      "body": "Tỉ số 3 : 2 cho biết ba phần so với hai phần, tổng cộng năm phần bằng nhau. Các phần chia là 3/5 và 2/5 của toàn bộ, không phải 3/2 hoặc 2/3.",
       "notation": "3 : 2   →   3 phần với 2 phần   →   3 + 2 = 5 phần tổng cộng   →   3/5 và 2/5 của toàn bộ",
       "caption": "Tỉ số 3 : 2 có tổng cộng năm phần. Phần chia thứ nhất gồm ba trong số năm phần đó. Phần chia thứ hai gồm hai phần. Các phân số của toàn bộ là 3/5 và 2/5. Chúng không phải là 3/2 và 2/3."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Thanh được chia thành năm ô bằng nhau: ba ô được tô màu cho 3 và hai ô trống cho 2. Sơ đồ thể hiện tỉ số 3 : 2 gồm ba phần và hai phần của một tổng thể.",
+      "body": "Thanh được chia thành năm ô bằng nhau: ba ô được tô màu cho 3 và hai ô trống cho 2. Sơ đồ cho biết tỉ số 3 : 2 gồm ba phần và hai phần của một tổng thể.",
       "notation": "3 : 2   →   [ ][ ][ ] | [ ][ ]   →   năm phần bằng nhau",
       "caption": "Thanh có năm ô vì 3 + 2 = 5. Ba ô được tô màu bằng ba phần năm của thanh. Hai ô trống bằng hai phần năm. Chỉ có ba ô là sai, vì phần chia thứ hai cần hai ô.",
       "figure": {
@@ -332,7 +332,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Phép tính cho thấy 1.5 m : 50 cm được đổi sang cùng một đơn vị: 150 cm : 50 cm, sau đó là 150 : 50, rút gọn thành 3 : 1.",
+      "body": "Phép tính cho biết 1.5 m : 50 cm được đổi sang cùng một đơn vị: 150 cm : 50 cm, sau đó là 150 : 50, rút gọn thành 3 : 1.",
       "notation": "1.5 m : 50 cm   →   150 cm : 50 cm   →   150 : 50   →   3 : 1",
       "caption": "Một mét rưỡi là 150 centimét. Phép so sánh là 150 với 50. Rút gọn thành 3 : 1. Viết 1.5 : 50 là so sánh mét với centimét, tạo ra tỉ số không có ý nghĩa."
     }
@@ -594,15 +594,15 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice, assessments and the concrete-mix transfer are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, luyện tập, đánh giá và bài chuyển giao pha trộn cụ thể do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for ratio, proportion and rates of change.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Toán GCSE đã công bố cho phần tỉ lệ, tỉ lệ thức và tốc độ thay đổi.",
       "reproduction": "none"
     }
   ],

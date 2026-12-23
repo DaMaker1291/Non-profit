@@ -74,7 +74,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       paragraphs: [
         "Maɓallin lamba na cikakkiyar lamba yana raba ta daidai. Babu saura. Maɓallan lamba na 36 su ne 1, 2, 3, 4, 6, 9, 12, 18 da 36. Suna zuwa a jodai. Gaskiyar rabawa da gaskiyar ninkawa suna bayyana alaƙa ɗaya. 4 × 9 = 36, don haka 4 da 9 duka maɓallai ne. Fara da 1 × 36. Sa'an nan 2 × 18. Sa'an nan 3 × 12, 4 × 9 da 6 × 6. Jodar 6 × 6 tana bayyana sau ɗaya kawai. Maɓallan biyu lamba ɗaya ce.",
         "Ninkin lamba na 6 shi ne sau 6 na cikakkiyar lamba. Ninkin lamba su ne 6, 12, 18, 24, 30 da sauransu, har abada. 36 ninkin lamba ne na 6, domin 6 × 6 = 36. Kuma 6 maɓallin lamba ne na 36. Kalmomin biyu ba abu ɗaya ba ne. Lamba maɓallin lamba ce na 36 ne kawai idan tana raba 36 daidai. Ninkin lamba ne na 6 ne kawai idan 6 tana raba ta daidai. Don haka 'shin 9 ninkin lamba ne na 36?' tambaya ce dabam. Amsar waccan ba gaskiya ba ce. 'Shin 9 maɓallin lamba ne na 36?' gaskiya ce.",
-        "Kowace cikakkiyar lamba da ta fi 1 tana da aƙalla maɓallai biyu. Su ne 1 da ita kanta. Lambar farko tana da maɓallai biyu kawai ɗin nan. Ba ta da wasu. 2, 3, 5, 7, 11 da 13 lambobin farko ne. 1 ba lambar farko ba ce, domin tana da maɓalli guda ɗaya kawai. 4 ba lambar farko ba ce, domin 2 × 2 = 4 yana ƙara maɓalli na uku. 9 ba lambar farko ba ce, domin 3 × 3 = 9. Lambar da ke da fiye da maɓallai biyu lambar haɗe ce (composite). Lambar 2 ita ce kaɗai lambar farko da ta zama cikakkiya. Duk wata cikakkiyar lamba ta daya ana raba ta da 2.",
+        "Kowace cikakkiyar lamba da ta fi 1 tana da aƙalla maɓallai biyu. Su ne 1 da ita kanta. Lambar farko tana da maɓallai biyu kawai ɗin nan. Ba ta da wasu. 2, 3, 5, 7, 11 da 13 lambobin farko ne. 1 ba lambar farko ba ce, domin tana da maɓalli guda ɗaya kawai. 4 ba lambar farko ba ce, domin 2 × 2 = 4 yana ƙara maɓalli na uku. 9 ba lambar farko ba ce, domin 3 × 3 = 9. Lambar da ke da fiye da maɓallai biyu lambar haɗe ce. Lambar 2 ita ce kaɗai lambar farko da ta zama cikakkiya. Duk wata cikakkiyar lamba ta daya ana raba ta da 2.",
       ],
     },
     {
@@ -651,14 +651,14 @@ export const HAUSA_LESSON: AuthoredLesson = {
       basis: "curriculum-citation",
       licence: "official-reference",
       attribution:
-        "An ambaci iyakar abin da aka wallafa na GCSE mathematics subject content na lambobi.",
+        "An ambaci iyakar abin da aka wallafa na kayan karatun lissafin GCSE na lambobi.",
       reproduction: "none",
     },
   ],
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-26",
       method: "ai-assisted-then-edited",

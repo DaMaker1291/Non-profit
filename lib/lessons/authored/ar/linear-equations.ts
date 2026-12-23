@@ -6,9 +6,17 @@ import { MATHS_LINEAR_EQUATIONS as EN } from "../maths-linear-equations";
 // No native Arabic-speaking teacher has reviewed this version yet.
 export const ARABIC_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "فريق مناهج OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "رياضيات GCSE، الجبر: حل المعادلات الخطية",
-    level: "من المرحلة الإعدادية (Key Stage 3) إلى GCSE",
+    level: "من المرحلة الإعدادية (المرحلة المفتاحية 3) إلى GCSE",
     note: "النطاق مستشهد به وفق المحتوى المنشور لمادة الرياضيات في GCSE. لا يُعاد إنتاج أي نص من المواصفات أو الكتب المدرسية.",
   },
   objectives: [
@@ -110,7 +118,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
       kind: "maths.expression",
       body:
         "x هو العدد المجهول بلا وحدة. وتوضح الخطوات طريقين: فك القوس يعطي 3x + 6 = 15 ثم x = 3، والقسمة على 3 تعطي x + 2 = 5 ثم x = 3.",
-      notation: "3(x + 2) = 15  →  3x + 6 = 15  →  x = 3   ·   or   x + 2 = 5  →  x = 3",
+      notation: "3(x + 2) = 15  →  3x + 6 = 15  →  x = 3   ·   أو   x + 2 = 5  →  x = 3",
       caption:
         "الطريقان يبدوان مختلفين لكنهما يستعملان التوازن نفسه. الطريق الأقصر اختيار مناسب للأعداد، وليس قاعدة مختلفة.",
     },

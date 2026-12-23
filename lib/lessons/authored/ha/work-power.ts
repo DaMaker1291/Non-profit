@@ -289,7 +289,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "physics.units",
-      body: "W shi ne aiki a J; P shi ne iko a W; F shi ne ƙarfi a N; s ita ce nisa a m; t shi ne lokaci a s. Maɓallin yana nuna waɗannan raka'o'i a cikin W = Fs da P = W/t.",
+      body: "W shi ne aiki a J; P shi ne iko a W; F shi ne ƙarfi a N; s ita ce nisa a m; t shi ne lokaci a s. Maɓallin yana nuna raka'o'in a cikin ka'idojin.",
       notation: "W: J · P: W · F: N · s: m · t: s",
       caption: "Joule ɗaya newton mita ɗaya ne, watt ɗaya kuma joule ɗaya a kowane daƙiƙa. Raba joule da daƙiƙa yana ba da watt; ninka newton da mita yana ba da joule.",
     },
@@ -440,12 +440,15 @@ export const HAUSA_LESSON: AuthoredLesson = {
       ],
       check: {
         accepted: [
-          "0.75, wanda yake ƙasa da 1",
-          "0.75 (ƙasa da 1)",
-          "75%, ƙasa da 1",
+          "0.75, which is below 1",
+          "0.75 (below 1)",
+          "75%, below 1",
           "0.75",
           "75%",
           "0.75 (75%)",
+          "0.75, wanda yake ƙasa da 1",
+          "0.75 (ƙasa da 1)",
+          "75%, ƙasa da 1",
         ],
       },
     },
@@ -548,7 +551,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

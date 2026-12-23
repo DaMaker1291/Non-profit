@@ -315,12 +315,12 @@ export const ARABIC_LESSON: AuthoredLesson = {
             answer: 3,
             unit: "A",
             unitRequired: true,
-            accepted: ["3 A", "3A"],
+            accepted: ["3 A", "3A", "3.0 A", "3.0A"],
             method: {
               id: "a:M1",
               marks: 1,
               prompt: "أظهر الحساب الذي استخدمته",
-              accept: ["12 / 4", "12 ÷ 4", "12/4", "12 ÷ 4 = 3"],
+              accept: ["12 / 4", "12 ÷ 4", "12/4", "12 ÷ 4 = 3", "12 / 4 = 3", "12/4=3", "V / R = 12 / 4", "V/R=12/4"],
               label: "الجهد ÷ المقاومة",
             },
             explanation:
@@ -333,7 +333,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
             answer: 2,
             unit: "V",
             unitRequired: true,
-            accepted: ["2 V", "2V", "2.0 V"],
+            accepted: ["2 V", "2V", "2.0 V", "2.0V", "2.00 V", "2.00V"],
             method: {
               id: "b:M1",
               marks: 1,
@@ -351,7 +351,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
             answer: 60,
             unit: "C",
             unitRequired: true,
-            accepted: ["60 C", "60C"],
+            accepted: ["60 C", "60C", "60.0 C", "60.0C"],
             method: {
               id: "c:M1",
               marks: 1,
@@ -503,7 +503,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "فريق مناهج OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

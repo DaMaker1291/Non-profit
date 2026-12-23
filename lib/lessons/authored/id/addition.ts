@@ -9,7 +9,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Matematika GCSE, bilangan: penjumlahan dan metode tertulis",
-    "level": "Key Stage 2 hingga Key Stage 3",
+    "level": "Tahap kunci 2 hingga Tahap kunci 3",
     "note": "Tujuan dirumuskan berdasarkan konten mata pelajaran yang diterbitkan; tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",

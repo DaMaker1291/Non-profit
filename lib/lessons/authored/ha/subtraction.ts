@@ -8,8 +8,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: subtraction and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
+    "reference": "Lissafin GCSE, lamba: raguwa da hanyoyin rubutu",
+    "level": "Matakin farko 2 zuwa Matakin farko 3",
     "note": "An fassara abin da ya kamata a koya bisa ga abubuwan da aka buga; ba a sake buga rubutun shirin ba."
   },
   "declaredStatus": "draft",
@@ -292,14 +292,14 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Ragewar rubutu tana musanya goma ɗaya don raka'a goma, don haka 63 yana zama goma biyar da raka'a goma sha uku. Lissafin yana nuna raka'a goma sha uku cire takwas yana barin biyar, kuma goma biyar cire biyu yana barin uku: talatin da biyar.",
+      "body": "Ragewar rubutu tana musanya goma ɗaya don raka'a goma, don haka 63 yana zama 5 goma da raka'a 13. Lissafin yana nuna 13 cire 8 yana barin 5, kuma 5 cire 2 yana barin 3: 35.",
       "notation": "63 − 28 = 35",
       "caption": "Raka'a goma sha uku cire takwas yana barin biyar. Goma biyar cire biyu yana barin uku. Amsar ita ce 35. Musayar goma ɗaya don raka'a goma ita ce sabon motsi ɗaya."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Tubalin tushe-goma suna nuna 63 a matsayin goma biyar da raka'a goma sha uku bayan an karya sanda ɗaya zuwa ƙwallo goma. Hoton yana nuna ƙwallo takwas da aka cire, yana barin goma uku da raka'a biyar, wanda shi ne talatin da biyar.",
+      "body": "Tubalin tushe-goma suna nuna 63 a matsayin goma biyar da raka'a goma sha uku, wato adadi bayan karyawa. Hoton yana nuna ƙwallo takwas da aka cire, yana barin goma uku da raka'a biyar, wanda shi ne 35.",
       "notation": "5 goma + 13 raka'a  −  2 goma + 8 raka'a  =  3 goma + 5 raka'a",
       "caption": "Hoton yana nuna musayar. Sanda ɗaya tana zama ƙwallo goma. Ƙidaya goma tana faɗuwa da ɗaya kuma ƙidaya raka'a tana tashi da goma. Jimlar tana tsayawa 63, kuma ƙwallo takwas yanzu ana iya cire su."
     },
@@ -524,7 +524,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Iyaka da aka ambata a kan abubuwan da aka buga na GCSE mathematics subject content don lamba.",
+      "attribution": "An ambaci iyaka bisa abubuwan da aka buga na kayan karatun lissafin GCSE don lamba.",
       "reproduction": "none"
     }
   ],

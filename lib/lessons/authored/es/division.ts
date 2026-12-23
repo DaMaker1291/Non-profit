@@ -6,9 +6,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: division, remainders and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Matemáticas de GCSE, número: división, restos y métodos escritos",
+    "level": "De la etapa clave 2 a la etapa clave 3",
+    "note": "Objetivo redactado a partir del contenido oficial de la asignatura; no se reproduce texto de la especificación."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -154,7 +154,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "En el método escrito, comienza en la columna de la izquierda. Para 156 ÷ 4, una centena no puede formar cuatro centenas enteras, así que cámbiala por diez decenas. Ahora, 15 decenas se reparten en cuatro grupos. Cada grupo obtiene 3 decenas y sobran 3 decenas. Llevas el resto a la columna de las unidades como 30 unidades; añade las 6 unidades que ya estaban ahí para obtener 36 unidades. Repartir 36 unidades entre cuatro da 9 a cada uno, por lo que el cociente es 39.",
+          "En el método escrito, comienza en la columna de la izquierda. Para 156 ÷ 4, una centena no puede formar cuatro centenas enteras, así que cámbiala por diez decenas. Ahora, 15 decenas se reparten en cuatro grupos. Cada grupo obtiene 3 decenas y sobran 3 decenas. Llevar el resto a la columna de las unidades da 30 unidades; añade las 6 unidades que ya estaban ahí para obtener 36 unidades. Repartir 36 unidades entre cuatro da 9 a cada uno, por lo que el cociente es 39.",
           "Cada paso cambia la forma del número sin cambiar su valor. El divisor es 4, el número de partes iguales. Descartar un resto haría que la respuesta fuera demasiado pequeña, porque la parte descartada aún tiene valor. Verifica multiplicando: 39 × 4 = 156. Si el producto devuelve el dividendo 156, la división es correcta."
         ],
         "keyTerms": [
@@ -308,7 +308,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Un rectángulo de 156 cuadrados, cortado en cuatro columnas iguales. Cada columna tiene treinta y nueve cuadrados.",
+      "body": "El diagrama muestra un rectángulo de 156 cuadrados cortado en cuatro columnas iguales. Cada columna tiene treinta y nueve cuadrados.",
       "notation": "4 × 39 = 156",
       "caption": "La imagen muestra el vínculo inverso. Cuatro columnas de treinta y nueve forman el 156 con el que comenzó la división. La división y la multiplicación describen el mismo rectángulo desde dos direcciones."
     },
@@ -468,6 +468,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "check": {
         "accepted": [
           "43 resto 5",
+          "43 remainder 5",
           "43 r 5",
           "43r5",
           "43 y resto 5",

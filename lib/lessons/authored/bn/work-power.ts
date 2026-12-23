@@ -309,7 +309,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "physics.units",
-      body: "W হলো J-এ কাজ; P হলো W-এ ক্ষমতা; F হলো N-এ বল; s হলো m-এ দূরত্ব; t হলো s-এ সময়। চাবিতে W = Fs আর P = W/t-এর এই এককগুলো দেখানো হয়েছে।",
+      body: "W হলো J-এ কাজ; P হলো W-এ ক্ষমতা; F হলো N-এ বল; s হলো m-এ দূরত্ব; t হলো s-এ সময়। চাবিটি W = Fs আর P = W/t-এর এককগুলো দেখায়।",
       notation: "W: J · P: W · F: N · s: m · t: s",
       caption:
         "এক জুল মানে এক নিউটন মিটার, আর এক ওয়াট মানে প্রতি সেকেন্ডে এক জুল। জুলকে সেকেন্ড দিয়ে ভাগ করলে ওয়াট হয়; নিউটনকে মিটার দিয়ে গুণ করলে জুল হয়।",
@@ -481,6 +481,9 @@ export const BENGALI_LESSON: AuthoredLesson = {
           "0.75",
           "75%",
           "0.75 (75%)",
+          "0.75, যা 1-এর কম",
+          "0.75 (1-এর কম)",
+          "75%, 1-এর কম",
         ],
       },
     },
@@ -587,7 +590,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "ওপেনমাইন্ড পাঠ্যক্রম দল",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

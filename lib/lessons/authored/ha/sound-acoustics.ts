@@ -7,7 +7,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   subject: "physics",
   curriculum: {
     reference: "GCSE Physics, igiyoyi: sauti, echo, frequency da resonance",
-    level: "Maɓalli na 4 (Key Stage 4)",
+    level: "Matakin farko 4",
     note: "Iyakar darasin tana ambaton abin da aka wallafa na GCSE physics game da igiyoyin sauti da echo. Misalan echo da bututu na asali ne.",
   },
   objectives: [
@@ -57,15 +57,15 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Sauti igiyar matsi ce ta longitudinal",
       paragraphs: [
-        "Tushen da yake jijjigawa yana turawa yana kuma jawo iskar da ke kewaye da shi. Barbashin iska suna motsawa gaba da baya a kan layi ɗaya da sautin yake bi. Masana kimiyya suna kiran wannan igiyar longitudinal. Barbashin da ke motsi suna taruwa a wasu wurare suna kuma watsewa a wasu. Wuraren da suka taru ana kiransu matsewa (compressions). Wuraren da suka watse ana kiransu faɗaɗawa (rarefactions). Barbashin ba sa tafiya daga kararrawa zuwa kunnenka. Maimakon haka, suna miƙa turawar ga maƙwabtansu. Shi ya sa sauti yake ratsa ɗaki ba tare da iskar ta isa kunnenka ba.",
-        "Sauti yana buƙatar wani abu don ya ratsa cikinsa. Ana kiran wannan abu matsakaici (medium). A cikin sarari maras iska (vacuum) babu barbashin da za a matse. Don haka kararrawa a cikin tulun da babu iska ba ta yin sauti ko kaɗan. Kararrawar tana ci gaba da jijjigawa, amma babu abin da yake ɗaukar jijjigawar zuwa waje. Haske yana iya ratsawa a vacuum, shi ya sa fina-finai suke nuna fashewar abubuwa ba sauti a sararin samaniya. Wannan sassauƙan samfurin yana ɗauka cewa iskar tana ci gaba ɗaya kuma canjin matsi ƙanana ne. Gas mai ƙaranci ƙwarai ko sauti mai ƙarfi ƙwarai za su buƙaci samfuri mai kyau fiye da haka.",
+        "Tushen da yake jijjigawa yana turawa yana kuma jawo iskar da ke kewaye da shi. Barbashin iska suna motsawa gaba da baya a kan layi ɗaya da sautin yake bi. Masana kimiyya suna kiran wannan igiyar longitudinal. Barbashin da ke motsi suna taruwa a wasu wurare suna kuma watsewa a wasu. Wuraren da suka taru ana kiransu matsewa. Wuraren da suka watse ana kiransu faɗaɗawa. Barbashin ba sa tafiya daga kararrawa zuwa kunnenka. Maimakon haka, suna miƙa turawar ga maƙwabtansu. Shi ya sa sauti yake ratsa ɗaki ba tare da iskar ta isa kunnenka ba.",
+        "Sauti yana buƙatar wani abu don ya ratsa cikinsa. Ana kiran wannan abu matsakaici. A cikin sarari maras iska (vacuum) babu barbashin da za a matse. Don haka kararrawa a cikin tulun da babu iska ba ta yin sauti ko kaɗan. Kararrawar tana ci gaba da jijjigawa, amma babu abin da yake ɗaukar jijjigawar zuwa waje. Haske yana iya ratsawa a vacuum, shi ya sa fina-finai suke nuna fashewar abubuwa ba sauti a sararin samaniya. Wannan sassauƙan samfurin yana ɗauka cewa iskar tana ci gaba ɗaya kuma canjin matsi ƙanana ne. Gas mai ƙaranci ƙwarai ko sauti mai ƙarfi ƙwarai za su buƙaci samfuri mai kyau fiye da haka.",
       ],
       taught: {
         paragraphs: [
           "Tushen da yake jijjigawa yana turawa yana kuma jawo iskar da ke kewaye da shi. Barbashin iska suna motsawa gaba da baya a kan layi ɗaya da sautin yake bi. Masana kimiyya suna kiran wannan igiyar longitudinal.",
           "Barbashin da ke motsi suna taruwa a wasu wurare suna kuma watsewa a wasu. Wuraren da suka taru ana kiransu matsewa. Wuraren da suka watse ana kiransu faɗaɗawa.",
           "Barbashin ba sa tafiya daga kararrawa zuwa kunnenka. Maimakon haka, suna miƙa turawar ga maƙwabtansu. Shi ya sa sauti yake ratsa ɗaki ba tare da iskar ta isa kunnenka ba.",
-          "Sauti yana buƙatar wani abu don ya ratsa cikinsa. Ana kiran wannan abu matsakaici (medium). A cikin vacuum babu barbashin da za a matse. Don haka kararrawa a cikin tulun da babu iska ba ta yin sauti ko kaɗan.",
+          "Sauti yana buƙatar wani abu don ya ratsa cikinsa. Ana kiran wannan abu matsakaici. A cikin vacuum babu barbashin da za a matse. Don haka kararrawa a cikin tulun da babu iska ba ta yin sauti ko kaɗan.",
           "Kararrawar tana ci gaba da jijjigawa, amma babu abin da yake ɗaukar jijjigawar zuwa waje. Haske yana iya ratsawa a vacuum, shi ya sa fina-finai suke nuna fashewar abubuwa ba sauti a sararin samaniya. Wannan sassauƙan samfurin yana ɗauka cewa iskar tana ci gaba ɗaya kuma canjin matsi ƙanana ne. Gas mai ƙaranci ƙwarai ko sauti mai ƙarfi ƙwarai za su buƙaci samfuri mai kyau fiye da haka.",
         ],
         keyTerms: [
@@ -205,7 +205,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Echo da igiyoyin tsaye",
       paragraphs: [
-        "Echo (amsar sauti) shi ne juyawar sauti daga wani ƙaƙƙarfan saman abu. Sautin yana tafiya zuwa bangon yana kuma dawowa. Idan tafiyar gaba da dawowa ta ɗauki t daƙiƙa, dukan nisan da aka bi shi ne vt mita. Bangon yana rabin wannan nisa, don haka d = vt/2. Tafawa da ta dawo bayan 0.6 s ta bi 204 m. Bangon yana nisa 102 m. Manta da rabin (factor of two) shi ne kuskuren da aka saba. Yana ninka amsar sau biyu kuma yana sa bangon ya zama nesa fiye da yadda yake.",
+        "Echo (amsar sauti) shi ne juyawar sauti daga wani ƙaƙƙarfan saman abu. Sautin yana tafiya zuwa bangon yana kuma dawowa. Idan tafiyar gaba da dawowa ta ɗauki t daƙiƙa, dukan nisan da aka bi shi ne vt mita. Bangon yana rabin wannan nisa, don haka d = vt/2. Tafawa da ta dawo bayan 0.6 s ta bi 204 m. Bangon yana nisa 102 m. Manta da rabin shi ne kuskuren da aka saba. Yana ninka amsar sau biyu kuma yana sa bangon ya zama nesa fiye da yadda yake.",
         "Sauti yana juyawa a ƙarshen bututu ko igiya. Igiyoyin da suka juyo suna iya haɗuwa don yin igiyar tsaye. Igiyar tsaye tana da wuraren da suke tsayawa shiru, ana kiransu nodes. Tana kuma da wuraren da suke motsi fiye da kowa, ana kiransu antinodes. Bututu mai buɗaɗɗun gefe biyu yana ɗaukar rabin tsawon igiya a sautinsa mafi ƙanƙanta. Don haka tsawon igiya ya ninka tsawon bututu sau biyu, kuma f = v/(2L). Bututu mai buɗaɗɗen gefe ɗaya yana ɗaukar kwata na tsawon igiya a maimakon haka. Kayan kiɗa na gaske ba bututu masu sauƙi ba ne. Siffarsu da buɗaɗɗen gefen suna ɗan canza bayanin kula.",
       ],
       taught: {
@@ -286,7 +286,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r1",
       kind: "physics.equation",
-      body: "d shi ne nisan echo na hanya ɗaya a mita; v shi ne saurin sauti a mita kowace daƙiƙa; t kuma shi ne lokacin tafiyar gaba da dawowa a daƙiƙa. Ka'idar d = vt/2 tana cewa nisa ya yi daidai da sauri sau dukan lokaci a raba biyu.",
+      body: "d shi ne nisan echo a mita; v shi ne saurin sauti a mita kowace daƙiƙa; t shi ne lokacin gaba da dawowa a daƙiƙa. Ka'idar d = vt/2 tana cewa nisa ita ce sauri sau lokaci a raba biyu.",
       notation: "d = vt/2",
       caption:
         "A 340 m/s da tafiyar gaba da dawowa ta 0.6 s, dukan nisan 204 m ne, don haka abin juyawa yana nisa 102 m.",
@@ -294,7 +294,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r2",
       kind: "physics.equation",
-      body: "v shi ne saurin igiya a mita kowace daƙiƙa; f shi ne frequency a hertz; λ shi ne tsawon igiya a mita. Ka'idar igiya tana cewa sauri ya yi daidai da frequency sau tsawon igiya ga kowace igiya, har da sauti.",
+      body: "v shi ne sauri a mita kowace daƙiƙa; f shi ne frequency a hertz; λ shi ne tsawon igiya a mita. Ka'idar igiya tana cewa v = fλ ga kowace igiya, har da sauti.",
       notation: "v = fλ",
       caption:
         "Sauti na 170 Hz a 340 m/s yana da tsawon igiya na 2 m. Ninka frequency sau biyu yana rage tsawon igiya da rabi idan saurin bai canza ba.",
@@ -302,7 +302,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       id: "r3",
       kind: "physics.units",
-      body: "v shi ne sauri a mita kowace daƙiƙa; f shi ne frequency a hertz; λ da d su ne tsawon igiya da nisa a mita; t da s su ne lokaci da daƙiƙa; m kuma mita. Maɓallin yana nuna raka'o'in da ka'idojin suke amfani da su.",
+      body: "v shi ne sauri a mita/daƙiƙa; f shi ne frequency a hertz; λ da d su ne tsawon igiya da nisa a mita; t da s su ne lokaci da daƙiƙa; m shi ne mita. Maɓallin yana nuna raka'o'in.",
       notation: "v: m/s · f: Hz · λ: m · t: s · d: m",
       caption:
         "Hertz yana nufin a kowace daƙiƙa. Ninka hertz da mita yana ba da mita kowace daƙiƙa, don haka raka'o'in ka'idar igiya sun yi daidai.",
@@ -547,7 +547,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

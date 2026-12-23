@@ -7,7 +7,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference: "Hisabati ya GCSE, namba: desimali na thamani ya nafasi ya desimali",
-    level: "Hatua muhimu 3 hadi GCSE Higher",
+    level: "Hatua muhimu 3 hadi GCSE ya Juu",
     note: "Lengo limeandikwa kwa kufuata maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
   declaredStatus: "draft",
@@ -33,7 +33,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Geuza desimali inayojirudia (recurring decimal) kuwa sehemu. Tumia asili kusema kama sehemu inakoma au inajirudia.",
+        "Geuza desimali inayojirudia kuwa sehemu. Tumia asili kusema kama sehemu inakoma au inajirudia.",
       evidence:
         "Mwanafunzi anabadilisha 0.272727... kuwa 3/11 kwa kutoa nakala iliyosogezwa, na anasema 5/12 lazima ijirudie kwa sababu 12 ina kigawo cha 3 pamoja na 2.",
     },
@@ -84,8 +84,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Nukta inaonyesha mahali mamoja yanaishia",
       paragraphs: [
-        "Safu zilizo kushoto ya nukta huhesabu namba kamili: mamoja, makumi, mamia. Kila safu ni mara kumi ya safu iliyo kulia kwake. Safu zilizo kulia zinaendelea kwa mfumo huo huo. Hii ni thamani ya nafasi (place value) inayoendelea kupita nukta. Nukta ni nukta ya desimali. Inatenganisha safu ya mamoja na ile ya kumi ya desimali. Safu ya kwanza huhesabu kumi ya desimali. Inayofuata huhesabu mia ya desimali. Kila moja ni moja ya kumi ya safu iliyo kushoto kwake. Kwa hiyo desimali ni safu moja ya nafasi. Si namba mbili zilizounganishwa kwa nukta.",
-        "Ndiyo sababu 0.3 inasomewa kama tatu ya kumi. Si sifuri nukta tatu tu. Jina linapaswa kutaja safu ambamo tarakimu iko. 3 iko katika safu ya kumi ya desimali. Kwa hiyo inahesabu tatu kati ya hizo. Tatu ya kumi ni kiasi sawa na sehemu tatu juu ya kumi. Tarakimu haijabadilisha maana yake. Bado ni hesabu. Kilichobadilika ni ukubwa wa kitu kinachohesabiwa. Namba ya juu ya sehemu ni kiasi (numerator). Namba ya chini ni asili (denominator).",
+        "Safu zilizo kushoto ya nukta huhesabu namba kamili: mamoja, makumi, mamia. Kila safu ni mara kumi ya safu iliyo kulia kwake. Safu zilizo kulia zinaendelea kwa mfumo huo huo. Hii ni thamani ya nafasi inayoendelea kupita nukta. Nukta ni nukta ya desimali. Inatenganisha safu ya mamoja na ile ya kumi ya desimali. Safu ya kwanza huhesabu kumi ya desimali. Inayofuata huhesabu mia ya desimali. Kila moja ni moja ya kumi ya safu iliyo kushoto kwake. Kwa hiyo desimali ni safu moja ya nafasi. Si namba mbili zilizounganishwa kwa nukta.",
+        "Ndiyo sababu 0.3 inasomewa kama tatu ya kumi. Si sifuri nukta tatu tu. Jina linapaswa kutaja safu ambamo tarakimu iko. 3 iko katika safu ya kumi ya desimali. Kwa hiyo inahesabu tatu kati ya hizo. Tatu ya kumi ni kiasi sawa na sehemu tatu juu ya kumi. Tarakimu haijabadilisha maana yake. Bado ni hesabu. Kilichobadilika ni ukubwa wa kitu kinachohesabiwa. Namba ya juu ya sehemu ni kiasi. Namba ya chini ni asili.",
       ],
     },
     {
@@ -105,7 +105,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Sehemu nyingine hazikomi",
       paragraphs: [
-        "Gawanya 1 kwa 3. Baki ni 1 kila mara. Kumi ikigawanywa kwa 3 ni 3, baki 1. Kisha mgawanyo huo huo unatokea tena. Kwa hiyo 3 inajirudia milele. Tunaandika 0.333... au tunaweka nukta juu ya 3. Desimali inayoishia ni inayokoma (terminating decimal). Desimali inayojirudia milele ni inayojirudia (recurring decimal). Nukta hizo si ishara ya jibu la kukadiriwa. Zinaonyesha kuwa kundi linajirudia bila mwisho. Vilevile 1/6 = 0.1666..., ambapo 6 inajirudia. Na 1/7 = 0.142857142857..., ambapo tarakimu sita 142857 zinazunguka.",
+        "Gawanya 1 kwa 3. Baki ni 1 kila mara. Kumi ikigawanywa kwa 3 ni 3, baki 1. Kisha mgawanyo huo huo unatokea tena. Kwa hiyo 3 inajirudia milele. Tunaandika 0.333... au tunaweka nukta juu ya 3. Desimali inayoishia ni inayokoma. Desimali inayojirudia milele ni inayojirudia. Nukta hizo si ishara ya jibu la kukadiriwa. Zinaonyesha kuwa kundi linajirudia bila mwisho. Vilevile 1/6 = 0.1666..., ambapo 6 inajirudia. Na 1/7 = 0.142857142857..., ambapo tarakimu sita 142857 zinazunguka.",
         "Kama sehemu inakoma au inajirudia hutegemea asili yake. Asili ni namba ya chini. Desimali inayokoma inaweza kuandikwa kwa asili ya 10, 100 au 1000. Namba hizo zimejengwa kwa namba za kwanza 2 na 5 tu. Kwa hiyo sehemu iliyo katika hali rahisi zaidi inakoma katika hali moja tu. Asili yake haipaswi kuwa na vigawo vya namba za kwanza isipokuwa 2 na 5. Chukua 3/8. 8 ni 2 mara 2 mara 2, kwa hiyo 3/8 = 0.375, na inakoma. Chukua 5/12. 12 = 2² × 3. 2 ndogo ni kipeo. Inamaanisha 2 imezidishwa yenyewe. Hakuna nguvu ya kumi inayogawanyika kwa 3. Kwa hiyo 5/12 inajirudia. Kigawo 3 kinalazimisha mgawanyo kuzunguka.",
       ],
     },
@@ -113,7 +113,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Desimali inayojirudia inaweza kuwa sehemu",
       paragraphs: [
         "Mkia unaojirudia hufanya ubadilishaji uwezekane. Chukua x = 0.272727... Zidisha kwa 100. Hiyo inasogeza nukta kupita kundi moja kamili: 100x = 27.272727... Namba zote mbili zina tarakimu sawa baada ya nukta. Kwa hiyo kutoa x kunaondoa mkia. 99x = 27, na x = 27/99 = 3/11. Kizidishi ni 10 kwa urefu wa kundi. Kundi la tarakimu mbili linahitaji 100. Kundi la tarakimu moja linahitaji 10.",
-        "Wakati mwingine ni sehemu ya desimali tu inayojirudia. Kisha sogeza kwa urefu wa sehemu nzima inayojirudia kwanza. Chukua x = 0.41666... Kisha 100x = 41.666... na 10x = 4.1666... Kutoa kunatoa 90x = 37.5. Kwa hiyo x = 37.5/90 = 375/900 = 5/12. Hoja hiyo hiyo inathibitisha 0.999... . 10x = 9.999..., kwa hiyo 9x = 9 na x = 1. Desimali inayojirudia bado ni namba ya uwiano (rational number). Namba ya uwiano inamaanisha namba moja kamili juu ya nyingine. Kuendelea milele hakumaanishi kutokuwa na sehemu. Kunamaanisha kundi lile lile linakuja tena na tena.",
+        "Wakati mwingine ni sehemu ya desimali tu inayojirudia. Kisha sogeza kwa urefu wa sehemu nzima inayojirudia kwanza. Chukua x = 0.41666... Kisha 100x = 41.666... na 10x = 4.1666... Kutoa kunatoa 90x = 37.5. Kwa hiyo x = 37.5/90 = 375/900 = 5/12. Hoja hiyo hiyo inathibitisha 0.999... . 10x = 9.999..., kwa hiyo 9x = 9 na x = 1. Desimali inayojirudia bado ni namba ya uwiano. Namba ya uwiano inamaanisha namba moja kamili juu ya nyingine. Kuendelea milele hakumaanishi kutokuwa na sehemu. Kunamaanisha kundi lile lile linakuja tena na tena.",
       ],
     },
   ],
@@ -311,7 +311,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       id: "m4",
       belief: "Desimali inayoendelea milele haiwezi kuwa sehemu. Kwa hiyo lazima isiwe ya uwiano.",
       whyItFails:
-        "Kuendelea milele si sawa na kutokuwa na mfumo. Desimali inayojirudia hurudia kundi maalum. Njia ya kutoa hugeuza kundi hilo kuwa sehemu: 0.272727... = 3/11. Namba zisizo za uwiano (irrational numbers), kama mzizi wa mraba wa 2, hazikomi wala hazijirudii. Desimali inayojirudia ni ya uwiano kwa muundo wake.",
+        "Kuendelea milele si sawa na kutokuwa na mfumo. Desimali inayojirudia hurudia kundi maalum. Njia ya kutoa hugeuza kundi hilo kuwa sehemu: 0.272727... = 3/11. Namba zisizo za uwiano, kama mzizi wa mraba wa 2, hazikomi wala hazijirudii. Desimali inayojirudia ni ya uwiano kwa muundo wake.",
       correction:
         "Tafuta kundi linalojirudia. Ikiwa lipo, zidisha kwa 10 kwa urefu wa kundi. Toa namba ya awali na utatue. Matokeo ni namba moja kamili juu ya nyingine. Hiyo inafanya iwe ya uwiano. Desimali isiyo na kundi linalojirudia tu inaweza kukosa uwiano.",
       contrast: {
@@ -675,7 +675,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

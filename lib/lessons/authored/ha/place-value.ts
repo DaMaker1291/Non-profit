@@ -70,8 +70,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Kowane gida ya ninki gidan da ke hannun damarsa sau goma",
       paragraphs: [
-        "Ka haɗa goma ɗaya, ka sami goma ɗaya. Ka haɗa goma goma, ka sami ɗari ɗaya. Ka haɗa ɗari goma, ka sami dubu ɗaya. Don haka kowane gida yana da darajar kwafin gidansa na dama sau goma. Motsa lamba gida ɗaya zuwa hagu, darajarta ta ninki sau goma. Motsa ta gida ɗaya zuwa dama, darajarta ta rabu da goma. Lambar tana zama siffa ɗaya duk tsawon lokacin. Adireshinta ne kawai ke canzawa. Wannan ka'ida ce ke sa ɗauka (carry) yayi aiki idan gida ya wuce tara.",
-        "A hannun dama na digon goma (decimal point) ka'idar tana juyawa. Kowane sabon gida a can ya zama ɗaya bisa goma na gidan da ya gabata. Don haka 5 nan da nan bayan digon yana nufin biyar bisa goma. Ba ya nufin ɗaya biyar. Digon alama ce tsakanin gidajen maƙwabta biyu. Ba katanga ba ce tsakanin lambobi biyu daban. Lambar kamar 3.5 jeri ɗaya ne na gidaje. Sassan cikakke da sassan goma na wannan lamba ɗaya ne. Shi ya sa 3.50 da 3.5 suna nufin adadi ɗaya. Sifili na ƙarshe ba ya ƙara daraja a can, ko da yake yana da amfani a wani wuri.",
+        "Ka haɗa goma ɗaya, ka sami goma ɗaya. Ka haɗa goma goma, ka sami ɗari ɗaya. Ka haɗa ɗari goma, ka sami dubu ɗaya. Don haka kowane gida yana da darajar kwafin gidansa na dama sau goma. Motsa lamba gida ɗaya zuwa hagu, darajarta ta ninki sau goma. Motsa ta gida ɗaya zuwa dama, darajarta ta rabu da goma. Lambar tana zama siffa ɗaya duk tsawon lokacin. Adireshinta ne kawai ke canzawa. Wannan ka'ida ce ke sa ɗauka yayi aiki idan gida ya wuce tara.",
+        "A hannun dama na digon goma ka'idar tana juyawa. Kowane sabon gida a can ya zama ɗaya bisa goma na gidan da ya gabata. Don haka 5 nan da nan bayan digon yana nufin biyar bisa goma. Ba ya nufin ɗaya biyar. Digon alama ce tsakanin gidajen maƙwabta biyu. Ba katanga ba ce tsakanin lambobi biyu daban. Lambar kamar 3.5 jeri ɗaya ne na gidaje. Sassan cikakke da sassan goma na wannan lamba ɗaya ne. Shi ya sa 3.50 da 3.5 suna nufin adadi ɗaya. Sifili na ƙarshe ba ya ƙara daraja a can, ko da yake yana da amfani a wani wuri.",
       ],
     },
     {
@@ -99,7 +99,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
         "Zanen gidan goma yana nuna 452 da faranti huɗu na ɗari, sanduna biyar na goma da kubes biyu. Ya nuna goma ɗaya suna yin sanda ɗaya, goma sanduna kuma faranti ɗaya.",
       notation: "4 daruruwan + 5 dubun + 2 daya",
       caption:
-        "Kubes ɗaya goma suna yin sanda ɗaya. Sanduna goma suna yin faranti ɗaya. Don haka kowane gida ya ninki gidan da ke damarsa sau goma. Shi ya sa ɗauka (carry) ke aiki.",
+        "Kubes ɗaya goma suna yin sanda ɗaya. Sanduna goma suna yin faranti ɗaya. Don haka kowane gida ya ninki gidan da ke damarsa sau goma. Shi ya sa ɗauka ke aiki.",
     },
     {
       id: "r3",
@@ -371,7 +371,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

@@ -5,6 +5,14 @@ import { MATHS_LINEAR_EQUATIONS as EN } from "../maths-linear-equations";
 // Variante: español de España (es-ES).
 export const SPANISH_LESSON: AuthoredLesson = {
   ...EN,
+  authors: [
+    {
+      author: "Equipo curricular de OpenMind",
+      role: "instructional author",
+      authoredAt: "2026-11-04",
+      method: "ai-assisted-then-edited",
+    },
+  ],
   curriculum: {
     reference: "Matemáticas GCSE y LOMLOE: ecuaciones de primer grado y resolución de ecuaciones",
     level: "Últimos cursos de primaria y secundaria obligatoria",

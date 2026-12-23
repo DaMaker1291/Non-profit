@@ -7,7 +7,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "GCSE গণিত, সংখ্যা: মৌলিক সংখ্যা, গুণনীয়ক, গুণিতক, সাধারণ গুণনীয়ক, সাধারণ গুণিতক, HCF, LCM এবং মৌলিক গুণিতককরণ",
+      "GCSE গণিত, সংখ্যা: মৌলিক সংখ্যা, গুণনীয়ক, গুণিতক, সাধারণ গুণনীয়ক, সাধারণ গুণিতক, গসাগু (HCF), লসাগু (LCM) এবং মৌলিক গুণিতককরণ",
     level: "মূল পর্যায় 2 থেকে কী পর্যায় 3",
     note: "প্রকাশিত বিষয়বস্তুর সাথে মিলিয়ে লক্ষ্য লেখা হয়েছে; কোনো নির্দিষ্ট সিলেবাসের পাঠ পুনরুত্পাদন করা হয়নি।",
   },
@@ -637,7 +637,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "ওপেনমাইন্ড পাঠ্যক্রম দল",
       role: "instructional author",
       authoredAt: "2026-11-26",
       method: "ai-assisted-then-edited",

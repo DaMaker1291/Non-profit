@@ -9,7 +9,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Matematika GCSE, bilangan: pembulatan, estimasi dan aproksimasi",
-    "level": "Key Stage 2 hingga Key Stage 3",
+    "level": "Tahap kunci 2 hingga Tahap kunci 3",
     "note": "Tujuan dirumuskan berdasarkan konten mata pelajaran yang dipublikasikan; tidak ada teks spesifikasi yang direproduksi."
   },
   "declaredStatus": "draft",
@@ -218,7 +218,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
           "Perkiraan mengganti angka-angka dengan angka yang dibulatkan, sehingga hanya melaporkan ukurannya. Ini dapat menolak jawaban dengan besaran yang salah, tetapi tidak dapat memastikan digit yang tepat. Untuk 412 × 19, 400 × 20 = 8,000 menyingkirkan 81,200, namun 7,940 juga memiliki ukuran yang benar. Hanya perhitungan eksak yang dapat menentukan pilihan di antara jawaban yang masuk akal."
         ],
         "keyTerms": [
-          "pindah ke kolom kiri",
+          "berpindah ke kolom satuan",
           "perkiraan"
         ],
         "question": "Berapa 9.96 dibulatkan ke satu tempat desimal?",
@@ -568,4 +568,4 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   ]
 };
 
-export const INDONESIAN_TITLE = "Pembulatan & estimasi";
+export const INDONESIAN_TITLE = "Pembulatan dan estimasi";

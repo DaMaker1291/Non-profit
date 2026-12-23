@@ -8,9 +8,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: addition and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Toán GCSE, phần số: phép cộng và phương pháp viết",
+    "level": "Từ Giai đoạn 2 đến Giai đoạn 3",
+    "note": "Mục tiêu được diễn đạt theo nội dung môn học đã công bố; không sao chép văn bản đặc tả."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -145,11 +145,11 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Trong một cột đạt đến mười trở lên, mười đơn vị được đổi thành một đơn vị ở cột bên trái tiếp theo. Trong 47 + 25, các đơn vị cộng thành 12. Mười hai đơn vị là một chục và hai đơn vị, vì vậy viết 2 ở cột đơn vị và nhớ một chục sang cột hàng chục. Tổng số không đổi; chỉ có cách viết của nó đã thay đổi.",
+          "Trong một cột đạt đến mười trở lên, ta đổi đơn vị: mười đơn vị được đổi thành một đơn vị ở cột bên trái tiếp theo. Trong 47 + 25, các đơn vị cộng thành 12. Mười hai đơn vị là một chục và hai đơn vị, vì vậy viết 2 ở cột đơn vị và nhớ một chục sang cột hàng chục. Tổng số không đổi; chỉ có cách viết của nó đã thay đổi.",
           "Số chục nhớ sau đó phải được cộng với các hàng chục khác. Bỏ qua nó sẽ mất đúng mười trong khi phép tính trông vẫn hoàn thiện. Một phép ước lượng nhanh phát hiện lỗi loại này: 47 + 25 khoảng 50 + 30 = 80, vì vậy 72 là kích thước phù hợp trong khi đáp án thiếu mười thì không."
         ],
         "keyTerms": [
-          "nhớ (cộng thêm)",
+          "nhớ",
           "đổi đơn vị",
           "ước lượng"
         ],
@@ -291,21 +291,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Phép tính đặt tính cho thấy bốn mươi bảy cộng hai mươi lăm. Hàng đơn vị cộng thành mười hai, vì vậy hai đơn vị ở lại và một chục nhớ sang cột hàng chục.",
+      "body": "Phép tính đặt tính cho biết bốn mươi bảy cộng hai mươi lăm. Hàng đơn vị cộng thành mười hai, vì vậy hai đơn vị ở lại và một chục nhớ sang cột hàng chục.",
       "notation": "47 + 25 = 72",
       "caption": "Bảy đơn vị và năm đơn vị thành mười hai đơn vị. Hai đơn vị ở lại cột đơn vị. Một chục nhớ sang cột hàng chục. Các cột giữ cho các loại riêng biệt, vì vậy hàng chục không bao giờ trộn lẫn với hàng đơn vị."
     },
     {
       "id": "r2",
       "kind": "maths.area-model",
-      "body": "Bốn chục và bảy đơn vị cộng hai chục và năm đơn vị thành bảy chục và hai đơn vị. Hình ảnh cho thấy mười đơn vị đổi lấy một thanh chục, vì vậy tổng không thay đổi.",
+      "body": "Bốn chục và bảy đơn vị cộng hai chục và năm đơn vị thành bảy chục và hai đơn vị. Hình ảnh cho biết mười đơn vị đổi lấy một thanh chục, vì vậy tổng không thay đổi.",
       "notation": "4 chục + 7 đơn vị  +  2 chục + 5 đơn vị  =  7 chục + 2 đơn vị",
       "caption": "Mười khối lập phương đơn vị trở thành một thanh chục, vì vậy hình ảnh là một sự trao đổi. Số một được nhớ thuộc về cột hàng chục. Nó là một chục, không phải một đơn vị, nên nó tham gia với các chục khác."
     },
     {
       "id": "r3",
       "kind": "maths.number-line",
-      "body": "Trục số cộng hai mươi lăm trong hai bước nhảy: đầu tiên bốn mươi bảy cộng hai mươi thành sáu mươi bảy, sau đó cộng năm thành bảy mươi hai. Các bước nhảy thể hiện phép cộng là sự di chuyển dọc theo trục.",
+      "body": "Trục số cộng hai mươi lăm trong hai bước nhảy: bốn mươi bảy cộng hai mươi thành sáu mươi bảy, rồi cộng năm thành bảy mươi hai. Các bước nhảy cho biết phép cộng là sự di chuyển dọc trục.",
       "notation": "47 → 67 → 72",
       "caption": "Bốn mươi bảy cộng hai mươi là sáu mươi bảy. Sau đó cộng thêm năm là bảy mươi hai. Các bước nhảy trên trục số cho thấy phép cộng là sự di chuyển và là một phương pháp tinh thần được viết ra."
     }
@@ -515,15 +515,15 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, bài luyện tập và đánh giá trong bài học này do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Toán GCSE đã công bố cho phần số.",
       "reproduction": "none"
     }
   ],

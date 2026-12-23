@@ -85,7 +85,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Gwada maganar, kada ka faɗa ta kawai",
       paragraphs: [
-        "Tsiron ruwa (pondweed) a cikin ruwa yana fitar da kumfa oxygen. Ka matsar da fitilar nesa kuma kumfa kaɗan ne ke fitowa. Zana sauri da nisa kuma layin yana faɗuwa. Kumfa wakili ne kawai ga saurin. Suna ƙidaya samfur ɗaya na photosynthesis. Wannan ƙidaya yana da ma'ana ne kawai idan babu wani abu da ya canza. Zafin jiki, carbon dioxide da lafiyar shuka dole su kasance ɗaya. Maimaita kowace ƙidaya, kuma ka bar shuka ta huta tsakanin karatu. Magana game da abin da yake iyakancewa magana ce game da gwaji mai adalci. Canza abu ɗaya, ka riƙe sauran, ka gano inda saurin ya daina amsawa. Idan babu wannan kulawa, canjin saurin na iya samun dalilin da ba daidai ba. Wannan ita ce rauni da ya fi yawa a amsoshin jarrabawa.",
+        "Tsiron ruwa a cikin ruwa yana fitar da kumfa oxygen. Ka matsar da fitilar nesa kuma kumfa kaɗan ne ke fitowa. Zana sauri da nisa kuma layin yana faɗuwa. Kumfa wakili ne kawai ga saurin. Suna ƙidaya samfur ɗaya na photosynthesis. Wannan ƙidaya yana da ma'ana ne kawai idan babu wani abu da ya canza. Zafin jiki, carbon dioxide da lafiyar shuka dole su kasance ɗaya. Maimaita kowace ƙidaya, kuma ka bar shuka ta huta tsakanin karatu. Magana game da abin da yake iyakancewa magana ce game da gwaji mai adalci. Canza abu ɗaya, ka riƙe sauran, ka gano inda saurin ya daina amsawa. Idan babu wannan kulawa, canjin saurin na iya samun dalilin da ba daidai ba. Wannan ita ce rauni da ya fi yawa a amsoshin jarrabawa.",
       ],
     },
   ],
@@ -489,7 +489,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

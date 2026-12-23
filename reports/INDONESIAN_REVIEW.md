@@ -101,3 +101,67 @@ English term in brackets helps or hurts.
 - **Wiring:** Indonesian pages use `lang="id"`, `dir="ltr"`, Indonesian labels, hints, recaps, taught-path chrome, structured/gap-fill/matching/ordering/diagram feedback, localized metadata and related links, the Indonesian draft line, and the Indonesian frame and plan figures beside the audio player.
 - **Checks run:** `npx tsc --noEmit`, `npm run verify`, `node scripts/lesson-audio-check.mjs` and `npm run build`; plus the local browser walk of all 24 Indonesian lessons at desktop, phone and 320 px and the live check against the deployed site. Results are reported in the release report. A live ear and a teacher's reading remain the two open reviews.
 - **What is NOT done:** no native Indonesian teacher has reviewed any lesson, word, figure label, feedback sentence or audio clip; no learner testing has been run; nobody has listened to the audio; the recorded audio is machine speech, not a human voice, and the draft status must stay until a teacher signs off.
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- gelombang longitudinal
+- rapatan
+- renggangan
+- frekuensi
+- nada
+- amplitudo
+- kekerasan bunyi
+- desibel
+- gema
+- gelombang berdiri
+- simpul
+- perut
+- juring
+- jari-jari
+- busur
+- keliling lingkaran
+- panjang busur
+- setengah lingkaran
+- diameter
+- satuan persegi
+- usaha
+- perpindahan
+- joule
+- daya
+- watt
+- daya rata-rata
+- efisiensi
+- keluaran berguna
+- masukan total
+- simpan
+- estimasi
+- komutatif
+- asosiatif
+- pengurangan
+- keseluruhan
+- pembagian
+- sisa
+- metode bersusun
+- menyimpan
+- pembagi
+- yang dibagikan
+- bagian
+- perbandingan ekuivalen
+- menyederhanakan
+- bentuk paling sederhana
+- model batang
+- satuan
+- proporsi langsung
+- konstanta proporsionalitas
+- tingkat satuan
+- perbandingan berbalik nilai
+- konstanta hasil kali
+- hari-pekerja
+- akurasi
+- terdekat
+- di tengah-tengah
+- konvensi
+- tengah
+- berpindah ke kolom satuan

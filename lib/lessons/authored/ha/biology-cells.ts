@@ -81,7 +81,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       heading: "Keɓewa don aiki siffa ce da take yin aiki",
       paragraphs: [
         "Yawancin ƙwayoyin halitta a cikin babban abu mai rai an keɓe su don ayyuka. Wato siffarsu da sassansu sun dace da aiki ɗaya. Ƙwayar halittar jini ja tana da rami a kowane gefe. Ana kiran wannan siffa biconcave. Tana ba ƙwayar halitta firfirin da ya fi girma ga girmanta. Don haka ƙwayar halitta tana iya shan da sakin oxygen da sauri. Ƙwayar halitta kuma tana rasa nucleus ɗinta yayin da take girma. Hakan yana barin wuri mai yawa ga haemoglobin. Haemoglobin shi ne launi mai ɗaukar oxygen. Idan babu nucleus, ƙwayar halitta ba za ta iya rarrabuwa ko gyara kanta ba. Tana rayuwa kusan wata huɗu.",
-        "Ƙwayar gashin saiwa tana da dogon ɓangare siriri da ke shiga cikin ƙasa. Wannan ɓangaren yana ƙara firfirin waje na ƙwayar halitta. Ruwa da ion na ma'adinai za su iya wucewa fatu da sauri. Ƙwayar maniyyi tana da wutsiya don motsi. Tana kuma da mitochondria da yawa. Waɗannan mitochondria suna sakin makamashin da motsi yake buƙata. Ƙwayar jijiya tana da tsawo. Ƙwayar halitta ɗaya za ta iya ɗaukar sigina nesa. A kowane hali siffar ba ado ba ce. Ita ce siffar jiki ta aikin. Hakanan ana iya shan ion na ma'adinai ta hanyar ɗauka mai amfani da makamashi (active transport). Wannan motsi ne da yake amfani da makamashi, ba yaɗuwa ba. Yana iya matsawa wani abu a kan bambanci. Bambanci shi ne banbanci a maida hankali.",
+        "Ƙwayar gashin saiwa tana da dogon ɓangare siriri da ke shiga cikin ƙasa. Wannan ɓangaren yana ƙara firfirin waje na ƙwayar halitta. Ruwa da ion na ma'adinai za su iya wucewa fatu da sauri. Ƙwayar maniyyi tana da wutsiya don motsi. Tana kuma da mitochondria da yawa. Waɗannan mitochondria suna sakin makamashin da motsi yake buƙata. Ƙwayar jijiya tana da tsawo. Ƙwayar halitta ɗaya za ta iya ɗaukar sigina nesa. A kowane hali siffar ba ado ba ce. Ita ce siffar jiki ta aikin. Hakanan ana iya shan ion na ma'adinai ta hanyar ɗauka mai amfani da makamashi. Wannan motsi ne da yake amfani da makamashi, ba yaɗuwa ba. Yana iya matsawa wani abu a kan bambanci. Bambanci shi ne banbanci a maida hankali.",
       ],
     },
     {
@@ -428,7 +428,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-07",
       method: "ai-assisted-then-edited",

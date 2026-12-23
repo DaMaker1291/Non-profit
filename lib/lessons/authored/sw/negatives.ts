@@ -258,7 +258,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         },
         {
           move:
-            "Badilisha kugawanya kwa 2/5 kuwa kuzidisha kwa sehemu iliyopinduliwa (reciprocal). Sehemu iliyopinduliwa ni 5/2. Kwa hiyo fanya 3/4 × 5/2.",
+            "Badilisha kugawanya kwa 2/5 kuwa kuzidisha kwa sehemu iliyopinduliwa. Sehemu iliyopinduliwa ni 5/2. Kwa hiyo fanya 3/4 × 5/2.",
           why:
             "Kugawanya kwa sehemu huuliza ni ngapi zake zinaingia. Kuzidisha kwa sehemu iliyopinduliwa kunatoa hesabu ile ile. Tatu juu ya nne gawanywa kwa mbili juu ya tano ni tatu juu ya nne mara tano juu ya mbili.",
         },
@@ -494,7 +494,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         parts: [
           {
             id: "a",
-            prompt: "Sehemu iliyopinduliwa (reciprocal) ya 2/5 ni nini?",
+            prompt: "Sehemu iliyopinduliwa ya 2/5 ni nini?",
             marks: 1,
             response: "short",
             short: [
@@ -636,7 +636,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     "Kutoa hasi hufuta mwendo wa kushoto. Ndiyo sababu 5 − (−3) = 8.",
     "Kila kigawo hasi hubadilisha ishara mara moja. Kwa hiyo hasi mbili hutoa zao chanya.",
     "Sehemu hasi zinafuata sheria zile zile. Zipange kwa nafasi baada ya asili ya pamoja. Amua ishara kabla ya kuzidisha au kugawanya.",
-    "Kugawanya kwa sehemu, zidisha kwa sehemu iliyopinduliwa (reciprocal). Ishara huamuliwa tofauti na ukubwa.",
+    "Kugawanya kwa sehemu, zidisha kwa sehemu iliyopinduliwa. Ishara huamuliwa tofauti na ukubwa.",
   ],
 
   accessibility: [
@@ -677,7 +677,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

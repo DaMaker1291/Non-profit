@@ -496,7 +496,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
       basis: "curriculum-citation",
       licence: "official-reference",
       attribution:
-        "An daidaita manufar da abin da aka buga na GCSE mathematics subject content for number.",
+        "An daidaita manufar da abin da aka buga na kayan karatun lissafin GCSE don lamba.",
       reproduction: "none",
       note: "An ambaci iyaka kawai. Ba a kwafi rubutun wata ka'ida ko littafi ba, kuma ba a kwafi tambaya ba.",
     },
@@ -504,7 +504,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

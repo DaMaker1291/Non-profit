@@ -9,7 +9,7 @@ export const HINDI_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "GCSE रसायन विज्ञान, ऊर्जा परिवर्तन: ऊष्माक्षेपी और ऊष्माशोषी अभिक्रियाएँ, बंध ऊर्जाएँ, अभिक्रिया के ऊर्जा आलेख और कैलोरीमिति",
-    level: "Key Stage 3 से GCSE तक",
+    level: "की स्टेज 3 से GCSE तक",
     note:
       "विषय-सामग्री के प्रकाशित पाठ्यक्रम के अनुसार दायरा बताया गया है। सभी व्याख्याएँ, उदाहरण, अभ्यास और मूल्यांकन मौलिक हैं; किसी परीक्षा-निर्देश, परीक्षा-प्रश्न या अंक-योजना का पाठ नहीं दोहराया गया है।",
   },
@@ -449,7 +449,7 @@ export const HINDI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "OpenMind पाठ्यक्रम टीम",
       role: "instructional author",
       authoredAt: "2026-11-10",
       method: "ai-assisted-then-edited",

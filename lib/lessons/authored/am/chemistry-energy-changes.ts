@@ -169,7 +169,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "w2",
-      "prompt": "A ምላሽ የ 100 g ውኃ ሙቀት በ 6.8 °C ይጨምራል. የሚቀላቀል መጠን 0.0500 mol ነው. c = 4.18 J/g °C ውሰድ. ΔH በአንድ ሞል ላይ ይሠራል.",
+      "prompt": "አንድ ምላሽ የ 100 g ውኃ ሙቀት በ 6.8 °C ይጨምራል. የሚቀላቀል መጠን 0.0500 mol ነው. c = 4.18 J/g °C ውሰድ. ΔH በአንድ ሞል ላይ ይሠራል.",
       "steps": [
         {
           "move": "የውሃው ሙቀት ይሠራል: q = 100 × 4.18 × 6.8 = 2842.4 J.",
@@ -279,7 +279,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "a2",
       "kind": "short-answer",
-      "prompt": "A ምላሽ 50.0 g የውሃውን የሙቀት መጠን በ 4.0 °C ከፍ ያደርገዋል. በውሃው የተገኘውን ሙቀት ይሠራል. c = 4.18 J/g °C ን ይያዙ.",
+      "prompt": "አንድ ምላሽ 50.0 g የውሃውን የሙቀት መጠን በ 4.0 °C ከፍ ያደርገዋል. በውሃው የተገኘውን ሙቀት ይሠራል. c = 4.18 J/g °C ን ይያዙ.",
       "modelAnswer": "836 J",
       "marking": [
         "q = m c ΔT ን በግራም ውስጥ ያለው ጭነት እና የሙቀት ለውጥ በዲግሪ ይጠቀማል.",
@@ -339,7 +339,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     },
     {
       "id": "x2",
-      "prompt": "A ምላሽ የ 150 g የውሃ ሙቀትን በ 10.0 °C ከፍ ያደርገዋል። c = 4.18 J/g °C በመውሰድ በውሃው የተገኘውን ሙቀት ይለካል።",
+      "prompt": "አንድ ምላሽ የ 150 g የውሃ ሙቀትን በ 10.0 °C ከፍ ያደርገዋል። c = 4.18 J/g °C በመውሰድ በውሃው የተገኘውን ሙቀት ይለካል።",
       "answer": "q = 150 × 4.18 × 10.0 = 6270 J ወይም 6.27 kJ",
       "when": "week-later"
     },
@@ -379,21 +379,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice items, assessments and the reaction-profile description are original to OpenMind."
+      "note": "ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ የልምምድ እቃዎች፣ ግምገማዎችና የምላሽ መገለጫ መግለጫ የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-chemistry-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE chemistry subject content for energy changes.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE ኬሚስትሪ ትምህርት ይዘት ጋር በኃይል ለውጦች በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-10",
       "method": "ai-assisted-then-edited"

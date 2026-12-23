@@ -133,7 +133,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "chemistry.formula",
       body:
-        "n هو عدد المولات وMᵣ هي الكتلة الصيغية النسبية، بلا وحدة؛ m هي الكتلة بالجرام؛ M هي الكتلة المولية بالجرام لكل مول؛ g تعني الجرام (gram). وتقول الصيغة إن n = m ÷ M وm = n × M.",
+        "n هو عدد المولات وMᵣ هي الكتلة الصيغية النسبية، بلا وحدة؛ m هي الكتلة بالجرام؛ M هي الكتلة المولية بالجرام لكل مول؛ g تعني الجرام. وتقول الصيغة إن n = m ÷ M وm = n × M.",
       notation: "n = m ÷ M        m = n × M        M بالوحدة g/mol        Mᵣ بلا وحدة",
       caption:
         "لهيدروكسيد الصوديوم Mᵣ = 23 + 16 + 1 = 40، لذا M = 40 g/mol. إذن 8.0 g ÷ 40 g/mol = 0.20 mol، و0.20 mol × 40 g/mol = 8.0 g.",
@@ -543,7 +543,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "فريق مناهج OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-10",
       method: "ai-assisted-then-edited",

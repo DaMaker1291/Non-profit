@@ -74,7 +74,7 @@ export const SWAHILI_TAUGHT_08: Record<string, TaughtLesson> = {
         heading: "Pointi mbili huweka mstari, na pointi moja pamoja na mteremko pia",
         paragraphs: [
           "Kupata mlinganyo kutoka pointi mbili, tafuta mteremko kwanza kisha weka pointi moja kwenye y = mx + c. Kwa (1, 3) na (4, 9), mteremko ni (9 − 3) ÷ (4 − 1) = 2. Kuweka x = 1 na y = 3 hutoa 3 = 2 + c, kwa hiyo c = 1 na mlinganyo ni y = 2x + 1. Kukagua (4, 9) hutoa 2 × 4 + 1 = 9.",
-          "Ukiwa na pointi moja na mteremko, kikato cha y peke yake hakijulikani: mstari wenye mteremko −3 unaopitia (2, 7) hukidhi 7 = −3 × 2 + c, kwa hiyo c = 13 na y = −3x + 13. Mistari sambamba hushirikiana mteremko. Miteremko ya mistari ya kona ya mraba (perpendicular) huzidiana kupata −1, kwa hiyo mstari wa kona ya mraba kwa y = 2x + 1 una mteremko −1/2: kinyume (reciprocal) hubadilisha pembe na ishara ya kutoa hubadilisha kupanda kuwa kushuka.",
+          "Ukiwa na pointi moja na mteremko, kikato cha y peke yake hakijulikani: mstari wenye mteremko −3 unaopitia (2, 7) hukidhi 7 = −3 × 2 + c, kwa hiyo c = 13 na y = −3x + 13. Mistari sambamba hushirikiana mteremko. Miteremko ya mistari ya kona ya mraba huzidiana kupata −1, kwa hiyo mstari wa kona ya mraba kwa y = 2x + 1 una mteremko −1/2: kinyume hubadilisha pembe na ishara ya kutoa hubadilisha kupanda kuwa kushuka.",
         ],
         keyTerms: ["mteremko", "kikato cha y", "mstari wa kona ya mraba", "kinyume"],
         question: "Tafuta mlinganyo wa mstari ulionyooka unaopitia (1, 3) na (4, 9).",
@@ -150,7 +150,7 @@ export const SWAHILI_TAUGHT_08: Record<string, TaughtLesson> = {
       {
         heading: "Mlinganyo wa mraba hueleza mkunjo. Mizizi yake ni mahali mkunjo unakutana na mhimili",
         paragraphs: [
-          "Msemo wa mraba una muhula wa x² kama kipeo chake cha juu, kama x² + 5x + 6. Grafu yake ni parabola, mkunjo laini wenye umbo la U unaofunguka juu wakati kizidishi cha x² ni chanya na kufunguka chini wakati ni hasi. Suluhu za mlinganyo ni thamani za x ambapo mkunjo unavuka mhimili wa x, yaani mahali msemo ni sawa na sifuri. Thamani hizo huitwa mizizi, au ikatizo la x (x-intercepts).",
+          "Msemo wa mraba una muhula wa x² kama kipeo chake cha juu, kama x² + 5x + 6. Grafu yake ni parabola, mkunjo laini wenye umbo la U unaofunguka juu wakati kizidishi cha x² ni chanya na kufunguka chini wakati ni hasi. Suluhu za mlinganyo ni thamani za x ambapo mkunjo unavuka mhimili wa x, yaani mahali msemo ni sawa na sifuri. Thamani hizo huitwa mizizi, au ikatizo la x.",
           "Parabola inaweza kuvuka mhimili mara mbili, kuugusa mara moja, au kukosa kabisa, kwa hiyo mlinganyo wa mraba unaweza kuwa na mizizi halisi miwili, moja au hakuna. Kibaguzi ni b² − 4ac kwa mlinganyo wa umbo ax² + bx + c = 0. Kibaguzi chanya hutoa mizizi miwili, sifuri hutoa mzizi mmoja unaorudiwa, na kibaguzi hasi hakitoi mizizi halisi. Grafu na aljebra lazima vikubaliane, kwa hiyo kutokukubaliana huonyesha kosa.",
         ],
         keyTerms: ["mlinganyo wa mraba", "parabola", "mizizi", "kibaguzi"],
@@ -181,8 +181,8 @@ export const SWAHILI_TAUGHT_08: Record<string, TaughtLesson> = {
       {
         heading: "Kutenganisha kwa vigawo hufanya kazi kwa sababu zao ni sifuri tu wakati kigawo ni sifuri",
         paragraphs: [
-          "Sifa ya zao la sifuri (zero product property) inasema kwamba ikiwa vigawo viwili vinazidiana kupata sifuri, angalau kigawo kimoja lazima kiwe sifuri. Kwa hiyo ikiwa (x + 2)(x + 3) = 0, basi x + 2 = 0 au x + 3 = 0, zikitoa x = −2 au x = −3. Kutatua kila mabano ni mlinganyo wa mstari kwa sababu x ina kipeo cha kwanza. Sifa hiyo hugeuza mlinganyo mmoja wa mraba kuwa milinganyo miwili rahisi ya mstari.",
-          "Kutenganisha kwa vigawo hurejesha upanuzi wa mabano mawili. Kupanua (x + 2)(x + 3) hutoa x² + 2x + 3x + 6 = x² + 5x + 6. Kigezo kisichobadilika (constant) 6 ni zao la 2 na 3, na kizidishi cha kati 5 ni jumla yao. Kupanua vigawo tena ni ukaguzi wa kuaminika. Sifa ya zao la sifuri hufanya kazi tu wakati zao ni sawa na sifuri, kwa hiyo panga mlinganyo upya uwe sifuri kwanza.",
+          "Sifa ya zao la sifuri inasema kwamba ikiwa vigawo viwili vinazidiana kupata sifuri, angalau kigawo kimoja lazima kiwe sifuri. Kwa hiyo ikiwa (x + 2)(x + 3) = 0, basi x + 2 = 0 au x + 3 = 0, zikitoa x = −2 au x = −3. Kutatua kila mabano ni mlinganyo wa mstari kwa sababu x ina kipeo cha kwanza. Sifa hiyo hugeuza mlinganyo mmoja wa mraba kuwa milinganyo miwili rahisi ya mstari.",
+          "Kutenganisha kwa vigawo hurejesha upanuzi wa mabano mawili. Kupanua (x + 2)(x + 3) hutoa x² + 2x + 3x + 6 = x² + 5x + 6. Kigezo kisichobadilika 6 ni zao la 2 na 3, na kizidishi cha kati 5 ni jumla yao. Kupanua vigawo tena ni ukaguzi wa kuaminika. Sifa ya zao la sifuri hufanya kazi tu wakati zao ni sawa na sifuri, kwa hiyo panga mlinganyo upya uwe sifuri kwanza.",
         ],
         keyTerms: ["sifa ya zao la sifuri", "kutenganisha kwa vigawo", "mlinganyo wa mstari", "kigezo kisichobadilika"],
         question: "Tatua (x + 2)(x + 3) = 0.",

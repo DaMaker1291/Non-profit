@@ -328,12 +328,12 @@ export const HINDI_LESSON: AuthoredLesson = {
             answer: 3,
             unit: "A",
             unitRequired: true,
-            accepted: ["3 A", "3A"],
+            accepted: ["3 A", "3A", "3.0 A", "3.0A"],
             method: {
               id: "a:M1",
               marks: 1,
               prompt: "आपने जो गणना की, उसे दिखाइए",
-              accept: ["12 / 4", "12 ÷ 4", "12/4", "12 ÷ 4 = 3"],
+              accept: ["12 / 4", "12 ÷ 4", "12/4", "12 ÷ 4 = 3", "12 / 4 = 3", "12/4=3", "V / R = 12 / 4", "V/R=12/4"],
               label: "वोल्ट ÷ प्रतिरोध",
             },
             explanation:
@@ -347,7 +347,7 @@ export const HINDI_LESSON: AuthoredLesson = {
             answer: 2,
             unit: "V",
             unitRequired: true,
-            accepted: ["2 V", "2V", "2.0 V"],
+            accepted: ["2 V", "2V", "2.0 V", "2.0V", "2.00 V", "2.00V"],
             method: {
               id: "b:M1",
               marks: 1,
@@ -366,7 +366,7 @@ export const HINDI_LESSON: AuthoredLesson = {
             answer: 60,
             unit: "C",
             unitRequired: true,
-            accepted: ["60 C", "60C"],
+            accepted: ["60 C", "60C", "60.0 C", "60.0C"],
             method: {
               id: "c:M1",
               marks: 1,
@@ -521,7 +521,7 @@ export const HINDI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "OpenMind पाठ्यक्रम टीम",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

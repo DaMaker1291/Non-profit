@@ -9,7 +9,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
   "subject": "maths",
   "curriculum": {
     "reference": "Matematika GCSE, perbandingan, proporsi, dan tingkat perubahan: notasi perbandingan, menyederhanakan dan mencari perbandingan yang senilai, membagi suatu jumlah dalam perbandingan tertentu, dan perbandingan dalam konteks",
-    "level": "Key Stage 3 hingga GCSE Foundation",
+    "level": "Tahap kunci 3 hingga GCSE Foundation",
     "note": "Cakupan dirujuk terhadap konten subjek yang diterbitkan. Pelajaran ini membedakan bagian-bagian dengan bagian terhadap keseluruhan, dan memperlakukan perbandingan sebagai perbandingan alih-alih pecahan. Tidak ada spesifikasi atau teks buku teks yang direproduksi."
   },
   "declaredStatus": "draft",
@@ -233,7 +233,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
           "Model batang menunjukkan penalaran yang sama dengan kotak-kotak yang sama besar, kotak total digambar dan diarsir untuk setiap bagian. Konversikan satuan sebelum membandingkan atau membagi: 1,5 m : 50 cm menjadi 150 cm : 50 cm, memberikan 150 : 50 = 3 : 1. Membiarkan meter dibandingkan dengan sentimeter berarti membandingkan satuan yang berbeda. Metode ini mengasumsikan setiap bagian memiliki nilai satuan yang sama."
         ],
         "keyTerms": [
-          "berbagi",
+          "membagi",
           "model batang",
           "satuan"
         ],
@@ -300,7 +300,7 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "Rasio 3 : 2 membandingkan tiga bagian dengan dua bagian, sehingga totalnya ada lima bagian yang sama. Bagian-bagiannya adalah 3/5 dan 2/5 dari keseluruhan, bukan 3/2 atau 2/3.",
+      "body": "Rasio 3 : 2 membandingkan tiga bagian dengan dua bagian, sehingga totalnya ada lima bagian yang sama. Rasio ini menunjukkan bahwa bagian-bagiannya adalah 3/5 dan 2/5 dari keseluruhan, bukan 3/2 atau 2/3.",
       "notation": "3 : 2   →   3 bagian dengan 2 bagian   →   3 + 2 = 5 bagian total   →   3/5 dan 2/5 dari keseluruhan",
       "caption": "Rasio 3 : 2 memiliki lima bagian secara keseluruhan. Bagian pertama adalah tiga dari lima bagian tersebut. Bagian kedua adalah dua bagian. Pecahan dari keseluruhan adalah 3/5 dan 2/5. Ini bukan 3/2 dan 2/3."
     },

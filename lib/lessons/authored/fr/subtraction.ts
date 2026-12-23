@@ -8,9 +8,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
   "version": "1.0.0",
   "subject": "maths",
   "curriculum": {
-    "reference": "GCSE Mathematics, number: subtraction and written methods",
-    "level": "Key Stage 2 to Key Stage 3",
-    "note": "Objective phrased against the published subject content; no specification text is reproduced."
+    "reference": "Mathématiques GCSE, nombre : soustraction et méthodes écrites",
+    "level": "De l'étape clé 2 à l'étape clé 3",
+    "note": "Objectif rédigé d'après le contenu publié de la matière ; aucun texte de spécification n'est reproduit."
   },
   "declaredStatus": "draft",
   "objectives": [
@@ -516,15 +516,15 @@ export const FRENCH_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Écrit pour OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "Toutes les explications, les exemples, les exercices et les évaluations de cette leçon sont une création originale d'OpenMind."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number.",
+      "attribution": "Programme cité d'après le contenu publié de mathématiques du GCSE pour les nombres.",
       "reproduction": "none"
     }
   ],

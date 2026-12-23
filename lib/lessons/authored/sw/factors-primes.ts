@@ -9,7 +9,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "Hisabati ya GCSE, namba: namba za kwanza, vigawo, vizidishio, vigawo vya pamoja, vizidishio vya pamoja, HCF, LCM na uandikaji wa namba kama zao la namba za kwanza (prime factorisation)",
+      "Hisabati ya GCSE, namba: namba za kwanza, vigawo, vizidishio, vigawo vya pamoja, vizidishio vya pamoja, HCF, LCM na uandikaji wa namba kama zao la namba za kwanza",
     level: "Hatua muhimu 2 hadi Hatua muhimu 3",
     note: "Lengo limeandikwa kwa kuzingatia maudhui rasmi ya somo; hakuna maandishi ya muhtasari yaliyonakiliwa.",
   },
@@ -24,19 +24,19 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Andika namba kamili kama zao la vigawo ambavyo ni namba za kwanza (prime factors). Tumia nukuu ya vipeo (index notation) kwa namba zinazorudiwa.",
+        "Andika namba kamili kama zao la vigawo ambavyo ni namba za kwanza. Tumia nukuu ya vipeo kwa namba zinazorudiwa.",
       evidence:
         "Mwanafunzi anavunja 36 kuwa 2 × 2 × 3 × 3 na anaandika zao lile lile kama 2² × 3², akisema kwamba kila kigawo kilichobaki ni namba ya kwanza.",
     },
     {
       statement:
-        "Tafuta kigawo kikubwa zaidi cha pamoja (HCF) na kizidishio kidogo zaidi cha pamoja (LCM) kutoka kwa vigawo vya namba za kwanza.",
+        "Tafuta kigawo kikubwa zaidi cha pamoja na kizidishio kidogo zaidi cha pamoja kutoka kwa vigawo vya namba za kwanza.",
       evidence:
         "Mwanafunzi anatumia 24 = 2³ × 3 na 36 = 2² × 3² kupata HCF = 2² × 3 = 12 na LCM = 2³ × 3² = 72, na anaeleza ni vipeo vipi vinachaguliwa katika kila hali.",
     },
     {
       statement:
-        "Eleza kwa nini namba kubwa kuliko 1 ina njia moja tu ya kuandikwa kama zao la namba za kwanza (prime factorisation). Mpangilio unaweza kubadilika, na hakuna kingine.",
+        "Eleza kwa nini namba kubwa kuliko 1 ina njia moja tu ya kuandikwa kama zao la namba za kwanza. Mpangilio unaweza kubadilika, na hakuna kingine.",
       evidence:
         "Mwanafunzi anasema kwamba kuvunja namba iliyounganika kuwa vigawo vidogo lazima kuishie kwa namba za kwanza, na kwamba zao mbili tofauti za namba za kwanza kwa namba ile ile zingepingana na ukweli kwamba namba ya kwanza haiwezi kutengenezwa kutoka kwa namba za kwanza nyingine.",
     },
@@ -75,13 +75,13 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       paragraphs: [
         "Kigawo cha namba kamili huiigawanya kikamilifu. Hakuna baki. Vigawo vya 36 ni 1, 2, 3, 4, 6, 9, 12, 18 na 36. Vinakuja kwa jozi. Ukweli wa kugawanya na ukweli wa kuzidisha huelezea uhusiano ule ule. 4 × 9 = 36, kwa hiyo 4 na 9 ni vigawo vyote viwili. Anza na 1 × 36. Kisha 2 × 18. Kisha 3 × 12, 4 × 9 na 6 × 6. Jozi 6 × 6 inaonekana mara moja. Vigawo vyote viwili ni namba moja.",
         "Kizidishio cha 6 ni 6 mara namba kamili. Vizidishio ni 6, 12, 18, 24, 30 na kuendelea, milele. 36 ni kizidishio cha 6, kwa sababu 6 × 6 = 36. Na 6 ni kigawo cha 36. Maneno mawili hayafanani. Namba ni kigawo cha 36 tu ikiwa inaigawanya 36 kikamilifu. Ni kizidishio cha 6 tu ikiwa 6 inaigawanya kikamilifu. Kwa hiyo 'je, 9 ni kizidishio cha 36?' ni swali tofauti. Jibu la swali hilo ni hapana. 'Je, 9 ni kigawo cha 36?' ni ndiyo.",
-        "Kila namba kamili kubwa kuliko 1 ina vigawo viwili angalau. Ni 1 na namba yenyewe. Namba ya kwanza ina vigawo hivyo viwili tu. Haina vingine. 2, 3, 5, 7, 11 na 13 ni namba za kwanza. 1 si namba ya kwanza, kwa sababu ina kigawo kimoja tu. 4 si namba ya kwanza, kwa sababu 2 × 2 = 4 huongeza kigawo cha tatu. 9 si namba ya kwanza, kwa sababu 3 × 3 = 9. Namba yenye vigawo zaidi ya viwili ni namba iliyounganika (composite). Namba 2 ni namba ya kwanza peke yake inayoshirikisha. Kila namba nyingine inayoshirikisha inagawanyika kwa 2.",
+        "Kila namba kamili kubwa kuliko 1 ina vigawo viwili angalau. Ni 1 na namba yenyewe. Namba ya kwanza ina vigawo hivyo viwili tu. Haina vingine. 2, 3, 5, 7, 11 na 13 ni namba za kwanza. 1 si namba ya kwanza, kwa sababu ina kigawo kimoja tu. 4 si namba ya kwanza, kwa sababu 2 × 2 = 4 huongeza kigawo cha tatu. 9 si namba ya kwanza, kwa sababu 3 × 3 = 9. Namba yenye vigawo zaidi ya viwili ni namba iliyounganika. Namba 2 ni namba ya kwanza peke yake inayoshirikisha. Kila namba nyingine inayoshirikisha inagawanyika kwa 2.",
       ],
     },
     {
       heading: "Uandikaji kama zao la namba za kwanza huvunja namba",
       paragraphs: [
-        "Mti wa vigawo (factor tree) huanza na namba. Unavunja kuwa jozi yoyote ya vigawo. Kisha unavunja kila kigawo kilichounganika tena. Unasimama wakati namba za kwanza peke yake zimebaki. Kwa 36: vunja kuwa 4 × 9. Vunja 4 kuwa 2 × 2. Vunja 9 kuwa 3 × 3. Maneno ya mwisho ni 2, 2, 3 na 3. Kwa hiyo 36 = 2 × 2 × 3 × 3. Mvunjo tofauti wa kwanza hutoa majani yale yale. Jaribu 6 × 6. 6 = 2 × 3. Nakala mbili hutoa 2 × 3 × 2 × 3. Mpangilio hubadilika. Namba za kwanza hazibadiliki.",
+        "Mti wa vigawo huanza na namba. Unavunja kuwa jozi yoyote ya vigawo. Kisha unavunja kila kigawo kilichounganika tena. Unasimama wakati namba za kwanza peke yake zimebaki. Kwa 36: vunja kuwa 4 × 9. Vunja 4 kuwa 2 × 2. Vunja 9 kuwa 3 × 3. Maneno ya mwisho ni 2, 2, 3 na 3. Kwa hiyo 36 = 2 × 2 × 3 × 3. Mvunjo tofauti wa kwanza hutoa majani yale yale. Jaribu 6 × 6. 6 = 2 × 3. Nakala mbili hutoa 2 × 3 × 2 × 3. Mpangilio hubadilika. Namba za kwanza hazibadiliki.",
         "Nukuu ya vipeo huhesabu vigawo vinavyorudiwa. 2 × 2 × 3 × 3 = 2² × 3². Kipeo si pambo. Si namba tofauti. Ni njia fupi ya kuandika kuzidisha kunakorudiwa. Ni wazo lile lile kama 4³, ambayo inamaanisha 4 × 4 × 4. Uandikaji kama zao la namba za kwanza umekamilika tu wakati kila kigawo ni namba ya kwanza. 2 × 2 × 9 haujakamilika, kwa sababu 9 imeunganika. 3 × 12 haujakamilika, kwa sababu 12 imeunganika.",
         "Umoja wa njia ni injini tulivu ya mada hii. Tuseme 36 ilikuwa na seti mbili tofauti kabisa za namba za kwanza. Gawanya namba za kwanza ambazo seti hizo zinashiriki. Ungebaki na zao mbili tofauti zinazolingana na namba ile ile. Na hakuna namba ya kwanza iliyoshirikiwa. Hilo haliwezekani, kwa sababu namba ya kwanza haiwezi kuvunjwa kuwa namba nyingine za kwanza. Kwa hiyo mti wa vigawo unaweza kuanza kwa njia nyingi. Huishia kila mara kwa namba zile zile za kwanza. Ndiyo sababu pia unaweza kusoma HCF na LCM kutoka kwa uandikaji wa namba za kwanza mara moja. Huhitaji kuorodhesha kila kigawo.",
       ],
@@ -89,8 +89,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "HCF huchukua namba za kwanza zinazoshirikiwa, LCM huchukua vipeo vya juu",
       paragraphs: [
-        "Andika namba zote mbili kama zao la namba za kwanza. Panga namba za kwanza kwa mstari. Chukua 24 na 36. Kwa 24: 2 × 2 × 2 × 3 = 2³ × 3. Kwa 36: 2 × 2 × 3 × 3 = 2² × 3². Kigawo cha pamoja kinaweza kutumia namba za kwanza zilizo katika orodha zote mbili tu. Hakiwezi kutumia nakala zaidi ya namba yenye chache. Namba za kwanza zinazoshirikiwa ni mbili za 2 na moja ya 3. Kwa hiyo kigawo kikubwa zaidi cha pamoja (HCF) ni 2² × 3 = 12. HCF ni namba kubwa zaidi inayogawanya 24 na 36 kikamilifu.",
-        "Kizidishio cha pamoja lazima kiwe na namba za kwanza za kutosha kujenga kila namba. Kujenga 24 unahitaji tatu za 2 na moja ya 3. Kujenga 36 unahitaji mbili za 2 na mbili za 3. Chukua kipeo cha juu cha kila namba ya kwanza. Hiyo hutoa 2³ × 3² = 8 × 9 = 72. Hicho ni kizidishio kidogo zaidi cha pamoja (LCM). LCM ni namba ndogo zaidi ambayo 24 na 36 zinaigawanya. Zao 24 × 36 = 864 pia ni kizidishio cha pamoja. Lakini kina nakala za ziada za namba za kwanza zinazoshirikiwa. Kwa hiyo si kidogo zaidi.",
+        "Andika namba zote mbili kama zao la namba za kwanza. Panga namba za kwanza kwa mstari. Chukua 24 na 36. Kwa 24: 2 × 2 × 2 × 3 = 2³ × 3. Kwa 36: 2 × 2 × 3 × 3 = 2² × 3². Kigawo cha pamoja kinaweza kutumia namba za kwanza zilizo katika orodha zote mbili tu. Hakiwezi kutumia nakala zaidi ya namba yenye chache. Namba za kwanza zinazoshirikiwa ni mbili za 2 na moja ya 3. Kwa hiyo kigawo kikubwa zaidi cha pamoja ni 2² × 3 = 12. HCF ni namba kubwa zaidi inayogawanya 24 na 36 kikamilifu.",
+        "Kizidishio cha pamoja lazima kiwe na namba za kwanza za kutosha kujenga kila namba. Kujenga 24 unahitaji tatu za 2 na moja ya 3. Kujenga 36 unahitaji mbili za 2 na mbili za 3. Chukua kipeo cha juu cha kila namba ya kwanza. Hiyo hutoa 2³ × 3² = 8 × 9 = 72. Hicho ni kizidishio kidogo zaidi cha pamoja. LCM ni namba ndogo zaidi ambayo 24 na 36 zinaigawanya. Zao 24 × 36 = 864 pia ni kizidishio cha pamoja. Lakini kina nakala za ziada za namba za kwanza zinazoshirikiwa. Kwa hiyo si kidogo zaidi.",
         "Kwa namba mbili, HCF × LCM = zao la namba. Hapa 12 × 72 = 864 = 24 × 36. Uhusiano huo ni ukaguzi. Si njia ya kukumbuka. Unafanya kazi kwa sababu HCF huhifadhi namba za kwanza zinazoshirikiwa. LCM huhifadhi kila namba ya kwanza katika kipeo chake cha juu. Kati yao, kila namba ya kwanza huhesabiwa mara nyingi kama inavyoonekana. Uhusiano haufanyi kazi kwa namba tatu. Ndiyo sababu njia ya vigawo vya namba za kwanza ndiyo ya kuaminika.",
       ],
     },
@@ -229,7 +229,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       whyItFails:
         "Namba ya kwanza ina vigawo viwili tofauti. Ni 1 na namba yenyewe. Kwa 1, hivyo ni kigawo kile kile. Kwa hiyo 1 ina kigawo kimoja, si viwili. Kumchukulia 1 kama namba ya kwanza pia huvunja umoja. 36 ingeweza kuwa 2² × 3². Au 1 × 2² × 3². Au 1 × 1 × 2² × 3². Uandikaji usingekuwa wa kipekee tena.",
       correction:
-        "Namba za kwanza huanza na 2. Namba ya kwanza ina vigawo viwili tofauti, 1 na yenyewe. 1 si namba ya kwanza na si iliyounganika. Ni kipimo cha msingi (unit).",
+        "Namba za kwanza huanza na 2. Namba ya kwanza ina vigawo viwili tofauti, 1 na yenyewe. 1 si namba ya kwanza na si iliyounganika. Ni kipimo cha msingi.",
       contrast: {
         wrong: "1 ni namba ya kwanza kwa sababu hakuna kingine kinachoigawanya",
         right: "2, 3, 5, 7, 11, ... ni namba za kwanza; 1 si namba ya kwanza",
@@ -460,7 +460,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         parts: [
           {
             id: "a",
-            prompt: "Hesabu kigawo kikubwa zaidi cha pamoja (HCF) cha 9 na 12.",
+            prompt: "Hesabu kigawo kikubwa zaidi cha pamoja cha 9 na 12.",
             marks: 1,
             answer: 3,
             explanation:
@@ -468,7 +468,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           },
           {
             id: "b",
-            prompt: "Hesabu kizidishio kidogo zaidi cha pamoja (LCM) cha 9 na 12.",
+            prompt: "Hesabu kizidishio kidogo zaidi cha pamoja cha 9 na 12.",
             marks: 1,
             answer: 36,
             explanation:
@@ -646,7 +646,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-26",
       method: "ai-assisted-then-edited",

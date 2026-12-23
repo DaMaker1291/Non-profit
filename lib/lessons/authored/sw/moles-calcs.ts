@@ -8,7 +8,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "chemistry",
   curriculum: {
     reference:
-      "GCSE Chemistry, kemia ya kiasi: moli, uzito wa formula kwa uwiano (relative formula mass), mkusanyiko, uzito wa vitu vinavyoitikia na vitu vinavyokosa kwanza",
+      "GCSE Chemistry, kemia ya kiasi: moli, uzito wa formula kwa uwiano, mkusanyiko, uzito wa vitu vinavyoitikia na vitu vinavyokosa kwanza",
     level: "Hatua muhimu 4 / GCSE",
     note:
       "Wigo umetajwa dhidi ya maudhui ya kemia ya GCSE yaliyochapishwa kwa kemia ya kiasi. Kila maelezo, mfano, zoezi na tathmini ni ya asili; hakuna maandishi ya muhtasari, swali la mtihani au mpango wa alama ulionakiliwa.",
@@ -18,13 +18,13 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Eleza moli kama hesabu isiyobadilika ya chembe. Tumia uzito wa formula kwa uwiano (relative formula mass) kubadilisha uzito kuwa kiasi cha moli.",
+        "Eleza moli kama hesabu isiyobadilika ya chembe. Tumia uzito wa formula kwa uwiano kubadilisha uzito kuwa kiasi cha moli.",
       evidence:
         "Mwanafunzi huhesabu uzito wa formula kwa uwiano wa NaOH kama 40, hubadilisha 8.0 g kuwa 0.20 mol, na kugeuza hesabu kurudisha 8.0 g kutoka 0.20 mol.",
     },
     {
       statement:
-        "Tafuta kiasi cha kiyeyushwa (solute) katika myeyusho (solution). Tumia mkusanyiko wake na ujazo wake. Badilisha sentimita za ujazo kuwa desimita za ujazo kwanza.",
+        "Tafuta kiasi cha kiyeyushwa katika myeyusho. Tumia mkusanyiko wake na ujazo wake. Badilisha sentimita za ujazo kuwa desimita za ujazo kwanza.",
       evidence:
         "Mwanafunzi huhesabu kwamba 25.0 cm³ ya myeyusho wa 0.100 mol/dm³ ina 0.00250 mol, na kueleza kwa nini kutumia 25 badala ya 0.0250 kungekuwa kosa la kuzidisha kwa 1000.",
     },
@@ -36,7 +36,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Tafuta kitu kinachokosa kwanza (limiting reactant). Gawanya kiasi cha kila kimoja kwa kizidishi chake na ulinganishe. Kitumie kutafuta bidhaa nyingi zaidi.",
+        "Tafuta kitu kinachokosa kwanza. Gawanya kiasi cha kila kimoja kwa kizidishi chake na ulinganishe. Kitumie kutafuta bidhaa nyingi zaidi.",
       evidence:
         "Akipewa 4.0 mol H₂ na 1.0 mol O₂ kwa 2H₂ + O₂ → 2H₂O, mwanafunzi hutambua oksijeni kama inayokosa kwanza na kuhesabu 2.0 mol ya maji, huku 2.0 mol ya hidrojeni ikibaki kama ziada.",
     },
@@ -50,7 +50,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         question:
           "Formula CO₂ inakuambia nini kuhusu atomu zilizo katika molekuli moja?",
         answer:
-          "Molekuli moja ya CO₂ ina atomu moja ya kaboni na atomu mbili za oksijeni. Namba ndogo iliyo chini (subscript) ni ya alama iliyo mbele yake. Kwa hiyo 2 huongeza oksijeni mara mbili tu. Haizidishi formula yote mara mbili.",
+          "Molekuli moja ya CO₂ ina atomu moja ya kaboni na atomu mbili za oksijeni. Namba ndogo iliyo chini ni ya alama iliyo mbele yake. Kwa hiyo 2 huongeza oksijeni mara mbili tu. Haizidishi formula yote mara mbili.",
         targets: ["atoms-elements"],
       },
       {
@@ -64,7 +64,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       {
         id: "d3",
         question:
-          "Mapishi hutumia mayai 2 kwa kila 200 g ya unga. Kumwita yai kama kiungo kinachokosa kwanza (limiting ingredient) kunamaanisha nini?",
+          "Mapishi hutumia mayai 2 kwa kila 200 g ya unga. Kumwita yai kama kiungo kinachokosa kwanza kunamaanisha nini?",
         answer:
           "Idadi ya mayai huamua mapishi mangapi kamili unaweza kufanya. Unga unaweza kubaki. Unga zaidi hauwezi kufanya mapishi mengine mara mayai yanapokwisha. Kiasi kinachokosa kwanza hutumika kwanza, kwa uwiano ambao mapishi unahitaji.",
         targets: ["proportion"],
@@ -74,9 +74,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   introduction: {
     hook:
-      "Huwezi kuhesabu chembe 6.02 × 10²³ moja kwa moja. Unaweza kupima uzito wa sampuli. Moli huunganisha vitendo hivyo viwili. Ni idadi isiyobadilika ya chembe. Uzito wa moli moja kwa gramu ni sawa na uzito wa formula kwa uwiano wa dutu hiyo. Uzito huo ni uzito wa moli (molar mass), kwa gramu kwa moli. Kwa hiyo mwanakemia anaweza kugeuza kisomo cha mizani kuwa hesabu ya chembe. Kisha hesabu inageuka kuwa uzito wa bidhaa.",
+      "Huwezi kuhesabu chembe 6.02 × 10²³ moja kwa moja. Unaweza kupima uzito wa sampuli. Moli huunganisha vitendo hivyo viwili. Ni idadi isiyobadilika ya chembe. Uzito wa moli moja kwa gramu ni sawa na uzito wa formula kwa uwiano wa dutu hiyo. Uzito huo ni uzito wa moli, kwa gramu kwa moli. Kwa hiyo mwanakemia anaweza kugeuza kisomo cha mizani kuwa hesabu ya chembe. Kisha hesabu inageuka kuwa uzito wa bidhaa.",
     why:
-      "Kila hesabu ya kemia hufanya hatua ile ile. Pata kiasi kwa moli kwanza. Kisha tumia uwiano. Uzito, ujazo wa myeyusho na mlinganyo uliosawazishwa haviwezi kulinganishwa kama vilivyo. Moli huwapa kizio kimoja cha pamoja. Pia huamua kile mmenyuko unaweza kutoa. Kitu kinachoitikia (reactant) kinachokwisha kwanza hufunga kikomo cha bidhaa. Hilo ni kweli bila kujali unaongeza kiasi gani cha kitu kingine.",
+      "Kila hesabu ya kemia hufanya hatua ile ile. Pata kiasi kwa moli kwanza. Kisha tumia uwiano. Uzito, ujazo wa myeyusho na mlinganyo uliosawazishwa haviwezi kulinganishwa kama vilivyo. Moli huwapa kizio kimoja cha pamoja. Pia huamua kile mmenyuko unaweza kutoa. Kitu kinachoitikia kinachokwisha kwanza hufunga kikomo cha bidhaa. Hilo ni kweli bila kujali unaongeza kiasi gani cha kitu kingine.",
   },
 
   explanation: [
@@ -111,7 +111,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Kitu kinachokosa kwanza huisha kwanza",
       paragraphs: [
-        "Vitu vinavyoitikia mara nyingi haviletwi kwa uwiano kamili. Kimoja huisha kwanza. Kitu hicho ni kitu kinachokosa kwanza (limiting reactant). Hufunga kikomo cha kiasi cha bidhaa. Kitu kingine kiko kwa ziada. Sehemu yake hubaki. Kitu kinachokosa kwanza si kila mara kile chenye uzito mdogo. Si kila mara kile chenye moli chache.",
+        "Vitu vinavyoitikia mara nyingi haviletwi kwa uwiano kamili. Kimoja huisha kwanza. Kitu hicho ni kitu kinachokosa kwanza. Hufunga kikomo cha kiasi cha bidhaa. Kitu kingine kiko kwa ziada. Sehemu yake hubaki. Kitu kinachokosa kwanza si kila mara kile chenye uzito mdogo. Si kila mara kile chenye moli chache.",
         "Gawanya kiasi cha kila kiitikiaji kwa kizidishi chake. Kiasi kidogo zaidi cha mgawanyo kinaonyesha kitu kinachokosa kwanza. Chukua 2H₂ + O₂ → 2H₂O na 4.0 mol H₂ na 1.0 mol O₂. Hidrojeni hutoa 4.0 ÷ 2 = 2.0. Oksijeni hutoa 1.0 ÷ 1 = 1.0. Oksijeni ina kiasi kidogo zaidi. Kwa hiyo oksijeni inaweka kikomo cha mmenyuko. Bidhaa ni 2.0 mol ya maji. Kisha 2.0 mol ya hidrojeni inabaki.",
         "Ukaguzi wa haraka kwa maneno unatoa jibu lile lile. Moli mbili za hidrojeni zinahitaji moli moja ya oksijeni. Moli nne za hidrojeni zingehitaji moli mbili za oksijeni. Ipo moja tu. Kwa hiyo oksijeni huisha kwanza. Ukaguzi huo ni rahisi kusema. Ulinganishaji wa kugawanya kwa kizidishi bado hufanya kazi katika kila hali.",
         "Ukiwa na kitu kinachokosa kwanza, tumia kiasi chake pamoja na uwiano. Usijumlishe bidhaa kutoka kwa vitu vyote viwili. Usitumie kiasi cha ziada kana kwamba vyote vimetendeana. Kitu kinachokwisha kwanza huamua bidhaa nyingi zaidi.",
@@ -543,7 +543,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-10",
       method: "ai-assisted-then-edited",

@@ -100,3 +100,61 @@ where no settled school term was confirmed.
 | Lessons reviewed |  |
 | Verdict |  |
 | Lesson versions |  |
+
+## Glossary terms from the nine later draft lessons (machine draft, awaiting native-speaker review)
+
+These taught key terms come from the nine draft lessons appended after the first 24 (sound-acoustics, circle-area-arc, work-power, addition, subtraction, division, ratio, proportion, rounding). They are machine translations, kept in their local forms, and are recorded here for native-speaker review.
+
+- wimbi la longitudinali
+- migandamizo
+- mipanuko
+- marudio
+- sauti ya juu au ya chini
+- ukubwa wa mtetemo
+- ukubwa wa sauti
+- desibeli
+- mwangwi
+- wimbi lililosimama
+- nodi
+- antinodi
+- sekta
+- nusukipenyo
+- upinde
+- mzingo wa duara
+- mzingo
+- urefu wa upinde
+- nusu duara
+- vipimo vya mraba
+- uhamishaji
+- joul
+- wati
+- uwezo wa wastani
+- ufanisi
+- matokeo yanayofaa
+- jumla ya pembejeo
+- kubeba
+- kubadilishana
+- kadiria
+- hakubadiliki
+- shirikishi
+- nzima
+- uwekaji makundi
+- baki
+- mgawo
+- mbinu ya maandishi
+- beba
+- kigawaji
+- gawio
+- uwiano sawia
+- hali rahisi zaidi
+- mfano wa upau
+- uwiano wa moja kwa moja
+- kizio cha uwiano
+- thamani thabiti
+- kiwango cha kitengo
+- uwiano wa kinyume
+- zao lisilobadilika
+- siku za wafanyakazi
+- usahihi
+- ya karibu
+- kadirio

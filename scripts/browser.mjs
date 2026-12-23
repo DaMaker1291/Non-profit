@@ -623,6 +623,11 @@ export function pageFor(send) {
     // unfocusable while it is working perfectly. Dropping focus resets the string.
     await evaluate(`const el = ${selectExpr}; if (el) { el.blur(); el.focus(); } return true;`);
     await sleep(150);
+    // A state update on the page can move focus back to body while we sleep.
+    // Re-focus before a key only when focus is elsewhere: blurring resets the
+    // select's typeahead string, so never blur between characters of a prefix.
+    const focusSelect = () => evaluate(`const el = ${selectExpr}; if (!el) return false; if (document.activeElement !== el) el.focus(); return document.activeElement === el;`);
+    await focusSelect();
     const read = async () => (settle
       ? await evaluate(`return !!(${settle});`)
       : (await evaluate(`const el = ${selectExpr}; return el ? el.value : null;`)) === wanted);
@@ -643,13 +648,14 @@ export function pageFor(send) {
     // A space would open the dropdown rather than type into it, so labels needing
     // one ("United Kingdom") keep the cycling behaviour below.
     if (prefix && !prefix.includes(" ")) {
-      for (const ch of prefix) { await press(ch); await sleep(60); }
+      for (const ch of prefix) { await focusSelect(); await press(ch); await sleep(60); }
       await sleep(150);
       if (await read()) return target.text;
     }
     const first = own.slice(0, 1) || "a";
     await sleep(1300); // let any half-typed search string expire before cycling
     for (let i = 0; i < info.options.length + 2; i++) {
+      await focusSelect();
       await press(first);
       await sleep(90);
       if (await read()) return target.text;
@@ -657,8 +663,8 @@ export function pageFor(send) {
     // Say WHY it refused: a select that keeps its old value after a real key
     // press is either not focused any more, or has no option whose label starts
     // with the character typed. Both are visible in one line.
-    const diag = await evaluate(`const s = ${selectExpr}; return { focused: document.activeElement === s, value: s?.value ?? null, labels: [...(s?.options ?? [])].map(o => (o.textContent || "").trim()).slice(0, 8) };`);
-    throw new Error(`could not choose "${wanted}" in the ${what} select — it stayed on "${info.value}" (focused=${diag.focused}, labels: ${diag.labels.join(" | ")})`);
+    const diag = await evaluate(`const s = ${selectExpr}; if (!s) return { missing: true }; s.scrollIntoView({ block: "center", inline: "center", behavior: "instant" }); const hiddenBy = s.closest("[hidden]"); return { focused: document.activeElement === s, value: s?.value ?? null, disabled: !!s?.disabled, active: document.activeElement ? document.activeElement.tagName + ":" + String(document.activeElement.className).slice(0, 30) : null, hiddenBy: hiddenBy ? hiddenBy.getAttribute("data-assessment-step") || hiddenBy.tagName : null, labels: [...(s?.options ?? [])].map(o => (o.textContent || "").trim()).slice(0, 8) };`);
+    throw new Error(`could not choose "${wanted}" in the ${what} select — it stayed on "${info.value}" (focused=${diag.focused}, disabled=${diag.disabled}, active=${diag.active}, hiddenBy=${diag.hiddenBy}, labels: ${diag.labels.join(" | ")})`);
   };
 
   /**

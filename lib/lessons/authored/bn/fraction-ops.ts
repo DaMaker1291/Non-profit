@@ -533,7 +533,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
     {
       need: "dyslexia",
       alternative:
-        "যোগফলের আগে সাধারণ হরে লেখার ধাপ দুটি আলাদা লাইনে লেখা, sehingga নতুন করে লেখা ও যোগ কখনও এক ভিড় করা লাইনে থাকে না।",
+        "যোগফলের আগে সাধারণ হরে লেখার ধাপ দুটি আলাদা লাইনে লেখা, যাতে নতুন করে লেখা ও যোগ কখনও এক ভিড় করা লাইনে থাকে না।",
     },
     {
       need: "motor",
@@ -562,7 +562,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "ওপেনমাইন্ড পাঠ্যক্রম দল",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

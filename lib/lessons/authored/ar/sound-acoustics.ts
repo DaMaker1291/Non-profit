@@ -9,7 +9,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "الفيزياء وفق منهج GCSE، الأمواج: الصوت والصدى والتردد والرنين",
-    level: "المرحلة الثانوية الدنيا (Key Stage 4)",
+    level: "المرحلة الثانوية الدنيا (المرحلة المفتاحية 4)",
     note:
       "يستند النطاق إلى المحتوى الرسمي المنشور لمادة الفيزياء في GCSE عن الموجات الصوتية والصدى. ومثالا الصدى والأنبوب من تأليف أصلي.",
   },
@@ -226,8 +226,8 @@ export const ARABIC_LESSON: AuthoredLesson = {
         keyTerms: [
           "صدى",
           "موجة واقفة",
-          "عقدة",
-          "بطن",
+          "العقد",
+          "البطون",
         ],
         question: "يعود صدى بعد 0.4 s. إذا كان الصوت ينتقل بسرعة 340 m/s، فكم يبعد السطح العاكس؟",
         choices: [
@@ -314,7 +314,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "v السرعة بالأمتار في الثانية؛ و f التردد بالهرتز؛ و λ و d الطول الموجي والمسافة بالأمتار؛ و t و s الزمن والثواني؛ و m الأمتار. ويبيّن المفتاح وحدات الصيغ.",
+        "v هي السرعة بالمتر في الثانية؛ و f هو التردد بالهرتز؛ و λ هو الطول الموجي بالمتر؛ و d هي المسافة بالمتر؛ و t هو الزمن بالثانية؛ و s و m هما الثانية والمتر. ويوضح المفتاح وحدات الصيغ.",
       notation: "v: m/s · f: Hz · λ: m · t: s · d: m",
       caption:
         "الهرتز يعني في الثانية. وضرب الهرتز في الأمتار يعطي أمتارًا في الثانية، لذلك تتطابق وحدات معادلة الموجة.",
@@ -584,7 +584,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "فريق مناهج OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

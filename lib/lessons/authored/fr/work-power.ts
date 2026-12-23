@@ -6,7 +6,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   curriculum: {
     reference:
       "Programme de physique du GCSE, énergie : travail, puissance et rendement",
-    level: "Key Stage 4",
+    level: "Étape clé 4",
     note:
       "Le périmètre renvoie au contenu officiel de physique du GCSE pour le travail, la puissance et le rendement. Les exemples de levage et de machines sont originaux.",
   },
@@ -288,7 +288,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r1",
       kind: "physics.equation",
       body:
-        "W est le travail en joules ; F la force en newtons ; s la distance en mètres. L'équation W = Fs dit que le travail est égal à la force multipliée par la distance.",
+        "W est le travail en joules ; F est la force en newtons ; s est la distance en mètres. L'équation W = Fs dit que le travail est la force multipliée par la distance.",
       notation: "W = Fs",
       caption:
         "Un poids de 19.6 N soulevé de 1.5 m donne W = 19.6 × 1.5 = 29.4 J. Le déplacement doit être dans la direction de la force.",
@@ -297,7 +297,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r2",
       kind: "physics.equation",
       body:
-        "P est la puissance en watts ; W le travail en joules ; t la durée en secondes. L'équation P = W/t dit que la puissance est égale au travail divisé par la durée.",
+        "P est la puissance en watts ; W est le travail en joules ; t est la durée en secondes. L'équation P = W/t dit que la puissance est le travail divisé par la durée.",
       notation: "P = W/t",
       caption:
         "29.4 J transférés en 0.5 s donnent 58.8 W. Le même travail en 2 s donne 14.7 W, car le rythme est plus faible.",
@@ -306,7 +306,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "W est le travail en J ; P la puissance en W ; F la force en N ; s la distance en m ; t la durée en s. Le repère montre ces unités dans W = Fs et P = W/t.",
+        "W est le travail en J ; P est la puissance en W ; F est la force en N ; s est la distance en m ; t est la durée en s. Le tableau montre les unités.",
       notation: "W: J · P: W · F: N · s: m · t: s",
       caption:
         "Un joule est un newton mètre, et un watt est un joule par seconde. Diviser des joules par des secondes donne des watts ; multiplier des newtons par des mètres donne des joules.",
@@ -469,6 +469,9 @@ export const FRENCH_LESSON: AuthoredLesson = {
           "0.75, ce qui est inférieur à 1",
           "0.75 (inférieur à 1)",
           "75 %, inférieur à 1",
+          "0.75, which is below 1",
+          "0.75 (below 1)",
+          "75%, below 1",
           "0.75",
           "75%",
           "0.75 (75%)",
@@ -575,7 +578,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Équipe pédagogique OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

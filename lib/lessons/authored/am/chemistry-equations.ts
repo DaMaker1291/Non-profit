@@ -174,7 +174,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "m1",
       "belief": "በቅመሎቹ ውስጥ ያሉትን አነስተኛ ቁጥሮች በመቀየር አንድን ውፅዓት ትመጣጠኛለህ።",
-      "whyItFails": "A ንዑስ ጽሑፍ የንጥረ ነገር ማንነት አካል ነው። H₂O ወደ H₂O₂ የተለወጠ ሃይድሮጂንን ሚዛናዊ ያደርገዋል። እንዲሁም ውሃ መገልፀቱን ያቆማል። ሃይድሮጂን ፔሮክሳይድ የተለያዩ ባህሪያት ያለው የተለየ ውህድ ነው። ውፅዓቱ ሚዛናዊ እና ሐሰት ይሆናል።",
+      "whyItFails": "ንዑስ ጽሑፍ የንጥረ ነገር ማንነት አካል ነው። H₂O ወደ H₂O₂ የተለወጠ ሃይድሮጂንን ሚዛናዊ ያደርገዋል። እንዲሁም ውሃ መገልፀቱን ያቆማል። ሃይድሮጂን ፔሮክሳይድ የተለያዩ ባህሪያት ያለው የተለየ ውህድ ነው። ውፅዓቱ ሚዛናዊ እና ሐሰት ይሆናል።",
       "correction": "ከጠቅላላ ቀመሮች በፊት ከቆጣሪዎች ጋር ሚዛን ይኑርህ። ንጥረ ነገር ቀመሩን ያዘጋጃል. ምን ያህል እንደምትወስን ብቻ ነው.",
       "contrast": {
         "wrong": "CH₄ + O₂ → CO₂ + H₂O₂ (የተጨማሪ ጽሑፍ አርትዖት በማድረግ ሚዛናዊ)",
@@ -238,7 +238,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
     {
       "id": "a1",
       "kind": "constructed-response",
-      "prompt": "A ተማሪው ሜታንን በማቃጠል ላይ ሚዛን ይኖረዋል CH₄ + O₂ → CO₂ + H₂O₂. የአቶም ቁጥሮች ይዛመዳሉ.",
+      "prompt": "አንድ ተማሪ ሜታንን በማቃጠል ላይ ሚዛን ይኖረዋል CH₄ + O₂ → CO₂ + H₂O₂. የአቶም ቁጥሮች ይዛመዳሉ.",
       "modelAnswer": "የንዑስ ስክሪፕት ለውጥ ውሃን ወደ ሃይድሮጂን ፔርኦክሳይድ ይለውጣል. ያ የተለየ ንጥረ ነገር ነው። ማመጣጠን የትኞቹ ኬሚካሎች እንዳሉ መለወጥ የለበትም። ስለዚህ ቀመሩ H₂O ይቆያል። ከፊት ለፊቱ ያለው ቅንጅት በምትኩ ወደ ሁለት ይደርሳል. የተስተካከለው እኩልታ CH₄ + 2O₂ → CO₂ + 2H₂O ነው።",
       "marking": [
         "አንድ ንዑስ ጽሑፍ የሱሱቅ ማንነት አካል መሆኑን እና H₂O₂ የተለየ ውህድ መሆኑን ይገልጻል።",
@@ -294,7 +294,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "id": "t1",
       "prompt": "አንድ ሙቀት ማሞቂያ በአየር ማቀዝቀዣው ውስጥ ካለው ክፍል ውስጥ ሜታንን የሚቃጠለው በአየር መጠን ውስን በሆነ መንገድ ሲሆን ይህም ካርቦን ዳይኦክሳይድ እና ውሃ ከመሆኑ ይልቅ ካርቦን ሞኖክሳይድ እና ውኃን ያመነጫል።",
       "whyItTransfers": "ተማሪው በደረጃው ውስጥ ላላሳየው ምላሽ አንድ ውፅዓት መገንባት አለበት, እና በተቀየረው የንቁ ነገር መጠን ውስጥ ያለውን ምርት ለውጥ ማብራራት አለበት.",
-      "answer": "2CH₄ + 3O₂ → 2CO + 4H₂O 2CH₄ ZXQ0Q1QZ 3O₂ → 2CO ZxQ5Q6QZ 4H₂O Z XQQ0Q0Q0Q1Q1QZ Z XQ2Q2Q2QZ Z XQ3Q3Q3Q4Q4Q4Q3Z ZXQ5q5Q6QZ 4H₂O zxQ5Q5Q5Z ZXQ6XZ 4H₂O 4H₂O ZXQ6YZ ZXQ0q0Q1Q1Z ZXQ1XQ1Q1Q1Q2Q2Q1Z ZXXQ2Q2Q3Q2Z ZXQ3XQ3Q3Q2Z zXQ4Q4Q2Z ZXXQ3Q3Z ZXXQ4Q3ZZ →ZZZZZ 2COZZZZ6X3Z3Z3Z3X3Z3Z4Z3Z3Z4X3Z3Z6Z3Z3Z6X3Z4Z3X3Z4Z4Z3Z",
+      "answer": "2CH₄ + 3O₂ → 2CO + 4H₂O። ያነሰ ኦክስጅን ሲገኝ እያንዳንዱ ካርቦን ከካርቦን ዳይኦክሳይድ ይልቅ ወደ ካርቦን ሞኖክሳይድ ብቻ ሊደርስ ይችላል፣ ስለዚህ ምርቶቹ ይለያያሉ አቶሞች ግን አሁንም ይጠበቃሉ።",
       "marking": [
         "በሁለቱም በኩል እያንዳንዳቸው ንጥረ ነገሮች ተመሳሳይ ቁጥር ያላቸው ሚዛናዊ የሆነ እኩልነት ይሰጣል።",
         "ምርቶቹ ምን ያህል ኦክስጅን እንደሚገኙ ይገልጻል።",
@@ -351,21 +351,21 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "ለ OpenMind የተጻፈ።",
       "reproduction": "none",
-      "note": "All explanations, examples, practice and assessments in this lesson are original to OpenMind."
+      "note": "በዚህ ትምህርት ውስጥ ያሉት ሁሉም ማብራሪያዎች፣ ምሳሌዎች፣ ልምምዶችና ግምገማዎች የ OpenMind ዋና ሥራዎች ናቸው።"
     },
     {
       "sourceId": "gcse-chemistry-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE chemistry subject content for quantitative chemistry.",
+      "attribution": "ወሰን የተጠቀሰው ከታተመው የ GCSE ኬሚስትሪ ትምህርት ይዘት ጋር በቁጥራዊ ኬሚስትሪ በተጣጣመ ነው።",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "OpenMind የሥርዓተ ትምህርት ቡድን",
       "role": "instructional author",
       "authoredAt": "2026-11-04",
       "method": "ai-assisted-then-edited"

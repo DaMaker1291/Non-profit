@@ -7,7 +7,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   subject: "physics",
   curriculum: {
     reference: "Física (GCSE), energía: trabajo, potencia y rendimiento",
-    level: "Key Stage 4 (Educación Secundaria Obligatoria)",
+    level: "Etapa clave 4 (Educación Secundaria Obligatoria)",
     note:
       "El alcance se cita a partir del contenido curricular publicado de Física (GCSE) sobre trabajo, potencia y rendimiento. Los ejemplos de elevación y de máquinas son originales.",
   },
@@ -303,7 +303,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       id: "r3",
       kind: "physics.units",
       body:
-        "W es el trabajo en J; P es la potencia en W; F es la fuerza en N; s es la distancia en m; t es el tiempo en s. La clave muestra esas unidades en W = Fs y en P = W/t.",
+        "W es trabajo en J; P es potencia en W; F es fuerza en N; s es distancia en m; t es tiempo en s. La clave muestra esas unidades en las fórmulas.",
       notation: "W: J · P: W · F: N · s: m · t: s",
       caption:
         "Un julio es un newton metro, y un vatio es un julio por segundo. Dividir julios entre segundos da vatios; multiplicar newtons por metros da julios.",
@@ -472,6 +472,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "0.75",
           "75%",
           "0.75 (75%)",
+          "0.75, which is below 1",
+          "0.75 (below 1)",
+          "75%, below 1",
         ],
       },
     },
@@ -575,7 +578,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Equipo curricular de OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

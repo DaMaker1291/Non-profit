@@ -67,7 +67,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
     {
       heading: "Daidaito ma'auni ne, kuma kowane mataki dole ne ya kiyaye shi",
       paragraphs: [
-        "3x + 5 magana ce (expression). Magana ba ta da alamar daidai. An gina ta daga x a matakai biyu. Da farko a ninka x da 3. Sai a ƙara 5. Daidaiton 3x + 5 = 20 yana cewa sakamakon 20 ne. Don samun x, koma hanya ta baya. Aikin da yake warware wani aiki shine aikin juyawa (inverse). Cire 5 da aka ƙara. Sai ka juya ninkawa da 3. Kowane mataki yana aiki a kan dukan gefe ɗaya. Ba alama ce ke tsalle ta haye alamar daidai ba. Debe 5 daga gefen hagu kawai, sai darajar gefen nan ta canza. Daidaiton ya lalace.",
+        "3x + 5 magana ce. Magana ba ta da alamar daidai. An gina ta daga x a matakai biyu. Da farko a ninka x da 3. Sai a ƙara 5. Daidaiton 3x + 5 = 20 yana cewa sakamakon 20 ne. Don samun x, koma hanya ta baya. Aikin da yake warware wani aiki shine aikin juyawa. Cire 5 da aka ƙara. Sai ka juya ninkawa da 3. Kowane mataki yana aiki a kan dukan gefe ɗaya. Ba alama ce ke tsalle ta haye alamar daidai ba. Debe 5 daga gefen hagu kawai, sai darajar gefen nan ta canza. Daidaiton ya lalace.",
         "Daidaito yana cewa maganganu biyu daidai suke. Don haka aikin nan ɗin yana a kan gefe biyu. Ƙara 7 a gefe biyu na 4x − 7 = 17. Za ka sami 4x = 24. Gefe biyu har yanzu daidai suke, domin duka sun ƙaru da adadi ɗaya. Raba gefe biyu da 4. Za ka sami x = 6. Wannan ba jerin dokoki ba ne. Yana nuna yadda ma'auni yake aiki. Yana aiki ga ƙarawa da ɗebewa. Yana kuma aiki ga ninkawa da rabawa. Lambar da za ka raba da ita ba za ta zama sifili ba.",
       ],
     },
@@ -407,7 +407,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Ƙungiyar tsarin karatun OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-08",
       method: "ai-assisted-then-edited",

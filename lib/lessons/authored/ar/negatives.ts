@@ -161,7 +161,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
       id: "r4",
       kind: "maths.expression",
       body: "المقام المشترك يحول الكسرين إلى اثني عشر: سالب ثلثين يساوي سالب ثمانية أثني عشر، وسالب ثلاثة أرباع يساوي سالب تسعة أثني عشر. ويوضح المستقيم أن سالب تسعة أثني عشر أبعد إلى اليسار، لذا سالب ثلاثة أرباع أصغر.",
-      notation: "−2/3 = −8/12   −3/4 = −9/12   so −3/4 < −2/3",
+      notation: "−2/3 = −8/12   −3/4 = −9/12   إذن −3/4 < −2/3",
       caption:
         "كلتا القيمتين إلى يسار الصفر. سالب تسعة أثني عشر أبعد إلى اليسار من سالب ثمانية أثني عشر، فهو العدد الأصغر.",
     },
@@ -672,7 +672,7 @@ export const ARABIC_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "فريق مناهج OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-04",
       method: "ai-assisted-then-edited",

@@ -235,7 +235,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "id": "m3",
       "belief": "2a³ = (2a)³, vì lũy thừa áp dụng cho toàn bộ số hạng.",
       "whyItFails": "Nguồn chỉ thuộc về số được ghi trên đó. Trong 2a³ cơ số là a. Hệ số 2 nằm ngoài lũy thừa. Trong (2a)³, dấu ngoặc làm cho 2a trở thành cơ số. Vì vậy, 2 cũng được lập phương. Với a = 2, 2a³ là 2 × 8 = 16. Và (2a)³ là 4³ = 64.",
-      "correction": "Viết dấu ngoặc bất cứ khi nào hệ số nằm trong lũy ​​thừa. Đọc 2a³ dưới dạng 2 × a³. Đọc (2a)³ as 2³ × a³ = 8a³. Đưa một giá trị vào sẽ hiển thị sự khác biệt cùng một lúc.",
+      "correction": "Viết dấu ngoặc bất cứ khi nào hệ số nằm trong lũy ​​thừa. Đọc 2a³ dưới dạng 2 × a³. Đọc (2a)³ thành 2³ × a³ = 8a³. Đưa một giá trị vào sẽ hiển thị sự khác biệt cùng một lúc.",
       "contrast": {
         "wrong": "2a³ = (2a)³ = 8a³",
         "right": "2a³ = 2 × a³, trong khi (2a)³ = 8a³"
@@ -389,21 +389,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, examples, practice, assessment and the rumour-spreading transfer are original to OpenMind."
+      "note": "Tất cả phần giải thích, ví dụ, luyện tập, đánh giá và bài chuyển giao về lan truyền tin đồn do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-mathematics-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against the published GCSE mathematics subject content for number: integer and fractional indices.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Toán GCSE đã công bố cho phần số: chỉ số nguyên và chỉ số phân số.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-09",
       "method": "ai-assisted-then-edited"

@@ -25,13 +25,13 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     },
     {
       statement:
-        "Panua jozi ya mabano. Tengeneza zao zote nne. Kusanya mihula ya kuvuka (cross terms). Onyesha kizidishi cha kati kinatoka wapi.",
+        "Panua jozi ya mabano. Tengeneza zao zote nne. Kusanya mihula ya kuvuka. Onyesha kizidishi cha kati kinatoka wapi.",
       evidence:
         "Mwanafunzi anapanua (x + 3)(x + 2) kupata x² + 5x + 6, anatambua x², 2x, 3x na 6 kama zao nne tofauti, na anaeleza kwamba 5 ni jumla ya vizidishi viwili vya mihula ya kuvuka.",
     },
     {
       statement:
-        "Tenganisha semi ya mraba kwa vigawo (factorise) ikiwa na kizidishi cha kwanza cha 1. Tafuta namba mbili. Lazima zizidishe kupata namba isiyobadilika. Lazima zijumlishe kupata kizidishi cha kati.",
+        "Tenganisha semi ya mraba kwa vigawo ikiwa na kizidishi cha kwanza cha 1. Tafuta namba mbili. Lazima zizidishe kupata namba isiyobadilika. Lazima zijumlishe kupata kizidishi cha kati.",
       evidence:
         "Mwanafunzi anatenganisha x² + 7x + 12 kama (x + 3)(x + 4), anaonyesha kwamba 3 × 4 = 12 na 3 + 4 = 7, na anakataa (x + 2)(x + 6) kwa sababu muhula wake wa kati ungekuwa 8x.",
     },
@@ -74,7 +74,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     hook:
       "Bustani ina urefu wa x + 3 mita na upana wa x + 2 mita. Sehemu ya x imewekwa alama mahali pamoja kwa kila upande. Mistari huunganisha alama hizo, hivyo bustani inagawanyika kuwa mistatili minne midogo. Mmoja ni mraba wenye eneo x². Miwili ni mistari yenye eneo 2x na 3x. Mmoja ni kona yenye eneo 6. Eneo lote ni x² + 5x + 6. 5x si kanuni iliyotungwa na mtu. Ni mistari miwili iliyosimama bega kwa bega.",
     why:
-      "Kupanua mabano mara nyingi hufundishwa kama wimbo. Kwanza, nje, ndani, mwisho. Wimbo unaweza kutoa alama sahihi. Lakini mwanafunzi anaweza kukosa kujua kwa nini muhula wa kati upo. Ndiyo sababu x² + 6 ni jibu lisilo sahihi linalojirudia. Kielelezo cha eneo huonyesha vipande vinavyokosekana. Kutenganisha kwa vigawo (factorise) basi huwa utafutaji wa urefu wa pande zilizotengeneza maeneo hayo manne. Kielelezo kile kile husaidia na semi za mraba. Husaidia na kukamilisha mraba. Husaidia na tofauti ya miraba miwili. Kwa hiyo jitihada hii hurudia faida mara kadhaa.",
+      "Kupanua mabano mara nyingi hufundishwa kama wimbo. Kwanza, nje, ndani, mwisho. Wimbo unaweza kutoa alama sahihi. Lakini mwanafunzi anaweza kukosa kujua kwa nini muhula wa kati upo. Ndiyo sababu x² + 6 ni jibu lisilo sahihi linalojirudia. Kielelezo cha eneo huonyesha vipande vinavyokosekana. Kutenganisha kwa vigawo basi huwa utafutaji wa urefu wa pande zilizotengeneza maeneo hayo manne. Kielelezo kile kile husaidia na semi za mraba. Husaidia na kukamilisha mraba. Husaidia na tofauti ya miraba miwili. Kwa hiyo jitihada hii hurudia faida mara kadhaa.",
   },
 
   explanation: [
@@ -89,15 +89,15 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Mabano mawili hutoa zao nne. Mbili ni vipande vya kuvuka.",
       paragraphs: [
-        "(x + 3)(x + 2) ni eneo la mstatili. Urefu wake na upana wake kila mmoja umegawanywa kuwa sehemu mbili. Mistatili minne midogo ina maeneo x², 2x, 3x na 6. Wa kwanza unatoka kwa x mara x. Miwili inayofuata ni zao za kuvuka (cross products): x mara 2, na 3 mara x. Wa mwisho ni 3 mara 2. Kupanua kunamaanisha kuandika maeneo yote manne. Kisha kukusanya yale mawili ambayo ni mihula inayofanana. 2x + 3x = 5x.",
-        "Kwa hiyo kizidishi 5 si 3 + 2 iliyochaguliwa kwa bahati. Ni jumla ya namba mbili ambazo kila moja inazidisha x mara moja. Katika (x + 3)(x + 2) namba hizo ni 3 na 2. Katika (x + 7)(x + 1) ni 7 na 1. Muhula wa kati ni 8x. Namba isiyobadilika (constant) daima ni zao la namba hizo mbili. Kizidishi cha kati daima ni jumla yao. Kuona kazi zote mbili kwa wakati mmoja hufanya kutenganisha kwa vigawo iwezekane baadaye.",
+        "(x + 3)(x + 2) ni eneo la mstatili. Urefu wake na upana wake kila mmoja umegawanywa kuwa sehemu mbili. Mistatili minne midogo ina maeneo x², 2x, 3x na 6. Wa kwanza unatoka kwa x mara x. Miwili inayofuata ni zao za kuvuka: x mara 2, na 3 mara x. Wa mwisho ni 3 mara 2. Kupanua kunamaanisha kuandika maeneo yote manne. Kisha kukusanya yale mawili ambayo ni mihula inayofanana. 2x + 3x = 5x.",
+        "Kwa hiyo kizidishi 5 si 3 + 2 iliyochaguliwa kwa bahati. Ni jumla ya namba mbili ambazo kila moja inazidisha x mara moja. Katika (x + 3)(x + 2) namba hizo ni 3 na 2. Katika (x + 7)(x + 1) ni 7 na 1. Muhula wa kati ni 8x. Namba isiyobadilika daima ni zao la namba hizo mbili. Kizidishi cha kati daima ni jumla yao. Kuona kazi zote mbili kwa wakati mmoja hufanya kutenganisha kwa vigawo iwezekane baadaye.",
         "Ishara ni sehemu ya muhula unaoifuata. Chukua (x − 3)(x + 2). Mabano ya pili hutoa +2x. Ya kwanza hutoa −3x na −6. Mihula ya kuvuka ni +2x na −3x, ambayo inajumlisha kuwa −x. Namba isiyobadilika ni −6. Kwa hiyo upanuzi ni x² − x − 6. Ileya kutoa kabla ya 3 haipotei muhula unapokutana na x. Inabadilisha ishara ya zao lote hilo.",
       ],
     },
     {
       heading: "Kutenganisha kwa vigawo husoma mstatili ule ule kutoka eneo lake",
       paragraphs: [
-        "Kutenganisha x² + 5x + 6 kwa vigawo (factorise) huuliza swali. Ni namba zipi mbili zilizoweza kutengeneza namba isiyobadilika na kizidishi cha kati? Namba isiyobadilika 6 ni zao la namba hizo mbili. Kizidishi cha kati 5 ni jumla yao. Jozi 2 na 3 inakidhi masharti yote mawili. 2 × 3 = 6 na 2 + 3 = 5. Kwa hiyo usemi ni (x + 2)(x + 3). Mpangilio wa mabano haujalishi. Kuzidisha kunabadilishana mpangilio. Lakini namba zote mbili lazima zikidhi masharti yote mawili.",
+        "Kutenganisha x² + 5x + 6 kwa vigawo huuliza swali. Ni namba zipi mbili zilizoweza kutengeneza namba isiyobadilika na kizidishi cha kati? Namba isiyobadilika 6 ni zao la namba hizo mbili. Kizidishi cha kati 5 ni jumla yao. Jozi 2 na 3 inakidhi masharti yote mawili. 2 × 3 = 6 na 2 + 3 = 5. Kwa hiyo usemi ni (x + 2)(x + 3). Mpangilio wa mabano haujalishi. Kuzidisha kunabadilishana mpangilio. Lakini namba zote mbili lazima zikidhi masharti yote mawili.",
         "Jozi inayokidhi sharti moja tu si kutenganisha kwa vigawo. Jozi 1 na 6 inazidisha kupata 6. Inajumlisha kupata 7, si 5. Kwa hiyo (x + 1)(x + 6) hupanuka kuwa x² + 7x + 6. Hiyo si usemi tulioanza nao. Kizidishi cha kati ni kigezo cha pili. Pia ni kigezo kinachosahaulika mara nyingi. Kupanua jibu linalowezekana tena ndiyo ukaguzi wa kuaminika. Ikiwa usemi wa awali unarudi, vigawo ni sahihi.",
         "Ishara hupunguza utafutaji. Namba isiyobadilika chanya inamaanisha namba mbili zina ishara moja. Jumla yao basi ina ishara hiyo hiyo. Namba isiyobadilika hasi inamaanisha namba mbili zina ishara tofauti. Kizidishi cha kati basi husema ishara ipi ina ukubwa mkubwa. Chukua x² − x − 6. Zao ni hasi na jumla ni hasi. Kwa hiyo namba hasi ina ukubwa mkubwa. −3 na +2 hutoa −6 na −1. Hivyo (x − 3)(x + 2).",
       ],
@@ -228,7 +228,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         {
           move: "Ona 16x² kama mraba wa 4x. Ona 25 kama mraba wa 5.",
           why:
-            "Mfumo wa tofauti ya miraba miwili unahitaji muhula wote kuwa miraba kamili (perfect squares). Ndipo tu vigawo vinaweza kuandikwa.",
+            "Mfumo wa tofauti ya miraba miwili unahitaji muhula wote kuwa miraba kamili. Ndipo tu vigawo vinaweza kuandikwa.",
         },
         {
           move: "Andika vigawo na mihula hiyo hiyo miwili. Mabano moja lina jumlisha, lingine linatoa: (4x + 5)(4x − 5).",
@@ -458,7 +458,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-11",
       method: "ai-assisted-then-edited",

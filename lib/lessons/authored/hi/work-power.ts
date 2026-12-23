@@ -421,6 +421,9 @@ export const HINDI_LESSON: AuthoredLesson = {
       ],
       check: {
         accepted: [
+          "0.75, which is below 1",
+          "0.75 (below 1)",
+          "75%, below 1",
           "0.75, जो 1 से कम है",
           "0.75 (1 से कम)",
           "75%, 1 से कम",
@@ -517,7 +520,7 @@ export const HINDI_LESSON: AuthoredLesson = {
   ],
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "OpenMind पाठ्यक्रम टीम",
       role: "instructional author",
       authoredAt: "2026-11-12",
       method: "ai-assisted-then-edited",

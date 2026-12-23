@@ -457,21 +457,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "sourceId": "openmind-authored",
       "basis": "openmind-authored",
       "licence": "OpenMind internal",
-      "attribution": "Written for OpenMind.",
+      "attribution": "Được viết cho OpenMind.",
       "reproduction": "none",
-      "note": "All explanations, calculations, practice items, assessments and the calcium carbonate transfer are original to OpenMind."
+      "note": "Tất cả phần giải thích, tính toán, bài luyện tập, đánh giá và bài chuyển giao canxi cacbonat do OpenMind biên soạn."
     },
     {
       "sourceId": "gcse-chemistry-subject-content",
       "basis": "curriculum-citation",
       "licence": "official-reference",
-      "attribution": "Scope cited against published GCSE chemistry subject content for quantitative chemistry and the mole.",
+      "attribution": "Phạm vi được trích dẫn theo nội dung môn Hóa học GCSE đã công bố cho hóa học định lượng và mol.",
       "reproduction": "none"
     }
   ],
   "authors": [
     {
-      "author": "OpenMind curriculum team",
+      "author": "Đội ngũ chương trình giảng dạy OpenMind",
       "role": "instructional author",
       "authoredAt": "2026-11-10",
       "method": "ai-assisted-then-edited"

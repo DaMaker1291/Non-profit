@@ -65,7 +65,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "La précision est la valeur positionnelle à laquelle on arrondit. Arrondir 4,782 à la centaine près signifie que le résultat doit être un multiple de 100, de sorte que la colonne des centaines est la dernière colonne conservée. Le nombre se situe entre 4,700 et 4,800. Seul le chiffre situé immédiatement à droite de la précision détermine quel voisin est le plus proche : ici, le chiffre des dizaines est 8.",
+          "La précision est la valeur positionnelle à laquelle on arrondit. Arrondir 4,782 à la centaine près signifie que le résultat doit être un multiple de 100, de sorte que la colonne des centaines est la dernière colonne conservée. Le nombre se situe entre 4,700 et 4,800. Pour arrondir au plus près, seul le chiffre situé immédiatement à droite de la précision détermine quel voisin est le plus proche : ici, le chiffre des dizaines est 8.",
           "Un chiffre déterminant de 5 ou plus arrondit le chiffre conservé vers le haut ; de 0 à 4, il le laisse tel quel. Tous les chiffres plus à droite sont éliminés sans affecter le choix. Cela fonctionne à toutes les précisions : pour deux décimales, on lit la troisième décimale ; pour la dizaine près, on lit le chiffre des unités."
         ],
         "keyTerms": [

@@ -9,8 +9,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   subject: "maths",
   curriculum: {
     reference:
-      "Hisabati ya GCSE, aljebra na grafu: ratibu (coordinates) katika robo zote nne, grafu za mistari iliyonyooka, na makutano ya mistari miwili",
-    level: "Hatua muhimu 3 hadi GCSE Foundation",
+      "Hisabati ya GCSE, aljebra na grafu: ratibu katika robo zote nne, grafu za mistari iliyonyooka, na makutano ya mistari miwili",
+    level: "Hatua muhimu 3 hadi GCSE ya Msingi",
     note:
       "Wigo umetajwa dhidi ya maudhui rasmi ya hisabati ya GCSE yaliyochapishwa. Hakuna maandishi ya muhtasari, kitabu au somo la kibiashara yanayonakiliwa.",
   },
@@ -19,9 +19,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
   objectives: [
     {
       statement:
-        "Panga na usome jozi iliyopangwa katika robo yoyote ya nne ya mfumo wa ratibu (four quadrants). Hii inajumuisha ratibu hasi. Eleza kwa nini mpangilio wa namba mbili ni sehemu ya anwani.",
+        "Panga na usome jozi iliyopangwa katika robo yoyote ya nne ya mfumo wa ratibu. Hii inajumuisha ratibu hasi. Eleza kwa nini mpangilio wa namba mbili ni sehemu ya anwani.",
       evidence:
-        "Mwanafunzi huweka (3, -2) sehemu tatu kulia na mbili chini, huitofautisha na (-3, 2) na (2, 3), hutaja robo (quadrant), na husema kwamba ratibu ya sifuri inamaanisha hakuna mwendo kwenye shoka hilo.",
+        "Mwanafunzi huweka (3, -2) sehemu tatu kulia na mbili chini, huitofautisha na (-3, 2) na (2, 3), hutaja robo, na husema kwamba ratibu ya sifuri inamaanisha hakuna mwendo kwenye shoka hilo.",
     },
     {
       statement:
@@ -68,7 +68,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Jozi ni safari: mlalo kwanza, kisha juu",
       paragraphs: [
-        "Namba ya kwanza katika (x, y) ni ratibu ya mlalo. Ya pili ni ya wima. Anza kwenye kipenyo cha shoka (origin) (0, 0). Kisha (3, -2) inamaanisha sogea sehemu tatu kulia na mbili chini. Mpangilio hufuata alfabeti: x kabla ya y. Pia hufuata namna rejea ya ramani hutamkwa. Mashariki huja kabla ya kaskazini. Kwenye ukanda huja kabla ya kupanda ngazi. Shoka mbili hugawanya ubapa kuwa robo nne (quadrants). Kwenye juu-kulia, ratibu zote mbili ni chanya. Kwenye juu-kushoto, x ni hasi na y ni chanya. Kwenye chini-kushoto, zote ni hasi. Kwenye chini-kulia, x ni chanya na y ni hasi.",
+        "Namba ya kwanza katika (x, y) ni ratibu ya mlalo. Ya pili ni ya wima. Anza kwenye kipenyo cha shoka (0, 0). Kisha (3, -2) inamaanisha sogea sehemu tatu kulia na mbili chini. Mpangilio hufuata alfabeti: x kabla ya y. Pia hufuata namna rejea ya ramani hutamkwa. Mashariki huja kabla ya kaskazini. Kwenye ukanda huja kabla ya kupanda ngazi. Shoka mbili hugawanya ubapa kuwa robo nne. Kwenye juu-kulia, ratibu zote mbili ni chanya. Kwenye juu-kushoto, x ni hasi na y ni chanya. Kwenye chini-kushoto, zote ni hasi. Kwenye chini-kulia, x ni chanya na y ni hasi.",
         "Ratibu ya sifuri ni taarifa, si namba inayokosekana. (0, 3) inamaanisha hakuna mwendo wa mlalo kabisa. Kwa hiyo pointi iko kwenye shoka la wima, tatu juu. (4, 0) inamaanisha hakuna mwendo wa wima, kwa hiyo iko kwenye shoka la mlalo, nne kulia. Ndiyo sababu shoka ni mistari x = 0 na y = 0. Kubadilishana namba mbili huakisi pointi kwenye mstari y = x. (2, 5) ni mbili kulia na tano juu. (5, 2) ni tano kulia na mbili juu. Ni maeneo tofauti, isipokuwa namba mbili ziwe sawa. Mteremko au umbali unaosomwa kutoka namba isiyo sahihi pia utakuwa sahihi.",
       ],
     },
@@ -76,7 +76,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
       heading: "Mlinganyo ni kanuni ya pointi zinazomhusu",
       paragraphs: [
         "y = 2x + 1 haitaji picha. Inasema uhusiano. Chagua x, izidishishe mara mbili, jumlisha moja. Jibu ni y inayomhusu. Chagua x = -1, 0, 1 na 2. Kisha y = -1, 1, 3 na 5. Kwa hiyo jozi zote nne zinakidhi kanuni. Ni (-1, -1), (0, 1), (1, 3) na (2, 5). Panga jozi hizo na uziunganishe. Unapata mstari ulionyooka. Unyofu ni ukweli kuhusu kanuni. Kila hatua ya 1 katika x huongeza 2 isiyobadilika katika y. Mstari uliopinda kupitia pointi kutoka kanuni ya mstari unaonyesha kosa la hesabu kwenye jedwali. Si ugunduzi kuhusu kanuni.",
-        "Pointi iko kwenye mstari hasa wakati ratibu zake mbili zinakidhi mlinganyo. Jaribu (2, 4). Badilisha x = 2: 2(2) + 1 = 5. y ya pointi ni 4. Kwa hiyo (2, 4) haiko kwenye mstari. Iko sehemu moja chini ya (2, 5). Ukaguzi si hiari. Grafu inayosomwa kwa macho inaweza kuwa mraba mmoja nje. Jedwali linaweza kuwa na kosa, na picha basi huchora kosa hilo kwa uaminifu. Makutano na shoka la wima (intercept) ni pointi ambapo x = 0. Hapa ni (0, 1). Mstari huvuka shoka la mlalo ambapo y = 0. Tafuta hilo kwa kutatua 2x + 1 = 0. Usilisome kutoka jedwali.",
+        "Pointi iko kwenye mstari hasa wakati ratibu zake mbili zinakidhi mlinganyo. Jaribu (2, 4). Badilisha x = 2: 2(2) + 1 = 5. y ya pointi ni 4. Kwa hiyo (2, 4) haiko kwenye mstari. Iko sehemu moja chini ya (2, 5). Ukaguzi si hiari. Grafu inayosomwa kwa macho inaweza kuwa mraba mmoja nje. Jedwali linaweza kuwa na kosa, na picha basi huchora kosa hilo kwa uaminifu. Makutano na shoka la wima ni pointi ambapo x = 0. Hapa ni (0, 1). Mstari huvuka shoka la mlalo ambapo y = 0. Tafuta hilo kwa kutatua 2x + 1 = 0. Usilisome kutoka jedwali.",
       ],
     },
     {
@@ -89,7 +89,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
     {
       heading: "Makutano ni jozi inayokidhi kanuni zote mbili",
       paragraphs: [
-        "Mahali mistari miwili inakutana, pointi ile ile iko kwenye yote miwili. Kwa hiyo ratibu zake zinakidhi milinganyo yote miwili kwa wakati mmoja. Tuseme y = x + 3 na y = 2x + 1 zinakutana. Basi kwenye makutano x + 3 = 2x + 1. Hiyo hutoa x = 2, na kisha y = 5. Pointi (2, 5) inakidhi kanuni ya kwanza, kwa sababu 5 = 2 + 3. Inakidhi ya pili, kwa sababu 5 = 2(2) + 1. Hiyo ndiyo maana ya kutatua milinganyo ya pande mbili (simultaneous equations). Grafu ni picha ya jibu. Si njia tofauti.",
+        "Mahali mistari miwili inakutana, pointi ile ile iko kwenye yote miwili. Kwa hiyo ratibu zake zinakidhi milinganyo yote miwili kwa wakati mmoja. Tuseme y = x + 3 na y = 2x + 1 zinakutana. Basi kwenye makutano x + 3 = 2x + 1. Hiyo hutoa x = 2, na kisha y = 5. Pointi (2, 5) inakidhi kanuni ya kwanza, kwa sababu 5 = 2 + 3. Inakidhi ya pili, kwa sababu 5 = 2(2) + 1. Hiyo ndiyo maana ya kutatua milinganyo ya pande mbili. Grafu ni picha ya jibu. Si njia tofauti.",
         "Grafu ni mwaminifu kama shoka zake. Tuseme kipimo cha mlalo na cha wima vinatofautiana. Basi mstari wenye mteremko 1 unaweza kuonekana mkali kuliko mstari wenye mteremko 2. Pembe zinazosomwa kutoka picha haziaminiki. Ratibu zinazosomwa dhidi ya lebo bado zinamini. Taja shoka daima. Kagua kipimo kabla ya kueleza umbo. Ukaguzi wa hesabu hutatua madai kuhusu pointi, mstari au makutano. Badilisha namba na ulinganishe. Hiyo hufanya kazi bila kujali picha inaonyesha nini.",
       ],
     },
@@ -450,7 +450,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
 
   authors: [
     {
-      author: "OpenMind curriculum team",
+      author: "Timu ya mtaala ya OpenMind",
       role: "instructional author",
       authoredAt: "2026-11-09",
       method: "ai-assisted-then-edited",

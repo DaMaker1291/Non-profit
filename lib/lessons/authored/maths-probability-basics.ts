@@ -524,13 +524,13 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
     {
       id: "a2",
       kind: "short-answer",
-      prompt: "A bag has 5 red and 3 green counters. What is P(not red)?",
-      modelAnswer: "3/8",
+      prompt: "A bag has 4 red and 7 green counters. What is P(not red)?",
+      modelAnswer: "7/11",
       marking: [
-        "Counts 8 counters in total.",
-        "Uses the complement or the 3 green counters: 1 − 5/8 = 3/8.",
+        "Counts 11 counters in total.",
+        "Uses the complement or the 7 green counters: 1 − 4/11 = 7/11.",
       ],
-      check: { accepted: ["3/8", "0.375", "37.5%", "3/8ths"] },
+      check: { accepted: ["7/11", "14/22", "0.636", "0.6364", "63.6%", "7/11ths"] },
     },
     {
       id: "a3",
@@ -560,13 +560,13 @@ export const MATHS_PROBABILITY_BASICS: AuthoredLesson = {
       id: "a5",
       kind: "short-answer",
       prompt:
-        "In a group of 30 students, 18 like football, 12 like tennis and 6 like both. What is the probability that a student chosen at random likes neither?",
-      modelAnswer: "1/5",
+        "In a group of 50 students, 30 like tea, 22 like coffee and 10 like both. What is the probability that a student chosen at random likes neither?",
+      modelAnswer: "4/25",
       marking: [
-        "Finds the union: 18 + 12 − 6 = 24 like at least one sport.",
-        "Takes the complement: (30 − 24)/30 = 6/30 = 1/5.",
+        "Finds the union: 30 + 22 − 10 = 42 like at least one drink.",
+        "Takes the complement: (50 − 42)/50 = 8/50 = 4/25.",
       ],
-      check: { accepted: ["1/5", "0.2", "20%", "6/30"] },
+      check: { accepted: ["4/25", "8/50", "0.16", "16%", "16/100"] },
     },
   ],
 
