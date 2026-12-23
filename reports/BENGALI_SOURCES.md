@@ -302,3 +302,12 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s4: `চক্রাকার চতুর্ভুজ`, `বিপরীত কোণ`, `জোড়া`
 - circle-theorems s5: `স্পর্শক`, `যোগাযোগের বিন্দ`, `লম্ব`, `ব্যাসার্ধ`
 - circle-theorems s6: `ব্যাসার্ধ`, `সমদ্বিবাহু`, `চক্রীয় চত`, `কারণ`
+
+## Machine-draft key terms added for review (biodiversity, 23 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lesson. They still need a native teacher check.
+
+- biodiversity s1: `বৈচিত্র্য`, `প্রজাতির সমৃদ্ধি`, `সমানতা`, `বাস্তুতন্ত্রের বৈচিত্র্য`
+- biodiversity s2: `প্রতিক্রিয়া বৈচিত্র্য`, `কার্যকরী অপ্রয়োজনীয়তা`, `পরিষেবা`
+- biodiversity s3: `কোয়াড্রেট`, `এলোমেলো নমুনা`, `ঘনত্ব`
+- biodiversity s4: `বাসস্থান`, `ইউট্রোফিকেশন`, `আক্রমণাত্মক প্রজাতি`, `করিডোর`

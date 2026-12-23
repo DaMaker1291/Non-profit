@@ -288,3 +288,12 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s4: `Mzunguko wa pembe nne`, `pembe zake za kinyume`, `jozi`
 - circle-theorems s5: `tanjenti`, `perpendicular kwa tangent`, `perpendicular`, `radius`
 - circle-theorems s6: `radius`, `isosceles`, `cyclic quadrilateral`, `sababu`
+
+## Machine-draft key terms added for review (biodiversity, 23 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lesson. They still need a native teacher check.
+
+- biodiversity s1: `utofauti`, `utajiri`, `usawa`, `utofauti`
+- biodiversity s2: `utofauti`, `upungufu wa kazi`, `huduma`
+- biodiversity s3: `quadrat`, `nasibu`, `msongamano`
+- biodiversity s4: `makazi`, `eutrophication`, `vamizi`, `ukanda`

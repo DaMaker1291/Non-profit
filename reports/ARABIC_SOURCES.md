@@ -177,3 +177,12 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s4: `الشكل الرباعي الدائري`, `زاويتين متقابلتين`, `الزوج`
 - circle-theorems s5: `المماس`, `نقطة الاتصال`, `عمودي`, `نصف القطر`
 - circle-theorems s6: `نصف قطر`, `متساوي الساقين`, `رباعي دائري`, `السبب`
+
+## Machine-draft key terms added for review (biodiversity, 23 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lesson. They still need a native teacher check.
+
+- biodiversity s1: `التنوع الجيني`, `ثراء الأنواع`, `التكافؤ`, `تنوع النظام البيئي`
+- biodiversity s2: `تنوع`, `التكرار الوظيفي`, `خدمات النظام البيئي`
+- biodiversity s3: `رباعي`, `أخذ العينات العشوائية`, `كثافة`
+- biodiversity s4: `فقدان الموائل`, `التخثث`, `الأنواع الغازية`, `ممر`

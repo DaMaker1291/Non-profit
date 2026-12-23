@@ -15,6 +15,7 @@ import { VIETNAMESE_LESSON as Proportion_L, VIETNAMESE_TITLE as Proportion_L_TIT
 import { VIETNAMESE_LESSON as Ratio_L, VIETNAMESE_TITLE as Ratio_L_TITLE } from "./ratio";
 import { VIETNAMESE_LESSON as Division_L, VIETNAMESE_TITLE as Division_L_TITLE } from "./division";
 import { VIETNAMESE_LESSON as Sequences_L, VIETNAMESE_TITLE as Sequences_L_TITLE } from "./sequences";
+import { VIETNAMESE_LESSON as Biodiversity_L, VIETNAMESE_TITLE as Biodiversity_L_TITLE } from "./biodiversity";
 
 // Added lesson translations (round 3). Each file is a machine draft in the language of
 // its folder. No native teacher has reviewed them.
@@ -35,6 +36,7 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Trig_Ratios_L,
   Trig_Identity_L,
   Circle_Theorems_L,
+  Biodiversity_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {
@@ -53,4 +55,5 @@ export const R10_TITLES: Readonly<Record<string, string>> = {
   "trig-ratios": Trig_Ratios_L_TITLE,
   "trig-identity": Trig_Identity_L_TITLE,
   "circle-theorems": Circle_Theorems_L_TITLE,
+  "biodiversity": Biodiversity_L_TITLE,
 };

@@ -244,3 +244,12 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s4: `चक्रीय चतुर्भुज`, `विपरीत कोण`, `युग्म`
 - circle-theorems s5: `स्पर्शरेखा`, `संपर्क बिंदु`, `लंबवत`, `त्रिज्या`
 - circle-theorems s6: `त्रिज्या`, `समद्विबाहु`, `चक्रीय चतुर्भुज`, `कारण`
+
+## Machine-draft key terms added for review (biodiversity, 23 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lesson. They still need a native teacher check.
+
+- biodiversity s1: `आनुवंशिक विविधता`, `प्रजाति समृद्धि`, `समरूपता`, `पारिस्थितिकी तंत्र विविधता`
+- biodiversity s2: `प्रतिक्रिया`, `कार्यात्मक अतिरेक`, `तंत्र`
+- biodiversity s3: `क्वाड`, `यादृच्छिक नमूनाकरण`, `घनत्व`
+- biodiversity s4: `पर्यावास का नुकसान`, `यूट्रोफिकेशन`, `आक्रामक`, `गलियारा`

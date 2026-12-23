@@ -278,3 +278,12 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s4: `cuadrilátero cíclico`, `ángulos opuestos`, `par`
 - circle-theorems s5: `tangente`, `punto de contacto`, `perpendicular`, `radio`
 - circle-theorems s6: `radio`, `isósceles`, `cuadrilátero cíclico`, `razón`
+
+## Machine-draft key terms added for review (biodiversity, 23 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lesson. They still need a native teacher check.
+
+- biodiversity s1: `diversidad genética`, `riqueza de especies`, `uniformidad`, `diversidad de ecosistemas`
+- biodiversity s2: `diversidad`, `redundancia funcional`, `servicios ecosistémicos`
+- biodiversity s3: `cuadrantes`, `muestreo aleatorio`, `densidad`
+- biodiversity s4: `pérdida de hábitat`, `eutrofización`, `especies invasoras`, `corredor`

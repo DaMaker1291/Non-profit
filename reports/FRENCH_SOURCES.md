@@ -308,3 +308,12 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s4: `quadrilatère cyclique`, `angles opposés`, `paire`
 - circle-theorems s5: `tangente`, `point de contact`, `perpendiculaire`, `rayon`
 - circle-theorems s6: `rayon`, `isocèle`, `quadrilatère cyclique`, `raison`
+
+## Machine-draft key terms added for review (biodiversity, 23 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lesson. They still need a native teacher check.
+
+- biodiversity s1: `diversité génétique`, `richesse`, `uniformité`, `diversité des écosystèmes`
+- biodiversity s2: `diversité`, `redondance fonctionnelle`, `services écosystémiques`
+- biodiversity s3: `quadrat`, `échantillonnage aléatoire`, `densité`
+- biodiversity s4: `perte`, `eutrophisation`, `espèces envahissantes`, `corridor`

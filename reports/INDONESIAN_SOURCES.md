@@ -235,3 +235,12 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s4: `segiempat siklik`, `sudut yang berhadapan`, `pasangan`
 - circle-theorems s5: `garis singgung`, `titik singgung`, `tegak lurus`, `radius`
 - circle-theorems s6: `radius`, `sama kaki`, `segiempat siklik`, `alasan`
+
+## Machine-draft key terms added for review (biodiversity, 23 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lesson. They still need a native teacher check.
+
+- biodiversity s1: `genetik`, `kekayaan spesies`, `kemerataan`, `keanekaragaman ekosistem`
+- biodiversity s2: `keberagaman`, `redundansi fungsional`, `jasa ekosistem`
+- biodiversity s3: `kuadrat`, `pengambilan sampel secara acak`, `kepadatan`
+- biodiversity s4: `hilangnya habitat`, `eutrofikasi`, `spesies invasif`, `koridor`

@@ -580,3 +580,12 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s4: `tứ giác nội tiếp`, `các góc đối diện`, `cặp`
 - circle-theorems s5: `tiếp tuyến`, `điểm tiếp`, `vuông góc`, `bán kính`
 - circle-theorems s6: `bán kính`, `tam giác cân`, `tứ giác nội tiếp`, `lý do`
+
+## Machine-draft key terms added for review (biodiversity, 23 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lesson. They still need a native teacher check.
+
+- biodiversity s1: `đa dạng di truyền`, `phong`, `độ đồng đều`, `đa dạng của hệ sinh thái`
+- biodiversity s2: `phạm vi phản ứng`, `dư thừa chức năng`, `dịch vụ hệ sinh thái`
+- biodiversity s3: `góc phần tư`, `lấy mẫu ngẫu nhiên`, `trọng`
+- biodiversity s4: `mất môi trường sống`, `dưỡng`, `loài xâm lấn`, `hành lang`

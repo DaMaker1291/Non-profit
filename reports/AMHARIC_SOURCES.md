@@ -250,3 +250,12 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s4: `ሳይክል አራት ማዕዘን ቅርጽ ያለው`, `ተቃራኒ ማዕዘኖች`, `ጥንድ`
 - circle-theorems s5: `ታንጀንት በአንድ ነጥብ ላይ ክብ`, `ቀጥ ያለ`, `ራዲየስ`
 - circle-theorems s6: `ራዲየስ`, `ሁለት ራዲየስ ያለው ትሪያንግል`, `ሳይክል አራት ማዕዘን`, `ያድርጉ፣ የሚታወቁትን እና`
+
+## Machine-draft key terms added for review (biodiversity, 23 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lesson. They still need a native teacher check.
+
+- biodiversity s1: `የዘረመል ልዩነት`, `የዝርያ ብልጽግና`, `እኩልነት`, `የሥርዓተ-ምህዳር ልዩነት`
+- biodiversity s2: `ምላሽ ልዩነት`, `የተግባር ድግግሞሽ`, `አገልግሎቶች`
+- biodiversity s3: `ኳድራቶች`, `የዘፈቀደ ናሙና`, `ጥግግት`
+- biodiversity s4: `የመኖሪያ ቦታ ማጣት`, `eutrophication`, `ወራሪ ዝርያዎች`, `ኮሪደሩ`
