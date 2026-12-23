@@ -66,7 +66,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "Trong 4, 7, 10, 13 quy tắc là cộng 3 nên các số hạng tiếp theo là 16 và 19; đây là một dãy số học có sự khác biệt chung. Trong 3, 6, 12, 24 quy tắc được nhân với 2, nên các số hạng tiếp theo là 48 và 96; đây là một chuỗi hình học có tỷ lệ chung. Trong 1, 4, 9, 16 hiệu số là 3, 5 và 7 nên không có quy tắc nào phù hợp."
         ],
         "keyTerms": [
-          "term",
+          "số hạng",
           "sự khác biệt chung",
           "tỷ lệ chung"
         ],
@@ -140,9 +140,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "Đối với 5, 9, 13, 17 hiệu chung là 4, vì vậy quy tắc bắt đầu bằng 4n. Tại n = 1, 4n cho 4 nhưng số hạng đầu tiên là 5 nên cộng 1: số hạng thứ n là 4n + 1. Hệ số của n là sai phân chung vì mỗi bước ở vị trí cộng thêm một bản sao của sai phân đó; hằng số điều chỉnh số hạng đầu tiên."
         ],
         "keyTerms": [
-          "position",
-          "nhiệm kỳ thứ n",
-          "coefficient"
+          "vị trí",
+          "thuật ngữ thứ n",
+          "hệ số"
         ],
         "question": "Tìm số hạng thứ n của 5, 9, 13, 17.",
         "choices": [
@@ -214,9 +214,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "Một dãy bậc hai có hiệu thứ hai không đổi. Đối với 1, 4, 9, 16, hiệu thứ nhất là 3, 5, 7 và hiệu thứ hai là 2, 2, do đó quy tắc chứa số hạng n². Trước tiên, hãy kiểm tra sự khác biệt và tỷ số: sai phân thứ nhất không đổi có nghĩa là số học, sai phân thứ hai không đổi có nghĩa là bậc hai và tỷ lệ không đổi có nghĩa là hình học."
         ],
         "keyTerms": [
-          "dãy hình học",
+          "chuỗi hình học",
           "dãy bậc hai",
-          "sự khác biệt thứ hai"
+          "hiệu thứ hai"
         ],
         "question": "Dãy số 3, 6, 12, 24 thuộc loại nào?",
         "choices": [
