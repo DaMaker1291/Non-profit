@@ -228,3 +228,21 @@ These key terms appear in the taught paths of the machine-translated drafts and 
 - `mfuatano wa kijiometri`
 - `mlolongo wa quadratic`
 - `tofauti ya pili`
+
+
+## Machine-draft key terms added for review (sim-equations-quad, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated sim-equations-quad draft and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `uuingize`
+- `mlinganyo wa mraba`
+- `mizizi`
+- `ratibu`
+- `makutano`
+- `ingiza`
+- `kibaguzi`
+- `tangenti`
+- `mzizi mmoja unaojirudia`
+- `tenganisha kwa vigawo (factorise)`
+- `mzizi`
+- `mizizi inayojirudia`

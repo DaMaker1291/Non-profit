@@ -592,6 +592,10 @@ export const SPANISH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "Dos rectas que se cruzan en (2, 3). Ese punto pertenece a ambas rectas, por lo que x = 2 y y = 3 resuelven ambas ecuaciones a la vez. Ningún otro punto está en ambas rectas. Este par es la única solución."
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "La curva y = x² − 4x + 3 y la recta y = x − 1. Se cortan en dos puntos, (1, 0) y (4, 3). Ambos puntos satisfacen ambas ecuaciones, por lo que la solución es el par de puntos."
+  },
 };
 
 export function spanishPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

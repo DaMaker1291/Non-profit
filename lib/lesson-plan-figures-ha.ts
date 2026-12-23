@@ -294,6 +294,10 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "Layuka biyu da suka haɗu a (2, 3). Wannan wurin yana kan layukan duka biyu, don haka x = 2 da y = 3 suna warware duka daidaiton biyu a lokaci guda. Babu wani wurin da yake kan layukan biyu. Wannan biyun su ne mafita guda ɗaya kawai."
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "Karkatacciyar layin y = x² − 4x + 3 da kuma madaidaicin layi y = x − 1. Sun haɗu a wurare biyu, (1, 0) da (4, 3). Duk wuraren biyu suna dacewa da daidaitattun biyu, don haka amsar ita ce ma'auratan ma'aurata."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

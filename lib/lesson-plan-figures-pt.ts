@@ -592,6 +592,10 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "Duas retas que se cruzam em (2, 3). Esse ponto pertence a ambas as retas, logo x = 2 e y = 3 resolvem as duas equações ao mesmo tempo. Nenhum outro ponto está em ambas as retas. Esse par é a única solução."
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "A curva y = x² − 4x + 3 e a reta y = x − 1. Elas se encontram em dois pontos, (1, 0) e (4, 3). Ambos os pontos satisfazem as duas equações, portanto a resposta é o par de pares."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

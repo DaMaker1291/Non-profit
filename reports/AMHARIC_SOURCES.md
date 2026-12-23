@@ -188,3 +188,22 @@ These key terms appear in the taught paths of the machine-translated drafts and 
 - `የጂኦሜትሪክ ቅደም ተከተል`
 - `ባለአራት ቅደም ተከተል`
 - `ሁለተኛ ልዩነት`
+
+
+## Machine-draft key terms added for review (sim-equations-quad, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated sim-equations-quad draft and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `መተካት`
+- `ኳድራቲክ`
+- `ሥሮቹ`
+- `መጋጠሚያ`
+- `ነጥብ`
+- `ዲስክሪሚናንት`
+- `ታንጀንት`
+- `ተደጋጋሚ ስር`
+- `ፋክተራይዝ ማድረግ`
+- `ሥር`
+- `ተደጋጋሚ ሥር`
+- `ልዩነት`
+- `መጋጠሚያ ነጥብ`

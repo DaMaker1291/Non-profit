@@ -2,6 +2,7 @@ import type { AuthoredLesson } from "../../../lesson-contract";
 
 import { HAUSA_LESSON as Addition, HAUSA_TITLE as Addition_TITLE } from "./addition";
 import { HAUSA_LESSON as Subtraction, HAUSA_TITLE as Subtraction_TITLE } from "./subtraction";
+import { HAUSA_LESSON as Sim_Equations_Quad_L, HAUSA_TITLE as Sim_Equations_Quad_L_TITLE } from "./sim-equations-quad";
 import { HAUSA_LESSON as Simultaneous_L, HAUSA_TITLE as Simultaneous_L_TITLE } from "./simultaneous";
 import { HAUSA_LESSON as Inequalities_L, HAUSA_TITLE as Inequalities_L_TITLE } from "./inequalities";
 import { HAUSA_LESSON as Standard_Form_L, HAUSA_TITLE as Standard_Form_L_TITLE } from "./standard-form";
@@ -25,6 +26,7 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Inequalities_L,
   Simultaneous_L,
   Sequences_L,
+  Sim_Equations_Quad_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {
@@ -38,4 +40,5 @@ export const R10_TITLES: Readonly<Record<string, string>> = {
   "inequalities": Inequalities_L_TITLE,
   "simultaneous": Simultaneous_L_TITLE,
   "sequences": Sequences_L_TITLE,
+  "sim-equations-quad": Sim_Equations_Quad_L_TITLE,
 };

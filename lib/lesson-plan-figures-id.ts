@@ -592,6 +592,10 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "Dua garis yang berpotongan di (2, 3). Titik tersebut terletak pada kedua garis, sehingga x = 2 dan y = 3 menyelesaikan kedua persamaan sekaligus. Tidak ada titik lain yang berada pada kedua garis tersebut. Pasangan ini adalah satu-satunya penyelesaian."
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "Kurva y = x² − 4x + 3 dan garis y = x − 1. Keduanya berpotongan di dua titik, (1, 0) dan (4, 3). Kedua titik tersebut memenuhi kedua persamaan, jadi jawabannya adalah pasangan dari pasangan tersebut."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

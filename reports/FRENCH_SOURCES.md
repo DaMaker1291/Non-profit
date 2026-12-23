@@ -264,3 +264,19 @@ These key terms appear in the taught paths of the machine-translated drafts and 
 - `séquence géométrique`
 - `séquence quadratique`
 - `deuxième différence`
+
+
+## Machine-draft key terms added for review (sim-equations-quad, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated sim-equations-quad draft and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `substituez`
+- `quadratique`
+- `racines`
+- `coordonnées`
+- `intersection`
+- `discriminant`
+- `tangente`
+- `racine double`
+- `factoriser`
+- `racine`

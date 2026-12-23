@@ -294,6 +294,10 @@ export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "দুটি সরলরেখা যা (2, 3) বিন্দুতে ছেদ করে। এই বিন্দুটি উভয় রেখার উপরেই অবস্থিত, তাই x = 2 এবং y = 3 উভয় সমীকরণকে একসাথে সিদ্ধ করে। অন্য কোনো বিন্দু উভয় রেখায় নেই। এই জোড়াটিই একমাত্র সমাধান।"
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "y = x² − 4x + 3 বক্ররেখা এবং y = x − 1 সরলরেখা। এরা দুটি বিন্দুতে মিলিত হয়, (1, 0) এবং (4, 3)। উভয় বিন্দুই সমীকরণ দুটিকে সিদ্ধ করে, তাই উত্তর হলো জোড়া জোড়া মান।"
+  },
 };
 
 export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -203,3 +203,22 @@ These key terms appear in the taught paths of the machine-translated drafts and 
 - `jeri na geometric`
 - `jeri huɗu`
 - `bambanci na biyu`
+
+
+## Machine-draft key terms added for review (sim-equations-quad, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated sim-equations-quad draft and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `maye gurbin`
+- `murabba'i`
+- `tushen`
+- `wuraren daidaitawa`
+- `mahadar`
+- `sauya`
+- `mai rarrabewa`
+- `tangent`
+- `tushe guda ɗaya da aka maimaita`
+- `saka a cikin baka`
+- `saiwa`
+- `saiwa mai maimaitawa`
+- `haɗuwa`

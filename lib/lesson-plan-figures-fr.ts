@@ -592,6 +592,10 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "Deux droites qui se coupent au point (2, 3). Ce point appartient aux deux droites, donc x = 2 et y = 3 sont la solution des deux équations en même temps. Aucun autre point n'est sur les deux droites. Ce couple est l'unique solution."
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "La courbe y = x² − 4x + 3 et la droite y = x − 1. Elles se coupent en deux points, (1, 0) et (4, 3). Ces deux points satisfont les deux équations, donc la solution est l'ensemble de ces deux couples."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

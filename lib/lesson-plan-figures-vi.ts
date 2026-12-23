@@ -596,6 +596,10 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "Hai đường thẳng cắt nhau tại (2, 3). Điểm đó nằm trên cả hai đường thẳng, nên x = 2 và y = 3 là nghiệm của cả hai phương trình cùng một lúc. Không có điểm nào khác nằm trên cả hai đường thẳng. Cặp giá trị này là nghiệm duy nhất."
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "Đồ thị của parabol y = x² − 4x + 3 và đường thẳng y = x − 1. Chúng cắt nhau tại hai điểm là (1, 0) và (4, 3). Cả hai điểm này đều thỏa mãn cả hai phương trình, nên nghiệm là các cặp giá trị."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

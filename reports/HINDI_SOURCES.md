@@ -188,3 +188,22 @@ These key terms appear in the taught paths of the machine-translated drafts and 
 - `ज्यामितीय अनुक्रम`
 - `द्विघात अनुक्रम`
 - `दूसरा अंतर`
+
+
+## Machine-draft key terms added for review (sim-equations-quad, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated sim-equations-quad draft and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `प्रतिस्थापित करें`
+- `द्विघात`
+- `मूल`
+- `निर्देशांक`
+- `प्रतिच्छेदन`
+- `प्रतिस्थापित`
+- `विवेचक`
+- `स्पर्श रेखा`
+- `पुनरावृत्ति मूल`
+- `गुणनखंड`
+- `पुनरावृत्त मूल`
+- `विविक्तकर`
+- `प्रतिच्छेद`

@@ -249,3 +249,20 @@ These key terms appear in the taught paths of the machine-translated drafts and 
 - `জ্যামিতিক ক্রম`
 - `দ্বিঘাত ক্রম`
 - `দ্বিতীয় পার্থক্য`
+
+
+## Machine-draft key terms added for review (sim-equations-quad, 23 December 2026)
+
+These key terms appear in the taught paths of the machine-translated sim-equations-quad draft and are recorded here for the native teacher to confirm. No native reviewer has checked them.
+
+- `প্রতিস্থাপন`
+- `দ্বিঘাত`
+- `মূল`
+- `স্থানাঙ্ক`
+- `ছেদবিন্দু`
+- `বসিয়ে`
+- `নিশ্চয়ক`
+- `স্পর্শক`
+- `পুনরাবৃত্ত মূল`
+- `উৎপাদকে বিশ্লেষণ`
+- `নিশ্চয়ক`

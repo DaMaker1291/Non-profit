@@ -293,6 +293,10 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "مستقيمان يتقاطعان عند (2, 3). تقع هذه النقطة على كلا المستقيمين، لذا فإن x = 2 و y = 3 هما حل المعادلتين معًا. لا توجد أي نقطة أخرى على كلا المستقيمين. هذا الزوج هو الحل الوحيد."
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "المنحنى y = x² − 4x + 3 والمستقيم y = x − 1. يتقاطعان عند نقطتين هما (1, 0) و (4, 3). تحقق هاتان النقطتان كلتا المعادلتين، لذا الحل هو زوجا الإحداثيات."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

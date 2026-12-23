@@ -293,6 +293,10 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "Mistari miwili inayokatana katika (2, 3). Pointi hiyo ipo kwenye mistari yote miwili, kwa hivyo x = 2 na y = 3 vinatatua milinganyo yote miwili kwa wakati mmoja. Hakuna pointi nyingine iliyo kwenye mistari yote miwili. Jozi hiyo ndiyo suluhisho pekee."
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "Mkondo wa mraba y = x² − 4x + 3 na mstari y = x − 1. Zinagongana katika pointi mbili, (1, 0) na (4, 3). Pointi zote mbili zinatimiza milinganyo yote miwili, kwa hivyo jibu ni jozi ya jozi."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

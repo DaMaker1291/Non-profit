@@ -2,6 +2,7 @@ import type { AuthoredLesson } from "../../../lesson-contract";
 
 import { ARABIC_LESSON as Addition, ARABIC_TITLE as Addition_TITLE } from "./addition";
 import { ARABIC_LESSON as Subtraction, ARABIC_TITLE as Subtraction_TITLE } from "./subtraction";
+import { ARABIC_LESSON as Sim_Equations_Quad_L, ARABIC_TITLE as Sim_Equations_Quad_L_TITLE } from "./sim-equations-quad";
 import { ARABIC_LESSON as Simultaneous_L, ARABIC_TITLE as Simultaneous_L_TITLE } from "./simultaneous";
 import { ARABIC_LESSON as Inequalities_L, ARABIC_TITLE as Inequalities_L_TITLE } from "./inequalities";
 import { ARABIC_LESSON as Standard_Form_L, ARABIC_TITLE as Standard_Form_L_TITLE } from "./standard-form";
@@ -25,6 +26,7 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Inequalities_L,
   Simultaneous_L,
   Sequences_L,
+  Sim_Equations_Quad_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {
@@ -38,4 +40,5 @@ export const R10_TITLES: Readonly<Record<string, string>> = {
   "inequalities": Inequalities_L_TITLE,
   "simultaneous": Simultaneous_L_TITLE,
   "sequences": Sequences_L_TITLE,
+  "sim-equations-quad": Sim_Equations_Quad_L_TITLE,
 };

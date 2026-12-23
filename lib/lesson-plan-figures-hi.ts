@@ -293,6 +293,10 @@ export const HINDI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":6,"xLabel":"x","yLabel":"y","lines":[{"from":[0,1],"to":[5,6],"label":"y = x + 1"},{"from":[0,5],"to":[5,0],"label":"y = -x + 5"}]},
     "caption": "दो रेखाएँ जो (2, 3) पर प्रतिच्छेद करती हैं। वह बिंदु दोनों रेखाओं पर स्थित है, इसलिए x = 2 और y = 3 दोनों समीकरणों को एक साथ हल करते हैं। कोई अन्य बिंदु दोनों रेखाओं पर नहीं है। यह युग्म ही एकमात्र हल है।"
   },
+  "sim-equations-quad": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":-1,"yMax":8,"xLabel":"x","yLabel":"y","curve":{"a":1,"b":-4,"c":3},"lines":[{"from":[0,-1],"to":[5,4],"label":"y = x - 1"}]},
+    "caption": "वक्र y = x² − 4x + 3 और रेखा y = x − 1। ये दो बिंदुओं, (1, 0) और (4, 3) पर मिलते हैं। दोनों बिंदु दोनों समीकरणों को संतुष्ट करते हैं, इसलिए उत्तर जोड़ों का युग्म है।"
+  },
 };
 
 export function hindiPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
