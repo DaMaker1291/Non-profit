@@ -578,5 +578,5 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s2: `góc ở tâm`, `góc cạnh`, `cân`, `cùng một cung`
 - circle-theorems s3: `đường kính`, `hình bán nguyệt`, `cùng một đoạn`, `các đoạn đối diện`, `nội tiếp`
 - circle-theorems s4: `tứ giác nội tiếp`, `các góc đối diện`, `cặp`
-- circle-theorems s5: `tiếp tuyến. Đường`, `điểm tiếp`, `vuông góc`, `bán kính`
+- circle-theorems s5: `tiếp tuyến`, `điểm tiếp`, `vuông góc`, `bán kính`
 - circle-theorems s6: `bán kính`, `tam giác cân`, `tứ giác nội tiếp`, `lý do`

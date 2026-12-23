@@ -289,7 +289,7 @@ These key terms are copied from the taught text of the four new machine-draft le
 - functions s2: `composite`, `fonction interne`, `entrée externe`, `commute`
 - functions s3: `fonction inverse`, `l'inverse`, `composition`
 - functions s4: `domaine`, `plage`, `test de la ligne verticale`, `test de la ligne horizontale`
-- functions s5: `test de la ligne verticale`, `domaine`, `plage`, `un tarif. Un`
+- functions s5: `test de la ligne verticale`, `domaine`, `plage`, `un tarif`
 - trig-ratios s1: `semblables`, `hypoténuse`, `côté opposé`, `côté adjacent`, `angle aigu`
 - trig-ratios s2: `sinus`, `cosinus`, `tangente`, `SOH-CAH-TOA`
 - trig-ratios s3: `réorganiser`, `inconnue`, `sin`, `cos`

@@ -286,5 +286,5 @@ These key terms are copied from the taught text of the four new machine-draft le
 - circle-theorems s2: `pembe ya katikati`, `pembe ya makali`, `isosceles`, `arc sawa`
 - circle-theorems s3: `kipenyo`, `semiduara`, `sehemu sawa`, `sehemu zinazopingana`, `mzunguko`
 - circle-theorems s4: `Mzunguko wa pembe nne`, `pembe zake za kinyume`, `jozi`
-- circle-theorems s5: `tanjenti`, `kuwasiliana ni perpendicular kwa tangent. Acha PA`, `perpendicular`, `radius`
+- circle-theorems s5: `tanjenti`, `perpendicular kwa tangent`, `perpendicular`, `radius`
 - circle-theorems s6: `radius`, `isosceles`, `cyclic quadrilateral`, `sababu`

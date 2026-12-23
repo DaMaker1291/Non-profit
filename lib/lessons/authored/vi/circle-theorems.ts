@@ -386,7 +386,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "Góc vuông này thường tạo thành một tam giác vuông. Trong tam giác OAP, góc tại A là 90°, nên nếu ∠APO = 32° thì ∠AOP = 180° − 90° − 32° = 58°. Tổng các góc của tam giác thực hiện phép tính số học, nhưng lý do khiến tam giác vuông là do định lý bán kính tiếp tuyến. Đường thẳng từ tâm đến một điểm khác trên tiếp tuyến thường không vuông góc; chỉ có bán kính đến điểm tiếp xúc là."
         ],
         "keyTerms": [
-          "tiếp tuyến. Đường",
+          "tiếp tuyến",
           "điểm tiếp",
           "vuông góc",
           "bán kính"

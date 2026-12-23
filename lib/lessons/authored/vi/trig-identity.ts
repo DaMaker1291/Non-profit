@@ -530,28 +530,28 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "θ là góc theo độ; x là số (không đơn vị); y là tọa độ (không đơn vị); Sin nghĩa là tỉ số góc; Côsin làtỉ số góc; lũy thừa. Công thức cho thấy tổng các bình phương là một.",
+      "body": "θ là góc theo độ; x là số (không đơn vị); y là tọa độ (không đơn vị); Sin nghĩa là tỉ số; Côsin là tỉ số góc; lũy thừa. Công thức cho thấy tổng các bình phương là một.",
       "notation": "x2 + y2 = 1 → cos2θ + sin 2θ = 1 · sin 2θ có nghĩa là (sin θ) 2",
       "caption": "Danh tính tồn tại trong mọi góc phần tư vì điểm nằm trên đường tròn. Dấu của sinθ và cos θ thay đổi. Hình vuông của họ thì không."
     },
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "θ là góc theo độ; Sin nghĩa là tỉ số góc; Côsin làtỉ số góc; Tang làtỉ số góc. Công thức cho thấy tiếp tuyến không xác định ở 90 độ.",
+      "body": "θ là góc theo độ; Sin nghĩa là tỉ số; Côsin là tỉ số góc; Tang là tỉ số góc. Công thức cho thấy tiếp tuyến không xác định ở 90 độ.",
       "notation": "tan θ = sinθ / cos θ · tan 90° không xác định vì cos 90° = 0 · tan(θ + 180°) = tan θ",
       "caption": "Công thức này giải thích tại sao tan θ không được xác định ở 90° và 270°, trong đó cosine bằng 0. Nó cũng cho thấy tại sao đồ thị tiếp tuyến lặp lại mỗi 180°."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "Sin nghĩa là tỉ số góc; Côsin làtỉ số góc; căn bậc hai. Công thức cho thấy các giá trị chính xác đến từ hai hình tam giác.",
+      "body": "Sin nghĩa là tỉ số; Côsin là tỉ số góc; căn bậc hai. Công thức cho thấy các giá trị chính xác đến từ hai hình tam giác.",
       "notation": "sin 0° = 0, cos 0° = 1  ;   sin 30° = 1/2, cos 30° = √3/2  ;   sin 45° = cos 45° = √2/2  ;   sin 60° = √3/2, cos 60° = 1/2  ;   sin 90° = 1, cos 90° = 0",
       "caption": "Ở 30°, sin là 1/2 và cosin là căn 3 trên 2; ở 45° cả hai đều là căn 2 trên 2, và ở 60° sin là căn 3 trên 2 với cosin 1/2. Ở 90° cosin bằng 0 trong khi sin bằng 1."
     },
     {
       "id": "r4",
       "kind": "maths.graph",
-      "body": "θ là góc theo độ; y là tọa độ (không đơn vị); Sin nghĩa là tỉ số góc; Côsin làtỉ số góc; Tang làtỉ số góc. Công thức cho thấy các đồ thị lặp lại mỗi 360 độ.",
+      "body": "θ là góc theo độ; y là tọa độ (không đơn vị); Sin nghĩa là tỉ số; Côsin là tỉ số góc; Tang là tỉ số góc. Công thức cho thấy các đồ thị lặp lại mỗi 360 độ.",
       "notation": "y = sin θ: 0, 1, 0, −1, 0 tại 0°, 90°, 180°, 270°, 360° · y = cos θ: 1, 0, −1, 0, 1 ở các góc bằng nhau · y = tan θ: tiệm cận tại 90° và 270°",
       "caption": "sin θ = 1/2 và cos θ = −1/2 mỗi câu có hai đáp án trong một lượt. Đồ thị cắt đường ngang hai lần, đó là lý do tại sao."
     }

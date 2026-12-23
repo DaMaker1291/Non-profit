@@ -84,7 +84,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
         "keyTerms": [
           "kama",
           "hypotenuse",
-          "gefe. Bangaren kishiyar",
+          "gefe",
           "gefen kusa",
           "kwana"
         ],

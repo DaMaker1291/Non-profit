@@ -235,7 +235,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
         "keyTerms": [
           "tangent",
           "juzu'in",
-          "bayyana shi ba. Ba",
+          "bayyana shi ba",
           "kashi na farko"
         ],
         "question": "A cikin wane quadrant ne sine da cosine duka biyu mara kyau, kuma menene alamar tangent a can?",
@@ -387,7 +387,6 @@ export const HAUSA_LESSON: AuthoredLesson = {
         "keyTerms": [
           "lokaci",
           "amplitude",
-          "jadawali",
           "jadawali",
           "Hoton tangent"
         ],

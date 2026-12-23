@@ -345,16 +345,11 @@ export type LessonFigureSpec =
       kind: "vertical-line";
       /** The x-value of the vertical test line. Positive, so x = y² cuts twice. */
       readonly probe: number;
-      /** Optional translated words for the computed verdict. Omitted means English. */
+      /** Optional translated verdicts for the two panels. Omitted means English. */
       readonly labels?: {
-        readonly cuts?: string;
-        readonly once?: string;
-        readonly twice?: string;
-        readonly times?: string;
-        readonly isFunction?: string;
-        readonly notFunction?: string;
-        /** Whole translated verdict for the passing panel, e.g. "coupe une fois · une fonction". */
+        /** Verdict for the passing panel, e.g. "coupe une fois · une fonction". */
         readonly passText?: string;
+        /** Verdict for the failing panel. */
         readonly failText?: string;
       };
     }
@@ -1056,7 +1051,7 @@ export function verticalLineLayout(spec: Extract<LessonFigureSpec, { kind: "vert
     }
     const count = crossings.length;
     const words = spec.labels ?? {};
-    const countWord = count === 1 ? (words.once ?? "once") : count === 2 ? (words.twice ?? "twice") : `${count} ${words.times ?? "times"}`;
+    const countWord = count === 1 ? "once" : count === 2 ? "twice" : `${count} times`;
     const passes = count === 1;
     const probeLabelX = px(probe) + 6;
     // Accepted probes can sit near the right edge (up to x = 2). Put that
@@ -1076,7 +1071,7 @@ export function verticalLineLayout(spec: Extract<LessonFigureSpec, { kind: "vert
       },
       crossings,
       result: {
-        text: passes ? (words.passText ?? `${words.cuts ?? "cuts"} ${countWord} · ${words.isFunction ?? "a function"}`) : (words.failText ?? `${words.cuts ?? "cuts"} ${countWord} · ${words.notFunction ?? "not a function"}`),
+        text: passes ? (words.passText ?? `cuts ${countWord} · a function`) : (words.failText ?? `cuts ${countWord} · not a function`),
         x: VLINE_W / 2,
         y: plot.y + plot.h + 24,
         passes,

@@ -387,7 +387,7 @@ export const FRENCH_LESSON: AuthoredLesson = {
           "test de la ligne verticale",
           "domaine",
           "plage",
-          "un tarif. Un"
+          "un tarif"
         ],
         "question": "Un tableau donne à chaque élève une note de test. Le tableau est-il une fonction de l'élève au score ?",
         "choices": [

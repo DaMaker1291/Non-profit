@@ -389,7 +389,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "keyTerms": [
           "graus",
           "radianos",
-          "de ângulo. No modo grau",
+          "de ângulo",
           "modo radiano"
         ],
         "question": "Uma calculadora no modo radiano mostra sen 30 ≈ −0,988. O que você deve fazer para encontrar o sen 30°?",

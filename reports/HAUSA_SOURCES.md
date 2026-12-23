@@ -254,7 +254,7 @@ These key terms are copied from the taught text of the four new machine-draft le
 - functions s3: `aikin juyi`, `Matsakaicin`, `Haɗin kai`
 - functions s4: `yankin`, `kewayo`, `gwajin layi na tsaye`, `gwajin layin kwance`
 - functions s5: `gwajin layi na tsaye`, `yankin`, `kewayon`, `ɗaya zuwa ɗaya`
-- trig-ratios s1: `kama`, `hypotenuse`, `gefe. Bangaren kishiyar`, `gefen kusa`, `kwana`
+- trig-ratios s1: `kama`, `hypotenuse`, `gefe`, `gefen kusa`, `kwana`
 - trig-ratios s2: `sine`, `cosine`, `tangent`, `SOH-CAH-TOA`
 - trig-ratios s3: `sake tsarawa`, `ba a sani ba`, `zunubi`, `cos`
 - trig-ratios s4: `aikin jujjuyawar`, `sin⁻¹`, `kwana`, `gradient`
@@ -262,9 +262,9 @@ These key terms are copied from the taught text of the four new machine-draft le
 - trig-ratios s6: `hypotenuse`, `m kwana`, `rabo`, `digiri`
 - trig-identity s1: `da'irar naúrar`, `daidaitawa`, `quadrant`, `tangent`
 - trig-identity s2: `Pythagoras`, `Asalin`, `quadrant`
-- trig-identity s3: `tangent`, `juzu'in`, `bayyana shi ba. Ba`, `kashi na farko`
+- trig-identity s3: `tangent`, `juzu'in`, `bayyana shi ba`, `kashi na farko`
 - trig-identity s4: `Madaidaicin ƙimar`, `daidai`, `da'irar naúrar`, `radiyon`
-- trig-identity s5: `lokaci`, `amplitude`, `jadawali`, `jadawali`, `Hoton tangent`
+- trig-identity s5: `lokaci`, `amplitude`, `jadawali`, `Hoton tangent`
 - trig-identity s6: `Take`, `asalin Pythagorean`, `soke`, `Sokewa`
 - circle-theorems s1: `baka`, `maɗaukaki`, `jujjuya baka`, `kewaye`, `sashi`
 - circle-theorems s2: `kusurwar tsakiya`, `kusurwar gefen`, `isosceles`, `arc iri ɗaya`

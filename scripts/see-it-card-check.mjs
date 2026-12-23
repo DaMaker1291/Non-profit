@@ -267,7 +267,7 @@ const FUNCTION_RULES = [
     check: (body) => (text, lang) => {
       const word = { en: /\bcosine\b/i, es: /\bcoseno\b/i, fr: /\bcosinus\b/i, pt: /\bcosseno\b/i, id: /\bkosinus\b/i, vi: /(?:\bcosin\b|côsin)/i, hi: /(?:कोसाइन|कोज्या)/u, bn: /(?:কোসাইন|কোজ্যা)/u, ar: /(?:جيب تمام|جتا)/u, sw: /\b(?:cosine|kosini)\b/i, ha: /\b(?:cosine|kosin)\b/i, am: /(?:ኮሳይን)/u }[lang] || /\bcosine\b/i;
       const concept = /\b(?:angle|trigonometry|ratio|adjacent|hypotenuse|number|graph|coordinate|side)\b|ángulo|trigonometría|razón|adyacente|hipotenusa|número|angle|rapport|adjacent|hypoténuse|trigonométrie|ângulo|razão|adjacente|hipotenusa|sudut|trigonometri|rasio|samping|miring|góc|lượng giác|tỉ số|kề|huyền|कोण|त्रिकोणमिति|अनुपात|संलग्न|कर्ण|কোণ|ত্রিকোণমিতি|অনুপাত|সন্নিহিত|زاوية|مثلثات|نسبة|مجاور|وتر|pembe|trigonometria|uwiano|kando|ማዕዘን|ትሪግኖሜትሪ|ጥምርታ/i;
-      const verb = /\b(?:is|are|means?|compares?|gives?|returns?|represents?)\b|es\b|son\b|significa|est\b|sont\b|signifie|é\b|são\b|adalah|berarti|là\b|है|हैं|হলো|হল|هو|هي|يعني|ni\b|ndio\b|inamaanisha|shi ne|ነው/i;
+      const verb = /\b(?:is|are|means?|compares?|gives?|returns?|represents?)\b|es\b|son\b|significa|est\b|sont\b|signifie|é\b|são\b|adalah|berarti|là\s|है|हैं|হলো|হল|هو|هي|يعني|ni\b|ndio\b|inamaanisha|shi ne|ነው/i;
       return text.split(/(?<=[.!?])\s+|\n+/).some((seg) => {
         if (!word.test(seg)) return false;
         const tail = seg.slice(seg.search(word));
@@ -283,7 +283,7 @@ const FUNCTION_RULES = [
     check: (body) => (text, lang) => {
       const word = { en: /\btangent\b/i, es: /\btangente\b/i, fr: /\btangente\b/i, pt: /\btangente\b/i, id: /\btangen\b/i, vi: /(?:\btan\b|tang)/i, hi: /(?:टैंजेंट|स्पर्शज्या|टैन)/u, bn: /(?:ট্যানজেন্ট|স্পর্শক)/u, ar: /(?:ظل|تان)/u, sw: /\b(?:tangent|tanjiti)\b/i, ha: /\b(?:tangent|tanjiti)\b/i, am: /(?:ታንጀንት)/u }[lang] || /\btangent\b/i;
       const concept = /\b(?:angle|gradient|slope|ratio|opposite|adjacent|trigonometry|number|crosses?|touches?)\b|ángulo|pendiente|razón|opuesto|adyacente|trigonometría|pente|rapport|opposé|adjacent|trigonométrie|ângulo|inclinação|razão|oposto|adjacente|trigonometria|sudut|gradien|kemiringan|rasio|sisi depan|trigonometri|góc|độ dốc|tỉ số|đối|kề|lượng giác|कोण|ढाल|प्रवणता|अनुपात|लंब|आधार|त्रिकोणमिति|কোণ|ঢাল|অনুপাত|লম্ব|ভূমি|زاوية|ميل|نسبة|مقابل|مجاور|pembe|mteremko|uwiano|kinyume|kando|kwana|hashi|ማዕዘን|ቁልቁል|ጥምርታ/i;
-      const verb = /\b(?:is|are|means?|compares?|gives?|returns?|represents?|describes?)\b|es\b|son\b|significa|est\b|sont\b|signifie|é\b|são\b|adalah|berarti|là\b|है|हैं|হলো|হল|هو|هي|يعني|ni\b|ndio\b|inamaanisha|shi ne|ነው/i;
+      const verb = /\b(?:is|are|means?|compares?|gives?|returns?|represents?|describes?)\b|es\b|son\b|significa|est\b|sont\b|signifie|é\b|são\b|adalah|berarti|là\s|है|हैं|হলো|হল|هو|هي|يعني|ni\b|ndio\b|inamaanisha|shi ne|ነው/i;
       return text.split(/(?<=[.!?])\s+|\n+/).some((seg) => {
         if (!word.test(seg)) return false;
         const tail = seg.slice(seg.search(word));

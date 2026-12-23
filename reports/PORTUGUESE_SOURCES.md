@@ -285,7 +285,7 @@ These key terms are copied from the taught text of the four new machine-draft le
 - trig-ratios s2: `seno`, `cosseno`, `tangente`, `SOH-CAH-TOA`
 - trig-ratios s3: `reorganizar`, `desconhecido`, `sen`, `cos`
 - trig-ratios s4: `função inversa`, `sin⁻¹`, `ângulo agudo`, `gradiente`
-- trig-ratios s5: `graus`, `radianos`, `de ângulo. No modo grau`, `modo radiano`
+- trig-ratios s5: `graus`, `radianos`, `de ângulo`, `modo radiano`
 - trig-ratios s6: `hipotenusa`, `ângulo agudo`, `proporção`, `graus`
 - trig-identity s1: `círculo unitário`, `coordenadas`, `quadrante`, `tangente`
 - trig-identity s2: `Pitágoras`, `identidade`, `quadrante`

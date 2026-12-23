@@ -387,7 +387,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "tanjenti",
-          "kuwasiliana ni perpendicular kwa tangent. Acha PA",
+          "perpendicular kwa tangent",
           "perpendicular",
           "radius"
         ],

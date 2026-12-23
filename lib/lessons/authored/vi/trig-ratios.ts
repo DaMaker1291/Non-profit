@@ -531,7 +531,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r1",
       "kind": "maths.expression",
-      "body": "θ là góc theo độ; Sin nghĩa là tỉ số góc; Côsin làtỉ số góc; Tang làtỉ số góc. Công thức cho thấy các tỉ số so sánh các cạnh của góc.",
+      "body": "θ là góc theo độ; Sin nghĩa là tỉ số góc; Côsin là tỉ số góc; Tang là tỉ số góc. Công thức cho thấy các tỉ số so sánh các cạnh của góc.",
       "notation": "sin θ = đối diện/cạnh huyền · cos θ = liền kề/cạnh huyền · tan θ = đối diện/cạnh huyền",
       "caption": "SOH-CAH-TOA là một công cụ hỗ trợ trí nhớ: Sin sử dụng Đối diện trên Cạnh huyền, Cosine sử dụng Liền kề trên Cạnh huyền, Tangent sử dụng Đối diện trên Liền kề.",
       "figure": {
@@ -549,21 +549,21 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.expression",
-      "body": "x là độ dài tính bằng cm; Sin nghĩa là tỉ số góc; Côsin làtỉ số góc. Công thức cho thấy công thức cho biết phía chưa biết.",
+      "body": "x là độ dài tính bằng cm; Sin nghĩa là tỉ số góc; Côsin là tỉ số góc. Công thức cho thấy công thức cho biết phía chưa biết.",
       "notation": "sin 35° = x/12  ⇒  x = 12 sin 35° ≈ 6.88  ;   cos 62° = 15/x  ⇒  x = 15/cos 62° ≈ 31.95",
       "caption": "Trong phương trình đầu tiên, ẩn số được chia cho 12. Nhân cả hai vế với 12. Trong phương trình thứ hai, ẩn số nằm ở bên dưới. Nhân với x rồi chia cho cos 62°."
     },
     {
       "id": "r3",
       "kind": "maths.expression",
-      "body": "θ là góc theo độ; Sin nghĩa là tỉ số góc; Tang làtỉ số góc; lũy thừa. Công thức cho thấy nghịch đảo cho một góc sin⁻¹(0.5) = 30°.",
+      "body": "θ là góc theo độ; Sin nghĩa là tỉ số góc; Tang là tỉ số góc; lũy thừa. Công thức cho thấy nghịch đảo cho một góc sin⁻¹(0.5) = 30°.",
       "notation": "tan θ = 7/10 = 0.7  ⇒  θ = tan⁻¹(0.7) ≈ 35.0°  ;   sin⁻¹(0.5) = 30°",
       "caption": "tan⁻¹(0,7) hỏi góc nào có tiếp tuyến 0,7; nó là tiếp tuyến nghịch đảo, trả về một góc. Một chia cho tan(0,7) là một số khác, một tỷ lệ. Kiểm tra với sin⁻¹(0,5) = 30°."
     },
     {
       "id": "r4",
       "kind": "maths.graph",
-      "body": "θ là góc theo độ; Tang làtỉ số góc. Công thức cho thấy tiếp tuyến của góc là độ dốc của đường thẳng.",
+      "body": "θ là góc theo độ; Tang là tỉ số góc. Công thức cho thấy tiếp tuyến của góc là độ dốc của đường thẳng.",
       "notation": "gradient = tăng/chạy = đối diện/liền kề = tan θ · đường có độ dốc 1 tạo một góc 45° với phương ngang",
       "caption": "Điều này kết nối gradient đường thẳng với hình tam giác. Độ dốc bằng 1 có nghĩa là mức tăng và mức chạy bằng nhau. Vậy tan θ = 1 và θ = 45°. Đường dốc hơn có độ dốc lớn hơn và góc lớn hơn."
     }

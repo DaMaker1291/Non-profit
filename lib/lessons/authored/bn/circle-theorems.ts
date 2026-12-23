@@ -82,7 +82,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "চাপ",
-          "জ্য",
+          "জ্যা",
           "সাবটেন করে",
           "পরিধ",
           "সেগমেন্ট"
@@ -160,7 +160,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
         "keyTerms": [
           "কেন্দ্র কোণ",
           "প্রান্ত কোণ",
-          "সমদ্বিবাহ",
+          "সমদ্বিবাহু",
           "একই চাপ"
         ],
         "question": "A, B এবং C কেন্দ্র O বিশিষ্ট একটি বৃত্তের উপর অবস্থিত। ∠AOB = 130° এবং C প্রধান চাপে অবস্থিত। ∠ACB কি?",
@@ -313,7 +313,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
         "keyTerms": [
           "চক্রাকার চতুর্ভুজ",
           "বিপরীত কোণ",
-          "জোড"
+          "জোড়া"
         ],
         "question": "একটি চক্রীয় চতুর্ভুজের একটি কোণ 110° থাকে। এর বিপরীত কোণের আকার কত?",
         "choices": [
@@ -463,7 +463,7 @@ export const BENGALI_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "ব্যাসার্ধ",
-          "সমদ্বিবাহ",
+          "সমদ্বিবাহু",
           "চক্রীয় চত",
           "কারণ"
         ],
