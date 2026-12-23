@@ -580,6 +580,10 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "27 está a três unidades de 30 e a sete unidades de 20, por isso arredonda para 30. A dezena mais próxima é a extremidade do intervalo que está mais perto, não simplesmente o próximo número da sequência."
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3,2 × 10⁴","kind":"start"},{"id":"move","label":"mova a vírgula 4 casas","detail":"a potência de dez conta as casas"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "Um número, duas formas. A potência de dez indica quanto a vírgula se desloca. Quatro casas positivas transformam 3,2 em 32.000. Uma potência negativa desloca a vírgula para a esquerda, o que resulta em um número pequeno."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -2,6 +2,7 @@ import type { AuthoredLesson } from "../../../lesson-contract";
 
 import { VIETNAMESE_LESSON as Addition, VIETNAMESE_TITLE as Addition_TITLE } from "./addition";
 import { VIETNAMESE_LESSON as Subtraction, VIETNAMESE_TITLE as Subtraction_TITLE } from "./subtraction";
+import { VIETNAMESE_LESSON as Standard_Form_L, VIETNAMESE_TITLE as Standard_Form_L_TITLE } from "./standard-form";
 import { VIETNAMESE_LESSON as Rounding_L, VIETNAMESE_TITLE as Rounding_L_TITLE } from "./rounding";
 import { VIETNAMESE_LESSON as Proportion_L, VIETNAMESE_TITLE as Proportion_L_TITLE } from "./proportion";
 import { VIETNAMESE_LESSON as Ratio_L, VIETNAMESE_TITLE as Ratio_L_TITLE } from "./ratio";
@@ -17,6 +18,7 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Ratio_L,
   Proportion_L,
   Rounding_L,
+  Standard_Form_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {
@@ -26,4 +28,5 @@ export const R10_TITLES: Readonly<Record<string, string>> = {
   "ratio": Ratio_L_TITLE,
   "proportion": Proportion_L_TITLE,
   "rounding": Rounding_L_TITLE,
+  "standard-form": Standard_Form_L_TITLE,
 };

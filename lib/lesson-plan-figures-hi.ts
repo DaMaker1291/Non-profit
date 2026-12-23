@@ -281,6 +281,10 @@ export const HINDI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "27, 30 से तीन स्थान दूर और 20 से सात स्थान दूर है, इसलिए इसे पूर्णांकित करने पर 30 प्राप्त होता है। निकटतम दहाई अंतराल का वह सिरा है जो अधिक करीब है, न कि केवल अगली संख्या।"
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"दशमलव को 4 स्थान खिसकाएँ","detail":"दस की घात स्थानों की संख्या बताती है"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "एक ही संख्या, दो तरीके। दस की घात बताती है कि दशमलव कितनी दूर खिसकता है। चार धनात्मक स्थान 3.2 को 32,000 में बदल देते हैं। एक ऋणात्मक घात दशमलव को बाईं ओर खिसकाती है, जिससे एक छोटी संख्या बनती है।"
+  },
 };
 
 export function hindiPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

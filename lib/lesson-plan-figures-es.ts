@@ -580,6 +580,10 @@ export const SPANISH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "27 se sitúa a tres lugares de 30 y a siete lugares de 20, por lo que se redondea a 30. La decena más cercana es el extremo más próximo del intervalo, no simplemente el siguiente número."
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"mueve el punto 4 lugares","detail":"la potencia de diez cuenta los lugares"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "Un número, dos formas. La potencia de diez indica cuánto se desplaza el punto. Cuatro lugares positivos convierten 3.2 en 32,000. Una potencia negativa desplaza el punto hacia la izquierda, lo que resulta en un número pequeño."
+  },
 };
 
 export function spanishPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

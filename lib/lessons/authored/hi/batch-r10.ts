@@ -2,6 +2,7 @@ import type { AuthoredLesson } from "../../../lesson-contract";
 
 import { HINDI_LESSON as Addition, HINDI_TITLE as Addition_TITLE } from "./addition";
 import { HINDI_LESSON as Subtraction, HINDI_TITLE as Subtraction_TITLE } from "./subtraction";
+import { HINDI_LESSON as Standard_Form_L, HINDI_TITLE as Standard_Form_L_TITLE } from "./standard-form";
 import { HINDI_LESSON as Rounding_L, HINDI_TITLE as Rounding_L_TITLE } from "./rounding";
 import { HINDI_LESSON as Proportion_L, HINDI_TITLE as Proportion_L_TITLE } from "./proportion";
 import { HINDI_LESSON as Ratio_L, HINDI_TITLE as Ratio_L_TITLE } from "./ratio";
@@ -17,6 +18,7 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Ratio_L,
   Proportion_L,
   Rounding_L,
+  Standard_Form_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {
@@ -26,4 +28,5 @@ export const R10_TITLES: Readonly<Record<string, string>> = {
   "ratio": Ratio_L_TITLE,
   "proportion": Proportion_L_TITLE,
   "rounding": Rounding_L_TITLE,
+  "standard-form": Standard_Form_L_TITLE,
 };

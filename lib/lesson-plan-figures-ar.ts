@@ -281,6 +281,10 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "يقع العدد 27 على بعد ثلاث خطوات من 30 وسبع خطوات من 20، لذا يُقرَّب إلى 30. أقرب عشرة هي الطرف الأقرب في الفترة، وليس مجرد العدد التالي في الترتيب."
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"حرك الفاصلة 4 منازل","detail":"أس العشرة يحدد عدد المنازل"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "العدد نفسه، بطريقتان. يحدد أس العشرة مقدار تحرك الفاصلة. تحرك الفاصلة 4 منازل لليمين يحول 3.2 إلى 32,000. أما الأس السالب فيحرك الفاصلة لليسار، مما ينتج عدداً صغيراً."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

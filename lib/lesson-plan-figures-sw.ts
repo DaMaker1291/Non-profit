@@ -281,6 +281,10 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "27 iko umbali wa nafasi tatu kutoka 30 na nafasi saba kutoka 20, kwa hivyo inakamilishwa hadi 30. Makumi ya karibu zaidi ni mwisho wa muda ambao uko karibu, siyo namba inayofuata tu kando ya mstari."
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"sogeza nukta nafasi 4","detail":"kipeo cha kumi huhesabu nafasi hizo"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "Namba moja, njia mbili. Kipeo cha kumi huonyesha umbali ambao nukta inasogea. Nafasi nne chanya huibadilisha 3.2 kuwa 32,000. Kipeo hasi husogeza nukta kushoto badala yake, na hiyo hutengeneza namba ndogo."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

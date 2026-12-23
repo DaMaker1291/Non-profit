@@ -580,6 +580,10 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "27 est situé à trois unités de 30 et à sept unités de 20, il est donc arrondi à 30. La dizaine la plus proche est l'extrémité la plus proche de l'intervalle, et non simplement le nombre suivant."
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3,2 × 10⁴","kind":"start"},{"id":"move","label":"déplacer la virgule de 4 rangs","detail":"la puissance de dix indique le nombre de rangs"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "Un nombre, deux écritures. La puissance de dix indique le déplacement de la virgule. Quatre rangs vers la droite transforment 3,2 en 32 000. Une puissance négative déplace la virgule vers la gauche, ce qui donne un nombre petit."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

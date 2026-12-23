@@ -282,6 +282,10 @@ export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "২৭ সংখ্যাটি ৩০ থেকে তিন ঘর এবং ২০ থেকে সাত ঘর দূরে অবস্থিত, তাই এটি ৩০-এ রাউন্ড হয়। নিকটতম দশ হলো ব্যবধানের কাছের প্রান্ত, কেবল পরবর্তী সংখ্যাটি নয়।"
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"দশমিক বিন্দু ৪ ঘর সরিয়ে নাও","detail":"১০-এর সূচকটি কত ঘর সরাতে হবে তা নির্দেশ করে"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "একটি সংখ্যা, দুই রূপ। ১০-এর সূচক নির্দেশ করে দশমিক বিন্দু কত ঘর সরবে। ৪ ঘর ধনাত্মক হওয়ার কারণে 3.2 সংখ্যাটি 32,000-এ পরিণত হয়। একটি ঋণাত্মক সূচক দশমিক বিন্দুকে বাম দিকে সরিয়ে দেয় এবং এটি একটি ছোট সংখ্যা তৈরি করে।"
+  },
 };
 
 export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

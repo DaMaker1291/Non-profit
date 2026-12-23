@@ -584,6 +584,10 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "Số 27 cách 30 ba đơn vị và cách 20 bảy đơn vị, nên nó được làm tròn thành 30. Số chục gần nhất là đầu mút gần hơn của khoảng, không đơn thuần là số tiếp theo trên trục số."
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"dịch chuyển dấu thập phân 4 hàng","detail":"số mũ của 10 cho biết số hàng cần dịch chuyển"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "Một số, hai cách viết. Số mũ của 10 cho biết dấu thập phân dịch chuyển bao xa. Bốn hàng theo chiều dương biến 3.2 thành 32,000. Số mũ âm dịch chuyển dấu thập phân sang trái, và điều đó tạo ra một số nhỏ."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

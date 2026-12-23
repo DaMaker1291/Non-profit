@@ -282,6 +282,10 @@ export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "27 ከ30 በሦስት ደረጃዎች፣ ከ20 ደግሞ በሰባት ደረጃዎች ራቅ ብሎ ስለሚገኝ ወደ 30 ይጠጋጋል። በአቅራቢያ የሚገኝ አስር ማለት በጊዜው መጀመሪያና መጨረሻ መካከል የቀረበው ነጥብ እንጂ በቀላሉ የሚቀጥለው ቁጥር አይደለም።"
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"ነጥቡን 4 ቦታዎች ያንቀሳቅሱ","detail":"የ10 ኃይል ቦታዎቹን ይቆጥራል"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "አንድ ቁጥር፣ ሁለት መንገዶች። የ10 ኃይል ነጥቡ ምን ያህል እንደሚንቀሳቀስ ይነግራል። አራት አዎንታዊ ቦታዎች 3.2ን ወደ 32,000 ይቀይራሉ። አሉታዊ ኃይል ግን ነጥቡን ወደ ግራ ያንቀሳቅሰዋል፣ ይህም ትንሽ ቁጥር ይፈጥራል።"
+  },
 };
 
 export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

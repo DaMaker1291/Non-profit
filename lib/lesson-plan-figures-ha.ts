@@ -282,6 +282,10 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "27 tana da tazara guda uku daga 30 kuma guda bakwai daga 20, don haka ana karkata ta zuwa 30. Goman da ta fi kusa ita ce gefen da ya fi kusa a wannan tazara, ba kawai lamba ta gaba ba."
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"matsar da digon wuri wurare 4","detail":"maɗaukakin goma yana ƙidaya wuraren"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "Lamba ɗaya, hanyoyi biyu. Maɗaukakin goma yana faɗin nisan da digon ke matsawa. Wurare huɗu tabbatattu suna juya 3.2 zuwa 32,000. Maɗaukaki korau yana matsar da digon zuwa hagu a maimakon haka, kuma hakan yana samar da ƙaramin lamba."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

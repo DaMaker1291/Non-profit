@@ -580,6 +580,10 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"number-line","min":20,"max":30,"from":27,"to":30},
     "caption": "27 berada tiga langkah dari 30 dan tujuh langkah dari 20, jadi dibulatkan menjadi 30. Puluhan terdekat adalah ujung interval yang lebih dekat, bukan sekadar angka berikutnya."
   },
+  "standard-form": {
+    "spec": {"kind":"flow","nodes":[{"id":"form","label":"3.2 × 10⁴","kind":"start"},{"id":"move","label":"geser titik 4 tempat","detail":"pangkat sepuluh menunjukkan banyaknya tempat pergeseran"},{"id":"plain","label":"32,000","kind":"end"}],"edges":[{"from":"form","to":"move"},{"from":"move","to":"plain"}]},
+    "caption": "Satu bilangan, dua cara. Pangkat sepuluh menunjukkan seberapa jauh titik bergeser. Empat tempat positif mengubah 3.2 menjadi 32,000. Pangkat negatif menggeser titik ke kiri, dan itu menghasilkan bilangan kecil."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(
