@@ -133,3 +133,47 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `جذر`
 - `الجذر المكرر`
 - `مميز`
+
+
+## Machine-draft key terms aligned for review (round 9, 23 December 2026)
+
+These key terms were changed so the term appears as written in the taught paragraphs. No teaching prose changed.
+
+- inequalities s1: `مجموعة الحل` -> `مجموعة حلها`
+- inequalities s2: `عكس المتباينة` -> `عكس إشارة المتباينة`
+- inequalities s3: `متباينة مركبة` -> `المتباينة المركبة`
+- inequalities s4: `قيد` -> `القيود`
+- inequalities s4: `عدد صحيح` -> `عدداً صحيحاً`
+- inequalities s4: `حد فاصل` -> `الحد الفاصل`
+- simultaneous s1: `المعادلات الآنية` -> `معادلتان آنيتان`
+- simultaneous s1: `مستقلة` -> `مستقلتين`
+- simultaneous s4: `مستقيمات متوازية` -> `المستقيمان المتوازيان`
+- simultaneous s4: `منطبقة` -> `المنطبقتان`
+
+## Machine-draft key terms added for review (functions, trig-ratios, trig-identity, circle-theorems, 23 December 2026)
+
+These key terms are copied from the taught text of the four new machine-draft lessons. They still need a native teacher check.
+
+- functions s1: `تدوين دالة`, `الإدخال`, `الاستبدال`
+- functions s2: `مركب`, `الوظيفة الداخلية`, `المدخلات الخارجية`, `تبديل`
+- functions s3: `الدالة العكسية`, `المقلوب`, `التركيب`
+- functions s4: `المجال`, `النطاق`, `اختبار الخط العمودي`, `اختبار الخط الأفقي`
+- functions s5: `اختبار الخط العمودي`, `المجال`, `النطاق`, `واحد لواحد`
+- trig-ratios s1: `يتشابه`, `الوتر`, `الجانب المقابل`, `الضلع المجاور`, `وزاوية حادة`
+- trig-ratios s2: `جيب الجيب`, `جيب التمام`, `الظل`, `SOH-CAH-TOA`
+- trig-ratios s3: `إعادة الترتيب`, `المجهول`, `sin`, `cos`
+- trig-ratios s4: `الدالة العكسية`, `sin⁻¹`, `زاوية حادة`, `التدرج`
+- trig-ratios s5: `بالدرجات`, `راديان`, `وضع الدرجة`, `وضع الراديان`
+- trig-ratios s6: `الوتر`, `الزاوية الحادة`, `النسبة`, `بالدرجات`
+- trig-identity s1: `دائرة الوحدة`, `الإحداثيات`, `الربع`, `الظل`
+- trig-identity s2: `فيثاغورس`, `الهوية`, `الربع`
+- trig-identity s3: `الظل`, `خارج القسمة`, `غير محدد`, `الربع`
+- trig-identity s4: `القيم الدقيقة`, `متساوي الأضلاع`, `دائرة الوحدة`, `الراديان`
+- trig-identity s5: `الفترة`, `والسعة`, `الرسم البياني الجيبي`, `الرسم البياني لجيب التمام`, `الرسم البياني`
+- trig-identity s6: `الهوية`, `الهوية الفيثاغورسية`, `الإلغاء`, `عامل`
+- circle-theorems s1: `القوس`, `الوتر`, `تقابل`, `المحيطية`, `المقطع`
+- circle-theorems s2: `الزاوية المركزية`, `وزاوية الحافة`, `متساوي الساقين`, `نفس القوس`
+- circle-theorems s3: `قطرًا`, `نصف دائرة`, `نفس القطعة`, `الأجزاء المتقابلة`, `دوري`
+- circle-theorems s4: `الشكل الرباعي الدائري`, `زاويتين متقابلتين`, `الزوج`
+- circle-theorems s5: `المماس`, `نقطة الاتصال`, `عمودي`, `نصف القطر`
+- circle-theorems s6: `نصف قطر`, `متساوي الساقين`, `رباعي دائري`, `السبب`

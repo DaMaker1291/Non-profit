@@ -155,7 +155,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "Esta inversión se aplica únicamente al multiplicar o dividir por un número negativo, nunca al sumar o restar. Para −3x + 2 > 11, restar 2 mantiene el orden y da −3x > 9; a continuación, dividir entre −3 lo invierte a x < −3. Comprueba con x = −4: −3(−4) + 2 = 14 > 11 es verdadero, mientras que x = 0 da 2 > 11, lo cual es falso."
         ],
         "keyTerms": [
-          "invertir la desigualdad",
+          "cambiar el sentido del signo de desigualdad",
           "reflexión",
           "número negativo"
         ],

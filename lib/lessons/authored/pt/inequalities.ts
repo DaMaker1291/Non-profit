@@ -155,7 +155,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
           "A inversão aplica-se apenas à multiplicação ou divisão por um número negativo, nunca à adição ou subtração. Para −3x + 2 > 11, subtrair 2 mantém a ordem e dá −3x > 9; dividir por −3 inverte-o depois para x < −3. Teste x = −4: −3(−4) + 2 = 14 > 11 é verdade, enquanto x = 0 dá 2 > 11, o que é falso."
         ],
         "keyTerms": [
-          "inverter a desigualdade",
+          "inverter o sinal da desigualdade",
           "reflexão",
           "número negativo"
         ],

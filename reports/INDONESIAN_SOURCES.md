@@ -207,3 +207,31 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `faktorkan`
 - `menyinggung`
 - `perpotongan`
+
+## Machine-draft key terms added for review (functions, trig-ratios, trig-identity, circle-theorems, 23 December 2026)
+
+These key terms are copied from the taught text of the four new machine-draft lessons. They still need a native teacher check.
+
+- functions s1: `notasi fungsi`, `masukan`, `substitusi`
+- functions s2: `gabungan`, `fungsi dalam`, `masukan luar`, `berpindah-pindah`
+- functions s3: `fungsi invers`, `kebalikan`, `komposisinya`
+- functions s4: `domain`, `jangkauan`, `uji garis vertikal`, `tes garis horizontal`
+- functions s5: `uji garis vertikal`, `domain`, `rentangnya`, `satu-satu`
+- trig-ratios s1: `sebangun`, `sisi miring`, `sisi yang berlawanan`, `sisi yang berdekatan`, `sudut lancip`
+- trig-ratios s2: `sinus`, `kosinus`, `garis singgung`, `SOH-CAH-TOA`
+- trig-ratios s3: `mengatur ulang`, `tidak diketahui`, `sin`, `cos`
+- trig-ratios s4: `fungsi invers`, `sin⁻¹`, `sudut lancip`, `gradien`
+- trig-ratios s5: `derajat`, `radian`, `mode derajat`, `mode radian`
+- trig-ratios s6: `sisi miring`, `sudut lancip`, `perbandingan`, `derajat`
+- trig-identity s1: `lingkaran satuan`, `koordinat`, `kuadran`, `garis singgung`
+- trig-identity s2: `Pythagoras`, `identitas`, `kuadran`
+- trig-identity s3: `tangen`, `hasil bagi`, `tidak terdefinisi`, `kuadran`
+- trig-identity s4: `Nilai pasti`, `sama sisi`, `lingkaran satuan`, `radian`
+- trig-identity s5: `periode`, `amplitudo`, `grafik sinus`, `grafik kosinus`, `grafik singgung`
+- trig-identity s6: `identitas`, `identitas Pythagoras`, `membatalkan`, `faktor`
+- circle-theorems s1: `busur`, `tali busur`, `membentuk busur`, `lingkaran`, `segmen`
+- circle-theorems s2: `setengah sudut`, `sudut tepi`, `sama kaki`, `busur yang sama`
+- circle-theorems s3: `diameter`, `setengah lingkaran`, `segmen yang sama`, `segmen yang berlawanan`, `siklik`
+- circle-theorems s4: `segiempat siklik`, `sudut yang berhadapan`, `pasangan`
+- circle-theorems s5: `garis singgung`, `titik singgung`, `tegak lurus`, `radius`
+- circle-theorems s6: `radius`, `sama kaki`, `segiempat siklik`, `alasan`

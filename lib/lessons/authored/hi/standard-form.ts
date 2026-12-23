@@ -308,7 +308,7 @@ export const HINDI_LESSON: AuthoredLesson = {
         "keyTerms": [
           "कोटि (order of magnitude)",
           "घातांक",
-          "सार्थक अंक (significant figures)"
+          "सार्थक अंक"
         ],
         "question": "कौन सी संख्या बड़ी है: 9 × 10³ या 1.1 × 10⁴?",
         "choices": [

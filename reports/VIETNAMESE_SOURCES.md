@@ -541,3 +541,42 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `tiếp tuyến`
 - `nghiệm kép`
 - `phân tích thành nhân tử`
+
+
+## Machine-draft key terms aligned for review (round 9, 23 December 2026)
+
+These key terms were changed so the term appears as written in the taught paragraphs. No teaching prose changed.
+
+- inequalities s2: `đổi chiều bất đẳng thức` -> `đổi chiều dấu bất đẳng thức`
+- inequalities s2: `sự đối xứng` -> `đối xứng`
+- inequalities s2: `số nguyên âm` -> `số âm`
+- simultaneous s2: `khử` -> `triệt tiêu`
+- simultaneous s2: `thế` -> `thay`
+
+## Machine-draft key terms added for review (functions, trig-ratios, trig-identity, circle-theorems, 23 December 2026)
+
+These key terms are copied from the taught text of the four new machine-draft lessons. They still need a native teacher check.
+
+- functions s1: `ký hiệu hàm`, `đầu vào`, `sự thay thế`
+- functions s2: `Hợp số`, `hàm bên trong`, `đầu vào bên ngoài`, `giao hoán`
+- functions s3: `hàm nghịch đảo`, `nghịch đảo`, `thành phần`
+- functions s4: `miền`, `phạm vi`, `kiểm tra đường thẳng đứng`, `kiểm tra đường ngang`
+- functions s5: `kiểm tra đường thẳng đứng`, `miền`, `phạm vi`, `một-một`
+- trig-ratios s1: `đồng dạng`, `cạnh huyền`, `phía đối diện`, `cạnh kề`, `góc nhọn`
+- trig-ratios s2: `sin`, `cosine`, `tiếp tuyến`, `SOH-CAH-TOA`
+- trig-ratios s3: `sắp xếp lại`, `chưa biết`, `sin`, `cos`
+- trig-ratios s4: `hàm nghịch đảo`, `sin⁻¹`, `góc nhọn`, `gradient`
+- trig-ratios s5: `độ`, `radian`, `chế độ độ`, `chế độ radian`
+- trig-ratios s6: `cạnh huyền`, `góc nhọn`, `tỷ lệ`, `độ`
+- trig-identity s1: `đường tròn đơn vị`, `tọa độ`, `góc phần tư`, `tiếp tuyến`
+- trig-identity s2: `Pythagoras`, `danh tính`, `góc phần tư`
+- trig-identity s3: `tiếp tuyến`, `thương số`, `không xác định`, `góc phần tư`
+- trig-identity s4: `giá trị chính xác`, `tam giác đều`, `vòng tròn đơn vị`, `radian`
+- trig-identity s5: `chu kỳ`, `biên độ`, `đồ thị hình sin`, `Đồ thị cosine`, `Đồ thị tiếp tuyến`
+- trig-identity s6: `danh tính`, `đẳng thức Pythagore`, `hủy bỏ`, `thừa số`
+- circle-theorems s1: `cung`, `dây cung`, `bao bọc một cung`, `đường tròn`, `đoạn`
+- circle-theorems s2: `góc ở tâm`, `góc cạnh`, `cân`, `cùng một cung`
+- circle-theorems s3: `đường kính`, `hình bán nguyệt`, `cùng một đoạn`, `các đoạn đối diện`, `nội tiếp`
+- circle-theorems s4: `tứ giác nội tiếp`, `các góc đối diện`, `cặp`
+- circle-theorems s5: `tiếp tuyến. Đường`, `điểm tiếp`, `vuông góc`, `bán kính`
+- circle-theorems s6: `bán kính`, `tam giác cân`, `tứ giác nội tiếp`, `lý do`

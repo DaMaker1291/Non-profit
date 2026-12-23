@@ -81,8 +81,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "daidaitoci masu tafiya tare (simultaneous equations)",
-          "masu 'yanci (independent)",
-          "magani (solution)"
+          "'yanci",
+          "magani"
         ],
         "question": "Sau nawa maganganun x + y = 10 suke da shi a kansa kaɗai?",
         "choices": [
@@ -155,9 +155,9 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "Idan lambobin da ke ninka mai canji ba su yi daidai ba, yi amfani da cirewa bayan ninkawa ɗaya ko duka daidaiton. Don 3x + 2y = 16 da x + y = 6, ninka na biyu yana bada 2x + 2y = 12; cirewa daga na farko yana bada x = 4, sa'an nan mayar da shi baya yana bada y = 2. Ninka duka daidaiton, ba kawai ɓangare ɗaya ba."
         ],
         "keyTerms": [
-          "cirewa (elimination)",
-          "lambar da ke ninka mai canji (coefficient)",
-          "maye gurbin (substitute)"
+          "cirewa",
+          "lambobin da ke ninka mai canji",
+          "maye gurbin"
         ],
         "question": "Magance 2x + 3y = 12 da 4x − 3y = 6.",
         "choices": [
@@ -231,7 +231,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "maye gurbi",
-          "maganar aljebra",
+          "maganar da aka maye gurbinta",
           "abin magana"
         ],
         "question": "Magance y = 2x + 1 da 3x + 2y = 16.",
@@ -305,9 +305,9 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "Daidaito biyu masu daidaituwa don layi guda suna da amsoshi marasa iyaka: ninka x + y = 4 da 2 yana ba da 2x + 2y = 8, dangantaka guda, kuma kawar da ita tana ba da 0 = 0, gaskiya ne ga kowane wuri a kan layin. A cikin mahallin, ketare guda ɗaya shine maki ɗaya na samun daidaito, babu wani ketare yana nufin samfuran farashi guda biyu ba sa haɗuwa, kuma marasa iyaka suna nufin bayanin biyu iri ɗaya ne."
         ],
         "keyTerms": [
-          "layi masu tafiya tare da rashin haɗuwa",
+          "masu yankewa daban-daban",
           "amsoshi marasa iyaka",
-          "masu haɗuwa guda"
+          "masu daidaituwa don layi guda"
         ],
         "question": "Me ke faruwa lokacin da kuka magance x + y = 4 da 2x + 2y = 8?",
         "choices": [

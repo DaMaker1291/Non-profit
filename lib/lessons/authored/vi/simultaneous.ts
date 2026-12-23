@@ -155,9 +155,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "Nếu các hệ số không khớp nhau, hãy sử dụng phương pháp cộng đại số sau khi nhân cả hai vế của một hoặc cả hai phương trình. Với 3x + 2y = 16 và x + y = 6, nhân đôi phương trình thứ hai cho ta 2x + 2y = 12; trừ phương trình này vào phương trình đầu cho ta x = 4, sau đó thay ngược lại cho ta y = 2. Hãy nhân cả phương trình, không chỉ một hạng tử."
         ],
         "keyTerms": [
-          "khử",
+          "triệt tiêu",
           "hệ số",
-          "thế"
+          "thay"
         ],
         "question": "Giải hệ phương trình 2x + 3y = 12 và 4x − 3y = 6.",
         "choices": [

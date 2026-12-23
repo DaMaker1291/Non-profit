@@ -232,7 +232,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "sheria za vipeo",
-          "kipeo cha kumi",
+          "vipeo vya kumi",
           "mfumo sanifu"
         ],
         "question": "Tafuta jibu la (3 × 10⁵) × (4 × 10⁻²) katika mfumo sanifu.",

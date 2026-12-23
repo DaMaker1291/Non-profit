@@ -266,3 +266,39 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `পুনরাবৃত্ত মূল`
 - `উৎপাদকে বিশ্লেষণ`
 - `নিশ্চয়ক`
+
+
+## Machine-draft key terms aligned for review (round 9, 23 December 2026)
+
+These key terms were changed so the term appears as written in the taught paragraphs. No teaching prose changed.
+
+- inequalities s2: `অসমতার চিহ্ন উল্টানো` -> `অসমতার চিহ্নটি উল্টে`
+- simultaneous s2: `প্রতিস্থাপন` -> `মান বসিয়ে`
+
+## Machine-draft key terms added for review (functions, trig-ratios, trig-identity, circle-theorems, 23 December 2026)
+
+These key terms are copied from the taught text of the four new machine-draft lessons. They still need a native teacher check.
+
+- functions s1: `ফাংশন নোটেশন`, `ইনপুট`, `প্রতিস্থাপন`
+- functions s2: `যৌগিক`, `অভ্যন্তর`, `বাইরের ইনপুট`, `যাতায়াত`
+- functions s3: `বিপরীত ফাংশন`, `পারস্পরিক`, `কম্পোজিশন`
+- functions s4: `ডোমেইন`, `পরিসীম`, `উল্লম্ব রেখা পর`, `অনুভূমিক রেখা পরীক্ষ`
+- functions s5: `উল্লম্ব লাইন পরীক্ষ`, `ডোমেইন`, `পরিসীম`, `এক-থেকে-ওয়ান`
+- trig-ratios s1: `অন`, `কর্ণ`, `পর`, `লগ`, `তীব্র কোণ`
+- trig-ratios s2: `সাইন`, `কোসাইন`, `স্পর্শক`, `SOH-CAH-TOA`
+- trig-ratios s3: `পুনর্বিন্যাস`, `অজান`, `sin`, `cos`
+- trig-ratios s4: `শন. বিপর`, `sin⁻¹`, `তীব্র কোণ`, `গ্রেডিয়েন্ট`
+- trig-ratios s5: `ডিগ্র`, `রেডিয়ান`, `ডিগ্রী মোড`, `রেডিয়ান মোড`
+- trig-ratios s6: `কর্ণ`, `তীব্র কোণ`, `অনুপাত`, `ডিগ্র`
+- trig-identity s1: `একক বৃত্ত`, `স্থানাঙ্ক`, `চতুর্ভুজ`, `স্পর্শক`
+- trig-identity s2: `পিথাগোরাস`, `পরিচয`, `চতুর্ভুজ`
+- trig-identity s3: `স্পর্শক`, `ভাগফল`, `অসংজ্ঞায়িত`, `চতুর্ভুজ`
+- trig-identity s4: `সঠিক মান`, `সমবাহ`, `একক বৃত্ত`, `রেডিয়ান`
+- trig-identity s5: `সময়কাল`, `প্রশস্তত`, `ইন`, `ইন`, `পর্শক`
+- trig-identity s6: `আইডেন্টিট`, `পরিচয`, `বাতিল`, `ফ্যাক্টর`
+- circle-theorems s1: `চাপ`, `জ্য`, `সাবটেন করে`, `পরিধ`, `সেগমেন্ট`
+- circle-theorems s2: `কেন্দ্র কোণ`, `প্রান্ত কোণ`, `সমদ্বিবাহ`, `একই চাপ`
+- circle-theorems s3: `ব্যাস`, `সরল কোণ`, `একই সেগমেন্ট`, `পর`, `চক`
+- circle-theorems s4: `চক্রাকার চতুর্ভুজ`, `বিপরীত কোণ`, `জোড`
+- circle-theorems s5: `স্পর্শক`, `যোগাযোগের বিন্দ`, `লম্ব`, `ব্যাসার্ধ`
+- circle-theorems s6: `ব্যাসার্ধ`, `সমদ্বিবাহ`, `চক্রীয় চত`, `কারণ`

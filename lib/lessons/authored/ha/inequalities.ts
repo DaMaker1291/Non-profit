@@ -81,8 +81,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "rashin daidaito",
-          "jerin amsoshi",
-          "iyaka"
+          "amsoshinta jerin lambobi",
+          "da'irar a rufe"
         ],
         "question": "A magance 4x − 3 ≤ 17.",
         "choices": [
@@ -155,7 +155,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "Juyawar tana shafa ne kawai ga ninkawa ko rabawa da mara kyau, ba ta taɓa shafar tarawa ko ɗebewa ba. Don −3x + 2 > 11, cire 2 yana kiyaye oda kuma yana ba da −3x > 9; raba da −3 sannan yana juya shi zuwa x < −3. Gwada x = −4: −3(−4) + 2 = 14 > 11 gaskiya ne, yayin da x = 0 yana ba da 2 > 11, wanda ba daidai bane."
         ],
         "keyTerms": [
-          "juya rashin daidaito",
+          "juya alamar rashin daidaito",
           "juyawa",
           "lamba mara kyau"
         ],
@@ -306,7 +306,7 @@ export const HAUSA_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "sharadi",
-          "lamba gaba ɗaya",
+          "lambobi gaba ɗaya",
           "iyaka"
         ],
         "question": "Na'urar ɗaukar kaya ta sama za ta iya ɗaukar aƙalla kg 400. Akwatuna suna da nauyin kg 25 kuma mai ɗaukar kaya yana da nauyin kg 80. Menene mafi yawan lambar akwatuna gaba ɗaya?",

@@ -241,3 +241,40 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `raíz repetida`
 - `factorizar`
 - `raíz`
+
+
+## Machine-draft key terms aligned for review (round 9, 23 December 2026)
+
+These key terms were changed so the term appears as written in the taught paragraphs. No teaching prose changed.
+
+- inequalities s2: `invertir la desigualdad` -> `cambiar el sentido del signo de desigualdad`
+- simultaneous s2: `sustituir` -> `sustituye`
+- simultaneous s3: `despeje` -> `despeja`
+
+## Machine-draft key terms added for review (functions, trig-ratios, trig-identity, circle-theorems, 23 December 2026)
+
+These key terms are copied from the taught text of the four new machine-draft lessons. They still need a native teacher check.
+
+- functions s1: `notación de función`, `soporte`, `sustitución`
+- functions s2: `compuesto`, `función interna`, `entrada externa`, `conmuta`
+- functions s3: `función inversa`, `recíproco`, `composición`
+- functions s4: `dominio`, `rango`, `prueba de la línea vertical`, `prueba de la línea horizontal`
+- functions s5: `prueba de la línea vertical`, `dominio`, `rango`, `uno a uno`
+- trig-ratios s1: `semejantes`, `hipotenusa`, `lado opuesto`, `lado adyacente`, `ángulo agudo`
+- trig-ratios s2: `seno`, `coseno`, `tangente`, `SOH-CAH-TOA`
+- trig-ratios s3: `reorganizar`, `desconocido`, `sen`, `cos`
+- trig-ratios s4: `función inversa`, `sin⁻¹`, `ángulo agudo`, `gradiente`
+- trig-ratios s5: `grados`, `radianes`, `modo grados`, `modo radianes`
+- trig-ratios s6: `hipotenusa`, `ángulo agudo`, `proporción`, `grados`
+- trig-identity s1: `círculo unitario`, `coordenadas`, `cuadrante`, `tangente`
+- trig-identity s2: `Pitágoras`, `identidad`, `cuadrante`
+- trig-identity s3: `tangente`, `cociente`, `definida`, `cuadrante`
+- trig-identity s4: `valores exactos`, `equilátero`, `círculo unitario`, `radianes`
+- trig-identity s5: `período`, `amplitud`, `gráfico de senos`, `gráfico de`, `gráfica tangente`
+- trig-identity s6: `identidad`, `identidad pitagórica`, `cancelar`, `factor`
+- circle-theorems s1: `arco`, `cuerda`, `subtiende`, `circunferencia`, `segmento`
+- circle-theorems s2: `ángulo central`, `ángulo del borde`, `isósceles`, `mismo arco`
+- circle-theorems s3: `diámetro`, `semicírculo`, `mismo segmento`, `segmentos opuestos`, `cíclico`
+- circle-theorems s4: `cuadrilátero cíclico`, `ángulos opuestos`, `par`
+- circle-theorems s5: `tangente`, `punto de contacto`, `perpendicular`, `radio`
+- circle-theorems s6: `radio`, `isósceles`, `cuadrilátero cíclico`, `razón`

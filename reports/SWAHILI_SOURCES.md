@@ -246,3 +246,45 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `tenganisha kwa vigawo (factorise)`
 - `mzizi`
 - `mizizi inayojirudia`
+
+
+## Machine-draft key terms aligned for review (round 9, 23 December 2026)
+
+These key terms were changed so the term appears as written in the taught paragraphs. No teaching prose changed.
+
+- standard-form s3: `kipeo cha kumi` -> `vipeo vya kumi`
+- inequalities s1: `seti ya suluhisho` -> `seti yake ya suluhisho`
+- inequalities s2: `badilisha ishara ya ukosefu wa usawa` -> `ubadilishe ishara ya ukosefu wa usawa`
+- simultaneous s1: `milango ya pande mbili` -> `milinganyo ya pande mbili`
+- simultaneous s2: `kizidishi` -> `vizidishi`
+- simultaneous s2: `badilisha` -> `kurudisha thamani`
+- simultaneous s4: `mistari sambamba` -> `mistari miwili sambamba`
+- simultaneous s4: `zinazofanana` -> `inayofanana`
+
+## Machine-draft key terms added for review (functions, trig-ratios, trig-identity, circle-theorems, 23 December 2026)
+
+These key terms are copied from the taught text of the four new machine-draft lessons. They still need a native teacher check.
+
+- functions s1: `nukuu ya`, `pembejeo`, `Ubadilishaji`
+- functions s2: `mchanganyiko`, `ndani katika nafasi ya`, `ya nje`, `hausafiri`
+- functions s3: `kitendakazi kinyume`, `ya kuheshimiana`, `utungaji`
+- functions s4: `kikoa`, `masafa`, `jaribio la mstari wima`, `jaribio la mstari wa mlalo`
+- functions s5: `jaribio la mstari wima`, `kikoa`, `masafa`, `moja hadi moja`
+- trig-ratios s1: `sawa`, `hypotenuse`, `upande wa kinyume`, `upande wa karibu`, `pembe ya papo hapo`
+- trig-ratios s2: `sine`, `kosine`, `tangenti`, `SOH-CAH-TOA`
+- trig-ratios s3: `kupanga upya`, `kisichojulikana`, `dhambi`, `cos`
+- trig-ratios s4: `kitendakazi kinyume`, `dhambi⁻¹`, `pembe ya papo hapo`, `upinde rangi`
+- trig-ratios s5: `digrii`, `radiani`, `hali ya shahada`, `hali ya radian`
+- trig-ratios s6: `hypotenuse`, `pembe ya papo hapo`, `uwiano`, `digrii`
+- trig-identity s1: `mduara wa kitengo`, `kuratibu`, `roboduara`, `tangent`
+- trig-identity s2: `Pythagoras`, `utambulisho`, `roboduara`
+- trig-identity s3: `tangent`, `mgawo`, `haijafafanuliwa`, `roboduara`
+- trig-identity s4: `thamani halisi`, `sawa`, `wa kitengo`, `radiani`
+- trig-identity s5: `kipindi`, `amplitude`, `grafu ya sine`, `grafu ya cosine`, `grafu ya tangent`
+- trig-identity s6: `utambulisho`, `kitambulisho cha Pythagorean`, `kughairi`, `kipengele`
+- circle-theorems s1: `arc`, `chord`, `hupunguza`, `mduara`, `sehemu`
+- circle-theorems s2: `pembe ya katikati`, `pembe ya makali`, `isosceles`, `arc sawa`
+- circle-theorems s3: `kipenyo`, `semiduara`, `sehemu sawa`, `sehemu zinazopingana`, `mzunguko`
+- circle-theorems s4: `Mzunguko wa pembe nne`, `pembe zake za kinyume`, `jozi`
+- circle-theorems s5: `tanjenti`, `kuwasiliana ni perpendicular kwa tangent. Acha PA`, `perpendicular`, `radius`
+- circle-theorems s6: `radius`, `isosceles`, `cyclic quadrilateral`, `sababu`

@@ -206,3 +206,41 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `पुनरावृत्त मूल`
 - `विविक्तकर`
 - `प्रतिच्छेद`
+
+
+## Machine-draft key terms aligned for review (round 9, 23 December 2026)
+
+These key terms were changed so the term appears as written in the taught paragraphs. No teaching prose changed.
+
+- standard-form s4: `सार्थक अंक (significant figures)` -> `सार्थक अंक`
+- inequalities s2: `असमिका को पलटना` -> `असमिका चिह्न को पलटना`
+- simultaneous s1: `स्वतंत्र (independent)` -> `स्वतंत्र`
+- simultaneous s1: `हल (solution)` -> `हल`
+
+## Machine-draft key terms added for review (functions, trig-ratios, trig-identity, circle-theorems, 23 December 2026)
+
+These key terms are copied from the taught text of the four new machine-draft lessons. They still need a native teacher check.
+
+- functions s1: `फ़ंक्शन नोटेशन`, `इनपुट`, `प्रतिस्थापन`
+- functions s2: `कम`, `तर`, `बाहरी इनपुट`, `कम्यूट`
+- functions s3: `व्युत्क्रम फलन`, `व्युत्क्रम`, `रचन`
+- functions s4: `डोमेन`, `रेंज`, `वर्टिकल लाइन टेस्ट`, `क्षैतिज रेखा परीक्षण`
+- functions s5: `ऊर्ध्वाधर रेखा परीक्षण`, `डोमेन`, `सीमा`, `एक-से-एक`
+- trig-ratios s1: `समान`, `कर्ण`, `पर`, `आसन्न भुज`, `न्यून कोण`
+- trig-ratios s2: `साइन`, `कोज्य`, `स्पर्शरेख`, `SOH-CAH-TOA`
+- trig-ratios s3: `पुनर्व्यवस्थित करन`, `अज्ञात`, `पाप`, `cos`
+- trig-ratios s4: `व्युत्क्रम फलन`, `पाप⁻¹`, `न्यून कोण`, `ढाल`
+- trig-ratios s5: `डिग्र`, `रेडियन`, `डिग्री मोड`, `रेडियन मोड`
+- trig-ratios s6: `कर्ण`, `न्यून कोण`, `अनुपात`, `डिग्र`
+- trig-identity s1: `इकाई वृत्त`, `निर्देशांक`, `चत`, `स्पर्शरेख`
+- trig-identity s2: `पाइथागोरस`, `पहचान`, `चत`
+- trig-identity s3: `स्पर्शरेख`, `भागफल`, `अपरिभाषित`, `चत`
+- trig-identity s4: `सटीक मान`, `समबाह`, `यूनिट सर्कल`, `रेडियन`
+- trig-identity s5: `अवध`, `आयाम`, `साइन ग्राफ`, `कोसाइन ग्राफ`, `स्पर्शरेखा ग्राफ`
+- trig-identity s6: `पहचान`, `पायथागॉरियन पहचान`, `रद्द करन`, `गुणनखंड`
+- circle-theorems s1: `चाप`, `जीव`, `चाप बनाता है`, `परिध`, `खंड`
+- circle-theorems s2: `केंद्र कोण`, `किनारे का कोण`, `समद्विबाह`, `एक`
+- circle-theorems s3: `व्यास`, `आध`, `एक ही खंड`, `विपरीत खंड`, `चक्रीय`
+- circle-theorems s4: `चक्रीय चतुर्भुज`, `विपरीत कोण`, `युग्म`
+- circle-theorems s5: `स्पर्शरेख`, `पर`, `लंबवत`, `त्रिज्य`
+- circle-theorems s6: `त्रिज्य`, `समद्विबाह`, `चक्रीय चतुर्भुज`, `कारण`

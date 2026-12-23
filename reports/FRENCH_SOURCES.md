@@ -280,3 +280,31 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `racine double`
 - `factoriser`
 - `racine`
+
+## Machine-draft key terms added for review (functions, trig-ratios, trig-identity, circle-theorems, 23 December 2026)
+
+These key terms are copied from the taught text of the four new machine-draft lessons. They still need a native teacher check.
+
+- functions s1: `notation de fonction`, `entrée`, `substitution`
+- functions s2: `composite`, `fonction interne`, `entrée externe`, `commute`
+- functions s3: `fonction inverse`, `l'inverse`, `composition`
+- functions s4: `domaine`, `plage`, `test de la ligne verticale`, `test de la ligne horizontale`
+- functions s5: `test de la ligne verticale`, `domaine`, `plage`, `un tarif. Un`
+- trig-ratios s1: `semblables`, `hypoténuse`, `côté opposé`, `côté adjacent`, `angle aigu`
+- trig-ratios s2: `sinus`, `cosinus`, `tangente`, `SOH-CAH-TOA`
+- trig-ratios s3: `réorganiser`, `inconnue`, `sin`, `cos`
+- trig-ratios s4: `fonction inverse`, `sin⁻¹`, `angle aigu`, `gradient`
+- trig-ratios s5: `degrés`, `radians`, `mode degrés`, `mode radian`
+- trig-ratios s6: `hypoténuse`, `angle aigu`, `rapport`, `degrés`
+- trig-identity s1: `cercle unité`, `coordonnées`, `quadrant`, `tangente`
+- trig-identity s2: `Pythagore`, `identité`, `quadrant`
+- trig-identity s3: `tangente`, `quotient`, `défini`, `quadrant`
+- trig-identity s4: `valeurs exactes`, `équilatéral`, `cercle unité`, `radians`
+- trig-identity s5: `période`, `amplitude`, `graphique sinusoïdal`, `graphe cosinus`, `graphique tangent`
+- trig-identity s6: `identité`, `identité pythagoricienne`, `annuler`, `facteur`
+- circle-theorems s1: `arc`, `corde`, `sous-tend`, `circonférence`, `segment`
+- circle-theorems s2: `angle au centre`, `de l'angle au bord`, `isocèle`, `même arc`
+- circle-theorems s3: `diamètre`, `demi-cercle`, `même segment`, `segments opposés`, `cyclique`
+- circle-theorems s4: `quadrilatère cyclique`, `angles opposés`, `paire`
+- circle-theorems s5: `tangente`, `point de contact`, `perpendiculaire`, `rayon`
+- circle-theorems s6: `rayon`, `isocèle`, `quadrilatère cyclique`, `raison`

@@ -80,7 +80,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "Kwenye grafu kila mlinganyo wa mstari ni mstari ulionyooka, na kila nukta kwenye mstari huo ni jozi inayolingana. Suluhisho lipo kwenye mistari yote miwili, kwa hiyo ndiyo nukta yao ya makutano. Mistari miwili isiyo sambamba hukutana mara moja, mistari sambamba haikutani kamwe, na mstari ule ule mara mbili hukutana kila mahali. Suluhisho ni jozi ya thamani, kwa hiyo thamani zote mbili zinapaswa kukaguliwa katika milinganyo yote miwili ya asili."
         ],
         "keyTerms": [
-          "milango ya pande mbili",
+          "milinganyo ya pande mbili",
           "huru",
           "suluhisho"
         ],
@@ -156,8 +156,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "uondoaji",
-          "kizidishi",
-          "badilisha"
+          "vizidishi",
+          "kurudisha thamani"
         ],
         "question": "Tatua 2x + 3y = 12 na 4x − 3y = 6.",
         "choices": [
@@ -305,9 +305,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "Milinganyo miwili inayofanana kwa mstari ule ule ina suluhisho zisizo na kikomo: kuzidisha x + y = 4 kwa 2 kunatoa 2x + 2y = 8, uhusiano ule ule, na uondoaji unatoa 0 = 0, ambayo ni kweli kwa kila ncha kwenye mstari. Katika muktadha, makutano moja ni ncha moja ya kuvunja-sawia, hakuna makutano kunamaanisha mifumo miwili ya gharama haikutani kamili, na zisizo na kikomo kunamaanisha maelezo mawili ni sawa."
         ],
         "keyTerms": [
-          "mistari sambamba",
+          "mistari miwili sambamba",
           "suluhisho zisizo na kikomo",
-          "zinazofanana"
+          "inayofanana"
         ],
         "question": "Nini kinatokea unapofungua x + y = 4 na 2x + 2y = 8?",
         "choices": [

@@ -156,7 +156,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "ማስወገድ",
-          "ኮፊሸንት",
+          "ኮፊሸንቶች",
           "መተካት"
         ],
         "question": "የ 2x + 3y = 12 እና 4x − 3y = 6 እኩልታዎችን ፍታ።",
@@ -232,7 +232,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
         "keyTerms": [
           "መተካት",
           "አገላለጽ",
-          "ብቻውን የሚቀመጥ ተለዋዋጭ"
+          "ብቻውን በአንድ ጎን እንዲቀመጥ"
         ],
         "question": "y = 2x + 1 እና 3x + 2y = 16ን ይፍቱ።",
         "choices": [
@@ -307,7 +307,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
         "keyTerms": [
           "ትይዩ መስመሮች",
           "እጅግ በጣም ብዙ መፍትሄዎች",
-          "አንድ ላይ የሚገጥሙ (coincident)"
+          "ተመሳሳይ መስመሮችን"
         ],
         "question": "x + y = 4 እና 2x + 2y = 8 ን መፍታት ምን ውጤት ይሰጣል?",
         "choices": [
@@ -451,7 +451,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "steps": [
         {
           "move": "a የአዋቂ ቲኬቶች እና c የልጅ ቲኬቶች ይሁኑ። a + c = 40 እና 9a + 5c = 260 ብለህ ጻፍ።",
-          "why": "አንድ እኩልታ ቲኬቶችን ይቆጥራል። ሌላኛው ገንዘብን ይቆጥራል። እነሱ ስለሁለቱ ተመሳሳይ መጠኖች ገለልተኛ حقائق (እውነታዎች) ናቸው።"
+          "why": "አንድ እኩልታ ቲኬቶችን ይቆጥራል። ሌላኛው ገንዘብን ይቆጥራል። እነሱ ስለሁለቱ ተመሳሳይ መጠኖች ገለልተኛ እውነታዎች ናቸው።"
         },
         {
           "move": "የመጀመሪያውን እኩልታ በ 5 አባዝ: 5a + 5c = 200። ከገንዘብ እኩልታ ቀንስ: 4a = 60።",

@@ -81,7 +81,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "ukosefu wa usawa",
-          "seti ya suluhisho",
+          "seti yake ya suluhisho",
           "mpaka"
         ],
         "question": "Tatua 4x − 3 ≤ 17.",
@@ -155,7 +155,7 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "Mgeuko huo hutumika tu kwa kuzidisha au kugawanya kwa namba hasi, kamwe si kwa kuongeza au kutoa. Kwa −3x + 2 > 11, kutoa 2 kunabakiza mpangilio na kutoa −3x > 9; kugawanya kwa −3 basi hubadilisha kuwa x < −3. Jaribu x = −4: −3(−4) + 2 = 14 > 11 ni kweli, ilhali x = 0 hutoa 2 > 11, jambo ambalo si kweli."
         ],
         "keyTerms": [
-          "badilisha ishara ya ukosefu wa usawa",
+          "ubadilishe ishara ya ukosefu wa usawa",
           "mgeuko",
           "namba hasi"
         ],

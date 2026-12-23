@@ -81,8 +81,8 @@ export const HINDI_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "युगपत समीकरण (simultaneous equations)",
-          "स्वतंत्र (independent)",
-          "हल (solution)"
+          "स्वतंत्र",
+          "हल"
         ],
         "question": "x + y = 10 के अपने आप में कितने हल हैं?",
         "choices": [

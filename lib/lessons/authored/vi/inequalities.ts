@@ -155,9 +155,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "Sự đảo ngược chỉ áp dụng khi nhân hoặc chia với một số âm, không bao giờ áp dụng cho phép cộng hoặc trừ. Đối với −3x + 2 > 11, việc trừ đi 2 giữ nguyên thứ tự và cho ta −3x > 9; sau đó chia cho −3 sẽ làm đổi chiều dấu thành x < −3. Kiểm tra với x = −4: −3(−4) + 2 = 14 > 11 là đúng, trong khi x = 0 cho kết quả 2 > 11, là sai."
         ],
         "keyTerms": [
-          "đổi chiều bất đẳng thức",
-          "sự đối xứng",
-          "số nguyên âm"
+          "đổi chiều dấu bất đẳng thức",
+          "đối xứng",
+          "số âm"
         ],
         "question": "Giải −3x + 2 > 11.",
         "choices": [

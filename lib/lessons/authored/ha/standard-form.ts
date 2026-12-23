@@ -81,8 +81,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "Lamba ƙarama fiye da ɗaya tana motsa digo zuwa ɗaya bangaren. A cikin 0.00042, lamba ta farko da ba sifili ba ita ce 4, kuma digo ya motsa wurare huɗu zuwa dama don ba da 4.2, don haka lambar ita ce 4.2 × 10⁻⁴. Maɗaukaki mai alamar ragi (negative exponent) yana nuna raba lambar da goma-goma; ba ya sa lambar ta zama mara ƙima (negative value). Rukunin 1 ≤ A < 10 yana sa wannan tsari ya zama na musamman, ban da sifili, wanda ake rubuta shi a matsayin 0."
         ],
         "keyTerms": [
-          "tsarin lissafi na asali (standard form)",
-          "lambar da ke ninka mai canji (coefficient)",
+          "tsarin lissafi",
+          "lambar da ke ninka mai canji",
           "maɗaukaki (exponent)"
         ],
         "question": "Wace lamba ce aka rubuta cikin tsarin lissafi na asali?",
@@ -231,8 +231,8 @@ export const HAUSA_LESSON: AuthoredLesson = {
           "Domin rabawa, raba lambobin da ke ninka mai canji kuma cire maɗaukakan: (6 × 10⁷) ÷ (3 × 10³) = 2 × 10⁴. Idan lambar da ke ninka mai canji ta koma ƙasa da 1, matsar da wani kashi na goma: (2 × 10³) ÷ (8 × 10⁵) = 0.25 × 10⁻² = 2.5 × 10⁻³. Domin tarawa ko ɗebewa, sake rubuta dukkan lambobin da maɗaukaki na goma ɗaya da farko: 4.2 × 10⁵ + 3.5 × 10⁴ = 4.2 × 10⁵ + 0.35 × 10⁵ = 4.55 × 10⁵."
         ],
         "keyTerms": [
-          "dokokin maɗaukaki (index laws)",
-          "maɗaukakin goma (power of ten)",
+          "dokokin maɗaukaki",
+          "maɗaukakan goma",
           "tsarin standard form"
         ],
         "question": "Lissafa (3 × 10⁵) × (4 × 10⁻²) a tsarin standard form.",

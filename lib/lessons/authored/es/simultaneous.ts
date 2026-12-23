@@ -157,7 +157,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "keyTerms": [
           "reducción",
           "coeficiente",
-          "sustituir"
+          "sustituye"
         ],
         "question": "Resuelve 2x + 3y = 12 y 4x − 3y = 6.",
         "choices": [
@@ -232,7 +232,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "keyTerms": [
           "sustitución",
           "expresión",
-          "despeje"
+          "despeja"
         ],
         "question": "Resuelve y = 2x + 1 y 3x + 2y = 16.",
         "choices": [

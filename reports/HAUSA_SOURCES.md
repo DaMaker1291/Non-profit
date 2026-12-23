@@ -222,3 +222,53 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `saiwa`
 - `saiwa mai maimaitawa`
 - `haɗuwa`
+
+
+## Machine-draft key terms aligned for review (round 9, 23 December 2026)
+
+These key terms were changed so the term appears as written in the taught paragraphs. No teaching prose changed.
+
+- standard-form s1: `tsarin lissafi na asali (standard form)` -> `tsarin lissafi`
+- standard-form s1: `lambar da ke ninka mai canji (coefficient)` -> `lambar da ke ninka mai canji`
+- standard-form s3: `dokokin maɗaukaki (index laws)` -> `dokokin maɗaukaki`
+- standard-form s3: `maɗaukakin goma (power of ten)` -> `maɗaukakan goma`
+- inequalities s1: `jerin amsoshi` -> `amsoshinta jerin lambobi`
+- inequalities s1: `iyaka` -> `da'irar a rufe`
+- inequalities s2: `juya rashin daidaito` -> `juya alamar rashin daidaito`
+- inequalities s4: `lamba gaba ɗaya` -> `lambobi gaba ɗaya`
+- simultaneous s1: `masu 'yanci (independent)` -> `'yanci`
+- simultaneous s1: `magani (solution)` -> `magani`
+- simultaneous s2: `cirewa (elimination)` -> `cirewa`
+- simultaneous s2: `lambar da ke ninka mai canji (coefficient)` -> `lambobin da ke ninka mai canji`
+- simultaneous s2: `maye gurbin (substitute)` -> `maye gurbin`
+- simultaneous s3: `maganar aljebra` -> `maganar da aka maye gurbinta`
+- simultaneous s4: `layi masu tafiya tare da rashin haɗuwa` -> `masu yankewa daban-daban`
+- simultaneous s4: `masu haɗuwa guda` -> `masu daidaituwa don layi guda`
+
+## Machine-draft key terms added for review (functions, trig-ratios, trig-identity, circle-theorems, 23 December 2026)
+
+These key terms are copied from the taught text of the four new machine-draft lessons. They still need a native teacher check.
+
+- functions s1: `alamar aiki`, `shigarwar`, `musanya`
+- functions s2: `Haɗin`, `aikin ciki`, `shigarwar waje`, `tafiya`
+- functions s3: `aikin juyi`, `Matsakaicin`, `Haɗin kai`
+- functions s4: `yankin`, `kewayo`, `gwajin layi na tsaye`, `gwajin layin kwance`
+- functions s5: `gwajin layi na tsaye`, `yankin`, `kewayon`, `ɗaya zuwa ɗaya`
+- trig-ratios s1: `kama`, `hypotenuse`, `gefe. Bangaren kishiyar`, `gefen kusa`, `kwana`
+- trig-ratios s2: `sine`, `cosine`, `tangent`, `SOH-CAH-TOA`
+- trig-ratios s3: `sake tsarawa`, `ba a sani ba`, `zunubi`, `cos`
+- trig-ratios s4: `aikin jujjuyawar`, `sin⁻¹`, `kwana`, `gradient`
+- trig-ratios s5: `digiri`, `radians`, `yanayin digiri`, `yanayin radiyo`
+- trig-ratios s6: `hypotenuse`, `m kwana`, `rabo`, `digiri`
+- trig-identity s1: `da'irar naúrar`, `daidaitawa`, `quadrant`, `tangent`
+- trig-identity s2: `Pythagoras`, `Asalin`, `quadrant`
+- trig-identity s3: `tangent`, `juzu'in`, `bayyana shi ba. Ba`, `kashi na farko`
+- trig-identity s4: `Madaidaicin ƙimar`, `daidai`, `da'irar naúrar`, `radiyon`
+- trig-identity s5: `lokaci`, `amplitude`, `jadawali`, `jadawali`, `Hoton tangent`
+- trig-identity s6: `Take`, `asalin Pythagorean`, `soke`, `Sokewa`
+- circle-theorems s1: `baka`, `maɗaukaki`, `jujjuya baka`, `kewaye`, `sashi`
+- circle-theorems s2: `kusurwar tsakiya`, `kusurwar gefen`, `isosceles`, `arc iri ɗaya`
+- circle-theorems s3: `diamita`, `semicircle`, `kashi ɗaya`, `ɓangarorin gaba`, `zagaye`
+- circle-theorems s4: `mai zagaye huɗu`, `kusurwoyi masu gaba da juna`, `biyu`
+- circle-theorems s5: `tangent`, `wurin tuntuɓar`, `daidai da tangent`, `radius`
+- circle-theorems s6: `radius`, `isosceles`, `cyclic quadrilateral`, `dalilin`

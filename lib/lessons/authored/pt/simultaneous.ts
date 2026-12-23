@@ -157,7 +157,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "keyTerms": [
           "eliminação",
           "coeficiente",
-          "substituir"
+          "substitua"
         ],
         "question": "Resolva 2x + 3y = 12 e 4x − 3y = 6.",
         "choices": [
