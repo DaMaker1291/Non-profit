@@ -698,7 +698,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "Ambos ángulos forman parte del arco AB. Usa el teorema del centro-arista y divide por 2.",
       "answer": "∠ACB = 42°",
       "feedback": {
-        "correct": "∠AOB = 2∠ACB, so 84° = 2∠ACB and ∠ACB = 42°. The check is 2 × 42° = 84°.",
+        "correct": "∠AOB = 2∠ACB, así que 84° = 2∠ACB y ∠ACB = 42°. La comprobación es 2 × 42° = 84°.",
         "incorrect": "El ángulo central es el doble del ángulo del borde en el mismo arco. Divide 84° entre 2 para obtener 42°. No multiplicar por 2."
       }
     },
@@ -708,7 +708,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "Un diámetro hace que el ángulo en C sea un ángulo recto. Luego usa la suma de los ángulos del triángulo.",
       "answer": "∠ACB = 90° y ∠BAC = 62°",
       "feedback": {
-        "correct": "The angle in a semicircle is 90°, so ∠ACB = 90°. Then ∠BAC = 180° − 90° − 28° = 62°.",
+        "correct": "El ángulo en una semicircunferencia es 90°, así que ∠ACB = 90°. Entonces ∠BAC = 180° − 90° − 28° = 62°.",
         "incorrect": "Comience con el diámetro: el ángulo en C es de 90°. Los otros dos ángulos suman 90°, por lo que ∠BAC = 62°. No son 28°."
       }
     },
@@ -718,7 +718,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "Los ángulos opuestos de un cuadrilátero cíclico suman 180°. Forma una ecuación y resuélvela.",
       "answer": "x = 40, entonces los ángulos son 120° y 60°",
       "feedback": {
-        "correct": "3x + (x + 20) = 180, so 4x = 160 and x = 40. The angles are 120° and 60°, which add to 180°.",
+        "correct": "3x + (x + 20) = 180, así que 4x = 160 y x = 40. Los ángulos son 120° y 60°, que suman 180°.",
         "incorrect": "Los ángulos opuestos suman 180° y no son iguales: 3x + x + 20 = 180. Resuelve 4x = 160 para obtener x = 40. Luego vuelve a colocar x para 120° y 60°."
       }
     }

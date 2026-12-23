@@ -139,7 +139,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
             {
               "text": "10/6",
               "correct": false,
-              "why": "Esta es la hipotenusa ÷ opuesta, el recíproco del pecado θ. El seno es opuesto ÷ hipotenusa = 6/10 = 3/5."
+              "why": "Esta es la hipotenusa ÷ opuesta, el recíproco del seno θ. El seno es opuesto ÷ hipotenusa = 6/10 = 3/5."
             }
           ],
           "why": ""
@@ -227,7 +227,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "paragraphs": [
         "Una ecuación trigonométrica es una ecuación como cualquier otra. Tome sen 35° = x/12. Multiplica ambos lados por 12 y x = 12 sen 35°. Ahora tome cos 62° = 15/x. La incógnita está debajo, así que multiplica por x y divide por cos 62°. Eso da x = 15/cos 62°. Para tan 40° = 7/x, los mismos pasos dan x = 7/tan 40°. Aísle primero la incógnita y el trabajo de la calculadora será un solo paso.",
         "Poner números antes de reorganizar oculta errores. Un alumno escribe x = sen 35°/12. Dividieron cuando deberían multiplicar, por lo que la respuesta es demasiado pequeña. Otro multiplica cuando lo desconocido estaba dividiendo. La línea de reordenamiento es donde se muestran dichos errores. Escríbalo en lugar de hacerlo mentalmente.",
-        "Mantenga el valor completo de la calculadora hasta el último redondeo. Redondea el pecado 35° a 0,57 y obtienes 6,84 en lugar de 6,88. La brecha es pequeña aquí, pero crece en un problema más largo. Redondea la respuesta final a un número razonable de cifras. Indique la unidad. Ambas longitudes deben usar la misma unidad antes de formar la proporción."
+        "Mantenga el valor completo de la calculadora hasta el último redondeo. Redondea el sen 35° a 0,57 y obtienes 6,84 en lugar de 6,88. La brecha es pequeña aquí, pero crece en un problema más largo. Redondea la respuesta final a un número razonable de cifras. Indique la unidad. Ambas longitudes deben usar la misma unidad antes de formar la proporción."
       ],
       "taught": {
         "paragraphs": [
@@ -301,14 +301,14 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "heading": "Una función trigonométrica inversa devuelve un ángulo",
       "paragraphs": [
-        "Se conocen dos lados y el ángulo no. La proporción da un número. La función inversa convierte ese número nuevamente en un ángulo. Si sen θ = 5/13, entonces θ = sin⁻¹(5/13) ≈ 22,6°. El símbolo sin⁻¹ significa “el ángulo cuyo seno es”. No significa 1 dividido por el pecado. Deshacer y tomar el recíproco son operaciones diferentes.",
+        "Se conocen dos lados y el ángulo no. La proporción da un número. La función inversa convierte ese número nuevamente en un ángulo. Si sen θ = 5/13, entonces θ = sin⁻¹(5/13) ≈ 22,6°. El símbolo sin⁻¹ significa “el ángulo cuyo seno es”. No significa 1 dividido por el seno. Deshacer y tomar el recíproco son operaciones diferentes.",
         "El seno inverso y el coseno inverso toman valores de −1 a 1. Una razón de lados en un triángulo rectángulo no puede pasar 1. Entonces sen θ = 1,2 es imposible. El error está en las etiquetas o en la aritmética, no en el botón. La tangente inversa toma cualquier número, porque los dos catetos pueden estar en cualquier proporción. Compara el resultado con el diagrama. Un ángulo agudo se encuentra entre 0° y 90°.",
         "Lo inverso también recupera un ángulo de un gradiente. El gradiente de una línea es ascendente sobre recorrido, que es opuesto sobre adyacente. Entonces tan θ es el gradiente. Una línea con pendiente 0,7 forma un ángulo de tan⁻¹(0,7) ≈ 35° con la horizontal. Esta es la proporción triangular leída en un gráfico."
       ],
       "taught": {
         "paragraphs": [
-          "Cuando se conocen dos lados pero el ángulo no, la razón da un número y la función inversa convierte ese número nuevamente en un ángulo. Si sen θ = 5/13, entonces θ = sin⁻¹(5/13) ≈ 22,6°. El símbolo sin⁻¹ significa “el ángulo cuyo seno es”; no significa 1 dividido por el pecado. Deshacer y tomar el recíproco son operaciones diferentes.",
-          "El seno inverso y el coseno inverso aceptan valores de −1 a 1, porque la razón de los lados de un triángulo rectángulo no puede exceder 1; pecado θ = 1,2 es imposible. La tangente inversa acepta cualquier número, ya que los dos catetos pueden estar en cualquier proporción. Compruebe que el resultado sea un ángulo agudo entre 0° y 90°. Lo inverso también recupera un ángulo de un gradiente: una línea con gradiente 0,7 forma un ángulo de tan⁻¹(0,7) ≈ 35° con la horizontal."
+          "Cuando se conocen dos lados pero el ángulo no, la razón da un número y la función inversa convierte ese número nuevamente en un ángulo. Si sen θ = 5/13, entonces θ = sin⁻¹(5/13) ≈ 22,6°. El símbolo sin⁻¹ significa “el ángulo cuyo seno es”; no significa 1 dividido por el seno. Deshacer y tomar el recíproco son operaciones diferentes.",
+          "El seno inverso y el coseno inverso aceptan valores de −1 a 1, porque la razón de los lados de un triángulo rectángulo no puede exceder 1; seno θ = 1,2 es imposible. La tangente inversa acepta cualquier número, ya que los dos catetos pueden estar en cualquier proporción. Compruebe que el resultado sea un ángulo agudo entre 0° y 90°. Lo inverso también recupera un ángulo de un gradiente: una línea con gradiente 0,7 forma un ángulo de tan⁻¹(0,7) ≈ 35° con la horizontal."
         ],
         "keyTerms": [
           "función inversa",
@@ -392,7 +392,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "modo grados",
           "modo radianes"
         ],
-        "question": "Una calculadora en modo radianes muestra sen 30 ≈ −0,988. ¿Qué debes hacer para encontrar el pecado de 30°?",
+        "question": "Una calculadora en modo radianes muestra sen 30 ≈ −0,988. ¿Qué debes hacer para encontrar el seno de 30°?",
         "choices": [
           {
             "text": "Cambie al modo de grados, luego evalúe sen 30° = 0,5.",
@@ -696,7 +696,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "La hipotenusa y el lado opuesto deseado forman el par SOH. Reorganiza sen 40° = x/10 antes de sustituir.",
       "answer": "x = 10 sin 40° ≈ 6.43 cm",
       "feedback": {
-        "correct": "sin 40° = x/10, so x = 10 sin 40° ≈ 6.43 cm. The opposite side is shorter than the hypotenuse, as it must be.",
+        "correct": "sen 40° = x/10, así que x = 10 sen 40° ≈ 6,43 cm. El cateto opuesto es más corto que la hipotenusa, como debe ser.",
         "incorrect": "Usa seno para el lado opuesto y la hipotenusa: sen 40° = x/10. Multiplica por 10 para obtener x = 10 sen 40° ≈ 6,43 cm. No dividir por sen 40°."
       }
     },
@@ -706,7 +706,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "El cateto adyacente y la hipotenusa forman el par CAH. La incógnita se encuentra debajo de la línea en cos 62° = 15/x.",
       "answer": "x = 15/cos 62° ≈ 31.95 cm",
       "feedback": {
-        "correct": "cos 62° = 15/x. Multiply by x and divide by cos 62°: x = 15/cos 62° ≈ 31.95 cm. The hypotenuse is longer than the adjacent side.",
+        "correct": "cos 62° = 15/x. Multiplica por x y divide entre cos 62°: x = 15/cos 62° ≈ 31,95 cm. La hipotenusa es más larga que el cateto contiguo.",
         "incorrect": "La relación es cos 62° = 15/x. Reorganice hasta x = 15/cos 62° ≈ 31,95 cm. Multiplicar por cos 62° haría que la hipotenusa fuera más corta que un cateto."
       }
     },
@@ -716,7 +716,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "El opuesto y la hipotenusa forman el par SOH. Utilice sen θ = 5/13, luego el seno inverso.",
       "answer": "θ = sin⁻¹(5/13) ≈ 22.62°",
       "feedback": {
-        "correct": "sin θ = 5/13 ≈ 0.3846, so θ = sin⁻¹(0.3846) ≈ 22.62°. The angle is acute and the opposite side is the shorter leg.",
+        "correct": "sen θ = 5/13 ≈ 0,3846, así que θ = sen⁻¹(0,3846) ≈ 22,62°. El ángulo es agudo y el cateto opuesto es el más corto.",
         "incorrect": "Utilice seno para opuesto e hipotenusa: sin θ = 5/13. Entonces θ = sin⁻¹(5/13) ≈ 22,62°. No utilice 1/sin(5/13); lo inverso devuelve el ángulo."
       }
     }

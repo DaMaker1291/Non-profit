@@ -627,19 +627,109 @@ function RecordLink({
 }
 
 function SelfCheck({ item, language = "en" }: { item: AssessmentItem; language?: string }) {
+  const es = language === "es";
+  const fr = language === "fr";
+  const pt = language === "pt";
+  const sw = language === "sw";
+  const ar = language === "ar";
+  const hi = language === "hi";
+  const bn = language === "bn";
+  const id = language === "id";
   const vi = language === "vi";
+  const am = language === "am";
+  const ha = language === "ha";
+  const [ticks, setTicks] = useState<boolean[]>(() => item.marking.map(() => false));
+  const [showModel, setShowModel] = useState(false);
+  const ticked = ticks.filter(Boolean).length;
+  const label = (en: string, esT: string, frT: string, ptT: string, swT: string, arT: string, hiT: string, bnT: string, idT: string, viT: string, amT: string, haT: string) =>
+    es ? esT : fr ? frT : pt ? ptT : sw ? swT : ar ? arT : hi ? hiT : bn ? bnT : id ? idT : vi ? viT : am ? amT : ha ? haT : en;
   return (
-    <details className="authored-answer" style={{ marginTop: 8 }}>
-      <summary className="reading small disclosure-row">{language === "es" ? "Comparar con la respuesta modelo y los criterios" : language === "pt" ? "Comparar com a resposta modelo e os critérios" : language === "sw" ? "Linganisha na jibu la mfano na vigezo" : language === "fr" ? "Comparer avec la réponse modèle et les critères" : language === "ar" ? "قارن بالإجابة النموذجية والمعايير" : language === "hi" ? "नमूना उत्तर और मानदंडों से तुलना कीजिए" : language === "bn" ? "আদর্শ উত্তর ও নিয়মের সঙ্গে মেলানো" : language === "id" ? "Bandingkan dengan jawaban model dan kriteria" : vi ? "So sánh với đáp án mẫu và tiêu chí chấm" : language === "am" ? "ከምሳሌ መልስና መስፈርቶች ጋር ያወዳድሩ" : language === "ha" ? "Kwatanta da amsar misali da ka'idoji" : "Compare with the model answer and criteria"}</summary>
-      <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
-        {item.modelAnswer}
+    <div className="authored-answer" style={{ marginTop: 8 }} data-self-check="1">
+      <p className="reading small" style={{ margin: 0 }}>
+        {label(
+          "Tick each criterion your answer meets, then show the model answer to compare.",
+          "Marca cada criterio que cumpla tu respuesta y luego muestra la respuesta modelo para comparar.",
+          "Coche chaque critère rempli par ta réponse, puis affiche la réponse modèle pour comparer.",
+          "Marque cada critério que sua resposta cumpre e depois mostre a resposta modelo para comparar.",
+          "Tia alama kwa kila kigezo unachokifikia, kisha onyesha jibu la mfano kulinganisha.",
+          "علّم كل معيار تحققه إجابتك، ثم أظهر الإجابة النموذجية للمقارنة.",
+          "हर मानदंड पर निशान लगाइए जो आपका उत्तर पूरा करता है, फिर तुलना के लिए नमूना उत्तर दिखाइए।",
+          "আপনার উত্তর যে নিয়ম পূরণ করে সেটিতে টিক দিন, তারপর মেলানোর জন্য আদর্শ উত্তর দেখান।",
+          "Centang setiap kriteria yang dipenuhi jawaban Anda, lalu tampilkan jawaban model untuk membandingkan.",
+          "Đánh dấu mỗi tiêu chí mà câu trả lời của bạn đạt được, rồi hiện đáp án mẫu để so sánh.",
+          "እያንዳንዱን መስፈርት መልስዎ የሚያሟላውን ይምረጡ፣ ከዚያ ለማወዳደር ምሳሌውን መልስ ያሳዩ።",
+          "Yi alama ga kowane ma'auni da amsarka ta cika, sannan ka nuna amsar misali don kwatanta."
+        )}
       </p>
-      <ul className="reading small muted" style={{ marginTop: 6 }}>
-        {item.marking.map((criterion) => (
-          <li key={criterion}>{criterion}</li>
+      <ul className="reading small" style={{ marginTop: 6, listStyle: "none", paddingLeft: 0 }}>
+        {item.marking.map((criterion, i) => (
+          <li key={criterion} style={{ marginTop: 4 }}>
+            <label style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+              <input
+                type="checkbox"
+                checked={Boolean(ticks[i])}
+                onChange={() => setTicks((prev) => prev.map((v, j) => (j === i ? !v : v)))}
+                style={{ marginTop: 3 }}
+              />
+              <span>{criterion}</span>
+            </label>
+          </li>
         ))}
       </ul>
-    </details>
+      <p className="reading small muted" style={{ marginTop: 6, marginBottom: 0 }} data-self-check-count="1">
+        {label(
+          `${ticked} of ${item.marking.length} criteria ticked`,
+          `${ticked} de ${item.marking.length} criterios marcados`,
+          `${ticked} critère(s) coché(s) sur ${item.marking.length}`,
+          `${ticked} de ${item.marking.length} critérios marcados`,
+          `${ticked} kati ya ${item.marking.length} vigezo vimetiwa alama`,
+          `${ticked} من ${item.marking.length} معايير معلَّمة`,
+          `${item.marking.length} में से ${ticked} मानदंड चिह्नित`,
+          `${item.marking.length}টির মধ্যে ${ticked}টি নিয়মে টিক পড়েছে`,
+          `${ticked} dari ${item.marking.length} kriteria dicentang`,
+          `${ticked}/${item.marking.length} tiêu chí đã đánh dấu`,
+          `ከ${item.marking.length} መስፈርቶች ${ticked} ተመርጠዋል`,
+          `${ticked} cikin ${item.marking.length} ma'auni an yi alama`
+        )}
+      </p>
+      {!showModel && (
+        <button type="button" className="btn ghost small" style={{ marginTop: 6 }} onClick={() => setShowModel(true)} data-self-check-show="1">
+          {label(
+            "Show model answer",
+            "Mostrar la respuesta modelo",
+            "Afficher la réponse modèle",
+            "Mostrar a resposta modelo",
+            "Onyesha jibu la mfano",
+            "أظهر الإجابة النموذجية",
+            "नमूना उत्तर दिखाइए",
+            "আদর্শ উত্তর দেখান",
+            "Tampilkan jawaban model",
+            "Hiện đáp án mẫu",
+            "ምሳሌውን መልስ ያሳዩ",
+            "Nuna amsar misali"
+          )}
+        </button>
+      )}
+      {showModel && (
+        <div data-self-check-model="1">
+          <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
+            {item.modelAnswer}
+          </p>
+          {item.feedback && (
+            <p className="reading lesson-text small" style={{ marginTop: 6 }} data-self-check-feedback="1">
+              <strong>{label("Why this is right: ", "Por qué está bien: ", "Pourquoi c'est juste : ", "Por que está certo: ", "Kwa nini ni sahihi: ", "لماذا هذا صحيح: ", "यह सही क्यों है: ", "এটি কেন সঠিক: ", "Mengapa ini benar: ", "Vì sao đúng: ", "ለምን ትክክል ነው: ", "Dalilin da yasa wannan daidai yake: ")}</strong>
+              {item.feedback.correct}
+            </p>
+          )}
+          {item.feedback && (
+            <p className="reading lesson-text small" style={{ marginTop: 4 }} data-self-check-feedback="2">
+              <strong>{label("Why this is not yet right: ", "Por qué todavía no está bien: ", "Pourquoi ce n'est pas encore juste : ", "Por que ainda não está certo: ", "Kwa nini bado si sahihi: ", "لماذا ليس صحيحًا بعد: ", "यह अभी सही क्यों नहीं है: ", "এটি এখনও সঠিক নয় কেন: ", "Mengapa ini belum benar: ", "Vì sao chưa đúng: ", "ለምን እስካሁን ትክክል አይደለም: ", "Dalilin da yasa wannan bai dace ba tukuna: ")}</strong>
+              {item.feedback.incorrect}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
   );
 }
 

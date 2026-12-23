@@ -474,7 +474,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "accepted": [
           "3 : 4",
           "3:4",
-          "3 to 4"
+          "3 to 4",
+          "3 a 4"
         ]
       }
     },
@@ -503,7 +504,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "40 and 32",
           "40:32",
           "40,32",
-          "40 and 32 pounds"
+          "40 and 32 pounds",
+          "40 y 32",
+          "40 y 32 libras"
         ]
       }
     },

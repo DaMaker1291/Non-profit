@@ -152,6 +152,7 @@ import {
   MATHS_LOGIC_MATHS,
 } from "./maths-gaps-7";
 import { LESSON_TRANSLATIONS, TRANSLATED_LANGUAGES } from "./translations";
+import { ASSESSMENT_FEEDBACK } from "./assessment-feedback";
 
 // THE AUTHORED SET.
 //
@@ -174,7 +175,7 @@ const TAUGHT_BY_SUBJECT: Readonly<Record<string, Readonly<Record<string, TaughtL
   maths: MATHS_TAUGHT,
 };
 
-export const AUTHORED_LESSONS: readonly AuthoredLesson[] = [
+const RAW_AUTHORED_LESSONS: readonly AuthoredLesson[] = [
   MATHS_FRACTIONS,
   PHYSICS_CIRCUITS,
   // Batch 30 — the prerequisite `electricity-circuits` already named. Energy is
@@ -524,6 +525,18 @@ export const AUTHORED_LESSONS: readonly AuthoredLesson[] = [
   MATHS_NUMBER_BASES,
   MATHS_LOGIC_MATHS,
 ].map(applyTaughtPath);
+
+/** Round 12: attach authored end-check feedback to marked short-answer items
+ *  that have none of their own. The content, ids, answers and marks are exactly
+ *  the lesson's; only the feedback field is added. */
+export const AUTHORED_LESSONS: readonly AuthoredLesson[] = RAW_AUTHORED_LESSONS.map((lesson) => ({
+  ...lesson,
+  assessment: lesson.assessment.map((item) => {
+    if (item.feedback) return item;
+    const pair = ASSESSMENT_FEEDBACK[`${lesson.conceptId}:${item.id}`];
+    return pair ? { ...item, feedback: { correct: pair[0], incorrect: pair[1] } } : item;
+  }),
+}));
 
 /** Overlay the question-first taught path on the science lessons that have one.
  *  The original lesson files keep their representations, worked examples,

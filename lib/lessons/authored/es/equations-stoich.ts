@@ -288,6 +288,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         accepted: [
           "26.4 g", "26.4g", "26.40 g", "26.40g",
           "8.8 g of propane is 0.2 mol. The equation C₃H₈ + 5O₂ → 3CO₂ + 4H₂O gives three moles of carbon dioxide per mole of propane, so 0.6 mol of carbon dioxide is produced. At 44 g per mole that is 26.4 g.",
+          "8,8 g de propano son 0,2 mol. La ecuación C₃H₈ + 5O₂ → 3CO₂ + 4H₂O da tres moles de dióxido de carbono por mol de propano, así que se producen 0,6 mol de dióxido de carbono. A 44 g por mol, eso es 26,4 g.",
         ],
       },
     },
@@ -307,6 +308,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
         accepted: [
           "88 g", "88g", "88.0 g", "88.0g", "88",
           "32 g of methane is 32 ÷ 16 = 2 mol. The equation CH₄ + 2O₂ → CO₂ + 2H₂O gives one mole of carbon dioxide for each mole of methane, so 2 mol of carbon dioxide is produced. At 44 g per mole that is 2 × 44 = 88 g.",
+          "32 g de metano son 32 ÷ 16 = 2 mol. La ecuación CH₄ + 2O₂ → CO₂ + 2H₂O da un mol de dióxido de carbono por cada mol de metano, así que se producen 2 mol de dióxido de carbono. A 44 g por mol, eso es 2 × 44 = 88 g.",
         ],
       },
     },

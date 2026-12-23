@@ -148,7 +148,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "heading": "La identidad pitagórica es una distancia que no cambia",
       "paragraphs": [
-        "El punto (cos θ, sen θ) se encuentra en el círculo unitario. Su distancia al origen es 1. Según Pitágoras, x² + y² = 1². Entonces cos²θ + sin²θ = 1. La nota sin²θ significa (sin θ)². No significa pecado (θ²). La identidad es válida para todos los ángulos, no sólo para los agudos. El punto permanece en el círculo que pasa por cada cuadrante.",
+        "El punto (cos θ, sen θ) se encuentra en el círculo unitario. Su distancia al origen es 1. Según Pitágoras, x² + y² = 1². Entonces cos²θ + sin²θ = 1. La nota sin²θ significa (sin θ)². No significa sen (θ²). La identidad es válida para todos los ángulos, no sólo para los agudos. El punto permanece en el círculo que pasa por cada cuadrante.",
         "La identidad te permite reemplazar una proporción al cuadrado por otra. Si sen θ = 3/5, entonces (3/5)² + cos²θ = 1. Entonces cos²θ = 1 − 9/25 = 16/25. El ángulo agudo tiene un coseno positivo, entonces cos θ = 4/5. En el segundo cuadrante el mismo cuadrado da cos θ = −4/5. La coordenada x es negativa allí. La identidad fija el tamaño del coseno. El cuadrante fija su signo.",
         "La identidad no dice sen θ + cos θ = 1. Elevar al cuadrado cambia la suma. En θ = 30°, sen 30° + cos 30° = 0,5 + 0,866 ≈ 1,366. Eso no es 1. Sino (0,5)² + (0,866)² = 0,25 + 0,75 = 1. Los cuadrados suman 1 porque son los catetos de un triángulo rectángulo. Su hipotenusa es 1. Las longitudes no cuadradas no suman 1."
       ],
@@ -377,7 +377,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "paragraphs": [
         "El gráfico de senos comienza en 0. Se eleva a 1 a 90° y vuelve a 0 a 180°. Cae a -1 en 270° y vuelve a 0 en 360°. Se repite cada 360°, por lo que su periodo es 360°. Se mueve entre −1 y 1, por lo que su amplitud es 1. La gráfica del coseno comienza en 1. Llega a 0 en 90°, −1 en 180°, 0 en 270° y 1 en 360°. Tiene el mismo período y amplitud. Es el gráfico del seno desplazado 90°.",
         "La gráfica tangente comienza en 0. Se eleva hasta 1 en 45°. Crece sin límites a medida que el ángulo se acerca a los 90° desde abajo. Poco después de 90° reaparece desde muy abajo. Se eleva hasta 0 a 180° y se repite. Su período es 180°, no 360°, porque tan(θ + 180°) = tan θ. Agregar media vuelta envía la punta al lado opuesto. Ambas coordenadas cambian de signo, por lo que el cociente permanece igual. La tangente no tiene amplitud porque toma todos los valores reales.",
-        "Una ecuación trigonométrica durante un giro completo suele tener más de una respuesta. El seno inverso de 1/2 devuelve 30°. Pero el pecado de 150° también es 1/2. El punto a 150° tiene la misma coordenada y positiva. El gráfico muestra ambos cruces. Para el coseno, la simetría es con respecto al eje y. cos θ = −1/2 tiene respuestas en 120° y 240°. Al leer la gráfica después de la función inversa se encuentra el resto."
+        "Una ecuación trigonométrica durante un giro completo suele tener más de una respuesta. El seno inverso de 1/2 devuelve 30°. Pero el seno de 150° también es 1/2. El punto a 150° tiene la misma coordenada y positiva. El gráfico muestra ambos cruces. Para el coseno, la simetría es con respecto al eje y. cos θ = −1/2 tiene respuestas en 120° y 240°. Al leer la gráfica después de la función inversa se encuentra el resto."
       ],
       "taught": {
         "paragraphs": [
@@ -513,7 +513,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
             {
               "text": "cos θ",
               "correct": false,
-              "why": "1 − cos²θ es igual a sin²θ, no cos²θ. Al dividir por el pecado θ se obtiene el pecado θ."
+              "why": "1 − cos²θ es igual a sin²θ, no cos²θ. Al dividir por el seno θ se obtiene el seno θ."
             },
             {
               "text": "sin²θ",
@@ -559,7 +559,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
   "workedExamples": [
     {
       "id": "w1",
-      "prompt": "Dado el pecado θ = 3/5 y θ es agudo. Encuentra cos θ y tan θ sin calculadora.",
+      "prompt": "Dado el seno θ = 3/5 y θ es agudo. Encuentra cos θ y tan θ sin calculadora.",
       "steps": [
         {
           "move": "Utilice la identidad pitagórica. sin²θ + cos²θ = 1, entonces (3/5)² + cos²θ = 1.",
@@ -574,7 +574,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "why": "La identidad fija el tamaño del coseno, no su signo. El cuadrante decide el signo a partir de las coordenadas."
         },
         {
-          "move": "Usa la identidad del cociente. tan θ = pecado θ/cos θ = (3/5)/(4/5) = 3/4.",
+          "move": "Usa la identidad del cociente. tan θ = seno θ/cos θ = (3/5)/(4/5) = 3/4.",
           "why": "Dividir por una fracción multiplica por su recíproco: (3/5) × (5/4) = 3/4. La respuesta es positiva, ya que la tangente está en el primer cuadrante."
         },
         {
@@ -653,7 +653,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "m2",
       "belief": "Puedo cancelar sin²θ de sin²θ + cos²θ porque es uno de los términos.",
-      "whyItFails": "No hay pecado²θ en el otro lado para cancelar. El 1 es un término separado. Cancelar un término de una suma cambia el valor. En θ = 45°, sin²θ + cos²θ = 1, pero sin²θ solo es 1/2. El paso convierte una identidad verdadera en una declaración falsa.",
+      "whyItFails": "No hay sen ²θ en el otro lado para cancelar. El 1 es un término separado. Cancelar un término de una suma cambia el valor. En θ = 45°, sin²θ + cos²θ = 1, pero sin²θ solo es 1/2. El paso convierte una identidad verdadera en una declaración falsa.",
       "correction": "Cancele solo un factor común al numerador y denominador completos. En (sin²θ + cos²θ)/cos²θ, reemplaza el numerador por 1. No elimines uno de sus términos.",
       "contrast": {
         "wrong": "(sin²θ + cos²θ)/cos²θ = sin²θ",
@@ -696,9 +696,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "id": "p1",
       "prompt": "Dado cos θ = 5/13 y θ es agudo, encuentre sen θ y tan θ.",
       "hint": "Utilice sin²θ = 1 − cos²θ. El ángulo agudo tiene seno positivo. Luego use tan θ = sin θ/cos θ.",
-      "answer": "pecado θ = 12/13 y tan θ = 12/5",
+      "answer": "seno θ = 12/13 y tan θ = 12/5",
       "feedback": {
-        "correct": "sin²θ = 1 − 25/169 = 144/169, so sin θ = 12/13. Then tan θ = (12/13)/(5/13) = 12/5. The 5–12–13 triangle is the scaled check.",
+        "correct": "sen²θ = 1 − 25/169 = 144/169, así que sen θ = 12/13. Entonces tan θ = (12/13)/(5/13) = 12/5. El triángulo 5–12–13 es la comprobación a escala.",
         "incorrect": "Primero eleva el coseno al cuadrado: cos²θ = 25/169. Entonces sen²θ = 144/169. Como θ es agudo, sen θ = 12/13. Divida el seno por el coseno para obtener tan θ = 12/5."
       }
     },
@@ -706,10 +706,10 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "id": "p2",
       "prompt": "Simplifique (1 − cos²θ)/sen θ, indicando cualquier restricción.",
       "hint": "Reemplaza 1 − cos²θ usando la identidad pitagórica. Luego cancela el factor común.",
-      "answer": "pecado θ, para pecado θ ≠ 0",
+      "answer": "seno θ, para seno θ ≠ 0",
       "feedback": {
-        "correct": "1 − cos²θ = sin²θ, so the fraction is sin²θ/sin θ = sin θ. The original denominator cannot be zero. So θ ≠ 0°, 180°, 360°, …",
-        "incorrect": "El numerador se convierte en sen²θ, no en sen θ. Entonces sen²θ/sin θ = sen θ. Establezca que el pecado θ no puede ser cero. Era el denominador original."
+        "correct": "1 − cos²θ = sen²θ, así que la fracción es sen²θ/sen θ = sen θ. El denominador original no puede ser cero, así que θ ≠ 0°, 180°, 360°, …",
+        "incorrect": "El numerador se convierte en sen²θ, no en sen θ. Entonces sen²θ/sin θ = sen θ. Establezca que el seno θ no puede ser cero. Era el denominador original."
       }
     },
     {
@@ -718,7 +718,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "El valor principal es 60°. El seno es positivo en el primer y segundo cuadrante. Encuentre el ángulo del segundo cuadrante con el mismo ángulo de referencia.",
       "answer": "θ = 60° o 120°",
       "feedback": {
-        "correct": "sin⁻¹(√3/2) = 60°. The other point with the same positive y-coordinate is 180° − 60° = 120°. Both have sine √3/2.",
+        "correct": "sen⁻¹(√3/2) = 60°. El otro punto con la misma coordenada y positiva es 180° − 60° = 120°. Ambos tienen seno √3/2.",
         "incorrect": "Comience con 60° desde el seno inverso. La segunda respuesta es 180° − 60° = 120°, no 360° − 60°. El seno es positivo en el segundo cuadrante y negativo en el cuarto."
       }
     }

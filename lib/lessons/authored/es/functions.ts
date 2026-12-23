@@ -613,7 +613,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "Reemplace x con cada entrada por turno. Mantenga el letrero en −2 dentro del soporte.",
       "answer": "f(4) = 10 y f(−2) = −8",
       "feedback": {
-        "correct": "f(4) = 3(4) − 2 = 10. And f(−2) = 3(−2) − 2 = −6 − 2 = −8. Each input goes in as a whole.",
+        "correct": "f(4) = 3(4) − 2 = 10. Y f(−2) = 3(−2) − 2 = −6 − 2 = −8. Cada entrada se sustituye entera.",
         "incorrect": "Pon toda la entrada en la regla. Para 4: 3(4) − 2 = 10. Para −2: 3(−2) − 2 = −8. El signo negativo pertenece a la entrada."
       }
     },
@@ -623,7 +623,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "Trabaja desde adentro hacia afuera. f(3) es la entrada a g; g(3) es la entrada a f.",
       "answer": "g(f(3)) = 20 y f(g(3)) = 37",
       "feedback": {
-        "correct": "f(3) = 10, so g(10) = 20. g(3) = 6, so f(6) = 37. The two answers differ, so the order matters.",
+        "correct": "f(3) = 10, así que g(10) = 20. g(3) = 6, así que f(6) = 37. Las dos respuestas son distintas: el orden importa.",
         "incorrect": "Comience con la función interna. f(3) = 3² + 1 = 10, luego g(10) = 20. Para el otro orden, g(3) = 6, luego f(6) = 37."
       }
     },
@@ -633,7 +633,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "hint": "Escribe y = 5x − 4, intercambia x e y, luego resuelve para y. Después de eso, pon 11.",
       "answer": "f⁻¹(x) = (x + 4)/5 y f⁻¹(11) = 3",
       "feedback": {
-        "correct": "Swapping gives x = 5y − 4, so y = (x + 4)/5. Then f⁻¹(11) = 15/5 = 3. And f(3) = 11 confirms it.",
+        "correct": "Al intercambiar queda x = 5y − 4, así que y = (x + 4)/5. Entonces f⁻¹(11) = 15/5 = 3. Y f(3) = 11 lo confirma.",
         "incorrect": "La inversa es y = (x + 4)/5, no 1/(5x − 4). Introduce 11 para obtener 3, luego comprueba que f(3) = 11."
       }
     }
