@@ -23,6 +23,7 @@ import { FRENCH_LESSON as EQUATIONS_STOICH } from "./equations-stoich";
 import { FRENCH_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { FRENCH_LESSON as CELLS } from "./cells";
 import { FRENCH_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
+import { applyFrenchAssessmentFeedback } from "./assessment-feedback";
 import { applyFrenchTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 import { R10_LESSONS, R10_TITLES } from "./batch-r10";
@@ -67,7 +68,7 @@ const BASE_FRENCH_LESSONS: readonly AuthoredLesson[] = [
   ...R10_LESSONS,
 ];
 
-export const FRENCH_LESSONS: readonly AuthoredLesson[] = BASE_FRENCH_LESSONS.map(applyFrenchTaughtPath);
+export const FRENCH_LESSONS: readonly AuthoredLesson[] = BASE_FRENCH_LESSONS.map(applyFrenchTaughtPath).map(applyFrenchAssessmentFeedback);
 
 export const FRENCH_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   FRENCH_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),

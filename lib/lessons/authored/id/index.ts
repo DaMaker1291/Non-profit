@@ -1,4 +1,5 @@
 import type { AuthoredLesson } from "../../../lesson-contract";
+import { applyIndonesianAssessmentFeedback } from "./assessment-feedback";
 import { applyIndonesianTaughtPath } from "./taught";
 
 import { INDONESIAN_LESSON as PLACE_VALUE } from "./place-value";
@@ -66,7 +67,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
   ...R10_LESSONS,
 ];
 
-export const INDONESIAN_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map(applyIndonesianTaughtPath);
+export const INDONESIAN_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map(applyIndonesianTaughtPath).map(applyIndonesianAssessmentFeedback);
 
 export const INDONESIAN_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   INDONESIAN_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),

@@ -23,6 +23,7 @@ import { HINDI_LESSON as EQUATIONS_STOICH } from "./chemistry-equations";
 import { HINDI_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes";
 import { HINDI_LESSON as CELLS } from "./biology-cells";
 import { HINDI_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
+import { applyHindiAssessmentFeedback } from "./assessment-feedback";
 import { applyHindiTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 import { R10_LESSONS, R10_TITLES } from "./batch-r10";
@@ -68,7 +69,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
 ];
 
 export const HINDI_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
-  applyHindiTaughtPath(lesson),
+  applyHindiAssessmentFeedback(applyHindiTaughtPath(lesson)),
 );
 
 export const HINDI_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(

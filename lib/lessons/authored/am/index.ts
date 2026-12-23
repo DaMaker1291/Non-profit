@@ -24,6 +24,7 @@ import { AMHARIC_LESSON as EQUATIONS_STOICH } from "./chemistry-equations";
 import { AMHARIC_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes";
 import { AMHARIC_LESSON as CELLS } from "./biology-cells";
 import { AMHARIC_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
+import { applyAmharicAssessmentFeedback } from "./assessment-feedback";
 import { applyAmharicTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 import { R10_LESSONS, R10_TITLES } from "./batch-r10";
@@ -67,7 +68,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
 ];
 
 export const AMHARIC_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
-  applyAmharicTaughtPath(lesson),
+  applyAmharicAssessmentFeedback(applyAmharicTaughtPath(lesson)),
 );
 
 export const AMHARIC_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(

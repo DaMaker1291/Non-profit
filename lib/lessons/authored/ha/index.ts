@@ -36,6 +36,7 @@ import { HAUSA_TAUGHT_09 } from "./taught-09";
 import { HAUSA_TAUGHT_10 } from "./taught-10";
 import { HAUSA_TAUGHT_11 } from "./taught-11";
 import { HAUSA_TAUGHT_12 } from "./taught-12";
+import { applyHausaAssessmentFeedback } from "./assessment-feedback";
 import { applyHausaTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 import { R10_LESSONS, R10_TITLES } from "./batch-r10";
@@ -81,7 +82,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
 ];
 
 export const HAUSA_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
-  applyHausaTaughtPath(lesson),
+  applyHausaAssessmentFeedback(applyHausaTaughtPath(lesson)),
 );
 
 export const HAUSA_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(

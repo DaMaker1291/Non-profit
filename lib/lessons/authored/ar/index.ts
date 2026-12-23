@@ -24,6 +24,7 @@ import { ARABIC_LESSON as EQUATIONS_STOICH } from "./equations-stoich";
 import { ARABIC_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { ARABIC_LESSON as CELLS } from "./cells";
 import { ARABIC_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
+import { applyArabicAssessmentFeedback } from "./assessment-feedback";
 import { applyArabicTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 import { R10_LESSONS, R10_TITLES } from "./batch-r10";
@@ -70,7 +71,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
 ];
 
 export const ARABIC_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
-  withRtlIsolates(applyArabicTaughtPath(lesson)),
+  withRtlIsolates(applyArabicAssessmentFeedback(applyArabicTaughtPath(lesson))),
 );
 
 export const ARABIC_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(

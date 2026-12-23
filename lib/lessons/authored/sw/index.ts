@@ -23,6 +23,7 @@ import { SWAHILI_LESSON as EQUATIONS_STOICH } from "./equations-stoich";
 import { SWAHILI_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { SWAHILI_LESSON as CELLS } from "./cells";
 import { SWAHILI_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
+import { applySwahiliAssessmentFeedback } from "./assessment-feedback";
 import { applySwahiliTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 import { R10_LESSONS, R10_TITLES } from "./batch-r10";
@@ -67,7 +68,7 @@ const BASE_SWAHILI_LESSONS: readonly AuthoredLesson[] = [
   ...R10_LESSONS,
 ];
 
-export const SWAHILI_LESSONS: readonly AuthoredLesson[] = BASE_SWAHILI_LESSONS.map(applySwahiliTaughtPath);
+export const SWAHILI_LESSONS: readonly AuthoredLesson[] = BASE_SWAHILI_LESSONS.map(applySwahiliTaughtPath).map(applySwahiliAssessmentFeedback);
 
 export const SWAHILI_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   SWAHILI_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),

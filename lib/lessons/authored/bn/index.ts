@@ -23,6 +23,7 @@ import { BENGALI_LESSON as EQUATIONS_STOICH } from "./chemistry-equations";
 import { BENGALI_LESSON as ENERGY_CHANGES } from "./chemistry-energy-changes";
 import { BENGALI_LESSON as CELLS } from "./biology-cells";
 import { BENGALI_LESSON as PHOTOSYNTHESIS } from "./biology-photosynthesis";
+import { applyBengaliAssessmentFeedback } from "./assessment-feedback";
 import { applyBengaliTaughtPath } from "./taught";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 import { R10_LESSONS, R10_TITLES } from "./batch-r10";
@@ -68,7 +69,7 @@ const RAW_LESSONS: readonly AuthoredLesson[] = [
 ];
 
 export const BENGALI_LESSONS: readonly AuthoredLesson[] = RAW_LESSONS.map((lesson) =>
-  applyBengaliTaughtPath(lesson),
+  applyBengaliAssessmentFeedback(applyBengaliTaughtPath(lesson)),
 );
 
 export const BENGALI_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
