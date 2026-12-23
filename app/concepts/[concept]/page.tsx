@@ -10,6 +10,7 @@ import { LessonPlanFigure } from "@/components/lesson-plan-figure";
 import AudioTranscript from "@/components/audio-transcript";
 import SubjectLesson from "@/components/subject-lesson";
 import { hasRecordedAudio, isAudioSubject } from "@/lib/lesson-audio-config";
+import { hasRecordedLessonAudio } from "@/lib/lesson-audio-coverage";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { swahiliPlanFigure } from "@/lib/lesson-plan-figures-sw";
 import { arabicPlanFigure } from "@/lib/lesson-plan-figures-ar";
@@ -993,10 +994,11 @@ export default async function PublicLessonPage(
       </section>
 
       {/* RECORDED AUDIO ON THE PUBLIC LESSON TOO. It is shown only when the
-          concept's subject has recorded frames and the lesson language has its
-          own recorded set; other translated languages keep the text and device
-          read-aloud rather than playing English audio under translated words. */}
-      {isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && (
+          concept's subject has recorded frames, the lesson language has its
+          own recorded set, and THIS lesson's frames exist. Newly translated
+          lessons whose audio has not been rendered yet keep the text and device
+          read-aloud instead of showing a player whose files are missing. */}
+      {isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && hasRecordedLessonAudio(c.subject, c.id, lessonLang) && (
         <SubjectLesson lesson={lesson} figure={audioFigure} lang={lessonLang} showTranscript={false} />
       )}
 

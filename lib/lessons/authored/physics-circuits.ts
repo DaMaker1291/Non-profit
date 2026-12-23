@@ -300,7 +300,7 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
       id: "a3",
       kind: "structured",
       prompt:
-        "A 12 V supply is connected across a 4 Ω resistor. Answer all three parts, showing the calculation for each.",
+        "A 12 V supply is connected across a 4 Ω resistor. Answer all three parts, showing the calculation for each. Write the unit with every final answer (for example, 3 A).",
       modelAnswer:
         "Part (a): I = V ÷ R = 12 ÷ 4 = 3 A. Part (b): V = I R = 0.50 × 4 = 2 V. Part (c): Q = I t = 3 × 20 = 60 C.",
       marking: [
@@ -315,17 +315,17 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
         parts: [
           {
             id: "a",
-            prompt: "Calculate the current through the resistor. Give your answer in A.",
+            prompt: "Calculate the current through the resistor. Give your answer in A, with the unit.",
             marks: 2,
             answer: 3,
             unit: "A",
             unitRequired: true,
-            accepted: ["3 A", "3A"],
+            accepted: ["3 A", "3A", "3.0 A", "3.0A"],
             method: {
               id: "a:M1",
               marks: 1,
               prompt: "Show the calculation you used",
-              accept: ["12 / 4", "12 ÷ 4", "12/4", "12 ÷ 4 = 3"],
+              accept: ["12 / 4", "12 ÷ 4", "12/4", "12 ÷ 4 = 3", "12 / 4 = 3", "12/4=3", "V / R = 12 / 4", "V/R=12/4"],
               label: "voltage ÷ resistance",
             },
             explanation:
@@ -333,12 +333,12 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
           },
           {
             id: "b",
-            prompt: "The current is changed to 0.50 A. Calculate the potential difference across the same resistor. Give your answer in V.",
+            prompt: "The current is changed to 0.50 A. Calculate the potential difference across the same resistor. Give your answer in V, with the unit.",
             marks: 2,
             answer: 2,
             unit: "V",
             unitRequired: true,
-            accepted: ["2 V", "2V", "2.0 V"],
+            accepted: ["2 V", "2V", "2.0 V", "2.0V", "2.00 V", "2.00V"],
             method: {
               id: "b:M1",
               marks: 1,
@@ -351,12 +351,12 @@ export const PHYSICS_CIRCUITS: AuthoredLesson = {
           },
           {
             id: "c",
-            prompt: "The 3 A current flows for 20 s. Calculate the charge transferred. Give your answer in C.",
+            prompt: "The 3 A current flows for 20 s. Calculate the charge transferred. Give your answer in C, with the unit.",
             marks: 2,
             answer: 60,
             unit: "C",
             unitRequired: true,
-            accepted: ["60 C", "60C"],
+            accepted: ["60 C", "60C", "60.0 C", "60.0C"],
             method: {
               id: "c:M1",
               marks: 1,

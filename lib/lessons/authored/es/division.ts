@@ -469,7 +469,14 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "accepted": [
           "43 resto 5",
           "43 r 5",
-          "43r5"
+          "43r5",
+          "43 y resto 5",
+          "43, resto 5",
+          "43 con resto 5",
+          "43 y sobran 5",
+          "cociente 43 y resto 5",
+          "cociente 43, resto 5",
+          "cociente 43 resto 5"
         ]
       }
     }

@@ -92,7 +92,7 @@ export const COMPUTING_BINARY: AuthoredLesson = {
     {
       heading: "Hexadecimal is shorthand, and encoding supplies meaning",
       paragraphs: [
-        "Four bits make 16 patterns, so one hex digit stands for one nibble. The digits are 0 to 9 and A to F. A is ten and F is fifteen. A byte is two nibbles, so it takes two hex digits. 1001 1100 becomes 9C. The processor does not store hex. It stores bit states. Hex is a short notation that helps a person read and copy long patterns.",
+        "Four bits make 16 patterns, so one hex digit stands for one nibble. The digits are 0 to 9 and A to F. A is ten and F is fifteen. A byte is two nibbles, so it takes two hex digits. 1001 1100 becomes 9C. The processor does not store hex. It stores bit states. Hex is a short notation that helps a person read and copy long patterns. In Python, hex(15) returns the string 0xf. Slicing off the first two characters with [2:] leaves f, which is only one hex digit. Padding the digits to a fixed width of two keeps the leading zero: format(15, \"02X\") returns 0F, and format(156, \"02X\") returns 9C.",
         "Encoding is a separate choice. ASCII maps a small set of characters to numbers. Unicode maps a much larger set, across many writing systems. An image may store three bytes per pixel, for red, green and blue. A sound file stores samples of loudness over time. The bits are the same kind of thing each time. The encoding turns them into a letter, a colour or a sound. Change the encoding and the meaning changes, with no bit changed.",
       ],
     },

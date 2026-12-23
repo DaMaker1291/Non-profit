@@ -392,8 +392,20 @@ function solveGuided(text) {
   return String(n * (bottom / d));
 }
 
+// The lesson ignores ANY control pressed within 250 ms of a step control:
+// that guard stops a double tap from answering the next question or moving two
+// steps. A person reading the screen waits far longer; this walk can arrive
+// sooner, so it pauses after each step press instead of landing a tap or a
+// check inside the guard.
+const STEP_ACTIONS = new Set([
+  "skip-pre", "next", "next-question", "go", "gate-next", "guided-check", "retry-check",
+  "review", "retry-gate", "start-over", "slow-start", "slow-next", "slow-back", "slow-try",
+  "slow-again", "slow-done", "idea-next", "idea-all",
+]);
 async function clickAction(p, action, extra = "") {
-  return p.clickExpr(`document.querySelector('[data-action="${action}"]${extra}')`, action);
+  const out = await p.clickExpr(`document.querySelector('[data-action="${action}"]${extra}')`, action);
+  if (STEP_ACTIONS.has(action)) await sleep(280);
+  return out;
 }
 async function clickText(p, text, what) {
   return p.clickExpr(

@@ -1484,10 +1484,13 @@ export function parsePlotAnswer(
 
 /** WORKING, normalised harder than an answer: case and every space go, and the
  *  multiplication signs a keyboard offers collapse to one, so `7.5 × 4`,
- *  `7.5*4` and `7.5 x 4` are one method rather than three. */
+ *  `7.5*4` and `7.5 x 4` are one method rather than three. The division
+ *  signs a keyboard or a copied symbol offers collapse to `/` for the same
+ *  reason: `12 ÷ 4 = 3` and `12 / 4 = 3` are one method. */
 export function normaliseWorking(raw: string): string {
   return normaliseTyped(raw)
     .replace(/[×✕*]/g, "x")
+    .replace(/÷/g, "/")
     .replace(/[£$]/g, "")
     .replace(/[,\s]/g, "");
 }

@@ -55,6 +55,7 @@ import { assessmentIntro, assessmentResultTemplates, nextLessonLabel } from "@/l
 import { publicLessonPath } from "@/lib/public-lessons";
 import { PUBLIC_REVIEW_THRESHOLD } from "@/lib/public-progress";
 import { hasRecordedAudio, isAudioSubject } from "@/lib/lesson-audio-config";
+import { hasRecordedLessonAudio } from "@/lib/lesson-audio-coverage";
 import { audioFramesFor, audioFigureFor } from "@/lib/lesson-audio-frames";
 import { planFor } from "@/lib/lesson-plans";
 import { audioPlayerLabels } from "@/lib/lesson-audio-labels";
@@ -527,7 +528,7 @@ export function buildLessonData(lesson: AuthoredLesson, language = "en") {
   };
 
   const audioFigure = audioFigureFor(lesson, language === "ar" ? arabicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "hi" ? hindiPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "bn" ? bengaliPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "ha" ? hausaPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "am" ? amharicPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "id" ? indonesianPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "vi" ? vietnamesePlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "es" ? spanishPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "fr" ? frenchPlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "pt" ? portuguesePlanFigure(conceptId, planFor(conceptId)?.figure ?? null) : language === "en" || language === "sw" ? planFor(conceptId)?.figure ?? null : null);
-  const audioFrames = isAudioSubject(lesson.subject) && hasRecordedAudio(language) && audioFigure
+  const audioFrames = isAudioSubject(lesson.subject) && hasRecordedAudio(language) && hasRecordedLessonAudio(lesson.subject, conceptId, language) && audioFigure
     ? audioFramesFor(lesson, audioFigure, language)
     : [];
   const audioFrameData = audioFrames.map((frame) => ({

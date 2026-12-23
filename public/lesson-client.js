@@ -1661,9 +1661,12 @@
           var ol = li.parentElement;
           var text = (btn.textContent || "").trim();
           var label = btn.getAttribute("aria-label") || "";
-          if (/^Up$|^Sama$/i.test(text) || /earlier/i.test(label) || /sama/i.test(label) || /^تقديم$/.test(text) || /قدّم/.test(label) || /^(ऊपर|पहले)$/.test(text) || /ऊपर|पहले/.test(label)) {
+          var move = btn.getAttribute("data-order-move") || "";
+          var moveUp = move === "up" || /^(Up|Sama|Subir|Juu|Monter|Naik|Lên|ወደ ላይ|ऊपर|উপরে)$/i.test(text) || /earlier|(^|\s)sama|^sube|mueve .* (arriba|cima)|^sogeza .* juu|^monter|^قدّم|^ऊपर|पहले|আগে|naik|ke atas|^đưa .* lên|^ወደ ላይ/i.test(label);
+          var moveDown = move === "down" || /^(Down|Ƙasa|Bajar|Descer|Chini|Descendre|Turun|Xuống|ወደ ታች|नीचे|নিচে)$/i.test(text) || /later|(^|\s)ƙasa|^baja|mueve .* (abajo|final)|^sogeza .* chini|^descendre|^أخّر|^नीचे|बाद|পরে|turun|ke bawah|^đưa .* xuống|^ወደ ታች/i.test(label);
+          if (moveUp) {
             if (li.previousElementSibling) ol.insertBefore(li, li.previousElementSibling);
-          } else if (/^Down$|^Ƙasa$/i.test(text) || /later/i.test(label) || /ƙasa/i.test(label) || /^تأخير$/.test(text) || /أخّر/.test(label) || /^(नीचे|बाद)$/.test(text) || /नीचे|बाद/.test(label)) {
+          } else if (moveDown) {
             if (li.nextElementSibling) ol.insertBefore(li.nextElementSibling, li);
           }
           updateOrderButtons();

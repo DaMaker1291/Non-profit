@@ -54,7 +54,8 @@ import LessonStudio from "@/components/lesson-studio";
 import SubjectLesson from "@/components/subject-lesson";
 import UsagePing from "@/components/usage-ping";
 import SubjectCheckInstructions from "@/components/subject-check-instructions";
-import { isAudioSubject } from "@/lib/lesson-audio-config";
+import { hasRecordedAudio, isAudioSubject } from "@/lib/lesson-audio-config";
+import { hasRecordedLessonAudio } from "@/lib/lesson-audio-coverage";
 import { audioFigureFor } from "@/lib/lesson-audio-frames";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
 import LessonView from "@/components/content-platform/lesson-view";
@@ -1265,7 +1266,7 @@ export default function ConceptPage() {
           ONE COMPONENT, FIVE SUBJECTS. The authored lesson carries its own
           subject, so there is no per-subject copy to fall behind. Maths is in
           the set for AUDIO ONLY: not one word of its lesson text changes. */}
-      {showing === "read" && isAudioSubject(c.subject) && authoredLesson && audioFigure && (
+      {showing === "read" && isAudioSubject(c.subject) && authoredLesson && audioFigure && hasRecordedAudio(teachLang) && hasRecordedLessonAudio(authoredLesson.subject, authoredLesson.conceptId, teachLang) && (
         <SubjectLesson lesson={authoredLesson} figure={audioFigure} lang={teachLang} />
       )}
 

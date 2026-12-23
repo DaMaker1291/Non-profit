@@ -230,7 +230,7 @@ export const PHYSICS_LIGHT_OPTICS = defineGapLesson({
         "Uses sin C = 1/n and substitutes 1/1.50 = 0.667.",
         "Takes the inverse sine of 0.667 to get about 41.8° with the degree unit.",
       ],
-      check: { accepted: ["41.8°", "41.8 degrees", "42°"] },
+      check: { accepted: ["41.8°", "41.8 degrees", "41.8", "41.81°", "41.81 degrees", "41.81", "41.8 deg", "42°", "42 degrees", "42"] },
     },
     {
       id: "a2",

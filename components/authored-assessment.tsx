@@ -1238,15 +1238,16 @@ function InteractionAssessment({
 
       {ordering && (
         <ol style={{ marginTop: 10, paddingLeft: 24 }}>
-          {order.map((id, position) => {
-            const entry = ordering.items.find((candidate) => candidate.id === id);
+          {order.map((orderId, position) => {
+            const entry = ordering.items.find((candidate) => candidate.id === orderId);
             return (
-              <li key={id} className="reading small" data-order-id={id} style={{ marginTop: 6 }}>
-                <span style={{ marginRight: 8 }}>{entry?.text ?? id}</span>
+              <li key={orderId} className="reading small" data-order-id={orderId} style={{ marginTop: 6 }}>
+                <span style={{ marginRight: 8 }}>{entry?.text ?? orderId}</span>
                 <button
                   type="button"
                   className="btn ghost small"
-                  aria-label={es ? `Sube ${entry?.text ?? id}` : pt ? `Mover ${entry?.text ?? id} para cima` : sw ? `Sogeza ${entry?.text ?? id} juu` : fr ? `Monter ${entry?.text ?? id}` : ar ? `قدّم ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को पहले लाइजिए` : bn ? `${entry?.text ?? id}-কে আগে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke atas` : vi ? `Đưa ${entry?.text ?? id} lên trên` : am ? `ወደ ላይ ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} sama` : `Move ${entry?.text ?? id} earlier`}
+                  data-order-move="up"
+                  aria-label={es ? `Sube ${entry?.text ?? orderId}` : pt ? `Mover ${entry?.text ?? orderId} para cima` : sw ? `Sogeza ${entry?.text ?? orderId} juu` : fr ? `Monter ${entry?.text ?? orderId}` : ar ? `قدّم ${entry?.text ?? orderId}` : hi ? `${entry?.text ?? orderId} को पहले लाइजिए` : bn ? `${entry?.text ?? orderId}-কে আগে নিন` : id ? `Pindahkan ${entry?.text ?? orderId} ke atas` : vi ? `Đưa ${entry?.text ?? orderId} lên trên` : am ? `ወደ ላይ ያንቀሳቅሱ ${entry?.text ?? orderId}` : ha ? `Matsa ${entry?.text ?? orderId} sama` : `Move ${entry?.text ?? orderId} earlier`}
                   disabled={busy || !!verdict || waitingForAccount || position === 0}
                   onClick={() => setOrder((prev) => {
                     const next = [...prev];
@@ -1259,7 +1260,8 @@ function InteractionAssessment({
                 <button
                   type="button"
                   className="btn ghost small"
-                  aria-label={es ? `Baja ${entry?.text ?? id}` : pt ? `Mover ${entry?.text ?? id} para baixo` : sw ? `Sogeza ${entry?.text ?? id} chini` : fr ? `Descendre ${entry?.text ?? id}` : ar ? `أخّر ${entry?.text ?? id}` : hi ? `${entry?.text ?? id} को बाद में लाइजिए` : bn ? `${entry?.text ?? id}-কে পরে নিন` : id ? `Pindahkan ${entry?.text ?? id} ke bawah` : vi ? `Đưa ${entry?.text ?? id} xuống dưới` : am ? `ወደ ታች ያንቀሳቅሱ ${entry?.text ?? id}` : ha ? `Matsa ${entry?.text ?? id} ƙasa` : `Move ${entry?.text ?? id} later`}
+                  data-order-move="down"
+                  aria-label={es ? `Baja ${entry?.text ?? orderId}` : pt ? `Mover ${entry?.text ?? orderId} para baixo` : sw ? `Sogeza ${entry?.text ?? orderId} chini` : fr ? `Descendre ${entry?.text ?? orderId}` : ar ? `أخّر ${entry?.text ?? orderId}` : hi ? `${entry?.text ?? orderId} को बाद में लाइजिए` : bn ? `${entry?.text ?? orderId}-কে পরে নিন` : id ? `Pindahkan ${entry?.text ?? orderId} ke bawah` : vi ? `Đưa ${entry?.text ?? orderId} xuống dưới` : am ? `ወደ ታች ያንቀሳቅሱ ${entry?.text ?? orderId}` : ha ? `Matsa ${entry?.text ?? orderId} ƙasa` : `Move ${entry?.text ?? orderId} later`}
                   disabled={busy || !!verdict || waitingForAccount || position === order.length - 1}
                   onClick={() => setOrder((prev) => {
                     const next = [...prev];

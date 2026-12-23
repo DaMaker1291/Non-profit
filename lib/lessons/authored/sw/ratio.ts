@@ -503,7 +503,12 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "40 and 32",
           "40:32",
           "40,32",
-          "40 and 32 pounds"
+          "40 and 32 pounds",
+          "40 na 32",
+          "40 na 32 pauni",
+          "40, 32",
+          "40 : 32",
+          "40: 32"
         ]
       }
     },
