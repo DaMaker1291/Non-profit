@@ -19365,7 +19365,7 @@ console.log("▸ Swahili draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(sw.SWAHILI_LESSONS.length === 33, `the Swahili draft has 33 lessons (${sw.SWAHILI_LESSONS.length})`);
+  ok(sw.SWAHILI_LESSONS.length === 37, `the Swahili draft has 37 lessons (${sw.SWAHILI_LESSONS.length})`);
   ok(
     JSON.stringify(sw.SWAHILI_LESSON_IDS) === JSON.stringify(expected),
     "the Swahili lessons are in the app's authored order",
@@ -19470,7 +19470,7 @@ console.log("▸ French draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(fr.FRENCH_LESSONS.length === 33, `the French draft has 33 lessons (${fr.FRENCH_LESSONS.length})`);
+  ok(fr.FRENCH_LESSONS.length === 37, `the French draft has 37 lessons (${fr.FRENCH_LESSONS.length})`);
   ok(
     JSON.stringify(fr.FRENCH_LESSON_IDS) === JSON.stringify(expected),
     "the French lessons are in the app's authored order",
@@ -19568,7 +19568,7 @@ console.log("▸ Portuguese draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(pt.PORTUGUESE_LESSONS.length === 33, `the Portuguese draft has 33 lessons (${pt.PORTUGUESE_LESSONS.length})`);
+  ok(pt.PORTUGUESE_LESSONS.length === 37, `the Portuguese draft has 37 lessons (${pt.PORTUGUESE_LESSONS.length})`);
   ok(
     JSON.stringify(pt.PORTUGUESE_LESSON_IDS) === JSON.stringify(expected),
     "the Portuguese lessons are in the app's authored order",
@@ -19674,7 +19674,7 @@ console.log("▸ Spanish draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(es.SPANISH_LESSONS.length === 33, `the Spanish draft has 33 lessons (${es.SPANISH_LESSONS.length})`);
+  ok(es.SPANISH_LESSONS.length === 37, `the Spanish draft has 37 lessons (${es.SPANISH_LESSONS.length})`);
   ok(
     JSON.stringify(es.SPANISH_LESSON_IDS) === JSON.stringify(expected),
     "the Spanish lessons are in the app's authored order",
@@ -19773,7 +19773,7 @@ console.log("▸ Arabic draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
   ];
-  ok(ar.ARABIC_LESSONS.length === 33, `the Arabic draft has 33 lessons (${ar.ARABIC_LESSONS.length})`);
+  ok(ar.ARABIC_LESSONS.length === 37, `the Arabic draft has 37 lessons (${ar.ARABIC_LESSONS.length})`);
   ok(
     JSON.stringify(ar.ARABIC_LESSON_IDS) === JSON.stringify(expected),
     "the Arabic lessons are in the app's authored order",
@@ -19934,7 +19934,7 @@ console.log("▸ Hindi draft lessons");
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(hi.HINDI_LESSONS.length === 33, `the Hindi draft has 33 lessons (${hi.HINDI_LESSONS.length})`);
+  ok(hi.HINDI_LESSONS.length === 37, `the Hindi draft has 37 lessons (${hi.HINDI_LESSONS.length})`);
   ok(
     JSON.stringify(hi.HINDI_LESSON_IDS) === JSON.stringify(expected),
     "the Hindi lessons are in the app's authored order",
@@ -20142,7 +20142,7 @@ console.log("▸ Bengali draft lessons");
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(bn.BENGALI_LESSONS.length === 33, `the Bengali draft has 33 lessons (${bn.BENGALI_LESSONS.length})`);
+  ok(bn.BENGALI_LESSONS.length === 37, `the Bengali draft has 37 lessons (${bn.BENGALI_LESSONS.length})`);
   ok(
     JSON.stringify(bn.BENGALI_LESSON_IDS) === JSON.stringify(expected),
     "the Bengali lessons are in the app's authored order",
@@ -20371,7 +20371,7 @@ console.log("▸ Hausa draft lessons");
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(ha.HAUSA_LESSONS.length === 33, `the Hausa draft has 33 lessons (${ha.HAUSA_LESSONS.length})`);
+  ok(ha.HAUSA_LESSONS.length === 37, `the Hausa draft has 37 lessons (${ha.HAUSA_LESSONS.length})`);
   ok(
     JSON.stringify(ha.HAUSA_LESSON_IDS) === JSON.stringify(expected),
     "the Hausa lessons are in the app's authored order",
@@ -20583,7 +20583,7 @@ console.log("▸ Amharic draft lessons");
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(am.AMHARIC_LESSONS.length === 33, `the Amharic draft has 33 lessons (${am.AMHARIC_LESSONS.length})`);
+  ok(am.AMHARIC_LESSONS.length === 37, `the Amharic draft has 37 lessons (${am.AMHARIC_LESSONS.length})`);
   ok(
     JSON.stringify(am.AMHARIC_LESSON_IDS) === JSON.stringify(expected),
     "the Amharic lessons are in the app's authored order",
@@ -20821,7 +20821,7 @@ console.log("▸ Indonesian draft lessons");
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(id.INDONESIAN_LESSONS.length === 33, `the Indonesian draft has 33 lessons (${id.INDONESIAN_LESSONS.length})`);
+  ok(id.INDONESIAN_LESSONS.length === 37, `the Indonesian draft has 37 lessons (${id.INDONESIAN_LESSONS.length})`);
   ok(
     JSON.stringify(id.INDONESIAN_LESSON_IDS) === JSON.stringify(expected),
     "the Indonesian lessons are in the app's authored order",
@@ -21058,7 +21058,7 @@ console.log("▸ Vietnamese draft lessons");
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(vi.VIETNAMESE_LESSONS.length === 33, `the Vietnamese draft has 33 lessons (${vi.VIETNAMESE_LESSONS.length})`);
+  ok(vi.VIETNAMESE_LESSONS.length === 37, `the Vietnamese draft has 37 lessons (${vi.VIETNAMESE_LESSONS.length})`);
   ok(
     JSON.stringify(vi.VIETNAMESE_LESSON_IDS) === JSON.stringify(expected),
     "the Vietnamese lessons are in the app's authored order",

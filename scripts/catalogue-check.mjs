@@ -186,8 +186,8 @@ console.log("\n▸ Languages: English reference set + 11 machine drafts awaiting
   ok(Boolean(english) && english.isEnglish && english.lessonCount === 136 && english.namedReviewers === 0,
     "English is the 136-lesson reference set with no named reviewer");
   const drafts = LANGUAGES.filter((language) => !language.isEnglish);
-  ok(drafts.length === 11 && drafts.every((language) => language.lessonCount === 33),
-    "11 translated languages, 33 draft lessons each");
+  ok(drafts.length === 11 && drafts.every((language) => language.lessonCount === 37),
+    "11 translated languages, 37 draft lessons each");
   ok(drafts.every((language) => language.allDeclaredDraft && language.allMachine),
     "every translated lesson is declared a draft and its translation record is machine");
   ok(drafts.every((language) => language.namedReviewers === 0) && catalogue.CATALOGUE_LANGUAGE_TOTALS.namedReviewers === 0,
