@@ -66,9 +66,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "En 4, 7, 10, 13 la regla es sumar 3, por lo que los siguientes términos son 16 y 19; esta es una secuencia aritmética con una diferencia común. En 3, 6, 12, 24 la regla es multiplicar por 2, por lo que los siguientes términos son 48 y 96; esta es una secuencia geométrica con una razón común. En 1, 4, 9, 16 las diferencias son 3, 5 y 7, por lo que ninguna regla encaja."
         ],
         "keyTerms": [
-          "term",
+          "término",
           "diferencia común",
-          "proporción común"
+          "razón común"
         ],
         "question": "¿Cuál es el siguiente término en 4, 7, 10, 13?",
         "choices": [
@@ -140,9 +140,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "Para 5, 9, 13, 17 la diferencia común es 4, por lo que la regla comienza con 4n. En n = 1, 4n da 4 pero el primer término es 5, así que suma 1: el enésimo término es 4n + 1. El coeficiente de n es la diferencia común porque cada paso en la posición agrega una copia más de esa diferencia; la constante ajusta el primer término."
         ],
         "keyTerms": [
-          "position",
+          "posición",
           "enésimo término",
-          "coefficient"
+          "coeficiente"
         ],
         "question": "Encuentra el enésimo término de 5, 9, 13, 17.",
         "choices": [
