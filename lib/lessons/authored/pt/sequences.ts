@@ -66,7 +66,7 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
           "Em 4, 7, 10, 13 a regra é somar 3, então os próximos termos são 16 e 19; esta é uma sequência aritmética com uma diferença comum. Em 3, 6, 12, 24 a regra é multiplicar por 2, então os próximos termos são 48 e 96; esta é uma sequência geométrica com uma proporção comum. Em 1, 4, 9, 16 as diferenças são 3, 5 e 7, portanto nenhuma regra se aplica."
         ],
         "keyTerms": [
-          "term",
+          "termo",
           "diferença comum",
           "proporção comum"
         ],
@@ -140,9 +140,9 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
           "Para 5, 9, 13, 17 a diferença comum é 4, então a regra começa com 4n. Em n = 1, 4n dá 4, mas o primeiro termo é 5, então adicione 1: o enésimo termo é 4n + 1. O coeficiente de n é a diferença comum porque cada passo na posição adiciona mais uma cópia dessa diferença; a constante ajusta o primeiro termo."
         ],
         "keyTerms": [
-          "position",
+          "posição",
           "enésimo termo",
-          "coefficient"
+          "coeficiente"
         ],
         "question": "Encontre o enésimo termo de 5, 9, 13, 17.",
         "choices": [
