@@ -638,7 +638,8 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
         "accepted": [
           "(3, 9) dan (−2, 4)",
           "(3,9),(-2,4)",
-          "x = 3, y = 9; x = −2, y = 4"
+          "x = 3, y = 9; x = −2, y = 4",
+          "(3, 9) and (−2, 4)"
         ]
       }
     },
@@ -668,7 +669,9 @@ export const INDONESIAN_LESSON: AuthoredLesson = {
           "(1, 2) dan (4, 5). Nilai y harus diperoleh dari menyubstitusikan setiap x ke dalam garis yang sama: 1 + 1 = 2 dan 4 + 1 = 5. Peserta didik menggunakan setiap x sebagai y-nya sendiri, yang bukan aturan garis tersebut.",
           "(1, 2) dan (4, 5)",
           "(1,2),(4,5)",
-          "x = 1, y = 2; x = 4, y = 5"
+          "x = 1, y = 2; x = 4, y = 5",
+          "(1, 2) and (4, 5). The y-values must come from substituting each x into the same line: 1 + 1 = 2 and 4 + 1 = 5. The learner used each x as its own y, which is not the line's rule.",
+          "(1, 2) and (4, 5)"
         ]
       }
     }

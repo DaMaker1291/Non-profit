@@ -638,7 +638,8 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
         "accepted": [
           "(3, 9) e (−2, 4)",
           "(3,9),(-2,4)",
-          "x = 3, y = 9; x = −2, y = 4"
+          "x = 3, y = 9; x = −2, y = 4",
+          "(3, 9) and (−2, 4)"
         ]
       }
     },
@@ -668,7 +669,9 @@ export const PORTUGUESE_LESSON: AuthoredLesson = {
           "(1, 2) e (4, 5). Os valores de y devem ser obtidos substituindo cada x na mesma reta: 1 + 1 = 2 e 4 + 1 = 5. O aluno usou cada x como o seu próprio y, o que não segue a regra da reta.",
           "(1, 2) e (4, 5)",
           "(1,2),(4,5)",
-          "x = 1, y = 2; x = 4, y = 5"
+          "x = 1, y = 2; x = 4, y = 5",
+          "(1, 2) and (4, 5). The y-values must come from substituting each x into the same line: 1 + 1 = 2 and 4 + 1 = 5. The learner used each x as its own y, which is not the line's rule.",
+          "(1, 2) and (4, 5)"
         ]
       }
     }

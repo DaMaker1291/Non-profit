@@ -157,7 +157,7 @@ export const AMHARIC_LESSON: AuthoredLesson = {
         ],
         "keyTerms": [
           "መጋጠሚያ",
-          "ነጥብ",
+          "መጋጠሚያ ነጥብ",
           "መተካት"
         ],
         "question": "የ y = x + 3 እና y = x² + 1 ሁለቱን መገናኛ ነጥቦች ያግኙ።",
@@ -638,7 +638,8 @@ export const AMHARIC_LESSON: AuthoredLesson = {
         "accepted": [
           "(3, 9) እና (−2, 4)",
           "(3,9),(-2,4)",
-          "x = 3, y = 9; x = −2, y = 4"
+          "x = 3, y = 9; x = −2, y = 4",
+          "(3, 9) and (−2, 4)"
         ]
       }
     },
@@ -668,7 +669,9 @@ export const AMHARIC_LESSON: AuthoredLesson = {
           "(1, 2) እና (4, 5)። የ y እሴቶች መምጣት ያለባቸው እያንዳንዱን x በተመሳሳይ መስመር ውስጥ በመተካት ነው፡ 1 + 1 = 2 እና 4 + 1 = 5። ተማሪው እያንዳንዱን x እንደራሱ y ተጠቅሞበታል፣ ይህም የመስመሩ ደንብ አይደለም።",
           "(1, 2) እና (4, 5)",
           "(1,2),(4,5)",
-          "x = 1, y = 2; x = 4, y = 5"
+          "x = 1, y = 2; x = 4, y = 5",
+          "(1, 2) and (4, 5). The y-values must come from substituting each x into the same line: 1 + 1 = 2 and 4 + 1 = 5. The learner used each x as its own y, which is not the line's rule.",
+          "(1, 2) and (4, 5)"
         ]
       }
     }

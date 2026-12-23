@@ -638,7 +638,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
         "accepted": [
           "(3, 9) y (−2, 4)",
           "(3,9),(-2,4)",
-          "x = 3, y = 9; x = −2, y = 4"
+          "x = 3, y = 9; x = −2, y = 4",
+          "(3, 9) and (−2, 4)"
         ]
       }
     },
@@ -668,7 +669,9 @@ export const SPANISH_LESSON: AuthoredLesson = {
           "(1, 2) y (4, 5). Los valores de y deben obtenerse sustituyendo cada x en la misma recta: 1 + 1 = 2 y 4 + 1 = 5. El alumno usó cada x como su propia y, lo cual no es la regla de la recta.",
           "(1, 2) y (4, 5)",
           "(1,2),(4,5)",
-          "x = 1, y = 2; x = 4, y = 5"
+          "x = 1, y = 2; x = 4, y = 5",
+          "(1, 2) and (4, 5). The y-values must come from substituting each x into the same line: 1 + 1 = 2 and 4 + 1 = 5. The learner used each x as its own y, which is not the line's rule.",
+          "(1, 2) and (4, 5)"
         ]
       }
     }

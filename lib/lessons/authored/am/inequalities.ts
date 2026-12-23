@@ -570,7 +570,8 @@ export const AMHARIC_LESSON: AuthoredLesson = {
       "check": {
         "accepted": [
           "5",
-          "አምስት"
+          "አምስት",
+          "five"
         ]
       }
     }

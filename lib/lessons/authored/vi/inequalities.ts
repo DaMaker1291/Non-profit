@@ -570,7 +570,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       "check": {
         "accepted": [
           "5",
-          "năm"
+          "năm",
+          "five"
         ]
       }
     }

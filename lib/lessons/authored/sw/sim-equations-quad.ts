@@ -638,7 +638,8 @@ export const SWAHILI_LESSON: AuthoredLesson = {
         "accepted": [
           "(3, 9) na (−2, 4)",
           "(3,9),(-2,4)",
-          "x = 3, y = 9; x = −2, y = 4"
+          "x = 3, y = 9; x = −2, y = 4",
+          "(3, 9) and (−2, 4)"
         ]
       }
     },
@@ -668,7 +669,9 @@ export const SWAHILI_LESSON: AuthoredLesson = {
           "(1, 2) na (4, 5). Thamani za y lazima zitokane na kuingiza kila x katika mstari ule ule: 1 + 1 = 2 na 4 + 1 = 5. Mwanafunzi alitumia kila x kama y yake mwenyewe, ambayo si kanuni ya mstari huo.",
           "(1, 2) na (4, 5)",
           "(1,2),(4,5)",
-          "x = 1, y = 2; x = 4, y = 5"
+          "x = 1, y = 2; x = 4, y = 5",
+          "(1, 2) and (4, 5). The y-values must come from substituting each x into the same line: 1 + 1 = 2 and 4 + 1 = 5. The learner used each x as its own y, which is not the line's rule.",
+          "(1, 2) and (4, 5)"
         ]
       }
     }

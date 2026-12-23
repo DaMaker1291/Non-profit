@@ -541,4 +541,3 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `tiếp tuyến`
 - `nghiệm kép`
 - `phân tích thành nhân tử`
-- `tiếp xúc`

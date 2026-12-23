@@ -203,7 +203,6 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `विवेचक`
 - `स्पर्श रेखा`
 - `पुनरावृत्ति मूल`
-- `गुणनखंड`
 - `पुनरावृत्त मूल`
 - `विविक्तकर`
 - `प्रतिच्छेद`

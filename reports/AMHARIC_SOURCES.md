@@ -198,7 +198,6 @@ These key terms appear in the taught paths of the machine-translated sim-equatio
 - `ኳድራቲክ`
 - `ሥሮቹ`
 - `መጋጠሚያ`
-- `ነጥብ`
 - `ዲስክሪሚናንት`
 - `ታንጀንት`
 - `ተደጋጋሚ ስር`

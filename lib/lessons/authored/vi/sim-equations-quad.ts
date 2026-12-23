@@ -377,11 +377,11 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
       ],
       "taught": {
         "paragraphs": [
-          "Mỗi giao điểm là một nghiệm nằm trên cả hai đồ thị. Hai điểm có nghĩa là đường thẳng cắt parabol tại hai điểm, một điểm có nghĩa là tiếp xúc, và không có điểm thực có nghĩa là đường thẳng không cắt. Biệt thức cho bạn biết số lượng trước khi bạn giải. Một đường thẳng không thể cắt parabol ba lần: phép thế cho ra phương trình bậc hai, và phương trình bậc hai có tối đa hai nghiệm thực.",
+          "Mỗi giao điểm là một nghiệm nằm trên cả hai đồ thị. Hai điểm có nghĩa là đường thẳng cắt parabol tại hai điểm, một điểm có nghĩa là tiếp xúc (tiếp tuyến), và không có điểm thực có nghĩa là đường thẳng không cắt. Biệt thức cho bạn biết số lượng trước khi bạn giải. Một đường thẳng không thể cắt parabol ba lần: phép thế cho ra phương trình bậc hai, và phương trình bậc hai có tối đa hai nghiệm thực.",
           "Trong một câu hỏi mô hình hóa, các tọa độ cần có ý nghĩa. Nếu x là thời gian và y là chiều cao, một giá trị x âm có thể nằm ngoài tình huống thực tế; hãy loại nghiệm đó kèm theo lý do. Loại bỏ một nghiệm không giống như đánh mất nó: đại số đã tìm ra nó, và ngữ cảnh đã loại trừ nó."
         ],
         "keyTerms": [
-          "tiếp xúc",
+          "tiếp tuyến",
           "biệt thức",
           "giao điểm"
         ],
@@ -455,7 +455,7 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
     {
       "id": "r2",
       "kind": "maths.graph",
-      "body": "a, b, c là hệ số (không có đơn vị); biệt thức b² − 4ac, với b² là bình phương của b. Quy tắc cho biết: dương hai điểm, không một điểm tiếp xúc, âm không điểm.",
+      "body": "a, b, c là hệ số (không có đơn vị); biệt thức b² − 4ac, với b² là bình phương của b. Quy tắc cho biết: dương hai điểm, bằng không một điểm tiếp xúc, âm không điểm.",
       "notation": "b² − 4ac > 0: hai điểm   ·   b² − 4ac = 0: một điểm tiếp xúc   ·   b² − 4ac < 0: không có điểm thực",
       "caption": "Đối với y = x + 3 và y = x² + 1, phương trình bậc hai đã sắp xếp lại có biệt thức bằng 9. Giá trị dương cho hai điểm. Bằng không cho một điểm tiếp xúc, và giá trị âm cho biết không có điểm thực nào cả."
     },
@@ -638,7 +638,8 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
         "accepted": [
           "(3, 9) và (−2, 4)",
           "(3,9),(-2,4)",
-          "x = 3, y = 9; x = −2, y = 4"
+          "x = 3, y = 9; x = −2, y = 4",
+          "(3, 9) and (−2, 4)"
         ]
       }
     },
@@ -668,7 +669,9 @@ export const VIETNAMESE_LESSON: AuthoredLesson = {
           "(1, 2) và (4, 5). Các giá trị y phải đến từ việc thay mỗi x vào cùng một đường thẳng: 1 + 1 = 2 và 4 + 1 = 5. Người học đã sử dụng mỗi x làm y của chính nó, đó không phải là quy tắc của đường thẳng.",
           "(1, 2) và (4, 5)",
           "(1,2),(4,5)",
-          "x = 1, y = 2; x = 4, y = 5"
+          "x = 1, y = 2; x = 4, y = 5",
+          "(1, 2) and (4, 5). The y-values must come from substituting each x into the same line: 1 + 1 = 2 and 4 + 1 = 5. The learner used each x as its own y, which is not the line's rule.",
+          "(1, 2) and (4, 5)"
         ]
       }
     }

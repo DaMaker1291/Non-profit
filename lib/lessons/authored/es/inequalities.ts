@@ -570,7 +570,8 @@ export const SPANISH_LESSON: AuthoredLesson = {
       "check": {
         "accepted": [
           "5",
-          "cinco"
+          "cinco",
+          "five"
         ]
       }
     }
