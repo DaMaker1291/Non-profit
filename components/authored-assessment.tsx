@@ -1042,66 +1042,7 @@ function AssessmentRow({
             rows={3}
             style={{ marginTop: 6, width: "100%" }}
           />
-          <details className="authored-answer" style={{ marginTop: 8 }}>
-            <summary className="reading small disclosure-row">{es ? "Comparar con la respuesta modelo y los criterios" : pt ? "Comparar com a resposta modelo e os critérios" : sw ? "Linganisha na jibu la mfano na vigezo" : fr ? "Comparer avec la réponse modèle et les critères" : language === "ar" ? "قارن بالإجابة النموذجية والمعايير" : language === "hi" ? "नमूना उत्तर और मानदंडों से तुलना कीजिए" : language === "bn" ? "আদর্শ উত্তর ও নিয়মের সঙ্গে মেলানো" : language === "id" ? "Bandingkan dengan jawaban model dan kriteria" : vi ? "So sánh với đáp án mẫu và tiêu chí chấm" : language === "am" ? "ከምሳሌ መልስና መስፈርቶች ጋር ያወዳድሩ" : language === "ha" ? "Kwatanta da amsar misali da ka'idoji" : "Compare with the model answer and criteria"}</summary>
-            {codeLab && (
-            <p className="reading small muted" style={{ marginTop: 6 }}>
-              {language === "bn" ? (
-                <>যাচাইগুলো বালুচরে বদ্ধ ব্রাউজার ল্যাবে চলে। সেগুলো পাস করা দরকারি অনুশীলনের মতামত, নথিভুক্ত নম্বর নয়; প্রোগ্রাম যে ব্যাখ্যা দেখাতে পারে না, তা যাচাই করতে নিচের আদর্শ উত্তর ও নিয়ম দেখুন।</>
-              ) : language === "id" ? (
-                <>Pemeriksaan berjalan di laboratorium browser ber-sandbox. Lulus pemeriksaan adalah umpan balik latihan yang berguna, bukan nilai tercatat; gunakan jawaban model dan kriteria di bawah untuk menilai penjelasan yang tidak dapat ditunjukkan program Anda.</>
-              ) : language === "vi" ? (
-                <>Các bước kiểm tra chạy trong phòng thí nghiệm trình duyệt được cách ly. Vượt qua chúng là phản hồi luyện tập hữu ích, không phải điểm được ghi; hãy dùng đáp án mẫu và tiêu chí bên dưới để đánh giá phần giải thích mà chương trình của bạn không thể hiển thị.</>
-              ) : language === "am" ? (
-                <>እነዚህ ምርመራዎች በሳንድቦክስ በተዘጋ የአሳሽ ላቦራቶሪ ይሠራሉ። ማለፋቸው ጠቃሚ የልምምድ ምላሽ ነው፣ የተመዘገበ ነጥብ አይደለም፤ ፕሮግራሙ ማሳየት የማይችለውን ማብራሪያ ለመመዘን ከታች ያለውን ምሳሌ መልስና መስፈርቶች ይጠቀሙ።</>
-              ) : language === "ha" ? (
-                <>Waɗannan gwaje-gwajen suna gudana a cikin dakin gwaji na browser da ke cikin sandbox. Cin nasara a kansu amsa ce mai amfani don horo, ba maki da aka rubuta ba; yi amfani da amsar misali da ka'idojin da ke ƙasa don tantance bayanin da shirinka ba zai iya nunawa ba.</>
-              ) : language === "hi" ? (
-                <>जाँचें सैंडबॉक्स किए ब्राउज़र लैब में चलती हैं। उनका पास होना उपयोगी अभ्यास प्रतिक्रिया है, दर्ज अंक नहीं; प्रोग्राम जो व्याख्या नहीं दिखा सकता, उसे परखने के लिए नीचे नमूना उत्तर और मानदंड देखिए।</>
-              ) : language === "sw" ? (
-                <>Ukaguzi huu hufanyika katika maabara ya kivinjari iliyofungwa. Kuupita ni maoni muhimu ya mazoezi, si alama iliyoandikwa; tumia jibu la mfano na vigezo vilivyo chini kupima maelezo ambayo programu yako haiwezi kuonyesha.</>
-              ) : (
-                <>The checks run in the sandboxed browser lab. Passing them is useful practice
-              feedback, not a recorded mark; use the model answer and criteria below to judge
-              the explanation your program cannot show.</>
-              )}
-            </p>
-          )}
-            <p className="reading small muted" style={{ marginTop: 6 }}>
-              {language === "es"
-                ? "Esta respuesta no se puede calificar automáticamente — escríbela primero y luego compárala con los criterios."
-                : language === "fr"
-                ? "Cette réponse ne peut pas être notée automatiquement — écris-la d'abord, puis compare-la aux critères."
-                : language === "ar"
-                ? "لا تُصحَّح هذه الإجابة آليًا — اكتبها أولًا ثم قيّمها وفق المعايير."
-                : language === "hi"
-                  ? "इसे स्वतः अंकित नहीं किया जा सकता — पहले इसे लिखिए, फिर मानदंडों से परखिए।"
-                  : language === "bn"
-                    ? "এটি স্বয়ংক্রিয়ভাবে নম্বর দেওয়া যায় না — আগে লিখুন, তারপর নিয়মে যাচাই করুন।"
-                    : language === "id"
-                      ? "Jawaban ini tidak dapat dinilai otomatis — tulis dulu, lalu nilai dengan kriteria."
-                    : language === "vi"
-                      ? "Câu trả lời này không thể chấm tự động — hãy viết trước, rồi tự đánh giá theo tiêu chí."
- : language === "am"
-                      ? "ይህ በራስሰር አይመዘንም — መጀመሪያ ይጻፉ፣ ከዚያ በመስፈርቶቹ ይወስኑ።"
-                      : language === "ha"
-                      ? "Ba a iya ba wa wannan maki kai tsaye ba — rubuta shi da farko, sannan ka tantance shi da ka'idoji."
-                      : language === "sw"
-                      ? "Jibu hili haliwezi kukaguliwa kiotomatiki — liandike kwanza, kisha lipime kwa vigezo."
-                      : "This one cannot be marked automatically — write it first, then judge it against the criteria."}
-            </p>
-            <p
-              className="reading lesson-text small"
-              style={{ marginTop: 6, whiteSpace: "pre-wrap" }}
-            >
-              {item.modelAnswer}
-            </p>
-            <ul className="reading small muted" style={{ marginTop: 6 }}>
-              {item.marking.map((criterion) => (
-                <li key={criterion}>{criterion}</li>
-              ))}
-            </ul>
-          </details>
+          <SelfCheck item={item} language={language} />
         </>
       )}
     </div>
