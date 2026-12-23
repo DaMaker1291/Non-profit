@@ -24,6 +24,7 @@ import { SPANISH_LESSON as ENERGY_CHANGES } from "./energy-changes";
 import { SPANISH_LESSON as CELLS } from "./cells";
 import { SPANISH_LESSON as PHOTOSYNTHESIS } from "./photosynthesis";
 import { applySpanishTaughtPath } from "./taught";
+import { applySpanishAssessmentFeedback } from "./assessment-feedback";
 import { R9_LESSONS, R9_TITLES } from "./batch-r9";
 import { R10_LESSONS, R10_TITLES } from "./batch-r10";
 
@@ -67,7 +68,7 @@ const BASE_SPANISH_LESSONS: readonly AuthoredLesson[] = [
   ...R10_LESSONS,
 ];
 
-export const SPANISH_LESSONS: readonly AuthoredLesson[] = BASE_SPANISH_LESSONS.map(applySpanishTaughtPath);
+export const SPANISH_LESSONS: readonly AuthoredLesson[] = BASE_SPANISH_LESSONS.map(applySpanishTaughtPath).map(applySpanishAssessmentFeedback);
 
 export const SPANISH_BY_CONCEPT: Readonly<Record<string, AuthoredLesson>> = Object.fromEntries(
   SPANISH_LESSONS.map((lesson) => [lesson.conceptId, lesson] as const),

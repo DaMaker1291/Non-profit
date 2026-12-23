@@ -412,7 +412,7 @@ export const SPANISH_LESSON: AuthoredLesson = {
     {
       "id": "a1",
       "kind": "short-answer",
-      "prompt": "Calcula 76 plus 48.",
+      "prompt": "Calcula 76 más 48.",
       "modelAnswer": "124",
       "marking": [
         "Suma las unidades (6 + 8 = 14) e intercambia diez de ellas por una decena.",

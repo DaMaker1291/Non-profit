@@ -724,6 +724,10 @@ function clientAssessmentItem(item: AssessmentItem): AssessmentItem {
       : {}),
     ...(item.code ? { code: item.code } : {}),
     ...(item.markable === undefined ? {} : { markable: item.markable }),
+    // A non-marked item (constructed response or unkeyed short answer) keeps
+    // its feedback beside its model answer: SelfCheck reveals both together.
+    // A marked item's feedback stays on the server and arrives in the verdict.
+    ...(item.feedback && !carriesServerKey(item) ? { feedback: item.feedback } : {}),
   };
   if (!carriesServerKey(item)) return base;
 
