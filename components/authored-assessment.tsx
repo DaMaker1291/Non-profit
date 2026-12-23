@@ -676,7 +676,25 @@ function SelfCheck({ item, language = "en" }: { item: AssessmentItem; language?:
           </li>
         ))}
       </ul>
-      <p className="reading small muted" style={{ marginTop: 6, marginBottom: 0 }} data-self-check-count="1">
+      <p
+        className="reading small muted"
+        style={{ marginTop: 6, marginBottom: 0 }}
+        data-self-check-count="1"
+        data-count-template={label(
+          "{n} of " + item.marking.length + " criteria ticked",
+          "{n} de " + item.marking.length + " criterios marcados",
+          "{n} critère(s) coché(s) sur " + item.marking.length,
+          "{n} de " + item.marking.length + " critérios marcados",
+          "{n} kati ya " + item.marking.length + " vigezo vimetiwa alama",
+          "{n} من " + item.marking.length + " معايير معلَّمة",
+          item.marking.length + " में से {n} मानदंड चिह्नित",
+          item.marking.length + "টির মধ্যে {n}টি নিয়মে টিক পড়েছে",
+          "{n} dari " + item.marking.length + " kriteria dicentang",
+          "{n}/" + item.marking.length + " tiêu chí đã đánh dấu",
+          "ከ" + item.marking.length + " መስፈርቶች {n} ተመርጠዋል",
+          "{n} cikin " + item.marking.length + " ma'auni an yi alama"
+        )}
+      >
         {label(
           `${ticked} of ${item.marking.length} criteria ticked`,
           `${ticked} de ${item.marking.length} criterios marcados`,
@@ -692,26 +710,29 @@ function SelfCheck({ item, language = "en" }: { item: AssessmentItem; language?:
           `${ticked} cikin ${item.marking.length} ma'auni an yi alama`
         )}
       </p>
-      {!showModel && (
-        <button type="button" className="btn ghost small" style={{ marginTop: 6 }} onClick={() => setShowModel(true)} data-self-check-show="1">
-          {label(
-            "Show model answer",
-            "Mostrar la respuesta modelo",
-            "Afficher la réponse modèle",
-            "Mostrar a resposta modelo",
-            "Onyesha jibu la mfano",
-            "أظهر الإجابة النموذجية",
-            "नमूना उत्तर दिखाइए",
-            "আদর্শ উত্তর দেখান",
-            "Tampilkan jawaban model",
-            "Hiện đáp án mẫu",
-            "ምሳሌውን መልስ ያሳዩ",
-            "Nuna amsar misali"
-          )}
-        </button>
-      )}
-      {showModel && (
-        <div data-self-check-model="1">
+      <button
+        type="button"
+        className="btn ghost small"
+        style={{ marginTop: 6, display: showModel ? "none" : undefined }}
+        onClick={() => setShowModel(true)}
+        data-self-check-show="1"
+      >
+        {label(
+          "Show model answer",
+          "Mostrar la respuesta modelo",
+          "Afficher la réponse modèle",
+          "Mostrar a resposta modelo",
+          "Onyesha jibu la mfano",
+          "أظهر الإجابة النموذجية",
+          "नमूना उत्तर दिखाइए",
+          "আদর্শ উত্তর দেখান",
+          "Tampilkan jawaban model",
+          "Hiện đáp án mẫu",
+          "ምሳሌውን መልስ ያሳዩ",
+          "Nuna amsar misali"
+        )}
+      </button>
+      <div data-self-check-model="1" style={{ display: showModel ? undefined : "none" }}>
           <p className="reading lesson-text small" style={{ marginTop: 6, whiteSpace: "pre-wrap" }}>
             {item.modelAnswer}
           </p>
@@ -727,8 +748,7 @@ function SelfCheck({ item, language = "en" }: { item: AssessmentItem; language?:
               {item.feedback.incorrect}
             </p>
           )}
-        </div>
-      )}
+      </div>
     </div>
   );
 }

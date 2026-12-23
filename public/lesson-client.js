@@ -2709,6 +2709,39 @@
     if (btn && !btn.hasAttribute("data-attempt-check")) btn.setAttribute("data-attempt-check", "1");
   });
 
+  // ── Self-check checklist (constructed-response) ───────────────────────────
+  // The server renders the checklist, count and hidden model answer; this
+  // wires the tick count and the reveal button on the plain public lesson.
+  function initSelfCheck() {
+    function refresh(sc) {
+      var boxes = $$('[data-self-check] input[type="checkbox"]', sc);
+      var count = $("[data-self-check-count]", sc);
+      if (!count) return;
+      var n = 0;
+      boxes.forEach(function (b) { if (b.checked) n += 1; });
+      var tpl = count.getAttribute("data-count-template") || "{n} of " + boxes.length + " criteria ticked";
+      count.textContent = tpl.replace("{n}", String(n));
+    }
+    document.addEventListener("change", function (e) {
+      var t = e.target;
+      if (!t || !t.closest || !t.matches || !t.matches('[data-self-check] input[type="checkbox"]')) return;
+      var sc = t.closest("[data-self-check]");
+      if (sc) refresh(sc);
+    });
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var btn = t.closest("[data-self-check-show]");
+      if (!btn) return;
+      var sc = btn.closest("[data-self-check]");
+      if (!sc) return;
+      var model = $("[data-self-check-model]", sc);
+      if (model) model.style.display = "";
+      btn.style.display = "none";
+    });
+  }
+
+  initSelfCheck();
   initStudio();
   initAssessment();
   initAudio();
