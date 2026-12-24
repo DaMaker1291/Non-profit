@@ -4569,16 +4569,19 @@ h1 { overflow-wrap: break-word; }
 .public-device-progress-settings { margin-top: 10px; }
 .public-resume { margin: 18px 0 0; }
 .public-resume .reading { max-width: 70ch; }
-.start-level { margin-top: 18px; border-left: 3px solid var(--accent); }
+.start-level { margin-top: 16px; border-left: 3px solid var(--accent); }
 .start-level-options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 6px;
 }
 .start-level-option {
   width: 100%;
   min-height: 44px;
   justify-content: flex-start;
+  padding-inline: 10px;
+  font-size: 0.875rem;
+  line-height: 1.2;
   text-align: start;
   white-space: normal;
 }

@@ -34,10 +34,12 @@ export default function StartLevelFlow({
   beginnerRows,
   levelRoutes,
   accessLines,
+  lead,
 }: {
   beginnerRows: StartLevelRoute["rows"];
   levelRoutes: Record<StartBandId, StartLevelRoute>;
   accessLines: readonly string[];
+  lead: string;
 }) {
   const [phase, setPhase] = useState<Phase>("step");
   const [answer, setAnswer] = useState<StartAnswer | null>(null);
@@ -121,7 +123,7 @@ export default function StartLevelFlow({
                 </button>
               ))}
             </div>
-            <div className="actions" style={{ marginTop: 12 }}>
+            <div className="actions" style={{ marginTop: 8 }}>
               {editing && answer ? (
                 <button type="button" className="btn ghost small" onClick={cancelEdit}>
                   Cancel
@@ -169,6 +171,9 @@ export default function StartLevelFlow({
 
   return (
     <>
+      <p className="lede" style={{ maxWidth: 780 }}>
+        {lead}
+      </p>
       {phase === "route" && answer ? (
         <p className="start-level-line">
           <button type="button" className="start-level-line-btn" onClick={openChange}>

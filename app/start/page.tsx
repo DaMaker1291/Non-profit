@@ -93,11 +93,13 @@ export default function StartPage() {
 
       <p className="eyebrow"><Link href="/concepts">Free lessons</Link> · Beginner pathway</p>
       <h1>Start from the beginning</h1>
-      <p className="lede" style={{ maxWidth: 780 }}>
-        {BEGINNER_PATHWAY.lead}
-      </p>
 
-      <StartLevelFlow beginnerRows={rows} levelRoutes={levelRoutes} accessLines={BEGINNER_PATHWAY.access} />
+      <StartLevelFlow
+        beginnerRows={rows}
+        levelRoutes={levelRoutes}
+        accessLines={BEGINNER_PATHWAY.access}
+        lead={BEGINNER_PATHWAY.lead}
+      />
 
       <section className="card" style={{ marginTop: 30 }} aria-labelledby="route-limits">
         <p className="eyebrow" id="route-limits" style={{ margin: 0 }}>What this route does not yet do</p>
