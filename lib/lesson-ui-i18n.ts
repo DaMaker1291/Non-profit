@@ -408,6 +408,29 @@ const ES: LessonUi = {
   draftNoticeAmEn: "The Amharic is a draft awaiting a native Amharic teacher check.",
 };
 
+// The authorship method is printed beside the author in "About this lesson".
+// It used to be the raw English enum ("ai assisted then edited") on every
+// translated page, which is an English leak in learner-visible content.
+const AUTHOR_METHODS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  en: { human: "human-written", "ai-assisted-drafted": "AI-assisted draft", "ai-assisted-then-edited": "AI-assisted, then edited" },
+  sw: { human: "imeandikwa na mtu", "ai-assisted-drafted": "rasimu iliyosaidiwa na AI", "ai-assisted-then-edited": "ilisaidiwa na AI kisha ikahaririwa" },
+  fr: { human: "rédigé par un humain", "ai-assisted-drafted": "brouillon assisté par IA", "ai-assisted-then-edited": "assisté par IA puis édité" },
+  pt: { human: "escrito por humano", "ai-assisted-drafted": "rascunho assistido por IA", "ai-assisted-then-edited": "assistido por IA e depois editado" },
+  es: { human: "escrito por una persona", "ai-assisted-drafted": "borrador asistido por IA", "ai-assisted-then-edited": "asistido por IA y luego editado" },
+  ar: { human: "من تأليف بشري", "ai-assisted-drafted": "مسودة بمساعدة الذكاء الاصطناعي", "ai-assisted-then-edited": "بمساعدة الذكاء الاصطناعي ثم تحريره" },
+  hi: { human: "मानव द्वारा लिखित", "ai-assisted-drafted": "AI-सहायित प्रारूप", "ai-assisted-then-edited": "AI-सहायता के बाद संपादित" },
+  bn: { human: "মানুষ কর্তৃক লিখিত", "ai-assisted-drafted": "AI-সহায়ক খসড়া", "ai-assisted-then-edited": "AI-সহায়তার পর সম্পাদিত" },
+  ha: { human: "an rubuta ta mutum", "ai-assisted-drafted": "daftarin taimakon AI", "ai-assisted-then-edited": "taimakon AI sannan an gyara" },
+  am: { human: "በሰው የተጻፈ", "ai-assisted-drafted": "በ AI የታገዘ ረቂቅ", "ai-assisted-then-edited": "በ AI ታግዞ ከዚያ የተስተካከለ" },
+  id: { human: "ditulis manusia", "ai-assisted-drafted": "draf berbantuan AI", "ai-assisted-then-edited": "dibantu AI lalu disunting" },
+  vi: { human: "do người viết", "ai-assisted-drafted": "bản nháp có AI hỗ trợ", "ai-assisted-then-edited": "được AI hỗ trợ rồi biên tập" },
+};
+
+export function authorMethodLabel(language: string | undefined, method: string): string {
+  const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
+  return AUTHOR_METHODS[code]?.[method] ?? AUTHOR_METHODS.en[method] ?? method.replace(/-/g, " ");
+}
+
 export function lessonUi(language: string | undefined): LessonUi {
   const code = (language ?? "en").trim().toLowerCase().split(/[-_]/)[0];
   if (code === "sw") return SW;
