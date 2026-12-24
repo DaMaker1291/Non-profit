@@ -1574,7 +1574,11 @@ figure.authored-block { margin-inline: 0; }
   margin: 4px 0 0; padding: 10px 12px; border-radius: 8px;
   background: var(--accent-soft); color: var(--text);
 }
-.lesson-flow-answer span {
+/* Only the "answer" label gets the label styling. A descendant selector here
+   hit every span inside MathText too: matrices, fractions and superscripts were
+   made inline-block uppercase 12px atoms, which widened matrices until they
+   overflowed at 200% zoom. */
+.lesson-flow-answer > span:first-child {
   display: inline-block; margin-inline-end: 8px; font-size: 0.75rem;
   text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent-ink);
   font-weight: 700;
@@ -4293,6 +4297,32 @@ h1 { overflow-wrap: break-word; }
 /* The public lesson's one orientation card. A margin rule, not a red alert:
    this is an invitation, not a warning. */
 .public-lesson-note { border-left: 4px solid var(--ui-strong); }
+/* ROUND 15: the lesson teaches on the first screen. One short facts line under
+   the title, the walkthrough with its one-tap door to the marked check, and the
+   optional ways folded below under plain headings. */
+.lesson-hero-line {
+  margin: 4px 0 14px;
+  color: var(--text-muted);
+  font-size: var(--t14);
+  line-height: 1.5;
+}
+.lesson-walk-next { margin-top: 12px; display: flex; }
+.lesson-walk-next .btn { flex: 1 1 auto; min-height: 44px; }
+.lesson-more { margin-bottom: 18px; }
+.lesson-more-lead { margin: 6px 0 8px; }
+.lesson-more-item { border-top: 1px solid var(--line); }
+.lesson-more-item:first-of-type { border-top: 0; }
+.lesson-more-summary {
+  display: flex; align-items: center; min-height: 44px;
+  padding: 8px 0; cursor: pointer; font-weight: 650;
+  font-size: var(--t15, 15px); line-height: 1.4;
+}
+.lesson-more-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lesson-more-body { padding: 4px 0 14px; }
+.lesson-more-body .lesson-studio { margin-bottom: 12px; }
+.lesson-more .public-lesson-note { margin: 8px 0 0; }
+.lesson-voice-line { margin: 8px 0 0; }
+.lesson-picture .lesson-figure { margin: 8px 0 0; }
 /* A labelled speaker control is a wide pill; the unlabelled one stays the
    32px inline glyph every other surface uses. */
 .speak-btn.with-label {
@@ -6042,6 +6072,10 @@ h1 { overflow-wrap: break-word; }
   .taught-question, .taught-quickgo, .taught-rule, .taught-formula { padding: 12px 14px; }
   .taught-question-text { font-size: 1.0625rem; }
   .taught-formula-math { font-size: 1.35rem; }
+  /* Column alignment with runs of spaces does not wrap: at 160 CSS px a run of
+     14 spaces pushed a formula 174 px wide while the panel was 136 px. On a
+     narrow screen collapse runs of spaces and wrap any long token instead. */
+  .taught-formula-math { white-space: pre-line; overflow-wrap: anywhere; overflow-x: visible; }
   .taught-typed-row .input { flex: 1 1 100%; }
   .taught-typed-row .taught-check { flex: 1 1 auto; }
 }

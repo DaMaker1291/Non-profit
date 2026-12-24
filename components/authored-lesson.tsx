@@ -8,7 +8,7 @@ import { FormulaPanel } from "./formula-panel";
 import { lessonScope, lessonSections } from "@/lib/lesson-timing";
 import { clientAssessmentView } from "@/lib/lesson-assessment";
 import AttemptFirst from "./attempt-first";
-import { lessonStatusLabel, lessonUi, retrievalWhenLabel } from "@/lib/lesson-ui-i18n";
+import { authorMethodLabel, lessonStatusLabel, lessonUi, retrievalWhenLabel } from "@/lib/lesson-ui-i18n";
 import { taughtChrome } from "@/lib/lesson-studio-i18n";
 
 // THE AUTHORED LESSON, RENDERED.
@@ -43,6 +43,7 @@ export function AuthoredLessonReading({
   language = "en",
   nextHref,
   nextTitle,
+  showAssessment = true,
 }: {
   lesson: AuthoredLesson;
   /** Present when someone is signed in on this device. Without it an assessment
@@ -84,6 +85,8 @@ export function AuthoredLessonReading({
   /** The language of the lesson text and its chrome. Defaults to English so
    *  every existing caller is unchanged. */
   language?: string;
+  /** FALSE when the page renders the marked check itself above the fold. */
+  showAssessment?: boolean;
 }) {
   const ui = lessonUi(language);
   // The representation panel's label was the hardcoded English "Formula" on
@@ -460,7 +463,7 @@ export function AuthoredLessonReading({
       {/* The assessment is ANSWERED here, not only disclosed — see
           components/authored-assessment.tsx for why a gradable item and a
           constructed response are handled differently. */}
-      {show("lesson-assessment") && (
+      {showAssessment && show("lesson-assessment") && (
       <div id="lesson-assessment">
         {/* THE SERVER PRODUCES THE BROWSER'S VIEW. Passing the authored lesson
             itself put every deterministic key and model answer in the RSC
@@ -549,7 +552,7 @@ export function AuthoredLessonReading({
         <details style={{ marginTop: 6 }}>
           <summary className="reading small disclosure-row">{ui.provenance}</summary>
           <p className="reading small muted" style={{ marginTop: 6 }}>
-            {ui.writtenBy} {lesson.authors.map((a) => `${a.author} (${a.method.replace(/-/g, " ")})`).join(", ")}.
+            {ui.writtenBy} {lesson.authors.map((a) => `${a.author} (${authorMethodLabel(language, a.method)})`).join(", ")}.
             {" "}
             {lesson.provenance
               .filter((entry) => entry.basis !== "openmind-authored")

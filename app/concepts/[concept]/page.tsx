@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { AuthoredLessonReading } from "@/components/authored-lesson";
+import { AssessmentBlock } from "@/components/authored-assessment";
 import { TaughtLessonReading } from "@/components/taught-lesson";
 import { DraftNoticeDetails } from "@/components/draft-notice-details";
 import { LessonPlanFigure } from "@/components/lesson-plan-figure";
@@ -11,6 +12,7 @@ import AudioTranscript from "@/components/audio-transcript";
 import SubjectLesson from "@/components/subject-lesson";
 import { hasRecordedAudio, isAudioSubject } from "@/lib/lesson-audio-config";
 import { hasRecordedLessonAudio } from "@/lib/lesson-audio-coverage";
+import { audioPlayerLabels } from "@/lib/lesson-audio-labels";
 import { frameFigureFor } from "@/lib/lesson-frame-figures";
 import { swahiliPlanFigure } from "@/lib/lesson-plan-figures-sw";
 import { arabicPlanFigure } from "@/lib/lesson-plan-figures-ar";
@@ -30,7 +32,7 @@ import PublicLessonProgress from "@/components/public-lesson-progress";
 import SpeakButton from "@/components/speak-button";
 import { LessonResourceSet } from "@/components/lesson-resource-set";
 import { lessonStudioFor } from "@/lib/lesson-storyboard";
-import { gradableAssessmentRefs } from "@/lib/lesson-assessment";
+import { clientAssessmentView, gradableAssessmentRefs } from "@/lib/lesson-assessment";
 import { planFor } from "@/lib/lesson-plans";
 import { lessonResourceSet } from "@/lib/resource-set";
 import { PUBLIC_REVIEW_THRESHOLD } from "@/lib/public-progress";
@@ -273,6 +275,181 @@ function RelatedList({ title, concepts, lang = "en" }: { title: string; concepts
   );
 }
 
+
+/** Round 15: the short words the lesson page needs above the fold and on the
+ *  optional sections. Kept beside the page like the rest of its localized
+ *  chrome, keyed by the LESSON language. */
+const COPY15: Record<string, {
+  freeLine: string;
+  checkLink: string;
+  moreTitle: string;
+  moreLead: string;
+  studySummary: string;
+  cardsSummary: string;
+  quickSummary: string;
+  listenSummary: string;
+  readSummary: string;
+  howSummary: string;
+  pictureTitle: string;
+}> = {
+  en: {
+    freeLine: "Free. No account needed. Draft: no subject teacher has checked this lesson yet.",
+    checkLink: "Now try the marked check \u2192",
+    moreTitle: "More ways to study this lesson",
+    moreLead: "Optional. Open only what helps you.",
+    studySummary: "Flashcards and a quick check",
+    cardsSummary: "Flashcards",
+    quickSummary: "Quick check (not marked)",
+    listenSummary: "Listen to the lesson",
+    readSummary: "Read the full lesson",
+    howSummary: "How this page works",
+    pictureTitle: "The idea in a picture",
+  },
+  es: {
+    freeLine: "Gratis. No hace falta cuenta. Borrador: ning\u00fan profesor de la materia la ha revisado todav\u00eda.",
+    checkLink: "Ahora haz la comprobaci\u00f3n calificada \u2192",
+    moreTitle: "M\u00e1s formas de estudiar esta lecci\u00f3n",
+    moreLead: "Opcional. Abre solo lo que te ayude.",
+    studySummary: "Tarjetas y una comprobaci\u00f3n r\u00e1pida",
+    cardsSummary: "Tarjetas de memoria",
+    quickSummary: "Comprobaci\u00f3n r\u00e1pida (sin nota)",
+    listenSummary: "Escuchar la lecci\u00f3n",
+    readSummary: "Leer la lecci\u00f3n completa",
+    howSummary: "C\u00f3mo funciona esta p\u00e1gina",
+    pictureTitle: "La idea en una imagen",
+  },
+  fr: {
+    freeLine: "Gratuit. Aucun compte n\u00e9cessaire. Brouillon : aucun enseignant de la mati\u00e8re ne l'a encore relu.",
+    checkLink: "Fais maintenant la v\u00e9rification not\u00e9e \u2192",
+    moreTitle: "D'autres fa\u00e7ons d'\u00e9tudier cette le\u00e7on",
+    moreLead: "Facultatif. Ouvre seulement ce qui t'aide.",
+    studySummary: "Cartes m\u00e9moire et v\u00e9rification rapide",
+    cardsSummary: "Cartes m\u00e9moire",
+    quickSummary: "V\u00e9rification rapide (non not\u00e9e)",
+    listenSummary: "\u00c9couter la le\u00e7on",
+    readSummary: "Lire la le\u00e7on compl\u00e8te",
+    howSummary: "Comment fonctionne cette page",
+    pictureTitle: "L'id\u00e9e en image",
+  },
+  pt: {
+    freeLine: "Gr\u00e1tis. N\u00e3o precisa de conta. Rascunho: nenhum professor da mat\u00e9ria o revisou ainda.",
+    checkLink: "Agora fa\u00e7a a verifica\u00e7\u00e3o avaliada \u2192",
+    moreTitle: "Mais formas de estudar esta li\u00e7\u00e3o",
+    moreLead: "Opcional. Abra s\u00f3 o que ajuda.",
+    studySummary: "Cart\u00f5es e uma verifica\u00e7\u00e3o r\u00e1pida",
+    cardsSummary: "Cart\u00f5es de mem\u00f3ria",
+    quickSummary: "Verifica\u00e7\u00e3o r\u00e1pida (n\u00e3o avaliada)",
+    listenSummary: "Ouvir a li\u00e7\u00e3o",
+    readSummary: "Ler a li\u00e7\u00e3o completa",
+    howSummary: "Como esta p\u00e1gina funciona",
+    pictureTitle: "A ideia numa imagem",
+  },
+  sw: {
+    freeLine: "Bila malipo. Hakuna akaunti inayohitajika. Rasimu: hakuna mwalimu wa somo aliyelikagua bado.",
+    checkLink: "Sasa fanya ukaguzi wa alama \u2192",
+    moreTitle: "Njia zingine za kusoma somo hili",
+    moreLead: "Si lazima. Fungua kinachokusaidia tu.",
+    studySummary: "Kadi na ukaguzi wa haraka",
+    cardsSummary: "Kadi za kumbukumbu",
+    quickSummary: "Ukaguzi wa haraka (bila alama)",
+    listenSummary: "Sikiliza somo",
+    readSummary: "Soma somo kamili",
+    howSummary: "Jinsi ukurasa huu unavyofanya kazi",
+    pictureTitle: "Wazo katika picha",
+  },
+  ar: {
+    freeLine: "\u0645\u062c\u0627\u0646\u064a. \u0644\u0627 \u062d\u0627\u062c\u0629 \u0625\u0644\u0649 \u062d\u0633\u0627\u0628. \u0645\u0633\u0648\u062f\u0629: \u0644\u0645 \u064a\u062a\u062d\u0642\u0642 \u0645\u0646\u0647\u0627 \u0623\u064a \u0645\u0639\u0644\u0645 \u0645\u0627\u062f\u0629 \u0628\u0639\u062f.",
+    checkLink: "\u062c\u0631\u0651\u0628 \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0645\u064f\u0635\u062d\u064e\u0651\u062d \u0627\u0644\u0622\u0646 \u2190",
+    moreTitle: "\u0637\u0631\u0642 \u0623\u062e\u0631\u0649 \u0644\u062f\u0631\u0627\u0633\u0629 \u0647\u0630\u0627 \u0627\u0644\u062f\u0631\u0633",
+    moreLead: "\u0627\u062e\u062a\u064a\u0627\u0631\u064a. \u0627\u0641\u062a\u062d \u0645\u0627 \u064a\u0633\u0627\u0639\u062f\u0643 \u0641\u0642\u0637.",
+    studySummary: "\u0627\u0644\u0628\u0637\u0627\u0642\u0627\u062a \u0648\u0627\u062e\u062a\u0628\u0627\u0631 \u0633\u0631\u064a\u0639",
+    cardsSummary: "\u0627\u0644\u0628\u0637\u0627\u0642\u0627\u062a",
+    quickSummary: "\u0627\u062e\u062a\u0628\u0627\u0631 \u0633\u0631\u064a\u0639 (\u0628\u0644\u0627 \u0639\u0644\u0627\u0645\u0627\u062a)",
+    listenSummary: "\u0627\u0633\u062a\u0645\u0639 \u0625\u0644\u0649 \u0627\u0644\u062f\u0631\u0633",
+    readSummary: "\u0627\u0642\u0631\u0623 \u0627\u0644\u062f\u0631\u0633 \u0643\u0627\u0645\u0644\u064b\u0627",
+    howSummary: "\u0643\u064a\u0641 \u062a\u0639\u0645\u0644 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629",
+    pictureTitle: "\u0627\u0644\u0641\u0643\u0631\u0629 \u0641\u064a \u0635\u0648\u0631\u0629",
+  },
+  hi: {
+    freeLine: "\u092e\u0941\u092b\u093c\u094d\u0924\u0964 \u0915\u094b\u0908 \u0916\u093e\u0924\u093e \u091c\u093c\u0930\u0942\u0930\u0940 \u0928\u0939\u0940\u0902\u0964 \u092e\u0938\u094c\u0926\u093e: \u0915\u093f\u0938\u0940 \u0935\u093f\u0937\u092f-\u0936\u093f\u0915\u094d\u0937\u0915 \u0928\u0947 \u0905\u092d\u0940 \u0907\u0938\u0947 \u091c\u093e\u0901\u091a\u093e \u0928\u0939\u0940\u0902 \u0939\u0948\u0964",
+    checkLink: "\u0905\u092c \u0905\u0902\u0915\u093f\u0924 \u091c\u093e\u0901\u091a \u0915\u0940\u091c\u093f\u090f \u2192",
+    moreTitle: "\u0907\u0938 \u092a\u093e\u0920 \u0915\u094b \u092a\u0922\u093c\u0928\u0947 \u0915\u0947 \u0914\u0930 \u0924\u0930\u0940\u0915\u0947",
+    moreLead: "\u0935\u0948\u0915\u0932\u094d\u092a\u093f\u0915\u0964 \u0938\u093f\u0930\u094d\u092b\u093c \u0935\u0939\u0940 \u0916\u094b\u0932\u093f\u090f \u091c\u094b \u092e\u0926\u0926 \u0915\u0930\u0947\u0964",
+    studySummary: "\u092b\u093c\u094d\u0932\u0948\u0936\u0915\u093e\u0930\u094d\u0921 \u0914\u0930 \u0924\u094d\u0935\u0930\u093f\u0924 \u091c\u093e\u0901\u091a",
+    cardsSummary: "\u092b\u093c\u094d\u0932\u0948\u0936\u0915\u093e\u0930\u094d\u0921",
+    quickSummary: "\u0924\u094d\u0935\u0930\u093f\u0924 \u091c\u093e\u0901\u091a (\u092c\u093f\u0928\u093e \u0905\u0902\u0915)",
+    listenSummary: "\u092a\u093e\u0920 \u0938\u0941\u0928\u093f\u090f",
+    readSummary: "\u092a\u0942\u0930\u093e \u092a\u093e\u0920 \u092a\u0922\u093c\u093f\u090f",
+    howSummary: "\u092f\u0939 \u092a\u0943\u0937\u094d\u0920 \u0915\u0948\u0938\u0947 \u0915\u093e\u092e \u0915\u0930\u0924\u093e \u0939\u0948",
+    pictureTitle: "\u091a\u093f\u0924\u094d\u0930 \u092e\u0947\u0902 \u0935\u093f\u091a\u093e\u0930",
+  },
+  bn: {
+    freeLine: "\u09ac\u09bf\u09a8\u09be\u09ae\u09c2\u09b2\u09cd\u09af\u09c7\u0964 \u0995\u09cb\u09a8\u09cb \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09b2\u09be\u0997\u09c7 \u09a8\u09be\u0964 \u0996\u09b8\u09dc: \u0995\u09cb\u09a8\u09cb \u09ac\u09bf\u09b7\u09df\u09b6\u09bf\u0995\u09cd\u09b7\u0995 \u098f\u0996\u09a8\u0993 \u098f\u099f\u09bf \u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09c7\u09a8\u09a8\u09bf\u0964",
+    checkLink: "\u098f\u0996\u09a8 \u09a8\u09ae\u09cd\u09ac\u09b0\u09b8\u09b9 \u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09c1\u09a8 \u2192",
+    moreTitle: "\u098f\u0987 \u09aa\u09be\u09a0\u099f\u09bf \u09aa\u09dc\u09be\u09b0 \u0986\u09b0\u0993 \u0989\u09aa\u09be\u09df",
+    moreLead: "\u0990\u099a\u09cd\u099b\u09bf\u0995\u0964 \u09af\u09be \u09b8\u09be\u09b9\u09be\u09af\u09cd\u09af \u0995\u09b0\u09c7 \u09b6\u09c1\u09a7\u09c1 \u09a4\u09be\u0987 \u0996\u09c1\u09b2\u09c1\u09a8\u0964",
+    studySummary: "\u09ab\u09cd\u09b2\u09cd\u09af\u09be\u09b6\u0995\u09be\u09b0\u09cd\u09a1 \u0993 \u09a6\u09cd\u09b0\u09c1\u09a4 \u09af\u09be\u099a\u09be\u0987",
+    cardsSummary: "\u09ab\u09cd\u09b2\u09cd\u09af\u09be\u09b6\u0995\u09be\u09b0\u09cd\u09a1",
+    quickSummary: "\u09a6\u09cd\u09b0\u09c1\u09a4 \u09af\u09be\u099a\u09be\u0987 (\u09a8\u09ae\u09cd\u09ac\u09b0 \u09b9\u09c0\u09a8)",
+    listenSummary: "\u09aa\u09be\u09a0\u099f\u09bf \u09b6\u09c1\u09a8\u09c1\u09a8",
+    readSummary: "\u09aa\u09c1\u09b0\u09cb \u09aa\u09be\u09a0 \u09aa\u09dc\u09c1\u09a8",
+    howSummary: "\u098f\u0987 \u09aa\u09be\u09a4\u09be\u099f\u09bf \u0995\u09c0\u09ad\u09be\u09ac\u09c7 \u0995\u09be\u099c \u0995\u09b0\u09c7",
+    pictureTitle: "\u099b\u09ac\u09bf\u09a4\u09c7 \u09ad\u09be\u09ac\u099f\u09bf",
+  },
+  ha: {
+    freeLine: "Kyauta. Ba a bu\u0199atar asusu. Rubutu ne na farko: babu malamin Hausa da ya duba shi tukuna.",
+    checkLink: "Yanzu gwada gwajin da aka yi wa alama \u2192",
+    moreTitle: "Hanyoyi da yawa na koyon wannan darasi",
+    moreLead: "Na za\u0253i. Bu\u0257e abin da zai taimaka kawai.",
+    studySummary: "Katunan karatu da gwaji mai sauri",
+    cardsSummary: "Katunan karatu",
+    quickSummary: "Gwaji mai sauri (ba a yi wa alama ba)",
+    listenSummary: "Saurari darasin",
+    readSummary: "Karanta cikakken darasin",
+    howSummary: "Yadda wannan shafi yake aiki",
+    pictureTitle: "Ra'ayin a cikin hoto",
+  },
+  am: {
+    freeLine: "\u1290\u133b \u1290\u12cd\u1362 \u1218\u1208\u12eb \u12ab\u12eb\u1235\u1348\u120d\u130d\u121d\u1362 \u1228\u1242\u1245\u1375 \u12e8\u1263\u1208\u1219\u12ab \u1218\u121d\u1205\u122d \u12a5\u1235\u12ab\u1201\u1295 \u12a0\u120d\u1308\u1218\u1308\u1218\u12cd\u121d\u1362",
+    checkLink: "\u12a0\u1201\u1295 \u12e8\u1290\u1325\u1265 \u121d\u122d\u1218\u122b\u12cd\u1295 \u12ed\u121e\u12ad\u1229 \u2192",
+    moreTitle: "\u12ed\u1205\u1295 \u1275\u121d\u1205\u122d\u1275 \u12e8\u121a\u12eb\u1320\u1291\u1260\u1275 \u1270\u1328\u121b\u122a \u1218\u1295\u1308\u12f6\u127d",
+    moreLead: "\u12a0\u121b\u122b\u133d\u1362 \u12e8\u121a\u1228\u12f3\u12ce\u1295 \u1265\u127d \u12ed\u12ad\u1348\u1271\u1362",
+    studySummary: "\u12ab\u122d\u12f6\u12cd\u1293 \u1348\u1323\u1295 \u121b\u1228\u130b\u1308\u1358",
+    cardsSummary: "\u12ab\u122d\u12f6\u12cd",
+    quickSummary: "\u1348\u1323\u1295 \u121b\u1228\u130b\u1308\u1358 (\u12e8\u12a0\u12ad\u1275\u121d \u12e8\u1208\u121d)",
+    listenSummary: "\u1275\u121d\u1205\u122d\u1271\u1295 \u12eb\u12f3\u121d\u1329",
+    readSummary: "\u1219\u1209\u12cd\u1295 \u1275\u121d\u1205\u122d\u1275 \u12eb\u1295\u1265\u1261",
+    howSummary: "\u12ed\u1205 \u1308\u133d \u12a5\u1295\u12f4\u1275 \u12a5\u1295\u12f0\u121a\u1230\u122b",
+    pictureTitle: "\u1200\u1233\u1261 \u1260\u1235\u12d5\u120d",
+  },
+  id: {
+    freeLine: "Gratis. Tidak perlu akun. Draf: guru penutur asli bahasa Indonesia belum meninjaunya.",
+    checkLink: "Sekarang coba pemeriksaan bertanda \u2192",
+    moreTitle: "Cara lain mempelajari pelajaran ini",
+    moreLead: "Opsional. Buka hanya yang membantu Anda.",
+    studySummary: "Kartu dan pemeriksaan cepat",
+    cardsSummary: "Kartu ingatan",
+    quickSummary: "Pemeriksaan cepat (tidak dinilai)",
+    listenSummary: "Dengarkan pelajaran",
+    readSummary: "Baca pelajaran lengkap",
+    howSummary: "Cara halaman ini bekerja",
+    pictureTitle: "Gagasan dalam gambar",
+  },
+  vi: {
+    freeLine: "Mi\u1ec5n ph\u00ed. Kh\u00f4ng c\u1ea7n t\u00e0i kho\u1ea3n. B\u1ea3n nh\u00e1p: gi\u00e1o vi\u00ean ng\u01b0\u1eddi Vi\u1ec7t b\u1ea3n ng\u1eef ch\u01b0a ki\u1ec3m tra b\u00e0i n\u00e0y.",
+    checkLink: "Gi\u1edd h\u00e3y l\u00e0m ph\u1ea7n ki\u1ec3m tra c\u00f3 ch\u1ea5m \u0111i\u1ec3m \u2192",
+    moreTitle: "C\u00e1ch kh\u00e1c \u0111\u1ec3 h\u1ecdc b\u00e0i n\u00e0y",
+    moreLead: "T\u00f9y ch\u1ecdn. Ch\u1ec9 m\u1edf ph\u1ea7n gi\u00fap \u00edch cho b\u1ea1n.",
+    studySummary: "Th\u1ebb ghi nh\u1edb v\u00e0 ki\u1ec3m tra nhanh",
+    cardsSummary: "Th\u1ebb ghi nh\u1edb",
+    quickSummary: "Ki\u1ec3m tra nhanh (kh\u00f4ng ch\u1ea5m \u0111i\u1ec3m)",
+    listenSummary: "Nghe b\u00e0i h\u1ecdc",
+    readSummary: "\u0110\u1ecdc to\u00e0n b\u1ed9 b\u00e0i h\u1ecdc",
+    howSummary: "Trang n\u00e0y ho\u1ea1t \u0111\u1ed9ng nh\u01b0 th\u1ebf n\u00e0o",
+    pictureTitle: "\u00dd t\u01b0\u1edfng trong m\u1ed9t h\u00ecnh",
+  },
+};
+
 export default async function PublicLessonPage(
   { params, searchParams }: {
     params: Promise<{ concept: string }>;
@@ -490,6 +667,10 @@ export default async function PublicLessonPage(
     ...lesson.summary,
   ].filter(Boolean).join(" ");
 
+  const r15 = COPY15[lessonLang] ?? COPY15.en;
+  const hasRecordedLesson = isAudioSubject(c.subject) && Boolean(audioFigure) && hasRecordedAudio(lessonLang) && hasRecordedLessonAudio(c.subject, c.id, lessonLang);
+  const ledeText = lessonLang === "ha" ? (hausaBlurbFor(c.id) ?? cblurb("ha", c.id)) : lessonLang === "am" ? (amharicBlurbFor(c.id) ?? cblurb("am", c.id)) : lessonLang === "id" ? (indonesianBlurbFor(c.id) ?? cblurb("id", c.id)) : lessonLang === "vi" ? (vietnameseBlurbFor(c.id) ?? cblurb("vi", c.id)) : cblurb(lessonLang, c.id);
+
   return (
     <main className="page-shell" style={{ maxWidth: 900 }} lang={lessonLang} dir={lessonLang === "ar" ? "rtl" : "ltr"}>
       <JsonLd data={breadcrumbSchema([
@@ -515,70 +696,129 @@ export default async function PublicLessonPage(
         <Link href="/concepts">{lessonLang === "es" ? "Lecciones" : lessonLang === "fr" ? "Leçons" : lessonLang === "pt" ? "Lições" : lessonLang === "sw" ? "Masomo" : lessonLang === "ar" ? "الدروس" : lessonLang === "hi" ? "पाठ" : lessonLang === "bn" ? "পাঠ" : lessonLang === "ha" ? "Darussai" : lessonLang === "am" ? "ትምህርቶች" : lessonLang === "id" ? "Pelajaran" : lessonLang === "vi" ? "Bài học" : "Lessons"}</Link> · {subjectName}
       </p>
       <h1 lang={lessonLang}>{pageTitle}</h1>
+      <p className="lesson-hero-line">{r15.freeLine}</p>
+      {lessonLang !== "en" && <DraftNoticeDetails lessonLang={lessonLang} />}
+
+      {/* THE FIRST SCREEN IS THE LESSON. The guided walkthrough comes first,
+          with its picture, and the marked check follows it directly with a
+          one-tap door at the foot of the walkthrough. The options that used to
+          sit above the teaching (how to use this page, read or listen, three
+          study modes) are folded below under clear optional headings. */}
+      <LessonStudio studio={lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id, lessonLang))} mode="walk" checkHref="#lesson-assessment" checkLabel={r15.checkLink} />
+
+      <div id="lesson-assessment">
+        <AssessmentBlock
+          lesson={clientAssessmentView(lesson)}
+          learnerId={null}
+          anonymous
+          language={lessonLang}
+          nextHref={nextHref}
+          nextTitle={nextTitle}
+        />
+      </div>
+
+      {/* THE RESULT COMES AFTER THE WORK. The route used to show a reading
+          checkpoint above the lesson and a second, unconditional Next link at
+          the bottom. A learner could mark the page read, get half the marked
+          questions wrong, and still be handed the next topic. This card now
+          reads the marked assessment and is the route's only next-step control;
+          the bottom navigation no longer carries a competing Next link. Related
+          concept lists remain browseable on purpose: the gate stops the route
+          advancing, not a learner choosing another door. */}
+      <PublicLessonProgress
+        conceptId={c.id}
+        assessmentItems={assessmentItems}
+        nextHref={nextHref}
+        nextTitle={nextTitle}
+      />
+
+      {lessonLang === "en" && plan?.figure && !lesson.representations.some((block) =>
+        block.figure?.spec.kind === plan.figure?.spec.kind
+      ) && (
+        <section className="card lesson-picture" aria-label={r15.pictureTitle} style={{ marginBottom: 18 }}>
+          <p className="eyebrow" style={{ margin: 0 }}>{r15.pictureTitle}</p>
+          <LessonPlanFigure spec={plan.figure.spec} caption={plan.figure.caption} />
+        </section>
+      )}
+
+      <section className="card soft lesson-more" aria-label={r15.moreTitle}>
+        <p className="eyebrow" style={{ margin: 0 }}>{r15.moreTitle}</p>
+        <p className="small muted lesson-more-lead">{r15.moreLead}</p>
+
+        <details id="lesson-study-modes" className="lesson-more-item">
+          <summary className="lesson-more-summary">{r15.studySummary}</summary>
+          <div className="lesson-more-body">
+            <div className="lesson-more-modes">
+              <details id="lesson-flashcards" className="lesson-more-item lesson-more-nested">
+                <summary className="lesson-more-summary">{r15.cardsSummary}</summary>
+                <div className="lesson-more-body">
+                  <LessonStudio studio={lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id, lessonLang))} mode="cards" />
+                </div>
+              </details>
+              <details id="lesson-quick-check" className="lesson-more-item lesson-more-nested">
+                <summary className="lesson-more-summary">{r15.quickSummary}</summary>
+                <div className="lesson-more-body">
+                  <LessonStudio studio={lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id, lessonLang))} mode="check" />
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+
+        {(hasRecordedLesson || !taught) && (
+          <details id="lesson-listen" className="lesson-more-item">
+            <summary className="lesson-more-summary">{r15.listenSummary}</summary>
+            <div className="lesson-more-body">
+              {/* the recorded player and the transcript live in the folded section below */}
+              {hasRecordedLesson && audioFigure && (
+                <SubjectLesson lesson={lesson} figure={audioFigure} lang={lessonLang} showTranscript={false} showIntro={false} />
+              )}
+              {hasRecordedLesson && (
+                <p className="small muted lesson-voice-line">{audioPlayerLabels(lessonLang).unverified}</p>
+              )}
+              {!taught && (
+                <AudioTranscript
+                  frames={audioFrames}
+                  lang={lessonLang}
+                  heading={lessonLang === "bn" ? "বলা পাঠ পড়ুন" : lessonLang === "id" ? "Baca pelajaran lisan" : lessonLang === "ha" ? "Karanta darasin magana" : lessonLang === "am" ? "የተነገረውን ትምህርት ያንብቡ" : lessonLang === "hi" ? "बोला गया पाठ पढ़िए" : lessonLang === "vi" ? "Đọc bài học bằng lời" : lessonLang === "ar" ? "اقرأ الدرس المنطوق" : lessonLang === "es" ? "Leer la lección hablada" : lessonLang === "pt" ? "Ler a lição falada" : lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
+                />
+              )}
+            </div>
+          </details>
+        )}
+
+        <details id="lesson-full-read" className="lesson-more-item">
+          <summary className="lesson-more-summary">{r15.readSummary}</summary>
+          <div className="lesson-more-body">
+      {taught ? (
+        <TaughtLessonReading
+          lesson={lesson}
+          language={lessonLang}
+          nextHref={nextHref}
+          nextTitle={nextTitle}
+          showAssessment={false}
+        />
+      ) : (
+        <AuthoredLessonReading
+          lesson={lesson}
+          learnerId={null}
+          anonymous
+          complete
+          language={lessonLang}
+          nextHref={nextHref}
+          nextTitle={nextTitle}
+          showAssessment={false}
+        />
+      )}
+
+          </div>
+        </details>
+
+      <details id="how-this-page-works" className="card soft public-lesson-note" aria-label={lessonLang === "vi" ? "Cách dùng bài học này" : lessonLang === "es" ? "Cómo usar esta lección" : lessonLang === "pt" ? "Como usar esta lição" : lessonLang === "sw" ? "Jinsi ya kutumia somo hili" : lessonLang === "ar" ? "كيف تستعمل هذا الدرس" : lessonLang === "hi" ? "इस पाठ को कैसे पढ़ें" : lessonLang === "bn" ? "এই পাঠটি কীভাবে ব্যবহার করবেন" : lessonLang === "ha" ? "Yadda ake amfani da wannan darasi" : lessonLang === "am" ? "ይህን ትምህርት እንዴት እንደሚጠቀሙ" : lessonLang === "id" ? "Cara menggunakan pelajaran ini" : lessonLang === "fr" ? "Comment utiliser cette leçon" : "How to use this lesson"}>
+        <summary className="lesson-more-summary">{r15.howSummary}</summary>
       <p className="lede" style={{ maxWidth: 760 }}>{lessonLang === "ha" ? (hausaBlurbFor(c.id) ?? cblurb("ha", c.id)) : lessonLang === "am" ? (amharicBlurbFor(c.id) ?? cblurb("am", c.id)) : lessonLang === "id" ? (indonesianBlurbFor(c.id) ?? cblurb("id", c.id)) : lessonLang === "vi" ? (vietnameseBlurbFor(c.id) ?? cblurb("vi", c.id)) : cblurb(lessonLang, c.id)}</p>
-      <DraftNoticeDetails lessonLang={lessonLang} />
+        {lessonLang === "en" && <DraftNoticeDetails lessonLang="en" />}
 
-      <p className="small muted" style={{ margin: "0 0 10px" }}>
-        {path.route
-          ? lessonLang === "es"
-            ? `Paso ${path.index + 1} de ${path.total} en la ruta para principiantes · ${subjectName}`
-            : lessonLang === "pt"
-              ? `Passo ${path.index + 1} de ${path.total} na rota para iniciantes · ${subjectName}`
-              : lessonLang === "sw"
-                ? `Hatua ${path.index + 1} ya ${path.total} kwenye njia ya wanaoanza · ${subjectName}`
-                : lessonLang === "ar"
-                  ? `الخطوة ${path.index + 1} من ${path.total} على المسار المبتدئ · ${subjectName}`
-                  : lessonLang === "hi"
-                    ? `शुरुआती रास्ते पर चरण ${path.index + 1} / ${path.total} · ${subjectName}`
-                  : lessonLang === "bn"
-                    ? `শুরুর পথে ধাপ ${path.index + 1}/${path.total} · ${subjectName}`
-                  : lessonLang === "ha"
-                    ? `Mataki ${path.index + 1} na ${path.total} kan hanyar masu farawa · ${subjectName}`
-                    : lessonLang === "am"
-                    ? `በመነሻ መንገድ ደረጃ ${path.index + 1}/${path.total} · ${subjectName}`
-                    : lessonLang === "id"
-                    ? `Langkah ${path.index + 1} dari ${path.total} di jalur pemula · ${subjectName}`
-                    : lessonLang === "vi"
-                    ? `Bước ${path.index + 1} trong ${path.total} trên lộ trình người mới · ${subjectName}`
-                    : lessonLang === "fr"
-                    ? `Étape ${path.index + 1} sur ${path.total} du parcours débutant · ${subjectName}`
-                    : `Step ${path.index + 1} of ${path.total} on the beginner route · ${subjectName}`
-          : lessonLang === "es"
-            ? `${path.index + 1} de ${path.total} en ${subjectName} · orden de enseñanza`
-            : lessonLang === "pt"
-              ? `${path.index + 1} de ${path.total} em ${subjectName} · ordem de ensino`
-              : lessonLang === "sw"
-                ? `${path.index + 1} ya ${path.total} katika ${subjectName} · mpangilio wa kufundisha`
-                : lessonLang === "ar"
-                  ? `${path.index + 1} من ${path.total} في ${subjectName} · ترتيب التدريس`
-                  : lessonLang === "hi"
-                    ? `${path.index + 1} / ${path.total} · ${subjectName} में पढ़ाने का क्रम`
-                    : lessonLang === "bn"
-                    ? `${path.index + 1}/${path.total} · ${subjectName} · শেখানোর ক্রম`
-                    : lessonLang === "ha"
-                    ? `${path.index + 1}/${path.total} · ${subjectName} · tsarin koyarwa`
-                    : lessonLang === "am"
-                    ? `${path.index + 1}/${path.total} · ${subjectName} · የማስተማሪያ ቅደም ተከተል`
-                    : lessonLang === "id"
-                    ? `${path.index + 1}/${path.total} · ${subjectName} · urutan pengajaran`
-                    : lessonLang === "vi"
-                    ? `${path.index + 1}/${path.total} · ${subjectName} · thứ tự giảng dạy`
-                    : lessonLang === "fr"
-                    ? `${path.index + 1} sur ${path.total} en ${subjectName} · ordre d'enseignement`
-                    : `${path.index + 1} of ${path.total} in ${subjectName} · teaching order`}
-      </p>
-
-      {/* THE FIRST WORDS UNDER THE TITLE ARE FOR THE LEARNER, NOT FOR US.
-          This card used to open a 130-word paragraph of teaching-method words —
-          the vocabulary of instructional design rather than of the subject —
-          before a single idea was taught. A 14-year-old with weak English cannot
-          read it, and it was the first text on every lesson page. What a learner
-          needs on arrival is three facts: it is free, it is a draft nobody has
-          checked yet, and the check at the end is what opens the next lesson.
-          The rest is true and worth keeping, so it is one tap away under "How
-          this page works" — and the suite refuses the method words on this
-          screen, so the paragraph cannot come back. */}
-      <section className="card soft public-lesson-note" aria-label={lessonLang === "vi" ? "Cách dùng bài học này" : lessonLang === "es" ? "Cómo usar esta lección" : lessonLang === "pt" ? "Como usar esta lição" : lessonLang === "sw" ? "Jinsi ya kutumia somo hili" : lessonLang === "ar" ? "كيف تستعمل هذا الدرس" : lessonLang === "hi" ? "इस पाठ को कैसे पढ़ें" : lessonLang === "bn" ? "এই পাঠটি কীভাবে ব্যবহার করবেন" : lessonLang === "ha" ? "Yadda ake amfani da wannan darasi" : lessonLang === "am" ? "ይህን ትምህርት እንዴት እንደሚጠቀሙ" : lessonLang === "id" ? "Cara menggunakan pelajaran ini" : lessonLang === "fr" ? "Comment utiliser cette leçon" : "How to use this lesson"}>
         <p className="reading" style={{ margin: 0 }}>
           {lessonLang === "bn" ? (
             <>
@@ -991,88 +1231,11 @@ export default async function PublicLessonPage(
             )}
           </div>
         </details>
+      </details>
       </section>
-
-      {/* RECORDED AUDIO ON THE PUBLIC LESSON TOO. It is shown only when the
-          concept's subject has recorded frames, the lesson language has its
-          own recorded set, and THIS lesson's frames exist. Newly translated
-          lessons whose audio has not been rendered yet keep the text and device
-          read-aloud instead of showing a player whose files are missing. */}
-      {isAudioSubject(c.subject) && audioFigure && hasRecordedAudio(lessonLang) && hasRecordedLessonAudio(c.subject, c.id, lessonLang) && (
-        <SubjectLesson lesson={lesson} figure={audioFigure} lang={lessonLang} showTranscript={false} />
-      )}
-
-      {/* THE SPOKEN LESSON IN WORDS, FIRST AND ALWAYS VISIBLE. Reading is the
-          primary path: no speaker, no earphone and no Next press are needed.
-          Taught-path lessons carry the same words inside the walkthrough, so
-          the separate transcript would be a second copy of the lesson. */}
-      {!taught && (
-        <AudioTranscript
-          frames={audioFrames}
-          lang={lessonLang}
-          heading={lessonLang === "bn" ? "বলা পাঠ পড়ুন" : lessonLang === "id" ? "Baca pelajaran lisan" : lessonLang === "ha" ? "Karanta darasin magana" : lessonLang === "am" ? "የተነገረውን ትምህርት ያንብቡ" : lessonLang === "hi" ? "बोला गया पाठ पढ़िए" : lessonLang === "vi" ? "Đọc bài học bằng lời" : lessonLang === "ar" ? "اقرأ الدرس المنطوق" : lessonLang === "es" ? "Leer la lección hablada" : lessonLang === "pt" ? "Ler a lição falada" : lessonLang === "fr" ? "Lire la leçon parlée" : lessonLang === "sw" ? "Soma somo la kusikiliza" : "Read the spoken lesson"}
-        />
-      )}
-
-      {/* EVERY VISITOR GETS MORE THAN A WALL OF TEXT: a paced walkthrough, a
-          flashcard deck and a quick check built from this lesson, before the
-          full read. Nothing is marked here, and nothing is sent away to an
-          unverified third-party resource. */}
-      <LessonStudio studio={lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id, lessonLang))} />
-
-      {/* THE PLAN'S OWN PICTURE, WHERE THE AUTHORED LESSON HAS NO DRAWING OF
-          THAT KIND. Thirty-one
-          plans carry a diagram that states a relationship prose has to assert —
-          the direction of a negative jump, the atom count on each side of an
-          equation. The interactive route already drew it; the public lesson did
-          not, so a visitor could read the same words with no picture at all.
-          An authored figure wins only when it draws the SAME kind, because two
-          drawings of one relationship are duplication; a different kind is a
-          second thing to see, not a replacement. Taught-path lessons draw it
-          too: their walkthrough replaces the authored representations with
-          frames, which carry authored drawings and the smaller frame figures
-          but not the plan's own process diagram. */}
-      {lessonLang === "en" && plan?.figure && !lesson.representations.some((block) =>
-        block.figure?.spec.kind === plan.figure?.spec.kind
-      ) && (
-        <LessonPlanFigure spec={plan.figure.spec} caption={plan.figure.caption} />
-      )}
-
-      {taught ? (
-        <TaughtLessonReading
-          lesson={lesson}
-          language={lessonLang}
-          nextHref={nextHref}
-          nextTitle={nextTitle}
-        />
-      ) : (
-        <AuthoredLessonReading
-          lesson={lesson}
-          learnerId={null}
-          anonymous
-          complete
-          language={lessonLang}
-          nextHref={nextHref}
-          nextTitle={nextTitle}
-        />
-      )}
 
       {showResourceSet && <LessonResourceSet conceptId={c.id} />}
 
-      {/* THE RESULT COMES AFTER THE WORK. The route used to show a reading
-          checkpoint above the lesson and a second, unconditional Next link at
-          the bottom. A learner could mark the page read, get half the marked
-          questions wrong, and still be handed the next topic. This card now
-          reads the marked assessment and is the route's only next-step control;
-          the bottom navigation no longer carries a competing Next link. Related
-          concept lists remain browseable on purpose: the gate stops the route
-          advancing, not a learner choosing another door. */}
-      <PublicLessonProgress
-        conceptId={c.id}
-        assessmentItems={assessmentItems}
-        nextHref={nextHref}
-        nextTitle={nextTitle}
-      />
 
       <section className="card" style={{ marginTop: 22 }} aria-label={lessonLang === "bn" ? "শেখা চালিয়ে যান" : lessonLang === "id" ? "Lanjutkan belajar" : lessonLang === "vi" ? "Tiếp tục học" : lessonLang === "am" ? "መማርን ይቀጥሉ" : lessonLang === "ha" ? "Ci gaba da koyo" : lessonLang === "hi" ? "सीखना जारी रखिए" : lessonLang === "ar" ? "واصل التعلم" : lessonLang === "es" ? "Sigue aprendiendo" : lessonLang === "pt" ? "Continue aprendendo" : lessonLang === "sw" ? "Endelea kujifunza" : lessonLang === "fr" ? "Continuer à apprendre" : "Keep learning"}>
         <p className="eyebrow" style={{ margin: 0 }}>{lessonLang === "bn" ? "শেখা চালিয়ে যান" : lessonLang === "id" ? "Lanjutkan belajar" : lessonLang === "vi" ? "Tiếp tục học" : lessonLang === "am" ? "መማርን ይቀጥሉ" : lessonLang === "ha" ? "Ci gaba da koyo" : lessonLang === "hi" ? "सीखना जारी रखिए" : lessonLang === "ar" ? "واصل التعلم" : lessonLang === "es" ? "Sigue aprendiendo" : lessonLang === "pt" ? "Continue aprendendo" : lessonLang === "sw" ? "Endelea kujifunza" : lessonLang === "fr" ? "Continuer à apprendre" : "Keep learning"}</p>
@@ -1111,6 +1274,56 @@ export default async function PublicLessonPage(
           </Link>
         </div>
       </section>
+
+      <p className="small muted" style={{ margin: "0 0 10px" }}>
+        {path.route
+          ? lessonLang === "es"
+            ? `Paso ${path.index + 1} de ${path.total} en la ruta para principiantes · ${subjectName}`
+            : lessonLang === "pt"
+              ? `Passo ${path.index + 1} de ${path.total} na rota para iniciantes · ${subjectName}`
+              : lessonLang === "sw"
+                ? `Hatua ${path.index + 1} ya ${path.total} kwenye njia ya wanaoanza · ${subjectName}`
+                : lessonLang === "ar"
+                  ? `الخطوة ${path.index + 1} من ${path.total} على المسار المبتدئ · ${subjectName}`
+                  : lessonLang === "hi"
+                    ? `शुरुआती रास्ते पर चरण ${path.index + 1} / ${path.total} · ${subjectName}`
+                  : lessonLang === "bn"
+                    ? `শুরুর পথে ধাপ ${path.index + 1}/${path.total} · ${subjectName}`
+                  : lessonLang === "ha"
+                    ? `Mataki ${path.index + 1} na ${path.total} kan hanyar masu farawa · ${subjectName}`
+                    : lessonLang === "am"
+                    ? `በመነሻ መንገድ ደረጃ ${path.index + 1}/${path.total} · ${subjectName}`
+                    : lessonLang === "id"
+                    ? `Langkah ${path.index + 1} dari ${path.total} di jalur pemula · ${subjectName}`
+                    : lessonLang === "vi"
+                    ? `Bước ${path.index + 1} trong ${path.total} trên lộ trình người mới · ${subjectName}`
+                    : lessonLang === "fr"
+                    ? `Étape ${path.index + 1} sur ${path.total} du parcours débutant · ${subjectName}`
+                    : `Step ${path.index + 1} of ${path.total} on the beginner route · ${subjectName}`
+          : lessonLang === "es"
+            ? `${path.index + 1} de ${path.total} en ${subjectName} · orden de enseñanza`
+            : lessonLang === "pt"
+              ? `${path.index + 1} de ${path.total} em ${subjectName} · ordem de ensino`
+              : lessonLang === "sw"
+                ? `${path.index + 1} ya ${path.total} katika ${subjectName} · mpangilio wa kufundisha`
+                : lessonLang === "ar"
+                  ? `${path.index + 1} من ${path.total} في ${subjectName} · ترتيب التدريس`
+                  : lessonLang === "hi"
+                    ? `${path.index + 1} / ${path.total} · ${subjectName} में पढ़ाने का क्रम`
+                    : lessonLang === "bn"
+                    ? `${path.index + 1}/${path.total} · ${subjectName} · শেখানোর ক্রম`
+                    : lessonLang === "ha"
+                    ? `${path.index + 1}/${path.total} · ${subjectName} · tsarin koyarwa`
+                    : lessonLang === "am"
+                    ? `${path.index + 1}/${path.total} · ${subjectName} · የማስተማሪያ ቅደም ተከተል`
+                    : lessonLang === "id"
+                    ? `${path.index + 1}/${path.total} · ${subjectName} · urutan pengajaran`
+                    : lessonLang === "vi"
+                    ? `${path.index + 1}/${path.total} · ${subjectName} · thứ tự giảng dạy`
+                    : lessonLang === "fr"
+                    ? `${path.index + 1} sur ${path.total} en ${subjectName} · ordre d'enseignement`
+                    : `${path.index + 1} of ${path.total} in ${subjectName} · teaching order`}
+      </p>
 
       {/* THE PATH, NOT A DEAD END. The previous/next links are the whole
           difference between a library of pages and a course a person can

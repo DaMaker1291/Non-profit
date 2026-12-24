@@ -1,9 +1,10 @@
 import type { AuthoredLesson } from "@/lib/lesson-contract";
 import { AssessmentBlock } from "./authored-assessment";
 import AttemptFirst from "./attempt-first";
+import MathText from "./math-text";
 import { TaughtLessonFullReading } from "./taught-lesson-reading";
 import { clientAssessmentView } from "@/lib/lesson-assessment";
-import { lessonStatusLabel, lessonUi, retrievalWhenLabel } from "@/lib/lesson-ui-i18n";
+import { authorMethodLabel, lessonStatusLabel, lessonUi, retrievalWhenLabel } from "@/lib/lesson-ui-i18n";
 import { studioChrome, taughtChrome } from "@/lib/lesson-studio-i18n";
 
 /** The reading and practice half of a taught-path lesson. The walkthrough
@@ -18,11 +19,15 @@ export function TaughtLessonReading({
   language = "en",
   nextHref,
   nextTitle,
+  showAssessment = true,
 }: {
   lesson: AuthoredLesson;
   language?: string;
   nextHref?: string;
   nextTitle?: string;
+  /** FALSE on the public lesson page, which renders the marked check directly
+   *  after the walkthrough and folds the full read below it. */
+  showAssessment?: boolean;
 }) {
   const ui = lessonUi(language);
   const taught = taughtChrome(language);
@@ -33,6 +38,28 @@ export function TaughtLessonReading({
   return (
     <div className="taught-lesson" lang={language}>
       <TaughtLessonFullReading lesson={lesson} language={language} />
+
+      {/* THE RE-TEACH THE WRONG-ANSWER FEEDBACK LINKS TO. `AuthoredLessonReading`
+          always rendered the authored misconceptions; the taught path did not,
+          so on all 136 lessons the marked check's "Review the wrong move" link
+          pointed at a section that was not on the page and a learner who got an
+          item wrong had nothing to read to repair the idea. Server-rendered so
+          it is there before hydration. */}
+      {lesson.misconceptions.length > 0 && (
+        <section id="lesson-misconceptions" className="card soft" style={{ marginBottom: 18 }} aria-label={ui.wrongMove}>
+          <p className="eyebrow" style={{ margin: 0 }}><span className="no">!</span> {ui.wrongMove}</p>
+          {lesson.misconceptions.map((misconception) => (
+            <div key={misconception.id} style={{ marginTop: 14 }}>
+              <p className="reading" style={{ margin: 0 }}><strong>&ldquo;<MathText text={misconception.belief} />&rdquo;</strong></p>
+              <p className="reading lesson-text small muted" style={{ marginTop: 6 }}><MathText text={misconception.whyItFails} /></p>
+              <p className="reading lesson-text" style={{ marginTop: 6 }}><MathText text={misconception.correction} /></p>
+              <p className="small muted reading" style={{ marginTop: 6 }}>
+                {ui.wrong}: <MathText text={misconception.contrast.wrong} /> · {ui.right}: <MathText text={misconception.contrast.right} />
+              </p>
+            </div>
+          ))}
+        </section>
+      )}
 
       {lesson.guidedPractice.length > 0 && (
         <section id="lesson-guided" className="card" style={{ marginBottom: 18 }} aria-label={ui.guided}>
@@ -63,16 +90,18 @@ export function TaughtLessonReading({
         </section>
       )}
 
-      <div id="lesson-assessment">
-        <AssessmentBlock
-          lesson={clientAssessmentView(lesson)}
-          learnerId={null}
-          anonymous
-          language={language}
-          nextHref={nextHref}
-          nextTitle={nextTitle}
-        />
-      </div>
+      {showAssessment && (
+        <div id="lesson-assessment">
+          <AssessmentBlock
+            lesson={clientAssessmentView(lesson)}
+            learnerId={null}
+            anonymous
+            language={language}
+            nextHref={nextHref}
+            nextTitle={nextTitle}
+          />
+        </div>
+      )}
 
       {(lesson.transfer.length > 0 || lesson.retrieval.length > 0) && (
         <section className="card soft" style={{ marginBottom: 18 }} aria-label={taught.morePractice}>
@@ -121,7 +150,7 @@ export function TaughtLessonReading({
         <details style={{ marginTop: 6 }}>
           <summary className="reading small disclosure-row">{ui.provenance}</summary>
           <p className="reading small muted" style={{ marginTop: 6 }}>
-            {ui.writtenBy} {lesson.authors.map((a) => `${a.author} (${a.method.replace(/-/g, " ")})`).join(", ")}.{" "}
+            {ui.writtenBy} {lesson.authors.map((a) => `${a.author} (${authorMethodLabel(language, a.method)})`).join(", ")}.{" "}
             {lesson.provenance
               .filter((entry) => entry.basis !== "openmind-authored")
               .map((entry) => `${entry.attribution} ${ui.noText}`)

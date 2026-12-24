@@ -158,7 +158,21 @@ for(const el of root.querySelectorAll('*')){
   if(!text) continue;
   const fg = el.namespaceURI==='http://www.w3.org/2000/svg' ? (parse(cs.fill)||parse(cs.color)) : parse(cs.color);
   if(!fg) continue;
-  const b = bg(el);
+  let b = bg(el);
+  // A number set on a shape (e.g. a callout on a filled circle or bar) sits
+  // on THAT fill, not on the figure's paper background. Take the fill of a
+  // shape drawn in the same <g> as the text before falling back to ancestors.
+  if(el.namespaceURI==='http://www.w3.org/2000/svg'){
+    const g=el.parentElement;
+    if(g&&g.namespaceURI==='http://www.w3.org/2000/svg'){
+      for(const sib of g.children){
+        if(sib===el||sib.namespaceURI!=='http://www.w3.org/2000/svg') continue;
+        if(!/^(circle|rect|ellipse|path|polygon|polyline)$/.test(sib.tagName)) continue;
+        const f=parse(getComputedStyle(sib).fill);
+        if(f&&f.a>0.5){ const host=bg(g); b=f.a<1?blend(f,host):f; break; }
+      }
+    }
+  }
   const fgc = fg.a<1 ? blend(fg,b) : fg;
   const size=parseFloat(cs.fontSize); const wt=parseInt(cs.fontWeight)||400;
   const large = size>=24 || (size>=18.66 && wt>=700);
@@ -301,8 +315,10 @@ async function auditPage(id) {
   if (badMotion.length || motionAtRest.css.length) fails.push(`motion: ${badMotion.length} running animation(s), ${motionAtRest.css.length} CSS-animated element(s) in main`);
 
   // 5. KEYBOARD, with real key events.
+  // The main path is the walkthrough and the one-tap check after it; the
+  // Flashcards/Quick check tabs live in optional details lower down and are
+  // native <summary> controls, not the studio's keyboard contract.
   await p.evaluate(`document.activeElement && document.activeElement.blur(); window.scrollTo(0,0); true`);
-  let tabsToStudio = 0;
   let seq = [];
   let leftStudio = false;
   let entered = false;
@@ -314,12 +330,11 @@ async function auditPage(id) {
       entered = true;
       seq.push(f);
       if (!f.w || !f.h) fails.push(`focused control has no box: ${f.text || f.tag}`);
+
       if (!visibleFocus(f)) fails.push(`no visible focus ring on "${f.text || f.tag}" (outline ${f.outlineStyle} ${f.outlineWidth}px, shadow ${String(f.shadow).slice(0, 20)})`);
     } else if (entered) {
       leftStudio = true;
       break;
-    } else {
-      tabsToStudio += 1;
     }
   }
   notes.studioFocusables = seq.length;
@@ -328,80 +343,64 @@ async function auditPage(id) {
   else {
     const expected = await p.evaluate(`return [...document.querySelectorAll('#lesson-studio button, #lesson-studio a, #lesson-studio summary')].filter(e=>{const r=e.getBoundingClientRect(); const cs=getComputedStyle(e); return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.disabled&&e.tabIndex>=0;}).length;`);
     if (seq.length < expected) fails.push(`Tab reached ${seq.length} of ${expected} studio controls`);
-    // Shift+Tab goes back in: last studio control is Next.
+    // Shift+Tab goes back in: the last studio control is the one-tap check link.
     await tab(true);
     let back = await focusInfo();
     if (!back || !back.inStudio) fails.push("Shift+Tab did not return into the studio");
     else {
-      const before = await stepText();
-      await enter();
-      await sleep(200);
-      const after = await stepText();
-      if (!before || !after || before === after) fails.push(`Enter on "${back.text}" did not advance the frame (${before} → ${after})`);
-      // After frame 1 → 2, Back becomes enabled. Shift+Tab to Play and press Space.
-      await tab(true);
-      let cur = await focusInfo();
-      const st = await studioState();
-      const playBtn = st.buttons.find((b) => /^(Play|Pause|Play again)$/i.test(b.t) || /Play|Pause|Reproducir|Pausa/i.test(b.t));
-      // The control before Next is Play (Back is before Play).
-      if (!cur || !cur.inStudio) fails.push("Shift+Tab from Next left the studio");
-      else {
-        if (!visibleFocus(cur)) fails.push(`no visible focus ring on "${cur.text}"`);
-        if (!/Play|Pause|Reproducir|Pausa|Lecture|Lire/i.test(cur.text)) {
-          // Some languages/order: walk back to Play if needed.
-          await tab(true);
-          cur = await focusInfo();
-        }
-        const liveBefore = (await studioState()).live;
-        await space();
-        await sleep(250);
-        const livePlaying = (await studioState()).live;
-        if (liveBefore === "off" || livePlaying !== "off") fails.push(`Space on Play did not start the walk (aria-live ${liveBefore} → ${livePlaying})`);
-        await space();
-        await sleep(150);
-        const livePaused = (await studioState()).live;
-        if (livePaused === "off") fails.push("Space on Pause did not stop the walk");
-        // Shift+Tab to Back (frame 2, so Back is enabled) and Enter back to frame 1.
+      const checkInfo = await p.evaluate(`const a=document.activeElement; const studio=document.querySelector('#lesson-studio'); const target=document.querySelector('#lesson-assessment'); const studioCard=studio?.closest('section');
+        const next=studioCard?.nextElementSibling; const adjacent=!!(next&&target&&(next===target||next.contains(target)));
+        return { tag:a?.tagName, href:a?.getAttribute('href')||'', hasTarget:!!target, adjacent };`);
+      if (!/Now try the marked check/i.test(back.text) || checkInfo.href !== '#lesson-assessment' || !checkInfo.hasTarget || !checkInfo.adjacent) {
+        fails.push(`last studio control is not the one-tap marked-check link (${back.text || back.tag}; href ${checkInfo.href || "none"}; target ${checkInfo.hasTarget}; adjacent ${checkInfo.adjacent})`);
+      } else {
+        // Shift+Tab to Next (frame 1 → 2), then Enter.
         await tab(true);
-        const backBtn = await focusInfo();
-        if (!backBtn || !backBtn.inStudio) fails.push("Shift+Tab from Play did not reach Back");
+        const nextBtn = await focusInfo();
+        if (!nextBtn || !nextBtn.inStudio) fails.push("Shift+Tab from the marked-check link did not reach Next");
         else {
-          if (!visibleFocus(backBtn)) fails.push(`no visible focus ring on "${backBtn.text}"`);
+          if (!visibleFocus(nextBtn)) fails.push(`no visible focus ring on "${nextBtn.text}"`);
+          const before = await stepText();
           await enter();
           await sleep(200);
-          const stepBack = await stepText();
-          if (!stepBack || stepBack === after) fails.push(`Enter on Back did not return to frame 1 (${after} → ${stepBack})`);
+          const after = await stepText();
+          if (!before || !after || before === after) fails.push(`Enter on "${nextBtn.text}" did not advance the frame (${before} → ${after})`);
+          // Shift+Tab to Play and press Space.
+          await tab(true);
+          let cur = await focusInfo();
+          if (!cur || !cur.inStudio) fails.push("Shift+Tab from Next left the studio");
+          else {
+            if (!visibleFocus(cur)) fails.push(`no visible focus ring on "${cur.text}"`);
+            if (!/Play|Pause|Reproducir|Pausa|Lecture|Lire/i.test(cur.text)) fails.push(`control before Next is not Play (${cur.text})`);
+            const liveBefore = (await studioState()).live;
+            await space();
+            await sleep(250);
+            const livePlaying = (await studioState()).live;
+            if (liveBefore === "off" || livePlaying !== "off") fails.push(`Space on Play did not start the walk (aria-live ${liveBefore} → ${livePlaying})`);
+            await space();
+            await sleep(150);
+            const livePaused = (await studioState()).live;
+            if (livePaused === "off") fails.push("Space on Pause did not stop the walk");
+            // Shift+Tab to Back (frame 2, so Back is enabled) and Enter back to frame 1.
+            await tab(true);
+            const backBtn = await focusInfo();
+            if (!backBtn || !backBtn.inStudio) fails.push("Shift+Tab from Play did not reach Back");
+            else {
+              if (!visibleFocus(backBtn)) fails.push(`no visible focus ring on "${backBtn.text}"`);
+              await enter();
+              await sleep(200);
+              const stepBack = await stepText();
+              if (!stepBack || stepBack === after) fails.push(`Enter on Back did not return to frame 1 (${after} → ${stepBack})`);
+            }
+          }
         }
       }
-      // Tabs by keyboard: focus the first studio control (a known start),
-      // then real Tab moves to the Walkthrough chip and the Flashcards chip.
-      await p.evaluate(`document.querySelector('#lesson-studio .speak-btn')?.focus(); true`);
-      await tab(false);
-      const walkChip = await focusInfo();
-      await tab(false);
-      const flashChip = await focusInfo();
-      if (!walkChip || !flashChip || !/Flashcard/i.test(flashChip.text)) fails.push("Tab did not reach the Flashcards tab");
-      else {
-        if (!visibleFocus(walkChip)) fails.push("no visible focus ring on the Walkthrough tab");
-        if (!visibleFocus(flashChip)) fails.push("no visible focus ring on the Flashcards tab");
-        await enter();
-        await sleep(200);
-        const s1 = await studioState();
-        if (!s1.cards || s1.walk) fails.push("Enter on the Flashcards tab did not open the cards");
-        await tab(true);
-        const backChip = await focusInfo();
-        if (backChip && /Walkthrough/i.test(backChip.text)) {
-          await enter();
-          await sleep(200);
-          const s2 = await studioState();
-          if (!s2.walk || s2.cards) fails.push("Enter on the Walkthrough tab did not return to the walk");
-        } else fails.push("Shift+Tab from the Flashcards tab did not reach the Walkthrough tab");
-      }
-      // Backward out of the studio: real Shift+Tab from the first studio control.
-      await p.evaluate(`document.querySelector('#lesson-studio .speak-btn')?.focus(); true`);
+      // Backward out of the studio: real Shift+Tab from its first tabbable control.
+      await p.evaluate(`const all=[...document.querySelectorAll('#lesson-studio button, #lesson-studio a, #lesson-studio summary, #lesson-studio [tabindex]')].filter(e=>{const r=e.getBoundingClientRect(); const cs=getComputedStyle(e); return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&!e.disabled&&e.tabIndex>=0;}); all[0]?.focus(); true`);
       await tab(true);
       const out = await focusInfo();
       if (out && out.inStudio) fails.push("Shift+Tab from the first studio control stayed inside the studio");
+      await p.evaluate(`document.activeElement && document.activeElement.blur(); window.scrollTo(0,0); true`);
     }
   }
 

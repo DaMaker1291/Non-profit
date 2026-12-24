@@ -29,6 +29,7 @@ export default function SubjectLesson({
   figure,
   lang = "en",
   showTranscript = true,
+  showIntro = true,
 }: {
   lesson: AuthoredLesson;
   figure: AudioLessonFigure;
@@ -36,6 +37,9 @@ export default function SubjectLesson({
   /** FALSE on the public lesson page, which renders its own transcript below
    *  the player; avoids printing the same 22 frames twice. */
   showTranscript?: boolean;
+  /** FALSE where the page prints its own one-line voice notice instead of the
+   *  long how-it-works paragraph. */
+  showIntro?: boolean;
 }) {
   const bn = lang === "bn";
   const ha = lang === "ha";
@@ -86,7 +90,7 @@ export default function SubjectLesson({
           control the card exists for was half cut off. The player is the
           teaching; the sentence about how it works can follow it. */}
       <LessonAudioPlayer frames={frames} lang={lang} label={vi ? "Nghe bài học này" : id ? "Dengarkan pelajaran ini" : am ? "ትምህርቱን ያዳምጡ" : ha ? "Saurari darasin" : bn ? "পাঠটি শুনুন" : es ? "Escuchar esta lección" : pt ? "Ouvir esta lição" : sw ? "Sikiliza somo hili" : ar ? "استمع إلى هذا الدرس" : hi ? "यह पाठ सुनिए" : fr ? "Écouter cette leçon" : `Listen to ${lesson.conceptId}`} />
-      <p className="small muted audio-intro-note">
+      {showIntro && <p className="small muted audio-intro-note">
         {vi
           ? "Mỗi bước có hai câu, một hình và giọng đọc riêng. Những từ giống nhau được in dưới hình và viết đầy đủ ở bên dưới. Giọng này do máy tạo và chỉ nói tiếng Việt. Bản thu là bản nháp; chưa có giáo viên bản ngữ nào kiểm tra. Không có gì được phát cho đến khi bạn bấm Phát."
           : id
@@ -110,7 +114,7 @@ export default function SubjectLesson({
           : fr
           ? "Deux phrases, une image et sa propre voix pour chaque étape. Les mêmes mots sont imprimés sous l'image et tous sont écrits plus bas. La voix est générée par ordinateur et ne parle que français. L'enregistrement est un brouillon ; aucun enseignant natif ne l'a encore vérifié. Rien ne se joue tant que tu n'as pas touché Lire."
           : "Two sentences, one picture and its own voice for each frame. The same words are printed under the picture and all of them are written out below. The voice is computer-generated and speaks English only. No person has listened to this recording yet. Nothing plays until you tap Play."}
-      </p>
+      </p>}
 
       {showTranscript && (
         <AudioTranscript frames={frames} lang={lang} heading={vi ? "Đọc từng bước" : id ? "Baca setiap langkah" : am ? "እያንዳንዱን ደረጃ ያንብቡ" : ha ? "Karanta kowane mataki" : bn ? "প্রতিটি ধাপ পড়ুন" : es ? "Lee cada paso" : pt ? "Ler cada passo" : sw ? "Soma kila hatua" : ar ? "اقرأ كل خطوة" : hi ? "हर चरण पढ़िए" : fr ? "Lire chaque étape" : "Read every frame"} />

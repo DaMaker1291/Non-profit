@@ -418,15 +418,14 @@
   });
 
   // ── Studio ────────────────────────────────────────────────────────────────
-  function initStudio() {
-    var host = document.getElementById("lesson-studio");
+  function initStudioAt(host, initialTab, keepSsr) {
     if (!host) return;
     var framesHtml = data.framesHtml || [];
     var framesMeta = data.framesMeta || [];
     var cards = data.cards || [];
     var quickItems = data.quickItems || [];
     var state = {
-      tab: "walk", frame: 0, playing: false, timer: null,
+      tab: initialTab || "walk", frame: 0, playing: false, timer: null,
       cardIndex: 0, flipped: false, known: 0, again: 0,
       quickIndex: 0, checkAttempt: 0,
       answered: {}, taughtFeedback: {},
@@ -434,16 +433,19 @@
     var last = Math.max(0, framesHtml.length - 1);
 
     host.setAttribute("lang", data.language || "en");
-    host.innerHTML =
-      '<div class="lesson-studio-head"><div>' +
-        '<p class="eyebrow" style="margin:0">' + esc(C.title) + "</p>" +
-        '<p class="lesson-studio-lead">' + esc(C.lead) + "</p>" +
-      "</div>" + (data.headHtml || "") + "</div>" +
-      '<div class="lesson-studio-tabs" role="group" aria-label="' + esc(C.modesLabel) + '">' +
-        '<button type="button" aria-pressed="true" class="chip on" data-tab="walk">' + esc(C.tabWalk) + "</button>" +
-        '<button type="button" aria-pressed="false" class="chip" data-tab="cards">' + esc(C.tabCards) + "</button>" +
-        '<button type="button" aria-pressed="false" class="chip" data-tab="check">' + esc(C.tabCheck) + "</button>" +
-      "</div>";
+    if (keepSsr) {
+      // The lesson's ensureMeasure on the plain page already has the walkthrough
+      // headless and first frame server-rendered; keep that markup (and the
+      // one-tap marked-check link) instead of replacing it with the old tabs.
+      var ssrTabs = $(".lesson-studio-tabs", host);
+      if (ssrTabs) ssrTabs.remove();
+    } else {
+      host.innerHTML =
+        '<div class="lesson-studio-head"><div>' +
+          '<p class="eyebrow" style="margin:0">' + esc(C.title) + "</p>" +
+          '<p class="lesson-studio-lead">' + esc(C.lead) + "</p>" +
+        "</div>" + (data.headHtml || "") + "</div>";
+    }
 
     function playLabel() {
       var meta = framesMeta[state.frame] || {};
@@ -944,7 +946,19 @@
       }
     });
 
-    renderStage();
+    if (keepSsr) {
+      applyWalkState();
+      var ssrFrame = $(".lesson-frame", host);
+      if (ssrFrame) restoreTaught(ssrFrame, 0);
+    } else {
+      renderStage();
+    }
+  }
+
+  function initStudio() {
+    initStudioAt(document.getElementById("lesson-studio"), "walk", true);
+    initStudioAt(document.getElementById("lesson-study-cards"), "cards", false);
+    initStudioAt(document.getElementById("lesson-study-check"), "check", false);
   }
 
   // ── Attempt-first (prior knowledge, guided practice, studio quick check) ──

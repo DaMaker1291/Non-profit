@@ -175,14 +175,16 @@ export default function LessonAudioPlayer({
       data-audio-frame={index}
       data-audio-playing={playing ? "1" : "0"}
     >
-      {/* THE FIRST FRAME ONLY. It is one 50 KB file, fetched while the page
-          hydrates, so the first tap starts sound instead of starting a
-          download. Later frames stay `none` until the learner asks for them. */}
+      {/* NO AUDIO IS FETCHED ON FIRST VIEW. The first frame's file was
+          `preload="auto"` and cost 30–68 KB of every cold lesson view before
+          any learner asked for sound. Every frame stays `none` until Play or
+          the frame's sound button asks for it; the first tap fetches and
+          plays then. */}
       <audio
         ref={audioRef}
         data-audio-el="1"
         src={current.audio}
-        preload={index === 0 ? "auto" : "none"}
+        preload="none"
         playsInline
         onTimeUpdate={(event) => setElapsed(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}

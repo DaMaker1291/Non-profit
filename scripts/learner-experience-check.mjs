@@ -875,8 +875,10 @@ function next(state, ledger = { events: [] }) {
   ok(conceptPage.includes("<LessonStudio studio={studio} />") && conceptPage.includes('lessonStudioFor(authoredLesson, teachLang, frameFigureFor(conceptId, teachLang))'),
     "the interactive lesson renders the walkthrough, cards and quick check from memoised data, and uses the localized frame figure for Vietnamese");
   const publicLesson = fs.readFileSync("app/concepts/[concept]/page.tsx", "utf8");
-  ok(publicLesson.includes('<LessonStudio studio={lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id, lessonLang))} />'),
-    "the public lesson renders the same studio, so every visitor has more than a wall of text, and uses the localized frame figure for Vietnamese");
+  ok(publicLesson.includes('lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id, lessonLang))') &&
+    publicLesson.includes('<LessonStudio studio={lessonStudioFor(lesson, lessonLang, frameFigureFor(c.id, lessonLang))} mode="walk" checkHref="#lesson-assessment" checkLabel={r15.checkLink} />') &&
+    publicLesson.includes('mode="cards"') && publicLesson.includes('mode="check"'),
+    "the public lesson renders the same studio (walkthrough first, with the marked-check door, then folded flashcards and quick check), and uses the localized frame figure for Vietnamese");
   const studioSource = fs.readFileSync("components/lesson-studio.tsx", "utf8");
   ok(studioSource.includes('key={`${currentQuick.id}-${language}-${checkAttempt}`}'),
     "the quick check remounts on a new language, question or retry, instead of keeping a stale answer");

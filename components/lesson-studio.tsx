@@ -44,12 +44,29 @@ function isDrawnNotation(kind: string | undefined): boolean {
   return Boolean(kind && /^(maths|physics|chemistry)\./.test(kind));
 }
 
-export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
+export default function LessonStudio({
+  studio,
+  mode = "all",
+  checkHref,
+  checkLabel,
+}: {
+  studio: LessonStudioData;
+  /** "walk" is the public lesson's main path (the walkthrough alone, first).
+   *  "cards" / "check" render one study mode on its own inside a folded
+   *  section. "all" is the original tabbed studio used by /learn. */
+  mode?: "all" | "walk" | "cards" | "check";
+  /** The one-tap door from the walkthrough to the marked check. */
+  checkHref?: string;
+  checkLabel?: string;
+}) {
   const { frames, cards, quickItems, conceptId, language } = studio;
   const chrome = studioChrome(language);
   const taught = taughtChrome(language);
 
-  const [tab, setTab] = useState<StudioTab>("walk");
+  const [tab, setTab] = useState<StudioTab>(mode === "cards" ? "cards" : mode === "check" ? "check" : "walk");
+  const showTabs = mode === "all";
+  const sectionId = mode === "cards" ? "lesson-study-cards" : mode === "check" ? "lesson-study-check" : "lesson-studio";
+  const sectionLabel = mode === "walk" ? chrome.tabWalk : mode === "cards" ? chrome.tabCards : mode === "check" ? chrome.tabCheck : chrome.title;
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [cardIndex, setCardIndex] = useState(0);
@@ -108,47 +125,54 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
   };
 
   return (
-    <section id="lesson-studio" className="card lesson-studio" aria-label={chrome.title} lang={language} dir={language === "ar" ? "rtl" : undefined}>
-      <div className="lesson-studio-head">
-        <div>
-          <p className="eyebrow" style={{ margin: 0 }}>{chrome.title}</p>
-          <p className="lesson-studio-lead">{chrome.lead}</p>
-        </div>
-        <SpeakButton
-          text={[frames[0]?.speech ?? "", frames[frames.length - 1]?.speech ?? ""].join(" ")}
-          lang={language}
-          label={chrome.listenRecap}
-        />
-      </div>
+    <section id={sectionId} className="card lesson-studio" aria-label={sectionLabel} lang={language} dir={language === "ar" ? "rtl" : undefined}>
+      {showTabs && (
+        <>
+          <div className="lesson-studio-head">
+            <div>
+              <p className="eyebrow" style={{ margin: 0 }}>{chrome.title}</p>
+              <p className="lesson-studio-lead">{chrome.lead}</p>
+            </div>
+            <SpeakButton
+              text={[frames[0]?.speech ?? "", frames[frames.length - 1]?.speech ?? ""].join(" ")}
+              lang={language}
+              label={chrome.listenRecap}
+            />
+          </div>
 
-      <div className="lesson-studio-tabs" role="group" aria-label={chrome.modesLabel}>
-        <button
-          type="button"
-          aria-pressed={tab === "walk"}
-          className={`chip ${tab === "walk" ? "on" : ""}`}
-          onClick={() => choose("walk")}
-        >
-          {chrome.tabWalk}
-        </button>
-        <button
-          type="button"
-          aria-pressed={tab === "cards"}
-          className={`chip ${tab === "cards" ? "on" : ""}`}
-          onClick={() => choose("cards")}
-        >
-          {chrome.tabCards}
-        </button>
-        <button
-          type="button"
-          aria-pressed={tab === "check"}
-          className={`chip ${tab === "check" ? "on" : ""}`}
-          onClick={() => choose("check")}
-        >
-          {chrome.tabCheck}
-        </button>
-      </div>
+          <div className="lesson-studio-tabs" role="group" aria-label={chrome.modesLabel}>
+            <button
+              type="button"
+              data-tab="walk"
+              aria-pressed={tab === "walk"}
+              className={`chip ${tab === "walk" ? "on" : ""}`}
+              onClick={() => choose("walk")}
+            >
+              {chrome.tabWalk}
+            </button>
+            <button
+              type="button"
+              data-tab="cards"
+              aria-pressed={tab === "cards"}
+              className={`chip ${tab === "cards" ? "on" : ""}`}
+              onClick={() => choose("cards")}
+            >
+              {chrome.tabCards}
+            </button>
+            <button
+              type="button"
+              data-tab="check"
+              aria-pressed={tab === "check"}
+              className={`chip ${tab === "check" ? "on" : ""}`}
+              onClick={() => choose("check")}
+            >
+              {chrome.tabCheck}
+            </button>
+          </div>
+        </>
+      )}
 
-      {tab === "walk" && current && (
+      {(showTabs || mode === "walk") && tab === "walk" && current && (
         <div className="lesson-walk" role="region" aria-label={chrome.walkRegion}>
           <div className={`lesson-frame kind-${current.kind}`} aria-live={playing ? "off" : "polite"}>
             <div className="lesson-frame-top">
@@ -275,6 +299,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
           <div className="lesson-frame-controls">
             <button
               type="button"
+              data-walk="back"
               className="btn ghost small"
               onClick={() => { setFrame((value) => Math.max(0, value - 1)); setPlaying(false); }}
               disabled={frame === 0}
@@ -283,6 +308,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
             </button>
             <button
               type="button"
+              data-walk="play"
               className="btn small"
               onClick={() => {
                 if (frame >= frames.length - 1) setFrame(0);
@@ -297,6 +323,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
             </button>
             <button
               type="button"
+              data-walk="next"
               className="btn ghost small"
               onClick={() => { setFrame((value) => Math.min(frames.length - 1, value + 1)); setPlaying(false); }}
               disabled={frame >= frames.length - 1}
@@ -304,11 +331,16 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
               {chrome.next}
             </button>
           </div>
+          {checkHref && checkLabel && (
+            <div className="lesson-walk-next">
+              <a className="btn" href={checkHref}>{checkLabel}</a>
+            </div>
+          )}
           <p className="lesson-studio-note">{chrome.walkNote}</p>
         </div>
       )}
 
-      {tab === "cards" && currentCard && (
+      {(showTabs || mode === "cards") && tab === "cards" && currentCard && (
         <div className="lesson-cards" role="region" aria-label={chrome.cardsRegion}>
           <p className="lesson-studio-note" style={{ marginTop: 0 }}>
             {chrome.answered(known, again)}
@@ -372,7 +404,7 @@ export default function LessonStudio({ studio }: { studio: LessonStudioData }) {
         </div>
       )}
 
-      {tab === "check" && (
+      {(showTabs || mode === "check") && tab === "check" && (
         <div className="lesson-quickcheck" role="region" aria-label={chrome.checkRegion}>
           {currentQuick ? (
             <>
