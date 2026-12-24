@@ -141,7 +141,7 @@ export default function StartLevelFlow({
               Optional. Tap one, or choose not sure / skip. It only names your start;
               your year band stays the same.
             </p>
-            <div className="start-level-options" role="group" aria-labelledby="start-level-heading">
+            <div className="start-level-options start-level-courses" role="group" aria-labelledby="start-level-heading">
               {START_COURSES.map((course) => (
                 <button
                   key={course.id}

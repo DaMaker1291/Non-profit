@@ -4587,6 +4587,10 @@ h1 { overflow-wrap: break-word; }
 }
 .start-level-option.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
 .start-level-option.is-skip { border-style: dashed; }
+@media (max-width: 520px) {
+  .start-level-courses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .start-level-courses .start-level-option { padding-inline: 6px; font-size: 0.8125rem; }
+}
 .start-level-line { margin: 14px 0 0; }
 .start-level-line-btn {
   display: inline-flex;
