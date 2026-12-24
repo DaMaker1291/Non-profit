@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/json-ld";
-import BeginnerPath, { type BeginnerPathRow } from "@/components/beginner-path";
-import StartRouteCta from "@/components/start-route-cta";
+import StartLevelFlow from "@/components/start-level";
 import { BEGINNER_PATHWAY } from "@/lib/beginner-pathway";
 import { getConcept } from "@/lib/genome";
 import { lessonScope } from "@/lib/lesson-timing";
 import { authoredLessonFor } from "@/lib/lessons/authored";
 import { gradableAssessmentRefs } from "@/lib/lesson-assessment";
 import { hasPublicLesson } from "@/lib/public-lessons";
+import { START_BANDS, type StartBandId, type StartLevelRoute, type StartRouteRow } from "@/lib/start-level";
+import { levelRouteForBand } from "@/lib/start-level-routes";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 import { siteOrigin } from "@/lib/server/seo";
 
@@ -21,15 +22,15 @@ import { siteOrigin } from "@/lib/server/seo";
 // which subject to choose, what a prerequisite is, or whether they are allowed
 // to begin.
 //
-// It is short on purpose. It does not ask for a year group or a qualification,
-// and it does not decorate the route as a children's app. It says what the route
-// is, what it cannot teach yet, and then starts.
+// Before the route starts, a fresh visitor is asked where they are in school and,
+// optionally, which exam or course they sit. The answer stays on the device and
+// starts the route at the matching stage. Skip keeps the original route exactly.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const metadata: Metadata = pageMetadata({
   title: "Start from the beginning — free foundational lessons",
   description:
-    "A sequenced first route through number, reasoning, science and code. Complete lessons with examples and marked practice. No account, course, qualification or subject choice needed.",
+    "A sequenced first route through number, reasoning, science and code. Complete lessons with examples and marked practice. No account or subject choice needed.",
   path: "/start",
 });
 
@@ -39,9 +40,8 @@ const BREADCRUMB = breadcrumbSchema([
   { name: "Start from the beginning", path: "/start" },
 ]);
 
-export default function StartPage() {
-  const base = siteOrigin();
-  const rows: BeginnerPathRow[] = BEGINNER_PATHWAY.steps.flatMap((step) => {
+function beginnerRows(): StartRouteRow[] {
+  return BEGINNER_PATHWAY.steps.flatMap((step) => {
     const concept = getConcept(step.conceptId);
     const lesson = concept ? authoredLessonFor(concept.id) : null;
     if (!concept || !lesson || !hasPublicLesson(concept.id)) return [];
@@ -59,6 +59,20 @@ export default function StartPage() {
       assessmentItems: gradableAssessmentRefs(lesson),
     }];
   });
+}
+
+export default function StartPage() {
+  const base = siteOrigin();
+  const rows = beginnerRows();
+  const levelRoutes = Object.fromEntries(
+    START_BANDS.map((band) => {
+      if (band.id === "browse") {
+        return [band.id, { rows, notes: [] } satisfies StartLevelRoute];
+      }
+      return [band.id, levelRouteForBand(band)];
+    }),
+  ) as Record<StartBandId, StartLevelRoute>;
+
   return (
     <main className="container" style={{ maxWidth: 980 }} lang="en" dir="ltr">
       <JsonLd data={BREADCRUMB} />
@@ -83,22 +97,7 @@ export default function StartPage() {
         {BEGINNER_PATHWAY.lead}
       </p>
 
-      <div className="actions" style={{ marginTop: 16 }}>
-        <StartRouteCta steps={rows} />
-        <Link className="btn ghost" href="#the-route">See all {rows.length} steps</Link>
-        <Link className="btn ghost" href="/concepts">Browse the whole library</Link>
-      </div>
-
-      <section className="card soft" style={{ marginTop: 22 }} aria-labelledby="before-you-start">
-        <p className="eyebrow" id="before-you-start" style={{ margin: 0 }}>Before you start</p>
-        <ul className="reading" style={{ margin: "8px 0 0", paddingInlineStart: 20 }}>
-          {BEGINNER_PATHWAY.access.map((line) => <li key={line} style={{ marginTop: 4 }}>{line}</li>)}
-        </ul>
-      </section>
-
-      <section id="the-route" style={{ marginTop: 26 }}>
-        <BeginnerPath rows={rows} />
-      </section>
+      <StartLevelFlow beginnerRows={rows} levelRoutes={levelRoutes} accessLines={BEGINNER_PATHWAY.access} />
 
       <section className="card" style={{ marginTop: 30 }} aria-labelledby="route-limits">
         <p className="eyebrow" id="route-limits" style={{ margin: 0 }}>What this route does not yet do</p>

@@ -22,6 +22,20 @@ compileEngines();
 const { createRequire } = await import("node:module");
 const require = createRequire(import.meta.url);
 const { BEGINNER_PATHWAY, beginnerPathProgress, nextBeginnerStep } = require("../.verify/beginner-pathway.js");
+const {
+  START_BANDS,
+  START_COURSES,
+  START_COURSE_SKIP,
+  START_LEVEL_KEY,
+  sanitizeStartAnswer,
+  parseStartAnswer,
+  readStartAnswer,
+  saveStartAnswer,
+  clearStartAnswer,
+  startAnswerLabel,
+  startAnswerStage,
+} = require("../.verify/start-level.js");
+const { levelRouteForBand } = require("../.verify/start-level-routes.js");
 const { CONCEPTS } = require("../.verify/genome.js");
 const { AUTHORED_BY_CONCEPT } = require("../.verify/lessons/authored/index.js");
 const { clientAssessmentView, gradableAssessmentItems, isGradable } = require("../.verify/lesson-assessment.js");
@@ -145,8 +159,69 @@ console.log("\n▸ The route states its own limits rather than inventing literac
   ok(page.includes("BEGINNER_PATHWAY.notYetTaught.map"), "the start page renders the limits from the same data the gate checks");
   ok(page.includes("Start from the beginning"), "the start page names itself plainly");
   const cta = text("components/start-route-cta.tsx");
-  ok(page.includes("<StartRouteCta") && cta.includes("publicRouteState") && cta.includes("route?.next"),
+  const startFlow = text("components/start-level.tsx");
+  ok(page.includes("<StartLevelFlow") && startFlow.includes("<StartRouteCta") &&
+    cta.includes("publicRouteState") && cta.includes("route?.next"),
     "the primary /start action resumes at the first lesson that is not ready, not always step 1");
+}
+
+console.log("\n▸ The start step asks level first, offers one optional course question, and remembers it on this device");
+{
+  const ids = START_BANDS.map((band) => band.id);
+  ok(["primary", "lower", "gcse", "alevel", "browse"].every((id) => ids.includes(id)),
+    "the first step offers Year 1–6, Year 7–9, GCSE, A-level and other / just browsing");
+  ok(START_BANDS.find((band) => band.id === "gcse")?.stage === 2 &&
+    START_BANDS.find((band) => band.id === "alevel")?.stage === 3,
+    "GCSE and A-level use the stage the lessons already carry, not a new scale");
+  ok(START_COURSES.some((course) => course.id === "uk-gcse") &&
+    START_COURSES.some((course) => course.id === "uk-alevel") &&
+    START_COURSES.some((course) => course.id === "ng-waec") &&
+    START_COURSES.some((course) => course.id === "ke-kcse") &&
+    START_COURSES.some((course) => course.id === "in-cbse") &&
+    START_COURSES.some((course) => course.id === "za-nsc") &&
+    START_COURSES.some((course) => course.id === START_COURSE_SKIP),
+    "the optional question lists the existing exams and has not sure / skip");
+
+  class MemoryStore {
+    constructor() { this.map = new Map(); }
+    getItem(key) { return this.map.has(key) ? this.map.get(key) : null; }
+    setItem(key, value) { this.map.set(key, String(value)); }
+    removeItem(key) { this.map.delete(key); }
+  }
+  const store = new MemoryStore();
+  const answer = { version: 1, band: "gcse", course: "uk-gcse" };
+  ok(saveStartAnswer(answer, store) && readStartAnswer(store)?.band === "gcse" && readStartAnswer(store)?.course === "uk-gcse",
+    "the year and course answer round-trips through the device store");
+  ok(startAnswerLabel(answer) === "GCSE" && startAnswerStage(answer) === 2,
+    "a GCSE answer shows 'Starting at GCSE' and starts at stage 2");
+  const skippedCourse = { version: 1, band: "gcse", course: START_COURSE_SKIP };
+  ok(saveStartAnswer(skippedCourse, store) && readStartAnswer(store)?.band === "gcse",
+    "choosing not sure / skip keeps the year answer");
+  ok(startAnswerLabel({ version: 1, band: "browse", course: START_COURSE_SKIP }) === "just browsing",
+    "just browsing names itself plainly");
+  ok(readStartAnswer(null) === null && parseStartAnswer("{not json") === null &&
+    parseStartAnswer('{"version":2,"band":"gcse","course":"uk-gcse"}') === null &&
+    sanitizeStartAnswer({ version: 1, band: "gcse", course: "made-up" }) === null,
+    "a missing, corrupt, unknown-version or unknown-course answer is refused rather than reused");
+  ok(clearStartAnswer(store) && readStartAnswer(store) === null && store.map.has(START_LEVEL_KEY) === false,
+    "skip / clear removes the remembered answer without touching lesson progress");
+
+  const primary = levelRouteForBand(START_BANDS.find((band) => band.id === "primary"));
+  const gcse = levelRouteForBand(START_BANDS.find((band) => band.id === "gcse"));
+  const alevel = levelRouteForBand(START_BANDS.find((band) => band.id === "alevel"));
+  ok(gcse.rows.length > 0 && gcse.rows[0].conceptId !== "place-value",
+    `a GCSE route starts at a GCSE-stage lesson (${gcse.rows[0]?.conceptId}), not place value`);
+  ok(alevel.rows.length > 0 && alevel.rows[0].conceptId !== gcse.rows[0].conceptId,
+    `an A-level route starts at a different, higher-stage lesson (${alevel.rows[0]?.conceptId})`);
+  ok(primary.notes.some((note) => /no lesson at Year 1–6 level yet.*Nearest level: Core/i.test(note)),
+    "a subject with no lesson at the chosen level says so and names the nearest level");
+  ok([...primary.rows, ...gcse.rows, ...alevel.rows].every((row) => row.assessmentItems.length > 0),
+    "every level-route step carries a real marked assessment");
+  const startFlow = text("components/start-level.tsx");
+  ok(startFlow.includes("readStartAnswer") && startFlow.includes("saveStartAnswer") &&
+    startFlow.includes("clearStartAnswer") && startFlow.includes("Starting at") &&
+    startFlow.includes("Skip — show the original route") && startFlow.includes("START_COURSES"),
+    "the start step remembers the answer, shows the change line and keeps Skip available");
 }
 
 console.log("\n▸ The public hub offers the route and a device-local resume");

@@ -4569,6 +4569,47 @@ h1 { overflow-wrap: break-word; }
 .public-device-progress-settings { margin-top: 10px; }
 .public-resume { margin: 18px 0 0; }
 .public-resume .reading { max-width: 70ch; }
+.start-level { margin-top: 18px; border-left: 3px solid var(--accent); }
+.start-level-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.start-level-option {
+  width: 100%;
+  min-height: 44px;
+  justify-content: flex-start;
+  text-align: start;
+  white-space: normal;
+}
+.start-level-option.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+.start-level-option.is-skip { border-style: dashed; }
+.start-level-line { margin: 14px 0 0; }
+.start-level-line-btn {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: var(--t14, 0.875rem);
+  cursor: pointer;
+  text-align: start;
+}
+.start-level-change { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.start-level-notes { margin: 12px 0 0; display: grid; gap: 6px; }
+.start-level-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--mark-caution);
+  background: color-mix(in srgb, var(--mark-caution) 8%, var(--surface));
+  border-radius: var(--radius-card);
+  overflow-wrap: anywhere;
+}
 .beginner-path-head {
   display: flex;
   gap: 16px;

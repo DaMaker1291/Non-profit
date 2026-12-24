@@ -16,28 +16,23 @@ import {
   type PublicAssessmentRef,
 } from "@/lib/public-progress";
 import usePublicProgress from "@/components/use-public-progress";
+import type { StartRouteRow } from "@/lib/start-level";
 
-export type BeginnerPathRow = {
-  conceptId: string;
-  title: string;
-  blurb: string;
-  strand: string;
-  why: string;
-  minutes: number;
-  buildsOn: string[];
-  /** Current marked assessment items and their current marks; empty falls back
-   *  to the reading checkpoint. */
-  assessmentItems: PublicAssessmentRef[];
-};
+export type BeginnerPathRow = StartRouteRow;
 
 const STRAND_LABEL: Record<string, string> = {
   number: "Number",
   reasoning: "Reasoning",
   world: "The world",
   code: "Code",
+  maths: "Maths",
+  physics: "Physics",
+  chemistry: "Chemistry",
+  biology: "Biology",
+  computing: "Computing",
 };
 
-export default function BeginnerPath({ rows }: { rows: BeginnerPathRow[] }) {
+export default function BeginnerPath({ rows, notes = [] }: { rows: BeginnerPathRow[]; notes?: readonly string[] }) {
   const state = usePublicProgress();
   const [confirmReset, setConfirmReset] = useState(false);
   const readiness = (row: BeginnerPathRow) =>
@@ -119,6 +114,12 @@ export default function BeginnerPath({ rows }: { rows: BeginnerPathRow[] }) {
           </button>
         </div>
       )}
+
+      {notes.length > 0 ? (
+        <div className="start-level-notes" role="note">
+          {notes.map((note) => <p key={note} className="start-level-note small">{note}</p>)}
+        </div>
+      ) : null}
 
       <ol className="beginner-steps">
         {rows.map((row, index) => {

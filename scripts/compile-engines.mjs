@@ -159,6 +159,8 @@ export const ENGINE_SOURCES = [
   // sequence against the authored registry, and drives corrupt-storage handling
   // on the REAL storage module rather than a second copy in the test.
   "lib/beginner-pathway.ts",
+  "lib/start-level.ts",
+  "lib/start-level-routes.ts",
   "lib/public-progress.ts",
   "lib/lesson-media.ts",
   // EXACT-CONCEPT RESOURCES. The recommender and the pilot eligibility list are
