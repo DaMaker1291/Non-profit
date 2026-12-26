@@ -27,17 +27,29 @@ import { spawnSync } from "node:child_process";
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export const DEFAULT_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+export const DEFAULT_CHROME = process.platform === "darwin"
+  ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  : process.platform === "win32"
+    ? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    : "/usr/bin/google-chrome";
+
+/** The binary to drive: CHROME_BIN, then a browser on PATH, then the platform default. */
+export function resolveChrome() {
+  if (process.env.CHROME_BIN && existsSync(process.env.CHROME_BIN)) return process.env.CHROME_BIN;
+  for (const name of ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome-headless-shell", "chrome"]) {
+    const found = spawnSync(process.platform === "win32" ? "where" : "which", [name], { stdio: ["ignore", "pipe", "ignore"] });
+    if (found.status === 0) {
+      const first = String(found.stdout ?? "").split(/\r?\n/)[0].trim();
+      if (first && existsSync(first)) return first;
+    }
+  }
+  return process.env.CHROME_BIN ?? DEFAULT_CHROME;
+}
 
 /** Is there a browser to drive at all? A machine without one must be able to
  *  say so instead of failing a product check it never ran. */
 export function chromeAvailable() {
-  const bin = process.env.CHROME_BIN ?? DEFAULT_CHROME;
-  if (existsSync(bin)) return true;
-  return ["google-chrome", "chromium", "chromium-browser"].some((name) => {
-    const found = spawnSync(process.platform === "win32" ? "where" : "which", [name], { stdio: "ignore" });
-    return found.status === 0;
-  });
+  return existsSync(resolveChrome());
 }
 
 /** A minimal CDP client: one socket, one request map, promises out. */
@@ -282,7 +294,7 @@ export async function setNetworkOffline(send, offline, sessions = new Map()) {
  * walk never inherits a returned learner's localStorage.
  */
 export async function launchChrome(opts = {}) {
-  const chrome = opts.chrome ?? process.env.CHROME_BIN ?? DEFAULT_CHROME;
+  const chrome = opts.chrome ?? resolveChrome();
   const port = opts.port ?? 9333 + Math.floor(Math.random() * 400);
   const width = opts.width ?? Number(process.env.OPENMIND_VIEWPORT_WIDTH ?? 1280);
   const height = opts.height ?? Number(process.env.OPENMIND_VIEWPORT_HEIGHT ?? 900);

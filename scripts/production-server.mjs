@@ -251,7 +251,7 @@ export async function withProductionServer({ port = 4199, build = true, label = 
  *  missing browser is recorded as UNTESTED rather than reported as the product
  *  failing a gate it cannot run. */
 export function chromeAvailable() {
-  const bin = process.env.CHROME_BIN ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  const bin = process.env.CHROME_BIN ?? (await import("./browser.mjs")).resolveChrome();
   if (fs.existsSync(bin)) return true;
   // A linux/CI install, or a chrome on PATH.
   return ["google-chrome", "chromium", "chromium-browser"].some((name) => {
