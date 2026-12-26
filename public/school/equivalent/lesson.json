@@ -413,9 +413,9 @@
       "title": "Simplify: divide both parts",
       "eyebrow": "Make it simpler",
       "body": [
-        "Many fractions name the same amount. We like the smallest numbers.",
-        "Divide the top and the bottom by the same number. 6 ÷ 2 = 3 and 8 ÷ 2 = 4, so 6/8 = 3/4.",
-        "3/4 is simplest, because no number except 1 divides both 3 and 4."
+        "Fractions can name the same amount. Use small numbers.",
+        "Divide top and bottom by the same number. 6 ÷ 2 = 3 and 8 ÷ 2 = 4, so 6/8 = 3/4.",
+        "3/4 is simplest: only 1 divides both 3 and 4."
       ],
       "figure": {
         "kind": "bars",

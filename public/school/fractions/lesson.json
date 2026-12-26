@@ -338,8 +338,8 @@
       "body": [
         "12 divided by 3 means 12 shared into 3 equal groups. Each group has 4. Division asks how many are in one group. It does not ask what is left after a take-away.",
         "A fraction is a part of one whole. The whole is the one thing you cut. It can be a bar, a pizza, or a length.",
-        "Cut the whole into equal pieces. Equal means the same size. Four parts that are not equal are not fourths.",
-        "The bottom number tells you how many equal pieces the whole was cut into. If you cut a bar into 4 equal pieces, each piece is one quarter.",
+        "Cut the whole into equal pieces. Equal means the same size. Four unequal parts are not fourths.",
+        "The bottom number tells you how many equal pieces the whole was cut into. Cut a bar into 4 equal pieces: each is one quarter.",
         "The top number tells you how many pieces you have. 3/4 means 3 pieces, and each piece is one quarter.",
         "Cut the same bar into 8 equal pieces. Each piece is one eighth. One eighth is smaller than one quarter. The bar did not get bigger. It was cut into more pieces."
       ],
@@ -551,20 +551,20 @@
       },
       "steps": [
         {
-          "text": "The pieces are different sizes. Cut both bars into the same size. Eighths will work.",
-          "why": "Compare counts only when the pieces are the same size."
+          "text": "The pieces are different sizes. Cut both bars into eighths.",
+          "why": "Compare counts only when pieces match in size."
         },
         {
-          "text": "Change 3/4 into eighths. Multiply the top and the bottom by 2. 3 × 2 = 6 and 4 × 2 = 8. So 3/4 = 6/8.",
-          "why": "Multiplying both parts by 2 cuts every quarter in half. You have twice as many pieces, and each piece is half as big. The amount is the same."
+          "text": "Change 3/4 into eighths. Multiply top and bottom by 2. 3 × 2 = 6 and 4 × 2 = 8. So 3/4 = 6/8.",
+          "why": "This cuts each quarter in half. Twice as many pieces, each half as big. The amount is the same."
         },
         {
           "text": "Now both fractions are in eighths: 6/8 and 5/8.",
           "why": "Both fractions now count the same size of piece."
         },
         {
-          "text": "Compare the tops: 6 is more than 5, so 6/8 is more than 5/8.",
-          "why": "The pieces are the same size, so 6 pieces beat 5."
+          "text": "The tops are 6 and 5. So 6/8 is more than 5/8.",
+          "why": "The pieces are the same size now."
         },
         {
           "text": "So 3/4 is bigger than 5/8.",
