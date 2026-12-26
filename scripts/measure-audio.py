@@ -23,6 +23,7 @@ import concurrent.futures
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -32,7 +33,8 @@ SR = 22050
 THRESHOLD = 10 ** (-50 / 20)
 MIN_SILENCE = 0.05
 CLIP_LEVEL = 0.99999
-FFMPEG = "/opt/homebrew/bin/ffmpeg"
+# CHROME-independent, machine-independent: the ffmpeg on PATH, else Homebrew's.
+FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
 
 
 def decode(path):
