@@ -117,7 +117,11 @@ function localizedAudioRoot(subject: AudioSubject | string, language = "en"): st
 /** Languages with checked-in recorded frames. Other translated lessons only
  *  have the English audio root, so a public page must not play that as if it
  *  were the lesson's own language. */
-export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "vi", "id", "am", "ha", "bn", "es", "fr", "pt", "sw", "ar", "hi"];
+// Amharic, Indonesian and Vietnamese recorded audio was scrapped: ffmpeg
+// measurement found them outside the project's own rules (am 113 WPM /
+// +3.6 dBFS peak, id 118 WPM / +0.8 dBFS peak, vi 230 WPM / -0.2 dBFS peak).
+// Learners in those languages read the lesson on screen instead.
+export const RECORDED_AUDIO_LANGS: readonly string[] = ["en", "ha", "bn", "es", "fr", "pt", "sw", "ar", "hi"];
 
 export function hasRecordedAudio(language = "en"): boolean {
   return RECORDED_AUDIO_LANGS.includes(language);

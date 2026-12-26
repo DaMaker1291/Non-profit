@@ -4442,5 +4442,10 @@
     "frames": 530,
     "lessonFrames": 525,
     "instructionClips": 5
+  },
+  "scrapped": {
+    "date": "2026-12-26",
+    "reason": "Audio measured with ffmpeg outside the project's own rules; removed from public/audio and RECORDED_AUDIO_LANGS. Learners read the lesson on screen instead.",
+    "measured": "113 WPM (target 120-145), +3.6 dBFS true peak (target below -1.5), loudness -17.8..-15.5 LUFS; older Meta MMS-TTS render never audited against the frame rules"
   }
 }

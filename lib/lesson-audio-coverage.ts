@@ -9,14 +9,6 @@
 // (English is public/audio/<subject>/<concept>/start.m4a).
 
 export const RECORDED_AUDIO_LESSONS: Readonly<Record<string, readonly string[]>> = {
-  am: [
-    "biology/cells", "biology/photosynthesis", "chemistry/energy-changes", "chemistry/equations-stoich",
-    "chemistry/moles-calcs", "maths/algebra-expand", "maths/algebra-expressions", "maths/completing-square",
-    "maths/coordinates", "maths/decimals", "maths/factors-primes", "maths/fraction-ops",
-    "maths/fractions", "maths/indices-intro", "maths/linear-equations", "maths/multiplication",
-    "maths/negatives", "maths/order-ops", "maths/percentages", "maths/place-value",
-    "maths/quadratics", "maths/straight-lines", "maths/surds", "physics/electricity-circuits",
-  ],
   ar: [
     "biology/cells", "biology/photosynthesis", "chemistry/energy-changes", "chemistry/equations-stoich",
     "chemistry/moles-calcs", "maths/algebra-expand", "maths/algebra-expressions", "maths/completing-square",
@@ -101,14 +93,6 @@ export const RECORDED_AUDIO_LESSONS: Readonly<Record<string, readonly string[]>>
     "maths/negatives", "maths/order-ops", "maths/percentages", "maths/place-value",
     "maths/quadratics", "maths/straight-lines", "maths/surds", "physics/electricity-circuits",
   ],
-  id: [
-    "biology/cells", "biology/photosynthesis", "chemistry/energy-changes", "chemistry/equations-stoich",
-    "chemistry/moles-calcs", "maths/algebra-expand", "maths/algebra-expressions", "maths/completing-square",
-    "maths/coordinates", "maths/decimals", "maths/factors-primes", "maths/fraction-ops",
-    "maths/fractions", "maths/indices-intro", "maths/linear-equations", "maths/multiplication",
-    "maths/negatives", "maths/order-ops", "maths/percentages", "maths/place-value",
-    "maths/quadratics", "maths/straight-lines", "maths/surds", "physics/electricity-circuits",
-  ],
   pt: [
     "biology/cells", "biology/photosynthesis", "chemistry/energy-changes", "chemistry/equations-stoich",
     "chemistry/moles-calcs", "maths/algebra-expand", "maths/algebra-expressions", "maths/completing-square",
@@ -118,14 +102,6 @@ export const RECORDED_AUDIO_LESSONS: Readonly<Record<string, readonly string[]>>
     "maths/quadratics", "maths/straight-lines", "maths/surds", "physics/electricity-circuits",
   ],
   sw: [
-    "biology/cells", "biology/photosynthesis", "chemistry/energy-changes", "chemistry/equations-stoich",
-    "chemistry/moles-calcs", "maths/algebra-expand", "maths/algebra-expressions", "maths/completing-square",
-    "maths/coordinates", "maths/decimals", "maths/factors-primes", "maths/fraction-ops",
-    "maths/fractions", "maths/indices-intro", "maths/linear-equations", "maths/multiplication",
-    "maths/negatives", "maths/order-ops", "maths/percentages", "maths/place-value",
-    "maths/quadratics", "maths/straight-lines", "maths/surds", "physics/electricity-circuits",
-  ],
-  vi: [
     "biology/cells", "biology/photosynthesis", "chemistry/energy-changes", "chemistry/equations-stoich",
     "chemistry/moles-calcs", "maths/algebra-expand", "maths/algebra-expressions", "maths/completing-square",
     "maths/coordinates", "maths/decimals", "maths/factors-primes", "maths/fraction-ops",

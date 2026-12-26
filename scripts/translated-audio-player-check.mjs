@@ -102,9 +102,16 @@ async function worker() {
 console.log(`Translated audio-player check: ${LESSONS.length} lessons across ${LANGS.length} languages at ${BASE}`);
 await Promise.all(Array.from({ length: 6 }, () => worker()));
 
-ok(translated === LANGS.length * 33, `all ${LANGS.length * 33} translated lessons were checked (${translated})`);
-ok(withAudio === LANGS.length * 24, `the ${LANGS.length * 24} recorded-audio lessons were checked (${withAudio})`);
-ok(withoutAudio === LANGS.length * 9, `the ${LANGS.length * 9} translations without rendered audio were checked (${withoutAudio})`);
+// Amharic, Indonesian and Vietnamese recorded audio was scrapped, so only the
+// eight audited recorded-audio languages keep a player. Each language now has
+// 43 translated lessons (24 recorded-audio lessons per recorded language).
+const RECORDED_LANGS = ["es", "fr", "pt", "sw", "ar", "hi", "bn", "ha"];
+const LESSONS_PER_LANG = 43;
+const withAudioExpected = RECORDED_LANGS.length * 24;
+const withoutAudioExpected = LANGS.length * LESSONS_PER_LANG - withAudioExpected;
+ok(translated === LANGS.length * LESSONS_PER_LANG, `all ${LANGS.length * LESSONS_PER_LANG} translated lessons were checked (${translated})`);
+ok(withAudio === withAudioExpected, `the ${withAudioExpected} recorded-audio lessons were checked (${withAudio})`);
+ok(withoutAudio === withoutAudioExpected, `the ${withoutAudioExpected} translations without rendered audio were checked (${withoutAudio})`);
 
 console.log(`SUMMARY translated audio-player: ${translated} lessons (${withAudio} with verified audio files, ${withoutAudio} with no player), ${refsChecked} referenced audio files checked, ${passed} assertions passed, ${failures.length} failed`);
 if (failures.length) {

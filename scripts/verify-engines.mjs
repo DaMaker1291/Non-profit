@@ -20639,18 +20639,9 @@ console.log("▸ Amharic draft lessons");
       amFigures = false;
       amProblems.push(`${lesson.conceptId}: no drawn figure`);
     }
-    if (recorded.includes(lesson.conceptId)) {
-      const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "am");
-      if (audio.length < 3 || !audio.some((frame) => /[\u1200-\u137F]/.test(frame.speech)) || !audio.some((frame) => /[\u1200-\u137F]/.test(frame.eyebrow)) || !audio.every((frame) =>
-        frame.speech.trim().length > 0 &&
-        frame.audio.startsWith(`/audio/am/${lesson.subject}/`) &&
-        fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
-        amAudio = false;
-        amProblems.push(`${lesson.conceptId}: missing Amharic audio frames`);
-      }
-    } else if (fs.existsSync(path.join(process.cwd(), `public/audio/am/${lesson.subject}/${lesson.conceptId}`))) {
+    if (fs.existsSync(path.join(process.cwd(), `public/audio/am/${lesson.subject}/${lesson.conceptId}`))) {
       amAudio = false;
-      amProblems.push(`${lesson.conceptId}: audio folder exists without recorded coverage (an empty player would be shown)`);
+      amProblems.push(`${lesson.conceptId}: audio folder exists after audio was scrapped (an empty player would be shown)`);
     }
     const record = lesson.translations.find((t) => t.language === "am");
     if (!record) amProblems.push(`${lesson.conceptId}: no am translation record`);
@@ -20666,7 +20657,7 @@ console.log("▸ Amharic draft lessons");
   ok(amIdsPrefix, "every Amharic draft keeps the English assessment items in order");
   ok(amChecks, "every Amharic draft has at least three marked check items");
   ok(amFigures, "every Amharic draft has every drawn figure the English lesson has");
-  ok(amAudio, "every Amharic lesson has MMS-TTS audio frames under /audio/am/ with Ethiopic labels");
+  ok(amAudio, "every Amharic lesson reads on screen only: scrapped audio left no /audio/am/ folder and no empty player");
   ok(
     addedLater.every((id) => {
       const lesson = am.AMHARIC_LESSONS.find((l) => l.conceptId === id);
@@ -20677,8 +20668,9 @@ console.log("▸ Amharic draft lessons");
   ok(
     ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
       /[\u1200-\u137F]/.test(audioConfig.markedCheckInstructions(subject, "am")) &&
-      fs.existsSync(path.join(process.cwd(), `public/audio/am/${subject}/instructions/marked-check.m4a`))),
-    "every subject has an Amharic marked-check instruction clip under /audio/am/",
+      !fs.existsSync(path.join(process.cwd(), `public/audio/am/${subject}/instructions/marked-check.m4a`))) &&
+      !audioConfig.hasRecordedAudio("am"),
+    "Amharic marked-check instructions stay on screen as Ethiopic text, with audio scrapped",
   );
   ok(
     /[\u1200-\u137F]/.test(audioConfig.markedCheckInstructions("maths", "am")),
@@ -20793,16 +20785,12 @@ console.log("▸ Amharic draft lessons");
   let report = null;
   try { report = JSON.parse(fs.readFileSync(path.join(process.cwd(), "audit/amharic-audio.json"), "utf8")); } catch { /* missing */ }
   ok(
-    Boolean(report) && report.model === "facebook/mms-tts-amh" && report.license === "CC-BY-NC 4.0",
-    "the Amharic audio audit records the MMS-TTS model facebook/mms-tts-amh and CC-BY-NC 4.0",
+    Boolean(report) && report.model === "facebook/mms-tts-amh" && report.license === "CC-BY-NC 4.0" && Boolean(report.scrapped?.reason),
+    "the Amharic audio audit keeps the MMS-TTS model record and says the audio was scrapped",
   );
   ok(
-    Boolean(report) && report.clipCount === 530 && report.totals?.frames === 530 && report.totals?.lessonFrames === 525 && report.totals?.instructionClips === 5,
-    "the Amharic audio audit covers 530 clips (525 lesson frames plus 5 instruction clips)",
-  );
-  ok(
-    Boolean(report) && report.language === "am" && report.unplayedByHuman === true && report.format?.codec === "aac" && report.format?.bitrate === "32k",
-    "the Amharic audio is recorded as mono AAC 32 kbps at 22.05 kHz, unplayed by a human",
+    !audioConfig.hasRecordedAudio("am") && !fs.existsSync(path.join(process.cwd(), "public/audio/am")),
+    "Amharic ships no recorded audio (measured 113 WPM and +3.6 dBFS peak: learners read on screen)",
   );
 }
 
@@ -20882,19 +20870,9 @@ console.log("▸ Indonesian draft lessons");
       idFigures = false;
       idProblems.push(`${lesson.conceptId}: no drawn figure`);
     }
-    if (recorded.includes(lesson.conceptId)) {
-      const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "id");
-      if (audio.length < 3 || !audio.some((frame) => /\b(yang|dan|adalah|ini|untuk|dari|dengan)\b/i.test(frame.speech)) ||
-        !audio.some((frame) => /\b(yang|dan|adalah|ini|untuk|dari|dengan)\b/i.test(frame.eyebrow)) || !audio.every((frame) =>
-        frame.speech.trim().length > 0 &&
-        frame.audio.startsWith(`/audio/id/${lesson.subject}/`) &&
-        fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, ""))))) {
-        idAudio = false;
-        idProblems.push(`${lesson.conceptId}: missing Indonesian audio frames`);
-      }
-    } else if (fs.existsSync(path.join(process.cwd(), `public/audio/id/${lesson.subject}/${lesson.conceptId}`))) {
+    if (fs.existsSync(path.join(process.cwd(), `public/audio/id/${lesson.subject}/${lesson.conceptId}`))) {
       idAudio = false;
-      idProblems.push(`${lesson.conceptId}: audio folder exists without recorded coverage (an empty player would be shown)`);
+      idProblems.push(`${lesson.conceptId}: audio folder exists after audio was scrapped (an empty player would be shown)`);
     }
     const record = lesson.translations.find((t) => t.language === "id");
     if (!record) idProblems.push(`${lesson.conceptId}: no id translation record`);
@@ -20910,7 +20888,7 @@ console.log("▸ Indonesian draft lessons");
   ok(idIdsPrefix, "every Indonesian draft keeps the English assessment items in order");
   ok(idChecks, "every Indonesian draft has at least three marked check items");
   ok(idFigures, "every Indonesian draft has every drawn figure the English lesson has");
-  ok(idAudio, "every Indonesian lesson has piper Indonesian audio frames under /audio/id/ with Indonesian labels");
+  ok(idAudio, "every Indonesian lesson reads on screen only: scrapped audio left no /audio/id/ folder and no empty player");
   ok(
     addedLater.every((cid) => {
       const lesson = id.INDONESIAN_LESSONS.find((l) => l.conceptId === cid);
@@ -20921,8 +20899,9 @@ console.log("▸ Indonesian draft lessons");
   ok(
     ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
       /Ini adalah ujian bertanda/.test(audioConfig.markedCheckInstructions(subject, "id")) &&
-      fs.existsSync(path.join(process.cwd(), `public/audio/id/${subject}/instructions/marked-check.m4a`))),
-    "every subject has an Indonesian marked-check instruction clip under /audio/id/",
+      !fs.existsSync(path.join(process.cwd(), `public/audio/id/${subject}/instructions/marked-check.m4a`))) &&
+      !audioConfig.hasRecordedAudio("id"),
+    "Indonesian marked-check instructions stay on screen as Indonesian text, with audio scrapped",
   );
   ok(
     /Ini adalah ujian bertanda/.test(audioConfig.markedCheckInstructions("maths", "id")),
@@ -20971,17 +20950,12 @@ console.log("▸ Indonesian draft lessons");
   let report = null;
   try { report = JSON.parse(fs.readFileSync(path.join(process.cwd(), "audit/indonesian-audio.json"), "utf8")); } catch { /* missing */ }
   ok(
-    Boolean(report) && report.model === "rhasspy/piper-voices/id_ID/news_tts/medium" && report.license === "CC BY-NC-SA 4.0",
-    "the Indonesian audio audit records the piper voice rhasspy/piper-voices id_ID/news_tts medium and CC BY-NC-SA 4.0",
+    Boolean(report) && report.model === "rhasspy/piper-voices/id_ID/news_tts/medium" && report.license === "CC BY-NC-SA 4.0" && Boolean(report.scrapped?.reason),
+    "the Indonesian audio audit keeps the piper voice record and says the audio was scrapped",
   );
   ok(
-    Boolean(report) && report.clipCount === 530 && report.totals?.frames === 530 && report.totals?.lessonFrames === 525 && report.totals?.instructionClips === 5,
-    "the Indonesian audio audit covers 530 clips (525 lesson frames plus 5 instruction clips)",
-  );
-  ok(
-    Boolean(report) && report.language === "id" && report.unplayedByHuman === true && report.format?.codec === "aac" && report.format?.bitrate === "32k" &&
-      report.totals?.measured === 530 && report.totals?.decoded === 530,
-    "the Indonesian audio is recorded as mono AAC 32 kbps at 22.05 kHz, measured and decoded, unplayed by a human",
+    !audioConfig.hasRecordedAudio("id") && !fs.existsSync(path.join(process.cwd(), "public/audio/id")),
+    "Indonesian ships no recorded audio (measured 118 WPM and +0.8 dBFS peak: learners read on screen)",
   );
   const idFrameFigures = require("../.verify/lesson-frame-figures-id.js");
   const idPlanFigures = require("../.verify/lesson-plan-figures-id.js");
@@ -21098,7 +21072,6 @@ console.log("▸ Vietnamese draft lessons");
   let viFigures = true;
   let viChecks = true;
   let viAudio = true;
-  let viFrames = 0;
   for (const lesson of vi.VIETNAMESE_LESSONS) {
     const english = authored.AUTHORED_BY_CONCEPT[lesson.conceptId];
     if (!english) { viProblems.push(`${lesson.conceptId}: no English lesson`); continue; }
@@ -21129,23 +21102,9 @@ console.log("▸ Vietnamese draft lessons");
       viFigures = false;
       viProblems.push(`${lesson.conceptId}: no drawn figure with values named in the caption`);
     }
-    if (recorded.includes(lesson.conceptId)) {
-      const audio = frames.audioFramesFor(lesson, frames.audioFigureFor(lesson, null), "vi");
-      viFrames += audio.length;
-      if (audio.length < 3 ||
-        !audio.some((frame) => /[\u00C0-\u1EF9]/.test(frame.speech)) ||
-        !audio.some((frame) => /[\u00C0-\u1EF9]/.test(frame.eyebrow)) ||
-        !audio.every((frame) =>
-          frame.speech.trim().length > 0 &&
-          frame.audio.startsWith(`/audio/vi/${lesson.subject}/`) &&
-          fs.existsSync(path.join(process.cwd(), "public", frame.audio.replace(/^\//, "")))
-        )) {
-        viAudio = false;
-        viProblems.push(`${lesson.conceptId}: missing Vietnamese audio frames`);
-      }
-    } else if (fs.existsSync(path.join(process.cwd(), `public/audio/vi/${lesson.subject}/${lesson.conceptId}`))) {
+    if (fs.existsSync(path.join(process.cwd(), `public/audio/vi/${lesson.subject}/${lesson.conceptId}`))) {
       viAudio = false;
-      viProblems.push(`${lesson.conceptId}: audio folder exists without recorded coverage (an empty player would be shown)`);
+      viProblems.push(`${lesson.conceptId}: audio folder exists after audio was scrapped (an empty player would be shown)`);
     }
     const record = lesson.translations.find((t) => t.language === "vi");
     if (!record) viProblems.push(`${lesson.conceptId}: no vi translation record`);
@@ -21161,7 +21120,7 @@ console.log("▸ Vietnamese draft lessons");
   ok(viIdsPrefix, "every Vietnamese draft keeps the English assessment items in order");
   ok(viChecks, "every Vietnamese draft has at least three marked check items");
   ok(viFigures, "every Vietnamese draft has every drawn figure the English lesson has, with its values named in the caption");
-  ok(viAudio, "every Vietnamese lesson has piper Vietnamese audio frames under /audio/vi/ with Vietnamese labels");
+  ok(viAudio, "every Vietnamese lesson reads on screen only: scrapped audio left no /audio/vi/ folder and no empty player");
   ok(
     addedLater.every((id) => {
       const lesson = vi.VIETNAMESE_LESSONS.find((l) => l.conceptId === id);
@@ -21172,8 +21131,9 @@ console.log("▸ Vietnamese draft lessons");
   ok(
     ["maths", "chemistry", "physics", "biology", "computing"].every((subject) =>
       /Đây là bài kiểm tra có chấm điểm/.test(audioConfig.markedCheckInstructions(subject, "vi")) &&
-      fs.existsSync(path.join(process.cwd(), `public/audio/vi/${subject}/instructions/marked-check.m4a`))),
-    "every subject has a Vietnamese marked-check instruction clip under /audio/vi/",
+      !fs.existsSync(path.join(process.cwd(), `public/audio/vi/${subject}/instructions/marked-check.m4a`))) &&
+      !audioConfig.hasRecordedAudio("vi"),
+    "Vietnamese marked-check instructions stay on screen as Vietnamese text, with audio scrapped",
   );
   ok(
     viShare <= translate.UNTRANSLATED_ALLOWANCE,
@@ -21273,25 +21233,13 @@ console.log("▸ Vietnamese draft lessons");
   );
   let report = null;
   try { report = JSON.parse(fs.readFileSync(path.join(process.cwd(), "audit/vietnamese-audio.json"), "utf8")); } catch { /* missing */ }
-  const expectedFrames = 530;
   ok(
-    Boolean(report) && report.model === "rhasspy/piper-voices/vi_VN/vais1000/medium" && report.license === "CC BY 4.0",
-    "the Vietnamese audio audit records the piper voice rhasspy/piper-voices vi_VN/vais1000 medium and CC BY 4.0",
+    Boolean(report) && report.model === "rhasspy/piper-voices/vi_VN/vais1000/medium" && report.license === "CC BY 4.0" && Boolean(report.scrapped?.reason),
+    "the Vietnamese audio audit keeps the piper voice record and says the audio was scrapped",
   );
   ok(
-    Boolean(report) && report.clipCount === expectedFrames && report.totals?.frames === expectedFrames &&
-      report.totals?.lessonFrames === expectedFrames - 5 && report.totals?.instructionClips === 5 && viFrames === expectedFrames - 5,
-    `the Vietnamese audio audit covers ${expectedFrames} clips (${expectedFrames - 5} lesson frames plus 5 instruction clips)`,
-  );
-  ok(
-    Boolean(report) && report.language === "vi" && report.unplayedByHuman === true && report.format?.codec === "aac" && report.format?.bitrate === "32k" &&
-      report.format?.sampleRate === 22050 && report.format?.channels === 1 &&
-      report.totals?.measured === expectedFrames && report.totals?.decoded === expectedFrames,
-    "the Vietnamese audio is recorded as mono AAC 32 kbps at 22.05 kHz, measured and decoded, unplayed by a human",
-  );
-  ok(
-    Boolean(report) && Object.keys(report.droppedCharacters ?? {}).every((ch) => !/[0-9]/.test(ch)),
-    "no digit is dropped from Vietnamese audio speech",
+    !audioConfig.hasRecordedAudio("vi") && !fs.existsSync(path.join(process.cwd(), "public/audio/vi")),
+    "Vietnamese ships no recorded audio (measured 230 WPM and -0.2 dBFS peak: learners read on screen)",
   );
   const viFrameFigures = require("../.verify/lesson-frame-figures-vi.js");
   const viPlanFigures = require("../.verify/lesson-plan-figures-vi.js");

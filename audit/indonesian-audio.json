@@ -6603,5 +6603,10 @@
     "decoded": 530,
     "bytes": 22976050,
     "seconds": 5472.463
+  },
+  "scrapped": {
+    "date": "2026-12-26",
+    "reason": "Audio measured with ffmpeg outside the project's own rules; removed from public/audio and RECORDED_AUDIO_LANGS. Learners read the lesson on screen instead.",
+    "measured": "118 WPM (target 120-145), +0.8 dBFS true peak (target below -1.5), loudness -16.7..-14.8 LUFS; older piper render never audited against the frame rules"
   }
 }
