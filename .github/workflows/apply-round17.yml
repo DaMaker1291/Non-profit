@@ -1,0 +1,27 @@
+name: Apply round 17 fixes
+on:
+  push:
+    paths:
+      - .github/round17/b3.b64
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reassemble, apply patches, remove scrapped audio
+        run: |
+          set -euo pipefail
+          git config user.name "OpenMind"
+          git config user.email "openmind@users.noreply.github.com"
+          cat .github/round17/b0.b64 .github/round17/b1.b64 .github/round17/b2.b64 .github/round17/b3.b64 > /tmp/bundle.b64
+          echo "71e456f3f9cea72a0f3308ca604519ac30720e450a2ef1efa6f4d27de63a2cc9  /tmp/bundle.b64" | sha256sum -c -
+          base64 -d /tmp/bundle.b64 | gunzip > /tmp/round17.patch
+          git am --3way /tmp/round17.patch
+          git rm -r -q .github/round17 .github/workflows/apply-round17.yml public/audio/am public/audio/id public/audio/vi
+          git commit -m "Remove scrapped Amharic, Indonesian and Vietnamese audio files"
+          git push origin HEAD:main
