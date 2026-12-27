@@ -1745,6 +1745,7 @@ __def("answer.js", function (module, exports, require) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.isNumericQuestion = isNumericQuestion;
 exports.foldDigits = foldDigits;
+exports.normaliseNotation = normaliseNotation;
 exports.parseNumericInput = parseNumericInput;
 exports.gradeNumeric = gradeNumeric;
 exports.parseFractionText = parseFractionText;
@@ -1780,7 +1781,33 @@ function foldDigits(raw) {
 /** Unicode minus, en dash and a few lookalikes a keyboard or a paste can
  *  produce, folded to ASCII so parsing never depends on the glyph. */
 function foldSigns(s) {
-    return s.replace(/[\u2212\u2013\u2014\uFE63\uFF0D]/g, "-");
+    return s.replace(/[\u2212\u2013\u2014\u2010\u2011\uFE63\uFF0D]/g, "-");
+}
+const SUPERSCRIPT_DIGITS = {
+    "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+    "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+};
+/** One plain-keyboard spelling for the notation a learner can type.
+ *
+ *  The marked check for "Write 0.00000082 in standard form" accepted the
+ *  unicode form "8.2 × 10⁻⁷" but refused the same value typed as
+ *  "8.2 × 10^-7" on an ordinary keyboard. Superscript runs are rewritten to
+ *  carets BEFORE NFKC, because NFKC turns "10⁻⁷" into "10−7" and loses the
+ *  exponent marker. A multiplication letter becomes `*` only between a digit
+ *  and a digit or 10, so algebra such as "x² + 3x" is not read as a product.
+ *  Genuinely different values stay different: "8.2 x 10^7" has exponent 7,
+ *  not -7. */
+function normaliseNotation(raw) {
+    let s = foldDigits(String(raw ?? ""));
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, (run) => "^" + Array.from(run, (ch) => (ch === "⁻" ? "-" : ch === "⁺" ? "+" : SUPERSCRIPT_DIGITS[ch] ?? ch)).join(""));
+    s = s.normalize("NFKC");
+    s = foldSigns(s);
+    s = s.replace(/[×✕✖·⋅∙∗]/g, "*");
+    s = s.replace(/(\d)\s*[xX]\s*(?=10\b|\d)/g, "$1*");
+    s = s.replace(/\s*\*\s*/g, "*");
+    s = s.replace(/\^\(\s*([+-]?\d+)\s*\)/g, "^$1");
+    s = s.replace(/\s*\^\s*([+-]?)\s*(\d+)/g, (_, sign, digits) => `^${sign === "+" ? "" : sign}${digits.replace(/^0+(?=\d)/, "")}`);
+    return s.replace(/[ \t\u00a0\u202f]+/g, " ").trim();
 }
 /**
  * Parse a learner's typed answer into a number, or null when it is not a number.
@@ -1794,13 +1821,13 @@ function foldSigns(s) {
 function parseNumericInput(raw, unit) {
     if (typeof raw !== "string")
         return null;
-    let s = foldSigns(foldDigits(raw)).trim();
+    let s = normaliseNotation(raw);
     if (!s)
         return null;
     // A trailing unit the item already declares ("12 cm" → 12, "12m" → 12). Only
     // the declared unit is stripped, so "12 s" is not silently read as 12 metres.
     if (unit) {
-        const u = foldSigns(unit).trim();
+        const u = normaliseNotation(unit);
         if (u) {
             const tail = new RegExp(`\\s*${escapeRe(u)}\\.?$`, "i");
             s = s.replace(tail, "");
@@ -1827,6 +1854,14 @@ function parseNumericInput(raw, unit) {
         if (den === 0)
             return null;
         return Number(frac[1]) / den;
+    }
+    // A power of ten written on a plain keyboard: 8.2 × 10^-7, 8.2 x 10^-7,
+    // 8.2*10^-7 and 8.2 × 10⁻⁷ all reach here as 8.2*10^-7. The exponent sign is
+    // part of the value: 8.2*10^7 is 82,000,000, a different number.
+    const sci = s.match(/^(-?\d+(?:\.\d+)?)\*10\^([+-]?\d+)$/);
+    if (sci) {
+        const n = Number(`${sci[1]}e${sci[2]}`);
+        return Number.isFinite(n) ? n : null;
     }
     // A plain decimal or integer. Anything else (letters, operators, a second
     // number) is NOT an answer.
@@ -2073,6 +2108,7 @@ exports.eraseProfile = eraseProfile;
 exports.progressFor = progressFor;
 exports.learnerExists = learnerExists;
 exports.serveQuestion = serveQuestion;
+exports.englishLesson = englishLesson;
 exports.swahiliLesson = swahiliLesson;
 exports.frenchLesson = frenchLesson;
 exports.portugueseLesson = portugueseLesson;
@@ -2350,6 +2386,13 @@ function serveQuestion(id, conceptId, opts = {}) {
         method: "POST",
         body: { action: "serve", id, conceptId, lang: opts.lang, intent: opts.intent, reveal: opts.reveal },
     });
+}
+/** The English authored lesson, fetched after first paint so the lesson page's
+ *  client bundle does not carry all 136 lessons. A 404 means this concept has
+ *  no authored lesson. */
+async function englishLesson(conceptId) {
+    const json = await (0, transport_1.send)(`/api/authored-lesson/${encodeURIComponent(conceptId)}`, { method: "GET", tolerate: [404] });
+    return json.lesson ?? null;
 }
 /** The Swahili draft lesson, fetched only when the learner chose Swahili.
  *  This goes through the same transport as every other read; a page must not
@@ -3428,6 +3471,8 @@ function claimFacts(lang) {
         misconceptions: n(misconceptions_1.MISCONCEPTIONS.length),
         concepts: n(genome_1.CONCEPTS.length),
         languages: n(i18n_core_1.LANGS.length),
+        translated: n(i18n_core_1.TRANSLATED_LESSON_LANGS.length),
+        draft: n(i18n_core_1.DRAFT_LESSON_LANGS.length),
         subjects: n(subjects_1.SUBJECT_IDS.length),
     };
 }
@@ -3446,6 +3491,8 @@ exports.CLAIM_COUNTS = {
     misconceptions: misconceptions_1.MISCONCEPTIONS.length,
     concepts: genome_1.CONCEPTS.length,
     languages: i18n_core_1.LANGS.length,
+    translatedLanguages: i18n_core_1.TRANSLATED_LESSON_LANGS.length,
+    draftLessonLanguages: i18n_core_1.DRAFT_LESSON_LANGS.length,
     subjects: subjects_1.SUBJECT_IDS.length,
 };
 
@@ -7931,14 +7978,16 @@ function gradientLayout(g) {
     const run = g.to[0] - g.from[0];
     const rise = g.to[1] - g.from[1];
     const num = (v) => (Number.isInteger(v) ? String(v) : String(Number(v.toFixed(3))));
+    const runWord = g.runWord ?? "run";
+    const riseWord = g.riseWord ?? "rise";
     return {
         from: g.from,
         to: g.to,
         corner: [g.to[0], g.from[1]],
         run,
         rise,
-        runLabel: `run ${num(Math.abs(run))}`,
-        riseLabel: `rise ${num(Math.abs(rise))}`,
+        runLabel: `${runWord} ${num(Math.abs(run))}`,
+        riseLabel: `${riseWord} ${num(Math.abs(rise))}`,
     };
 }
 // ── a coordinate grid ───────────────────────────────────────────────────────
@@ -9359,7 +9408,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.COUNTRIES = exports.DRAFT_LESSON_LANGS = exports.TEACHING_LANGS = exports.LANG_CODES = exports.DICTS = exports.LANGS = void 0;
+exports.COUNTRIES = exports.TRANSLATED_LESSON_LANGS = exports.DRAFT_LESSON_LANGS = exports.TEACHING_LANGS = exports.LANG_CODES = exports.DICTS = exports.LANGS = void 0;
 exports.registerDict = registerDict;
 exports.hasDict = hasDict;
 exports.isTeachingLang = isTeachingLang;
@@ -9421,6 +9470,14 @@ exports.TEACHING_LANGS = [
 /** The draft languages a learner can open as lessons but not as the site
  *  interface. The 15 interface dictionaries stay unchanged. */
 exports.DRAFT_LESSON_LANGS = exports.TEACHING_LANGS.filter((l) => !exports.LANGS.some((x) => x.code === l.code));
+/** Languages with authored lesson translations (machine drafts awaiting a
+ *  teacher's review). English is the reference set, not a translation. Kept
+ *  here, free of lesson data, so a public claim can count it without importing
+ *  the lesson bundle; scripts/verify-engines.mjs holds it to the authored
+ *  translation registry. */
+exports.TRANSLATED_LESSON_LANGS = [
+    "sw", "fr", "pt", "es", "ar", "hi", "bn", "ha", "am", "id", "vi",
+];
 function isTeachingLang(code) {
     return exports.TEACHING_LANGS.some((l) => l.code === code);
 }
@@ -10335,7 +10392,7 @@ const dict = {
     "home.cta2": "استكشف جينوم المعرفة",
     "home.free": "مجاني 100%",
     "home.offline": "يُصحَّح على هذا الجهاز",
-    "home.languages": "{languages} لغة",
+    "home.languages": "الإنجليزية + {translated} لغة مترجمة آليًا ({draft} في المسودة)",
     "home.openSource": "مفتوح المصدر",
     "how.title": "شخّص. تعلّم. أثبت.",
     "how.p1": "تشخيص تكيّفي قصير يرسم ما تعرفه فعلًا. يصعد سلّم صعوبة لكل مفهوم: الأقوياء ينتهون سريعًا، والمتعثرون لا يشعرون أبدًا بأن الأسئلة أبعد من متناولهم.",
@@ -11334,6 +11391,16 @@ const dict = {
     "home.learnerTested": "دروس جُرّبت مع متعلمين",
     "home.subjectRange": "تغطي الرياضيات المرحلة الابتدائية حتى الثانوية؛ والكيمياء مجال بمستوى GCSE. تقيس هذه المجاميع نطاقات مختلفة، لا مقررات متكافئة.",
     "home.validationNote": "تتضمن {plans} خطط الدروس في المواد الخمس تغطية تكميلية مولّدة. كل درس هو درس أساسي لجمهور عام: لا يُدّعى أي مراجعة من معلم أو نسخة خاصة بمرحلة أو تجربة مع متعلمين.",
+    "my.eyebrow": "على هذا الهاتف",
+    "my.title": "دروسي",
+    "my.setupLink": "أنشئ ملفاً شخصياً مجانياً",
+    "my.setupRest": "لتحفظ درساً وتستخدمه دون اتصال.",
+    "my.none": "لم تُحفظ دروس بعد. افتح درساً واضغط",
+    "my.saveCta": "حفظ الدرس للاستخدام دون اتصال",
+    "my.saved": "الدروس المحفوظة: {n} · تُفتح دون اتصال",
+    "my.delete": "حذف",
+    "my.deleteAria": "احذف {title} من هذا الهاتف",
+    "home.catalogueLink": "فهرس صادق: كل درس ومصدر امتحان ومسودة لغة →",
 };
 exports.default = dict;
 
@@ -12210,7 +12277,7 @@ const dict = {
     "home.cta2": "নলেজ জিনোম ঘুরে দেখুন",
     "home.free": "100% বিনামূল্যে",
     "home.offline": "এই ডিভাইসেই যাচাই হয়",
-    "home.languages": "{languages}টি ভাষা",
+    "home.languages": "ইংরেজি + {translated}টি মেশিন-অনূদিত ভাষা ({draft}টি খসড়ায়)",
     "home.openSource": "ওপেন সোর্স",
     "home.tryCaption": "OpenMind-এর প্রতিটি প্রশ্ন নতুন করে তৈরি ও সৎভাবে মূল্যায়িত — ভুল উত্তর {misconceptions}টি পরিচিত ভুল-ধারণার নমুনার সঙ্গে মেলানো হয়।",
     "home.tryLink": "সম্পূর্ণ রোগনির্ণয় করুন →",
@@ -13185,6 +13252,16 @@ const dict = {
     "home.learnerTested": "শিক্ষার্থীদের সঙ্গে পরীক্ষিত পাঠ",
     "home.subjectRange": "গণিত প্রাথমিক থেকে উচ্চ মাধ্যমিক পর্যন্ত; রসায়ন GCSE স্তরের একটি ক্ষেত্র। এই মোটগুলি ভিন্ন পরিসর মাপে, সমমানের কোর্স নয়।",
     "home.validationNote": "{plans}টি পাঠ পরিকল্পনা পাঁচটি বিষয়ে উৎপন্ন সম্পূরক কভারেজ রয়েছে। প্রতিটি পাঠ সাধারণ দর্শকের জন্য ভিত্তি পাঠ: কোনো শিক্ষক পর্যালোচনা, স্তরভিত্তিক সংস্করণ বা শিক্ষার্থী পরীক্ষার দাবি করা হয় না।",
+    "my.eyebrow": "এই ফোনে",
+    "my.title": "আমার পাঠ",
+    "my.setupLink": "বিনামূল্যে প্রোফাইল তৈরি করুন",
+    "my.setupRest": "যাতে নেটওয়ার্ক ছাড়াই পাঠ সংরক্ষণ করা যায়।",
+    "my.none": "এখনও কোনো পাঠ সংরক্ষিত হয়নি। একটি পাঠ খুলে চাপুন",
+    "my.saveCta": "পাঠ অফলাইনে সংরক্ষণ করুন",
+    "my.saved": "সংরক্ষিত পাঠ: {n} · ইন্টারনেট ছাড়াই খোলে",
+    "my.delete": "মুছুন",
+    "my.deleteAria": "এই ফোন থেকে {title} মুছুন",
+    "home.catalogueLink": "সৎ তালিকা: প্রতিটি পাঠ, পরীক্ষার উৎস ও ভাষার খসড়া →",
 };
 exports.default = dict;
 
@@ -14083,7 +14160,7 @@ const dict = {
     "home.cta2": "Das Knowledge Genome entdecken",
     "home.free": "100% kostenlos",
     "home.offline": "Auf diesem Gerät ausgewertet",
-    "home.languages": "{languages} Sprachen",
+    "home.languages": "Englisch + {translated} maschinell übersetzte Sprachen ({draft} im Entwurf)",
     "home.openSource": "Open Source",
     "how.title": "Diagnostizieren. Lernen. Beweisen.",
     "how.p1": "Ein kurzer adaptiver Test erfasst, was du wirklich kannst — nicht was ein Lehrplan annimmt. Er steigt pro Konzept die Schwierigkeitsleiter hinauf: Schnelle sind schnell fertig, und niemand wird je überfordert.",
@@ -15081,6 +15158,16 @@ const dict = {
     "home.learnerTested": "mit Lernenden getestete Lektionen",
     "home.subjectRange": "Mathematik reicht von der Grundschule bis zur Oberstufe; Chemie ist ein Bereich auf GCSE-Niveau. Diese Summen messen unterschiedliche Bereiche, keine gleichwertigen Kurse.",
     "home.validationNote": "Die {plans} Unterrichtspläne in allen fünf Fächern enthalten generierte ergänzende Abdeckung. Jede Lektion ist eine Basislektion für ein allgemeines Publikum: Es wird keine Prüfung durch Lehrkräfte, keine stufenspezifische Fassung und kein Test mit Lernenden behauptet.",
+    "my.eyebrow": "Auf diesem Telefon",
+    "my.title": "Meine Lektionen",
+    "my.setupLink": "Kostenloses Profil einrichten",
+    "my.setupRest": "um eine Lektion ohne Netz zu speichern.",
+    "my.none": "Noch keine Lektionen gespeichert. Öffne eine Lektion und tippe auf",
+    "my.saveCta": "Lektion für offline speichern",
+    "my.saved": "Gespeicherte Lektionen: {n} · öffnen ohne Verbindung",
+    "my.delete": "Löschen",
+    "my.deleteAria": "{title} von diesem Telefon löschen",
+    "home.catalogueLink": "Ehrlicher Katalog: jede Lektion, Prüfungsquelle und Sprachfassung →",
 };
 exports.default = dict;
 
@@ -15651,7 +15738,7 @@ const dict = {
     "home.cta2": "Explore the Knowledge Genome",
     "home.free": "100% free",
     "home.offline": "Offline lessons marked on this device",
-    "home.languages": "{languages} languages",
+    "home.languages": "English + {translated} machine-translated languages ({draft} in draft)",
     "home.openSource": "Open source",
     "how.title": "Diagnose. Learn. Prove.",
     "how.p1": "A short adaptive diagnostic maps what you actually know — not what a syllabus assumes. It climbs a difficulty ladder per concept, so strong students finish fast and struggling students never feel tested beyond reach.",
@@ -16660,6 +16747,16 @@ const dict = {
     "home.learnerTested": "learner-tested lessons",
     "home.subjectRange": "Maths covers primary to A-level; chemistry is a GCSE-level strand. These totals measure different ranges, not like-for-like courses.",
     "home.validationNote": "The {plans} lesson plans across all five subjects include generated supplemental coverage. Every lesson is a general-audience base lesson: no educator review, stage-specific variant or learner trial is claimed.",
+    "my.eyebrow": "On this phone",
+    "my.title": "My lessons",
+    "my.setupLink": "Set up a free profile",
+    "my.setupRest": "to save a lesson for no signal.",
+    "my.none": "No lessons saved yet. Open a lesson and press",
+    "my.saveCta": "Save lesson for offline",
+    "my.saved": "Saved lessons: {n} · opens with no connection",
+    "my.delete": "Delete",
+    "my.deleteAria": "Delete {title} from this phone",
+    "home.catalogueLink": "Honest catalogue: every lesson, exam source and language draft →",
 };
 exports.default = dict;
 
@@ -17557,7 +17654,7 @@ const dict = {
     "home.cta2": "Explora el Genoma del Conocimiento",
     "home.free": "100% gratis",
     "home.offline": "Corregido en este dispositivo",
-    "home.languages": "{languages} idiomas",
+    "home.languages": "Inglés + {translated} idiomas traducidos por máquina ({draft} en borrador)",
     "home.openSource": "Código abierto",
     "how.title": "Diagnostica. Aprende. Demuestra.",
     "how.p1": "Un diagnóstico adaptativo breve mapea lo que realmente sabes. Sube una escalera de dificultad por concepto: los avanzados terminan rápido y los que luchan nunca se sienten fuera de alcance.",
@@ -18556,6 +18653,16 @@ const dict = {
     "home.learnerTested": "lecciones probadas con estudiantes",
     "home.subjectRange": "Matemáticas abarca de primaria a bachillerato; química es una rama de nivel GCSE. Los totales miden rangos distintos, no cursos equivalentes.",
     "home.validationNote": "Los {plans} planes de lección de las cinco asignaturas incluyen cobertura suplementaria generada. Todas las lecciones son lecciones base de público general: no se afirma ninguna revisión docente, variante por etapa ni prueba con estudiantes.",
+    "my.eyebrow": "En este teléfono",
+    "my.title": "Mis lecciones",
+    "my.setupLink": "Crea un perfil gratuito",
+    "my.setupRest": "para guardar una lección y usarla sin conexión.",
+    "my.none": "Aún no hay lecciones guardadas. Abre una lección y pulsa",
+    "my.saveCta": "Guardar lección sin conexión",
+    "my.saved": "Lecciones guardadas: {n} · se abren sin conexión",
+    "my.delete": "Borrar",
+    "my.deleteAria": "Borrar {title} de este teléfono",
+    "home.catalogueLink": "Catálogo honesto: cada lección, fuente de examen y borrador de idioma →",
 };
 exports.default = dict;
 
@@ -19409,7 +19516,7 @@ const dict = {
     "home.cta2": "کاوش در ژنوم دانش",
     "home.free": "۱۰۰٪ رایگان",
     "home.offline": "تصحیح روی همین دستگاه",
-    "home.languages": "{languages} زبان",
+    "home.languages": "انگلیسی + {translated} زبان ترجمه‌شده با ماشین ({draft} در پیش‌نویس)",
     "home.openSource": "متن‌باز",
     "how.title": "تشخیص. یادگیری. اثبات.",
     "how.p1": "یک سنجش تطبیقی کوتاه نقشهٔ دانش واقعی تو را ترسیم می‌کند — نه آنچه سرفصل‌ها فرض می‌کنند. در هر مفهوم پله‌پله سخت‌تر می‌شود: قوی‌ها زود تمام می‌کنند و آن‌که سختی دارد هرگز احساس نمی‌کند از دسترس خارج است.",
@@ -20407,6 +20514,16 @@ const dict = {
     "home.learnerTested": "درس‌های آزمایش‌شده با یادگیرندگان",
     "home.subjectRange": "ریاضی از دبستان تا دبیرستان را پوشش می‌دهد؛ شیمی یک حوزهٔ سطح GCSE است. این مجموع‌ها دامنه‌های متفاوت را می‌سنجند، نه دوره‌های هم‌ارز.",
     "home.validationNote": "طرح‌های درس {plans} در هر پنج درس شامل پوشش تکمیلی تولیدشده است. هر درس یک درس پایه برای مخاطب عمومی است: هیچ بازبینی آموزگار، نسخهٔ ویژهٔ مرحله یا آزمایش یادگیرنده ادعا نمی‌شود.",
+    "my.eyebrow": "روی این گوشی",
+    "my.title": "درس‌های من",
+    "my.setupLink": "یک نمایه رایگان بسازید",
+    "my.setupRest": "تا درس را ذخیره کنید و بدون اینترنت باز کنید.",
+    "my.none": "هنوز درسی ذخیره نشده است. یک درس را باز کنید و بزنید",
+    "my.saveCta": "ذخیره درس برای حالت آفلاین",
+    "my.saved": "درس‌های ذخیره‌شده: {n} · بدون اتصال باز می‌شوند",
+    "my.delete": "حذف",
+    "my.deleteAria": "{title} را از این گوشی حذف کنید",
+    "home.catalogueLink": "فهرست صادقانه: هر درس، منبع آزمون و پیش‌نویس زبان →",
 };
 exports.default = dict;
 
@@ -21304,7 +21421,7 @@ const dict = {
     "home.cta2": "Explorer le Génome du Savoir",
     "home.free": "100% gratuit",
     "home.offline": "Corrigé sur cet appareil",
-    "home.languages": "{languages} langues",
+    "home.languages": "Anglais + {translated} langues traduites automatiquement ({draft} en brouillon)",
     "home.openSource": "Open source",
     "how.title": "Diagnostiquer. Apprendre. Prouver.",
     "how.p1": "Un diagnostic adaptatif bref cartographie ce que vous savez vraiment. Il gravit un échelonnier de difficulté par concept : les forts finissent vite, les fragiles ne se sentent jamais dépassés.",
@@ -22303,6 +22420,16 @@ const dict = {
     "home.learnerTested": "leçons testées avec des élèves",
     "home.subjectRange": "Les mathématiques vont du primaire au lycée ; la chimie est un domaine de niveau GCSE. Ces totaux mesurent des niveaux différents, pas des cours équivalents.",
     "home.validationNote": "Les {plans} plans de leçon des cinq matières comprennent une couverture supplémentaire générée. Chaque leçon est une leçon de base pour public général : aucune relecture par un enseignant, variante par étape ou expérimentation avec des élèves n'est affirmée.",
+    "my.eyebrow": "Sur ce téléphone",
+    "my.title": "Mes leçons",
+    "my.setupLink": "Créer un profil gratuit",
+    "my.setupRest": "pour enregistrer une leçon et l'utiliser sans réseau.",
+    "my.none": "Aucune leçon enregistrée. Ouvrez une leçon et appuyez sur",
+    "my.saveCta": "Enregistrer la leçon hors ligne",
+    "my.saved": "Leçons enregistrées : {n} · s'ouvrent sans connexion",
+    "my.delete": "Supprimer",
+    "my.deleteAria": "Supprimer {title} de ce téléphone",
+    "home.catalogueLink": "Catalogue honnête : chaque leçon, source d'examen et version linguistique →",
 };
 exports.default = dict;
 
@@ -23155,7 +23282,7 @@ const dict = {
     "home.cta2": "ज्ञान जीनोम देखें",
     "home.free": "100% मुफ़्त",
     "home.offline": "इसी डिवाइस पर जाँचा जाता है",
-    "home.languages": "{languages} भाषाएँ",
+    "home.languages": "अंग्रेज़ी + {translated} मशीन-अनूदित भाषाएँ ({draft} मसौदे में)",
     "home.openSource": "ओपन सोर्स",
     "how.title": "जाँचें। सीखें। सिद्ध करें।",
     "how.p1": "एक छोटा अनुकूली डायग्नोस्टिक बताता है आप वास्तव में क्या जानते हैं। हर अवधारणा पर कठिनाई-सीढ़ी चढ़ती है: तेज़ छात्र जल्दी निपटते हैं, और संघर्ष करते छात्र कभी परेशान नहीं होते।",
@@ -24154,6 +24281,16 @@ const dict = {
     "home.learnerTested": "शिक्षार्थियों के साथ परखे गए पाठ",
     "home.subjectRange": "गणित प्राथमिक से उच्च माध्यमिक तक है; रसायन विज्ञान GCSE स्तर का क्षेत्र है। ये कुल अलग-अलग दायरे मापते हैं, समान पाठ्यक्रम नहीं।",
     "home.validationNote": "{plans} पाठ योजनाओं में, सभी पाँच विषयों में, उत्पन्न पूरक सामग्री शामिल है। हर पाठ सामान्य दर्शकों के लिए आधार पाठ है: किसी शिक्षक समीक्षा, चरण-विशिष्ट संस्करण या शिक्षार्थी परीक्षण का दावा नहीं किया गया है।",
+    "my.eyebrow": "इस फ़ोन पर",
+    "my.title": "मेरे पाठ",
+    "my.setupLink": "मुफ़्त प्रोफ़ाइल बनाइए",
+    "my.setupRest": "ताकि पाठ को बिना नेटवर्क के सेव कर सकें।",
+    "my.none": "अभी कोई पाठ सेव नहीं है। कोई पाठ खोलिए और दबाइए",
+    "my.saveCta": "पाठ को ऑफ़लाइन सेव करें",
+    "my.saved": "सेव किए गए पाठ: {n} · बिना कनेक्शन के खुलते हैं",
+    "my.delete": "हटाइए",
+    "my.deleteAria": "{title} को इस फ़ोन से हटाइए",
+    "home.catalogueLink": "ईमानदार सूची: हर पाठ, परीक्षा स्रोत और भाषा मसौदा →",
 };
 exports.default = dict;
 
@@ -25007,7 +25144,7 @@ const dict = {
     "home.cta2": "Jelajahi Genom Pengetahuan",
     "home.free": "100% gratis",
     "home.offline": "Dinilai di perangkat ini",
-    "home.languages": "{languages} bahasa",
+    "home.languages": "Inggris + {translated} bahasa terjemahan mesin ({draft} dalam draf)",
     "home.openSource": "Sumber terbuka",
     "how.title": "Diagnosis. Belajar. Buktikan.",
     "how.p1": "Diagnosis adaptif singkat memetakan apa yang benar-benar Anda tahu. Ia menaiki tangga kesulitan per konsep: yang kuat selesai cepat, yang berjuang tak pernah merasa tertinggal jauh.",
@@ -26005,6 +26142,16 @@ const dict = {
     "home.learnerTested": "pelajaran yang diuji dengan pelajar",
     "home.subjectRange": "Matematika mencakup sekolah dasar hingga menengah atas; kimia adalah bidang tingkat GCSE. Total ini mengukur rentang berbeda, bukan kursus yang setara.",
     "home.validationNote": "Rencana pelajaran {plans} di kelima mata pelajaran mencakup cakupan tambahan yang dihasilkan. Setiap pelajaran adalah pelajaran dasar untuk audiens umum: tidak ada klaim tinjauan pendidik, varian khusus tahap, atau uji pelajar.",
+    "my.eyebrow": "Di ponsel ini",
+    "my.title": "Pelajaran saya",
+    "my.setupLink": "Buat profil gratis",
+    "my.setupRest": "agar pelajaran tersimpan dan bisa dibuka tanpa sinyal.",
+    "my.none": "Belum ada pelajaran tersimpan. Buka pelajaran lalu tekan",
+    "my.saveCta": "Simpan pelajaran untuk offline",
+    "my.saved": "Pelajaran tersimpan: {n} · terbuka tanpa koneksi",
+    "my.delete": "Hapus",
+    "my.deleteAria": "Hapus {title} dari ponsel ini",
+    "home.catalogueLink": "Katalog jujur: setiap pelajaran, sumber ujian, dan draf bahasa →",
 };
 exports.default = dict;
 
@@ -26858,7 +27005,7 @@ const dict = {
     "home.cta2": "ナレッジゲノムを見る",
     "home.free": "完全無料",
     "home.offline": "この端末で採点されます",
-    "home.languages": "{languages}の言語",
+    "home.languages": "英語 + 機械翻訳 {translated} 言語（下書き {draft}）",
     "home.openSource": "オープンソース",
     "how.title": "診断。学習。証明。",
     "how.p1": "短いアダプティブ診断が、教科書の前提ではなく、あなたの実際の理解を測ります。概念ごとに難易度の階段を上がるので、得意な人は速く終わり、苦手な人も限界を超える要求はされません。",
@@ -27856,6 +28003,16 @@ const dict = {
     "home.learnerTested": "学習者で試したレッスン",
     "home.subjectRange": "数学は初等教育から高校まで、化学は GCSE レベルの分野です。合計は異なる範囲を数えており、同等のコースではありません。",
     "home.validationNote": "{plans} 件の授業計画は5科目すべてで生成された補足範囲が含まれます。すべてのレッスンは一般向けの基本レッスンです。教育者によるレビュー、段階別の版、学習者による試行は主張していません。",
+    "my.eyebrow": "この端末に保存",
+    "my.title": "保存したレッスン",
+    "my.setupLink": "無料プロフィールを作成",
+    "my.setupRest": "すると、通信がなくても使えるようレッスンを保存できます。",
+    "my.none": "保存したレッスンはまだありません。レッスンを開いて",
+    "my.saveCta": "レッスンをオフライン用に保存",
+    "my.saved": "保存済みレッスン：{n} · 接続なしで開けます",
+    "my.delete": "削除",
+    "my.deleteAria": "{title} をこの端末から削除",
+    "home.catalogueLink": "正直なカタログ：すべてのレッスン、試験資料、言語の下書き →",
 };
 exports.default = dict;
 
@@ -28753,7 +28910,7 @@ const dict = {
     "home.cta2": "Explorar o Genoma do Conhecimento",
     "home.free": "100% grátis",
     "home.offline": "Corrigido neste dispositivo",
-    "home.languages": "{languages} idiomas",
+    "home.languages": "Inglês + {translated} idiomas traduzidos por máquina ({draft} em rascunho)",
     "home.openSource": "Código aberto",
     "how.title": "Diagnosticar. Aprender. Provar.",
     "how.p1": "Um diagnóstico adaptativo curto mapeia o que você realmente sabe. Sobe uma escada de dificuldade por conceito: os fortes terminam rápido, os que lutam nunca se sentem além do alcance.",
@@ -29752,6 +29909,16 @@ const dict = {
     "home.learnerTested": "lições testadas com alunos",
     "home.subjectRange": "A matemática vai do primário ao secundário; a química é uma área de nível GCSE. Os totais medem intervalos diferentes, não cursos equivalentes.",
     "home.validationNote": "Os {plans} planos de aula das cinco disciplinas incluem cobertura suplementar gerada. Todas as lições são lições base para público geral: não se afirma qualquer revisão docente, variante por etapa ou teste com alunos.",
+    "my.eyebrow": "Neste telemóvel",
+    "my.title": "As minhas lições",
+    "my.setupLink": "Crie um perfil gratuito",
+    "my.setupRest": "para guardar uma lição e usá-la sem rede.",
+    "my.none": "Ainda não há lições guardadas. Abra uma lição e carregue em",
+    "my.saveCta": "Guardar lição sem rede",
+    "my.saved": "Lições guardadas: {n} · abrem sem ligação",
+    "my.delete": "Apagar",
+    "my.deleteAria": "Apagar {title} deste telemóvel",
+    "home.catalogueLink": "Catálogo honesto: cada lição, fonte de exame e rascunho de idioma →",
 };
 exports.default = dict;
 
@@ -30604,7 +30771,7 @@ const dict = {
     "home.cta2": "Chunguza Jenomu ya Maarifa",
     "home.free": "Bure 100%",
     "home.offline": "Husahiliwa kwenye kifaa hiki",
-    "home.languages": "Lugha {languages}",
+    "home.languages": "Kiingereza + lugha {translated} zilizotafsiriwa na mashine ({draft} katika rasimu)",
     "home.openSource": "Chanzo wazi",
     "how.title": "Chunguza. Jifunza. Thibitisha.",
     "how.p1": "Uchunguzi mfupi unaojibu kwa majibu yako unapima unachojua kweli. Unapanda ngazi ya ugumu kwa dhana kila moja: wenye uwezo huisha haraka, na wanaopambana hawajisikii kabisa kuwa nje ya uwezo wao.",
@@ -31603,6 +31770,16 @@ const dict = {
     "home.learnerTested": "masomo yaliyojaribiwa na wanafunzi",
     "home.subjectRange": "Hisabati inashughulikia elimu ya msingi hadi sekondari; kemia ni eneo la GCSE. Jumla hizi zinapima wigo tofauti, si kozi zinazolingana.",
     "home.validationNote": "Mipango {plans} ya masomo katika masomo yote matano inajumuisha mafunzo ya ziada yaliyotengenezwa. Kila somo ni somo la msingi la hadhira ya jumla: hakuna mapitio ya mwalimu, toleo la hatua mahususi au jaribio la wanafunzi linalodaiwa.",
+    "my.eyebrow": "Kwenye simu hii",
+    "my.title": "Masomo yangu",
+    "my.setupLink": "Fungua wasifu wa bure",
+    "my.setupRest": "ili kuhifadhi somo na kulifungua bila mtandao.",
+    "my.none": "Hakuna somo lililohifadhiwa bado. Fungua somo na ubonyeze",
+    "my.saveCta": "Hifadhi somo kwa matumizi bila mtandao",
+    "my.saved": "Masomo yaliyohifadhiwa: {n} · hufunguka bila mtandao",
+    "my.delete": "Futa",
+    "my.deleteAria": "Futa {title} kwenye simu hii",
+    "home.catalogueLink": "Katalogi ya kweli: kila somo, chanzo cha mtihani na rasimu ya lugha →",
 };
 exports.default = dict;
 
@@ -32456,7 +32633,7 @@ const dict = {
     "home.cta2": "Tuklasin ang Knowledge Genome",
     "home.free": "100% libre",
     "home.offline": "Sinusuri sa device na ito",
-    "home.languages": "{languages} wika",
+    "home.languages": "Ingles + {translated} wikang isinalin ng makina ({draft} sa draft)",
     "home.openSource": "Open source",
     "how.title": "Suriin. Matuto. Patunayan.",
     "how.p1": "Maikling diagnostic na umaangkop sa sagot mo ang nagmamapa ng talagang alam mo. Umaaakyat ito sa hagdan ng hirap bawat konsepto: ang malalakas, mabilis matapos; ang nahihirapan, hindi nawawalan ng pag-asa.",
@@ -33454,6 +33631,16 @@ const dict = {
     "home.learnerTested": "araling sinubukan ng mag-aaral",
     "home.subjectRange": "Saklaw ng matematika ang elementarya hanggang sekondarya; ang kimika ay larangang GCSE. Ang mga kabuuan ay sumusukat ng magkaibang saklaw, hindi magkatulad na kurso.",
     "home.validationNote": "Kasama sa {plans} na plano ng aralin sa limang asignatura ang nabuong karagdagang saklaw. Bawat aralin ay batayang aralin para sa pangkalahatang madla: walang sinasabing pagsusuri ng guro, partikular na bersyon ng yugto, o pagsubok ng mag-aaral.",
+    "my.eyebrow": "Sa teleponong ito",
+    "my.title": "Mga aralin ko",
+    "my.setupLink": "Gumawa ng libreng profile",
+    "my.setupRest": "upang i-save ang aralin at mabuksan nang walang signal.",
+    "my.none": "Wala pang naka-save na aralin. Buksan ang isang aralin at pindutin ang",
+    "my.saveCta": "I-save ang aralin para sa offline",
+    "my.saved": "Mga naka-save na aralin: {n} · bumubukas nang walang koneksyon",
+    "my.delete": "Tanggalin",
+    "my.deleteAria": "Tanggalin ang {title} sa teleponong ito",
+    "home.catalogueLink": "Tapat na katalogo: bawat aralin, pinagmulan ng pagsusulit at draft ng wika →",
 };
 exports.default = dict;
 
@@ -34307,7 +34494,7 @@ const dict = {
     "home.cta2": "علم کے جینوم کو دریافت کریں",
     "home.free": "۱۰۰٪ مفت",
     "home.offline": "اسی ڈیوائس پر درجہ بندی ہوتی ہے",
-    "home.languages": "{languages} زبانیں",
+    "home.languages": "انگریزی + {translated} مشینی ترجمہ شدہ زبانیں ({draft} مسودے میں)",
     "home.openSource": "اوپن سورس",
     "how.title": "جانچیں۔ سیکھیں۔ ثابت کریں۔",
     "how.p1": "ایک مختصر موافق جانچ آپ کی اصل معلومات کا نقشہ بناتی ہے — نصاب کے مفروضے نہیں۔ ہر تصور میں مشکل قدم بہ قدم بڑھتی ہے: مضبوط طلبہ جلدی ختم کرتے ہیں اور کمزور طلبہ کبھی محسوس نہیں کرتے کہ بات پہنچ سے باہر ہے۔",
@@ -35305,6 +35492,16 @@ const dict = {
     "home.learnerTested": "سیکھنے والوں کے ساتھ آزمائے گئے اسباق",
     "home.subjectRange": "ریاضی ابتدائی سے اعلیٰ ثانوی تک ہے؛ کیمسٹری GCSE سطح کا شعبہ ہے۔ یہ مجموعے مختلف دائرے ناپتے ہیں، برابر کورس نہیں۔",
     "home.validationNote": "{plans} سبق کی منصوبوں میں، پانچوں مضامین میں، تیار کردہ اضافی مواد شامل ہے۔ ہر سبق عام سامعین کے لیے بنیادی سبق ہے: کسی استاد کی نظرثانی، مرحلے کے مخصوص نسخے یا سیکھنے والوں کی آزمائش کا دعویٰ نہیں کیا گیا۔",
+    "my.eyebrow": "اس فون پر",
+    "my.title": "میرے اسباق",
+    "my.setupLink": "مفت پروفائل بنائیں",
+    "my.setupRest": "تاکہ سبق محفوظ ہو اور بغیر سگنل کے کھلے۔",
+    "my.none": "ابھی کوئی سبق محفوظ نہیں۔ سبق کھولیں اور دبائیں",
+    "my.saveCta": "سبق آف لائن محفوظ کریں",
+    "my.saved": "محفوظ اسباق: {n} · بغیر کنکشن کے کھلتے ہیں",
+    "my.delete": "حذف کریں",
+    "my.deleteAria": "{title} کو اس فون سے حذف کریں",
+    "home.catalogueLink": "دیانتدار کیٹلاگ: ہر سبق، امتحانی ماخذ اور زبان کا مسودہ →",
 };
 exports.default = dict;
 
@@ -36158,7 +36355,7 @@ const dict = {
     "home.cta2": "探索知识图谱",
     "home.free": "100% 免费",
     "home.offline": "在本设备上判分",
-    "home.languages": "{languages} 种语言",
+    "home.languages": "英语 + {translated} 种机器翻译语言（{draft} 种为草稿）",
     "home.openSource": "开源",
     "how.title": "诊断。学习。证明。",
     "how.p1": "一个简短的自适应诊断描绘你真正的知识水平——而不是大纲的假设。它按概念逐级提升难度：强的学生很快完成，吃力的学生永远不会觉得够不着。",
@@ -37156,6 +37353,16 @@ const dict = {
     "home.learnerTested": "学习者试用过的课程",
     "home.subjectRange": "数学涵盖小学到高中；化学是 GCSE 层面的领域。这些总数衡量的是不同范围，不是同等课程。",
     "home.validationNote": "{plans} 份课程计划涵盖五个科目，包含生成的补充内容。每门课程都是面向普通受众的基准课程：不声称教育者审核、阶段专属版本或学习者试用。",
+    "my.eyebrow": "在这部手机上",
+    "my.title": "我的课程",
+    "my.setupLink": "创建免费档案",
+    "my.setupRest": "，即可保存课程，无网络也能打开。",
+    "my.none": "还没有保存的课程。打开一节课，然后点按",
+    "my.saveCta": "离线保存课程",
+    "my.saved": "已保存课程：{n} · 无网络也能打开",
+    "my.delete": "删除",
+    "my.deleteAria": "从这部手机删除 {title}",
+    "home.catalogueLink": "如实目录：每节课程、考试来源和语言草稿 →",
 };
 exports.default = dict;
 
@@ -39031,6 +39238,7 @@ function verticalLineLayout(spec) {
             crossings.sort((a, b) => a.y - b.y);
         }
         const count = crossings.length;
+        const words = spec.labels ?? {};
         const countWord = count === 1 ? "once" : count === 2 ? "twice" : `${count} times`;
         const passes = count === 1;
         const probeLabelX = px(probe) + 6;
@@ -39051,7 +39259,7 @@ function verticalLineLayout(spec) {
             },
             crossings,
             result: {
-                text: `cuts ${countWord} · ${passes ? "a function" : "not a function"}`,
+                text: passes ? (words.passText ?? `cuts ${countWord} · a function`) : (words.failText ?? `cuts ${countWord} · not a function`),
                 x: exports.VLINE_W / 2,
                 y: plot.y + plot.h + 24,
                 passes,
@@ -39084,7 +39292,8 @@ const RTRI_BASE_Y = 232;
 const RTRI_LEFT = 56;
 const RTRI_RIGHT = 280;
 const RTRI_TOP = 64;
-function rightTriangleLessonLayout(_spec) {
+function rightTriangleLessonLayout(spec) {
+    const words = spec.labels ?? {};
     const a = { x: RTRI_LEFT, y: RTRI_BASE_Y };
     const b = { x: RTRI_RIGHT, y: RTRI_BASE_Y };
     const c = { x: b.x, y: RTRI_TOP };
@@ -39107,11 +39316,11 @@ function rightTriangleLessonLayout(_spec) {
         },
         sides: {
             adjacent: {
-                label: "adjacent", x: adjacentMid.x, y: RTRI_BASE_Y + 26, anchor: "middle",
+                label: words.adjacent ?? "adjacent", x: adjacentMid.x, y: RTRI_BASE_Y + 26, anchor: "middle",
                 x1: a.x, y1: a.y, x2: b.x, y2: b.y,
             },
             opposite: {
-                label: "opposite",
+                label: words.opposite ?? "opposite",
                 // Four units, not eight: the name keeps a real margin at the signed-in
                 // lesson's 174px card while still starting outside the marked side.
                 x: b.x + 4,
@@ -39120,7 +39329,7 @@ function rightTriangleLessonLayout(_spec) {
                 x1: b.x, y1: b.y, x2: c.x, y2: c.y,
             },
             hypotenuse: {
-                label: "hypotenuse",
+                label: words.hypotenuse ?? "hypotenuse",
                 x: hypotenuseMid.x - 8,
                 y: hypotenuseMid.y - 8,
                 anchor: "end",
@@ -75111,9 +75320,7 @@ for (const item of exports.STRUCTURED_ITEMS) {
  *  lower case, with the typographic minus and the non-breaking spaces a phone
  *  keyboard produces folded to their ASCII equivalents. */
 function normaliseTyped(raw) {
-    return (0, answer_1.foldDigits)(String(raw ?? ""))
-        .replace(/[\u2212\u2013\u2014]/g, "-")
-        .replace(/[\u00a0\u2009\u202f]/g, " ")
+    return (0, answer_1.normaliseNotation)(String(raw ?? ""))
         .replace(/\s+/g, " ")
         .trim()
         .toLowerCase();
@@ -75205,18 +75412,23 @@ function parsePlotAnswer(raw, g) {
 }
 /** WORKING, normalised harder than an answer: case and every space go, and the
  *  multiplication signs a keyboard offers collapse to one, so `7.5 × 4`,
- *  `7.5*4` and `7.5 x 4` are one method rather than three. */
+ *  `7.5*4` and `7.5 x 4` are one method rather than three. The division
+ *  signs a keyboard or a copied symbol offers collapse to `/` for the same
+ *  reason: `12 ÷ 4 = 3` and `12 / 4 = 3` are one method. */
 function normaliseWorking(raw) {
     return normaliseTyped(raw)
         .replace(/[×✕*]/g, "x")
+        .replace(/÷/g, "/")
         .replace(/[£$]/g, "")
         .replace(/[,\s]/g, "");
 }
 /** The spellings of a unit a learner may type. "m²" is one keystroke away from
  *  "m2", and both name the same thing. */
 function unitForms(unit) {
+    // "m²" normalises to "m^2", so the caret-less spelling a learner types
+    // ("m2") is the one generated here.
     const u = normaliseTyped(unit);
-    return [...new Set([u, u.replace(/²/g, "2"), u.replace(/²/g, "^2"), u.replace(/³/g, "3")])];
+    return [...new Set([u, u.replace(/\^/g, "")])];
 }
 function carriesUnit(raw, unit) {
     const s = normaliseTyped(raw);
@@ -75236,10 +75448,8 @@ function stripUnit(raw, unit) {
  *  currency symbol dropped. Null when it is not a number at all. */
 function parseTypedNumber(raw, unit) {
     let s = unit ? stripUnit(raw, unit) : normaliseTyped(raw);
-    s = s.replace(/[£$]/g, "").replace(/,/g, "").trim();
-    if (!/^-?\d+(?:\.\d+)?$/.test(s))
-        return null;
-    return Number(s);
+    s = s.replace(/[£$]/g, "").trim();
+    return (0, answer_1.parseNumericInput)(s);
 }
 /**
  * Mark one item. Each part is independent, and inside a part each CRITERION is
@@ -75956,8 +76166,36 @@ exports.SUBJECT_LABELS = {
     biology: "subj.biology",
     computing: "subj.computing",
 };
+const VI_SUBJECT_LABELS = {
+    maths: "Toán",
+    physics: "Vật lý",
+    chemistry: "Hóa học",
+    biology: "Sinh học",
+    computing: "Tin học",
+};
+const HA_SUBJECT_LABELS = {
+    maths: "Lissafi",
+    physics: "Kimiyyar lissafi",
+    chemistry: "Kimiyyar sinadarai",
+    biology: "Nazarin halittu",
+    computing: "Kwamfuta",
+};
+const AM_SUBJECT_LABELS = {
+    maths: "ሂሳብ",
+    physics: "ፊዚክስ",
+    chemistry: "ኬሚስትሪ",
+    biology: "ባዮሎጂ",
+    computing: "ኮምፒውተር",
+};
 /** Translated subject name — falls back to the id when unknown. */
 function subjectLabel(id, lang) {
+    if (lang === "vi") {
+        return VI_SUBJECT_LABELS[id] ?? id;
+    }
+    if (lang === "ha")
+        return HA_SUBJECT_LABELS[id] ?? id;
+    if (lang === "am")
+        return AM_SUBJECT_LABELS[id] ?? id;
     const key = exports.SUBJECT_LABELS[id];
     if (!key)
         return id;
