@@ -21,7 +21,7 @@
 import Link from "next/link";
 import MyLessons from "@/components/my-lessons";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import { LanguagePicker, useAppState, useI18n, useProfile } from "@/lib/client";
 import DeviceResumeLink from "@/components/device-resume-link";
 import { SUBJECT_LABELS } from "@/lib/subjects";
@@ -118,17 +118,6 @@ export function Landing({
     { href: "/access", title: "nav.accessTitle", body: "acc.lead", go: "acc.title" },
   ];
 
-  /** THE PROOF STRIP. Three facts, each counted by the server rather than
-   *  asserted here — the labels are the only part this half owns. */
-  const proof = useMemo(
-    () => [
-      { n: String(measured.concepts), label: t("home.concepts") },
-      { n: String(SUBJECTS.length), label: t("nav.subjects") },
-      { n: String(measured.courses), label: t("curr.course") },
-    ],
-    [t, measured.concepts, measured.courses],
-  );
-
   return (
     <main className="container page">
       <div className="hero">
@@ -208,43 +197,6 @@ export function Landing({
 
       <MyLessons />
 
-      {/* THE PROOF STRIP. A visitor's first question is "is this real?", and the
-          answer is numbers nobody typed in: the ideas in the map, the subjects
-          they are taught as, and the qualifications mapped against them. */}
-      <dl className="proof-strip">
-        {proof.map((f) => (
-          <div key={f.label}>
-            <dt>{f.n}</dt>
-            <dd>{f.label}</dd>
-          </div>
-        ))}
-      </dl>
-
-      {/* WHAT IS VALIDATED, BESIDE WHAT EXISTS. The proof strip above counts
-          entries in the knowledge map, the subject list and the specification
-          registry; none of those is a reviewed lesson. A visitor is entitled to
-          the difference before they trust a number, so the four counts that
-          decide what a teacher may rely on are printed here from the same
-          registry the lesson page and the curriculum gate read. */}
-      <section className="section-block" aria-labelledby="home-validation">
-        <h2 className="eyebrow" id="home-validation">{t("home.validation")}</h2>
-        <dl className="proof-strip">
-          <div><dt>{measured.publicLessons}</dt><dd>{t("home.freeLessons")}</dd></div>
-          <div><dt>{measured.authoredLessons}</dt><dd>{t("home.authoredLessons")}</dd></div>
-          <div><dt>{measured.stageVariants}</dt><dd>{t("home.stageVariants")}</dd></div>
-          <div><dt>{measured.educatorReviewed}</dt><dd>{t("home.educatorReviewed")}</dd></div>
-          <div><dt>{measured.learnerTested}</dt><dd>{t("home.learnerTested")}</dd></div>
-        </dl>
-        <p className="small muted" style={{ marginTop: 10 }}>
-          {fill(t("home.validationNote"), { plans: measured.planKeys })}
-        </p>
-        <p className="small" style={{ marginTop: 6 }}>
-          <Link href="/catalogue" style={{ fontWeight: 650 }}>
-            {t("home.catalogueLink")}
-          </Link>
-        </p>
-      </section>
-
       {/* WHAT YOU GET, as five cards rather than five rows: a visitor should be
           able to find their own reason to be here at a glance. */}
       <section className="section-block">
@@ -265,6 +217,9 @@ export function Landing({
           the bank, so neither can go stale. */}
       <section className="section-block">
         <h2 className="eyebrow">{t("home.subjects")}</h2>
+        <p className="small muted" style={{ margin: "0 0 8px" }}>
+          {measured.concepts} {t("home.concepts")}
+        </p>
         <table className="coverage">
           <thead>
             <tr>
@@ -297,25 +252,43 @@ export function Landing({
         <p className="small muted" style={{ marginTop: 8 }}>
           {t("home.subjectRange")}
         </p>
-        {/* THE SCALE, IN THE READER'S LANGUAGE. This sentence was English on a
-            page whose every other word was translated, and it was the only
-            thing telling a reader what the numbers mean. */}
-        <p className="small muted" style={{ marginTop: 8 }}>
-          {fill(t("home.practice"), { n: bandMax })}
-        </p>
         {/* THE COURSES THE PRODUCT ACTUALLY HAS, NAMED. The SEO copy used to
             point only at GCSE and A-level, which made a student in Lagos,
             Nairobi or Delhi read the page and conclude it was not for them.
             These names come from the specification registry, so the page
             cannot name a qualification the curriculum gate does not serve. */}
         <p className="small" style={{ marginTop: 14 }}>
-          <b>{t("curr.course")}:</b>{" "}
+          <b>{measured.courses} {t("curr.course")}:</b>{" "}
           {qualifications.map((q, i) => (
             <span key={q.id}>
               {i > 0 && <span className="muted" aria-hidden="true"> · </span>}
               <Link href="/curriculum">{q.name}</Link>
             </span>
           ))}
+        </p>
+      </section>
+
+      {/* WHAT IS VALIDATED, BESIDE WHAT EXISTS. This ledger used to sit above
+          the feature cards, before a visitor had seen a single lesson. It now
+          follows the subject table: the facts above say what exists, and this
+          says which of it a teacher may rely on. Same counts, same wording,
+          from the same registry the lesson page and the curriculum gate read. */}
+      <section className="section-block" aria-labelledby="home-validation">
+        <h2 className="eyebrow" id="home-validation">{t("home.validation")}</h2>
+        <dl className="proof-strip">
+          <div><dt>{measured.publicLessons}</dt><dd>{t("home.freeLessons")}</dd></div>
+          <div><dt>{measured.authoredLessons}</dt><dd>{t("home.authoredLessons")}</dd></div>
+          <div><dt>{measured.stageVariants}</dt><dd>{t("home.stageVariants")}</dd></div>
+          <div><dt>{measured.educatorReviewed}</dt><dd>{t("home.educatorReviewed")}</dd></div>
+          <div><dt>{measured.learnerTested}</dt><dd>{t("home.learnerTested")}</dd></div>
+        </dl>
+        <p className="small muted" style={{ marginTop: 10 }}>
+          {fill(t("home.validationNote"), { plans: measured.planKeys })}
+        </p>
+        <p className="small" style={{ marginTop: 6 }}>
+          <Link href="/catalogue" style={{ fontWeight: 650 }}>
+            {t("home.catalogueLink")}
+          </Link>
         </p>
       </section>
 
