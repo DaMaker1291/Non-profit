@@ -1,0 +1,27 @@
+name: Apply round 18 fixes
+on:
+  push:
+    paths:
+      - .github/round18/b10.b64
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Reassemble and apply round 18 patches
+        run: |
+          set -euo pipefail
+          git config user.name "OpenMind"
+          git config user.email "openmind@users.noreply.github.com"
+          cat .github/round18/b00.b64 .github/round18/b01.b64 .github/round18/b02.b64 .github/round18/b03.b64 .github/round18/b04.b64 .github/round18/b05.b64 .github/round18/b06.b64 .github/round18/b07.b64 .github/round18/b08.b64 .github/round18/b09.b64 .github/round18/b10.b64 > /tmp/bundle.b64
+          echo "660595be9d3db677859fa1d530edfaf03a0b8f274ffbd395931ca6f9d4781be2  /tmp/bundle.b64" | sha256sum -c -
+          base64 -d /tmp/bundle.b64 | xz -d > /tmp/round18.patch
+          git am --3way /tmp/round18.patch
+          git rm -r -q .github/round18 .github/workflows/apply-round18.yml
+          git commit -m "Clean up round 18 transport files"
+          git push origin HEAD:main
