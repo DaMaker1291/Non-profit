@@ -847,7 +847,7 @@ const dict: Dict = {
   "home.cta2": "Chunguza Jenomu ya Maarifa",
   "home.free": "Bure 100%",
   "home.offline": "Husahiliwa kwenye kifaa hiki",
-  "home.languages": "Lugha {languages}",
+  "home.languages": "Kiingereza + lugha {translated} zilizotafsiriwa na mashine ({draft} katika rasimu)",
   "home.openSource": "Chanzo wazi",
   "how.title": "Chunguza. Jifunza. Thibitisha.",
   "how.p1": "Uchunguzi mfupi unaojibu kwa majibu yako unapima unachojua kweli. Unapanda ngazi ya ugumu kwa dhana kila moja: wenye uwezo huisha haraka, na wanaopambana hawajisikii kabisa kuwa nje ya uwezo wao.",

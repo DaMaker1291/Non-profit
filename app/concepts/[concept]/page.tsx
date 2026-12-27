@@ -970,9 +970,9 @@ export default async function PublicLessonPage(
                   menyatakan bahwa pelajaran ini meningkatkan pembelajaran.
                 </p>
                 <p style={{ margin: 0 }}>
-                  Pelajaran bahasa Indonesia ini adalah draf mesin. Audio pelajaran ini direkam
-                  oleh suara mesin berbahasa Indonesia dan belum ada penutur asli yang
-                  mendengarkannya.{" "}
+                  Pelajaran bahasa Indonesia ini adalah draf mesin. Pelajaran ini hanya ditampilkan
+                  di layar: tidak ada audio pelajaran berbahasa Indonesia, dan belum ada penutur
+                  asli yang memeriksanya.{" "}
                   {hasTeachingSources && (
                     <a href={`#teaching-sources-${c.id}`}>Lihat penjelasan kedua.</a>
                   )}
@@ -996,8 +996,8 @@ export default async function PublicLessonPage(
                   không ai có thể khẳng định nó làm tăng kết quả học tập.
                 </p>
                 <p style={{ margin: 0 }}>
-                  Bài học tiếng Việt này là bản nháp của máy. Âm thanh bài học được tạo bằng
-                  giọng máy nói tiếng Việt và chưa có người bản ngữ nào nghe kiểm tra.{" "}
+                  Bài học tiếng Việt này là bản nháp của máy. Bài học chỉ hiển thị trên màn hình:
+                  không có âm thanh bài học bằng tiếng Việt và chưa có người bản ngữ nào kiểm tra.{" "}
                   {hasTeachingSources && (
                     <a href={`#teaching-sources-${c.id}`}>Xem lời giải thích thứ hai.</a>
                   )}
@@ -1021,8 +1021,8 @@ export default async function PublicLessonPage(
                   መማርን ያሻሽላል ብሎ ማንም ሊናገር አይችልም።
                 </p>
                 <p style={{ margin: 0 }}>
-                  ይህ የአማርኛ ረቂቅ ትምህርት ነው። በኮምፒውተር የተሰሩ የአማርኛ የድምጽ ፍሬሞች አሉ፤
-                  የአማርኛ ተወላጅ መምህርም ሆነ አድማጭ እስካሁን አልመረመራቸውም።{" "}
+                  ይህ የአማርኛ ረቂቅ ትምህርት ነው። ትምህርቱ በማያ ገጽ ላይ ብቻ ይታያል፤ የአማርኛ የተቀዳ
+                  ድምጽ የለም፤ የአማርኛ ተወላጅ መምህርም እስካሁን አልመረመረውም።{" "}
                   {hasTeachingSources && (
                     <a href={`#teaching-sources-${c.id}`}>ሁለተኛውን ማብራሪያ ይመልከቱ።</a>
                   )}
@@ -1222,7 +1222,7 @@ export default async function PublicLessonPage(
                   so no one can claim it improves learning.
                 </p>
                 <p style={{ margin: 0 }}>
-                  <span lang="en">The teaching text is in English, and the read-aloud voice speaks English. These full lesson texts are not translated into the other interface languages; a draft Swahili version is available from the language menu.</span>{" "}
+                  <span lang="en">The teaching text on this page is in English, and the read-aloud voice speaks English. Full lesson text is also translated into 11 languages: Spanish, French, Portuguese, Swahili, Arabic, Hindi, Bengali, Hausa, Amharic, Indonesian and Vietnamese. Those translations are machine drafts; no teacher has reviewed them. Recorded lesson audio exists in English and 8 of those languages: Spanish, French, Portuguese, Swahili, Arabic, Hindi, Bengali and Hausa. Amharic, Indonesian and Vietnamese read on screen only.</span>{" "}
                   {hasTeachingSources && (
                     <a href={`#teaching-sources-${c.id}`}>See the second explanation.</a>
                   )}

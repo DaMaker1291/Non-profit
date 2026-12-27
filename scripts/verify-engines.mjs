@@ -493,10 +493,14 @@ ok(misconceptions.MISCONCEPTIONS.every((m) => m.coaching.length > 60 && m.patter
 //      number — in the reader's own digits.
 console.log("▸ The claims the product makes about itself");
 {
+  // `home.languages` used to claim "15 languages" from the interface list while
+  // only 11 languages have lesson translations. It now names the three true
+  // facts: English plus the machine-translated languages, and how many of
+  // those are the picker's draft-lesson group.
   const CLAIM_KEYS = {
-    "home.languages": "{languages}",
-    "how.p2": "{misconceptions}",
-    "home.tryCaption": "{misconceptions}",
+    "home.languages": ["{translated}", "{draft}"],
+    "how.p2": ["{misconceptions}"],
+    "home.tryCaption": ["{misconceptions}"],
   };
   // Every digit script the dictionaries actually use, so a count cannot hide by
   // being written in Bengali (৪৩) or Persian (۴۳) instead of ASCII.
@@ -505,10 +509,12 @@ console.log("▸ The claims the product makes about itself");
   const typed = [];
   for (const code of i18n.LANG_CODES) {
     const dict = i18n.DICTS[code];
-    for (const [key, placeholder] of Object.entries(CLAIM_KEYS)) {
+    for (const [key, placeholders] of Object.entries(CLAIM_KEYS)) {
       const value = dict[key];
       if (value === undefined) { typed.push(`${code}:${key} missing`); continue; }
-      if (!value.includes(placeholder)) typed.push(`${code}:${key} does not carry ${placeholder}`);
+      for (const placeholder of placeholders) {
+        if (!value.includes(placeholder)) typed.push(`${code}:${key} does not carry ${placeholder}`);
+      }
       const numerals = value.match(NUMERAL) ?? [];
       if (numerals.length) typed.push(`${code}:${key} types a count (${numerals.join(", ")})`);
     }
@@ -520,14 +526,18 @@ console.log("▸ The claims the product makes about itself");
   const wrong = [];
   for (const code of i18n.LANG_CODES) {
     const facts = claims.claimFacts(code);
-    for (const [key, placeholder] of Object.entries(CLAIM_KEYS)) {
+    for (const [key, placeholders] of Object.entries(CLAIM_KEYS)) {
       const text = claims.claim(key, code);
       if (text === key) { unfilled.push(`${code}:${key} did not resolve`); continue; }
-      if (text.includes(placeholder)) { unfilled.push(`${code}:${key} left ${placeholder}`); continue; }
+      let left = false;
+      for (const placeholder of placeholders) {
+        if (text.includes(placeholder)) { unfilled.push(`${code}:${key} left ${placeholder}`); left = true; }
+      }
+      if (left) continue;
       const other = text.match(/\{[a-z]+\}/);
       if (other) { unfilled.push(`${code}:${key} left ${other[0]}`); continue; }
-      const wanted = key === "home.languages" ? facts.languages : facts.misconceptions;
-      if (!text.includes(wanted)) wrong.push(`${code}:${key} wanted ${wanted}`);
+      const wanted = key === "home.languages" ? [facts.translated, facts.draft] : [facts.misconceptions];
+      for (const w of wanted) if (!text.includes(w)) wrong.push(`${code}:${key} wanted ${w}`);
     }
   }
   ok(unfilled.length === 0,
@@ -549,6 +559,21 @@ console.log("▸ The claims the product makes about itself");
     `the published subject count comes from SUBJECT_IDS (${claims.CLAIM_COUNTS.subjects} === ${subjectsMod.SUBJECT_IDS.length})`);
   ok(claims.CLAIM_COUNTS.languages === i18n.LANG_CODES.length,
     `the published language count IS the language list's (${claims.CLAIM_COUNTS.languages} === ${i18n.LANG_CODES.length})`);
+  const catalogueForClaims = require("../.verify/catalogue.js");
+  const catalogueTranslated = catalogueForClaims.CATALOGUE_LANGUAGES.filter((l) => !l.isEnglish).map((l) => l.code);
+  ok(claims.CLAIM_COUNTS.translatedLanguages === catalogueForClaims.CATALOGUE_LANGUAGE_TOTALS.translatedCount &&
+     catalogueForClaims.CATALOGUE_LANGUAGE_TOTALS.translatedCount === catalogueTranslated.length,
+    `the published translated-lesson count IS the catalogue's (${claims.CLAIM_COUNTS.translatedLanguages} === ${catalogueForClaims.CATALOGUE_LANGUAGE_TOTALS.translatedCount})`);
+  ok([...i18n.TRANSLATED_LESSON_LANGS].sort().join(",") === [...catalogueTranslated].sort().join(","),
+    `the footer's translated-language list is the catalogue's (${[...i18n.TRANSLATED_LESSON_LANGS].join(", ")})`);
+  ok(claims.CLAIM_COUNTS.draftLessonLanguages === i18n.DRAFT_LESSON_LANGS.length &&
+     i18n.DRAFT_LESSON_LANGS.every((l) => i18n.TRANSLATED_LESSON_LANGS.includes(l.code) && !i18n.LANG_CODES.includes(l.code)),
+    `the published draft-lesson count IS the picker's draft group, and every draft language is a translated lesson language outside the interface list (${claims.CLAIM_COUNTS.draftLessonLanguages}: ${i18n.DRAFT_LESSON_LANGS.map((l) => l.code).join(", ")})`);
+  const clientSrc = fs.readFileSync("public/lesson-client.js", "utf8");
+  const clientTranslated = /var FOOTER_TRANSLATED_LANGS = \[([^\]]+)\]/.exec(clientSrc);
+  const clientCodes = clientTranslated ? [...clientTranslated[1].matchAll(/"([a-z]{2})"/g)].map((m) => m[1]).sort().join(",") : "";
+  ok(clientCodes === [...i18n.TRANSLATED_LESSON_LANGS].sort().join(",") && clientSrc.includes(".replace(/\\{translated\\}/g"),
+    `the plain lesson client fills the footer's translated and draft counts from the same language list (${clientCodes || "missing"})`);
 
   // ── THE RULE A LEARNER READS FIRST, IN ONE PLACE ──────────────────────
   //
@@ -950,6 +975,26 @@ console.log("▸ Non-multiple-choice responses");
   ok(ans.parseNumericInput("x + 3") === null && ans.parseNumericInput("") === null && ans.parseNumericInput("3 4") === null,
     "an expression, an empty box and two numbers are NOT answers (null, never 0)");
   ok(ans.parseNumericInput("\u22125") === -5, "a Unicode minus folds to ASCII before parsing");
+  // PLAIN-KEYBOARD STANDARD FORM. The playtest typed "8.2 × 10^-7" and was
+  // told "Not yet right" because only the unicode superscript passed.
+  ok(ans.normaliseNotation("8.2 × 10⁻⁷") === "8.2*10^-7" &&
+     ans.normaliseNotation("8.2 × 10^-7") === "8.2*10^-7" &&
+     ans.normaliseNotation("8.2 x 10^-7") === "8.2*10^-7" &&
+     ans.normaliseNotation("8.2 X 10^-7") === "8.2*10^-7" &&
+     ans.normaliseNotation("8.2 x 10 ^ - 7") === "8.2*10^-7" &&
+     ans.normaliseNotation("8.2 × 10^7") === "8.2*10^7" &&
+     ans.normaliseNotation("8.2 × 10^-7") !== ans.normaliseNotation("8.2 × 10^7"),
+    "superscripts, carets, x/X, × and stray spaces reduce to one notation; the exponent sign is kept");
+  ok(ans.normaliseNotation("x² + 3x") === "x^2 + 3x" && ans.normaliseNotation("3 x 4") === "3*4",
+    "the notation rule leaves algebra alone and still reads a typed product");
+  ok(ans.parseNumericInput("8.2 × 10⁻⁷") === Number("8.2e-7") &&
+     ans.parseNumericInput("8.2 × 10^-7") === Number("8.2e-7") &&
+     ans.parseNumericInput("8.2 x 10^-7") === Number("8.2e-7") &&
+     ans.parseNumericInput("8.2*10^-7") === Number("8.2e-7") &&
+     ans.parseNumericInput("8.2 × 10^4") === 82000 &&
+     ans.parseNumericInput("8.2 × 10^7") === Number("8.2e7") &&
+     ans.parseNumericInput("8.2 × 10^-7") !== ans.parseNumericInput("8.2 × 10^7"),
+    "a typed power of ten parses to the value its exponent gives, and a wrong exponent is a different value");
   ok(ans.gradeNumeric(3.14, Math.PI, { abs: 0.01 }) && !ans.gradeNumeric(3.14, 3.14 + 0.5, { abs: 0.01 }),
     "a declared tolerance is honoured, and does not leak past itself");
   ok(ans.gradeNumeric(5, 5) && !ans.gradeNumeric(5.0001, 5),
@@ -16904,6 +16949,11 @@ console.log("▸ Every door that costs money or CPU names its bound");
     "a worded answer cannot be called wrong from a different wording; the component must show conditional self-check");
   ok(compareAttempt("7", "Seven hundred, because it sits in the hundreds column") === "unknowable",
     "only the number 7 is not accepted as the full prose answer either");
+  ok(compareAttempt("8.2 × 10^-7", "8.2 × 10⁻⁷") === "match" &&
+     compareAttempt("8.2 x 10^-7", "8.2 × 10^-7") === "match" &&
+     compareAttempt("8.2 × 10^7", "8.2 × 10⁻⁷") === "mismatch" &&
+     compareAttempt("8.2 x 10^7", "8.2 × 10⁻⁷") === "mismatch",
+    "guided practice reads caret and superscript powers of ten as the same value, and keeps a different exponent wrong");
   ok(component.includes("compareAttempt(") && component.includes("ifRightLabel") && component.includes("ifNotLabel"),
     "the guided-practice component uses the comparison and the conditional headings, rather than showing both as verdicts");
 }
@@ -17232,8 +17282,14 @@ console.log("▸ Every door that costs money or CPU names its bound");
     "the homepage reads the same audience ledger as the lesson page and the curriculum gate");
   ok(/home\.validationNote/.test(landing) && /fill\(t\("home\.validationNote"\), \{ plans: measured\.planKeys \}\)/.test(landing),
     "and prints how many plan keys are generated coverage rather than letting 136 read as 136 reviewed lessons");
-  ok(landing.indexOf("home.validation") < landing.indexOf("{contents.map("),
-    "the validation ledger is above the feature cards, so a visitor meets it before the sales copy");
+  ok(landing.indexOf("home.validation") > landing.indexOf("<MyLessons") &&
+     landing.indexOf("home.validation") > landing.indexOf("{contents.map(") &&
+     landing.indexOf("home.validation") < landing.indexOf("home.notMeasured"),
+    "the validation ledger sits below the first lesson button and My lessons, after the feature cards, and before the not-measured note");
+  ok(landing.includes("{measured.concepts} {t(\"home.concepts\")}") &&
+     landing.includes("{measured.courses} {t(\"curr.course\")}") &&
+     !landing.includes("home.practice") && !landing.includes("useMemo"),
+    "the count facts live once, in the subject table, and the repeated practice-level line and duplicate proof memo are gone");
 
   // 5 · THE SETTINGS AND THE LESSON NOTICE EXIST IN EVERY DICTIONARY, IN WORDS.
   const STAGE_KEYS = [
@@ -19177,6 +19233,28 @@ console.log("▸ A lesson's assessment can be marked, and a translation is whole
       "a constructed response is NOT scored — no verdict is invented from prose",
     );
   }
+
+  // THE STANDARD-FORM MARKED CHECK A PLAYTESTER FAILED ON A NORMAL KEYBOARD.
+  // "Write 0.00000082 in standard form." must accept the caret form and still
+  // refuse a different power of ten (8.2 × 10^7 is 82,000,000, not 0.00000082).
+  const standardForm = authored.authoredLessonFor("standard-form");
+  const sfA1 = standardForm && standardForm.assessment.find((a) => a.id === "a1");
+  ok(Boolean(sfA1) && grading.gradeAuthoredAssessment(sfA1, "8.2 × 10^-7") === true,
+    "standard form a1 accepts 8.2 × 10^-7 typed on a normal keyboard");
+  for (const form of ["8.2 × 10⁻⁷", "8.2 × 10^-7", "8.2 x 10^-7", "8.2 X 10^-7", "8.2*10^-7", "8.2 x 10 ^ - 7", " 8.2 × 10^-7 "]) {
+    ok(Boolean(sfA1) && grading.gradeAuthoredAssessment(sfA1, form) === true,
+      `standard form a1 accepts an equivalent spelling (${form})`);
+  }
+  for (const wrong of ["8.2 x 10^7", "8.2 × 10^7", "8.2*10^7", "8.2 × 10⁷", "8.2 x 10^-8", "82 × 10^-8"]) {
+    ok(Boolean(sfA1) && grading.gradeAuthoredAssessment(sfA1, wrong) === false,
+      `standard form a1 still refuses a different value (${wrong})`);
+  }
+  const sfA3 = standardForm && standardForm.assessment.find((a) => a.id === "a3");
+  ok(Boolean(sfA3) && grading.gradeAuthoredAssessment(sfA3, "1.2 × 10^8") === true &&
+     grading.gradeAuthoredAssessment(sfA3, "1.2 x 10^8") === true &&
+     grading.gradeAuthoredAssessment(sfA3, "1.2 * 10 ^ 8") === true &&
+     grading.gradeAuthoredAssessment(sfA3, "1.2 × 10^7") === false,
+    "standard form a3 accepts a caret exponent and refuses a different exponent");
 
   const inconsistent = [];
   for (const lesson of lessons) {

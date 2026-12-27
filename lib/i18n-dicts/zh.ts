@@ -848,7 +848,7 @@ const dict: Dict = {
   "home.cta2": "探索知识图谱",
   "home.free": "100% 免费",
   "home.offline": "在本设备上判分",
-  "home.languages": "{languages} 种语言",
+  "home.languages": "英语 + {translated} 种机器翻译语言（{draft} 种为草稿）",
   "home.openSource": "开源",
   "how.title": "诊断。学习。证明。",
   "how.p1": "一个简短的自适应诊断描绘你真正的知识水平——而不是大纲的假设。它按概念逐级提升难度：强的学生很快完成，吃力的学生永远不会觉得够不着。",

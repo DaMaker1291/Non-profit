@@ -848,7 +848,7 @@ const dict: Dict = {
   "home.cta2": "Jelajahi Genom Pengetahuan",
   "home.free": "100% gratis",
   "home.offline": "Dinilai di perangkat ini",
-  "home.languages": "{languages} bahasa",
+  "home.languages": "Inggris + {translated} bahasa terjemahan mesin ({draft} dalam draf)",
   "home.openSource": "Sumber terbuka",
   "how.title": "Diagnosis. Belajar. Buktikan.",
   "how.p1": "Diagnosis adaptif singkat memetakan apa yang benar-benar Anda tahu. Ia menaiki tangga kesulitan per konsep: yang kuat selesai cepat, yang berjuang tak pernah merasa tertinggal jauh.",

@@ -848,7 +848,7 @@ const dict: Dict = {
   "home.cta2": "ナレッジゲノムを見る",
   "home.free": "完全無料",
   "home.offline": "この端末で採点されます",
-  "home.languages": "{languages}の言語",
+  "home.languages": "英語 + 機械翻訳 {translated} 言語（下書き {draft}）",
   "home.openSource": "オープンソース",
   "how.title": "診断。学習。証明。",
   "how.p1": "短いアダプティブ診断が、教科書の前提ではなく、あなたの実際の理解を測ります。概念ごとに難易度の階段を上がるので、得意な人は速く終わり、苦手な人も限界を超える要求はされません。",

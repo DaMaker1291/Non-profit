@@ -892,7 +892,7 @@ const dict: Dict = {
   "home.cta2": "Explora el Genoma del Conocimiento",
   "home.free": "100% gratis",
   "home.offline": "Corregido en este dispositivo",
-  "home.languages": "{languages} idiomas",
+  "home.languages": "Inglés + {translated} idiomas traducidos por máquina ({draft} en borrador)",
   "home.openSource": "Código abierto",
   "how.title": "Diagnostica. Aprende. Demuestra.",
   "how.p1": "Un diagnóstico adaptativo breve mapea lo que realmente sabes. Sube una escalera de dificultad por concepto: los avanzados terminan rápido y los que luchan nunca se sienten fuera de alcance.",

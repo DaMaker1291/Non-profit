@@ -140,16 +140,16 @@ export const BEGINNER_PATHWAY: BeginnerPathway = {
     },
   ],
   notYetTaught: [
-    "Reading and writing: OpenMind has no phonics, decoding, vocabulary or writing lessons. This route cannot teach someone to read English, and it does not pretend that a mathematics lesson does.",
+    "Reading and writing: OpenMind has no phonics, decoding, vocabulary or writing lessons. This route cannot teach someone to read in any language, and it does not pretend that a mathematics lesson does.",
     "Counting and one-to-one correspondence below place value: the lowest authored concept is place value. A learner who cannot yet count a small group of objects reliably needs a teacher or another resource before step 1.",
-    "Translated teaching: the lessons are written in English. Interface languages do not make the lesson text translated, and the read-aloud voice speaks English.",
+    "Translated teaching: full lesson text exists in English and 11 other languages (Spanish, French, Portuguese, Swahili, Arabic, Hindi, Bengali, Hausa, Amharic, Indonesian and Vietnamese). Those translations are machine drafts and no teacher has reviewed them. Recorded lesson audio exists in English and in 8 of those languages: Spanish, French, Portuguese, Swahili, Arabic, Hindi, Bengali and Hausa. Amharic, Indonesian and Vietnamese read on screen only.",
     "Validated teaching: no lesson on this path has been reviewed by a named subject teacher, tested with learners, or shown to improve an outcome.",
   ],
   access: [
     "No account, qualification, diagnostic or subject choice is needed to read any step.",
     "A marked question works without an account and keeps its record on this device's anonymous profile, or on your account when you are signed in.",
     "Marked work can be brought into an account at sign-up; reading checkmarks stay on this device.",
-    "Controls are reachable by keyboard and labelled, and diagrams carry text alternatives. No screen-reader audit has been run. The lessons are English-only and use diagrams as well as text.",
+    "Controls are reachable by keyboard and labelled, and diagrams carry text alternatives. No screen-reader audit has been run. Lessons exist in English and 11 other languages as machine drafts, and 8 of those languages also have recorded lesson audio; Amharic, Indonesian and Vietnamese read on screen only. Diagrams are used as well as text.",
   ],
 };
 

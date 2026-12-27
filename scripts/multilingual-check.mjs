@@ -388,7 +388,7 @@ No package size is recorded, so no storage claim is made. The offline path's lan
 
 const rows = [
   [24, "Learners can study in their selected teaching language.", "partial", `Teaching-language selection is persisted and the read stage uses it. Complete translated teaching exists for ${pairList}.`],
-  [25, "Learners can use a different examination language.", "partial", "The exam-language field is learner-owned and persisted. Assessment content is still English-only."],
+  [25, "Learners can use a different examination language.", "partial", "The exam-language field is learner-owned and persisted. Lesson text exists in 11 machine-draft languages; generated practice questions remain English."],
   [26, "Bilingual presentation works where appropriate.", "partial", "The bilingual flag and original-term preference are stored; no side-by-side glossary is authored."],
   [27, "Coverage distinguishes translated UI from translated and reviewed teaching.", "implemented", "LANGUAGE_COVERAGE_MATRIX.json reports interface strings, complete teaching pairs, assessment language and review separately."],
   [28, "Resources are matched to curriculum, level, language and need.", "partial", "Language and data preference are enforced; level is carried but no reviewed catalogue records a level."],

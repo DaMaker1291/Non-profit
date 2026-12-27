@@ -35,7 +35,7 @@
 //
 // scripts/verify-engines.mjs holds this to both ends: every dictionary must
 // carry the placeholder, and `claim()` must resolve it in every language.
-import { LANGS, fill, translator } from "./i18n-core";
+import { DRAFT_LESSON_LANGS, LANGS, TRANSLATED_LESSON_LANGS, fill, translator } from "./i18n-core";
 import { CONCEPTS } from "./genome";
 import { MISCONCEPTIONS } from "./misconceptions";
 import { SUBJECT_IDS } from "./subjects";
@@ -53,6 +53,8 @@ export function claimFacts(lang: string): Record<string, string> {
     misconceptions: n(MISCONCEPTIONS.length),
     concepts: n(CONCEPTS.length),
     languages: n(LANGS.length),
+    translated: n(TRANSLATED_LESSON_LANGS.length),
+    draft: n(DRAFT_LESSON_LANGS.length),
     subjects: n(SUBJECT_IDS.length),
   };
 }
@@ -73,5 +75,7 @@ export const CLAIM_COUNTS = {
   misconceptions: MISCONCEPTIONS.length,
   concepts: CONCEPTS.length,
   languages: LANGS.length,
+  translatedLanguages: TRANSLATED_LESSON_LANGS.length,
+  draftLessonLanguages: DRAFT_LESSON_LANGS.length,
   subjects: SUBJECT_IDS.length,
 } as const;

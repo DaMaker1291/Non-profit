@@ -848,7 +848,7 @@ const dict: Dict = {
   "home.cta2": "Tuklasin ang Knowledge Genome",
   "home.free": "100% libre",
   "home.offline": "Sinusuri sa device na ito",
-  "home.languages": "{languages} wika",
+  "home.languages": "Ingles + {translated} wikang isinalin ng makina ({draft} sa draft)",
   "home.openSource": "Open source",
   "how.title": "Suriin. Matuto. Patunayan.",
   "how.p1": "Maikling diagnostic na umaangkop sa sagot mo ang nagmamapa ng talagang alam mo. Umaaakyat ito sa hagdan ng hirap bawat konsepto: ang malalakas, mabilis matapos; ang nahihirapan, hindi nawawalan ng pag-asa.",

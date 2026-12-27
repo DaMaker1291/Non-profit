@@ -87,6 +87,15 @@ export const DRAFT_LESSON_LANGS: LangMeta[] = TEACHING_LANGS.filter(
   (l) => !LANGS.some((x) => x.code === l.code),
 );
 
+/** Languages with authored lesson translations (machine drafts awaiting a
+ *  teacher's review). English is the reference set, not a translation. Kept
+ *  here, free of lesson data, so a public claim can count it without importing
+ *  the lesson bundle; scripts/verify-engines.mjs holds it to the authored
+ *  translation registry. */
+export const TRANSLATED_LESSON_LANGS: readonly string[] = [
+  "sw", "fr", "pt", "es", "ar", "hi", "bn", "ha", "am", "id", "vi",
+];
+
 export function isTeachingLang(code: string): boolean {
   return TEACHING_LANGS.some((l) => l.code === code);
 }

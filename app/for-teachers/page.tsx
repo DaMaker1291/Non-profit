@@ -33,9 +33,11 @@ export default function ForTeachers() {
       </p>
       <p className="small" style={{ margin: "6px 0 0" }}>
         <strong>Not yet.</strong> No teacher review, no class trial, no evidence results improve.
-        Full lessons are English only. 11 other languages have machine-draft lessons awaiting a
-        native-speaking teacher; the interface is in 15 languages. The voice is synthetic. Diagram
-        labelling checks exact names and is not marked.
+        Full lesson text exists in English and 11 other languages; those machine-draft lessons awaiting a
+        native-speaking teacher have not been reviewed by any teacher. Recorded lesson audio exists
+        in English and in 8 of those languages; Amharic, Indonesian and Vietnamese read on screen
+        only. The interface is in 15 languages. The voice is synthetic. Diagram labelling checks
+        exact names and is not marked.
       </p>
       <p className="small" style={{ margin: "6px 0 0" }}>
         <strong>Check it.</strong> The <Link href="/catalogue">honest catalogue</Link> lists every

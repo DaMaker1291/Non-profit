@@ -151,7 +151,13 @@ console.log("\n▸ The route states its own limits rather than inventing literac
   const limits = BEGINNER_PATHWAY.notYetTaught.join(" ").toLowerCase();
   ok(limits.includes("reading and writing"), "the route names the missing literacy strand");
   ok(limits.includes("counting"), "the route names the gap below place value");
-  ok(limits.includes("translated"), "the route says the lessons are English-only");
+  ok(limits.includes("translated") && limits.includes("machine drafts") && limits.includes("no teacher has reviewed"),
+    "the route says which lesson languages exist and that no teacher has reviewed the translations");
+  ok(limits.includes("11 other languages") && limits.includes("recorded lesson audio") && limits.includes("screen only") &&
+     limits.includes("amharic") && limits.includes("indonesian") && limits.includes("vietnamese"),
+    "the route names the translated languages, recorded audio and the three screen-only languages");
+  ok(!limits.includes("english-only") && !limits.includes("lessons are written in english"),
+    "the route no longer claims the lessons are English-only");
   ok(limits.includes("reviewed") || limits.includes("tested"), "the route does not imply educator or learner validation");
   const literacy = CONCEPTS.filter((c) => /\b(reading|literacy|phonics|comprehension|writing)\b/i.test(`${c.id} ${c.title}`));
   ok(literacy.length === 0, "the genome still holds no lesson the route could mistake for literacy");
@@ -607,7 +613,13 @@ console.log("\n▸ Language and read-aloud do not overclaim");
   const speak = text("components/speak-button.tsx");
   ok(lesson.includes("lang={lessonLang}") && lesson.includes('dir={lessonLang === "ar" ? "rtl" : "ltr"}'), "the English lesson declares its own language and direction, and Arabic switches it to right to left");
   ok((lesson.match(/SpeakButton/g) ?? []).length >= 1 && lesson.includes('lang="en"'), "read-aloud is given the lesson's language, not the interface language");
-  ok(lesson.includes("speaks English") && lesson.includes("not translated"), "the page says the teaching and the voice are English");
+  ok(lesson.includes("The teaching text on this page is in English, and the read-aloud voice speaks English") &&
+     lesson.includes("Full lesson text is also translated into 11 languages") &&
+     lesson.includes("no teacher has reviewed them") && lesson.includes("read on screen only"),
+    "the English lesson page says this page is in English and names the translated, audio and screen-only languages");
+  ok(!lesson.includes("Audio pelajaran ini direkam") && !lesson.includes("Âm thanh bài học được tạo") &&
+     !lesson.includes("የአማርኛ የድምጽ ፍሬሞች አሉ"),
+    "the screen-only draft lessons do not claim recorded audio exists");
   ok(speak.includes("data-speech-fallback") && speak.includes("not available for this text") && speak.includes("hasVoiceFor"),
     "a missing speech engine or a missing voice for the lesson's language has a visible fallback");
 }

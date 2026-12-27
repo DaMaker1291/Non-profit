@@ -892,7 +892,7 @@ const dict: Dict = {
   "home.cta2": "Explorer le Génome du Savoir",
   "home.free": "100% gratuit",
   "home.offline": "Corrigé sur cet appareil",
-  "home.languages": "{languages} langues",
+  "home.languages": "Anglais + {translated} langues traduites automatiquement ({draft} en brouillon)",
   "home.openSource": "Open source",
   "how.title": "Diagnostiquer. Apprendre. Prouver.",
   "how.p1": "Un diagnostic adaptatif bref cartographie ce que vous savez vraiment. Il gravit un échelonnier de difficulté par concept : les forts finissent vite, les fragiles ne se sentent jamais dépassés.",

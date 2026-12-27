@@ -893,7 +893,7 @@ const dict: Dict = {
   "home.cta2": "Das Knowledge Genome entdecken",
   "home.free": "100% kostenlos",
   "home.offline": "Auf diesem Gerät ausgewertet",
-  "home.languages": "{languages} Sprachen",
+  "home.languages": "Englisch + {translated} maschinell übersetzte Sprachen ({draft} im Entwurf)",
   "home.openSource": "Open Source",
   "how.title": "Diagnostizieren. Lernen. Beweisen.",
   "how.p1": "Ein kurzer adaptiver Test erfasst, was du wirklich kannst — nicht was ein Lehrplan annimmt. Er steigt pro Konzept die Schwierigkeitsleiter hinauf: Schnelle sind schnell fertig, und niemand wird je überfordert.",

@@ -251,8 +251,8 @@ export default function CataloguePage() {
             English <span className="catalogue-count">— {ENGLISH_LANGUAGE.lessonCount} lessons</span>
           </h3>
           <p className="small">
-            Reference set, authored in English. No teacher has reviewed these lessons. Every lesson
-            page listed above is in English.
+            Reference set, authored in English. No teacher has reviewed these lessons. These{" "}
+            {ENGLISH_LANGUAGE.lessonCount} lesson pages are in English.
           </p>
           <p className="small">
             <Link href={ENGLISH_LANGUAGE.sampleHref}>Open a sample lesson →</Link>

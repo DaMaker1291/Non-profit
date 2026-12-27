@@ -10,7 +10,7 @@ export function Footer() {
       <>
         <span>OpenMind — kyauta har abada, buɗaɗɗen tushe (MIT)</span>
         <span className="mono small">
-          Asusu na zaɓi · Ana yin darussan offline da alama a wannan na&apos;ura · Harsuna 15
+          Asusu na zaɓi · Ana yin darussan offline da alama a wannan na&apos;ura · Turanci + harsuna 11 da inji ta fassara (3 a rubutu)
         </span>
       </>
     );

@@ -565,7 +565,7 @@ const dict: Dict = {
   "home.cta2": "Explore the Knowledge Genome",
   "home.free": "100% free",
   "home.offline": "Offline lessons marked on this device",
-  "home.languages": "{languages} languages",
+  "home.languages": "English + {translated} machine-translated languages ({draft} in draft)",
   "home.openSource": "Open source",
   "how.title": "Diagnose. Learn. Prove.",
   "how.p1": "A short adaptive diagnostic maps what you actually know — not what a syllabus assumes. It climbs a difficulty ladder per concept, so strong students finish fast and struggling students never feel tested beyond reach.",

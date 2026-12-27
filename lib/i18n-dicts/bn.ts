@@ -871,7 +871,7 @@ const dict: Dict = {
   "home.cta2": "নলেজ জিনোম ঘুরে দেখুন",
   "home.free": "100% বিনামূল্যে",
   "home.offline": "এই ডিভাইসেই যাচাই হয়",
-  "home.languages": "{languages}টি ভাষা",
+  "home.languages": "ইংরেজি + {translated}টি মেশিন-অনূদিত ভাষা ({draft}টি খসড়ায়)",
   "home.openSource": "ওপেন সোর্স",
   "home.tryCaption": "OpenMind-এর প্রতিটি প্রশ্ন নতুন করে তৈরি ও সৎভাবে মূল্যায়িত — ভুল উত্তর {misconceptions}টি পরিচিত ভুল-ধারণার নমুনার সঙ্গে মেলানো হয়।",
   "home.tryLink": "সম্পূর্ণ রোগনির্ণয় করুন →",

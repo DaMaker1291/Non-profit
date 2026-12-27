@@ -111,8 +111,10 @@ export default function StartPage() {
           {BEGINNER_PATHWAY.notYetTaught.map((line) => <li key={line} style={{ marginTop: 8 }}>{line}</li>)}
         </ul>
         <p className="small muted" style={{ margin: "12px 0 0" }}>
-          If reading English is the barrier, the lessons are not yet the right tool on their own.
-          The <Link href="/access">access page</Link> explains the read-aloud and keyboard options
+          Full lesson text exists in English and 11 other languages as machine drafts; no teacher
+          has reviewed those translations. Recorded lesson audio exists in English and 8 of those
+          languages; Amharic, Indonesian and Vietnamese read on screen only. The{" "}
+          <Link href="/access">access page</Link> explains the read-aloud and keyboard options
           that do exist, honestly labelled.
         </p>
       </section>
