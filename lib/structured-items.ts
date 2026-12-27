@@ -25,7 +25,7 @@
 // does not mean writing a new marking engine.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { foldDigits, gradeNumeric, parseNumericInput } from "./answer";
+import { gradeNumeric, normaliseNotation, parseNumericInput } from "./answer";
 import { algebraEquivalent, formatPolynomial, parsePolynomial } from "./algebra";
 import { coefficients, definingLine, lineThrough, valueAt, type PlotLine, type PlotPoint } from "./plot-geometry";
 import type { NumericTolerance } from "./types";
@@ -1402,9 +1402,7 @@ for (const item of STRUCTURED_ITEMS) {
  *  lower case, with the typographic minus and the non-breaking spaces a phone
  *  keyboard produces folded to their ASCII equivalents. */
 export function normaliseTyped(raw: string): string {
-  return foldDigits(String(raw ?? ""))
-    .replace(/[\u2212\u2013\u2014]/g, "-")
-    .replace(/[\u00a0\u2009\u202f]/g, " ")
+  return normaliseNotation(String(raw ?? ""))
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
@@ -1498,8 +1496,10 @@ export function normaliseWorking(raw: string): string {
 /** The spellings of a unit a learner may type. "m²" is one keystroke away from
  *  "m2", and both name the same thing. */
 function unitForms(unit: string): string[] {
+  // "m²" normalises to "m^2", so the caret-less spelling a learner types
+  // ("m2") is the one generated here.
   const u = normaliseTyped(unit);
-  return [...new Set([u, u.replace(/²/g, "2"), u.replace(/²/g, "^2"), u.replace(/³/g, "3")])];
+  return [...new Set([u, u.replace(/\^/g, "")])];
 }
 
 function carriesUnit(raw: string, unit: string): boolean {
@@ -1519,9 +1519,8 @@ function stripUnit(raw: string, unit: string): string {
  *  currency symbol dropped. Null when it is not a number at all. */
 export function parseTypedNumber(raw: string, unit?: string): number | null {
   let s = unit ? stripUnit(raw, unit) : normaliseTyped(raw);
-  s = s.replace(/[£$]/g, "").replace(/,/g, "").trim();
-  if (!/^-?\d+(?:\.\d+)?$/.test(s)) return null;
-  return Number(s);
+  s = s.replace(/[£$]/g, "").trim();
+  return parseNumericInput(s);
 }
 
 /**

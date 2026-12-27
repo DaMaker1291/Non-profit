@@ -6,13 +6,11 @@ import MathText from "@/components/math-text";
 import SpeakButton from "@/components/speak-button";
 import { FormulaPanel } from "@/components/formula-panel";
 import { taughtChrome } from "@/lib/lesson-studio-i18n";
+import { normaliseNotation } from "@/lib/answer";
 
 function normalize(value: string): string {
-  return value
-    .trim()
+  return normaliseNotation(value)
     .toLowerCase()
-    .replace(/[−–—]/g, "-")
-    .replace(/×/g, "x")
     .replace(/\s+/g, " ")
     .replace(/\.$/, "");
 }

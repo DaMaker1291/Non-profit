@@ -30,21 +30,21 @@
 // 48 = 63" contains four numbers and is UNKNOWABLE even though 63 is in it.
 // "7" against "Seven hundred, because..." is UNKNOWABLE, not wrong.
 
+import { normaliseNotation, parseNumericInput } from "./answer";
+
 export type AttemptFeedback = "match" | "mismatch" | "unknowable";
 
 function normalized(value: string): string {
-  return value
+  return normaliseNotation(value)
     .toLowerCase()
-    .replace(/[−–—]/g, "-")
-    .replace(/[\u00a0\u202f]/g, " ")
     .replace(/\s+/g, " ")
     .replace(/[.!?。！？]+$/g, "")
     .trim();
 }
 
 function numeric(value: string): number | null {
-  const cleaned = value.trim().replace(/[,\u00a0\u202f]/g, "").replace(/[−–—]/g, "-");
-  return /^-?\d+(?:\.\d+)?$/.test(cleaned) ? Number(cleaned) : null;
+  // Only a bare number: a unit, a percent sign, a list or prose is not this.
+  return parseNumericInput(normaliseNotation(value));
 }
 
 const WORD_NUMBERS = new Map<string, number>([

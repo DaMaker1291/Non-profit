@@ -363,18 +363,48 @@
       .replace(/\u066C/g, ",")
       .replace(/\u066A/g, "%");
   }
+  // Mirrors lib/answer.ts#normaliseNotation: superscript runs become caret
+  // exponents before NFKC (NFKC would turn 10⁻⁷ into 10−7 and lose the caret),
+  // ×, x and X between numbers become *, and spaces around ^, * and an exponent
+  // sign are removed. "8.2 × 10^-7" and "8.2 × 10⁻⁷" become the same text;
+  // "8.2 × 10^7" keeps exponent 7 and stays a different value.
+  var SUPERSCRIPT_DIGITS = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9" };
+  function normaliseNotation(raw) {
+    var s = foldDigits(String(raw || ""));
+    s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, function (run) {
+      var out = "^";
+      for (var i = 0; i < run.length; i++) {
+        var ch = run.charAt(i);
+        out += ch === "⁻" ? "-" : ch === "⁺" ? "+" : (SUPERSCRIPT_DIGITS[ch] || ch);
+      }
+      return out;
+    });
+    s = s.normalize("NFKC");
+    s = s.replace(/[\u2212\u2013\u2014\u2010\u2011\uFE63\uFF0D]/g, "-");
+    s = s.replace(/[×✕✖·⋅∙∗]/g, "*");
+    s = s.replace(/(\d)\s*[xX]\s*(?=10\b|\d)/g, "$1*");
+    s = s.replace(/\s*\*\s*/g, "*");
+    s = s.replace(/\^\(\s*([+-]?\d+)\s*\)/g, "^$1");
+    s = s.replace(/\s*\^\s*([+-]?)\s*(\d+)/g, function (_, sign, digits) {
+      return "^" + (sign === "+" ? "" : sign) + digits.replace(/^0+(?=\d)/, "");
+    });
+    return s.replace(/[ \t\u00a0\u202f]+/g, " ").trim();
+  }
   function normalized(value) {
-    return foldDigits(value)
+    return normaliseNotation(value)
       .toLowerCase()
-      .replace(/[−–—]/g, "-")
-      .replace(/[\u00a0\u202f]/g, " ")
       .replace(/\s+/g, " ")
       .replace(/[.!?。！？]+$/g, "")
       .trim();
   }
   function numeric(value) {
-    value = foldDigits(value);
-    var cleaned = String(value || "").trim().replace(/[,\u00a0\u202f]/g, "").replace(/[−–—]/g, "-");
+    var cleaned = normaliseNotation(value).replace(/(\d),(?=\d{3}\b)/g, "$1");
+    if (!cleaned) return null;
+    var sci = /^(-?\d+(?:\.\d+)?)\*10\^([+-]?\d+)$/.exec(cleaned);
+    if (sci) {
+      var exp = Number(sci[1] + "e" + sci[2]);
+      return isFinite(exp) ? exp : null;
+    }
     return /^-?\d+(?:\.\d+)?$/.test(cleaned) ? Number(cleaned) : null;
   }
   function pureNumber(value) {
@@ -492,9 +522,8 @@
       restoreTaught(frameEl, state.frame);
     }
     function normalizeTaught(value) {
-      return String(value || "").trim().toLowerCase()
-        .replace(/[−–—]/g, "-")
-        .replace(/×/g, "x")
+      return normaliseNotation(value)
+        .toLowerCase()
         .replace(/\s+/g, " ")
         .replace(/\.$/, "");
     }
@@ -2087,6 +2116,12 @@
 
   // ── Language chooser with the cached per-language dictionary chunk ─────────
   var RTL = { ar: true, ur: true, fa: true };
+  // Languages with translated lesson text (English is the reference set).
+  // Mirrors TRANSLATED_LESSON_LANGS in lib/i18n-core.ts; verify-engines holds
+  // the two lists equal. The plain lesson page has no claims module, so it
+  // fills the footer's published counts from this list and the picker's draft
+  // group.
+  var FOOTER_TRANSLATED_LANGS = ["sw", "fr", "pt", "es", "ar", "hi", "bn", "ha", "am", "id", "vi"];
   var NAV_KEYS = {
     "/concepts": "pack.lessonsTitle",
     "/curriculum": "nav.currTitle",
@@ -2174,10 +2209,14 @@
       if (dict["footer.brand"]) footSpans[0].textContent = "OpenMind — " + dict["footer.brand"];
       if (footSpans[1]) {
         var langCount = $$("select.lang-compact > option").length || 15;
+        var draftCount = $$("select.lang-compact optgroup option").length;
         var parts = [
           dict["footer.noAccounts"],
           dict["home.offline"],
-          dict["home.languages"] ? dict["home.languages"].replace(/\{languages\}/g, String(langCount)) : null
+          dict["home.languages"] ? dict["home.languages"]
+            .replace(/\{languages\}/g, String(langCount))
+            .replace(/\{translated\}/g, String(FOOTER_TRANSLATED_LANGS.length))
+            .replace(/\{draft\}/g, String(draftCount)) : null
         ].filter(Boolean);
         if (parts.length === 3) footSpans[1].textContent = parts.join(" · ");
       }

@@ -58,7 +58,37 @@ export function foldDigits(raw: string): string {
 /** Unicode minus, en dash and a few lookalikes a keyboard or a paste can
  *  produce, folded to ASCII so parsing never depends on the glyph. */
 function foldSigns(s: string): string {
-  return s.replace(/[\u2212\u2013\u2014\uFE63\uFF0D]/g, "-");
+  return s.replace(/[\u2212\u2013\u2014\u2010\u2011\uFE63\uFF0D]/g, "-");
+}
+
+const SUPERSCRIPT_DIGITS: Record<string, string> = {
+  "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4",
+  "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9",
+};
+
+/** One plain-keyboard spelling for the notation a learner can type.
+ *
+ *  The marked check for "Write 0.00000082 in standard form" accepted the
+ *  unicode form "8.2 × 10⁻⁷" but refused the same value typed as
+ *  "8.2 × 10^-7" on an ordinary keyboard. Superscript runs are rewritten to
+ *  carets BEFORE NFKC, because NFKC turns "10⁻⁷" into "10−7" and loses the
+ *  exponent marker. A multiplication letter becomes `*` only between a digit
+ *  and a digit or 10, so algebra such as "x² + 3x" is not read as a product.
+ *  Genuinely different values stay different: "8.2 x 10^7" has exponent 7,
+ *  not -7. */
+export function normaliseNotation(raw: string): string {
+  let s = foldDigits(String(raw ?? ""));
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, (run) =>
+    "^" + Array.from(run, (ch) => (ch === "⁻" ? "-" : ch === "⁺" ? "+" : SUPERSCRIPT_DIGITS[ch] ?? ch)).join(""));
+  s = s.normalize("NFKC");
+  s = foldSigns(s);
+  s = s.replace(/[×✕✖·⋅∙∗]/g, "*");
+  s = s.replace(/(\d)\s*[xX]\s*(?=10\b|\d)/g, "$1*");
+  s = s.replace(/\s*\*\s*/g, "*");
+  s = s.replace(/\^\(\s*([+-]?\d+)\s*\)/g, "^$1");
+  s = s.replace(/\s*\^\s*([+-]?)\s*(\d+)/g, (_, sign: string, digits: string) =>
+    `^${sign === "+" ? "" : sign}${digits.replace(/^0+(?=\d)/, "")}`);
+  return s.replace(/[ \t\u00a0\u202f]+/g, " ").trim();
 }
 
 /**
@@ -72,13 +102,13 @@ function foldSigns(s: string): string {
  */
 export function parseNumericInput(raw: string, unit?: string): number | null {
   if (typeof raw !== "string") return null;
-  let s = foldSigns(foldDigits(raw)).trim();
+  let s = normaliseNotation(raw);
   if (!s) return null;
 
   // A trailing unit the item already declares ("12 cm" → 12, "12m" → 12). Only
   // the declared unit is stripped, so "12 s" is not silently read as 12 metres.
   if (unit) {
-    const u = foldSigns(unit).trim();
+    const u = normaliseNotation(unit);
     if (u) {
       const tail = new RegExp(`\\s*${escapeRe(u)}\\.?$`, "i");
       s = s.replace(tail, "");
@@ -104,6 +134,15 @@ export function parseNumericInput(raw: string, unit?: string): number | null {
     const den = Number(frac[2]);
     if (den === 0) return null;
     return Number(frac[1]) / den;
+  }
+
+  // A power of ten written on a plain keyboard: 8.2 × 10^-7, 8.2 x 10^-7,
+  // 8.2*10^-7 and 8.2 × 10⁻⁷ all reach here as 8.2*10^-7. The exponent sign is
+  // part of the value: 8.2*10^7 is 82,000,000, a different number.
+  const sci = s.match(/^(-?\d+(?:\.\d+)?)\*10\^([+-]?\d+)$/);
+  if (sci) {
+    const n = Number(`${sci[1]}e${sci[2]}`);
+    return Number.isFinite(n) ? n : null;
   }
 
   // A plain decimal or integer. Anything else (letters, operators, a second
