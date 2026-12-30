@@ -308,3 +308,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `diversidade`, `redundância funcional`, `serviços`
 - biodiversity s3: `quadrat`, `amostragem aleatória`, `densidade`
 - biodiversity s4: `perda de habitat`, `eutrofização`, `espécie invasora`, `corredor`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `triângulo retângulo`, `hipotenusa`, `pernas`
+- pythagoras s2: `pernas`, `Triplo pitagórico`, `raiz quadrada positiva`
+- pythagoras s3: `hipotenusa`, `perna`, `raiz quadrada`
+- pythagoras s4: `inverso`, `lado mais longo`, `obtuso`, `agudo`
+- pythagoras s5: `triângulo retângulo`, `inverso`, `perpendicular`, `hipotenusa`
+- pythagoras s6: `hipotenusa`, `perna`, `raiz quadrada`
+- angles-lines s1: `linha reta`, `verticalmente oposto`, `reflexo`
+- angles-lines s2: `transversal`, `ângulos correspondentes`, `ângulos alternativos`, `ângulos co-internos`
+- angles-lines s3: `interno`, `ângulo externo`, `polígono regular`
+- angles-lines s4: `escala`, `ângulo reto`, `volta completa`
+- area-perimeter s1: `perímetro`, `área`, `unidade quadrada`
+- area-perimeter s2: `altura perpendicular`, `paralelogramo`, `trapézio`
+- area-perimeter s3: `forma composta`, `perímetro`, `área`
+- area-perimeter s4: `unidade quadrada`, `fator de escala`, `converta`
+- volume s1: `centímetro cúbico`, `volume`, `cubóide`, `unidades cúbicas`
+- volume s2: `prisma`, `transversal`, `cilindro`, `altura perpendicular`
+- volume s3: `área de superfície`, `rede`, `cubóide`, `cilindro`
+- volume s4: `fator de escala`, `superfície-volume`, `dimensões`
+- volume s5: `capacidade`, `metro cúbico`, `litro`, `volume`
+- volume s6: `volume`, `área de superfície`, `unidades cúbicas`, `unidades quadradas`

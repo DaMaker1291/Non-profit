@@ -313,6 +313,22 @@ export const SWAHILI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "Chord AB yenye radii mbili hadi A na B. Pembe iliyo katikati O imewekwa alama 2θ. Pembe ya C, kwenye safu sawa, imewekwa alama θ. Pembe ya kati ni pembe mara mbili kwenye ukingo."
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Pande mbili fupi ni 3 na 4. Hypotenuse ni upande ulio kinyume na pembe ya kulia, na 3² + 4² = 5², hivyo urefu wake ni 5. Picha inaashiria upande usiojulikana badala ya kuchapisha jibu."
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"sambamba"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"ya kuvuka"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "Mstari hukata mistari miwili inayofanana. Pembe mbili zilizo na alama hukaa katika kona sawa katika kila kivuko, kwa hivyo zote mbili ni 45°. Pembe sawa kama hii ni ushahidi kwamba mistari hukaa sambamba."
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "Mstatili 5 kwa 3 una eneo 15 vitengo vya mraba, vinavyopatikana kwa kuzidisha safu na safu wima zake; mzunguko wake ni vitengo 5 + 3 + 5 + 3 = 16. Eneo huhesabu uso, mzunguko hupima makali, na lebo za kuchora zote mbili."
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15 sentimita"},{"from":[4,0],"to":[4,3],"label":"15 sentimita"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15 sentimita"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "Mchemraba wenye kingo zake tatu zilizoandikwa 4 cm, 2 cm na 3 cm. Kuzizidisha kunatoa 4 × 2 × 3 = 24 cm³, idadi ya cubes ya cm 1 inayoijaza. Hesabu hiyo ni nafasi ndani ya sanduku."
+  },
 };
 
 export function swahiliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

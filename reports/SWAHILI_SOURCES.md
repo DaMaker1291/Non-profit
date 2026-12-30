@@ -297,3 +297,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `utofauti`, `upungufu wa kazi`, `huduma`
 - biodiversity s3: `quadrat`, `nasibu`, `msongamano`
 - biodiversity s4: `makazi`, `eutrophication`, `vamizi`, `ukanda`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `pembetatu ya kulia`, `hypotenuse`, `miguu`
+- pythagoras s2: `miguu`, `Pythagorean`, `mizizi chanya ya mraba`
+- pythagoras s3: `hypotenuse`, `mguu`, `mzizi`
+- pythagoras s4: `mzungumzo`, `upande mrefu zaidi`, `butu`, `kali`
+- pythagoras s5: `pembetatu ya kulia`, `mazungumzo`, `perpendicular`, `hypotenuse`
+- pythagoras s6: `hypotenuse`, `mguu`, `mzizi wa mraba`
+- angles-lines s1: `mstari wa moja kwa moja`, `wima kinyume`, `reflex`
+- angles-lines s2: `uvukaji`, `pembe zinazolingana`, `pembe mbadala`, `pembe za ushirikiano wa mambo ya ndani`
+- angles-lines s3: `mambo`, `pembe ya nje`, `poligoni ya kawaida`
+- angles-lines s4: `usio na kipimo`, `pembe moja kwa moja`, `zamu kamili`
+- area-perimeter s1: `mzunguko`, `eneo`, `kitengo cha mraba`
+- area-perimeter s2: `urefu wa perpendicular`, `parallelogram`, `trapezium`
+- area-perimeter s3: `sura ya kiwanja`, `mzunguko`, `eneo`
+- area-perimeter s4: `kitengo cha mraba`, `kigezo`, `badilisha`
+- volume s1: `sentimita`, `kiasi`, `mchemraba`, `vitengo vya ujazo`
+- volume s2: `mche`, `sehemu`, `silinda`, `urefu wa perpendicular`
+- volume s3: `eneo la uso`, `wavu`, `cuboid`, `silinda`
+- volume s4: `kipimo`, `uwiano`, `vipimo`
+- volume s5: `uwezo`, `mita za ujazo`, `lita`, `kiasi`
+- volume s6: `kiasi`, `eneo la uso`, `vitengo vya ujazo`, `vitengo vya mraba`

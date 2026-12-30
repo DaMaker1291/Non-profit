@@ -313,6 +313,22 @@ export const ARABIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "وتر AB مع نصفي قطرين إلى A وB. الزاوية في المركز O محددة بـ 2θ. الزاوية عند C، على نفس القوس، مُشار إليها بـ θ. الزاوية المركزية هي ضعف الزاوية عند الحافة."
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "الجانبان الأقصر هما 3 و4. الوتر هو الضلع المقابل للزاوية القائمة، و3² + 4² = 5²، إذن طوله 5. تشير الصورة إلى الجانب المجهول بدلاً من طباعة الإجابة."
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"موازي"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"مستعرض"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "خط يقطع خطين متوازيين. الزاويتان المحددتان تقعان في نفس الزاوية عند كل تقاطع، لذا فإن كلاهما 45°. الزوايا المتساوية مثل هذه هي دليل على أن المستقيمين يظلان متوازيين."
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "مستطيل 5 بـ 3 مساحته 15 وحدة مربعة، يمكن العثور عليه بضرب صفوفه وأعمدته؛ محيطها 5 + 3 + 5 + 3 = 16 وحدات. تقوم المساحة بحساب السطح، ويقيس المحيط الحافة، وتسمي علامات الرسم كليهما."
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15 سم"},{"from":[4,0],"to":[4,3],"label":"15 سم"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15 سم"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "مكعبة أحرفها الثلاثة 4 سم، 2 سم، 3 سم. بضربهم نحصل على 4 × 2 × 3 = 24 cm³ عدد المكعبات التي تملأها 1 سم. هذا العدد هو المساحة داخل الصندوق."
+  },
 };
 
 export function arabicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

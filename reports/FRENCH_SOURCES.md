@@ -317,3 +317,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `diversité`, `redondance fonctionnelle`, `services écosystémiques`
 - biodiversity s3: `quadrat`, `échantillonnage aléatoire`, `densité`
 - biodiversity s4: `perte`, `eutrophisation`, `espèces envahissantes`, `corridor`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `triangle rectangle`, `hypoténuse`, `jambes`
+- pythagoras s2: `jambes`, `triplet pythagoricien`, `racine carrée positive`
+- pythagoras s3: `hypoténuse`, `jambe`, `racine carrée`
+- pythagoras s4: `inverse`, `côté le plus long`, `obtus`, `aigu`
+- pythagoras s5: `triangle rectangle`, `inverse`, `perpendiculaire`, `hypoténuse`
+- pythagoras s6: `hypoténuse`, `jambe`, `racine carrée`
+- angles-lines s1: `ligne droite`, `verticalement opposé`, `réflexe`
+- angles-lines s2: `transversale`, `angles correspondants`, `angles`, `angles co-intérieurs`
+- angles-lines s3: `intérieur`, `angle extérieur`, `polygone régulier`
+- angles-lines s4: `être`, `angle droit`, `tour complet`
+- area-perimeter s1: `périmètre`, `zone`, `unité carrée`
+- area-perimeter s2: `hauteur perpendiculaire`, `parallélogramme`, `trapèze`
+- area-perimeter s3: `forme composée`, `périmètre`, `surface`
+- area-perimeter s4: `unité carrée`, `facteur d'échelle`, `convertissez`
+- volume s1: `centimètre cube`, `volume`, `cuboïde`, `unités cubes`
+- volume s2: `prisme`, `transversale`, `cylindre`, `hauteur perpendiculaire`
+- volume s3: `superficie`, `filet`, `cuboïde`, `cylindre`
+- volume s4: `facteur d'échelle`, `rapport surface/volume`, `dimensions`
+- volume s5: `capacité`, `mètre cube`, `litre`, `volume`
+- volume s6: `volume`, `superficie`, `unités cubes`, `unités carrées`

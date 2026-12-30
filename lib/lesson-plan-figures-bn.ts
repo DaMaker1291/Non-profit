@@ -314,6 +314,22 @@ export const BENGALI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "A এবং B দুটি ব্যাসার্ধ সহ একটি জ্যা AB। O কেন্দ্রের কোণটি 2θ চিহ্নিত। একই চাপে C-এ কোণটি θ চিহ্নিত। কেন্দ্র কোণটি প্রান্তের কোণের দ্বিগুণ।"
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "দুটি ছোট বাহু হল 3 এবং 4। কর্ণ হল সমকোণের বিপরীত দিক এবং 3² + 4² = 5², তাই এর দৈর্ঘ্য 5। ছবি উত্তর ছাপানোর চেয়ে অজানা দিক চিহ্নিত করে।"
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"সমান্তরাল"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"ট্রান্সভার্সাল"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "একটি লাইন দুটি সমান্তরাল রেখা কাটে। দুটি চিহ্নিত কোণ প্রতিটি ক্রসিংয়ে একই কোণে বসে, তাই উভয়ই 45°। এই মত সমান কোণগুলি প্রমাণ করে যে রেখাগুলি সমান্তরাল থাকে।"
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "একটি 5 বাই 3 আয়তক্ষেত্রের ক্ষেত্রফল 15 বর্গ একক, এর সারি এবং কলামগুলিকে গুণ করে পাওয়া যায়; এর পরিধি হল 5 + 3 + 5 + 3 = 16 একক। ক্ষেত্রফল পৃষ্ঠ গণনা করে, পরিধি প্রান্ত পরিমাপ করে এবং অঙ্কন লেবেল উভয়ই।"
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15 সেমি"},{"from":[4,0],"to":[4,3],"label":"15 সেমি"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15 সেমি"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "4 cm, 2 cm এবং 3 cm লেবেলযুক্ত একটি কিউবয়েড এর তিনটি প্রান্ত। তাদের গুন করলে 4 × 2 × 3 = 24 cm³ পাওয়া যায়, 1 সেমি ঘনক সংখ্যা যা এটি পূরণ করে। সেই গণনা হল বাক্সের ভিতরের স্থান।"
+  },
 };
 
 export function bengaliPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

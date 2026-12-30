@@ -314,6 +314,22 @@ export const AMHARIC_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; r
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "አንድ ኮርድ AB ከሁለቱ ራዲየስ ወደ A እና B. በማዕከሉ O ላይ ያለው አንግል 2θ ምልክት ተደርጎበታል። በ C ላይ ያለው አንግል፣ በተመሳሳይ ቅስት ላይ፣ θ. ማዕከላዊው አንግል በዳርቻው ላይ ሁለት እጥፍ ነው."
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "ሁለቱ አጫጭር ጎኖች 3 እና 4 ናቸው። ሃይፖቴኑዝ ከቀኝ አንግል ትይዩ ጎን ነው እና 3² + 4² = 5² ስለዚህ ርዝመቱ 5 ነው። ስዕሉ መልሱን ከማተም ይልቅ የማይታወቅውን ጎን ያመለክታል."
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"ትይዩ"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"ተሻጋሪ"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "አንድ መስመር ሁለት ትይዩ መስመሮችን ይቆርጣል. ሁለቱ ምልክት የተደረገባቸው ማዕዘኖች በእያንዳንዱ መሻገሪያ ላይ አንድ ጥግ ላይ ይቀመጣሉ, ስለዚህ ሁለቱም 45° ናቸው. እንደነዚህ ያሉት እኩል ማዕዘኖች መስመሮቹ ትይዩ ሆነው እንደሚቆዩ የሚያሳይ ማስረጃ ነው።"
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "A 5 በ3 አራት ማዕዘን ቦታ 15 ስኩዌር አሃዶች፣ ረድፎችን እና ዓምዶቹን በማባዛት የተገኘ ነው። ፔሪሜትር 5 + 3 + 5 + 3 = 16 አሃዶች ነው። አካባቢው መሬቱን ይቆጥራል፣ ፔሪሜትር ጠርዙን ይለካል እና ስዕሉ ሁለቱንም ይለያል።"
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15 ሴ.ሜ"},{"from":[4,0],"to":[4,3],"label":"15 ሴ.ሜ"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15 ሴ.ሜ"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "ባለ ሶስት ጫፎቹ 4 ሴሜ፣ 2 ሴሜ እና 3 ሴ.ሜ የተለጠፈ ኩቦይድ። እነሱን ማባዛት የሚሞላው 4 × 2 × 3 = 24 cm³ የኩብ ብዛት 1 ሴ.ሜ ይሰጣል። ይህ ቁጥር በሳጥኑ ውስጥ ያለው ክፍተት ነው."
+  },
 };
 
 export function amharicPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

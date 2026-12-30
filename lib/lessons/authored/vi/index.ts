@@ -146,6 +146,10 @@ export const VIETNAMESE_BLURBS: Readonly<Record<string, string>> = {
   "energy-changes": "Entanpi, biến đổi nhiệt và giản đồ năng lượng.",
   "cells": "Các bộ phận của tế bào và chức năng.",
   "photosynthesis": "Quá trình cây tạo thức ăn nhờ ánh sáng.",
+  "pythagoras": "a² + b² = c² trong mọi tam giác vuông.",
+  "angles-lines": "Các thông tin về góc trên đường thẳng, xung quanh các điểm và trong đa giác.",
+  "area-perimeter": "Đo các vùng và ranh giới của chúng.",
+  "volume": "Đổ đầy chất rắn 3-D và bọc chúng.",
 };
 
 export function vietnameseNextLesson(conceptId: string): AuthoredLesson | null {

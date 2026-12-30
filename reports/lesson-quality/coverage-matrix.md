@@ -1,19 +1,19 @@
 # Authored lesson coverage matrix
 
-Generated 2026-12-14T16:28:32.139Z.
+Generated 2026-12-30T12:24:11.240Z.
 
 All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.
 
 ## Headline
 
-- Authored lessons: **136**. Assessment items: **604**.
-- Server-marked assessment items: **300 / 604** (49.7%).
+- Authored lessons: **136**. Assessment items: **605**.
+- Server-marked assessment items: **301 / 605** (49.8%).
 - Lessons with at least one server-marked assessment or activity: **136 / 136**.
 - Lessons with no server-marked assessment: **0**.
-- Short-answer items with a deterministic key: **278**; without a key: **51** in **26** lessons.
+- Short-answer items with a deterministic key: **279**; without a key: **51** in **26** lessons.
 - Constructed responses: **234**; structured items: **15**; code labs: **19**; gap fill: **1**; matching: **2**; ordering: **1**; diagram items: **3**.
-- Authored block figures: **30** blocks across **27** lessons. Interactive fraction model: **1** lesson; probability models: **2** lessons.
-- All 136 lesson pages were painted by the last recorded browser walk (3890 passed, 0 failed at 2026-12-14T16:09:20.591Z).
+- Authored block figures: **31** blocks across **28** lessons. Interactive fraction model: **1** lesson; probability models: **2** lessons.
+- All 136 lesson pages were painted by the last recorded browser walk (3897 passed, 0 failed at 2026-12-15T13:26:47.911Z).
 - All three retrieval intervals exist in **136 / 136** lessons; **0** use only next-day and/or week-later.
 - Subject-teacher reviewed: **0**; learner-tested: **0**. No review or learner claim is inferred here.
 
@@ -21,7 +21,7 @@ All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exis
 
 | Format | Implemented | Integrated (authored) | Server-marked | Browser-verified |
 | --- | --- | --- | --- | --- |
-| Short answer — deterministic key | yes | 133 lessons · 278 items | 133 lessons · 278 items | Yes — visible submissions in 21 lessons (scripts/lesson-walk.mjs) |
+| Short answer — deterministic key | yes | 133 lessons · 279 items | 133 lessons · 279 items | Yes — visible submissions in 21 lessons (scripts/lesson-walk.mjs) |
 | Short answer — no key (self-marked) | yes | 26 lessons · 51 items | — | Render only — the authored-contract loop paints the item; no submission is made (scripts/lesson-walk.mjs) |
 | Constructed response — self-marked against criteria | yes | 118 lessons · 234 items | — | Render only — the authored-contract loop paints the item; the one unscored reflection is labelled (scripts/lesson-walk.mjs) |
 | Structured response — numeric parts | yes | 8 lessons · 15 items · 33 parts | 8 lessons · 15 items | Yes — scatter: 2/4 then 4/4; electricity: three method + three answer marks reach 6/6 in the browser (scripts/maths-batch-live-check.mjs + scripts/lesson-formats-browser-check.mjs) |
@@ -60,7 +60,7 @@ Gap fill, matching, ordering and diagram labelling use the same pure marker and 
 | Retrieval at next-day, week-later and month-later | yes | 136 / 136 | the retrieval stamp is rendered; the interval content is a module check | n/a — teaching method, not a submission |
 | Lesson summary | yes | 136 / 136 | all authored pages render the summary | n/a — teaching method, not a submission |
 | Accessibility alternatives | yes | 136 / 136 | the alternatives are populated; no screen-reader session was run | n/a — teaching method, not a submission |
-| Authored block figure | yes | 27 / 136 | lesson-walk measures the ratio bar, probability Venn/tree and scatter figures | n/a — teaching method, not a submission |
+| Authored block figure | yes | 28 / 136 | lesson-walk measures the ratio bar, probability Venn/tree and scatter figures | n/a — teaching method, not a submission |
 | Interactive fraction model | yes | 0 / 136 | not browser-verified: the component has no interaction test in the walk | n/a — teaching method, not a submission |
 | Interactive probability model | yes | 2 / 136 | lesson-walk operates the Venn, tree and simulation controls | n/a — teaching method, not a submission |
 
@@ -106,11 +106,11 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | organic-intro | chemistry | supplemental | 15/18 | SC | S | page S |
 | periodic-table | chemistry | supplemental | 15/18 | SC | S | page |
 | rates-reaction | chemistry | supplemental | 15/18 | SC | S | page S |
-| ai-basics | computing | supplemental | 15/18 | SsK | S | page K |
+| ai-basics | computing | authored | 15/18 | SsK | S | page K |
 | algorithms-search | computing | authored | 15/18 | SsK | S | page K |
 | algorithms-sort | computing | authored | 15/18 | SsK | S | page K |
 | binary-data | computing | authored | 15/18 | SsK | S | page K |
-| complexity | computing | authored | 15/18 | SsK | S | page K |
+| complexity | computing | authored | 16/18 | SsK | S | page K |
 | conditionals | computing | authored | 15/18 | SsK | S | page K |
 | cybersecurity | computing | authored | 15/18 | SsK | S | page K |
 | databases-sql | computing | authored | 15/18 | SsK | S | page K |
@@ -120,7 +120,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | loops | computing | authored | 15/18 | SsK | S | page K |
 | networks | computing | authored | 15/18 | SsK | S | page K |
 | recursion | computing | authored | 15/18 | SsK | S | page K |
-| statistics-data | computing | supplemental | 15/18 | SsK | S | page K |
+| statistics-data | computing | authored | 15/18 | SsK | S | page K |
 | variables | computing | authored | 15/18 | SsK | S | page K |
 | web-stack | computing | authored | 15/18 | SsK | S | page K |
 | what-is-code | computing | authored | 15/18 | sKHO | HO | page K H O |
@@ -196,7 +196,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | atoms-nucleus | physics | supplemental | 15/18 | SC | S | page |
 | electricity-circuits | physics | pilot | 15/18 | sCXD | XD | page X D |
 | em-induction | physics | supplemental | 15/18 | SC | S | page |
-| energy-conservation | physics | supplemental | 15/18 | SC | S | page |
+| energy-conservation | physics | authored | 15/18 | SC | S | page |
 | forces-basics | physics | supplemental | 15/18 | SCD | SD | page |
 | gravity-fields | physics | supplemental | 15/18 | SC | S | page |
 | light-optics | physics | supplemental | 15/18 | SC | S | page |
@@ -208,7 +208,7 @@ Server codes use the same letters for formats the server marks. Browser codes ad
 | radioactivity | physics | supplemental | 15/18 | SC | S | page |
 | sound-acoustics | physics | supplemental | 15/18 | SC | S | page |
 | thermal-physics | physics | supplemental | 15/18 | SC | S | page |
-| waves-basics | physics | supplemental | 15/18 | SC | S | page |
+| waves-basics | physics | authored | 15/18 | SC | S | page |
 | work-power | physics | supplemental | 15/18 | SC | S | page |
 
 `Methods` counts the 18 rows above. The 14 core teaching methods are present in every lesson; `retrieval-all-intervals` and the figure, fraction-model and probability extras vary.

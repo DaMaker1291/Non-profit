@@ -186,3 +186,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `تنوع`, `التكرار الوظيفي`, `خدمات النظام البيئي`
 - biodiversity s3: `رباعي`, `أخذ العينات العشوائية`, `كثافة`
 - biodiversity s4: `فقدان الموائل`, `التخثث`, `الأنواع الغازية`, `ممر`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `المثلث`, `الوتر`, `الأرجل`
+- pythagoras s2: `الساقين`, `ثلاثية فيثاغورس`, `التربيعي`
+- pythagoras s3: `الوتر`, `ساق`, `الجذر التربيعي`
+- pythagoras s4: `العكس`, `أطول`, `الزاوية`, `حادا`
+- pythagoras s5: `المثلث`, `العكس`, `عمودي`, `الوتر`
+- pythagoras s6: `الوتر`, `ساق`, `الجذر التربيعي`
+- angles-lines s1: `مستقيم`, `متقابلة`, `منعكس`
+- angles-lines s2: `مستعرض`, `الزوايا`, `زوايا`, `الزوايا الداخلية المشتركة`
+- angles-lines s3: `الداخلية`, `الخارجية`, `مضلع منتظم`
+- angles-lines s4: `المقياس`, `مستقيمة`, `الكامل`
+- area-perimeter s1: `محيط`, `منطقة`, `وحدة مربعة`
+- area-perimeter s2: `الارتفاع العمودي`, `متوازي الأضلاع`, `منحرف`
+- area-perimeter s3: `مركب`, `محيط`, `منطقة`
+- area-perimeter s4: `مربعة`, `عامل`, `بتحويل`
+- volume s1: `سنتيمتر`, `حجم`, `مكعبة`, `وحدات`
+- volume s2: `المنشور`, `المقطع العرضي`, `اسطوانة`, `الارتفاع العمودي`
+- volume s3: `مساحة السطح`, `شبكة`, `مكعبة`, `الأسطوانة`
+- volume s4: `الحجم`, `نسبة السطح إلى الحجم`, `أبعاد`
+- volume s5: `سعة`, `مكعب`, `لتر`, `حجم`
+- volume s6: `حجم`, `مساحة السطح`, `وحدات`, `وحدات`

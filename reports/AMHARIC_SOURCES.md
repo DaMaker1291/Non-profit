@@ -259,3 +259,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `ምላሽ ልዩነት`, `የተግባር ድግግሞሽ`, `አገልግሎቶች`
 - biodiversity s3: `ኳድራቶች`, `የዘፈቀደ ናሙና`, `ጥግግት`
 - biodiversity s4: `የመኖሪያ ቦታ ማጣት`, `eutrophication`, `ወራሪ ዝርያዎች`, `ኮሪደሩ`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `ማዕዘን`, `hypotenuse`, `እግሮች`
+- pythagoras s2: `እግሮች`, `ፓይታጎሪያን`, `አወንታዊ`
+- pythagoras s3: `hypotenuse`, `እግር`, `ስር`
+- pythagoras s4: `ተቃራኒው`, `ረጅሙ ጎን`, `ደብዛዛ`, `አጣዳፊ`
+- pythagoras s5: `ማዕዘን`, `ተቃራኒው`, `ቀጥ ያለ`, `hypotenuse`
+- pythagoras s6: `hypotenuse`, `እግር`, `ስር`
+- angles-lines s1: `መስመር`, `በአቀባዊ ተቃራኒ`, `ሪፍሌክስ`
+- angles-lines s2: `ትራንስቨርሳል`, `ተጓዳኝ ማዕዘኖች`, `ተለዋጭ ማዕዘኖች`, `ማዕዘኖች`
+- angles-lines s3: `የውስጥ`, `ማዕዘን`, `መደበኛ ፖሊጎን`
+- angles-lines s4: `ለመመዘን`, `ማዕዘን`, `ሙሉ መዞር`
+- area-perimeter s1: `ፔሪሜትር`, `አካባቢ`, `ስኩዌር አሃድ`
+- area-perimeter s2: `ቋሚ ቁመት`, `ትይዩአሎግራም`, `ትራፔዚየም`
+- area-perimeter s3: `የተዋሃደ ቅርጽ`, `ፔሪሜትር`, `ቦታ`
+- area-perimeter s4: `ካሬ አሃድ`, `ፋክተር`, `ይለውጡ`
+- volume s1: `ኪዩቢክ ሴንቲሜትር`, `መጠን`, `ኪዩቦይድ`, `ኪዩቢክ`
+- volume s2: `ፕሪዝም`, `መስቀለኛ`, `ሲሊንደር`, `ቀጥ ያለ ቁመት`
+- volume s3: `የወለል ስፋት`, `መረብ`, `ኩቦይድ`, `ሲሊንደር`
+- volume s4: `ፋክተር`, `የገጽታ ስፋት`, `ርዝመት`
+- volume s5: `አቅም`, `ኪዩቢክ ሜትር`, `ሊትር`, `የድምጽ መጠን`
+- volume s6: `የድምጽ መጠን`, `የወለል ስፋት`, `ክፍሎች`, `ካሬ ክፍሎች`

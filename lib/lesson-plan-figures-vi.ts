@@ -616,6 +616,22 @@ export const VIETNAMESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "Dây cung AB có hai bán kính là A và B. Góc ở tâm O được đánh dấu là 2θ. Góc tại C trên cùng một cung được ký hiệu là θ. Góc ở tâm gấp đôi góc ở cạnh."
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Hai cạnh ngắn hơn là 3 và 4. Cạnh huyền là cạnh đối diện với góc vuông và 3² + 4² = 5² nên độ dài của nó là 5. Hình ảnh đánh dấu mặt chưa biết thay vì in ra câu trả lời."
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"song song"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"ngang"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "Một đường thẳng cắt hai đường thẳng song song. Hai góc được đánh dấu nằm ở cùng một góc tại mỗi điểm giao nhau nên cả hai đều là 45°. Các góc bằng nhau như thế này là bằng chứng cho thấy các đường thẳng song song."
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "Hình chữ nhật 5 x 3 có diện tích 15 đơn vị vuông, được tìm bằng cách nhân các hàng và cột của nó; chu vi của nó là 5 + 3 + 5 + 3 = 16 đơn vị. Diện tích tính bề mặt, chu vi đo cạnh và cả nhãn bản vẽ."
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15cm"},{"from":[4,0],"to":[4,3],"label":"15cm"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15cm"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "Một hình hộp chữ nhật có ba cạnh được dán nhãn 4 cm, 2 cm và 3 cm. Nhân chúng sẽ được 4 × 2 × 3 = 24 cm³, số hình lập phương 1 cm lấp đầy nó. Số đó là khoảng trống bên trong hộp."
+  },
 };
 
 export function vietnamesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

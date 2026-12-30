@@ -113,6 +113,10 @@ const ALLOWED_SAME_SPELLING = new Set([
   // French "parts" is the same spelling as English.
   "3 parts",
   "2 parts",
+  // Pure formula/unit notation with no English prose; symbols and units are the same in every language.
+  "V = lwh · 3 cm × 4 cm × 5 cm → V = 60 cm³",
+  "1 cm³ = 1 mL · 1 L = 1,000 cm³ · 1 m³ = 1,000,000 cm³ = 1,000 L · 72,000 cm³ = 72 L",
+  "Volume: V = πr²h = π × 2² × 10 = π × 4 × 10 = 40π cm³.",
 ]);
 
 const KNOWN_ENGLISH_PHRASES = [

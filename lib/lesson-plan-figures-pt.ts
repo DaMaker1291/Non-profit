@@ -612,6 +612,22 @@ export const PORTUGUESE_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "Uma corda AB com os dois raios para A e B. O ângulo no centro O é marcado como 2θ. O ângulo em C, no mesmo arco, é marcado como θ. O ângulo central é o dobro do ângulo na borda."
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Os dois lados mais curtos são 3 e 4. A hipotenusa é o lado oposto ao ângulo reto e 3² + 4² = 5², então seu comprimento é 5. A imagem marca o lado desconhecido em vez de imprimir a resposta."
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"paralelo"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"transversal"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "Uma linha corta duas linhas paralelas. Os dois ângulos marcados ficam no mesmo canto em cada cruzamento, então ambos são 45°. Cantos iguais como este são a evidência de que as linhas permanecem paralelas."
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "Um retângulo 5 por 3 tem área 15 unidades quadradas, encontradas pela multiplicação de suas linhas e colunas; seu perímetro é de 5 + 3 + 5 + 3 = 16 unidades. A área conta a superfície, o perímetro mede a borda e o desenho rotula ambos."
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15 centímetros"},{"from":[4,0],"to":[4,3],"label":"15 centímetros"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15 centímetros"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "Um cubóide com suas três arestas marcadas como 4 cm, 2 cm e 3 cm. Multiplicá-los dá 4 × 2 × 3 = 24 cm³, o número de cubos de 1 cm que o preenchem. Essa contagem é o espaço dentro da caixa."
+  },
 };
 
 export function portuguesePlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

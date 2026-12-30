@@ -281,3 +281,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `bambancin amsa`, `redundancy aiki`, `ayyuka`
 - biodiversity s3: `quadrat`, `bazuwar`, `yawa`
 - biodiversity s4: `asarar wurin zama`, `eutrophication`, `nau'in`, `hanya`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `dama`, `hypotenuse`, `kafafu`
+- pythagoras s2: `ƙafafu`, `Pythagorean`, `tabbatacce`
+- pythagoras s3: `hypotenuse`, `kafa`, `tushen murabba'i`
+- pythagoras s4: `maganar`, `gefen`, `a rufe`, `m`
+- pythagoras s5: `alwatika`, `maganar`, `a tsaye`, `hypotenuse`
+- pythagoras s6: `hypotenuse`, `ƙafa`, `tushen murabba'i`
+- angles-lines s1: `madaidaiciya`, `tsaye`, `reflex`
+- angles-lines s2: `transversal`, `madaidaitan`, `madaidaicin kusurwa`, `kusurwoyi`
+- angles-lines s3: `kusurwar ciki`, `kusurwa na waje`, `polygon na yau da kullun`
+- angles-lines s4: `ba don ma'auni ba`, `madaidaiciyar`, `cikakken`
+- area-perimeter s1: `kewaye`, `yanki`, `naúrar`
+- area-perimeter s2: `tsayi`, `parallelogram`, `trapezium`
+- area-perimeter s3: `siffar fili`, `kewaye`, `yanki`
+- area-perimeter s4: `murabba'i`, `factor`, `canza`
+- volume s1: `santimita cubic`, `girma`, `cuboid`, `raka'a`
+- volume s2: `prism`, `yanki`, `silinda`, `tsayin tsayi`
+- volume s3: `wuri`, `gidan cuboid`, `cuboid`, `silinda`
+- volume s4: `factor`, `ma'auni`, `girma`
+- volume s5: `iya aiki`, `mita`, `lita`, `girma`
+- volume s6: `girma`, `wuri`, `raka'a mai siffar sukari`, `murabba'i`

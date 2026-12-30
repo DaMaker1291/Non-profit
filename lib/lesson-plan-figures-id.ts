@@ -612,6 +612,22 @@ export const INDONESIAN_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "Tali busur AB dengan dua jari-jari ke A dan B. Sudut di pusat O ditandai 2θ. Sudut di C, pada busur yang sama, ditandai dengan θ. Sudut tengahnya dua kali sudut tepinya."
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Dua sisi yang lebih pendek adalah 3 dan 4. Sisi miring adalah sisi yang berhadapan dengan sudut siku-siku, dan 3² + 4² = 5², jadi panjangnya adalah 5. Gambar tersebut menandai sisi yang tidak diketahui daripada mencetak jawabannya."
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"paralel"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"lintang"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "Sebuah garis memotong dua garis sejajar. Kedua sudut yang ditandai berada pada sudut yang sama pada setiap persimpangan, jadi keduanya adalah 45°. Sudut-sudut yang sama besar seperti ini merupakan bukti bahwa garis-garis tersebut tetap sejajar."
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "Persegi panjang berukuran 5 kali 3 mempunyai luas 15 satuan persegi, yang diperoleh dengan mengalikan baris dan kolomnya; kelilingnya adalah 5 + 3 + 5 + 3 = 16 satuan. Luas menghitung permukaan, keliling mengukur tepi, dan gambar memberi label keduanya."
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15 cm"},{"from":[4,0],"to":[4,3],"label":"15 cm"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15 cm"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "Sebuah balok yang ketiga rusuknya diberi tanda 4 cm, 2 cm, dan 3 cm. Mengalikannya menghasilkan 4 × 2 × 3 = 24 cm³, jumlah kubus 1 cm yang mengisinya. Hitungannya adalah ruang di dalam kotak."
+  },
 };
 
 export function indonesianPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

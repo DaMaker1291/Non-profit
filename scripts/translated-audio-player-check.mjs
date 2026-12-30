@@ -104,9 +104,9 @@ await Promise.all(Array.from({ length: 6 }, () => worker()));
 
 // Amharic, Indonesian and Vietnamese recorded audio was scrapped, so only the
 // eight audited recorded-audio languages keep a player. Each language now has
-// 43 translated lessons (24 recorded-audio lessons per recorded language).
+// 47 translated lessons (24 recorded-audio lessons per recorded language).
 const RECORDED_LANGS = ["es", "fr", "pt", "sw", "ar", "hi", "bn", "ha"];
-const LESSONS_PER_LANG = 43;
+const LESSONS_PER_LANG = 47;
 const withAudioExpected = RECORDED_LANGS.length * 24;
 const withoutAudioExpected = LANGS.length * LESSONS_PER_LANG - withAudioExpected;
 ok(translated === LANGS.length * LESSONS_PER_LANG, `all ${LANGS.length * LESSONS_PER_LANG} translated lessons were checked (${translated})`);

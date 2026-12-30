@@ -16,6 +16,10 @@ import { SPANISH_LESSON as Ratio_L, SPANISH_TITLE as Ratio_L_TITLE } from "./rat
 import { SPANISH_LESSON as Division_L, SPANISH_TITLE as Division_L_TITLE } from "./division";
 import { SPANISH_LESSON as Sequences_L, SPANISH_TITLE as Sequences_L_TITLE } from "./sequences";
 import { SPANISH_LESSON as Biodiversity_L, SPANISH_TITLE as Biodiversity_L_TITLE } from "./biodiversity";
+import { SPANISH_LESSON as Pythagoras_L, SPANISH_TITLE as Pythagoras_L_TITLE } from "./pythagoras";
+import { SPANISH_LESSON as Angles_Lines_L, SPANISH_TITLE as Angles_Lines_L_TITLE } from "./angles-lines";
+import { SPANISH_LESSON as Area_Perimeter_L, SPANISH_TITLE as Area_Perimeter_L_TITLE } from "./area-perimeter";
+import { SPANISH_LESSON as Volume_L, SPANISH_TITLE as Volume_L_TITLE } from "./volume";
 
 // Added lesson translations (round 3). Each file is a machine draft in the language of
 // its folder. No native teacher has reviewed them.
@@ -37,6 +41,10 @@ export const R10_LESSONS: readonly AuthoredLesson[] = [
   Trig_Identity_L,
   Circle_Theorems_L,
   Biodiversity_L,
+  Pythagoras_L,
+  Angles_Lines_L,
+  Area_Perimeter_L,
+  Volume_L,
 ];
 
 export const R10_TITLES: Readonly<Record<string, string>> = {
@@ -56,4 +64,8 @@ export const R10_TITLES: Readonly<Record<string, string>> = {
   "trig-identity": Trig_Identity_L_TITLE,
   "circle-theorems": Circle_Theorems_L_TITLE,
   "biodiversity": Biodiversity_L_TITLE,
+  "pythagoras": Pythagoras_L_TITLE,
+  "angles-lines": Angles_Lines_L_TITLE,
+  "area-perimeter": Area_Perimeter_L_TITLE,
+  "volume": Volume_L_TITLE,
 };

@@ -311,3 +311,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `প্রতিক্রিয়া বৈচিত্র্য`, `কার্যকরী অপ্রয়োজনীয়তা`, `পরিষেবা`
 - biodiversity s3: `কোয়াড্রেট`, `এলোমেলো নমুনা`, `ঘনত্ব`
 - biodiversity s4: `বাসস্থান`, `ইউট্রোফিকেশন`, `আক্রমণাত্মক প্রজাতি`, `করিডোর`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `সমকোণী ত্রিভুজ`, `কর্ণ`, `পা`
+- pythagoras s2: `পা`, `পিথাগোরিয়ান ট্রিপল`, `ধনাত্মক বর্গমূল`
+- pythagoras s3: `কর্ণ`, `পা`, `বর্গমূল`
+- pythagoras s4: `কথোপকথন`, `দীর্ঘতম দিক`, `স্থূল`, `তীব্র`
+- pythagoras s5: `সমকোণী ত্রিভুজ`, `কথোপকথন`, `লম্ব`, `কর্ণ`
+- pythagoras s6: `কর্ণ`, `পা`, `বর্গমূল`
+- angles-lines s1: `সরল রেখা`, `উল্লম্বভাবে বিপরীত`, `প্রতিবর্ত`
+- angles-lines s2: `ট্রান্সভার্সাল`, `সংশ্লিষ্ট কোণ`, `বিকল্প কোণ`, `সম-অভ্যন্তরীণ কোণ`
+- angles-lines s3: `অভ্যন্তরীণ কোণ`, `বাহ্যিক কোণ`, `নিয়মিত বহুভুজ`
+- angles-lines s4: `স্কেল`, `সরল কোণ`, `সম্পূর্ণ`
+- area-perimeter s1: `পরিধি`, `এলাকা`, `বর্গ একক`
+- area-perimeter s2: `লম্ব উচ্চতা`, `সমান্তরাল বৃত্ত`, `ট্র্যাপিজিয়াম`
+- area-perimeter s3: `যৌগিক আকৃতি`, `পরিধি`, `এলাকা`
+- area-perimeter s4: `বর্গ`, `স্কেল ফ্যাক্টর`, `রূপান্তর`
+- volume s1: `ঘন সেন্টিমিটার`, `আয়তন`, `ঘনক্ষেত্র`, `ঘন একক`
+- volume s2: `প্রিজম`, `ক্রস-সেকশন`, `সিলিন্ডার`, `লম্ব উচ্চতা`
+- volume s3: `সারফেস এরিয়া`, `জাল`, `কিউবয়েড`, `সিলিন্ডার`
+- volume s4: `স্কেল ফ্যাক্টর`, `অনুপাত`, `মাত্রা`
+- volume s5: `ক্ষমতা`, `ঘনমিটার`, `লিটার`, `আয়তন`
+- volume s6: `আয়তন`, `পৃষ্ঠ এলাকা`, `ঘন একক`, `বর্গ একক`

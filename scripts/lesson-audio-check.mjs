@@ -257,7 +257,7 @@ for (const lesson of ES.SPANISH_LESSONS) {
   ok(bytes <= CONFIG.maxLessonBytes, `es/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
 }
 ok(spanishLessons === 24, `Spanish audio: all 24 recorded lessons are checked (${spanishLessons})`);
-ok(ES.SPANISH_LESSONS.length === 43, `Spanish audio: current translation count is 43 (${ES.SPANISH_LESSONS.length})`);
+ok(ES.SPANISH_LESSONS.length === 47, `Spanish audio: current translation count is 47 (${ES.SPANISH_LESSONS.length})`);
 ok(spanishLessons + spanishLessonsNoAudio === ES.SPANISH_LESSONS.length, `Spanish audio: every translated lesson is accounted for (${spanishLessons} with audio + ${spanishLessonsNoAudio} player-hidden)`);
 ok(spanishFrames >= spanishLessons * 12, `Spanish audio: the sequence is complete (${spanishFrames} frames)`);
 for (const subject of SUBJECTS) {
@@ -331,7 +331,7 @@ for (const lesson of FR.FRENCH_LESSONS) {
   ok(bytes <= CONFIG.maxLessonBytes, `fr/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
 }
 ok(frenchLessons === 24, `French audio: all 24 recorded lessons are checked (${frenchLessons})`);
-ok(FR.FRENCH_LESSONS.length === 43, `French audio: current translation count is 43 (${FR.FRENCH_LESSONS.length})`);
+ok(FR.FRENCH_LESSONS.length === 47, `French audio: current translation count is 47 (${FR.FRENCH_LESSONS.length})`);
 ok(frenchLessons + frenchLessonsNoAudio === FR.FRENCH_LESSONS.length, `French audio: every translated lesson is accounted for (${frenchLessons} with audio + ${frenchLessonsNoAudio} player-hidden)`);
 ok(frenchFrames >= frenchLessons * 12, `French audio: the sequence is complete (${frenchFrames} frames)`);
 for (const subject of SUBJECTS) {
@@ -417,7 +417,7 @@ for (const lesson of PT.PORTUGUESE_LESSONS) {
   ok(bytes <= CONFIG.maxLessonBytes, `pt/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
 }
 ok(portugueseLessons === 24, `Portuguese audio: all 24 recorded lessons are checked (${portugueseLessons})`);
-ok(PT.PORTUGUESE_LESSONS.length === 43, `Portuguese audio: current translation count is 43 (${PT.PORTUGUESE_LESSONS.length})`);
+ok(PT.PORTUGUESE_LESSONS.length === 47, `Portuguese audio: current translation count is 47 (${PT.PORTUGUESE_LESSONS.length})`);
 ok(portugueseLessons + portugueseLessonsNoAudio === PT.PORTUGUESE_LESSONS.length, `Portuguese audio: every translated lesson is accounted for (${portugueseLessons} with audio + ${portugueseLessonsNoAudio} player-hidden)`);
 ok(portugueseFrames >= portugueseLessons * 12, `Portuguese audio: the sequence is complete (${portugueseFrames} frames)`);
 for (const subject of SUBJECTS) {
@@ -503,7 +503,7 @@ for (const lesson of SW.SWAHILI_LESSONS) {
   ok(bytes <= CONFIG.maxLessonBytes, `sw/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
 }
 ok(swahiliLessons === 24, `Swahili audio: all 24 recorded lessons are checked (${swahiliLessons})`);
-ok(SW.SWAHILI_LESSONS.length === 43, `Swahili audio: current translation count is 43 (${SW.SWAHILI_LESSONS.length})`);
+ok(SW.SWAHILI_LESSONS.length === 47, `Swahili audio: current translation count is 47 (${SW.SWAHILI_LESSONS.length})`);
 ok(swahiliLessons + swahiliLessonsNoAudio === SW.SWAHILI_LESSONS.length, `Swahili audio: every translated lesson is accounted for (${swahiliLessons} with audio + ${swahiliLessonsNoAudio} player-hidden)`);
 ok(swahiliFrames >= swahiliLessons * 12, `Swahili audio: the sequence is complete (${swahiliFrames} frames)`);
 for (const subject of SUBJECTS) {
@@ -591,7 +591,7 @@ for (const lesson of AR.ARABIC_LESSONS) {
   ok(bytes <= CONFIG.maxLessonBytes, `ar/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB (${(bytes / (1024 * 1024)).toFixed(2)} MB)`);
 }
 ok(arabicLessons === 24, `Arabic audio: all 24 recorded lessons are checked (${arabicLessons})`);
-ok(AR.ARABIC_LESSONS.length === 43, `Arabic audio: current translation count is 43 (${AR.ARABIC_LESSONS.length})`);
+ok(AR.ARABIC_LESSONS.length === 47, `Arabic audio: current translation count is 47 (${AR.ARABIC_LESSONS.length})`);
 ok(arabicLessons + arabicLessonsNoAudio === AR.ARABIC_LESSONS.length, `Arabic audio: every translated lesson is accounted for (${arabicLessons} with audio + ${arabicLessonsNoAudio} player-hidden)`);
 ok(arabicFrames >= arabicLessons * 12, `Arabic audio: the sequence is complete (${arabicFrames} frames)`);
 for (const subject of SUBJECTS) {
@@ -668,7 +668,7 @@ for (const lesson of HI.HINDI_LESSONS) {
   }
 }
 ok(hindiLessons === 24, `Hindi audio: all 24 recorded lessons are checked (${hindiLessons})`);
-ok(HI.HINDI_LESSONS.length === 43, `Hindi audio: current translation count is 43 (${HI.HINDI_LESSONS.length})`);
+ok(HI.HINDI_LESSONS.length === 47, `Hindi audio: current translation count is 47 (${HI.HINDI_LESSONS.length})`);
 ok(hindiLessons + hindiLessonsNoAudio === HI.HINDI_LESSONS.length, `Hindi audio: every translated lesson is accounted for (${hindiLessons} with audio + ${hindiLessonsNoAudio} player-hidden)`);
 ok(hindiFrames >= hindiLessons * 12, `Hindi audio: the sequence is complete (${hindiFrames} frames)`);
 for (const subject of SUBJECTS) {
@@ -746,7 +746,7 @@ for (const lesson of BN.BENGALI_LESSONS) {
   }
 }
 ok(bengaliLessons === 24, `Bengali audio: all 24 recorded lessons are checked (${bengaliLessons})`);
-ok(BN.BENGALI_LESSONS.length === 43, `Bengali audio: current translation count is 43 (${BN.BENGALI_LESSONS.length})`);
+ok(BN.BENGALI_LESSONS.length === 47, `Bengali audio: current translation count is 47 (${BN.BENGALI_LESSONS.length})`);
 ok(bengaliLessons + bengaliLessonsNoAudio === BN.BENGALI_LESSONS.length, `Bengali audio: every translated lesson is accounted for (${bengaliLessons} with audio + ${bengaliLessonsNoAudio} player-hidden)`);
 ok(bengaliFrames >= bengaliLessons * 12, `Bengali audio: the sequence is complete (${bengaliFrames} frames)`);
 for (const subject of SUBJECTS) {
@@ -816,7 +816,7 @@ for (const lesson of HAUD.HAUSA_LESSONS) {
   ok(bytes > 0 && bytes < 2.5 * 1024 * 1024, `ha/${lesson.subject}/${lesson.conceptId}: audio is under 2.5 MB`);
 }
 ok(hausaLessons === 24, `Hausa audio: all 24 recorded lessons are checked (${hausaLessons})`);
-ok(HAUD.HAUSA_LESSONS.length === 43, `Hausa audio: current translation count is 43 (${HAUD.HAUSA_LESSONS.length})`);
+ok(HAUD.HAUSA_LESSONS.length === 47, `Hausa audio: current translation count is 47 (${HAUD.HAUSA_LESSONS.length})`);
 ok(hausaLessons + hausaLessonsNoAudio === HAUD.HAUSA_LESSONS.length, `Hausa audio: every translated lesson is accounted for (${hausaLessons} with audio + ${hausaLessonsNoAudio} player-hidden)`);
 ok(hausaFrames >= hausaLessons * 12, `Hausa audio: the sequence is complete (${hausaFrames} frames)`);
 for (const subject of SUBJECTS) {
@@ -853,7 +853,7 @@ for (const lesson of AMD.AMHARIC_LESSONS) {
     ok(!/\b(?:times|minus|plus|divided by|per cent|approximately|degrees)\b/i.test(frame.speech), `${where}: no English maths word leaks into the Amharic voice`);
   }
 }
-ok(AMD.AMHARIC_LESSONS.length === 43, `Amharic: current translation count is 43 (${AMD.AMHARIC_LESSONS.length})`);
+ok(AMD.AMHARIC_LESSONS.length === 47, `Amharic: current translation count is 47 (${AMD.AMHARIC_LESSONS.length})`);
 ok(amharicFrames >= AMD.AMHARIC_LESSONS.length * 12, `Amharic: the on-screen sequence is complete (${amharicFrames} frames)`);
 for (const subject of SUBJECTS) {
   ok(!existsSync(publicFile(CFG.markedCheckAudio(subject, "am"))), `am/${subject}: scrapped marked-check audio clip is not shipped`);
@@ -885,7 +885,7 @@ for (const lesson of IDD.INDONESIAN_LESSONS) {
     ok(/[a-z0-9]/i.test(frame.speech), `${where}: the spoken text has readable characters`);
   }
 }
-ok(IDD.INDONESIAN_LESSONS.length === 43, `Indonesian: current translation count is 43 (${IDD.INDONESIAN_LESSONS.length})`);
+ok(IDD.INDONESIAN_LESSONS.length === 47, `Indonesian: current translation count is 47 (${IDD.INDONESIAN_LESSONS.length})`);
 ok(indonesianFrames >= IDD.INDONESIAN_LESSONS.length * 12, `Indonesian: the on-screen sequence is complete (${indonesianFrames} frames)`);
 for (const subject of SUBJECTS) {
   ok(!existsSync(publicFile(CFG.markedCheckAudio(subject, "id"))), `id/${subject}: scrapped marked-check audio clip is not shipped`);
@@ -914,7 +914,7 @@ for (const lesson of VII.VIETNAMESE_LESSONS) {
     ok(/[a-z0-9]/i.test(frame.speech), `${where}: the spoken text has readable characters`);
   }
 }
-ok(VII.VIETNAMESE_LESSONS.length === 43, `Vietnamese: current translation count is 43 (${VII.VIETNAMESE_LESSONS.length})`);
+ok(VII.VIETNAMESE_LESSONS.length === 47, `Vietnamese: current translation count is 47 (${VII.VIETNAMESE_LESSONS.length})`);
 ok(vietnameseFrames >= VII.VIETNAMESE_LESSONS.length * 12, `Vietnamese: the on-screen sequence is complete (${vietnameseFrames} frames)`);
 for (const subject of SUBJECTS) {
   ok(!existsSync(publicFile(CFG.markedCheckAudio(subject, "vi"))), `vi/${subject}: scrapped marked-check audio clip is not shipped`);

@@ -244,3 +244,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `keberagaman`, `redundansi fungsional`, `jasa ekosistem`
 - biodiversity s3: `kuadrat`, `pengambilan sampel secara acak`, `kepadatan`
 - biodiversity s4: `hilangnya habitat`, `eutrofikasi`, `spesies invasif`, `koridor`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `segitiga siku-siku`, `sisi miring`, `kaki`
+- pythagoras s2: `kaki`, `Tripel Pythagoras`, `akar kuadrat positif`
+- pythagoras s3: `sisi miring`, `kaki`, `akar kuadrat`
+- pythagoras s4: `kebalikannya`, `sisi terpanjang`, `tumpul`, `akut`
+- pythagoras s5: `segitiga siku-siku`, `kebalikannya`, `tegak lurus`, `sisi miring`
+- pythagoras s6: `sisi miring`, `kaki`, `akar kuadrat`
+- angles-lines s1: `garis lurus`, `vertikal`, `refleks`
+- angles-lines s2: `lintang`, `sesuai`, `sudut`, `sudut sedalam-dalamnya`
+- angles-lines s3: `sudut dalam`, `sudut luar`, `poligon beraturan`
+- angles-lines s4: `bukan`, `sudut lurus`, `putaran penuh`
+- area-perimeter s1: `keliling`, `luas`, `satuan persegi`
+- area-perimeter s2: `tinggi tegak lurus`, `genjang`, `trapesium`
+- area-perimeter s3: `bentuk majemuk`, `keliling`, `luas`
+- area-perimeter s4: `satuan persegi`, `faktor skala`, `ubah`
+- volume s1: `sentimeter kubik`, `volume`, `kubus`, `satuan kubik`
+- volume s2: `prisma`, `penampang`, `silinder`, `tinggi tegak lurus`
+- volume s3: `luas permukaan`, `jaring`, `balok`, `silinder`
+- volume s4: `faktor skala`, `rasio permukaan terhadap volume`, `ukuran`
+- volume s5: `kapasitas`, `meter kubik`, `liter`, `volume`
+- volume s6: `volume`, `luas permukaan`, `satuan kubik`, `satuan persegi`

@@ -154,6 +154,10 @@ export const HAUSA_BLURBS: Readonly<Record<string, string>> = {
   "energy-changes": "Enthalpy, canjin zafi da shirye-shiryen makamashi.",
   cells: "Sassan ƙwayar halitta da aikinsu.",
   photosynthesis: "Yadda tsirrai ke gina abinci da haske.",
+  "pythagoras": "a² + b² = c² a cikin kowane triangle dama.",
+  "angles-lines": "Bayanan kusurwa akan layi, kewaye da maki kuma a cikin polygons.",
+  "area-perimeter": "Auna yankuna da iyakokin su.",
+  "volume": "Cika 3-D daskararru da nannade su.",
 };
 
 export function hausaLessonFor(conceptId: string): AuthoredLesson | null {

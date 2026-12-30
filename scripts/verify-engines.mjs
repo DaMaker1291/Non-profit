@@ -19443,8 +19443,9 @@ console.log("▸ Swahili draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
-  ok(sw.SWAHILI_LESSONS.length === 43, `the Swahili draft has 43 lessons (${sw.SWAHILI_LESSONS.length})`);
+  ok(sw.SWAHILI_LESSONS.length === 47, `the Swahili draft has 47 lessons (${sw.SWAHILI_LESSONS.length})`);
   ok(
     JSON.stringify(sw.SWAHILI_LESSON_IDS) === JSON.stringify(expected),
     "the Swahili lessons are in the app's authored order",
@@ -19549,8 +19550,9 @@ console.log("▸ French draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
-  ok(fr.FRENCH_LESSONS.length === 43, `the French draft has 43 lessons (${fr.FRENCH_LESSONS.length})`);
+  ok(fr.FRENCH_LESSONS.length === 47, `the French draft has 47 lessons (${fr.FRENCH_LESSONS.length})`);
   ok(
     JSON.stringify(fr.FRENCH_LESSON_IDS) === JSON.stringify(expected),
     "the French lessons are in the app's authored order",
@@ -19648,8 +19650,9 @@ console.log("▸ Portuguese draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
-  ok(pt.PORTUGUESE_LESSONS.length === 43, `the Portuguese draft has 43 lessons (${pt.PORTUGUESE_LESSONS.length})`);
+  ok(pt.PORTUGUESE_LESSONS.length === 47, `the Portuguese draft has 47 lessons (${pt.PORTUGUESE_LESSONS.length})`);
   ok(
     JSON.stringify(pt.PORTUGUESE_LESSON_IDS) === JSON.stringify(expected),
     "the Portuguese lessons are in the app's authored order",
@@ -19755,8 +19758,9 @@ console.log("▸ Spanish draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
-  ok(es.SPANISH_LESSONS.length === 43, `the Spanish draft has 43 lessons (${es.SPANISH_LESSONS.length})`);
+  ok(es.SPANISH_LESSONS.length === 47, `the Spanish draft has 47 lessons (${es.SPANISH_LESSONS.length})`);
   ok(
     JSON.stringify(es.SPANISH_LESSON_IDS) === JSON.stringify(expected),
     "the Spanish lessons are in the app's authored order",
@@ -19855,8 +19859,9 @@ console.log("▸ Arabic draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
-  ok(ar.ARABIC_LESSONS.length === 43, `the Arabic draft has 43 lessons (${ar.ARABIC_LESSONS.length})`);
+  ok(ar.ARABIC_LESSONS.length === 47, `the Arabic draft has 47 lessons (${ar.ARABIC_LESSONS.length})`);
   ok(
     JSON.stringify(ar.ARABIC_LESSON_IDS) === JSON.stringify(expected),
     "the Arabic lessons are in the app's authored order",
@@ -20015,10 +20020,11 @@ console.log("▸ Hindi draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(hi.HINDI_LESSONS.length === 43, `the Hindi draft has 43 lessons (${hi.HINDI_LESSONS.length})`);
+  ok(hi.HINDI_LESSONS.length === 47, `the Hindi draft has 47 lessons (${hi.HINDI_LESSONS.length})`);
   ok(
     JSON.stringify(hi.HINDI_LESSON_IDS) === JSON.stringify(expected),
     "the Hindi lessons are in the app's authored order",
@@ -20224,10 +20230,11 @@ console.log("▸ Bengali draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(bn.BENGALI_LESSONS.length === 43, `the Bengali draft has 43 lessons (${bn.BENGALI_LESSONS.length})`);
+  ok(bn.BENGALI_LESSONS.length === 47, `the Bengali draft has 47 lessons (${bn.BENGALI_LESSONS.length})`);
   ok(
     JSON.stringify(bn.BENGALI_LESSON_IDS) === JSON.stringify(expected),
     "the Bengali lessons are in the app's authored order",
@@ -20454,10 +20461,11 @@ console.log("▸ Hausa draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(ha.HAUSA_LESSONS.length === 43, `the Hausa draft has 43 lessons (${ha.HAUSA_LESSONS.length})`);
+  ok(ha.HAUSA_LESSONS.length === 47, `the Hausa draft has 47 lessons (${ha.HAUSA_LESSONS.length})`);
   ok(
     JSON.stringify(ha.HAUSA_LESSON_IDS) === JSON.stringify(expected),
     "the Hausa lessons are in the app's authored order",
@@ -20667,10 +20675,11 @@ console.log("▸ Amharic draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(am.AMHARIC_LESSONS.length === 43, `the Amharic draft has 43 lessons (${am.AMHARIC_LESSONS.length})`);
+  ok(am.AMHARIC_LESSONS.length === 47, `the Amharic draft has 47 lessons (${am.AMHARIC_LESSONS.length})`);
   ok(
     JSON.stringify(am.AMHARIC_LESSON_IDS) === JSON.stringify(expected),
     "the Amharic lessons are in the app's authored order",
@@ -20894,10 +20903,11 @@ console.log("▸ Indonesian draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(id.INDONESIAN_LESSONS.length === 43, `the Indonesian draft has 43 lessons (${id.INDONESIAN_LESSONS.length})`);
+  ok(id.INDONESIAN_LESSONS.length === 47, `the Indonesian draft has 47 lessons (${id.INDONESIAN_LESSONS.length})`);
   ok(
     JSON.stringify(id.INDONESIAN_LESSON_IDS) === JSON.stringify(expected),
     "the Indonesian lessons are in the app's authored order",
@@ -21118,10 +21128,11 @@ console.log("▸ Vietnamese draft lessons");
     "sound-acoustics", "circle-area-arc", "work-power",
     "addition", "subtraction", "division", "ratio", "proportion", "rounding",
     "standard-form", "inequalities", "simultaneous", "sequences", "sim-equations-quad", "functions", "trig-ratios", "trig-identity", "circle-theorems", "biodiversity",
+    "pythagoras", "angles-lines", "area-perimeter", "volume",
   ];
   const recorded = expected.slice(0, 24);
   const addedLater = expected.slice(24);
-  ok(vi.VIETNAMESE_LESSONS.length === 43, `the Vietnamese draft has 43 lessons (${vi.VIETNAMESE_LESSONS.length})`);
+  ok(vi.VIETNAMESE_LESSONS.length === 47, `the Vietnamese draft has 47 lessons (${vi.VIETNAMESE_LESSONS.length})`);
   ok(
     JSON.stringify(vi.VIETNAMESE_LESSON_IDS) === JSON.stringify(expected),
     "the Vietnamese lessons are in the app's authored order",

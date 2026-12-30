@@ -143,6 +143,10 @@ export const AMHARIC_BLURBS: Readonly<Record<string, string>> = {
   "energy-changes": "ኤንታልፒ፣ የሙቀት ለውጥና የኃይል ስዕሎች።",
   cells: "የሕዋስ ክፍሎችና ሥራቸው።",
   photosynthesis: "ዕፅዋት በብርሃን ምግብ የሚያዘጋጁበት ሂደት።",
+  "pythagoras": "a² + b² = c² በእያንዳንዱ የቀኝ ትሪያንግል።",
+  "angles-lines": "የማዕዘን እውነታዎች በመስመሮች፣ በነጥቦች ዙሪያ እና በፖሊጎኖች።",
+  "area-perimeter": "ክልሎችን እና ድንበሮቻቸውን መለካት.",
+  "volume": "3-D ጠጣርን በመሙላት እና በመጠቅለል።",
 };
 
 export function amharicTitleFor(conceptId: string): string | null {

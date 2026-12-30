@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-14T16:28:32.139Z",
+  "generatedAt": "2026-12-30T12:24:11.240Z",
   "scope": "All 136 authored openmind.lesson/1.0 lessons. Implemented means a code path exists; integrated means at least one authored lesson uses it; server-marked means /api/progress grades and records it; browser-verified means a real browser exercised the visible control. These are separate claims.",
   "browserRun": {
     "generatedBy": "scripts/lesson-walk.mjs",
-    "at": "2026-12-14T16:09:20.591Z",
+    "at": "2026-12-15T13:26:47.911Z",
     "command": "npm run verify:lesson",
-    "passed": 3890,
+    "passed": 3897,
     "failed": 0,
     "authoredLessons": 136,
     "authoredCatalogue": 136,
@@ -20,7 +20,7 @@
   },
   "formatsBrowserRun": {
     "generatedBy": "scripts/lesson-formats-browser-check.mjs",
-    "at": "2026-11-12T23:33:02.113Z",
+    "at": "2026-12-23T03:14:12.911Z",
     "passed": 20,
     "failed": 0,
     "lessons": [
@@ -158,12 +158,12 @@
   },
   "summary": {
     "authoredLessons": 136,
-    "assessmentItems": 604,
-    "serverMarkedItems": 300,
-    "serverMarkedShare": "300/604 (49.7%)",
+    "assessmentItems": 605,
+    "serverMarkedItems": 301,
+    "serverMarkedShare": "301/605 (49.8%)",
     "serverMarkedLessons": 136,
     "lessonsWithoutServerMarkedAssessment": 0,
-    "keyedShortItems": 278,
+    "keyedShortItems": 279,
     "unkeyedShortItems": 51,
     "constructedItems": 234,
     "structuredItems": 15,
@@ -172,8 +172,8 @@
     "matchingItems": 2,
     "orderingItems": 1,
     "diagramItems": 3,
-    "figureLessons": 27,
-    "figureBlocks": 30,
+    "figureLessons": 28,
+    "figureBlocks": 31,
     "browserPageRendered": 136
   },
   "formats": [
@@ -183,11 +183,11 @@
       "implemented": "yes",
       "integrated": {
         "lessons": 133,
-        "items": 278
+        "items": 279
       },
       "serverMarked": {
         "lessons": 133,
-        "items": 278
+        "items": 279
       },
       "browserVerified": {
         "status": "yes",
@@ -574,7 +574,7 @@
       "id": "drawn-figure",
       "label": "Authored block figure",
       "implemented": "yes",
-      "integratedLessons": 27,
+      "integratedLessons": 28,
       "browserVerified": "lesson-walk measures the ratio bar, probability Venn/tree and scatter figures"
     },
     {
@@ -2336,9 +2336,9 @@
         "C"
       ],
       "figureBlocks": 0,
-      "assessmentItems": 2,
+      "assessmentItems": 3,
       "itemCounts": {
-        "shortKeyed": 1,
+        "shortKeyed": 2,
         "shortUnkeyed": 0,
         "constructed": 1,
         "structured": 0,
@@ -2860,7 +2860,7 @@
       "conceptId": "ai-basics",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -3166,11 +3166,11 @@
         "retrieval-all-intervals": true,
         "summary": true,
         "accessibility": true,
-        "drawn-figure": false,
+        "drawn-figure": true,
         "interactive-model": false,
         "interactive-probability": false
       },
-      "methodCount": 15,
+      "methodCount": 16,
       "formats": {
         "shortKeyed": true,
         "shortUnkeyed": true,
@@ -3190,7 +3190,7 @@
         "s",
         "K"
       ],
-      "figureBlocks": 0,
+      "figureBlocks": 1,
       "assessmentItems": 5,
       "itemCounts": {
         "shortKeyed": 1,
@@ -3868,7 +3868,7 @@
       "conceptId": "statistics-data",
       "subject": "computing",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -9242,7 +9242,7 @@
       "conceptId": "energy-conservation",
       "subject": "physics",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -10086,7 +10086,7 @@
       "conceptId": "waves-basics",
       "subject": "physics",
       "status": "draft",
-      "planProvenance": "supplemental",
+      "planProvenance": "authored",
       "planReview": "unreviewed",
       "methods": {
         "objective": true,
@@ -10283,8 +10283,8 @@
       "what-is-code"
     ],
     "diagramItems": 3,
-    "figureLessons": 27,
-    "figureBlocks": 30,
+    "figureLessons": 28,
+    "figureBlocks": 31,
     "interactiveFractionLessons": 0,
     "interactiveProbabilityLessons": 2,
     "allThreeRetrievalIntervals": 136,

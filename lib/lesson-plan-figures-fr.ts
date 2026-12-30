@@ -612,6 +612,22 @@ export const FRENCH_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; re
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "Une corde AB avec les deux rayons vers A et B. L'angle au centre O est noté 2θ. L'angle en C, sur le même arc, est noté θ. L'angle au centre est le double de l'angle au bord."
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Les deux côtés les plus courts sont 3 et 4. L'hypoténuse est le côté opposé à l'angle droit, et 3² + 4² = 5², donc sa longueur est 5. L’image marque le côté inconnu plutôt que d’imprimer la réponse."
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"parallèle"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"transversale"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "Une droite coupe deux droites parallèles. Les deux angles marqués se trouvent dans le même coin à chaque croisement, donc les deux sont 45°. Des coins égaux comme celui-ci prouvent que les lignes restent parallèles."
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "Un rectangle 5 par 3 a une aire de 15 unités carrées, trouvées en multipliant ses lignes et ses colonnes ; son périmètre est de 5 + 3 + 5 + 3 = 16 unités. La surface compte la surface, le périmètre mesure le bord et le dessin étiquette les deux."
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15cm"},{"from":[4,0],"to":[4,3],"label":"15cm"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15cm"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "Un cuboïde avec ses trois bords étiquetés 4 cm, 2 cm et 3 cm. Les multiplier donne 4 × 2 × 3 = 24 cm³, le nombre de cubes de 1 cm qui le remplissent. Ce nombre correspond à l'espace à l'intérieur de la boîte."
+  },
 };
 
 export function frenchPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

@@ -314,6 +314,22 @@ export const HAUSA_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "Ƙaƙwalwar AB mai radiyo guda biyu zuwa A da B. An yiwa kusurwar dake tsakiyar O alama 2θ. Kusurwar da ke C, akan baka guda, ana yiwa alama θ. Matsakaicin kusurwa sau biyu ne a gefen."
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "Gajerun bangarorin biyu sune 3 da 4. Jigon hypotenuse shine gefen kishiyar kusurwar dama, kuma 3² + 4² = 5², don haka tsayinsa shine 5. Hoton yana alamar gefen da ba a sani ba maimakon buga amsar."
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"a layi daya"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"transversal"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "Layi yana yanke layi guda biyu. Kusurwoyi masu alama biyu suna zaune a kusurwa ɗaya a kowane mararraba, don haka duka biyu 45°. Daidaita sasanninta irin wannan shine shaidar cewa layukan sun kasance a layi daya."
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "A 5 ta 3 rectangle yana da yanki 15 murabba'in raka'a, ana samun ta ta hanyar ninka layuka da ginshiƙanta; kewayenta shine 5 + 3 + 5 + 3 = 16 raka'a. Wuri yana ƙididdige saman, kewaye yana auna gefen, kuma zanen yana auna duka."
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15 cm"},{"from":[4,0],"to":[4,3],"label":"15 cm"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15 cm"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "Cuboid mai gefuna guda uku masu lakabi 4 cm, 2 cm da 3 cm. Ƙirƙirar su yana ba da 4 × 2 × 3 = 24 cm³, adadin cubes na 1 cm wanda ya cika shi. Wannan ƙidayar ita ce sarari a cikin akwatin."
+  },
 };
 
 export function hausaPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

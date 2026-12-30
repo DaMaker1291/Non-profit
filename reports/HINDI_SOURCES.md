@@ -253,3 +253,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `प्रतिक्रिया`, `कार्यात्मक अतिरेक`, `तंत्र`
 - biodiversity s3: `क्वाड`, `यादृच्छिक नमूनाकरण`, `घनत्व`
 - biodiversity s4: `पर्यावास का नुकसान`, `यूट्रोफिकेशन`, `आक्रामक`, `गलियारा`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `त्रिकोण`, `कर्ण`, `पैर`
+- pythagoras s2: `पैर`, `ट्रिपल`, `वर्गमूल`
+- pythagoras s3: `कर्ण`, `पैर`, `वर्गमूल`
+- pythagoras s4: `व्युत्क्रम`, `सबसे लंबी भुजा`, `अधिक कोण`, `तीव्र`
+- pythagoras s5: `समकोण त्रिभुज`, `व्युत्क्रम`, `ऊर्ध्वाधर`, `कर्ण`
+- pythagoras s6: `कर्ण`, `पैर`, `वर्गमूल`
+- angles-lines s1: `रेखा`, `विपरीत`, `प्रतिवर्त`
+- angles-lines s2: `तिर्यक`, `संगत कोण`, `एकांतर कोण`, `सह-आंतरिक कोण`
+- angles-lines s3: `आंतरिक कोण`, `बाहरी कोण`, `नियमित बहुभुज`
+- angles-lines s4: `पैमाने`, `सीधा कोण`, `पूर्ण`
+- area-perimeter s1: `परिधि`, `क्षेत्र`, `वर्ग इकाई`
+- area-perimeter s2: `लंबवत ऊंचाई`, `चतुर्भुज`, `समलम्ब`
+- area-perimeter s3: `मिश्रित`, `परिधि`, `क्षेत्र`
+- area-perimeter s4: `वर्ग इकाई`, `स्केल फैक्टर`, `बदलें`
+- volume s1: `घन सेंटीमीटर`, `आयतन`, `घनाकार`, `घन इकाइयों`
+- volume s2: `प्रिज्म`, `सेक्शन`, `सिलेंडर`, `लंबवत`
+- volume s3: `क्षेत्रफल`, `जाल`, `घनाभ`, `सिलेंडर`
+- volume s4: `स्केल फ़ैक्टर`, `अनुपात`, `आयामों`
+- volume s5: `क्षमता`, `घन मीटर`, `लीटर`, `आयतन`
+- volume s6: `आयतन`, `सतह क्षेत्र`, `घन इकाइयों`, `वर्ग`

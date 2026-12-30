@@ -313,6 +313,22 @@ export const HINDI_PLAN_FIGURES: Record<string, { readonly spec: FigureSpec; rea
     "spec": {"kind":"circle","points":[{"angle":0,"label":"A"},{"angle":90,"label":"B"},{"angle":180,"label":"C"}],"chords":[[0,1],[1,2],[0,2]],"radii":[0,1],"angles":[{"at":"center","from":0,"to":1,"label":"2θ","radius":34},{"at":2,"from":0,"to":1,"label":"θ","radius":27}],"centerLabel":"O"},
     "caption": "A और B की दो त्रिज्याओं वाली एक जीवा AB। केंद्र O पर कोण 2θ अंकित है। उसी चाप पर C पर कोण θ अंकित है। केंद्र का कोण किनारे के कोण का दोगुना है।"
   },
+  "pythagoras": {
+    "spec": {"kind":"right-triangle","legA":3,"legB":4,"labelA":true,"labelB":true,"labelC":false},
+    "caption": "दो छोटी भुजाएँ 3 और 4 हैं। कर्ण समकोण के विपरीत भुजा है, और 3² + 4² = 5² है, इसलिए इसकी लंबाई 5 है। चित्र उत्तर मुद्रित करने के बजाय अज्ञात पक्ष को चिह्नित करता है।"
+  },
+  "angles-lines": {
+    "spec": {"kind":"axes","xMin":0,"xMax":5,"yMin":0,"yMax":5,"lines":[{"from":[0,2],"to":[5,2],"label":"समानांतर"},{"from":[0,4],"to":[5,4]},{"from":[0.5,0.5],"to":[4.5,4.5],"label":"आड़ा"}],"points":[{"at":[2,2],"label":"45°"},{"at":[4,4],"label":"45°"}]},
+    "caption": "एक रेखा दो समानान्तर रेखाओं को काटती है। प्रत्येक क्रॉसिंग पर दो चिह्नित कोण एक ही कोने में बैठते हैं, इसलिए दोनों 45° हैं। इस तरह के बराबर कोने इस बात का प्रमाण हैं कि रेखाएँ समानांतर रहती हैं।"
+  },
+  "area-perimeter": {
+    "spec": {"kind":"rectangle","widthParts":[{"units":5,"label":"5"}],"heightParts":[{"units":3,"label":"3"}]},
+    "caption": "एक 5 बटा 3 आयत का क्षेत्रफल 15 वर्ग इकाई है, जो इसकी पंक्तियों और स्तंभों को गुणा करके पाया जाता है; इसका परिमाप 5 + 3 + 5 + 3 = 16 इकाई है। क्षेत्र सतह को गिनता है, परिधि किनारे को मापती है, और ड्राइंग लेबल दोनों को मापती है।"
+  },
+  "volume": {
+    "spec": {"kind":"axes","xMin":0,"xMax":6,"yMin":0,"yMax":5,"lines":[{"from":[0,0],"to":[4,0],"label":"15 सेमी"},{"from":[4,0],"to":[4,3],"label":"15 सेमी"},{"from":[4,3],"to":[0,3]},{"from":[0,3],"to":[0,0]},{"from":[1,1],"to":[5,1],"label":"15 सेमी"},{"from":[5,1],"to":[5,4]},{"from":[5,4],"to":[1,4]},{"from":[1,4],"to":[1,1]},{"from":[0,0],"to":[1,1]},{"from":[4,0],"to":[5,1]},{"from":[4,3],"to":[5,4]},{"from":[0,3],"to":[1,4]}]},
+    "caption": "एक घनाभ जिसके तीन किनारे 4 सेमी, 2 सेमी और 3 सेमी अंकित हैं। उन्हें गुणा करने पर 4 × 2 × 3 = 24 cm³ मिलता है, इसे भरने वाले 1 सेमी के घनों की संख्या। वह गिनती बॉक्स के अंदर की जगह है।"
+  },
 };
 
 export function hindiPlanFigure<T extends { readonly spec: FigureSpec; readonly caption: string }>(

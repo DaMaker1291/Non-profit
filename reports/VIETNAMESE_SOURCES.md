@@ -589,3 +589,28 @@ These key terms are copied from the taught text of the new machine-draft lesson.
 - biodiversity s2: `phạm vi phản ứng`, `dư thừa chức năng`, `dịch vụ hệ sinh thái`
 - biodiversity s3: `góc phần tư`, `lấy mẫu ngẫu nhiên`, `trọng`
 - biodiversity s4: `mất môi trường sống`, `dưỡng`, `loài xâm lấn`, `hành lang`
+
+## Machine-draft key terms added for review (pythagoras, angles-lines, area-perimeter, volume, 30 December 2026)
+
+These key terms are copied from the taught text of the new machine-draft lessons. They still need a native teacher check.
+
+- pythagoras s1: `tam giác vuông`, `cạnh huyền`, `chân`
+- pythagoras s2: `chân`, `Bộ ba Pythagore`, `căn bậc hai dương`
+- pythagoras s3: `cạnh huyền`, `chân`, `căn bậc hai`
+- pythagoras s4: `ngược`, `cạnh dài nhất`, `tù`, `nhọn`
+- pythagoras s5: `tam giác vuông`, `ngược`, `vuông góc`, `cạnh huyền`
+- pythagoras s6: `cạnh huyền`, `cạnh`, `căn bậc hai`
+- angles-lines s1: `đường thẳng`, `đối diện theo chiều dọc`, `phản xạ`
+- angles-lines s2: `ngang`, `góc tương ứng`, `góc thay thế`, `góc đồng nội thất`
+- angles-lines s3: `góc trong`, `góc ngoài`, `đa giác đều`
+- angles-lines s4: `không`, `góc thẳng`, `quay hoàn toàn`
+- area-perimeter s1: `chu vi`, `diện tích`, `đơn vị hình vuông`
+- area-perimeter s2: `chiều cao vuông góc`, `hình bình hành`, `hình thang`
+- area-perimeter s3: `hình`, `chu vi`, `khu vực`
+- area-perimeter s4: `vuông`, `hệ số tỷ lệ`, `chuyển`
+- volume s1: `khối`, `âm lượng`, `hình khối`, `đơn vị khối`
+- volume s2: `lăng kính`, `mặt cắt ngang`, `hình trụ`, `chiều cao vuông góc`
+- volume s3: `diện tích bề mặt`, `lưới`, `hình khối`, `hình trụ`
+- volume s4: `hệ số tỷ lệ`, `tỷ lệ bề mặt trên thể tích`, `kích thước`
+- volume s5: `dung tích`, `mét khối`, `lít`, `lượng`
+- volume s6: `thể tích`, `diện tích bề mặt`, `đơn vị khối`, `đơn vị vuông`
