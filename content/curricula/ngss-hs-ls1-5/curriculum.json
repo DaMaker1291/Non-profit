@@ -1,0 +1,17 @@
+{
+  "schema": "openmind.curriculum/1.0",
+  "id": "ngss-hs-ls1-5",
+  "title": "NGSS High School Life Science — HS-LS1-5",
+  "shortTitle": "NGSS HS-LS1-5",
+  "jurisdiction": "United States — NGSS",
+  "qualification": "NGSS HS-LS1-5: Photosynthesis and the flow of energy",
+  "sourceRef": "Next Generation Science Standards, HS-LS1-5: Use a model to illustrate how photosynthesis transforms light energy into stored chemical energy",
+  "gradeMapping": null,
+  "topics": [
+    {
+      "id": "ngss-hs-ls1-5-photosynthesis",
+      "title": "Photosynthesis: matter and energy",
+      "path": "topics/ngss-hs-ls1-5-photosynthesis.json"
+    }
+  ]
+}

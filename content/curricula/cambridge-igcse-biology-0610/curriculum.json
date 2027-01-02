@@ -1,0 +1,17 @@
+{
+  "schema": "openmind.curriculum/1.0",
+  "id": "cambridge-igcse-biology-0610",
+  "title": "Cambridge IGCSE Biology 0610",
+  "shortTitle": "Cambridge IGCSE Biology",
+  "jurisdiction": "Cambridge International",
+  "qualification": "Cambridge IGCSE Biology 0610",
+  "sourceRef": "Cambridge IGCSE Biology 0610 syllabus, 2026–2028, Topic 3: Movement into and out of cells (3.1 Diffusion, 3.2 Osmosis, 3.3 Active transport)",
+  "gradeMapping": null,
+  "topics": [
+    {
+      "id": "cambridge-0610-transport",
+      "title": "Diffusion, osmosis and active transport",
+      "path": "topics/cambridge-0610-transport.json"
+    }
+  ]
+}

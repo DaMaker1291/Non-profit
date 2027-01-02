@@ -1,0 +1,571 @@
+{
+  "schema": "openmind.topic/1.0",
+  "id": "cambridge-0610-transport",
+  "curriculumId": "cambridge-igcse-biology-0610",
+  "title": "Diffusion, osmosis and active transport",
+  "version": "2026.1",
+  "sourceRef": "Cambridge IGCSE Biology 0610 syllabus, 2026–2028, Topic 3, 3.1–3.3",
+  "figureId": "potato-osmosis-data",
+  "claim": "Particles move down a concentration gradient by diffusion; water moves through a partially permeable membrane by osmosis; cells use energy from respiration to move ions against a gradient by active transport.",
+  "learn": {
+    "sections": [
+      {
+        "heading": "Three ways substances cross membranes",
+        "body": [
+          "Diffusion is the net movement of particles from a region of higher concentration to a region of lower concentration, down a concentration gradient. It is passive: it uses the random motion of particles, not energy from respiration. Diffusion happens in gases and in solutions, with or without a membrane.",
+          "Osmosis is the net movement of water from a region of higher water potential to a region of lower water potential through a partially permeable membrane. It is also passive. A dilute solution has a higher water potential than a concentrated solution.",
+          "Active transport moves particles against a concentration gradient, from lower to higher concentration. It needs carrier proteins in the cell membrane and energy released by respiration (ATP)."
+        ]
+      },
+      {
+        "heading": "Plant and animal cells in different solutions",
+        "body": [
+          "In pure water, a plant cell takes in water by osmosis. The vacuole swells and presses the cytoplasm against the cell wall, making the cell turgid. The cell wall is strong and stops the cell bursting. An animal cell has no cell wall, so it can swell and burst (lyse).",
+          "In a concentrated sugar or salt solution, water leaves a plant cell by osmosis. The vacuole shrinks and the membrane pulls away from the cell wall. This is plasmolysis, and the cell is flaccid. Animal cells shrink in the same situation."
+        ]
+      },
+      {
+        "heading": "Root hair cells and exam wording",
+        "body": [
+          "Root hair cells absorb minerals such as nitrate ions from soil. When the soil solution is more dilute than the cell, the ions can enter by diffusion. When the soil solution is more concentrated than the cell, the cell must use active transport.",
+          "A full explanation names the process, states the direction of movement relative to the concentration gradient, and states whether energy from respiration is needed. For active transport, also name the carrier proteins in the membrane."
+        ]
+      }
+    ],
+    "examTip": "Always state the gradient direction. \"Moves into the cell\" is not enough: say whether it moves down or against the concentration gradient."
+  },
+  "prove": {
+    "items": [
+      {
+        "id": "cam-p1",
+        "level": "Foundation",
+        "commandWord": "State",
+        "marks": 1,
+        "prompt": "Which statement defines diffusion?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "Net movement of particles from high to low concentration, down a concentration gradient, without energy from respiration.",
+            "correct": true,
+            "why": "Correct. Diffusion is passive net movement down a concentration gradient."
+          },
+          {
+            "text": "Net movement of water from high to low water potential through a partially permeable membrane.",
+            "correct": false,
+            "why": "That is osmosis. Osmosis is a special case involving water and a partially permeable membrane."
+          },
+          {
+            "text": "Movement of particles from low to high concentration, using energy from respiration.",
+            "correct": false,
+            "why": "That is active transport. It moves particles against a concentration gradient and needs ATP."
+          },
+          {
+            "text": "Random movement of particles that only happens in gases.",
+            "correct": false,
+            "why": "Diffusion happens in solutions too, and it is the net movement down a gradient that matters."
+          }
+        ],
+        "points": [
+          "Diffusion is net movement down a concentration gradient.",
+          "Diffusion is passive and needs no energy from respiration."
+        ],
+        "explanation": "Diffusion is the net movement of particles from a region of higher concentration to a region of lower concentration, down a concentration gradient, without energy from respiration.",
+        "reteach": "Diffusion is passive. Particles spread from where there are more of them to where there are fewer. Osmosis is the water-specific case through a partially permeable membrane. Active transport moves particles the other way, against the gradient, using ATP.",
+        "retryQuestion": {
+          "id": "cam-p1-r",
+          "prompt": "A drop of dye spreads through still water until it is evenly mixed. Which explanation best matches diffusion?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "Dye particles move randomly from where they are more concentrated to where they are less concentrated, with no energy input from respiration.",
+              "correct": true,
+              "why": "Correct. This states random movement, the gradient direction and the passive nature of diffusion."
+            },
+            {
+              "text": "Dye particles are pumped from low to high concentration using ATP.",
+              "correct": false,
+              "why": "Pumping against a gradient with ATP describes active transport."
+            },
+            {
+              "text": "Water molecules pull the dye only to the bottom of the beaker.",
+              "correct": false,
+              "why": "Diffusion spreads particles throughout the available space; it is not a one-way downward pull."
+            },
+            {
+              "text": "The dye moves because its particles have no random motion.",
+              "correct": false,
+              "why": "Diffusion depends on the random motion of particles."
+            }
+          ],
+          "explanation": "Dye diffuses down its concentration gradient by random particle motion. No energy from respiration is needed."
+        }
+      },
+      {
+        "id": "cam-p2",
+        "level": "Foundation",
+        "commandWord": "Describe",
+        "marks": 2,
+        "prompt": "A plant cell is placed in pure water. Which row best describes what happens?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "Water enters by osmosis, down a water potential gradient. The cell becomes turgid.",
+            "correct": true,
+            "why": "Correct. Pure water has higher water potential than the cell contents, so water enters. The cell wall resists pressure and the cell becomes turgid."
+          },
+          {
+            "text": "Water leaves by osmosis, up a water potential gradient. The cell becomes plasmolysed.",
+            "correct": false,
+            "why": "Water would leave in a concentrated solution, not in pure water, and osmosis moves water down a water potential gradient."
+          },
+          {
+            "text": "Water enters by active transport. The cell bursts.",
+            "correct": false,
+            "why": "Osmosis is passive, and the plant cell wall stops the cell bursting."
+          },
+          {
+            "text": "Water leaves by diffusion. The cell becomes flaccid.",
+            "correct": false,
+            "why": "Water crosses the membrane by osmosis, and in pure water the net movement is inward."
+          }
+        ],
+        "points": [
+          "Water enters the cell by osmosis.",
+          "Water moves from higher water potential (pure water) to lower water potential (cell contents).",
+          "The plant cell becomes turgid, not burst."
+        ],
+        "explanation": "Pure water has a higher water potential than the cell contents. Water enters the cell by osmosis through the partially permeable membrane. The vacuole presses against the cell wall, so the cell becomes turgid and does not burst.",
+        "reteach": "Compare water potentials first. Pure water is the most dilute, so it has the highest water potential. Water moves by osmosis into the cell. The plant cell wall is strong and resists tension, so the cell becomes firm and turgid instead of bursting.",
+        "retryQuestion": {
+          "id": "cam-p2-r",
+          "prompt": "A plant cell is placed in a concentrated sucrose solution. Which row best describes what happens?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "Water leaves by osmosis, down a water potential gradient. The cell becomes flaccid or plasmolysed.",
+              "correct": true,
+              "why": "Correct. The concentrated solution has lower water potential than the cell, so water leaves and the membrane may pull away from the wall."
+            },
+            {
+              "text": "Water enters by osmosis. The cell becomes turgid.",
+              "correct": false,
+              "why": "Water enters only when the outside solution has a higher water potential than the cell."
+            },
+            {
+              "text": "Sucrose enters by active transport. The cell bursts.",
+              "correct": false,
+              "why": "The question is about water movement, and plant cells do not burst from sucrose entering in this way."
+            },
+            {
+              "text": "Nothing moves because the membrane is fully permeable to sucrose.",
+              "correct": false,
+              "why": "The membrane is partially permeable. Water still moves out, even if sucrose cannot cross easily."
+            }
+          ],
+          "explanation": "In a concentrated solution, the external water potential is lower than the cell's. Water leaves by osmosis, so the cell loses turgor and may become plasmolysed."
+        }
+      },
+      {
+        "id": "cam-p3",
+        "level": "Intermediate",
+        "commandWord": "Explain",
+        "marks": 2,
+        "prompt": "A student investigates osmosis with potato cylinders. Which two features are required for osmosis to happen? Select both.",
+        "kind": "multi",
+        "options": [
+          {
+            "text": "A partially permeable membrane.",
+            "correct": true,
+            "why": "Correct. Osmosis requires a partially permeable membrane that lets water through but restricts many solutes."
+          },
+          {
+            "text": "A water potential gradient across the membrane.",
+            "correct": true,
+            "why": "Correct. Water moves from higher to lower water potential; without a gradient there is no net movement."
+          },
+          {
+            "text": "Energy from respiration to pump water.",
+            "correct": false,
+            "why": "Osmosis is passive and does not use ATP."
+          },
+          {
+            "text": "Carrier proteins to move water against its gradient.",
+            "correct": false,
+            "why": "Carrier proteins and movement against a gradient belong to active transport."
+          }
+        ],
+        "points": [
+          "A partially permeable membrane.",
+          "A water potential gradient across the membrane."
+        ],
+        "explanation": "Osmosis needs a partially permeable membrane and a water potential gradient. Water moves passively from the side with higher water potential to the side with lower water potential.",
+        "reteach": "Osmosis has two requirements: a partially permeable membrane, and a difference in water potential across it. It is passive. Carrier proteins and ATP are features of active transport, not osmosis.",
+        "retryQuestion": {
+          "id": "cam-p3-r",
+          "prompt": "A potato cylinder is placed in distilled water. Which two statements explain why its mass increases? Select both.",
+          "kind": "multi",
+          "options": [
+            {
+              "text": "Distilled water has a higher water potential than the potato cells.",
+              "correct": true,
+              "why": "Correct. This gives a gradient for water to enter the cells."
+            },
+            {
+              "text": "Water enters the cells by osmosis through partially permeable membranes and is stored in the vacuoles.",
+              "correct": true,
+              "why": "Correct. This names the process, the membrane and where the water goes."
+            },
+            {
+              "text": "Water is pumped into the cells by carrier proteins using ATP.",
+              "correct": false,
+              "why": "That describes active transport. Osmosis does not use ATP or carrier pumps."
+            },
+            {
+              "text": "Sucrose leaves the potato cells by diffusion, adding mass to the outside.",
+              "correct": false,
+              "why": "The outside is pure water and solute leaving would not make the cylinder heavier."
+            }
+          ],
+          "explanation": "Distilled water has higher water potential than the potato cells, so water enters by osmosis through the partially permeable membrane and the mass increases."
+        }
+      },
+      {
+        "id": "cam-p4",
+        "level": "Application",
+        "commandWord": "Apply",
+        "marks": 2,
+        "prompt": "Equal potato cylinders are placed in sucrose solutions of different concentrations. A cylinder in 0.5 mol dm⁻³ sucrose loses the most mass, while one in pure water gains mass. Which explanation is best?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "Water leaves the cells in 0.5 mol dm⁻³ sucrose by osmosis because the external water potential is lower. Water enters the cells in pure water because the external water potential is higher.",
+            "correct": true,
+            "why": "Correct. The direction of net water movement follows the water potential gradient in each solution."
+          },
+          {
+            "text": "Water enters the cells in 0.5 mol dm⁻³ sucrose by active transport, and leaves in pure water by diffusion.",
+            "correct": false,
+            "why": "Both directions are reversed, and water movement here is osmosis rather than active transport."
+          },
+          {
+            "text": "The sucrose solution has higher water potential than pure water, so water leaves the cells there.",
+            "correct": false,
+            "why": "A concentrated sucrose solution has lower water potential than pure water, not higher."
+          },
+          {
+            "text": "The potato cells make their own water in strong sucrose, so their mass changes.",
+            "correct": false,
+            "why": "Cells do not make water in this experiment. The mass change comes from water moving across the membrane."
+          }
+        ],
+        "points": [
+          "In concentrated sucrose, external water potential is lower, so water leaves by osmosis and mass falls.",
+          "In pure water, external water potential is higher, so water enters by osmosis and mass rises."
+        ],
+        "explanation": "The more concentrated the sucrose solution, the lower its water potential. Water leaves the potato cells in 0.5 mol dm⁻³ sucrose, so they lose mass. In pure water, the external water potential is higher than inside the cells, so water enters and the cylinders gain mass.",
+        "reteach": "Link concentration to water potential: more concentrated sucrose means lower water potential. Water moves by osmosis from higher to lower water potential. Use that rule for both cylinders instead of memorising \"potato gains\" or \"potato loses\".",
+        "retryQuestion": {
+          "id": "cam-p4-r",
+          "prompt": "A student puts a potato cylinder in a 1.0 mol dm⁻³ sucrose solution for one hour. Its mass decreases by 12%. Which explanation best fits the result?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "The solution has a lower water potential than the potato cells, so water leaves the cells by osmosis through the partially permeable membrane.",
+              "correct": true,
+              "why": "Correct. Net water movement is from higher water potential inside the cells to lower water potential outside."
+            },
+            {
+              "text": "The solution has a higher water potential than the cells, so water enters by osmosis.",
+              "correct": false,
+              "why": "If water entered, the mass would increase, not decrease. A 1.0 mol dm⁻³ sucrose solution has low water potential."
+            },
+            {
+              "text": "Sucrose moves from the solution into the potato cells by osmosis, increasing the mass.",
+              "correct": false,
+              "why": "Osmosis refers to water movement, and the mass decreased."
+            },
+            {
+              "text": "Water is pumped out of the potato cells by active transport, using ATP.",
+              "correct": false,
+              "why": "Water movement in this osmotic experiment is passive; active transport uses carrier proteins to move solutes against gradients."
+            }
+          ],
+          "explanation": "The sucrose solution has lower water potential than the potato cells, so water leaves by osmosis and the cylinder loses mass."
+        }
+      },
+      {
+        "id": "cam-p5",
+        "level": "Exam-style",
+        "commandWord": "Explain",
+        "marks": 3,
+        "prompt": "A marine fish absorbs salt through its gill cells. The salt concentration inside the gill cells is lower than in sea water. Select all statements needed for a full explanation of how salt is absorbed.",
+        "kind": "multi",
+        "options": [
+          {
+            "text": "Salt moves against its concentration gradient, from the lower concentration inside the cell to the higher concentration in sea water.",
+            "correct": true,
+            "why": "Correct. This identifies active transport because the direction is against the gradient."
+          },
+          {
+            "text": "The gill cell supplies energy from respiration, in the form of ATP.",
+            "correct": true,
+            "why": "Correct. Active transport needs energy released by respiration."
+          },
+          {
+            "text": "Carrier proteins in the cell membrane transport the salt ions across the membrane.",
+            "correct": true,
+            "why": "Correct. Carrier proteins are required for active transport."
+          },
+          {
+            "text": "Salt enters passively by diffusion because particles move from high to low concentration.",
+            "correct": false,
+            "why": "Diffusion down a gradient would move salt out of the gill cell, not into it, and diffusion does not supply a route against the gradient."
+          },
+          {
+            "text": "Osmosis supplies the ATP because water moves into the gill cells.",
+            "correct": false,
+            "why": "Osmosis is passive and does not supply ATP. ATP comes from respiration."
+          }
+        ],
+        "points": [
+          "Salt is absorbed against its concentration gradient, so the process is active transport.",
+          "Energy from respiration (ATP) is required.",
+          "Carrier proteins in the membrane carry the ions across."
+        ],
+        "explanation": "The salt is absorbed against its concentration gradient. This is active transport: carrier proteins in the gill cell membrane move the ions across, using energy released by respiration as ATP.",
+        "reteach": "Anytime a substance moves from low to high concentration, say \"against the gradient\" and name active transport. Then add the two pieces the mark scheme needs: carrier proteins in the membrane, and ATP from respiration.",
+        "retryQuestion": {
+          "id": "cam-p5-r",
+          "prompt": "A freshwater plant absorbs nitrate ions from pond water when the concentration inside its root cells is much higher than in the pond. Select all statements needed for a full explanation.",
+          "kind": "multi",
+          "options": [
+            {
+              "text": "Nitrate ions move against their concentration gradient, from lower concentration in the pond to higher concentration in the root cells.",
+              "correct": true,
+              "why": "Correct. Movement from low to high concentration is against the gradient."
+            },
+            {
+              "text": "Root hair cells use ATP from respiration to power the transport.",
+              "correct": true,
+              "why": "Correct. ATP from respiration supplies energy for active transport."
+            },
+            {
+              "text": "Carrier proteins in the root hair cell membrane move the nitrate ions.",
+              "correct": true,
+              "why": "Correct. Carrier proteins are needed for active transport."
+            },
+            {
+              "text": "Nitrate diffuses down its gradient from the pond into the root cells.",
+              "correct": false,
+              "why": "The pond has lower nitrate concentration, so diffusion down the gradient would not move nitrate into cells that already have more."
+            },
+            {
+              "text": "The root cells use osmosis to pump nitrate ions against the gradient.",
+              "correct": false,
+              "why": "Osmosis is the passive movement of water, not the pumping of nitrate ions."
+            }
+          ],
+          "explanation": "This is active transport: nitrate ions move against their concentration gradient, using carrier proteins and ATP from respiration."
+        }
+      }
+    ]
+  },
+  "teach": {
+    "draftPrompt": "Explain how a plant root hair cell absorbs nitrate ions from soil that has a lower nitrate concentration than the cell. Name the process, state the gradient direction, and explain why the cell needs energy. Write your own explanation first.",
+    "draftNotice": "Your explanation is saved as an unmarked draft. OpenMind does not grade free writing. The seal comes only from the checkable questions the pupil asks next.",
+    "probes": [
+      {
+        "id": "cam-t1",
+        "prompt": "The pupil says: \"Osmosis is just diffusion of water.\" Select every statement that must be added to make this precise.",
+        "kind": "multi",
+        "options": [
+          {
+            "text": "Water moves through a partially permeable membrane.",
+            "correct": true,
+            "why": "Correct. Osmosis is defined as movement through a partially permeable membrane."
+          },
+          {
+            "text": "Water moves from higher water potential to lower water potential.",
+            "correct": true,
+            "why": "Correct. This gives the direction of osmosis."
+          },
+          {
+            "text": "Water is pumped against its water potential gradient using ATP.",
+            "correct": false,
+            "why": "Osmosis moves water down a water potential gradient and does not use ATP."
+          },
+          {
+            "text": "Only sugar molecules move, not water.",
+            "correct": false,
+            "why": "Osmosis is about the movement of water, not sugar."
+          }
+        ],
+        "explanation": "Osmosis is the net movement of water from higher to lower water potential through a partially permeable membrane. The key additions are the membrane and the water potential gradient.",
+        "reteach": "Add two details to \"diffusion of water\": which membrane the water crosses, and which way the gradient points. Water goes from higher to lower water potential, passively."
+      },
+      {
+        "id": "cam-t2",
+        "prompt": "A pupil writes: \"Diffusion and active transport both move substances into cells, so they are the same.\" Which reply is the best correction?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "Active transport moves a substance against its concentration gradient and uses ATP and carrier proteins. Diffusion is passive and moves particles down the gradient.",
+            "correct": true,
+            "why": "Correct. It distinguishes both the gradient direction and the energy requirement."
+          },
+          {
+            "text": "They are the same, but active transport is simply faster.",
+            "correct": false,
+            "why": "Speed is not the defining difference, and the two processes move substances differently."
+          },
+          {
+            "text": "Diffusion needs ATP, while active transport does not.",
+            "correct": false,
+            "why": "This reverses the energy requirements: diffusion is passive and active transport needs ATP."
+          },
+          {
+            "text": "Active transport moves only water, while diffusion moves only gases.",
+            "correct": false,
+            "why": "Active transport moves substances such as ions, and diffusion happens in liquids as well as gases."
+          }
+        ],
+        "explanation": "Diffusion is passive movement down a concentration gradient. Active transport moves substances against their gradient using carrier proteins and ATP.",
+        "reteach": "Use three tests: which way relative to the gradient, is ATP needed, and are carrier proteins involved? Diffusion: down, no ATP. Active transport: against, ATP, carrier proteins."
+      }
+    ]
+  },
+  "defend": {
+    "claim": "A plant cell placed in pure water swells but does not burst, while an animal cell in pure water can burst. Explain the difference using osmosis, and say why active transport is not responsible.",
+    "descriptors": [
+      {
+        "id": "cam-d1",
+        "label": "Names movement and gradient",
+        "text": "States that water enters by osmosis, from higher water potential (pure water) to lower water potential (cell contents)."
+      },
+      {
+        "id": "cam-d2",
+        "label": "Uses cell structures",
+        "text": "Names the partially permeable membrane and explains that the plant cell wall resists tension, whereas an animal cell has no cell wall."
+      },
+      {
+        "id": "cam-d3",
+        "label": "Separates passive and active",
+        "text": "States that osmosis is passive and does not need ATP; active transport is a different process used to move substances against a gradient."
+      },
+      {
+        "id": "cam-d4",
+        "label": "Uses evidence precisely",
+        "text": "Selects statements supported by the evidence and rejects claims that contradict the definition of osmosis."
+      }
+    ],
+    "rounds": [
+      {
+        "id": "cam-r1",
+        "opponent": "Scripted pupil",
+        "objection": "\"The plant cell swells because it pumps water in with active transport. That is why it needs energy.\"",
+        "task": "Choose the statements that correctly defend the explanation. Select every statement that should be included.",
+        "kind": "multi",
+        "prompt": "Which statements best respond to the pupil's objection?",
+        "options": [
+          {
+            "text": "Water enters by osmosis, which is passive, so the cell does not use ATP to take in water.",
+            "correct": true,
+            "why": "Correct. This directly corrects the claim that water is pumped in by active transport."
+          },
+          {
+            "text": "Pure water has higher water potential than the cell contents, so water moves down the gradient through the partially permeable membrane.",
+            "correct": true,
+            "why": "Correct. This gives the correct direction and the membrane for osmosis."
+          },
+          {
+            "text": "Active transport pumps water into the cell using ATP.",
+            "correct": false,
+            "why": "Active transport uses carrier proteins and ATP to move substances against gradients; the water here enters passively by osmosis."
+          },
+          {
+            "text": "The cell wall pumps water inward to make the cell turgid.",
+            "correct": false,
+            "why": "The cell wall is a structural barrier that resists pressure; it does not pump water."
+          }
+        ],
+        "explanation": "Osmosis is passive. Water enters down its water potential gradient through the partially permeable membrane, so no ATP is used for this water movement.",
+        "reteach": "Osmosis is passive: no ATP. Active transport is for substances moving against a gradient, with carrier proteins. Water entering a turgid plant cell is osmosis.",
+        "descriptorIds": ["cam-d1", "cam-d3"]
+      },
+      {
+        "id": "cam-r2",
+        "opponent": "Scripted pupil",
+        "objection": "\"Both cells should burst because water keeps entering. The plant cell only survives because its membrane becomes impermeable.\"",
+        "task": "Choose the two statements that accurately explain why the plant cell does not burst.",
+        "kind": "multi",
+        "prompt": "Which statements correct the pupil's objection?",
+        "options": [
+          {
+            "text": "The plant cell wall is strong and resists tension, so the cell presses against it and becomes turgid rather than bursting.",
+            "correct": true,
+            "why": "Correct. The cell wall provides the mechanical limit that prevents bursting."
+          },
+          {
+            "text": "An animal cell has no cell wall, so in pure water it can swell and burst (lyse).",
+            "correct": true,
+            "why": "Correct. This explains the contrast in the claim."
+          },
+          {
+            "text": "The plant cell membrane becomes fully impermeable, so water stops entering immediately.",
+            "correct": false,
+            "why": "The membrane stays partially permeable. Net entry slows as the cell's water potential rises and turgor pressure builds."
+          },
+          {
+            "text": "Animal cells have a strong wall that stops them bursting.",
+            "correct": false,
+            "why": "Animal cells do not have a cell wall; that is why they can lyse in pure water."
+          }
+        ],
+        "explanation": "The plant cell wall resists tension, so the turgid cell does not burst. An animal cell lacks a cell wall and can lyse when too much water enters by osmosis.",
+        "reteach": "Focus on the wall. A plant cell wall is strong and resists pressure; the membrane stays partially permeable. An animal cell has no wall, so it can swell and burst.",
+        "descriptorIds": ["cam-d2"]
+      },
+      {
+        "id": "cam-r3",
+        "opponent": "Scripted pupil",
+        "objection": "\"The plant cell also keeps taking in nitrate by diffusion, so it never needs energy. Active transport is not involved in anything here.\"",
+        "task": "Choose the strongest response. The evidence is the potato data figure: water shifts across potato cells with no ATP supply.",
+        "kind": "choice",
+        "prompt": "Which reply is the strongest evidence-based correction?",
+        "options": [
+          {
+            "text": "The swelling here is osmosis, which is passive. Active transport is a different process: it moves ions against a gradient using carrier proteins and ATP. If nitrate is absorbed against its gradient, active transport and energy are needed.",
+            "correct": true,
+            "why": "Correct. It separates the two processes and keeps the conclusion tied to the gradient."
+          },
+          {
+            "text": "Diffusion can move nitrate against its gradient if the cell wall helps.",
+            "correct": false,
+            "why": "Diffusion moves particles down their concentration gradient; the cell wall does not reverse that."
+          },
+          {
+            "text": "Nitrate enters by osmosis because it is dissolved in water.",
+            "correct": false,
+            "why": "Osmosis describes water movement, not nitrate ions crossing the membrane."
+          },
+          {
+            "text": "Respiration is never involved in moving ions across membranes.",
+            "correct": false,
+            "why": "Respiration supplies ATP for active transport, so this statement is false."
+          }
+        ],
+        "explanation": "Water entering the plant cell is passive osmosis. Active transport is only needed when ions move against their gradient, and then it requires ATP from respiration and carrier proteins.",
+        "reteach": "Do not let one passive example erase active transport. Water enters by osmosis (passive). Ions moving from low to high concentration need carrier proteins and ATP (active transport).",
+        "descriptorIds": ["cam-d1", "cam-d3", "cam-d4"]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "Cambridge IGCSE Biology 0610 syllabus page",
+      "publisher": "Cambridge International",
+      "url": "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-biology-0610/",
+      "note": "Syllabus page for 0610; this topic follows the 2026–2028 Topic 3 statements 3.1–3.3."
+    }
+  ]
+}

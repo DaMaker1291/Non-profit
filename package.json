@@ -51,6 +51,7 @@
     "verify:zoom": "node scripts/lesson-zoom-check.mjs",
     "verify:translated-audio": "node scripts/translated-audio-player-check.mjs",
     "verify:multilingual": "node scripts/multilingual-check.mjs",
+    "verify:five-stage": "node scripts/five-stage-check.mjs",
     "assessment:check": "node scripts/assessment-blueprint-check.mjs",
     "assessment:audit": "node scripts/assessment-blueprint-check.mjs --write",
     "assessment:self-test": "node scripts/assessment-blueprint-check.mjs --self-test",

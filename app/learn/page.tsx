@@ -93,6 +93,9 @@ export default function LearnIndexPage() {
         <div className="page-title-row">
           <h1>{t("nav.subjects")}</h1>
           <span className="actions" style={{ margin: 0 }}>
+            <Link href="/method" className="btn small">
+              {t("method.eyebrow")} →
+            </Link>
             <Link href="/subjects" className="btn ghost small">
               {t("atlas.title")} →
             </Link>

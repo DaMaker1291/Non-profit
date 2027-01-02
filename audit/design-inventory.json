@@ -1,7 +1,7 @@
 {
   "version": 1,
   "standard": "docs/DESIGN_QUALITY.md",
-  "updated": "2026-12-16",
+  "updated": "2027-01-02",
   "lastFullAudit": null,
   "auditCadenceDays": 30,
   "firstAuditDueBy": "2027-01-06",
@@ -671,6 +671,50 @@
         "screenshots/design/class-test-768.png",
         "screenshots/design/class-test-1024.png",
         "screenshots/design/class-test-1440.png"
+      ]
+    },
+    {
+      "route": "/method",
+      "file": "app/method/page.tsx",
+      "screen": "Five-stage method",
+      "surface": "public",
+      "grandfathered": false,
+      "status": "reviewed",
+      "reviewedAt": "2027-01-02",
+      "reviewedBy": "Buffy",
+      "method": "browser",
+      "viewports": [
+        320,
+        375,
+        430,
+        768,
+        1024,
+        1440
+      ],
+      "states": [
+        "default",
+        "focus",
+        "error",
+        "offline",
+        "success"
+      ],
+      "accessibility": [
+        "keyboard",
+        "focus-visible",
+        "contrast",
+        "labels",
+        "reflow",
+        "touch-targets",
+        "reduced-motion",
+        "diagram-alternative"
+      ],
+      "evidence": [
+        "screenshots/design/method-320.png",
+        "screenshots/design/method-375.png",
+        "screenshots/design/method-430.png",
+        "screenshots/design/method-768.png",
+        "screenshots/design/method-1024.png",
+        "screenshots/design/method-1440.png"
       ]
     }
   ]

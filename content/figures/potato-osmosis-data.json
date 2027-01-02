@@ -1,0 +1,15 @@
+{
+  "schema": "openmind.figure/1.0",
+  "id": "potato-osmosis-data",
+  "title": "Potato cylinders in sucrose solutions",
+  "caption": "Equal potato cylinders were left for one hour in sucrose solutions at 20 °C; percentage change in mass was measured.",
+  "attribution": "OpenMind authored teaching figure for Cambridge IGCSE Biology 0610 Topic 3.",
+  "columns": ["Sucrose concentration / mol dm⁻³", "Change in mass (%)", "Cell state described in the model"],
+  "rows": [
+    ["0.0", "+6.2", "Turgid"],
+    ["0.2", "+2.1", "Turgid"],
+    ["0.4", "-1.0", "Flaccid"],
+    ["0.6", "-4.3", "Flaccid"],
+    ["0.8", "-8.0", "Plasmolysed"]
+  ]
+}

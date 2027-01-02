@@ -1,0 +1,603 @@
+{
+  "schema": "openmind.topic/1.0",
+  "id": "ngss-hs-ls1-5-photosynthesis",
+  "curriculumId": "ngss-hs-ls1-5",
+  "title": "Photosynthesis: matter and energy",
+  "version": "2026.1",
+  "sourceRef": "NGSS HS-LS1-5: Use a model to illustrate how photosynthesis transforms light energy into stored chemical energy",
+  "figureId": "leaf-starch-data",
+  "claim": "Photosynthesis uses light energy to rearrange carbon dioxide and water into glucose and oxygen. Light energy is transformed into chemical energy stored in glucose; matter is conserved, not created.",
+  "learn": {
+    "sections": [
+      {
+        "heading": "What goes in and what comes out",
+        "body": [
+          "Photosynthesis takes place mainly in the leaves, inside chloroplasts that contain chlorophyll. Chlorophyll absorbs light energy. The overall word equation is: carbon dioxide + water → glucose + oxygen, in the presence of light and chlorophyll.",
+          "Carbon dioxide enters the leaf from the air through stomata. Water enters the roots from the soil and travels up to the leaf in the xylem. Oxygen leaves the leaf as a by-product. Glucose is used for respiration, converted to starch for storage, or used to make cellulose and other materials for growth. It is not taken in from the soil as food."
+        ]
+      },
+      {
+        "heading": "Matter and energy are different",
+        "body": [
+          "Matter is conserved. The atoms in carbon dioxide and water are rearranged to form glucose and oxygen; they are not created or destroyed. The carbon in glucose comes from carbon dioxide. Most of a plant's new dry mass therefore comes from carbon dioxide in the air, not from soil minerals.",
+          "Energy is transformed, not created. Light energy absorbed by chlorophyll is converted into chemical energy stored in the bonds of glucose. That stored chemical energy can later be released by respiration for growth, transport and other life processes.",
+          "A model should show this difference: matter arrows connect carbon dioxide and water to glucose and oxygen, while an energy arrow shows light energy becoming stored chemical energy."
+        ]
+      },
+      {
+        "heading": "Limiting factors and evidence",
+        "body": [
+          "The rate of photosynthesis can be limited by light intensity, carbon dioxide concentration or temperature. When a graph levels off as light intensity increases, another factor has become limiting. Adding more light then has little or no further effect.",
+          "Iodine solution tests for starch. A destarched leaf kept in the dark does not turn blue-black with iodine because no new glucose was made and stored as starch. A destarched leaf kept in bright light with carbon dioxide and water turns blue-black, showing that starch was made."
+        ]
+      }
+    ],
+    "examTip": "Do not write \"plants make energy\". Write \"light energy is transformed into chemical energy stored in glucose\". Label inputs and outputs as matter, and label light separately as energy."
+  },
+  "prove": {
+    "items": [
+      {
+        "id": "ngss-p1",
+        "level": "Foundation",
+        "commandWord": "Describe",
+        "marks": 1,
+        "prompt": "Which statement best describes the overall purpose of photosynthesis in plants?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "Use light energy to convert carbon dioxide and water into glucose, a stored-energy sugar, and oxygen.",
+            "correct": true,
+            "why": "Correct. This names the inputs, the energy source and the stored-energy product."
+          },
+          {
+            "text": "Release energy from glucose by combining it with oxygen.",
+            "correct": false,
+            "why": "That describes respiration. Photosynthesis stores energy in glucose; respiration releases it."
+          },
+          {
+            "text": "Absorb oxygen and release carbon dioxide to make ATP.",
+            "correct": false,
+            "why": "These are respiration-type inputs and outputs, not photosynthesis."
+          },
+          {
+            "text": "Move water from roots to leaves without changing energy.",
+            "correct": false,
+            "why": "Water transport is not photosynthesis, which transforms light energy into stored chemical energy."
+          }
+        ],
+        "points": [
+          "Photosynthesis uses light energy.",
+          "Carbon dioxide and water are inputs.",
+          "Glucose is the stored-energy sugar, and oxygen is released."
+        ],
+        "explanation": "Photosynthesis uses light energy to convert carbon dioxide and water into glucose and oxygen. The glucose stores chemical energy.",
+        "reteach": "Use the word equation: carbon dioxide + water → glucose + oxygen, in the presence of light and chlorophyll. Light supplies energy. Glucose stores that energy. Oxygen is released as a by-product.",
+        "retryQuestion": {
+          "id": "ngss-p1-r",
+          "prompt": "A plant makes glucose using light, carbon dioxide and water. Which statement identifies the energy change?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "Light energy is transformed into chemical energy stored in glucose.",
+              "correct": true,
+              "why": "Correct. Energy is transformed, not created, and the stored chemical energy is in glucose."
+            },
+            {
+              "text": "Chemical energy in glucose is transformed into light energy.",
+              "correct": false,
+              "why": "That is the reverse direction and does not describe photosynthesis."
+            },
+            {
+              "text": "Heat energy is stored in oxygen.",
+              "correct": false,
+              "why": "Oxygen is a by-product; the stored chemical energy is in glucose."
+            },
+            {
+              "text": "No energy change happens; only matter is rearranged.",
+              "correct": false,
+              "why": "Photosynthesis also transforms light energy into stored chemical energy."
+            }
+          ],
+          "explanation": "Photosynthesis transforms light energy into chemical energy stored in glucose. Energy is transformed, not created."
+        }
+      },
+      {
+        "id": "ngss-p2",
+        "level": "Foundation",
+        "commandWord": "Identify",
+        "marks": 2,
+        "prompt": "Select all inputs to photosynthesis.",
+        "kind": "multi",
+        "options": [
+          {
+            "text": "Carbon dioxide",
+            "correct": true,
+            "why": "Correct. Carbon dioxide from the air supplies carbon and oxygen atoms."
+          },
+          {
+            "text": "Water",
+            "correct": true,
+            "why": "Correct. Water from the soil supplies hydrogen and some oxygen atoms."
+          },
+          {
+            "text": "Light energy",
+            "correct": true,
+            "why": "Correct. Light energy is an energy input, not matter, and is absorbed by chlorophyll."
+          },
+          {
+            "text": "Oxygen",
+            "correct": false,
+            "why": "Oxygen is an output of photosynthesis, not an input."
+          },
+          {
+            "text": "Glucose",
+            "correct": false,
+            "why": "Glucose is an output and is made by photosynthesis, not taken in as an input."
+          }
+        ],
+        "points": [
+          "Matter inputs: carbon dioxide and water.",
+          "Energy input: light energy.",
+          "Oxygen and glucose are outputs, not inputs."
+        ],
+        "explanation": "The inputs are carbon dioxide, water and light energy. Carbon dioxide and water are matter inputs; light is the energy input. Glucose and oxygen are outputs.",
+        "reteach": "Separate matter from energy. Matter inputs are carbon dioxide and water. The energy input is light. Outputs are glucose and oxygen. If you list oxygen as an input, you have reversed photosynthesis and respiration.",
+        "retryQuestion": {
+          "id": "ngss-p2-r",
+          "prompt": "Select all outputs of photosynthesis.",
+          "kind": "multi",
+          "options": [
+            {
+              "text": "Glucose",
+              "correct": true,
+              "why": "Correct. Glucose is a product and stores chemical energy."
+            },
+            {
+              "text": "Oxygen",
+              "correct": true,
+              "why": "Correct. Oxygen is released as a by-product of photosynthesis."
+            },
+            {
+              "text": "Carbon dioxide",
+              "correct": false,
+              "why": "Carbon dioxide is an input to photosynthesis, not an output."
+            },
+            {
+              "text": "Water",
+              "correct": false,
+              "why": "Water is an input in the overall equation for photosynthesis."
+            },
+            {
+              "text": "Light energy",
+              "correct": false,
+              "why": "Light is an energy input that is absorbed, not an output substance."
+            }
+          ],
+          "explanation": "The outputs of photosynthesis are glucose and oxygen. Carbon dioxide, water and light are inputs."
+        }
+      },
+      {
+        "id": "ngss-p3",
+        "level": "Intermediate",
+        "commandWord": "Explain",
+        "marks": 2,
+        "prompt": "A leaf is kept in bright light with plenty of carbon dioxide and water. As light intensity rises, the rate of photosynthesis increases and then levels off. Which explanation is best?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "Another factor, such as carbon dioxide concentration or temperature, has become limiting.",
+            "correct": true,
+            "why": "Correct. When the light curve plateaus, increasing light no longer helps, so a different factor limits the rate."
+          },
+          {
+            "text": "Photosynthesis has stopped because no more ATP can be made.",
+            "correct": false,
+            "why": "A plateau means the rate is steady, not zero, and ATP is not a direct input listed in the overall equation."
+          },
+          {
+            "text": "Light is no longer being absorbed by chlorophyll.",
+            "correct": false,
+            "why": "If light absorption had stopped, adding more light would not have increased the rate before the plateau."
+          },
+          {
+            "text": "The plant has run out of oxygen to use as an input.",
+            "correct": false,
+            "why": "Oxygen is an output of photosynthesis, not an input."
+          }
+        ],
+        "points": [
+          "At the plateau, more light does not increase the rate.",
+          "A different factor, such as carbon dioxide concentration or temperature, is limiting."
+        ],
+        "explanation": "On the plateau, increasing light intensity has no further effect, so light is no longer the limiting factor. Carbon dioxide concentration or temperature has become limiting.",
+        "reteach": "Limiting factors are like a chain: the slowest step sets the rate. Adding more of a factor only helps until another factor becomes the bottleneck. When the light graph plateaus, name carbon dioxide concentration or temperature.",
+        "retryQuestion": {
+          "id": "ngss-p3-r",
+          "prompt": "A greenhouse grower increases the carbon dioxide concentration. The photosynthesis rate rises and then levels off. Which factor most likely limits the rate on the plateau?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "Another factor such as light intensity or temperature.",
+              "correct": true,
+              "why": "Correct. Once extra carbon dioxide stops helping, a different factor is limiting."
+            },
+            {
+              "text": "Carbon dioxide alone, because adding more carbon dioxide no longer changes the rate.",
+              "correct": false,
+              "why": "If carbon dioxide were still limiting, adding more would increase the rate. At the plateau, another factor is limiting."
+            },
+            {
+              "text": "Oxygen, because it is the only input.",
+              "correct": false,
+              "why": "Oxygen is an output, and there are several inputs to photosynthesis."
+            },
+            {
+              "text": "Water, because photosynthesis does not need carbon dioxide.",
+              "correct": false,
+              "why": "Carbon dioxide is an input. Water may also be limiting, but this choice makes a false claim."
+            }
+          ],
+          "explanation": "At the plateau, extra carbon dioxide no longer increases the rate, so light intensity or temperature has become limiting."
+        }
+      },
+      {
+        "id": "ngss-p4",
+        "level": "Application",
+        "commandWord": "Apply",
+        "marks": 2,
+        "prompt": "A destarched plant is kept in darkness for 6 hours. A leaf is then tested with iodine solution. Which result is expected, and why?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "The iodine stays brown-yellow. Photosynthesis stopped in darkness, so no glucose was made and stored as starch.",
+            "correct": true,
+            "why": "Correct. Iodine turns blue-black only when starch is present, and darkness prevents new starch formation."
+          },
+          {
+            "text": "The iodine turns blue-black because respiration makes glucose from oxygen in the dark.",
+            "correct": false,
+            "why": "Respiration releases energy; in darkness it does not make new glucose for starch storage at a detectable net gain."
+          },
+          {
+            "text": "The iodine turns blue-black because plants photosynthesise faster in darkness.",
+            "correct": false,
+            "why": "Photosynthesis requires light, so it does not run faster in darkness."
+          },
+          {
+            "text": "No conclusion is possible because iodine tests for protein.",
+            "correct": false,
+            "why": "Iodine solution tests for starch, so the result is informative."
+          }
+        ],
+        "points": [
+          "Iodine turns blue-black in the presence of starch.",
+          "Photosynthesis needs light, so darkness stops new starch storage.",
+          "A destarched plant kept in darkness gives a negative iodine result, so iodine stays brown-yellow."
+        ],
+        "explanation": "In darkness, photosynthesis cannot make new glucose, so no new starch is stored. The iodine stays brown-yellow, which is a negative result for starch.",
+        "reteach": "The iodine test detects starch by turning blue-black. A destarched plant has no stored starch to begin with. Without light, it cannot make glucose and store it as starch, so the iodine stays brown-yellow.",
+        "retryQuestion": {
+          "id": "ngss-p4-r",
+          "prompt": "A destarched plant is kept in bright light for 6 hours with carbon dioxide and water. Its leaf turns blue-black with iodine. What does this show?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "Photosynthesis made glucose, which was stored as starch in the leaf.",
+              "correct": true,
+              "why": "Correct. The plant started destarched, so new starch must have been made during the experiment."
+            },
+            {
+              "text": "Respiration made starch from oxygen in the light.",
+              "correct": false,
+              "why": "Starch is formed from glucose made in photosynthesis, not from oxygen by respiration."
+            },
+            {
+              "text": "The plant absorbed starch from the soil through its roots.",
+              "correct": false,
+              "why": "Plants make their own glucose and do not absorb starch as food from the soil."
+            },
+            {
+              "text": "Starch was already in the leaf because the plant was destarched.",
+              "correct": false,
+              "why": "Destarching removes stored starch before the experiment, so this contradicts the starting condition."
+            }
+          ],
+          "explanation": "The leaf started without starch and ended with starch that turned iodine blue-black. The starch was made from glucose produced during photosynthesis in the light."
+        }
+      },
+      {
+        "id": "ngss-p5",
+        "level": "Exam-style",
+        "commandWord": "Use a model",
+        "marks": 3,
+        "prompt": "Which statements correctly describe the flow of matter and energy in a model of photosynthesis? Select all that apply.",
+        "kind": "multi",
+        "options": [
+          {
+            "text": "Carbon dioxide and water supply the atoms that are rearranged into glucose and oxygen.",
+            "correct": true,
+            "why": "Correct. Matter is conserved; atoms are rearranged, not created or destroyed."
+          },
+          {
+            "text": "Light energy absorbed by chlorophyll is transformed into chemical energy stored in glucose.",
+            "correct": true,
+            "why": "Correct. This is the energy change required by the model."
+          },
+          {
+            "text": "The chemical energy in glucose can later be released by respiration for growth and other life processes.",
+            "correct": true,
+            "why": "Correct. The stored chemical energy is useful later, so photosynthesis stores energy for the plant."
+          },
+          {
+            "text": "Light energy is destroyed when it is converted into glucose.",
+            "correct": false,
+            "why": "Energy is transformed from one form to another, not destroyed."
+          },
+          {
+            "text": "Carbon dioxide is converted directly into oxygen energy.",
+            "correct": false,
+            "why": "Oxygen is a substance (matter), not a form of energy, and carbon dioxide does not turn into energy."
+          },
+          {
+            "text": "Mass is lost when carbon dioxide and water become glucose and oxygen.",
+            "correct": false,
+            "why": "Atoms are conserved in the overall reaction, so mass is not lost."
+          }
+        ],
+        "points": [
+          "Matter inputs (carbon dioxide and water) are rearranged into glucose and oxygen.",
+          "Light energy is transformed into chemical energy stored in glucose.",
+          "Stored chemical energy can later be released by respiration; energy and mass are conserved."
+        ],
+        "explanation": "A correct model shows matter being rearranged and energy being transformed. Carbon dioxide and water supply atoms for glucose and oxygen. Light energy becomes chemical energy stored in glucose, which respiration can later release.",
+        "reteach": "Label two separate flows. Matter: carbon dioxide + water → glucose + oxygen, with atoms rearranged and conserved. Energy: light → chemical energy stored in glucose. Never say energy or mass is created or destroyed.",
+        "retryQuestion": {
+          "id": "ngss-p5-r",
+          "prompt": "A plant grows in a sealed transparent chamber with light, carbon dioxide, water and soil minerals. Where does most of the carbon in the plant's new dry mass come from?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "From carbon dioxide in the air: its carbon becomes part of glucose and other organic molecules.",
+              "correct": true,
+              "why": "Correct. Photosynthesis fixes carbon from carbon dioxide into organic molecules, which make up most dry mass."
+            },
+            {
+              "text": "Mostly from soil minerals absorbed by the roots.",
+              "correct": false,
+              "why": "Soil minerals are needed but contribute a small fraction of dry mass compared with carbon from carbon dioxide."
+            },
+            {
+              "text": "Mostly from water, because water is the main mass input.",
+              "correct": false,
+              "why": "Water supplies hydrogen and oxygen, but the carbon in organic dry mass must come from carbon dioxide."
+            },
+            {
+              "text": "From light, because light energy has mass that becomes glucose.",
+              "correct": false,
+              "why": "Light is energy, not matter. It has no mass that becomes glucose."
+            }
+          ],
+          "explanation": "Most of the carbon in a plant's dry mass comes from carbon dioxide in the air. Photosynthesis fixes that carbon into glucose and other organic molecules, while soil minerals contribute only a small part."
+        }
+      }
+    ]
+  },
+  "teach": {
+    "draftPrompt": "A classmate says: \"Plants get their food from the soil, and they make energy during photosynthesis.\" Write an explanation that corrects both mistakes using a model of matter and energy. Write your own explanation first.",
+    "draftNotice": "Your explanation is saved as an unmarked draft. OpenMind does not grade free writing. The seal comes only from the checkable questions the pupil asks next.",
+    "probes": [
+      {
+        "id": "ngss-t1",
+        "prompt": "The pupil asks: \"So where do a plant's food and new mass come from?\" Select every statement that is correct.",
+        "kind": "multi",
+        "options": [
+          {
+            "text": "Inputs to photosynthesis include carbon dioxide, water and light energy.",
+            "correct": true,
+            "why": "Correct. Carbon dioxide and water are matter inputs; light is the energy input."
+          },
+          {
+            "text": "Outputs include glucose, which stores chemical energy, and oxygen.",
+            "correct": true,
+            "why": "Correct. Glucose is the stored-energy product and oxygen is released."
+          },
+          {
+            "text": "Matter is rearranged during photosynthesis, not created or destroyed.",
+            "correct": true,
+            "why": "Correct. Atoms from carbon dioxide and water end up in glucose and oxygen."
+          },
+          {
+            "text": "Plants absorb glucose from the soil as food.",
+            "correct": false,
+            "why": "Plants make glucose by photosynthesis; they absorb water and minerals, not glucose food, from soil."
+          },
+          {
+            "text": "Light energy is changed into matter.",
+            "correct": false,
+            "why": "Light energy is transformed into chemical energy stored in glucose; it does not become matter."
+          },
+          {
+            "text": "Oxygen is an input used to make glucose.",
+            "correct": false,
+            "why": "Oxygen is an output of photosynthesis. It is an input for respiration."
+          }
+        ],
+        "explanation": "Carbon dioxide, water and light are inputs. Glucose and oxygen are outputs. Matter is rearranged, and light energy becomes chemical energy stored in glucose.",
+        "reteach": "Keep matter and energy in separate columns. Matter in: carbon dioxide, water. Energy in: light. Matter out: glucose, oxygen, with atoms conserved. Plants do not take in glucose food from soil."
+      },
+      {
+        "id": "ngss-t2",
+        "prompt": "A pupil writes: \"Photosynthesis makes energy.\" Which correction is most precise?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "It transforms light energy into chemical energy stored in glucose; energy is not created.",
+            "correct": true,
+            "why": "Correct. It names the energy transformation and corrects the creation claim."
+          },
+          {
+            "text": "It creates new energy from carbon dioxide.",
+            "correct": false,
+            "why": "Carbon dioxide is matter. Energy is transformed, not created from matter."
+          },
+          {
+            "text": "It turns glucose into light energy.",
+            "correct": false,
+            "why": "That reverses the energy change: photosynthesis stores energy in glucose."
+          },
+          {
+            "text": "It stores heat energy in oxygen.",
+            "correct": false,
+            "why": "The stored chemical energy is in glucose, not heat energy in oxygen."
+          }
+        ],
+        "explanation": "Photosynthesis transforms light energy into chemical energy stored in glucose. It does not create energy, and oxygen is not the stored-energy product.",
+        "reteach": "Energy is never created or destroyed; it changes form. In photosynthesis, light energy changes into chemical energy stored in glucose. Do not say \"makes energy\"."
+      }
+    ]
+  },
+  "defend": {
+    "claim": "Use a model of photosynthesis to explain and defend this statement: most of a plant's new dry mass comes from carbon dioxide in the air, and light energy is stored as chemical energy rather than turned into matter.",
+    "descriptors": [
+      {
+        "id": "ngss-d1",
+        "label": "Tracks inputs and outputs",
+        "text": "Names carbon dioxide and water as matter inputs, light as an energy input, and glucose and oxygen as outputs."
+      },
+      {
+        "id": "ngss-d2",
+        "label": "Conserves matter",
+        "text": "Explains that atoms are rearranged and that the carbon in new plant dry mass comes mostly from carbon dioxide."
+      },
+      {
+        "id": "ngss-d3",
+        "label": "Transforms energy",
+        "text": "States that light energy becomes chemical energy stored in glucose; energy is not created or destroyed."
+      },
+      {
+        "id": "ngss-d4",
+        "label": "Uses a model or evidence",
+        "text": "Labels matter arrows and energy arrows correctly and uses iodine or growth data to support the claim."
+      }
+    ],
+    "rounds": [
+      {
+        "id": "ngss-r1",
+        "opponent": "Scripted pupil",
+        "objection": "\"Plants get their food from soil minerals, just as animals get food by eating. Roots absorb food from soil.\"",
+        "task": "Choose the strongest evidence-based response.",
+        "kind": "choice",
+        "prompt": "Which reply best corrects the pupil?",
+        "options": [
+          {
+            "text": "Plants make glucose from carbon dioxide and water using light energy. Soil supplies water and some minerals, but not the main food or most of the dry mass.",
+            "correct": true,
+            "why": "Correct. This names what plants actually make and what soil actually supplies."
+          },
+          {
+            "text": "Plants eat soil minerals and turn them directly into glucose.",
+            "correct": false,
+            "why": "Minerals are not turned directly into glucose; glucose is made from carbon dioxide and water."
+          },
+          {
+            "text": "Plants get food from oxygen and release carbon dioxide.",
+            "correct": false,
+            "why": "That describes respiration inputs and outputs, not photosynthesis."
+          },
+          {
+            "text": "Plants absorb glucose from the air through their leaves.",
+            "correct": false,
+            "why": "Plants make glucose; they do not absorb glucose as food from the air."
+          }
+        ],
+        "explanation": "Plants are autotrophs. They make glucose from carbon dioxide and water using light energy. Soil supplies water and minerals, but not glucose food or most of the plant's dry mass.",
+        "reteach": "Soil is not the plant's food store. Roots take in water and minerals. Leaves take in carbon dioxide, and chlorophyll absorbs light. The plant makes glucose from carbon dioxide and water. That glucose is its food source.",
+        "descriptorIds": ["ngss-d1", "ngss-d2"]
+      },
+      {
+        "id": "ngss-r2",
+        "opponent": "Scripted pupil",
+        "objection": "\"The model CO₂ + H₂O + light → glucose + O₂ is fine, but light must have mass that becomes part of the glucose.\"",
+        "task": "Select every statement that correctly evaluates the model.",
+        "kind": "multi",
+        "prompt": "Which statements are accurate?",
+        "options": [
+          {
+            "text": "The equation correctly shows the overall matter inputs and outputs.",
+            "correct": true,
+            "why": "Correct. Carbon dioxide and water are matter inputs; glucose and oxygen are outputs."
+          },
+          {
+            "text": "Light should be labelled as an energy input, not as a matter input.",
+            "correct": true,
+            "why": "Correct. Light carries energy; it does not supply atoms or mass to glucose."
+          },
+          {
+            "text": "The matter arrows show atoms being rearranged, while mass is conserved.",
+            "correct": true,
+            "why": "Correct. The atoms are the same before and after; they are just in different molecules."
+          },
+          {
+            "text": "Light has mass that becomes part of the glucose molecule.",
+            "correct": false,
+            "why": "Light is electromagnetic energy. It has no rest mass that becomes glucose atoms."
+          },
+          {
+            "text": "Oxygen is an input for photosynthesis in this model.",
+            "correct": false,
+            "why": "Oxygen appears on the product side, so it is an output."
+          },
+          {
+            "text": "The model is wrong because plants also take in glucose from the soil.",
+            "correct": false,
+            "why": "Plants do not take in glucose food from the soil, so this is not a correction to the model."
+          }
+        ],
+        "explanation": "The model shows matter inputs and outputs correctly. Light belongs on the energy side, not as matter. Atoms are rearranged and conserved, so light does not add mass to glucose.",
+        "reteach": "Use two kinds of arrows. Matter arrows show carbon dioxide and water becoming glucose and oxygen, with atoms conserved. A separate energy arrow shows light energy becoming chemical energy in glucose. Light is not a substance.",
+        "descriptorIds": ["ngss-d1", "ngss-d2", "ngss-d3"]
+      },
+      {
+        "id": "ngss-r3",
+        "opponent": "Scripted pupil",
+        "objection": "\"A plant gains 10 g of dry mass in a month. That must have come from soil minerals taken in by the roots, because roots are the organs that absorb matter.\"",
+        "task": "Use the leaf-starch data figure and the matter model as evidence. Choose the strongest response.",
+        "kind": "choice",
+        "prompt": "Which reply best defends the claim?",
+        "options": [
+          {
+            "text": "The new dry mass is mostly carbon, which comes from carbon dioxide in the air. Water and soil minerals from the roots are inputs, but minerals add only a small part of the mass; the starch data show the leaf makes stored organic matter in light.",
+            "correct": true,
+            "why": "Correct. It explains the main carbon source and uses the evidence without overclaiming that minerals contribute nothing."
+          },
+          {
+            "text": "All of the mass came from soil minerals, because roots are the only organs that absorb matter.",
+            "correct": false,
+            "why": "Roots absorb water and minerals, but leaves absorb carbon dioxide. Carbon from carbon dioxide makes up most of the dry mass."
+          },
+          {
+            "text": "None of the mass came from water, because water has no atoms.",
+            "correct": false,
+            "why": "Water supplies hydrogen and oxygen atoms, though most dry mass carbon comes from carbon dioxide."
+          },
+          {
+            "text": "The mass came from light, which turns into glucose.",
+            "correct": false,
+            "why": "Light is energy, not matter, and does not turn into glucose mass."
+          }
+        ],
+        "explanation": "Most of the new dry mass is carbon fixed from atmospheric carbon dioxide during photosynthesis. Roots supply water and some minerals, but the leaf makes organic matter (stored as starch, as the iodine data show) from carbon dioxide and water using light energy.",
+        "reteach": "Ask where the carbon atoms came from. In a plant, they come from carbon dioxide, not soil minerals. Roots supply water and minerals, and leaves supply carbon dioxide. The starch evidence shows the leaf makes stored organic matter in light.",
+        "descriptorIds": ["ngss-d2", "ngss-d3", "ngss-d4"]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "HS-LS1-5: Photosynthesis and the flow of energy",
+      "publisher": "Next Generation Science Standards",
+      "url": "https://www.nextgenscience.org/pe/hs-ls1-5-molecules-organisms-ecosystems",
+      "note": "Performance expectation: use a model to illustrate how photosynthesis transforms light energy into stored chemical energy. This topic stays at the overall matter and energy level, not detailed biochemical steps."
+    }
+  ]
+}

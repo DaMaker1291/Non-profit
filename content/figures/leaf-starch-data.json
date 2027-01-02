@@ -1,0 +1,13 @@
+{
+  "schema": "openmind.figure/1.0",
+  "id": "leaf-starch-data",
+  "title": "Iodine test on destarched leaves",
+  "caption": "A destarched plant was split into two matching groups. One was kept in the dark and one in bright light for 6 hours, both with carbon dioxide and water. Leaves were then tested with iodine solution.",
+  "attribution": "OpenMind authored teaching figure for NGSS HS-LS1-5.",
+  "columns": ["Condition", "Iodine colour", "Starch present?", "Interpretation"],
+  "rows": [
+    ["Darkness for 6 hours", "Brown-yellow", "No", "No new glucose made, so no new starch stored"],
+    ["Bright light for 6 hours", "Blue-black", "Yes", "Glucose made in photosynthesis was stored as starch"],
+    ["Bright light, but no carbon dioxide", "Brown-yellow", "No", "No carbon dioxide input, so no new starch made"]
+  ]
+}

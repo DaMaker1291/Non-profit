@@ -13,7 +13,9 @@
 // When nothing is cached (first visit, then offline), navigations fall back
 // to the cached /offline plan — never a bare network error, never a throw.
 const CACHE = "openmind-v6";
-const FALLBACKS = ["/offline", "/offline/study", "/"];
+const FALLBACKS = ["/offline", "/offline/study", "/", "/method"];
+/** Public authored pages the learner may explicitly save, with their chunks. */
+const SAVEABLE_PAGES = ["/method"];
 
 /** Paths whose response may contain answers, a roster or a learner's record. */
 const PRIVATE = [
@@ -103,8 +105,27 @@ async function warmShell() {
 }
 
 self.addEventListener("message", (event) => {
-  if (event.data?.type !== "cache-shell") return;
-  event.waitUntil(warmShell());
+  if (event.data?.type === "cache-shell") {
+    event.waitUntil(warmShell());
+    return;
+  }
+  // The five-stage route is public authored study content, not a learner record.
+  // Save its HTML and every same-origin static chunk so a reload works with no
+  // signal. No API response and no private route can be named here.
+  if (event.data?.type === "cache-page" && SAVEABLE_PAGES.includes(event.data.path)) {
+    const reply = event.ports?.[0];
+    event.waitUntil(
+      (async () => {
+        try {
+          const cache = await caches.open(CACHE);
+          await warmPage(cache, event.data.path);
+          reply?.postMessage({ ok: true });
+        } catch {
+          reply?.postMessage({ ok: false });
+        }
+      })(),
+    );
+  }
 });
 
 self.addEventListener("install", (event) => {

@@ -449,6 +449,9 @@ const ACCESS: Record<string, AccessRequirement> = {
   // breadth door for a visitor who has not enrolled. Classifying it explicitly
   // keeps "public" a decision rather than a default.
   "/subjects": "public",
+  // The five-stage route is public authored study content. It reads no learner
+  // record, needs no account, and stores progress in this browser only.
+  "/method": "public",
   // The public lesson pages are teaching CONTENT with no learner record: they
   // are the door a search result or a shared link opens, and gating them would
   // hide the teaching from exactly the people it was written for. Explicit here

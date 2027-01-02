@@ -1,0 +1,17 @@
+{
+  "schema": "openmind.curriculum/1.0",
+  "id": "cbse-class-x-mathematics",
+  "title": "CBSE Class X Mathematics",
+  "shortTitle": "CBSE Class X Mathematics",
+  "jurisdiction": "India — CBSE",
+  "qualification": "CBSE Class X Mathematics (041 / 241)",
+  "sourceRef": "CBSE Senior Secondary / Secondary Curriculum 2026–27, Class X Mathematics (041/241), Unit II Algebra: Quadratic Equations",
+  "gradeMapping": null,
+  "topics": [
+    {
+      "id": "cbse-x-quadratic-equations",
+      "title": "Quadratic equations",
+      "path": "topics/cbse-x-quadratic-equations.json"
+    }
+  ]
+}

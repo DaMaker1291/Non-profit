@@ -1,0 +1,570 @@
+{
+  "schema": "openmind.topic/1.0",
+  "id": "cbse-x-quadratic-equations",
+  "curriculumId": "cbse-class-x-mathematics",
+  "title": "Quadratic equations",
+  "version": "2026.1",
+  "sourceRef": "CBSE Class X Mathematics (041/241) curriculum 2026–27, Unit II Algebra: Quadratic Equations",
+  "figureId": null,
+  "claim": "A quadratic equation in one variable has standard form ax² + bx + c = 0 with a ≠ 0. Its discriminant b² − 4ac decides how many real roots it has, and factorisation solves it by the zero product rule.",
+  "learn": {
+    "sections": [
+      {
+        "heading": "Standard form and the discriminant",
+        "body": [
+          "A quadratic equation in one variable x can be written as ax² + bx + c = 0, where a, b and c are real numbers and a ≠ 0. The degree is 2. If a were 0, the x² term would vanish and the equation would be linear.",
+          "For ax² + bx + c = 0, the discriminant is D = b² − 4ac. If D > 0, there are two distinct real roots. If D = 0, there is exactly one real root (a repeated root). If D < 0, there are no real roots.",
+          "The quadratic formula is x = (−b ± √D) / (2a). It gives the roots directly once a, b and c are identified with their signs."
+        ]
+      },
+      {
+        "heading": "Factorisation and the zero product rule",
+        "body": [
+          "If a quadratic factorises as (x − r)(x − s) = 0, the zero product rule says that at least one factor is zero. So x − r = 0 or x − s = 0, giving x = r or x = s. Solve each factor for x; do not simply copy the signs from the brackets.",
+          "For x² + px + q = 0, look for two numbers whose product is q and whose sum is p. For x² − 5x + 6 = 0, the numbers −2 and −3 multiply to 6 and add to −5, so the roots are x = 2 and x = 3.",
+          "If the coefficient of x² is not 1, divide through or use grouping. For 2x² − 7x + 3 = 0, split −7x as −6x − x: 2x(x − 3) − 1(x − 3) = (2x − 1)(x − 3), so x = 1/2 or x = 3."
+        ]
+      },
+      {
+        "heading": "Turning a word problem into an equation",
+        "body": [
+          "Choose one variable and write every other quantity in terms of it. For a rectangle with width w and length w + 3, area = width × length, so w(w + 3) = area. Expand and rearrange to equal zero before solving.",
+          "For a travel problem, use time = distance / speed. If the original speed is v, the original time is distance/v. The reduced time at v + 5 is distance/(v + 5). A difference of 1 hour gives distance/v − distance/(v + 5) = 1.",
+          "After solving, check the units and the context. Lengths and speeds must be positive, and a negative root that solves the algebra may still be rejected by the situation."
+        ]
+      }
+    ],
+    "examTip": "Write a, b and c with their signs before computing the discriminant. One sign slip changes the number of real roots."
+  },
+  "prove": {
+    "items": [
+      {
+        "id": "cbse-p1",
+        "level": "Foundation",
+        "commandWord": "Identify",
+        "marks": 1,
+        "prompt": "Which of these is a quadratic equation in one variable?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "x² − 5x + 6 = 0",
+            "correct": true,
+            "why": "Correct. It has one variable, x, and the highest power is 2."
+          },
+          {
+            "text": "2x + 3 = 0",
+            "correct": false,
+            "why": "This has degree 1, so it is a linear equation."
+          },
+          {
+            "text": "x³ − 8 = 0",
+            "correct": false,
+            "why": "This has degree 3, so it is a cubic equation."
+          },
+          {
+            "text": "x² + y = 0",
+            "correct": false,
+            "why": "It has two variables, x and y, so it is not a quadratic equation in one variable."
+          }
+        ],
+        "points": [
+          "A quadratic equation in one variable has degree 2 and only one variable.",
+          "Its standard form is ax² + bx + c = 0 with a ≠ 0."
+        ],
+        "explanation": "A quadratic equation in one variable has degree 2 and one variable. Its standard form is ax² + bx + c = 0 with a ≠ 0. Only x² − 5x + 6 = 0 meets this.",
+        "reteach": "Check two things: how many different variables there are, and the highest power. One variable with highest power 2 is a quadratic in one variable. Standard form is ax² + bx + c = 0, with a ≠ 0.",
+        "retryQuestion": {
+          "id": "cbse-p1-r",
+          "prompt": "Which equation can be written as ax² + bx + c = 0 with a single variable and a ≠ 0?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "3x² − 7 = 0",
+              "correct": true,
+              "why": "Correct. It is in standard form with a = 3, b = 0 and c = −7, and a ≠ 0."
+            },
+            {
+              "text": "3x − 7 = 0",
+              "correct": false,
+              "why": "This has degree 1, so a would be 0 in the quadratic form."
+            },
+            {
+              "text": "x³ − 7 = 0",
+              "correct": false,
+              "why": "This has degree 3, not degree 2."
+            },
+            {
+              "text": "x² + y² = 9",
+              "correct": false,
+              "why": "It contains two variables, x and y."
+            }
+          ],
+          "explanation": "3x² − 7 = 0 has one variable x, degree 2, and coefficient a = 3, which is not zero. So it is a quadratic equation in one variable."
+        }
+      },
+      {
+        "id": "cbse-p2",
+        "level": "Foundation",
+        "commandWord": "Write",
+        "marks": 1,
+        "prompt": "For the equation 2x² − 7x + 3 = 0, what are the values of a, b and c in standard form?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "a = 2, b = −7, c = 3",
+            "correct": true,
+            "why": "Correct. Compare term by term with ax² + bx + c = 0, keeping the minus sign on b."
+          },
+          {
+            "text": "a = 2, b = 7, c = 3",
+            "correct": false,
+            "why": "The x term is −7x, so b is −7, not 7."
+          },
+          {
+            "text": "a = −7, b = 2, c = 3",
+            "correct": false,
+            "why": "a is the coefficient of x² and b is the coefficient of x."
+          },
+          {
+            "text": "a = 2, b = −7, c = −3",
+            "correct": false,
+            "why": "The constant term is +3, so c is 3, not −3."
+          }
+        ],
+        "points": [
+          "a is the coefficient of x².",
+          "b is the coefficient of x, including its sign.",
+          "c is the constant term, including its sign."
+        ],
+        "explanation": "Comparing 2x² − 7x + 3 = 0 with ax² + bx + c = 0 gives a = 2, b = −7 and c = 3.",
+        "reteach": "Write the standard form under the equation and match terms: a sits on x², b sits on x, c is the constant. Keep signs attached to the terms.",
+        "retryQuestion": {
+          "id": "cbse-p2-r",
+          "prompt": "For the equation 5x² + x − 4 = 0, what are a, b and c?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "a = 5, b = 1, c = −4",
+              "correct": true,
+              "why": "Correct. The x term means 1x, so b = 1, and the constant is −4."
+            },
+            {
+              "text": "a = 5, b = 0, c = −4",
+              "correct": false,
+              "why": "The middle term is x, which is 1x, so b = 1, not 0."
+            },
+            {
+              "text": "a = 5, b = 1, c = 4",
+              "correct": false,
+              "why": "The constant term is −4, so c has a negative sign."
+            },
+            {
+              "text": "a = 1, b = 5, c = −4",
+              "correct": false,
+              "why": "a is the coefficient of x², which is 5, not 1."
+            }
+          ],
+          "explanation": "The coefficient of x² is 5, the coefficient of x is 1, and the constant term is −4."
+        }
+      },
+      {
+        "id": "cbse-p3",
+        "level": "Intermediate",
+        "commandWord": "Solve",
+        "marks": 1,
+        "prompt": "Solve x² − 5x + 6 = 0 by factorisation.",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "x = 2 or x = 3",
+            "correct": true,
+            "why": "Correct. (x − 2)(x − 3) = 0, so x = 2 or x = 3."
+          },
+          {
+            "text": "x = −2 or x = −3",
+            "correct": false,
+            "why": "Those values give x² + 5x + 6 = 0. Check the signs in each factor."
+          },
+          {
+            "text": "x = 1 or x = 6",
+            "correct": false,
+            "why": "1 × 6 = 6, but 1 + 6 = 7, not −5. The middle coefficient would be −7."
+          },
+          {
+            "text": "x = −1 or x = −6",
+            "correct": false,
+            "why": "Those factors sum to −7 and multiply to 6, which matches x² + 7x + 6 = 0, not this equation."
+          }
+        ],
+        "points": [
+          "Find two numbers with product +6 and sum −5: −2 and −3.",
+          "Write (x − 2)(x − 3) = 0 and use the zero product rule.",
+          "Give the roots as x = 2 and x = 3."
+        ],
+        "explanation": "We need two numbers that multiply to 6 and add to −5: −2 and −3. So x² − 5x + 6 = (x − 2)(x − 3) = 0. By the zero product rule, x − 2 = 0 or x − 3 = 0, so x = 2 or x = 3.",
+        "reteach": "For x² + px + q = 0, find two numbers with product q and sum p. Here product = 6 and sum = −5, so the numbers are −2 and −3. Write (x − 2)(x − 3) = 0, then set each factor to zero to get +2 and +3.",
+        "retryQuestion": {
+          "id": "cbse-p3-r",
+          "prompt": "Solve x² − 7x + 12 = 0 by factorisation.",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "x = 3 or x = 4",
+              "correct": true,
+              "why": "Correct. (x − 3)(x − 4) = 0 because −3 + (−4) = −7 and (−3)(−4) = 12."
+            },
+            {
+              "text": "x = −3 or x = −4",
+              "correct": false,
+              "why": "Those values satisfy x² + 7x + 12 = 0. Check the sign of each factor."
+            },
+            {
+              "text": "x = 2 or x = 6",
+              "correct": false,
+              "why": "2 × 6 = 12, but 2 + 6 = 8, so the middle coefficient would be −8."
+            },
+            {
+              "text": "x = 1 or x = 12",
+              "correct": false,
+              "why": "1 × 12 = 12, but 1 + 12 = 13, so the middle coefficient would be −13."
+            }
+          ],
+          "explanation": "The numbers −3 and −4 multiply to 12 and add to −7. So (x − 3)(x − 4) = 0 and the roots are x = 3 or x = 4."
+        }
+      },
+      {
+        "id": "cbse-p4",
+        "level": "Application",
+        "commandWord": "Formulate",
+        "marks": 2,
+        "prompt": "A rectangular garden has length 3 m more than its width. Its area is 40 m². Which equation finds the width w?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "w(w + 3) = 40, so w² + 3w − 40 = 0",
+            "correct": true,
+            "why": "Correct. Width is w, length is w + 3, and area = width × length = 40."
+          },
+          {
+            "text": "w(w − 3) = 40, so w² − 3w − 40 = 0",
+            "correct": false,
+            "why": "Length is 3 more than width, so length is w + 3, not w − 3."
+          },
+          {
+            "text": "2w + 3 = 40",
+            "correct": false,
+            "why": "This looks like an incomplete perimeter expression. Area is the product of the sides, not their sum."
+          },
+          {
+            "text": "w + (w + 3) = 40",
+            "correct": false,
+            "why": "The sum of width and length is not the area."
+          }
+        ],
+        "points": [
+          "Length is w + 3.",
+          "Area is width × length, so w(w + 3) = 40.",
+          "Expand and rearrange to w² + 3w − 40 = 0."
+        ],
+        "explanation": "Width = w and length = w + 3. Area = width × length, so w(w + 3) = 40. Expanding gives w² + 3w − 40 = 0. The positive root is w = 5, so the length is 8 m and the area is 40 m².",
+        "reteach": "Translate the words one at a time. \"Length is 3 more than width\" means length = w + 3. \"Area is 40\" means width × length = 40. Expand the product and subtract 40 from both sides.",
+        "retryQuestion": {
+          "id": "cbse-p4-r",
+          "prompt": "A rectangular card has width x cm and length 2 cm more than its width. Its area is 24 cm². Which equation models this?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "x(x + 2) = 24, so x² + 2x − 24 = 0",
+              "correct": true,
+              "why": "Correct. The length is x + 2 and area is x(x + 2) = 24."
+            },
+            {
+              "text": "x(x − 2) = 24, so x² − 2x − 24 = 0",
+              "correct": false,
+              "why": "The length is 2 more than the width, so it is x + 2, not x − 2."
+            },
+            {
+              "text": "2x + 2 = 24",
+              "correct": false,
+              "why": "This resembles a perimeter statement, not an area equation."
+            },
+            {
+              "text": "x + (x + 2) = 24",
+              "correct": false,
+              "why": "Adding the sides does not give the area."
+            }
+          ],
+          "explanation": "Width is x and length is x + 2, so area = x(x + 2) = 24. Expanding and rearranging gives x² + 2x − 24 = 0. The positive root is x = 4, so the card is 4 cm by 6 cm."
+        }
+      },
+      {
+        "id": "cbse-p5",
+        "level": "Exam-style",
+        "commandWord": "Formulate",
+        "marks": 3,
+        "prompt": "A train travels 360 km at a uniform speed. If the speed had been 5 km/h more, the trip would have taken 1 hour less. Which equation in the original speed v models the situation?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "360/v − 360/(v + 5) = 1, so v² + 5v − 1800 = 0",
+            "correct": true,
+            "why": "Correct. Original time minus faster time is 1 hour. Multiplying by v(v + 5) gives 1800 = v² + 5v, then v² + 5v − 1800 = 0."
+          },
+          {
+            "text": "360/(v + 5) − 360/v = 1, so v² + 5v + 1800 = 0",
+            "correct": false,
+            "why": "The faster trip takes less time, so the original time is the larger quantity. This subtracts in the wrong order."
+          },
+          {
+            "text": "360/v + 360/(v + 5) = 1, so v² + 5v + 3600 = 0",
+            "correct": false,
+            "why": "The two times add to the original trip? No: the condition is a difference of 1 hour, not a sum."
+          },
+          {
+            "text": "v² + 5v − 1800 = 0 written as 360/v − 360/(v + 5) = −1",
+            "correct": false,
+            "why": "This pairs a positive-time difference with −1. The original trip takes longer, so original time minus faster time is +1."
+          }
+        ],
+        "points": [
+          "Time = distance / speed, so original time is 360/v and faster time is 360/(v + 5).",
+          "The faster trip is 1 hour shorter: 360/v − 360/(v + 5) = 1.",
+          "Multiply by v(v + 5) and rearrange to v² + 5v − 1800 = 0."
+        ],
+        "explanation": "Original time = 360/v hours. Faster time = 360/(v + 5) hours. The faster trip is 1 hour shorter, so 360/v − 360/(v + 5) = 1. Multiplying by v(v + 5): 360(v + 5) − 360v = v(v + 5), so 1800 = v² + 5v and v² + 5v − 1800 = 0. The positive root is v = 40 km/h.",
+        "reteach": "For travel problems, write time = distance/speed for both trips. \"Faster\" means smaller time. Subtract faster time from original time to get the saving. Multiply through by the common denominator and rearrange.",
+        "retryQuestion": {
+          "id": "cbse-p5-r",
+          "prompt": "A car covers 240 km at a uniform speed s. If the speed were 10 km/h more, the trip would take 2 hours less. Which equation in s models the situation?",
+          "kind": "choice",
+          "options": [
+            {
+              "text": "240/s − 240/(s + 10) = 2, so s² + 10s − 1200 = 0",
+              "correct": true,
+              "why": "Correct. Multiplying by s(s + 10) gives 2400 = 2s(s + 10), so s² + 10s − 1200 = 0."
+            },
+            {
+              "text": "240/(s + 10) − 240/s = 2, so s² + 10s + 1200 = 0",
+              "correct": false,
+              "why": "The faster time is smaller, so the subtraction is the wrong way around."
+            },
+            {
+              "text": "240/s + 240/(s + 10) = 2, so s² + 10s + 2400 = 0",
+              "correct": false,
+              "why": "The condition is a difference in time of 2 hours, not a sum."
+            },
+            {
+              "text": "s² + 10s − 240 = 0",
+              "correct": false,
+              "why": "This omits the common denominator and the factor of 2 from the 2-hour difference."
+            }
+          ],
+          "explanation": "Original time = 240/s and faster time = 240/(s + 10). Their difference is 2, so 240/s − 240/(s + 10) = 2. Multiplying by s(s + 10) gives 2400 = 2s² + 20s, so s² + 10s − 1200 = 0. The positive root is s = 30 km/h."
+        }
+      }
+    ]
+  },
+  "teach": {
+    "draftPrompt": "Explain how you would decide whether y = 2x² − 3x + 1 is a quadratic equation in one variable, and how you would use the discriminant to decide how many real roots it has. Write your explanation first.",
+    "draftNotice": "Your explanation is saved as an unmarked draft. OpenMind does not grade free writing. The seal comes only from the checkable questions the pupil asks next.",
+    "probes": [
+      {
+        "id": "cbse-t1",
+        "prompt": "The pupil asks: \"Is y = 2x² − 3x + 1 a quadratic equation in one variable?\" Select every statement that is correct.",
+        "kind": "multi",
+        "options": [
+          {
+            "text": "It can be written as 2x² − 3x + (1 − y) = 0, which has degree 2 in x.",
+            "correct": true,
+            "why": "Correct. For a fixed value of y, the equation is quadratic in x with a = 2 ≠ 0."
+          },
+          {
+            "text": "For a quadratic equation in x, the standard form is ax² + bx + c = 0 with a ≠ 0.",
+            "correct": true,
+            "why": "Correct. This is the definition of standard form."
+          },
+          {
+            "text": "It is a quadratic in x only when a = 2, which is not zero.",
+            "correct": true,
+            "why": "Correct. The x² coefficient is 2, so a ≠ 0 and the degree stays 2."
+          },
+          {
+            "text": "It is not quadratic because it contains y.",
+            "correct": false,
+            "why": "For any chosen y, the equation is quadratic in x. The phrase \"in one variable\" refers to the variable x here."
+          },
+          {
+            "text": "It has degree 1 because the largest coefficient is 2.",
+            "correct": false,
+            "why": "Degree is the highest power of the variable, not the size of the coefficient."
+          }
+        ],
+        "explanation": "For a given y, the equation can be rearranged to 2x² − 3x + (1 − y) = 0. It is degree 2 in x and the x² coefficient is 2, so it is quadratic in x.",
+        "reteach": "Separate the variable from the parameter. \"Quadratic in x\" means the highest power of x is 2 and the coefficient of x² is not zero. The y term is a constant once y is fixed."
+      },
+      {
+        "id": "cbse-t2",
+        "prompt": "For 2x² − 3x + 1 = 0, the discriminant is (−3)² − 4(2)(1) = 1. What does this tell you about the roots?",
+        "kind": "choice",
+        "options": [
+          {
+            "text": "The equation has two distinct real roots, because D > 0.",
+            "correct": true,
+            "why": "Correct. A positive discriminant means two different real roots."
+          },
+          {
+            "text": "The equation has no real roots, because D is positive.",
+            "correct": false,
+            "why": "No real roots occur when D < 0, not when D > 0."
+          },
+          {
+            "text": "The equation has exactly one repeated real root, because D = 1.",
+            "correct": false,
+            "why": "A repeated root occurs only when D = 0."
+          },
+          {
+            "text": "The discriminant does not decide the number of real roots.",
+            "correct": false,
+            "why": "The sign of the discriminant decides whether there are 0, 1 or 2 distinct real roots."
+          }
+        ],
+        "explanation": "D = 1 > 0, so the equation has two distinct real roots. Indeed 2x² − 3x + 1 = (2x − 1)(x − 1), giving x = 1/2 and x = 1.",
+        "reteach": "Learn the three cases by sign: D > 0 gives two distinct real roots; D = 0 gives one repeated real root; D < 0 gives no real roots."
+      }
+    ]
+  },
+  "defend": {
+    "claim": "For 2x² − 3x + 1 = 0, the discriminant is 1, the roots are x = 1/2 and x = 1, and both can be checked by substitution. Defend this against common algebraic objections.",
+    "descriptors": [
+      {
+        "id": "cbse-d1",
+        "label": "Uses standard form",
+        "text": "Identifies a, b and c with their signs in ax² + bx + c = 0, with a ≠ 0."
+      },
+      {
+        "id": "cbse-d2",
+        "label": "Reasons from the discriminant",
+        "text": "Computes D = b² − 4ac correctly and uses its sign to state the number of distinct real roots."
+      },
+      {
+        "id": "cbse-d3",
+        "label": "Solves factors correctly",
+        "text": "Applies the zero product rule to each factor and gives both roots, including a fractional root when needed."
+      },
+      {
+        "id": "cbse-d4",
+        "label": "Checks in context",
+        "text": "Substitutes roots into the original equation and rejects a root that is impossible for a real length or speed."
+      }
+    ],
+    "rounds": [
+      {
+        "id": "cbse-r1",
+        "opponent": "Scripted pupil",
+        "objection": "\"x² + 4 = 0 is quadratic, so it must have real roots. Every quadratic has two real roots.\"",
+        "task": "Choose the statements that correctly answer the objection. Select every statement that should be included.",
+        "kind": "multi",
+        "prompt": "Which statements best respond to the pupil?",
+        "options": [
+          {
+            "text": "x² + 4 = 0 is quadratic because it has degree 2, with a = 1, b = 0 and c = 4 (a ≠ 0).",
+            "correct": true,
+            "why": "Correct. The objection is right that the equation is quadratic, and this states why."
+          },
+          {
+            "text": "Its discriminant is D = 0² − 4(1)(4) = −16. Since D < 0, it has no real roots.",
+            "correct": true,
+            "why": "Correct. A negative discriminant means no real roots."
+          },
+          {
+            "text": "The roots are x = 2 and x = −2.",
+            "correct": false,
+            "why": "Those roots belong to x² − 4 = 0. Substituting 2 gives 4 + 4 = 8, not 0."
+          },
+          {
+            "text": "Every quadratic equation has two distinct real roots.",
+            "correct": false,
+            "why": "That is only true when D > 0. A quadratic can have one repeated root or no real roots."
+          }
+        ],
+        "explanation": "x² + 4 = 0 is quadratic with a = 1, b = 0 and c = 4. Its discriminant is −16. Since D < 0, it has no real roots, so being quadratic does not guarantee real roots.",
+        "reteach": "Being quadratic only guarantees degree 2 and a ≠ 0. The discriminant sign decides the real roots. Here b = 0, so D = −4(1)(4) = −16, which is negative.",
+        "descriptorIds": ["cbse-d1", "cbse-d2"]
+      },
+      {
+        "id": "cbse-r2",
+        "opponent": "Scripted pupil",
+        "objection": "\"x² − 5x + 6 = (x − 2)(x − 3), so the roots are x = −2 and x = −3.\"",
+        "task": "Choose the strongest correction.",
+        "kind": "choice",
+        "prompt": "Which reply correctly corrects the signs?",
+        "options": [
+          {
+            "text": "Use the zero product rule: x − 2 = 0 gives x = 2 and x − 3 = 0 gives x = 3. The signs reverse when each factor is set to zero.",
+            "correct": true,
+            "why": "Correct. It identifies the rule and solves each factor properly."
+          },
+          {
+            "text": "The roots are −2 and −3 because the numbers inside the brackets keep their signs.",
+            "correct": false,
+            "why": "Substituting −2 gives 4 + 10 + 6 = 20, not 0. The signs change when solving x − 2 = 0."
+          },
+          {
+            "text": "The roots are 2 and 3 only if the equation has no constant term.",
+            "correct": false,
+            "why": "The constant term is part of the factorisation and does not remove the roots."
+          },
+          {
+            "text": "There are no roots because the factors are negative.",
+            "correct": false,
+            "why": "A product equal to zero means at least one factor is zero. That gives the real roots 2 and 3."
+          }
+        ],
+        "explanation": "From (x − 2)(x − 3) = 0, the zero product rule gives x − 2 = 0 or x − 3 = 0, so x = 2 or x = 3. Substitution confirms both.",
+        "reteach": "After factorising, set each bracket equal to zero and solve it like a linear equation. x − 2 = 0 becomes x = 2, not x = −2. Check by substituting.",
+        "descriptorIds": ["cbse-d3", "cbse-d4"]
+      },
+      {
+        "id": "cbse-r3",
+        "opponent": "Scripted pupil",
+        "objection": "\"A rectangle has width w and length w + 3, area 40. I solved w(w + 3) = 40 and got w² + 3w − 40 = 0, so w = 5 and w = −8 are both answers. I will use both lengths.\"",
+        "task": "No shared figure is supplied for this topic; use the evidence in the objection itself. Choose the strongest response.",
+        "kind": "choice",
+        "prompt": "Which reply best defends the correct use of the roots?",
+        "options": [
+          {
+            "text": "The quadratic has roots 5 and −8, but a width must be positive, so only w = 5 fits. Then length = 8 m and the area check is 5 × 8 = 40 m².",
+            "correct": true,
+            "why": "Correct. It keeps both algebraic roots, applies the context constraint, and checks the answer."
+          },
+          {
+            "text": "Both roots are valid because both make the quadratic equal zero.",
+            "correct": false,
+            "why": "Both satisfy the equation, but −8 is impossible as a physical width. Context can reject an algebraic root."
+          },
+          {
+            "text": "The root −8 is wrong because quadratic equations never have negative roots.",
+            "correct": false,
+            "why": "Quadratics can have negative roots. Here −8 is rejected because it is a negative length, not because the algebra forbids it."
+          },
+          {
+            "text": "w = −8 is invalid because the discriminant is negative.",
+            "correct": false,
+            "why": "For w² + 3w − 40 = 0, D = 9 + 160 = 169, which is positive. Both roots are real."
+          }
+        ],
+        "explanation": "Both 5 and −8 solve w² + 3w − 40 = 0, but width must be positive. So w = 5 m, length = 8 m, and 5 × 8 = 40 m² confirms the answer.",
+        "reteach": "Solving the equation gives all mathematical roots. Then read the situation: lengths, times and speeds are usually positive. Reject a root only for a stated reason, and check the accepted root in the original condition.",
+        "descriptorIds": ["cbse-d2", "cbse-d4"]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "title": "CBSE Academic — Curriculum",
+      "publisher": "Central Board of Secondary Education",
+      "url": "https://cbseacademic.nic.in/curriculum.html",
+      "note": "Official CBSE curriculum page. The topic follows the Class X Mathematics 2026–27 Unit II Algebra statements on quadratic equations."
+    }
+  ]
+}
